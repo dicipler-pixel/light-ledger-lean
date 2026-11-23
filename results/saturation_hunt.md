@@ -90,7 +90,8 @@ and the reason is structural, not numerical.
 
 ### The structural identity
 
-For any region, any pure Slater state `C` and any Hamiltonian, with `T = [C,[C,F]]` as in Thm 3.8:
+For an **orthogonal** projector `C = C* = C²` (the paper's §3) and any Hermitian Hamiltonian, with
+`T = [C,[C,F]]` as in Thm 3.8:
 
 $$\dot\tau = \mathrm{Tr}[F\dot C] = \langle \dot C, T\rangle_F,\qquad
 \|\dot C\|_F^2 = 2g,\qquad \|T\|_F^2 = 2S,$$
@@ -105,6 +106,11 @@ $$R \;=\; \frac{\dot\tau^2}{4gS}
 Checked on 1,559 random instances (`n = 3…7`, random rank, random region isometry): the four
 identities hold to `2.3e-12` relative or better
 ([`scripts/sat_converse.out`](scripts/sat_converse.out), section 5).
+
+**Scope.** Every identity in this section uses `C = C*`. Off the orthogonal locus — §4's opened
+chain, §5's biorthogonal projector — the identity fails, the printed bound fails with it, and what
+replaces it is worked out in [`nonnormal_speed_limit.md`](nonnormal_speed_limit.md) (see also A1 in
+`formal/FAILURES.md`, which is machine-checked). Nothing below should be read into that branch.
 
 **This is the corpus's own formula, generalised.** WPMK prints, for a rank-one `P` in `ℂ²`,
 `4gS − τ̇² = 4(Im b̄ḃ)²/(c(1−c))²` with `P = [[c,b],[b̄,1−c]]`. That is exactly the Gram determinant
@@ -218,6 +224,8 @@ the transverse two-level case is that condition a function of the four data.
 * The scope clause therefore belongs, and it has to say what saturation actually is rather than which
   ingredient is missing: *"…in opposite directions (saturation is the alignment condition
   `Ċ ∝ [C,[C,F]]`; the four data fix it only in the transverse two-level case)."*
+* **All of the above is the orthogonal branch.** The non-normal branch gets its own statement, and
+  the printed bound does not survive there; see `nonnormal_speed_limit.md`.
 * Prop 3.9 **gains a characterisation it does not have**: with a transverse fixed `H`, `R =
   s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or `⟨σ_x⟩ = 0`; and the
   general fixed-`H` formula above shows why that is as far as a two-level state can go. Three lines of

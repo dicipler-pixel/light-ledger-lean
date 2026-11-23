@@ -1,0 +1,21 @@
+1. the repaired inequality, idempotent P and non-Hermitian H
+      n   k   a     max lhs/rhs   cases
+      3   1   1  0.446466345039     399
+      4   2   2  0.235324117234     396
+      5   2   2  0.168515873069     398
+      6   3   2  0.085992738260     400
+      8   3   3  0.094578176994     392
+
+2. the identity 2S = ||PFQ||^2 + ||QFP||^2, orthogonal versus idempotent
+   orthogonal P, Hermitian H        median  1.83e-15   max  5.83e-12
+   idempotent P, non-Hermitian H    median  4.08e+00   max  5.54e+01
+
+3. the corpus's A1 witness (FAILURES.md, Fit.MThm8_fails_without_orthogonality)
+   ||P^2 - P|| = 1.1e-16   C = 0.200000
+   tau-dot^2        = 39.062500   (recorded 625/16 = 39.062500)
+   printed 4gS      = 25.045000   (recorded 5009/200 = 25.045000)   -> violated by 14.017500
+   repaired 2g*off  = 5330.090524   -> holds, ratio 0.007329
+   S = 6.250000 but off/2 = 1330.128400: the identity fails by a factor 0.004699
+
+So: the printed bound needs "orthogonal"; the repaired bound holds for every idempotent;
+and S is the right functional exactly on the orthogonal locus.

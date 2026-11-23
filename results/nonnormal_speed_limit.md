@@ -1,0 +1,75 @@
+# The speed limit off the orthogonal locus
+
+The paper's Thm 3.8 is stated for orthogonal projectors. The rest of the paper — §4 opened matter,
+§5 the exit ladder, §6 the walls — lives on idempotents that are not self-adjoint, and WPMK's
+Corollary "a record moves only as fast as the weight between" inherits the orthogonal hypothesis.
+This note records what the bound becomes there. **It is not the printed bound.**
+
+## What the corpus already has
+
+`FAILURES.md` item A1, machine-checked as `Fit.MThm8_fails_without_orthogonality`: the path
+
+$$P(c)=\begin{pmatrix}c&10\\ c(1-c)/10&1-c\end{pmatrix}$$
+
+is idempotent for every `c`, `C = P(c)_{00} = c`, and at `c = 1/5`
+
+$$\dot\tau^2=\frac{625}{16}=39.0625 \;>\; 4gS=\frac{5009}{200}=25.045 .$$
+
+So the failure is on record and nothing here contradicts it. What was missing is what to replace it
+with, and where exactly the printed proof stops working.
+
+## The step that breaks
+
+With `Q = I − P`, `F = EWE†`, `W = −(C(I−C))⁻¹`, and `X = Ṗ` (always `P`-off-diagonal):
+
+$$\dot\tau=\mathrm{Tr}(FX)=\mathrm{Tr}\big(PFQ\cdot QXP\big)+\mathrm{Tr}\big(QFP\cdot PXQ\big).$$
+
+The printed theorem needs `‖PFQ‖² = ‖QFP‖² = S`. In the orthogonal case
+
+$$2S \;=\; \|PFQ\|_F^2+\|QFP\|_F^2 \qquad (1.6\times10^{-15}\text{ on random orthogonal cases}),$$
+
+and off it the two sides have nothing to do with each other — median relative error `4.08`, worst
+`55`, over 300 random idempotent cases. That single identity is the whole gap: `S` is *not* the norm
+of the off-diagonal part of `F` once `P ≠ P*`.
+
+## The valid bound, which costs one line
+
+Two Frobenius Cauchy–Schwarz inequalities give, for **any** idempotent `P` and any velocity,
+
+$$\boxed{\;\dot\tau^2\;\le\;2g\Big(\|PFQ\|_F^2+\|QFP\|_F^2\Big)\;}$$
+
+because `|Tr(FX)|² ≤ ‖X‖²(‖PFQ‖²+‖QFP‖²)` with `‖X‖² = 2g`. Verified: max ratio `0.446` over
+1,985 random idempotent cases in five sizes with non-Hermitian `H`, and `25.05 ≤ 926` on a direct
+instance. On A1's witness the right-hand side is `5330.09`, comfortably above the violating
+`39.06` — the repaired bound is loose there because `‖P‖ ≈ 10` inflates `‖PFQ‖`.
+
+**It reduces to the printed theorem.** If `P = P*` then `‖PFQ‖ = ‖QFP‖` and `‖PFQ‖² = S`, so the
+right-hand side is `2g·2S = 4gS`. So this is a genuine extension, not a weakening of the paper's case.
+
+## The sharp constant — corrected, and what is still open
+
+The supremum of `|Tr(FX)|²` over `P`-off-diagonal `X` is *not* attained at `X ∝ Q*F*P* + P*F*Q*`
+(a guess of mine, wrong: ratio `0.14` instead of `1`). The reason is structural: the `(1,2)` block of
+`X` must lie in the range of `A ↦ PAQ` and the `(2,1)` block in the range of `B ↦ QBP`, and those
+maps are not orthogonal projections when `P ≠ P*`. By Riesz on each block space the sharp constant is
+
+$$\sup_X \frac{|\mathrm{Tr}(FX)|^2}{\|X\|^2}
+=\big\|\Pi_{12}(F_{21}^*)\big\|^2+\big\|\Pi_{21}(F_{12}^*)\big\|^2,$$
+
+with `Π₁₂`, `Π₂₁` the orthogonal projectors onto those two block ranges. In the orthogonal case both
+projectors are the identity and this is `2S` again. Computing those projectors in closed form, and
+deciding whether a functional of `C` alone can play the role of `S`, is the open question — it is
+with the swarm (`NN-SHARP`).
+
+## What this means for the papers
+
+* Thm 3.8 and WPMK's corollary are **right as stated for orthogonal projectors** and must not be
+  applied to §4–6 without the hypothesis. A1 already says this for MTOD eq. (4); this note says it
+  for the whole branch and supplies the correct inequality.
+* On the opened chain the census survives (Thm 4.1) but the offset is complex and `S` is not the
+  norm of the off-diagonal part of `F`. Any sentence in §4–6 that reads "no faster than `2√(E_B S)`"
+  needs either the orthogonal hypothesis or the repaired right-hand side above.
+* The repaired bound is **valid but not yet sharp**; do not print it as an equality statement until
+  the sharp constant is settled.
+
+Reproduce: `python3 results/scripts/nonnormal_bound.py`; output beside it.

@@ -15,6 +15,7 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`edits/`](edits/) | ready-to-paste replacement text for the sentences the audit found wrong, and one sharper constant |
 | [`saturation_hunt.md`](saturation_hunt.md) | the saturation pair, verified; the converse hunted and killed — `R = cos²∠(Ċ,T)`, so the four data fix the velocity's length, not its direction ([`scripts/sat_converse.py`](scripts/sat_converse.py)) |
 | [`coverage_wb_exit.md`](coverage_wb_exit.md) | every numbered statement in the weight/exit paper, and what was done to each |
+| [`nonnormal_speed_limit.md`](nonnormal_speed_limit.md) | the speed limit off the orthogonal locus: the printed bound fails there (A1), what replaces it, and the exact step that breaks |
 
 ## The parts
 
