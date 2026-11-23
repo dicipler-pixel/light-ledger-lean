@@ -1,0 +1,31 @@
+chart: P^2=P, Tr(P)=1; P_z^2=P_w^2=0 (exact)
+Tr(P_z^2)=Tr(P_w^2)=0 and Tr(P_z P_w)=(1+zw)^-2 (exact)
+P_z = Matrix([[-w/(w*z + 1)**2, -w**2/(w*z + 1)**2], [(w*z + 1)**(-2), w/(w*z + 1)**2]])
+g(0,y) = Matrix([[(1 - y**3)**(-2), 0], [0, -2*y/(1 - y**3)**2]]) ; det = -2*y/((y - 1)**4*(y**2 + y + 1)**4)
+full metric = [[Re(d^-2), b], [b, -2y Re(d^-2)]], b=x*y*(1+y)*(1+2y)*Re(d)/|d|^4
+box bounds: Re(d)^2-Im(d)^2> 493/512 , hence g_xx>0
+det g = -y*A*B/|d|^8; in box A> 7935/8192 and B> 1965/1024 , so sign(det g)=sign(-y)
+wall null tangent D=P_y|_{y=0} = Matrix([[-I*x/(x**2 + 1)**2, -I*x**2/(x**2 + 1)**2], [I/(x**2 + 1)**2, I*x/(x**2 + 1)**2]])
+D^2=0, D(0,0)=[[0,0],[I,0]], ||D||_F^2= 1/(x**4 + 2*x**2 + 1) , q(D)=0, D != D^dagger
+g(x,0) = Matrix([[(x**2 + 1)**(-2), 0], [0, 0]])
+self-adjoint locus: w=conj(z) iff y(y+1)=0; roots 0,-1; box leaves only y=0
+eigenvalue gap = y/10 + 3 ; at y=1/10 = 301/100
+in the open box: gap>119/40
+circle |xi-2|=2/5: |lambda-2|=|y|/10<1/40, |mu-2|=3+y/5>59/20
+hence N=1 and Z=log(lambda), dZ/dy=1/(20+y); exact residue argument in report
+Re Tr[P(0,y)P(0,y+h)]-1 = h**2*(h + 2*y)/((1 - y**3)*(1 - (h + y)**3))
+witness y=-1/10,h=1/4: 25000/7980973 = 0.003132450141104349
+signature n=2,k=1: (2, 2, 0), |eigenvalues| all 1/2
+signature n=3,k=1: (4, 4, 0), |eigenvalues| all 1/2
+signature n=4,k=2: (8, 8, 0), |eigenvalues| all 1/2
+signature n=5,k=2: (12, 12, 0), |eigenvalues| all 1/2
+signature n=6,k=3: (18, 18, 0), |eigenvalues| all 1/2
+qualification: D=[[0,1],[I,0]] is q-null but D^2=I*i, not nilpotent
+max |finite-difference g - exact g| on x=0 samples: 2.0181611937175603e-10
+contour x=0.07,y=-0.10: N=1+0j, Z=0.6881346387364013-1.387778780781446e-17j
+contour x=-0.11,y=0.00: N=1+0j, Z=0.6931471805599454+0j
+contour x=0.13,y=0.10: N=1+0j, Z=0.6981347220709845-3.469446951953614e-18j
+max contour errors: |N-1| = 0.0 , |Z-log(lambda)| = 3.3335590258932494e-16
+B123 witness t=0.1: overlap=1.010033377810, exact cosh(t)^2
+B123 witness t=0.4: overlap=1.168717473152, exact cosh(t)^2
+ALL CHECKS PASSED
