@@ -17,6 +17,7 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`coverage_wb_exit.md`](coverage_wb_exit.md) | every numbered statement in the weight/exit paper, and what was done to each |
 | [`atlas_map.md`](atlas_map.md) | the Atlas read as a map: eight strata, 26 of 28 pairs bridged, the Wall stratum the hub, and the one hole (no card for the offset speed limit) |
 | [`atlas_cards/`](atlas_cards/) | three draft cards in the Atlas's own field structure for the hole — the bound, its saturation, and where it breaks |
+| [`wall_exact.md`](wall_exact.md) | the sign wall off the orthogonal locus: neutral inertia `(2k(n−k), 2k(n−k), 0)`, the nilpotent push `D²=0`, the ledger passing through (`Z = log(2+y/10)`), and the `3+y/10` gap |
 | [`nonnormal_speed_limit.md`](nonnormal_speed_limit.md) | the speed limit off the orthogonal locus: the printed bound fails there (A1), what replaces it, and the exact step that breaks |
 
 ## The parts
