@@ -1,4 +1,4 @@
-import re, math, html
+import re, math, html, json
 SRC = "attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html"
 DST = "results/atlas/operator_first_atlas_continuous_v5.html"
 s = open(SRC, encoding='utf-8').read()
@@ -85,6 +85,31 @@ def fig_break():
             + f'<text x="84" y="216" fill="#8FA3AC" font-size="13">slack 14.0175 -- the printed bound is short by exactly K/(2S)</text>'
             + f'<text x="84" y="240" fill="#8FA3AC" font-size="13">K = 122070625/6261266, 2gK = 39.0625002</text>'
             + f'</svg></figure>')
+
+
+def fig_census_range():
+    "# |Gamma_b| = |sqrt(1-4 lambda)|: above the rim for lambda < 0, imaginary past 1/4."
+    pts = []
+    for k in range(241):
+        lam = -1.0 + 1.5*k/240
+        val = math.sqrt(abs(1-4*lam))
+        pts.append((70 + 450*(lam+1)/1.5, 262 - (val/2.3)*222))
+    line = 'M' + ' L'.join(f'{p[0]:.1f},{p[1]:.1f}' for p in pts)
+    rim_y = 262 - (1/2.3)*222
+    qx = 70 + 450*(0.25+1)/1.5
+    return (f'<figure class="bart"><svg viewBox="0 0 560 340" xmlns="http://www.w3.org/2000/svg" font-family="Georgia,serif">'
+            f'<rect x="70" y="40" width="450" height="{rim_y-40:.1f}" fill="{COL["L4"]}" opacity="0.10"/>'
+            f'{axes()}'
+            f'<path d="M70.0,{rim_y:.1f} L520.0,{rim_y:.1f}" stroke="#4E6470" stroke-width="1.2" stroke-dasharray="5 4"/>'
+            f'<path d="{line}" stroke="{COL["L3"]}" stroke-width="2.8" fill="none" stroke-linejoin="round"/>'
+            f'<path d="M{qx:.1f},40 L{qx:.1f},262" stroke="{COL["L4"]}" stroke-width="1" stroke-dasharray="3 4"/>'
+            f'<text x="86" y="66" fill="#E8E3D4" font-size="12">outside the disk: |Gamma_b| &gt; 1</text>'
+            f'<text x="86" y="{rim_y+18:.1f}" fill="#4E6470" font-size="12">|Gamma_b| = 1, the rim</text>'
+            f'<text x="{qx-10:.1f}" y="52" fill="{COL["L4"]}" font-size="12" text-anchor="end">lambda = 1/4</text>'
+            + ''.join(f'<text x="{70+450*(t+1)/1.5:.1f}" y="278" fill="#4E6470" font-size="11" text-anchor="middle">{lab}</text>'
+                      for t,lab in ((-1,'-1'),(0,'0'),(0.25,'1/4'),(0.5,'1/2'))) +
+            f'<text x="300" y="306" fill="#8FA3AC" font-size="12">lambda = nu(1-nu) of an idempotent block</text>'
+            f'</svg></figure>')
 
 def card(cid, a, b, grade, hero, eq, mathc, cap, say, carry, check, arrive, closed, why, witness, ref, links, fig, ext):
     chips = ''.join(f'<a class="chip" href="#{t}" title="{html.escape(heroes[t])}"><i>{rel}</i>'
@@ -173,6 +198,21 @@ NEW = [
       ref='Operator-First Atlas v5 &middot; MTOD eq. (4) / WPMK Thm 8 &middot; FAILURES A1 &middot; audit: results/nonnormal_speed_limit.md, results/scripts/nonnormal_bound.py, nn_sharp.py',
       links=[('B23','contrasts'),('B208','contrasts'),('B91','pairs with')],
       fig=fig_break(), ext='B23&rsquo;s statement for the geometric tensor, carried to the offset, with the sharp constant and the extremal witness.'),
+ dict(cid='B211', a='L3', b='L4',
+      hero='Off the orthogonal locus the census has no quarter bound, and an eigenvalue is not a level.',
+      eq='&lambda; = &nu;(1&minus;&nu;): every &lambda; &isin; &#8450; is attained',
+      mathc='C(A) = [[A,I],[A&minus;A&sup2;,I&minus;A]] &middot; &Gamma;<sub>b</sub> = &radic;(1&minus;4&lambda;) &isin; [0,&infin;), not [0,1]',
+      cap='the census survives as an algebraic-multiplicity identity and nothing more',
+      say='With an idempotent cut, Y<sub>A</sub> = A &minus; A&sup2; = &nu;(1&minus;&nu;) and the eigenvalues of Y<sub>A</sub> are the image of those of A, with algebraic multiplicity; no positivity is used. But the image of &#8450; under &nu; &#8614; &nu;(1&minus;&nu;) is all of &#8450;, so there is no quarter bound to inherit: the boundary coordinate &radic;(1&minus;4&lambda;) leaves the disk, and past &lambda; = &frac14; it is imaginary. Orthogonality is what restores &lambda; &isin; [0,&frac14;] and |&Gamma;<sub>b</sub>| &le; 1. What survives opening is the algebraic-multiplicity statement, which is weaker than it sounds: a defective block can carry two counted levels and one eigenvector.',
+      carry='An idempotent cut C with block A, and no positivity.',
+      check='The (A,A) block of C&sup2; = C gives Y<sub>A</sub> = BE = A &minus; A&sup2;; the image of a triangle under the quadratic is again triangular.',
+      arrive='Every &lambda; &isin; &#8450; attained, &Gamma;<sub>b</sub> out of the disk, and the count an algebraic-multiplicity statement.',
+      closed='Sharp as stated: every &lambda; is attained by the dilation C(A) for arbitrary A, so no further restriction exists. On the orthogonal locus &lambda; &isin; [0,&frac14;] and the wall chart of B124 applies.',
+      why='Schur-triangularise A: spec(A &minus; A&sup2;) = {&nu;(1&minus;&nu;)} with algebraic multiplicity. The dilation C(A) = [[A,I],[A&minus;A&sup2;,I&minus;A]] is idempotent with Y<sub>A</sub> = A&minus;A&sup2; for every A, so the achievable set is the whole image of &#8450;, namely &#8450;. And &Gamma;<sub>b</sub> = &radic;(1&minus;4&lambda;) is real only for &lambda; &le; &frac14;.',
+      witness='&nu; = 2 gives C = [[2,1],[&minus;2,&minus;1]] &mdash; the corpus&rsquo;s oblique example &mdash; with Y<sub>A</sub> = &minus;2 and &Gamma;<sub>b</sub> = 3, outside the disk. &nu; = &#8531; gives Y<sub>A</sub> = [[2/9,&#8531;],[0,2/9]]: algebraic multiplicity 2, geometric 1. &nu; = &frac12; gives a scalar block. The dilation is idempotent to 3e-14 on random A through m = 4, and spec(A&minus;A&sup2;) = {&nu;(1&minus;&nu;)} to 1e-13.',
+      ref='Operator-First Atlas v5 &middot; Weight between and exit line v4, Thm 4.1 &middot; audit: results/scripts/nn_census.py, results/wall_exact.md',
+      links=[('B5','pairs with'),('B76','pairs with'),('B124','contrasts')],
+      fig=fig_census_range(), ext='The range statement behind Thm 4.1: the census survives opening, but only as a statement about algebraic multiplicity, and the boundary coordinate is not confined to the disk.'),
 ]
 
 for n in NEW:
@@ -191,9 +231,33 @@ i = s.index('<a href="#B207" class="toc-it">')
 j = s.index('</a>', i) + 4
 s = s[:j] + '\n' + toc + s[j:]
 
-s = s.replace('<span>207 bridges</span>', '<span>210 bridges</span>')
-s = s.replace('<span>207 cards</span>', '<span>210 cards</span>')
-s = s.replace('color:#79C089">149 theorem', 'color:#79C089">152 theorem')
+N_ALL = 207 + len(NEW)
+s = s.replace('<span>207 bridges</span>', f'<span>{N_ALL} bridges</span>')
+s = s.replace('<span>207 cards</span>', f'<span>{N_ALL} cards</span>')
+s = s.replace('color:#79C089">149 theorem', f'color:#79C089">{149+len(NEW)} theorem')
 s = s.replace('207 bridges\n', '210 bridges\n')
+
+# --- the embedded "closing plate" graph
+m = re.search(r'srcdoc="(.*?)"\s*></iframe>', s, re.S)
+inner = html.unescape(m.group(1))
+mm = re.search(r'(\w+)\s*=\s*(\{.*?\})\s*;\s*(?:const|var|let)\s+L\s*=', inner, re.S)
+d = json.loads(mm.group(2))
+base = len(d['nodes'])
+for k, n in enumerate(NEW):
+    d['nodes'].append({"n": base+1+k, "src": n['a'], "dst": n['b'], "grade": "T", "hero": html.unescape(n['hero'])})
+    d['have'].append(base+1+k)
+for k, n in enumerate(NEW):
+    for tgt, rel in n['links']:
+        d['links'].append({"a": base+1+k, "b": int(tgt[1:]), "v": rel})
+d['stats']['bridges'] = len(d['nodes'])
+d['stats']['internal'] = sum(1 for n in d['nodes'] if n['src']==n['dst'])
+d['stats']['crossing'] = sum(1 for n in d['nodes'] if n['src']!=n['dst'])
+d['stats']['links'] = len(d['links'])
+d['stats']['joins'] = len({(n['src'],n['dst']) for n in d['nodes']})
+d['stats']['grades']['T'] = sum(1 for n in d['nodes'] if n['grade']=='T')
+inner2 = inner[:mm.start(2)] + json.dumps(d) + inner[mm.end(2):]
+s = s[:m.start(1)] + html.escape(inner2, quote=True) + s[m.end(1):]
+print('graph patched:', d['stats'])
+
 open(DST, 'w', encoding='utf-8').write(s)
 print('written', DST, len(s), 'bytes')
