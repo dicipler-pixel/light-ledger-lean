@@ -127,12 +127,17 @@ and taking it orthogonal at the same norm gives `R = 0`. Nothing in the four dat
 | π | 0.49 | 4e-16 | 0.25 | 0.25 | 0.000 | 0.000000 |
 | 3π/2 | 0.49 | 4e-16 | 0.25 | 0.25 | −2.800 | **1.000000** |
 
-`R = sin²φ` to `2.2e-16`; all four data constant to `1.1e-16`; `R` covers `[0,1]`. At `φ = π/2,
-3π/2` — that is, at `H = ±ωσ_x`, the paper's own Hamiltonian — `R = 1` with `τ̇ = ±2.8`. **The
-paper's pair is the aligned phase of this circle.** "Opposite directions" is exactly the two signs of
-the alignment with `T`; every other phase on the circle has the same census, offset, cross weight and
-coupling and does not saturate. At `φ = 0` the offset is stationary to first order (`R = 0`) while
-the state moves at the same `g`.
+`R = sin²φ` to `2.2e-16`; all four data constant to `1.1e-16`; `R` covers `[0,1]`. The two aligned
+phases are `φ = π/2, 3π/2`, that is `H = ±ωσ_x`: at the first of them the state `ρ₊` has `R = 1` and
+`τ̇ = +2.8`, at the second the same state has `R = 1` and `τ̇ = −2.8`. Those are the paper's two
+directions, obtained here by flipping the sign of `H` instead of the sign of the state, which is the
+same flow backwards. **Every other phase has the same census, offset, cross weight and coupling and
+does not saturate**; at `φ = 0` the offset is stationary to first order (`R = 0`) while the state
+moves at the same `g`.
+
+So the sentence is exact in what it asserts — the pair does saturate, in opposite directions, with
+equal data — and wrong only in what it invites: that circle of Hamiltonians is invisible to the four
+data, and off the aligned phase the ratio falls wherever you like.
 
 **`n = 4`, `|A| = 2`.** A pair with `A_C = ½·I₂`, `S = 8`, `g = 8` for both, all four data equal to
 machine zero, and `R = 1` versus `R = 0`:

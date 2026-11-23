@@ -15,8 +15,8 @@ bound in opposite directions."
 independently (`τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16` at three times, `ω = 0.7`). But
 the hunt for the converse was run and the universal reading died on its own kill line: at
 `|h| = ω` fixed and only the phase of `H`'s off-diagonal block moving, the four data stay constant to
-`1e-16` while `R = τ̇²/(4gS) = sin²φ` runs over `[0,1]`, and the paper's `H = ±ωσ_x` is the aligned
-phase where `R = 1`. In `n = 4`, `|A| = 2` there is an explicit pair with all four data equal to
+`1e-16` while `R = τ̇²/(4gS) = sin²φ` runs over `[0,1]`, and the paper's `H = ±ωσ_x` are the two aligned
+phases, where `R = 1` with `τ̇` of opposite sign. In `n = 4`, `|A| = 2` there is an explicit pair with all four data equal to
 machine zero and `R = 1` against `R = 0`. The reason is one line of Hilbert-space geometry:
 `R = cos²∠(Ċ, [C,[C,F]])`, so it is a function of the *direction* of the velocity, and `g` fixes only
 its length.
