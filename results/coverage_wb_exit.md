@@ -20,12 +20,16 @@ available.
 | Thm 4.1 | biorthogonal idempotent survives opening: `Y_A = C_A − C_A²` | **checked, and the range of `λ` now exact** | the block identity with `C² = C`, no Hermiticity. For every complex `A` the dilation `C(A) = [[A,I],[A−A²,I−A]]` is idempotent with `Y_A = A−A²`, so **every** `λ ∈ ℂ` is attained (any multiset, any multiplicities); the 2×2 family `C_ν = [[ν,1],[ν(1−ν),1−ν]]` gives the corpus's `[[2,1],[−2,−1]]` at `ν = 2` with `Y_A = −2`. `Γ_b = √(1−4λ)` therefore ranges over `[0,∞)` and beyond, not over `[0,1]`; orthogonality restores `λ ∈ [0,¼]`. The census survives only as an algebraic-multiplicity identity: `ν = ⅓` gives `Y_A = [[2/9,⅓],[0,2/9]]`, algebraic 2 and geometric 1, while `ν = ½` collapses to a scalar block. Reproduce with [`scripts/nn_census.py`](scripts/nn_census.py) |
 | Prop 4.2 | `K(k) = 1 + u²/E²`, `⟨K⟩ = 2 ⟺ E(0)E(π) = u²` | **checked + Lean** | `exit_closed_form`, `exit_line_alt_form`, and the 4000-point band average to machine zero |
 | Lemma 5.1 | `E_0, E_π` substitution | **checked** | the algebra behind `exit_line_alt_form` |
+| Thm 5.2 | `[P,T]=0` for `T = ½{X+½,H}`, and `[C_R,T_R]=0` entrywise | **holds off normality** | the symbol commutator is `(i/2)[P,h'] − i h P'`, which cancels identically given `h² = E²I`, scalar `E` and `{A′,A} = 0`; verified to `5e-9` (`scripts/nn_ladder_symbolic.py`). `H^T = H` is unused. A finite open chain is *not* a check — its commutator carries a boundary term |
 | Thm 5.4 | the exit ladder: one phase, one crossing | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`; spacing max `2.42e-8` exceeds the printed bound — `edits/04` |
 
 ## What the sweep adds
 
 Three things the earlier passes had not produced:
 
+0. **Sections 5–6 do not use the failed step.** No `4gS`, no `S =`, no `τ̇` appears in them; the exit
+   ladder is independent of the identity that breaks in A1 (`nonnormal_speed_limit.md`, "What this
+   does not touch").
 1. **Thm 3.2's hidden dependency.** Its proof is only valid because `‖B‖ ≤ ½` for a positive
    contraction, which is the quarter bound of Thm 3.1 at operator-norm level. Stated without that,
    `‖BB* − B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ` would need `‖B‖+‖B̃‖ ≤ 1` and would look like an error.

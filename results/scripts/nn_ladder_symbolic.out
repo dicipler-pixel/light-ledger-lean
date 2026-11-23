@@ -1,0 +1,45 @@
+A^2-I: zero 2x2 matrix
+P^2-P for complex nonnormal A: zero 2x2 matrix
+[P,h]: zero 2x2 matrix
+{dP,h} (the entire symbol step): zero 2x2 matrix
+nonnormal witness A0^2-I: zero 2x2 matrix
+nonnormal witness P0^2-P0: zero 2x2 matrix
+nonnormal witness P0 = Matrix([[1/2 - I/6, -1], [-5/18, 1/2 + I/6]])
+P0-P0^dagger = Matrix([[-I/3, -13/18], [13/18, I/3]])
+PT-SSH h^2-E(k)^2 I: zero 2x2 matrix
+PT-SSH real-space transpose: h(k)^T=h(-k): zero 2x2 matrix
+PT-SSH h(k)-h(k)^dagger = Matrix([[2*I*u, 0], [0, -2*I*u]])
+PT-SSH h(k)^T-h(k) (not required to vanish off k=0,pi) = Matrix([[0, w*exp(I*k) - w*exp(-I*k)], [-w*exp(I*k) + w*exp(-I*k), 0]])
+Lemma 5.1 sum of squares: 0
+Lemma 5.1 product: 0
+Lemma 5.1 W^2-vprime^2: 0
+Lemma 5.1 band substitution: 0
+complementary modulus: 0
+hidden h_H is self-adjoint: zero 2x2 matrix
+hidden h_H^2-E^2I: zero 2x2 matrix
+Fourier sign witness: 0
+dvprime/du formula: 0
+|tanh((x+i theta)/2)|^2-1 formula: 0
+ladder circular-arc equation: 0
+arc apex tan(theta/2): 0
+s^2(1+kprime)-1 = F/(W den^2): 0
+F(D)F(-D) exact factorization: 0
+F=0 on the exit line: 0
+w^2 root equation: 0
+den=(u^2+r^2+D)/2: 0
+on line s^2=W/(W+r): 0
+dimer h^2-(w^2-u^2)I: zero 2x2 matrix
+dimer P^2-P: zero 2x2 matrix
+dimer log-odds ratio: 0
+dimer Cayley Gamma=i u/E: 0
+dimer z*conjugate(z) under real E,u (formal residual): 1
+dimer |Gamma|^2-1 = (-2*u**2 + w**2)/(u**2 - w**2)
+dimer |Gamma|=1 iff numerator 2u^2-w^2 is zero: 0
+decoupled symbol is k-independent with h^2=(v^2-u^2)I: zero 2x2 matrix
+decoupled exit witness P^2-P: zero 2x2 matrix
+decoupled exit witness meanK-2: 0
+two whole cells remain idempotent: zero 4x4 matrix
+numeric nonnormal PT-SSH check: max|P^2-P| = 6.938893903907228e-18
+numeric nonnormal PT-SSH check: max|P-P^dagger| = 0.15201384372540877
+numeric nonnormal Petermann trace-minus-formula = 0
+ALL SYMBOLIC ASSERTIONS PASSED

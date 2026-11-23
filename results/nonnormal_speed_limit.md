@@ -83,6 +83,31 @@ attains the sharp constant.
 What is still open is only the optimality *among* non-sharp `C`-only relaxations — which matters if
 a paper wants a bound computable from the census alone, and not otherwise.
 
+## What this does *not* touch: §5–6
+
+Worth stating positively, because it was the thing most at risk. **Sections 5–6 of the paper do not
+use the failed step.** Searching their text returns no `4gS`, no `S =`, no `τ̇`; the only "speed
+limit" there is the status row of the closing table, which points at Thm 3.8 and its orthogonal
+hypothesis. So the exit ladder is independent of the identity that breaks in A1.
+
+And the one step of §5 that could have needed self-adjointness does not. Thm 5.2 claims
+`[P,T]=0` for `T = ½{X + ½, H}` and a biorthogonal band projector `P = ½(I − h/E)`. With
+`h² = E²I` and scalar `E` (the branch is `E² = −det h`, not `+det h`), `A := h/E` satisfies `A² = I`,
+so `{A′,A} = 0`, and the symbol of the commutator —
+
+$$[P,T]\;=\;\tfrac{i}{2}[P,h']-i\,h\,P',$$
+
+once the `∂_k` term is kept — cancels identically to zero. Checked numerically to `5×10⁻⁹`, with the
+wrong branch giving `‖A²−I‖ = 2.8`, so the identity is not vacuous. `H^T = H` is never used: this is
+"`P` is a spectral projector of a gapped symbol", not a Hermiticity effect.
+
+**One caution for anyone reproducing it:** a finite open chain is *not* a check. The finite-chain
+spectral projector is not the Bloch band projector, and the commutator there carries a boundary term
+(`≈0.6`, constant in `N`) that the infinite-chain statement does not have.
+
+What remains unproved in §5–6 is what the paper already labels `[V]` and `[C]`: the physical
+common-phase elliptic ladder, and a controlled finite-block/filter exit. Nothing new here.
+
 ## What this means for the papers
 
 * Thm 3.8 and WPMK's corollary are **right as stated for orthogonal projectors** and must not be
