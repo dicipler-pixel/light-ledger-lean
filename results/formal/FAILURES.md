@@ -156,6 +156,15 @@ the B126 positivity turned out short — `P * K⁻¹ = Pᴴ K⁻¹ P` from Hermi
 `[P,K] = 0`, then `K⁻¹ ⪰ 0` — and is now `b126_nonneg` in the package. The contour ledger for a
 diagonal `K` is the one still open.
 
+**D5. The audit's own reading of Prop 3.4 was wrong, and it made the paper look weaker than it
+is.** `coverage_wb_exit.md` recorded the boundary coordinate as `Γ_b = |1−2λ|` and claimed a global
+`2`-Lipschitz bound, concluding that the paper's `√`-Hölder form was slack on positive contractions.
+Both are false. The coordinate is `Γ_b = √(1−4λ)`; `λ ↦ √(1−4λ)` has unbounded derivative at
+`λ = ¼`, and `λ: 0 → ¼` gives `|ΔΓ| = 1` against `2|Δλ| = ½`, so no global `2`-Lipschitz bound
+exists and the paper's `√` is **necessary**. Corrected in the coverage row and in its item 2.
+*Retry note:* a "checked by hand" verdict must name the function it used. This one named the wrong
+function and still agreed with itself.
+
 **D4. `Matrix.PosDef` over `ℂ` needs `open scoped ComplexOrder` — and I got this wrong first.**
 The B126 spec was written with `(hK : K.PosDef)` on a complex matrix and failed with
 `failed to synthesize PartialOrder ℂ`. I recorded that as "`PosDef` does not exist over ℂ"; that is

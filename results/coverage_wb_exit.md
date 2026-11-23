@@ -11,13 +11,13 @@ available.
 | Thm 3.1 | `X_A ≥ 0`, `X_A ≤ ¼`, `X_A = C_A − C_A²` for Slater | **checked, Lean** | `boundary_posSemidef`, `boundary_le_quarter_C`, `thermalDefect_projector` |
 | Thm 3.2 | stability `‖X_A(C) − X_A(C̃)‖ ≤ δ`, counts shift by `δ` | **checked by hand** | needs `‖B‖ ≤ ½`, which is Thm 3.1's quarter bound at norm level; then `‖BB*−B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ` and Weyl |
 | Thm 3.3 | `X_A ≤ F_A ≤ X_A + ηI`, `η = ‖C−C²‖` | **checked by hand** | the block identity: `F_A = X_A + (C−C²)_AA` with `0 ⪯ (C−C²)_AA ⪯ ηI` |
-| Prop 3.4 | `\|Γ_b(λ) − Γ_b(λ̃)\| ≤ 2√\|λ−λ̃\|` | **checked by hand** | `Γ_b = \|1−2λ\|`, so `\|\|1−2λ\|−\|1−2λ̃\|\| ≤ 2\|λ−λ̃\|`; the `√` form follows and the second bound from `1/g` |
+| Prop 3.4 | `\|Γ_b(λ) − Γ_b(λ̃)\| ≤ 2√\|λ−λ̃\|`, and `(2/g)\|λ−λ̃\|` when both radii are at least `g` | **checked by hand — corrected 23 Nov** | `Γ_b = √(1−4λ)` on the attained `λ`. The `√` form is `\|√a−√b\| ≤ √\|a−b\|` with `a = 1−4λ`; the linear form is `\|√a−√b\| = \|a−b\|/(√a+√b) ≤ (2/g)\|λ−λ̃\|` when `√a, √b ≥ g`. **There is no global 2-Lipschitz bound** — `λ: 0 → ¼` gives `\|ΔΓ\| = 1` against `2\|Δλ\| = ½` — so the paper's `√` is necessary, not slack. An earlier version of this row said `Γ_b = \|1−2λ\|` and claimed 2-Lipschitz; both were wrong |
 | Prop 3.5 | `P_A = [[A, √(A−A²)],[√(A−A²), I−A]]` is a projector with `X_A = A−A²` | **checked by hand** | multiply out: `A²+(A−A²)=A`, `A√+√(I−A)=√`, `(A−A²)+(I−A)² = I−A`; the disconnected `A ⊕ (I−A)` gives the same block with `X_A = 0` |
 | Prop 3.6 | `Var(N_A) = Tr X_A`, `Cov(N_A,N_B) = −Tr X_A` | **checked by hand** | Wick: `Cov(n_i,n_j) = δ_ij C_ii − \|C_ij\|²`; summing over `A×A` gives `Tr(C_A−C_A²)`, over `A×B` gives `−‖C_AB‖²` |
 | Thm 3.7 | `4 Tr X_A ≤ I_G`, sharp; `I_G ≤ Tr X_A/(δ(1−δ))` with a margin | **improved** | true; on **pure** states `I_G ≥ 8 ln 2 · Tr X_A = 5.545 Tr X_A` — see `edits/06` |
 | Thm 3.8 | `τ̇² ≤ 4gS`, equality off-diagonal, `g = ‖PH(1−P)‖²` | **checked, Lean + proof** | `Fit.b126_nonneg` neighbours; the identity `‖T‖² = 2S` re-derived and numerically checked in the S2 seam report |
 | Prop 3.9 | the two preparations saturate with opposite signs | **checked exactly; converse settled** | `τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16`. With the Hamiltonian free the same four data give `R = sin²φ ∈ [0,1]`; with a *longitudinal* fixed `H = σ_x+σ_z`, `R = 44/93` against `4/31` at identical data; in `n = 4`, `176/651` against `16/217`. The data fix `R` only for a **transverse** two-level `H`, where `R = s_y²/((1−s_z²)(s_y²+s_z²))` and saturation is `ν = ½` or `⟨σ_x⟩ = 0`. Evidence: `saturation_hunt.md`, `scripts/sat_converse.py` |
-| Thm 4.1 | biorthogonal idempotent survives opening: `Y_A = C_A − C_A²` | **checked** | block identity with `C² = C`; positivity fails, as the paper says |
+| Thm 4.1 | biorthogonal idempotent survives opening: `Y_A = C_A − C_A²` | **checked, and the range of `λ` now exact** | the block identity with `C² = C`, no Hermiticity. For every complex `A` the dilation `C(A) = [[A,I],[A−A²,I−A]]` is idempotent with `Y_A = A−A²`, so **every** `λ ∈ ℂ` is attained (any multiset, any multiplicities); the 2×2 family `C_ν = [[ν,1],[ν(1−ν),1−ν]]` gives the corpus's `[[2,1],[−2,−1]]` at `ν = 2` with `Y_A = −2`. `Γ_b = √(1−4λ)` therefore ranges over `[0,∞)` and beyond, not over `[0,1]`; orthogonality restores `λ ∈ [0,¼]`. The census survives only as an algebraic-multiplicity identity: `ν = ⅓` gives `Y_A = [[2/9,⅓],[0,2/9]]`, algebraic 2 and geometric 1, while `ν = ½` collapses to a scalar block. Reproduce with [`scripts/nn_census.py`](scripts/nn_census.py) |
 | Prop 4.2 | `K(k) = 1 + u²/E²`, `⟨K⟩ = 2 ⟺ E(0)E(π) = u²` | **checked + Lean** | `exit_closed_form`, `exit_line_alt_form`, and the 4000-point band average to machine zero |
 | Lemma 5.1 | `E_0, E_π` substitution | **checked** | the algebra behind `exit_line_alt_form` |
 | Thm 5.4 | the exit ladder: one phase, one crossing | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`; spacing max `2.42e-8` exceeds the printed bound — `edits/04` |
@@ -31,9 +31,12 @@ Three things the earlier passes had not produced:
    `‖BB* − B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ` would need `‖B‖+‖B̃‖ ≤ 1` and would look like an error.
    It is not — but the paper should say where `½` comes from, because that is the step a referee
    will query.
-2. **Prop 3.4 is stronger than printed in one direction.** The `√`-Hölder bound is the generic
-   one; on a positive contraction the coordinate is in fact `2`-Lipschitz, so the `√` is only
-   needed for the non-normal matrices the proposition goes on to discuss.
+2. **Prop 3.4's `√` is necessary — and this audit had it wrong.** An earlier version of this row
+   claimed that on a positive contraction the coordinate is `2`-Lipschitz and that the paper's `√`
+   was only needed off the normal locus. Both claims are false: `λ ↦ √(1−4λ)` has unbounded
+   derivative at `λ = ¼`, and `λ: 0 → ¼` gives `|ΔΓ| = 1` against `2|Δλ| = ½`. The paper's
+   `√`-Hölder form is the sharp global statement and the linear form needs the margin `g`, exactly as
+   printed. Withdrawn, and the row above corrected.
 3. **Prop 3.9 admits a characterisation it does not state.** For a fixed two-level
    `H = v·σ` the ratio is `R = (v_x s_y − v_y s_x)²/(g(1−s_z²))`; for transverse `v` this reduces to
    `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or
