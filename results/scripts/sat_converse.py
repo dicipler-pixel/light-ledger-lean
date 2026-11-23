@@ -22,6 +22,9 @@ Five things are checked here.
      R = 1 versus R = 0.
   5  The structural identity R = <dC/dt, T>^2 / (||dC/dt||^2 ||T||^2) on random instances:
      R is the squared cosine of the angle between the velocity and T.
+  6  Fixed Hamiltonian with a longitudinal component: the four data stop determining R, exactly.
+     H = sigma_x + sigma_z, two surd Bloch vectors, R = 44/93 against 4/31, and the same in n = 4
+     (176/651 against 16/217). The general fixed-H formula R = (v_x s_y - v_y s_x)^2/(g(1-s_z^2)).
 
 Run:  python3 results/scripts/sat_converse.py
 Requires numpy and scipy only.  Writes nothing; prints the tables quoted in the report.
@@ -153,7 +156,7 @@ print('  phi = pi/2 and 3pi/2 are H = +-omega sigma_x, i.e. the paper pair: R = 
 print('  dtau/dt = +2.8 and -2.8: "opposite directions" is the sign of the alignment.')
 
 # ---------------------------------------------------------------- 3
-hdr('3. Hamiltonian fixed at omega sigma_x: the data DO determine R')
+hdr('3. Fixed H transverse to the measurement axis (omega sigma_x): the data DO determine R')
 print('  closed form (derived in the report): R = s_y^2 / ((1-s_z^2)(s_y^2+s_z^2)),')
 print('     1 - R = s_x^2 s_z^2 / ((1-s_z^2)(s_y^2+s_z^2)),  so R = 1 iff <sigma_x> = 0 or nu = 1/2.')
 
@@ -271,3 +274,66 @@ print(f'  max relative | ||dC/dt||^2 - 2g |              = {err["dC2"]:.2e}')
 print(f'  max relative | R - <dC/dt,T>^2/(||dC/dt||^2||T||^2) | = {err["cos2"]:.2e}')
 print('  So R is exactly the squared cosine of the angle between the velocity and T;')
 print('  the four data fix C and ||dC/dt|| but not its direction, hence not R.')
+
+
+# ---------------------------------------------------------------- 6
+hdr('6. Fixed H with a longitudinal component: the data stop determining R')
+sx2, sz2 = sx, sz
+Em = np.array([[1], [0]], dtype=complex)
+
+
+def rank1(r):
+    return 0.5 * (np.eye(2) + r[0] * sx + r[1] * sy + r[2] * sz)
+
+
+Hlon = sx + sz            # v = (1, 0, 1)
+r1 = np.array([-0.25, np.sqrt(11) / 4, 0.5])
+r2 = np.array([-0.75, np.sqrt(3) / 4, 0.5])
+print('  H = sigma_x + sigma_z fixed, region = e_1, rank-one states')
+print(f'  {"state":>7}{"|s|":>8}{"nu":>7}{"tau":>12}{"Tr X_A":>9}{"g":>10}{"dtau/dt":>13}{"R":>18}')
+for nm, r in (('s1', r1), ('s2', r2)):
+    d = data(rank1(r), Em, Hlon)
+    print(f'  {nm:>7}{np.linalg.norm(r):8.3f}{d["AC"][0,0].real:7.3f}{d["tau"]:12.6f}'
+          f'{d["trX"]:9.4f}{d["g"]:10.6f}{d["dtau"]:13.6f}{d["R"]:18.15f}')
+d1, d2 = data(rank1(r1), Em, Hlon), data(rank1(r2), Em, Hlon)
+print(f'  data differences: |dnu|={abs(d1["AC"][0,0].real-d2["AC"][0,0].real):.1e}'
+      f'  |dtau|={abs(d1["tau"]-d2["tau"]):.1e}  |dTrX|={abs(d1["trX"]-d2["trX"]):.1e}'
+      f'  |dg|={abs(d1["g"]-d2["g"]):.1e}')
+print(f'  R1 = {d1["R"]:.15f}  vs 44/93 = {44/93:.15f}   R2 = {d2["R"]:.15f}  vs 4/31 = {4/31:.15f}')
+print(f'  |R1 - R2| = {abs(d1["R"]-d2["R"]):.12f}')
+
+print('\n  general fixed-H formula R = (v_x s_y - v_y s_x)^2/(g(1-s_z^2)), g = |v|^2-(v.s)^2:')
+rng2 = np.random.default_rng(21)
+worst, cnt = 0.0, 0
+for _ in range(2000):
+    r = rng2.normal(size=3)
+    r /= np.linalg.norm(r)
+    v = rng2.normal(size=3)
+    if abs(r[2]) > 0.999:
+        continue
+    d = data(rank1(r), Em, v[0] * sx + v[1] * sy + v[2] * sz)
+    if d['g'] < 1e-9:
+        continue
+    pred = (v[0] * r[1] - v[1] * r[0]) ** 2 / (d['g'] * (1 - r[2] ** 2))
+    worst = max(worst, abs(d['R'] - pred))
+    cnt += 1
+print(f'  {cnt} random (s, v): max |R_matrix - closed form| = {worst:.1e}')
+
+print('\n  the same at fixed H in n = 4: P_j = P(s_j) + P_+,  H = (sigma_x+sigma_z) + 0_2')
+Pp = 0.5 * (np.eye(2) + sy)
+E4 = np.zeros((4, 2), dtype=complex)
+E4[0, 0] = 1.0
+E4[2, 1] = 1.0
+H4 = np.zeros((4, 4), dtype=complex)
+H4[:2, :2] = Hlon
+for nm, r in (('s1', r1), ('s2', r2)):
+    C4 = np.zeros((4, 4), dtype=complex)
+    C4[:2, :2] = rank1(r)
+    C4[2:, 2:] = Pp
+    d = data(C4, E4, H4)
+    print(f'  {nm}: spec A_C = {np.round(np.linalg.eigvalsh(d["AC"]), 12)}  spec X_A = '
+          f'{np.round(d["specXA"].real, 12)}  tau = {d["tau"]:.9f}  Tr X_A = {d["trX"]:.9f}'
+          f'  g = {d["g"]:.9f}  S = {d["S"]:.9f}  R = {d["R"]:.12f}')
+print(f'  176/651 = {176/651:.12f}    16/217 = {16/217:.12f}')
+print('  So the four data determine R only for a transverse two-level Hamiltonian; that is the')
+print('  whole of the case in which Proposition 3.9 is a consequence rather than an example.')

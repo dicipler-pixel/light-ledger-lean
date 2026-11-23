@@ -229,8 +229,12 @@ sentence in *The Weight Between and the Exit Line*.
   four data equal to machine zero and `R = 1` against `R = 0`. At **fixed** `H` the two-level data *do*
   determine `R`, by `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½`
   or `⟨σ_x⟩ = 0`. The abstract's clause should name the Hamiltonian rather than the data
-  ([`edits/05`](edits/05_saturation_parenthetical.md)), and the characterisation is worth printing.
-  WPMK's own exact gap formula is the `2×2` case of the same identity.
+  ([`edits/05`](edits/05_saturation_parenthetical.md), reworded twice as the counterexamples came in),
+  and the characterisation is worth printing.
+  WPMK's own exact gap formula is the `2×2` case of the same identity. The data fix the ratio in
+  exactly one setting — two levels, fixed *transverse* Hamiltonian; a longitudinal component
+  (`H = σ_x+σ_z`, `R = 44/93` against `4/31`), a free Hamiltonian (`R = sin²φ ∈ [0,1]`) and `n = 4`
+  (`176/651` against `16/217`) all break it, each exactly.
 * **C2 is a resolution floor, not a protocol dispute** ([`retry/C2_filter_digits.md`](retry/C2_filter_digits.md)).
   The frozen estimator is in the shipped package; rerun unchanged it does not reproduce its own JSON at
   filter `1e-12`, and a `1e-14` perturbation moves that exit by `7×10⁻⁵`. At `1e-9` everything agrees to

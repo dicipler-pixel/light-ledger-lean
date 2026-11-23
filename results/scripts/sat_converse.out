@@ -1,4 +1,4 @@
-/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/repo/results/scripts/sat_converse.py:66: RuntimeWarning: invalid value encountered in scalar divide
+/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/repo/results/scripts/sat_converse.py:69: RuntimeWarning: invalid value encountered in scalar divide
   Rcs=float(np.real(np.trace(dC @ T))) ** 2 /
 
 ====================================================================================
@@ -45,7 +45,7 @@
   dtau/dt = +2.8 and -2.8: "opposite directions" is the sign of the alignment.
 
 ====================================================================================
-3. Hamiltonian fixed at omega sigma_x: the data DO determine R
+3. Fixed H transverse to the measurement axis (omega sigma_x): the data DO determine R
 ====================================================================================
   closed form (derived in the report): R = s_y^2 / ((1-s_z^2)(s_y^2+s_z^2)),
      1 - R = s_x^2 s_z^2 / ((1-s_z^2)(s_y^2+s_z^2)),  so R = 1 iff <sigma_x> = 0 or nu = 1/2.
@@ -84,3 +84,24 @@
   max relative | R - <dC/dt,T>^2/(||dC/dt||^2||T||^2) | = 7.76e-13
   So R is exactly the squared cosine of the angle between the velocity and T;
   the four data fix C and ||dC/dt|| but not its direction, hence not R.
+
+====================================================================================
+6. Fixed H with a longitudinal component: the data stop determining R
+====================================================================================
+  H = sigma_x + sigma_z fixed, region = e_1, rank-one states
+    state     |s|     nu         tau   Tr X_A         g      dtau/dt                 R
+       s1   1.000  0.750   -1.098612   0.1875  1.937500    -4.422166 0.473118279569892
+       s2   1.000  0.750   -1.098612   0.1875  1.937500    -2.309401 0.129032258064516
+  data differences: |dnu|=0.0e+00  |dtau|=0.0e+00  |dTrX|=0.0e+00  |dg|=0.0e+00
+  R1 = 0.473118279569892  vs 44/93 = 0.473118279569892   R2 = 0.129032258064516  vs 4/31 = 0.129032258064516
+  |R1 - R2| = 0.344086021505
+
+  general fixed-H formula R = (v_x s_y - v_y s_x)^2/(g(1-s_z^2)), g = |v|^2-(v.s)^2:
+  2000 random (s, v): max |R_matrix - closed form| = 4.2e-14
+
+  the same at fixed H in n = 4: P_j = P(s_j) + P_+,  H = (sigma_x+sigma_z) + 0_2
+  s1: spec A_C = [0.5  0.75]  spec X_A = [0.1875 0.25  ]  tau = -1.098612289  Tr X_A = 0.437500000  g = 1.937500000  S = 9.333333333  R = 0.270353302611
+  s2: spec A_C = [0.5  0.75]  spec X_A = [0.1875 0.25  ]  tau = -1.098612289  Tr X_A = 0.437500000  g = 1.937500000  S = 9.333333333  R = 0.073732718894
+  176/651 = 0.270353302611    16/217 = 0.073732718894
+  So the four data determine R only for a transverse two-level Hamiltonian; that is the
+  whole of the case in which Proposition 3.9 is a consequence rather than an example.

@@ -157,45 +157,75 @@ machine zero, and `R = 1` versus `R = 0`:
 `|ΔR| = 1` against a kill line of `1e-6`; and `|cos∠(Ċ,T)| = 1.000000000000000` for `H₁`, which is
 the equality case of Thm 3.8 to fifteen digits.
 
-### The reading under which `(C)` survives, and why that matters
+### The one setting in which `(C)` survives — and how narrow it is
 
-Hold the Hamiltonian fixed and let only the state vary. In the qubit with `H = ωσ_x` and Bloch
-vector `s` (region = `z` mode, so `ν = (1+s_z)/2` and `g = ω²(s_y²+s_z²)`):
+Hold the Hamiltonian fixed and let only the state vary. In the qubit with a **transverse** Hamiltonian
+`H = qσ_x` (no component along the measurement axis) and Bloch vector `s`, the region being the `z`
+mode so that `ν = (1+s_z)/2`:
 
-$$R=\frac{s_y^2}{(1-s_z^2)(s_y^2+s_z^2)},
+$$R=\frac{g-q^2s_z^2}{g(1-s_z^2)}=\frac{s_y^2}{(1-s_z^2)(s_y^2+s_z^2)},
 \qquad
 1-R=\frac{s_x^2\,s_z^2}{(1-s_z^2)(s_y^2+s_z^2)},$$
 
-so the data determine `R` — the free sign of `s_y` is the only ambiguity and it cancels — and
+so the data do determine `R` — the free sign of `s_y` is the only ambiguity and it cancels — and
 
 $$R = 1 \iff \langle\sigma_x\rangle = 0 \ \text{ or }\ \nu = \tfrac12 .$$
 
-Checked over 160,801 points of the Bloch sphere: closed form to `9.6e-14`, and `R` constant on every
-fibre of the data map (201 fibres, spread `0.0`). So at fixed `H` the sentence is not merely an
-example: the data do force it there, and the exhibit sits at `ν = ½`, one of the two saturating loci
-(the other is maximal coupling, `⟨σ_x⟩ = 0`).
+Checked over 160,801 points of the Bloch sphere: closed form to `9.6e-14`, `R` constant on every fibre
+of the data map (201 fibres, spread `0.0`). So in the paper's own setting — two-level, fixed transverse
+Hamiltonian — the sentence is not merely an example: the data force it, and the exhibit sits at
+`ν = ½`, one of the two saturating loci (the other is maximal coupling, `⟨σ_x⟩ = 0`).
 
-That is the sharpest form of the finding. Saturation is not a property of the four data at all; it is
-the alignment condition `Ċ ∝ [C,[C,F]]`. In the two-level model at fixed `H` that condition reduces
-to `ν = ½` or maximal coupling. The exhibit is the point where the data and the geometry are both
-symmetric, which is why it looks canonical.
+**It does not survive a component along the measurement axis**, and the failure is again exact. With
+`H = σ_x + σ_z` fixed, the two Bloch vectors
+
+$$s_1=\left(-\tfrac14,\ \tfrac{\sqrt{11}}{4},\ \tfrac12\right),
+\qquad
+s_2=\left(-\tfrac34,\ \tfrac{\sqrt3}{4},\ \tfrac12\right)$$
+
+have identical four data — `ν = ¾`, `τ = −log 3`, `Tr X_A = 3/16`, `g = 31/16`, to the last digit —
+and
+
+$$R_1=\tfrac{44}{93}=0.473118\ldots,\qquad R_2=\tfrac{4}{31}=0.129032\ldots,
+\qquad |\dot\tau| = \tfrac{4\sqrt{11}}{3},\ \tfrac{4\sqrt3}{3}.$$
+
+That is a proof, not a collision: both states are rational/surd points and every entry is closed-form.
+The mechanism is one equation short. For a general fixed `H = v·σ` the ratio is
+
+$$R=\frac{(v_xs_y-v_ys_x)^2}{g\,(1-s_z^2)},\qquad g=|v|^2-(v\cdot s)^2,$$
+
+and the datum `g` does not fix the combination the numerator sees once `v` has a `z` component.
+Verified against the matrix definition to `4e-14` on 2,000 random `(s,v)`.
+
+The same failure at fixed `H` in `n = 4`: extend each state by a frozen `P₊` block and take
+`H̄ = (σ_x+σ_z) ⊕ 0₂`. Then `C̄ = diag(¾, ½)`, `spec X̄_A = {3/16, 1/4}`, `τ̄ = −log 3`,
+`Tr X̄_A = 7/16`, `ḡ = 31/16` for both states, and
+
+$$\bar R_1=\tfrac{176}{651}=0.270353\ldots,\qquad \bar R_2=\tfrac{16}{217}=0.073733\ldots$$
+
+So the data determine the saturation ratio in exactly one setting: two levels, fixed Hamiltonian,
+transverse to the measurement axis. Everywhere else — Hamiltonian free, Hamiltonian longitudinal,
+or `n ≥ 4` — they do not. Saturation is the alignment condition `Ċ ∝ [C,[C,F]]` throughout; only in
+the transverse two-level case is that condition a function of the four data.
 
 ### Verdict
 
 * As printed, Prop 3.9 and the abstract sentence are **true**: that pair does saturate, in opposite
   directions, at equal data. Nothing to withdraw, nothing false found.
-* The universal reading — *the four data force saturation* — is **false**, by a margin of `1.0` at
-  data agreement of `1e-16`, and false already in the smallest model the paper uses.
-* So the scope clause belongs, worded to name the Hamiltonian rather than the data:
-  *"…in opposite directions (the Hamiltonian is part of the preparation: with it free, the same four
-  data give saturation ratios from 0 to 1)."* One clause, testable, pre-empts the referee.
-* Prop 3.9 **gains a characterisation it does not have**: in the two-level model at fixed `H`,
-  `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or
-  `⟨σ_x⟩ = 0`. That is a theorem worth printing and it costs three lines (`edits/05`).
+* The universal reading — *the four data force saturation* — is **false**: by a margin of `1.0` at
+  data agreement of `1e-16` with the Hamiltonian free, by `0.344` at data agreement of `0` with the
+  Hamiltonian fixed but longitudinal, and by `0.197` at fixed `H` in `n = 4`.
+* The scope clause therefore belongs, and it has to say what saturation actually is rather than which
+  ingredient is missing: *"…in opposite directions (saturation is the alignment condition
+  `Ċ ∝ [C,[C,F]]`; the four data fix it only in the transverse two-level case)."*
+* Prop 3.9 **gains a characterisation it does not have**: with a transverse fixed `H`, `R =
+  s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or `⟨σ_x⟩ = 0`; and the
+  general fixed-`H` formula above shows why that is as far as a two-level state can go. Three lines of
+  Bloch algebra, worth printing (`edits/05`).
 
-Still open: the same failure at *fixed* `H` for `n ≥ 4`. The parameter count says it must happen
-(8 real dimensions of rank-2 states in `n = 4` against 3 effective data), and an explicit pair is
-being constructed; it is not claimed here.
+Closed since the first draft of this section: the fixed-`H` failure at `n ≥ 4` and the longitudinal
+counterexample are both exact now (the second draft of this file claimed fixed `H` always forces `R`,
+which was true only for transverse `H` and is corrected here).
 
 Reproduce everything above with `python3 results/scripts/sat_converse.py` (numpy + scipy only); the
 run recorded here is [`scripts/sat_converse.out`](scripts/sat_converse.out).

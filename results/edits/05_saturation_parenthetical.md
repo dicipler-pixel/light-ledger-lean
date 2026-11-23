@@ -8,34 +8,41 @@ bound in opposite directions."
 **Replace with:**
 
 > Two preparations with the same census, offset, cross weight and coupling saturate this bound in
-> opposite directions. (The Hamiltonian is part of the preparation: with it free, the same four data
-> give saturation ratios from 0 to 1.)
+> opposite directions (the bound is saturated exactly when the velocity aligns with `[C,[C,F]]`, and
+> the four data fix that alignment only for a two-level system with a transverse Hamiltonian).
 
 **Why.** Proposition 3.9 is an existence statement and it is correct: the exhibit was re-verified
-independently (`τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16` at three times, `ω = 0.7`). But
-the hunt for the converse was run and the universal reading died on its own kill line: at
-`|h| = ω` fixed and only the phase of `H`'s off-diagonal block moving, the four data stay constant to
-`1e-16` while `R = τ̇²/(4gS) = sin²φ` runs over `[0,1]`, and the paper's `H = ±ωσ_x` are the two aligned
-phases, where `R = 1` with `τ̇` of opposite sign. In `n = 4`, `|A| = 2` there is an explicit pair with all four data equal to
-machine zero and `R = 1` against `R = 0`. The reason is one line of Hilbert-space geometry:
-`R = cos²∠(Ċ, [C,[C,F]])`, so it is a function of the *direction* of the velocity, and `g` fixes only
-its length.
+independently (`τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16` at three times, `ω = 0.7`). What
+the sentence invites, and does not say, is that the four data force the saturation. They do so in
+**exactly one setting**, and it happens to be the paper's:
 
-The earlier wording ("an example, not a consequence of the data") was too flat and has been replaced:
-at **fixed** Hamiltonian the two-level data *do* determine `R`, so "not a consequence of the data" is
-false as it stands. What is true, and what the referee will want, is that the data force nothing once
-the Hamiltonian is free.
+* **Transverse fixed Hamiltonian, two levels — the data do force it.** With `H = qσ_x` and Bloch
+  vector `s`, `R = s_y²/((1−s_z²)(s_y²+s_z²))` and `1−R = s_x²s_z²/((1−s_z²)(s_y²+s_z²))`, so `R = 1`
+  iff `⟨σ_x⟩ = 0` or `ν = ½`. Checked over 160,801 points of the Bloch sphere to `9.6e-14`, and `R`
+  constant on every fibre of the data map.
+* **Fixed Hamiltonian with a longitudinal component — it fails, exactly.** `H = σ_x + σ_z` with
+  `s₁ = (−¼, √11/4, ½)` and `s₂ = (−¾, √3/4, ½)` gives `ν = ¾`, `τ = −log 3`, `Tr X_A = 3/16`,
+  `g = 31/16` for both, and `R₁ = 44/93` against `R₂ = 4/31` — a gap of `0.344`, with no rounding
+  anywhere in the construction.
+* **Hamiltonian free — it fails by the whole range.** At fixed state and fixed `g`, the phase of the
+  off-diagonal block sweeps `R = sin²φ ∈ [0,1]`; the paper's `H = ±ωσ_x` are the two aligned phases.
+* **`n = 4` — it fails at fixed Hamiltonian too.** `R̄ = 176/651` against `16/217` at identical data.
 
-**Optional addition to Proposition 3.9** (a characterisation the paper does not currently state; it
-makes the exhibit inevitable rather than curated, and it is three lines of Bloch algebra). After
-"`τ±(t) = ∓2 artanh(sin 2ωt)`", add:
+So the earlier wording ("an example, not a consequence of the data") was wrong in one direction, and
+"the Hamiltonian is part of the preparation" was wrong in the other: the second is false at fixed
+longitudinal `H`, the first is false at transverse `H`. The clause above is the one that stayed true
+under every test.
 
-> For a two-level system read through `z` with `H = ωσ_x`, the ratio is exactly
-> `R = s_y²/((1−s_z²)(s_y²+s_z²))` in the Bloch vector `s`, so the bound is saturated precisely when
-> `ν = ½` or `⟨σ_x⟩ = 0`.
+**Optional addition to Proposition 3.9** — the characterisation, which the paper does not currently
+state and which makes the exhibit inevitable rather than curated. After "`τ±(t) = ∓2 artanh(sin 2ωt)`",
+add:
 
-Both statements were checked numerically over the whole Bloch sphere (closed form to `9.6e-14` over
-160,801 points; `R` constant on every fibre of the data map) and the structural identity was checked
-on 1,559 random instances to `2.3e-12`. Reproduce with `python3 results/scripts/sat_converse.py`;
-the run is `results/scripts/sat_converse.out`. The analysis is `results/saturation_hunt.md`,
-"The hunt, run".
+> For a two-level system read through `z` with a general fixed `H = v·σ` the ratio is
+> `R = (v_x s_y − v_y s_x)²/(g(1−s_z²))` with `g = |v|² − (v·s)²`; for transverse `v` this is
+> `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated precisely when `ν = ½` or
+> `⟨σ_x⟩ = 0`, and a longitudinal component is what lets two states with the same data disagree.
+
+Every number above is in `results/scripts/sat_converse.py` (numpy + scipy, self-contained); the
+analysis is `results/saturation_hunt.md`, "The hunt, run". The fixed-`H` counterexample and the
+general `H = v·σ` formula came out of this session's four-worker swarm and were re-derived
+independently before being used here.
