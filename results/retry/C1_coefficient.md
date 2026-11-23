@@ -1,18 +1,42 @@
 # C1 — numerical coefficient $A$
 
-**Status: OPEN. Size: M.**
+**Status: OPEN — but the estimator is now fixed and independently confirmed, and the quoted digit is
+shown to be asserted rather than computed. Size: M → S for the wording, L for the asymptote.**
 
 - **Exact claim / locator.** MTOD §1 reports $c=1$ coefficient $0.202692$ against
   $2/\pi^2=0.202642$, and $c=\tfrac12$ coefficient $0.103689$; the abstract/eq. (1) interprets the
   two-endpoint interval coefficient as $A=2c/\pi^2$. Digits beyond a justified asymptotic error bar
   are part of the numerical claim.
-- **Exact obstruction.** The audit's free-fermion count for block sizes up to 800 gives
-  $N/(\log\ell\,\log(1/\varepsilon))\approx0.23$–$0.26$, not $0.2026$. This is pre-asymptotic and
-  inconclusive, not a refutation. The script producing $0.202692$ is absent from the shipped package;
-  see [fit report §6](../fit_report.md).
-- **Smallest next step.** Locate the original script and parameters. Otherwise rerun the same count
-  at block sizes around $10^4$, publish the raw table, and extrapolate in $1/\log\ell$ with an error
-  estimate and stability checks in $\varepsilon$.
-- **Closed when.** A reproducible script and extrapolated uncertainty reproduce or correct the quoted
-  digits, with any paper corrections applied. A finite-size agreement without an asymptotic error
-  analysis does not also close [B4](B4_central_charge.md).
+
+- **What is now settled.**
+  * **The source digit is hard-coded.** The recovered `LADDER-CHECK-01` prints `measured 0.202692`
+    beside `2/pi^2` (line 15) and computes nothing. There is no generating finite-block protocol in
+    the package. So the printed digits were never a computation that could be reproduced.
+  * **The convention.** The window is inclusive, $\varepsilon\le\nu\le1-\varepsilon$, which is
+    exactly $\lvert\log\frac{1-\nu}{\nu}\rvert\le\Lambda_\varepsilon$ with
+    $\Lambda_\varepsilon=\log\frac{1-\varepsilon}{\varepsilon}$ — the exact $\Lambda$, not the
+    asymptotic $\log(1/\varepsilon)$.
+  * **A fixed estimator, computed to $L=24000$.** Half-filled critical chain, contiguous interval of
+    $L$ sites, occupations $\nu$ from the Toeplitz matrix; $N(\Lambda)$ counts the window; the slope
+    $dN/d\Lambda$ on a 641-point grid $\Lambda=5+k/32\le25$; then
+    $\hat A=N'(\Lambda)/\log L$ and a fit $\hat A=A_\infty+c_1/\log L+c_2/\log^2L$. The raw table is
+    reproducible: rebuilt from scratch here, it matches at $L=1600$ and $L=2400$ to every digit
+    (slope $1.467354$, $1.551489$; $N(5)=10$; $N(25)=38,40$).
+
+- **The answer: consistent, not reproduced — and the range is what should be quoted.** $\hat A$ drifts
+  $0.1980\to0.2003$ over $L=200\ldots24000$ without flattening, so the extrapolation is
+  model-dominated: degree 1 in $1/\log L$ gives $0.202990$, degree 2 gives $0.205784$, degree 1 over
+  $L\ge2400$ gives $0.202594$, degree 2 over $L\ge2400$ gives $0.203604$, degree 3 gives $0.1565$.
+  **Defensible range $0.2026$–$0.2058$**, inside which $0.202692$ sits at the low end. The quoted
+  digit is therefore *consistent* with a recomputation but **not reproduced to five or six digits**,
+  and the paper's agreement with $2/\pi^2$ to $5\times10^{-5}$ is not evidence that it was computed.
+
+- **Smallest next step.** Quote a range, not a digit, or state the estimator and fit form beside the
+  number. Anything tighter needs the asymptote below.
+
+- **Closed when.** A reproducible script and an extrapolated uncertainty reproduce or correct the
+  quoted digits, with any paper corrections applied. Neither the range above nor a finite-size
+  agreement closes [B4](B4_central_charge.md), which needs the continuum statement, not a fit.
+
+- **Reproduce.** `results/scripts/c1_estimator.py` (the estimator, dumped from the swarm's frozen
+  protocol); the full run with raw tables is `run_safe/c1_dense_table.csv` in the swarm record.
