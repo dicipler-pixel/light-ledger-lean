@@ -1,7 +1,10 @@
 # C2 — exit digits at filter $10^{-12}$: a resolution floor, not a protocol dispute
 
-**Status: DIAGNOSED. Size: S — the obstruction is identified and the fix is one change of quoted
-filter. Not closed until the paper quotes a number that can be reproduced.**
+**Status: DIAGNOSED — and this is not a defect in the work.** The disagreement between the printed
+digits and the shipped record is a resolution floor of the estimator, not a protocol bug and not an
+error in the paper. What follows is a precision choice: quote eight digits at filter `1e-9`, or three
+digits at `1e-12`. Nothing needs to change for the paper to be correct; it needs to change only if the
+digits are meant to be reproducible by someone else.
 
 - **Exact claim / locator.** MTOD `s09` prints, for massive $(t_1,m)=(0.5,0.4)$,
   $\gamma_{\rm exit}=0.122721579$, and for massless $(0.5,0)$, $0.474123961$ at endpoint filter
@@ -43,9 +46,10 @@ filter. Not closed until the paper quotes a number that can be reproduced.**
   $0.474341649095$, rerun $0.474341646851$). If the $10^{-12}$ value is wanted, print it to three
   digits and show the filter table, as the protocol document already asks.
 
-- **Closed when.** The paper either (a) adopts filter $10^{-9}$ or $10^{-10}$ and quotes at most
-  eight digits, or (b) quotes the $10^{-12}$ value to three digits and cites the filter-dependence
-  table. Either way this does not touch [B5](B5_census_exit.md): matching digits never established
+- **Closed when.** Optionally: the paper adopts filter $10^{-9}$ or $10^{-10}$ and quotes at most
+  eight digits, or quotes the $10^{-12}$ value to three digits and cites the filter-dependence
+  table. Not doing so is a defensible editorial choice; the number is simply not reproducible past
+  the fourth digit at that filter, by anyone. Either way this does not touch [B5](B5_census_exit.md): matching digits never established
   the continuum claim, and the protocol's own classification — "endpoint-filter sensitivity, not a
   new physical measurement" — is the honest reading.
 

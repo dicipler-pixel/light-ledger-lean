@@ -1,6 +1,18 @@
-# Edit 5 — the saturation sentence gets its scope
+# Edit 5 — OPTIONAL: the saturation sentence's scope
 
-**Where:** *The Weight Between and the Exit Line* v4, abstract, and Proposition 3.9.
+**This is not a repair.** The sentence is true as printed, and inside its own model — two levels,
+fixed transverse Hamiltonian — the four data even force the saturation, so the exhibit is canonical
+there rather than curated. Nothing below is a finding. What the clause buys is only that a reader
+cannot hear a universal claim; whether that is worth a parenthesis in an abstract is the author's
+call.
+
+It is worth recording that **my own first two drafts of this clause were wrong**, because that is what
+over-polishing does: each draft chased a counterexample rather than the statement. Draft 1 said "an
+example, not a consequence of the data" — false, the data do force it at fixed transverse `H`.
+Draft 2 said "the Hamiltonian is part of the preparation" — also false, a fixed *longitudinal* `H`
+gives `44/93` against `4/31` at identical data. Draft 3, below, is the one that survived every test,
+and it says what saturation *is* rather than what is missing. If the sentence is left alone, nothing
+in the paper is wrong.
 
 **Current:** "Two preparations with the same census, offset, cross weight and coupling saturate this
 bound in opposite directions."

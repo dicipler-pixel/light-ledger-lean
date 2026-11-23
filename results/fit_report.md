@@ -121,6 +121,27 @@ shipped v1.1 package contains `neutrinos/ledger_test/` with those scripts and th
 ratio can be postprocessed from them: `0.015675 / 0.0306 = 0.5124`, with K2 at `0.10069 > 0.05`.
 The caveat is stale for this bundle, not wrong about the older public repository.
 
+## 4a. What is *not* an error
+
+The list above is short because the bar is: **a statement false as printed, with an exact witness** —
+a counterexample or a machine check. Everything that failed that bar is here instead, and none of it
+needs changing. This list is part of the audit, not an appendix to it: an audit that cannot say
+"nothing wrong here" is just polishing.
+
+| item | why it looked like a fault | what it actually is |
+|---|---|---|
+| WPMK/exit paper's saturation sentence (Prop 3.9 and the abstract) | the four data do not force saturation in general | the sentence is **true**, and inside its own model — two levels, fixed *transverse* Hamiltonian — the data even force it. The abstract invites a universal reading; that is taste, not error. The scope clause in `edits/05` is **optional** |
+| MTOD `s09`'s exit digits at filter `1e-12` (C2) | they disagreed with the shipped JSON in the fifth digit | not a defect: at that filter the level that sets the exit sits at the filter edge, so the number is reproducible only to three or four digits. A resolution floor, not a protocol bug. Quoting fewer digits is a *precision* choice |
+| the spacing tolerance `1.7e-8`/`2e-8` against an observed `2.42e-8` | reads like a wrong bound | implementation-sensitive; the observed maximum depends on the eigensolver. No change needed (`edits/04` is advisory) |
+| K2 fails its kill line | a failed pre-registered test | the paper **prints its own failure three times** and nothing downstream treats the predictor as established. Exculpatory, not a repair |
+| the `[H]` readings (light as carrier, matter as source, Γ as reflection) | unproved sentences | scope, not propositions; WPMK §Limits already grades them `[H]`. Only the abstract restates them ungraded |
+| Prop 3.9 having no characterisation of its equality case | a "gap" in the paper | an *addition*, not a fault. The paper proves what it claims |
+
+The distinction matters in the other direction too: the non-normal finding
+([`nonnormal_speed_limit.md`](nonnormal_speed_limit.md)) is real precisely because it is a statement
+**false as printed** — A1's witness, machine-checked, `39.06 > 25.05` — and not because anyone
+disliked the wording.
+
 ## 5. Vocabulary — the collisions worth a dictionary
 
 **First, the grade alphabets clash.** WPMK's `[C]` means "cited result, restated"; MTOD's `[C]`
