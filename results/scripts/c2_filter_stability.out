@@ -1,0 +1,31 @@
+1. the exit against a 1e-14 relative perturbation of the block
+      m   filter              exit   max shift, 4 seeds  rel. shift  retained
+    0.4    1e-09    0.169169934930             6.62e-08    3.92e-07        10
+    0.4    1e-10    0.169169934930             6.62e-08    3.92e-07        10
+    0.4    1e-11    0.169169934930             6.62e-08    3.92e-07        10
+    0.4    3e-12    0.169169934930             6.62e-08    3.92e-07        12
+    0.4    1e-12    0.122768981916             6.95e-05    5.66e-04        14
+    0.0    1e-09    0.474341646851             2.24e-09    4.73e-09        14
+    0.0    1e-10    0.474340883899             6.10e-07    1.29e-06        18
+    0.0    1e-11    0.474340883899             6.10e-07    1.29e-06        18
+    0.0    3e-12    0.474340883899             6.10e-07    1.29e-06        18
+    0.0    1e-12    0.474127178788             1.64e-04    3.45e-04        22
+
+2. the level that sets the exit, and how well it is known
+   m=0.4 filter=1e-09  exit=0.169169934930
+      governing level |nu| = 8.685e-09, |1-nu| = 1.000e+00, distance to the filter edge 8.69e-09
+      its rotation under the perturbation: 0.499999989 -> 0.500000010   (change 2.03e-08)
+   m=0.4 filter=1e-12  exit=0.122768981916
+      governing level |nu| = 1.210e-12, |1-nu| = 1.000e+00, distance to the filter edge 1.21e-12
+      its rotation under the perturbation: 0.499927377 -> 0.499862471   (change 6.49e-05)
+   m=0.0 filter=1e-09  exit=0.474341646851
+      governing level |nu| = 1.000e+00, |1-nu| = 1.627e-05, distance to the filter edge 1.63e-05
+      its rotation under the perturbation: 0.499999994 -> 0.499999994   (change 7.17e-11)
+   m=0.0 filter=1e-12  exit=0.474127178788
+      governing level |nu| = 1.000e+00, |1-nu| = 1.002e-12, distance to the filter edge 1.00e-12
+      its rotation under the perturbation: 0.499858870 -> 0.499540613   (change 3.18e-04)
+
+3. the three artifacts at filter 1e-12 (paper and JSON values quoted, last row is this rerun)
+   m=0.4: paper 0.122721579  shipped json 0.122791366  this rerun 0.122768982   spread 6.98e-05 (5.7e-04 relative)
+   m=0.0: paper 0.474123961  shipped json 0.474227956  this rerun 0.474127179   spread 1.04e-04 (2.2e-04 relative)
+   at filter 1e-9 the same comparison: shipped 0.169169932476, this rerun 0.169169934930, spread 2.45e-09

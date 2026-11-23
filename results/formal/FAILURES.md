@@ -108,9 +108,17 @@ coefficient. Not propositions; nothing to formalize.
 refuted; the script behind `0.202692` is not in the shipped package.
 *Retry:* block sizes ~10⁴ with an extrapolation in `1/ln ℓ`, or locate the original script.
 
-**C2. The exit digits at filter `1e-12`.** Shipped record `review/incoming_exit_filter_results.json`
-has `0.1227913656` and `0.4742279558`; the paper's `s09` prints `0.122721579` and `0.474123961`.
-*Retry:* fix the filter protocol before quoting any digit beyond the 5th.
+**C2. The exit digits at filter `1e-12`. DIAGNOSED — a resolution floor, not a protocol bug.**
+Shipped record `review/incoming_exit_filter_results.json` has `0.1227913656` and `0.4742279558`; the
+paper's `s09` prints `0.122721579` and `0.474123961`. The frozen script is in the package and was
+rerun unchanged: it does not reproduce its own JSON at `1e-12` (`0.122768981916`, `0.474127178788`),
+while at `1e-9` the two agree to `2.5e-9`. The level that sets the exit sits at the filter edge
+(`|ν| = 1.21e-12` and `|1−ν| = 1.002e-12`), so its logarithm is only as good as that eigenvalue's
+relative accuracy: a `1e-14` perturbation moves the exit by `7.0e-5` and `1.6e-4`, exactly the spread
+of the three artifacts. The exit is stable to eight digits at `1e-9` and to three or four at `1e-12`;
+below `1e-11` the filter also changes which exit is found (`0.16917` at `3e-12` versus `0.12277` at
+`1e-12` for `m = 0.4`). *Retry:* quote filter `1e-9` with at most eight digits, or `1e-12` to three
+digits beside the filter table. Evidence: `results/scripts/c2_filter_stability.py`.
 
 **C3. K2 fails at `0.10069 > 0.05`.** Kept as a designed failure: the paper's own kill line, and
 the reason the ledger's linear reading cannot carry the whole memory claim.

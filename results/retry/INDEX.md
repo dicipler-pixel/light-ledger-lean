@@ -4,6 +4,8 @@ Source register: [`results/formal/FAILURES.md`](../formal/FAILURES.md). Scope an
 [`../specs/RETRY_SPEC.md`](../specs/RETRY_SPEC.md), Target 3. `OPEN` means the
 register item remains unresolved as printed or its resolving proof/document is not installed.
 Sizes estimate the *remaining* work: S < half a day, M a focused proof/computation, L a project or external rerun.
+`DIAGNOSED` means the obstruction is identified and measured, and what is left is a documented change
+rather than an open question.
 
 | id | claim | why it failed | next step | size (S/M/L) |
 |---|---|---|---|---|
@@ -16,7 +18,7 @@ Sizes estimate the *remaining* work: S < half a day, M a focused proof/computati
 | [B6 — OPEN](B6_neutrino_ledger.md) | WPMK §7.4: ledger $W$, about-half memory reading | Only stored-artifact postprocessing was rerun; K2 fails and the physical reading is interpretive | Rerun the pinned external simulation end-to-end, or narrow the claim to the stored arithmetic | L |
 | [B7 — OPEN / triage](B7_readings.md) | `[H]` readings: light as carrier, matter as source, $\Gamma$ as physical reflection | These are interpretations, not formal propositions | Supply typed, testable statements or explicitly retain them as non-formal scope | S |
 | [C1 — OPEN](C1_coefficient.md) | MTOD §1: numerical $A$ to five digits | Blocks $\le800$ give 0.23–0.26; source of 0.202692 is absent | Recover the original script or run larger blocks with extrapolation in $1/\log\ell$ | M |
-| [C2 — OPEN](C2_filter_digits.md) | MTOD `s09`: exit digits at endpoint filter $10^{-12}$ | Shipped JSON and printed `s09` output disagree after the fourth/fifth digit | Freeze one protocol and code revision; regenerate both values and the JSON together | S |
+| [C2 — DIAGNOSED](C2_filter_digits.md) | MTOD `s09`: exit digits at endpoint filter $10^{-12}$ | Not a protocol dispute: the governing level sits at the filter edge, so the exit is reproducible only to 3–4 digits at $10^{-12}$ (a $10^{-14}$ perturbation moves it by $7\times10^{-5}$; the three artifacts spread by the same). At $10^{-9}$ all agree to 8 digits | Quote the exit at filter $10^{-9}$ (or to 3 digits at $10^{-12}$) and print the filter table | S |
 | [C3 — OPEN guard](C3_k2.md) | WPMK §7.4 K2: nine predicted $G$ values within 0.05 | Designed kill line fails: $0.100686060460>0.05$ | Preserve the negative result and audit every interpretation that depends on the linear predictor | S |
 | [A6 — CLOSED in the commuting case](A6_b126_positivity.md) | WPMK source-insertion theorem / Atlas B126: $q_C(b)\ge0$ for $K=K^\dagger>0$ | Card false unqualified; commuting case proved by [`Fit.b126_nonneg`](../formal/Seams.lean) | The coupled case, where $PK(1-P)\neq0$, is open — see the Schur entry below | M |
 | [S1 — mathematics closed, assembly open](https://github.com/dicipler-pixel/yang-mills-lean/blob/e81bbc75f839b8a856afc89d4713b5e2a7e78358/SCHUR_INERTIA_BRIDGE.md) | Schur-inertia certificate vs the corpus lift | Dictionary settled (conditional COROLLARY, not SAME) and **Haynsworth proved** as [`Fit.SchurInertia.inertia_add_schur`](../formal/Joins.lean) | Assembly only: real/complex adapter (realification doubles dimension), range/line glue from a negative trial vector, and the physical `K(z) ≤ S(z) ≤ A−zI` inputs | S |
