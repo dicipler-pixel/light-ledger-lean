@@ -1,4 +1,4 @@
-# The saturation pair: what checks out, and what is still worth hunting
+# The saturation pair: what checks out, and what the four data do not force
 
 The claim, from the abstract of *The Weight Between and the Exit Line* v4:
 
@@ -82,8 +82,108 @@ matrix equation `Ṗ = λ[P,[P,F]]`; four scalars cannot pin a matrix.
 * **Kill line, written now.** If `R` varies by more than `1e-6` across `φ` at fixed data, the
   universal reading of `(C)` is dead and the report says so.
 
-## Recommendation
+## The hunt, run — 23 Nov
 
-Leave the paper's sentence alone until the experiment above is run — it is an existence claim and it
-is true. But add one clause to make the scope explicit: "…in opposite directions (an example, not a
-consequence of the data)". That costs nothing and pre-empts the obvious referee question.
+The kill line was written before the run: *if `R` varies by more than `1e-6` across `φ` at fixed
+data, the universal reading of `(C)` is dead*. **It varies by 1.000.** The universal reading is dead,
+and the reason is structural, not numerical.
+
+### The structural identity
+
+For any region, any pure Slater state `C` and any Hamiltonian, with `T = [C,[C,F]]` as in Thm 3.8:
+
+$$\dot\tau = \mathrm{Tr}[F\dot C] = \langle \dot C, T\rangle_F,\qquad
+\|\dot C\|_F^2 = 2g,\qquad \|T\|_F^2 = 2S,$$
+
+hence
+
+$$R \;=\; \frac{\dot\tau^2}{4gS}
+\;=\; \frac{\langle \dot C, T\rangle_F^2}{\|\dot C\|_F^2\,\|T\|_F^2}
+\;=\; \cos^2\angle(\dot C,\,T).$$
+
+`R` is the squared cosine of the angle between the velocity and the projected gradient of the offset.
+Checked on 1,559 random instances (`n = 3…7`, random rank, random region isometry): the four
+identities hold to `2.3e-12` relative or better
+([`scripts/sat_converse.out`](scripts/sat_converse.out), section 5).
+
+The consequence for `(C)`: the four data fix the *spectrum* of `A_C` — the census gives `{ν(1−ν)}`,
+the offset `τ = Σ log((1−ν)/ν)` breaks the `ν ↔ 1−ν` pairing, and `Tr X_A` is then redundant — and
+they fix `‖Ċ‖_F = √(2g)`, but **not the direction of `Ċ`**, which is what a cosine needs. Whenever
+the Hermitian off-diagonal space has real dimension `≥ 2`, taking `Ċ` parallel to `T` gives `R = 1`
+and taking it orthogonal at the same norm gives `R = 0`. Nothing in the four data sees the difference.
+
+### Where it fails, in the paper's own model
+
+**Qubit, Hamiltonian free.** `n = 2`, region `e₁`, `C = ½(I+σ_y)`: `ν = ½`, `τ = 0`,
+`Tr X_A = ¼`, `S = 4`. The off-diagonal block of `H` is the single complex number
+`h = ⟨ψ|H|ψ⊥⟩`, and `g = |h|²`, so only `|h|` is a datum. Sweeping `arg h` at `|h| = ω = 0.7`:
+
+| `φ` | `g` | `τ` | `Tr X_A` | `spec X_A` | `τ̇` | `R` |
+|---|---|---|---|---|---|---|
+| 0 | 0.49 | 4e-16 | 0.25 | 0.25 | 0.000 | **0.000000** |
+| π/4 | 0.49 | 4e-16 | 0.25 | 0.25 | 1.400 | 0.250000 |
+| π/2 | 0.49 | 4e-16 | 0.25 | 0.25 | 2.800 | **1.000000** |
+| 3π/4 | 0.49 | 4e-16 | 0.25 | 0.25 | 2.425 | 0.750000 |
+| π | 0.49 | 4e-16 | 0.25 | 0.25 | 0.000 | 0.000000 |
+| 3π/2 | 0.49 | 4e-16 | 0.25 | 0.25 | −2.800 | **1.000000** |
+
+`R = sin²φ` to `2.2e-16`; all four data constant to `1.1e-16`; `R` covers `[0,1]`. At `φ = π/2,
+3π/2` — that is, at `H = ±ωσ_x`, the paper's own Hamiltonian — `R = 1` with `τ̇ = ±2.8`. **The
+paper's pair is the aligned phase of this circle.** "Opposite directions" is exactly the two signs of
+the alignment with `T`; every other phase on the circle has the same census, offset, cross weight and
+coupling and does not saturate. At `φ = 0` the offset is stationary to first order (`R = 0`) while
+the state moves at the same `g`.
+
+**`n = 4`, `|A| = 2`.** A pair with `A_C = ½·I₂`, `S = 8`, `g = 8` for both, all four data equal to
+machine zero, and `R = 1` versus `R = 0`:
+
+| case | `g` | `τ` | `spec X_A` | `Tr X_A` | `τ̇` | `R` |
+|---|---|---|---|---|---|---|
+| `H₁` aligned | 8.0000000000 | 8.9e-16 | `(0.25, 0.25)` | 0.5 | 16.0 | **1.0000000000** |
+| `H₂` orthogonal | 8.0000000000 | 8.9e-16 | `(0.25, 0.25)` | 0.5 | 0.0 | **0.0000000000** |
+
+`|ΔR| = 1` against a kill line of `1e-6`; and `|cos∠(Ċ,T)| = 1.000000000000000` for `H₁`, which is
+the equality case of Thm 3.8 to fifteen digits.
+
+### The reading under which `(C)` survives, and why that matters
+
+Hold the Hamiltonian fixed and let only the state vary. In the qubit with `H = ωσ_x` and Bloch
+vector `s` (region = `z` mode, so `ν = (1+s_z)/2` and `g = ω²(s_y²+s_z²)`):
+
+$$R=\frac{s_y^2}{(1-s_z^2)(s_y^2+s_z^2)},
+\qquad
+1-R=\frac{s_x^2\,s_z^2}{(1-s_z^2)(s_y^2+s_z^2)},$$
+
+so the data determine `R` — the free sign of `s_y` is the only ambiguity and it cancels — and
+
+$$R = 1 \iff \langle\sigma_x\rangle = 0 \ \text{ or }\ \nu = \tfrac12 .$$
+
+Checked over 160,801 points of the Bloch sphere: closed form to `9.6e-14`, and `R` constant on every
+fibre of the data map (201 fibres, spread `0.0`). So at fixed `H` the sentence is not merely an
+example: the data do force it there, and the exhibit sits at `ν = ½`, one of the two saturating loci
+(the other is maximal coupling, `⟨σ_x⟩ = 0`).
+
+That is the sharpest form of the finding. Saturation is not a property of the four data at all; it is
+the alignment condition `Ċ ∝ [C,[C,F]]`. In the two-level model at fixed `H` that condition reduces
+to `ν = ½` or maximal coupling. The exhibit is the point where the data and the geometry are both
+symmetric, which is why it looks canonical.
+
+### Verdict
+
+* As printed, Prop 3.9 and the abstract sentence are **true**: that pair does saturate, in opposite
+  directions, at equal data. Nothing to withdraw, nothing false found.
+* The universal reading — *the four data force saturation* — is **false**, by a margin of `1.0` at
+  data agreement of `1e-16`, and false already in the smallest model the paper uses.
+* So the scope clause belongs, worded to name the Hamiltonian rather than the data:
+  *"…in opposite directions (the Hamiltonian is part of the preparation: with it free, the same four
+  data give saturation ratios from 0 to 1)."* One clause, testable, pre-empts the referee.
+* Prop 3.9 **gains a characterisation it does not have**: in the two-level model at fixed `H`,
+  `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or
+  `⟨σ_x⟩ = 0`. That is a theorem worth printing and it costs three lines (`edits/05`).
+
+Still open: the same failure at *fixed* `H` for `n ≥ 4`. The parameter count says it must happen
+(8 real dimensions of rank-2 states in `n = 4` against 3 effective data), and an explicit pair is
+being constructed; it is not claimed here.
+
+Reproduce everything above with `python3 results/scripts/sat_converse.py` (numpy + scipy only); the
+run recorded here is [`scripts/sat_converse.out`](scripts/sat_converse.out).
