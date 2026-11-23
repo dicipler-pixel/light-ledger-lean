@@ -46,20 +46,42 @@ instance. On A1's witness the right-hand side is `5330.09`, comfortably above th
 **It reduces to the printed theorem.** If `P = P*` then `‖PFQ‖ = ‖QFP‖` and `‖PFQ‖² = S`, so the
 right-hand side is `2g·2S = 4gS`. So this is a genuine extension, not a weakening of the paper's case.
 
-## The sharp constant — corrected, and what is still open
+## The sharp constant — exact, and not a function of `C`
 
-The supremum of `|Tr(FX)|²` over `P`-off-diagonal `X` is *not* attained at `X ∝ Q*F*P* + P*F*Q*`
-(a guess of mine, wrong: ratio `0.14` instead of `1`). The reason is structural: the `(1,2)` block of
-`X` must lie in the range of `A ↦ PAQ` and the `(2,1)` block in the range of `B ↦ QBP`, and those
-maps are not orthogonal projections when `P ≠ P*`. By Riesz on each block space the sharp constant is
+The supremum of `|Tr(FX)|²` over `P`-off-diagonal `X` is **not** the sum of the two separate block
+projections — I wrote that, and it is wrong: for A1's witness it gives `0.2624` where the true value
+is `19.4962`. The blocks of `X` are constrained to the ranges of `A ↦ PAQ` and `B ↦ QBP`, and those
+ranges are not mutually orthogonal when `P ≠ P*`, so the cross terms are essential.
 
-$$\sup_X \frac{|\mathrm{Tr}(FX)|^2}{\|X\|^2}
-=\big\|\Pi_{12}(F_{21}^*)\big\|^2+\big\|\Pi_{21}(F_{12}^*)\big\|^2,$$
+The correct statement is one orthogonal projection, onto the whole velocity space
+`V = {X : X = PXQ + QXP}`:
 
-with `Π₁₂`, `Π₂₁` the orthogonal projectors onto those two block ranges. In the orthogonal case both
-projectors are the identity and this is `2S` again. Computing those projectors in closed form, and
-deciding whether a functional of `C` alone can play the role of `S`, is the open question — it is
-with the swarm (`NN-SHARP`).
+$$K:=\sup_{\|X\|=1}\big|\mathrm{Tr}(FX)\big|^2=\big\|\Pi_V(F^*)\big\|_F^2,
+\qquad\text{attained at } X=\Pi_V(F^*),$$
+
+and the bound is `|τ̇|² ≤ 2gK`. Checked directly: with an orthonormal basis of `V` the identity
+`|Tr(FX)|² = ‖X‖²K` holds at the maximizer (`380.1001380504` both sides, `n = 2`), and `K` matches
+the closed form below to every digit.
+
+**A one-parameter exact family.** For `P(c,b) = [[c,b],[c(1−c)/b,1−c]]`, `E = e₁`, `t = c(1−c)`,
+`Δ = 2b⁴ + (2c−1)²b² + 2t²`,
+
+$$K=\frac{b^4+t^2}{t^2\,\Delta},$$
+
+with an explicit exact maximizer. At `b² = t` the matrix is orthogonal and `K = 2/t = 2S`, so
+`2gK = 4gS` — the reduction to the printed theorem, inside the formula.
+
+**A1 is the extremal case, not merely a violation.** At `c = 1/5, b = 10`:
+`K = 122070625/6261266 = 19.4961570072` and `2gK = 39.0625001797` against `τ̇² = 39.0625000000` —
+slack `1.8×10⁻⁷`. So the printed bound understates the sharp one by exactly
+`K/(2S) = 1.5597 = 39.0625/25.045`, and the corpus's witness is (to seven digits) the vector that
+attains the sharp constant.
+
+**No functional of `C` alone can be sharp.** The same `C = 1/5` with `b = 10, 1, 0.4 = √t` gives
+`K = 19.4962, 16.6152, 12.5`. The best `C`-only repair is `K ≤ ‖[C(I−C)]⁻¹‖_F²`, valid and loose.
+
+What is still open is only the optimality *among* non-sharp `C`-only relaxations — which matters if
+a paper wants a bound computable from the census alone, and not otherwise.
 
 ## What this means for the papers
 
