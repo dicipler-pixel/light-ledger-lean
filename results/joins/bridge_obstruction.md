@@ -50,11 +50,16 @@ real-parameter realization, which belongs to the positive direction.
 
 ## Verification
 
-Command run from `.ultramath/smwtdkyoe/m4/`:
+The statement is now `Fit.no_integral_step_conj_log_five_boost` in
+[`../formal/Joins.lean`](../formal/Joins.lean). Check it with the package build, which prints the
+axiom list for every theorem:
 
 ```text
-lean BridgeObstruction.lean 2>&1 | tee verification.txt
+cd results/formal && ./build.sh
 ```
+
+(The original verification ran in a worker directory under `.ultramath/`, which is transient and no
+longer exists; the axioms below are the ones that run printed, and `build.sh` reproduces them.)
 
 Exit status: `0`.  Output (also saved in `verification.txt`):
 

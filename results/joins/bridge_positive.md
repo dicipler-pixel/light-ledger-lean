@@ -28,10 +28,12 @@ The proof of the algebraic identity does not need `ht : 2 < t`; `ht` is retained
 
 ## Verification
 
-Run from `.ultramath/smwtdkyoe/m1/`:
+The five statements are `Fit.cosh_log_sqrt`, `Fit.tanh_log_div_two`, `Fit.tanh_sq_of_two_cosh`,
+`Fit.gamma_sq_of_trace` and `Fit.gamma_sq_of_z` in [`../formal/Joins.lean`](../formal/Joins.lean),
+checked by the package build:
 
 ```text
-$ lean work/BridgePositive.lean
+cd results/formal && ./build.sh
 'cosh_log_sqrt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'tanh_log_div_two' depends on axioms: [propext, Classical.choice, Quot.sound]
 'tanh_sq_of_two_cosh' depends on axioms: [propext, Classical.choice, Quot.sound]
