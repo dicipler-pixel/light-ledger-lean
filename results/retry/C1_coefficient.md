@@ -38,5 +38,9 @@ shown to be asserted rather than computed. Size: M → S for the wording, L for 
   quoted digits, with any paper corrections applied. Neither the range above nor a finite-size
   agreement closes [B4](B4_central_charge.md), which needs the continuum statement, not a fit.
 
-- **Reproduce.** `results/scripts/c1_estimator.py` (the estimator, dumped from the swarm's frozen
-  protocol); the full run with raw tables is `run_safe/c1_dense_table.csv` in the swarm record.
+- **Reproduce.** [`scripts/c1/c1_dense_table.csv`](../scripts/c1/c1_dense_table.csv) (14 block sizes ×
+  6 windows, the raw `Ahat`/slope/intercept table), [`scripts/c1/c1_dense_fits.json`](../scripts/c1/c1_dense_fits.json)
+  (the fits and their covariance), and [`scripts/c1/reproduce.sh`](../scripts/c1/reproduce.sh) which
+  regenerates both — run here in 5 m 39 s, exit 0, every validation check passing
+  ([`reproduce.out`](../scripts/c1/reproduce.out)). The estimator itself is
+  [`scripts/c1_estimator.py`](../scripts/c1_estimator.py).
