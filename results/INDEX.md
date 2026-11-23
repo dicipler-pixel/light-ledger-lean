@@ -15,6 +15,8 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`edits/`](edits/) | ready-to-paste replacement text for the sentences the audit found wrong, and one sharper constant |
 | [`saturation_hunt.md`](saturation_hunt.md) | the saturation pair, verified; the converse hunted and killed — `R = cos²∠(Ċ,T)`, so the four data fix the velocity's length, not its direction ([`scripts/sat_converse.py`](scripts/sat_converse.py)) |
 | [`coverage_wb_exit.md`](coverage_wb_exit.md) | every numbered statement in the weight/exit paper, and what was done to each |
+| [`atlas_map.md`](atlas_map.md) | the Atlas read as a map: eight strata, 26 of 28 pairs bridged, the Wall stratum the hub, and the one hole (no card for the offset speed limit) |
+| [`atlas_cards/`](atlas_cards/) | three draft cards in the Atlas's own field structure for the hole — the bound, its saturation, and where it breaks |
 | [`nonnormal_speed_limit.md`](nonnormal_speed_limit.md) | the speed limit off the orthogonal locus: the printed bound fails there (A1), what replaces it, and the exact step that breaks |
 
 ## The parts

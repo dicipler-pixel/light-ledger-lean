@@ -38,6 +38,12 @@ packages; this repository's Lean.
   **139** cite exactly one, **20** cite two or more; none of those 20 pairs Light with *Gravity
   Ledger*, *Black Hole*, *IQGT* or *Connection Energy*. Light meets the rest only through UPG
   (B30, B128) and *Price of a Direction* (B17).
+  **Read that as provenance, not as the map.** Those counts come from the `reference` fields — which
+  papers each bridge cites. The Atlas's own structure is dense and connected: eight strata, routes
+  `Lᵢ → Lⱼ` on every card, **26 of the 28** stratum pairs bridged, no island, and the Wall stratum the
+  busiest with **54** of the 207 bridges. See [`atlas_map.md`](atlas_map.md). The map joins the ideas;
+  what it does not yet do is name, per bridge, which of the papers supplies the proof — and that is
+  the only sense in which the lanes are apart.
 * Six repair items are real errors of statement, not taste: a dropped hypothesis in MTOD (4), a
   dropped branch-domain hypothesis in WPMK Prop 10(c), an over-graded substitution in MTOD §2.2,
   a dropped Gaussian hypothesis in the empty/full reading, a missing `z ≠ 0` in MTOD's complex
