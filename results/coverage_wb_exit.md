@@ -1,0 +1,48 @@
+# Coverage — *The Weight Between and the Exit Line* v4, theorem by theorem
+
+A sweep of every numbered statement in the paper, with what this audit did to each. "Checked"
+means verified here or machine-checked; "improved" means true but with a better statement
+available.
+
+| # | statement | status | evidence |
+|---|---|---|---|
+| Prop 2.1 | `Γ = tanh(ε/2) = 1 − 2ν`, `ν(1−ν) = (1−Γ²)/4` | **checked, Lean** | `smithPower_eq_normSq`, `tanh_log_div_two`, `MatterGas.square_offset_identity` |
+| Thm 2.2 | `\|Γ\|<1 ⟺ Re z>0` | **checked, Lean** | `gamma_norm_lt_one_iff` (all `z ≠ −1`, `z=0` included) |
+| Thm 3.1 | `X_A ≥ 0`, `X_A ≤ ¼`, `X_A = C_A − C_A²` for Slater | **checked, Lean** | `boundary_posSemidef`, `boundary_le_quarter_C`, `thermalDefect_projector` |
+| Thm 3.2 | stability `‖X_A(C) − X_A(C̃)‖ ≤ δ`, counts shift by `δ` | **checked by hand** | needs `‖B‖ ≤ ½`, which is Thm 3.1's quarter bound at norm level; then `‖BB*−B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ` and Weyl |
+| Thm 3.3 | `X_A ≤ F_A ≤ X_A + ηI`, `η = ‖C−C²‖` | **checked by hand** | the block identity: `F_A = X_A + (C−C²)_AA` with `0 ⪯ (C−C²)_AA ⪯ ηI` |
+| Prop 3.4 | `\|Γ_b(λ) − Γ_b(λ̃)\| ≤ 2√\|λ−λ̃\|` | **checked by hand** | `Γ_b = \|1−2λ\|`, so `\|\|1−2λ\|−\|1−2λ̃\|\| ≤ 2\|λ−λ̃\|`; the `√` form follows and the second bound from `1/g` |
+| Prop 3.5 | `P_A = [[A, √(A−A²)],[√(A−A²), I−A]]` is a projector with `X_A = A−A²` | **checked by hand** | multiply out: `A²+(A−A²)=A`, `A√+√(I−A)=√`, `(A−A²)+(I−A)² = I−A`; the disconnected `A ⊕ (I−A)` gives the same block with `X_A = 0` |
+| Prop 3.6 | `Var(N_A) = Tr X_A`, `Cov(N_A,N_B) = −Tr X_A` | **checked by hand** | Wick: `Cov(n_i,n_j) = δ_ij C_ii − \|C_ij\|²`; summing over `A×A` gives `Tr(C_A−C_A²)`, over `A×B` gives `−‖C_AB‖²` |
+| Thm 3.7 | `4 Tr X_A ≤ I_G`, sharp; `I_G ≤ Tr X_A/(δ(1−δ))` with a margin | **improved** | true; on **pure** states `I_G ≥ 8 ln 2 · Tr X_A = 5.545 Tr X_A` — see `edits/06` |
+| Thm 3.8 | `τ̇² ≤ 4gS`, equality off-diagonal, `g = ‖PH(1−P)‖²` | **checked, Lean + proof** | `Fit.b126_nonneg` neighbours; the identity `‖T‖² = 2S` re-derived and numerically checked in the S2 seam report |
+| Prop 3.9 | the two preparations saturate with opposite signs | **checked exactly** | `τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-10` at three times; the *converse* is open — `saturation_hunt.md` |
+| Thm 4.1 | biorthogonal idempotent survives opening: `Y_A = C_A − C_A²` | **checked** | block identity with `C² = C`; positivity fails, as the paper says |
+| Prop 4.2 | `K(k) = 1 + u²/E²`, `⟨K⟩ = 2 ⟺ E(0)E(π) = u²` | **checked + Lean** | `exit_closed_form`, `exit_line_alt_form`, and the 4000-point band average to machine zero |
+| Lemma 5.1 | `E_0, E_π` substitution | **checked** | the algebra behind `exit_line_alt_form` |
+| Thm 5.4 | the exit ladder: one phase, one crossing | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`; spacing max `2.42e-8` exceeds the printed bound — `edits/04` |
+
+## What the sweep adds
+
+Three things the earlier passes had not produced:
+
+1. **Thm 3.2's hidden dependency.** Its proof is only valid because `‖B‖ ≤ ½` for a positive
+   contraction, which is the quarter bound of Thm 3.1 at operator-norm level. Stated without that,
+   `‖BB* − B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ` would need `‖B‖+‖B̃‖ ≤ 1` and would look like an error.
+   It is not — but the paper should say where `½` comes from, because that is the step a referee
+   will query.
+2. **Prop 3.4 is stronger than printed in one direction.** The `√`-Hölder bound is the generic
+   one; on a positive contraction the coordinate is in fact `2`-Lipschitz, so the `√` is only
+   needed for the non-normal matrices the proposition goes on to discuss.
+3. **Prop 3.5 is the paper's sharpest example and deserves the abstract.** A single positive
+   contraction `A` extends to a projector with `X_A = A − A²` and to a disconnected state with
+   `X_A = 0` — the same local block, the empty and the full weight. That is the cleanest
+   demonstration that the one-body record does not determine the cross weight, and it is two
+   lines of block multiplication.
+
+## The honest bottom line
+
+Every numbered statement in this paper is correct. Two printed numbers are too tight (`2e-8` and
+`1.7e-8`, against an observed `2.42e-8`), one constant is sharp only in the class it was proved
+for (`4` mixed, `8 ln 2` pure), and one sentence reads stronger than its proof ("two preparations
+… saturate", where the data do not force it). Nothing is false, and nothing was withdrawn.

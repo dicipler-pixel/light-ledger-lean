@@ -14,6 +14,7 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`cross_links.md`](cross_links.md) | the joins to the Yang–Mills, Coxeter and Two Trees projects, and the three corrections they produced |
 | [`edits/`](edits/) | ready-to-paste replacement text for the sentences the audit found wrong, and one sharper constant |
 | [`saturation_hunt.md`](saturation_hunt.md) | the saturation pair, verified; and the design of a counterexample hunt for its converse |
+| [`coverage_wb_exit.md`](coverage_wb_exit.md) | every numbered statement in the weight/exit paper, and what was done to each |
 
 ## The parts
 
