@@ -213,3 +213,31 @@ Every one depends only on `propext`, `Classical.choice`, `Quot.sound`; there is 
 project axiom outside `retry/stubs/`, which is excluded from the build. `MANIFEST.json` maps all 69
 to the paper claim each formalizes, and `FAILURES.md` is the register of everything that did not
 pass, with the exact obstruction and what a retry needs.
+
+---
+
+## 10. Second pass, 23 Nov (evening)
+
+Three items closed after this report was written. None changes a verdict above; one sharpens a
+sentence in *The Weight Between and the Exit Line*.
+
+* **The saturation sentence is scoped, and Prop 3.9 gains a characterisation it does not have**
+  ([`saturation_hunt.md`](saturation_hunt.md), "The hunt, run"). The ratio is a squared cosine,
+  `R = τ̇²/(4gS) = cos²∠(Ċ,[C,[C,F]])`. With the Hamiltonian free the four data fix the state and the
+  *length* of the velocity but not its direction: in the paper's own qubit, `R = sin²φ` over a circle
+  of Hamiltonians at constant data, spanning `[0,1]`, and in `n = 4` there is an explicit pair with all
+  four data equal to machine zero and `R = 1` against `R = 0`. At **fixed** `H` the two-level data *do*
+  determine `R`, by `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½`
+  or `⟨σ_x⟩ = 0`. The abstract's clause should name the Hamiltonian rather than the data
+  ([`edits/05`](edits/05_saturation_parenthetical.md)), and the characterisation is worth printing.
+  WPMK's own exact gap formula is the `2×2` case of the same identity.
+* **C2 is a resolution floor, not a protocol dispute** ([`retry/C2_filter_digits.md`](retry/C2_filter_digits.md)).
+  The frozen estimator is in the shipped package; rerun unchanged it does not reproduce its own JSON at
+  filter `1e-12`, and a `1e-14` perturbation moves that exit by `7×10⁻⁵`. At `1e-9` everything agrees to
+  eight digits. Quote `1e-9`, or three digits at `1e-12`.
+* **C3 audited** ([`retry/C3_k2.md`](retry/C3_k2.md)). Nothing in WPMK or in any downstream summary
+  treats the failed K2 predictor as established — the paper prints the failure three times. Two
+  one-clause hedges in the abstract and summary are the whole of it.
+
+New reproducible scripts: [`scripts/sat_converse.py`](scripts/sat_converse.py) and
+[`scripts/c2_filter_stability.py`](scripts/c2_filter_stability.py), with their outputs beside them.
