@@ -12,7 +12,8 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`formal/README.md`](formal/README.md) | what is machine-checked: 296 library theorems recompiled, 69 in this package, 26 negative controls |
 | [`retry/INDEX.md`](retry/INDEX.md) | every claim that did not pass, with the exact obstruction and the next step |
 | [`cross_links.md`](cross_links.md) | the joins to the Yang–Mills, Coxeter and Two Trees projects, and the three corrections they produced |
-| [`edits/`](edits/) | ready-to-paste replacement text for the three sentences the audit found wrong |
+| [`edits/`](edits/) | ready-to-paste replacement text for the sentences the audit found wrong, and one sharper constant |
+| [`saturation_hunt.md`](saturation_hunt.md) | the saturation pair, verified; and the design of a counterexample hunt for its converse |
 
 ## The parts
 
@@ -36,7 +37,8 @@ that unifies the ISCO, critical damping, Koenig/Koide and the peel wall, with th
 at 18.
 
 **The edits.** `edits/` — the wall paragraph citing v15's nilpotent principle, the v15 list entry
-plus B13's constant, and the Landen repair of the ladder modulus. `revisions/` holds the reworded
+plus B13's constant, the Landen repair of the ladder modulus, the spacing tolerance, the scope
+clause on the saturation sentence, and the sharper `8 ln 2` constant for pure states. `revisions/` holds the reworded
 audit HTML and the review-sentence patch, so no outside reviewer is credited with the author's work.
 
 **The specs.** `specs/` keeps the four round specifications as they were issued, so each report can
