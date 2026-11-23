@@ -106,6 +106,13 @@ Checked on 1,559 random instances (`n = 3…7`, random rank, random region isome
 identities hold to `2.3e-12` relative or better
 ([`scripts/sat_converse.out`](scripts/sat_converse.out), section 5).
 
+**This is the corpus's own formula, generalised.** WPMK prints, for a rank-one `P` in `ℂ²`,
+`4gS − τ̇² = 4(Im b̄ḃ)²/(c(1−c))²` with `P = [[c,b],[b̄,1−c]]`. That is exactly the Gram determinant
+above, in the case where the off-diagonal space has one complex dimension: checked to `4.8e-13` on
+50 random rank-one states and Hamiltonians, and to `9.3e-8` against a finite-difference `τ̇`. So the
+corpus's gap formula is right, it is the `2×2` instance of `‖Ṗ‖²‖T‖² − ⟨Ṗ,T⟩²`, and the general
+statement is available for free.
+
 The consequence for `(C)`: the four data fix the *spectrum* of `A_C` — the census gives `{ν(1−ν)}`,
 the offset `τ = Σ log((1−ν)/ν)` breaks the `ν ↔ 1−ν` pairing, and `Tr X_A` is then redundant — and
 they fix `‖Ċ‖_F = √(2g)`, but **not the direction of `Ċ`**, which is what a cosine needs. Whenever
