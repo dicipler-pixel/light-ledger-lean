@@ -1,0 +1,350 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reading the framework back into Matter — source audit</title><style>body{font:17px/1.65 Georgia,serif;background:#f6f2e9;color:#182633;max-width:1050px;margin:auto;padding:35px}h1,h2{line-height:1.2;color:#163f51}h1{font-size:38px}h2{margin-top:2em}table{border-collapse:collapse;width:100%;font:15px/1.5 system-ui}td,th{padding:12px;border:1px solid #bcc8c9;text-align:left;vertical-align:top}th{background:#e0e9e7}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#e8eceb;padding:20px;font:13px/1.5 monospace}a{color:#075b80}li{margin:.7em 0}section{border-bottom:1px solid #ccd3ce;padding-bottom:20px}summary{cursor:pointer} @media print{body{background:white;padding:0}details{display:block}pre{font-size:9px}h2{break-after:avoid}tr{break-inside:avoid}}</style><h1>Reading the framework back into Matter</h1><p>Jeromie Beasley’s source papers • independent reading and Zero/Span checks • 3 November 2026</p><section><h2>Status and coverage</h2><p>Working source audit, 3 November 2026. This is a reading-and-test checkpoint, not a replacement publication or a claim that the entire corpus has been read. Seven complete papers, including their appendices, have been read in this pass. The live author catalogue returned 36 records. The inventory also includes individually resolved source/version records, so its row count is larger. VOTKP is partially read: its PDF drops mathematical expressions during text extraction; the original HTML has now been retrieved and preserves the formulas. Remaining records are inventoried below without being labelled read.</p><p>No new Lean declarations have been compiled in this pass. The earlier 34-theorem edition has not been rewritten or republished. Results reported inside source papers remain author-reported unless the independent checks below explicitly rerun them.</p></section><section><h2>The change in the argument</h2><p>The revised work should start with the programme’s own question: which distinctions survive a declared reduction, and which can return to an admitted future observation? Matter’s census is a present structural record. Dirac Time supplies the predictive quotient; the connection-energy papers supply two different books and a clock/offset distinction; the neutrino model supplies an actual gas continuation. The finite boundary identities remain useful inside that architecture.</p><p>Three different cross blocks must have different notation: B<sub>H</sub> for generator coupling, B<sub>P</sub> for a spectral projector’s cross block, and B<sub>C</sub> for a mixed correlation matrix. An identity involving one cannot silently be substituted into another. Likewise an orthogonal projector, an oblique idempotent and a positive contraction have different positivity statements.</p></section><section><h2>Zero/Span: the decisive correction</h2><table><tr><th>Transformation</th><th>What follows</th><th>Scope</th></tr>
+<tr><td>H → aH+bI, a&gt;0</td><td>A selected spectral projector stays fixed when its spectral sector is carried with the transformation.</td><td>A fixed numerical Fermi threshold must also move. Negative a reverses ordering.</td></tr>
+<tr><td>C → aC+bI</td><td>B<sub>C</sub> → aB<sub>C</sub>; X=B<sub>C</sub>B<sub>C</sub>* → a²X.</td><td>The fixed-threshold count is offset-invariant but generally not dilation-invariant. Stay inside the positive-contraction domain when interpreting C as a covariance.</td></tr>
+<tr><td>θ → θ‖C‖²</td><td>Fixes dilation, can break offset invariance.</td><td>The θ‖C‖² normalization is not a joint Zero/Span repair.</td></tr>
+<tr><td>X / (λmax(C)−λmin(C))²</td><td>Invariant under positive affine changes of a Hermitian C with nonzero span.</td><td>A new shape observable, not the original physical correlation count; undefined at zero span without an explicit extension.</td></tr>
+<tr><td>C=f<sub>β,μ</sub>(H)</td><td>Preserved under H → aH+bI if β → β/a and μ → aμ+b.</td><td>Keeping temperature and chemical potential fixed changes the state. Mixed need not mean Gibbs in the first place.</td></tr></table>
+<p>Exact counterexample to norm normalization: C=[[0.3,0.2],[0.2,0.3]] and C′=C+0.2I both satisfy 0≤C≤I. Their cross weight is 0.04. With θ=0.1, thresholds θ‖C‖² change from 0.025 to 0.049, so the normalized count changes from 1 to 0 under an offset alone.</p>
+<p>Exact dilation counterexample: C=[[0.5,0.35],[0.35,0.5]] has cross weight 0.1225; C/2 has 0.030625. At threshold 0.09, the count falls from 1 to 0.</p>
+<p>These checks confirm that direct mixed-covariance dilation is not offset-stable, while sharpening the distinction between changing the generator and changing its covariance directly. They do not establish the outcome of the actual opened-chain experiment, which remains to be run on its source code.</p></section><section><h2>1. Matter at a Scale v5 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.22019893">Matter at a Scale v5</a></p><ul>
+<li>Use the spectral-projector Zero/Span construction and principal-angle census as the starting object. Do not replace it with a mixed-state count without declaring the replacement.</li>
+<li>Keep the gas interpretation: the studied gapless family has N growing like L log L, unlike the gapped area-law comparison. A finite-cut count depending on the cut does not refute an asymptotic classification across a declared family of cuts.</li>
+<li>The physical description “wall-free medium that builds walls under load” remains the paper’s interpretation, with its stated evidence grade. It is not a theorem about all gases.</li>
+<li>Separate infrared size growth, ultraviolet resolution, and generator dilation. They are three different limits.</li>
+<li>The Majorana/complex census prefactor remains a convention issue in the original tests; the entropy comparisons do not remove every census normalization question.</li>
+<li>Correction to retain: §5’s derivative sign must be checked against the original formula. The printed leading minus sign conflicts with the subsequent negative-slope conclusion when E decreases. A source typo is not a failure of the underlying programme.</li></ul></section><section><h2>2. Non-Normality Is Connection Energy v15 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.23787997">Non-Normality Is Connection Energy v15</a></p><ul>
+<li>§§1–2: for H=D+A, D*=D, A*=−A with the specified unitary edge blocks, E−=‖[H,H*]‖²/8 equals transported field mismatch; E+=‖H²−H*²‖²/8 is the opposite book. The sum is a fixed-field graph budget, not automatically energy conservation in joules.</li>
+<li>§5: a uniform scalar offset leaves E− fixed but changes E+. The offset is not “nothing”; one chosen readout is blind to it. Scaling the whole operator multiplies these squared quadratic expressions by a⁴. Scaling D while keeping unit edge transport fixed gives a². Declare which experiment is meant.</li>
+<li>§4: projector books and overlap/principal angles provide the dimensionless geometric layer. Oblique idempotents lose positive-definite interpretations; moving metrics require a specified transport.</li>
+<li>§10: tennis-racket instability does not require nonnormality. Gain also depends on the Hermitian part, so a shift can change amplification without changing the commutator.</li>
+<li>§11: use the original hidden-sector kernel B exp(−itD) B*, its moments BDⁿB*, and its initial source. Equal BB* is not equal memory. A generator cross block and a projector cross block must not be identified merely because both were called B.</li>
+<li>§13: the proposed noble-gas same-sector defect test is explicitly unrun. This is a concrete original next experiment, not a result we may import as established.</li>
+<li>Appendix B lists a larger existing formalization and separate branches. Inspect those declarations before adding redundant Lean statements; the reported theorem count is not a fresh compile here.</li></ul></section><section><h2>3. The Weight Between v1.1 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.23690415">The Weight Between v1.1</a></p><ul>
+<li>The predictive quotient is V/N∞, N∞=∩ker(RLⁿ). In dimension d it suffices to use 0≤n&lt;d. Present-state closure is precisely invariance of ker R under L.</li>
+<li>The same coupling supports several readings: instantaneous coupling energy, projector-motion metric, response, and an energy-resolved kernel. The gap-power ladder S<sub>k</sub>=Σ|K<sub>ij</sub>|²|Δ<sub>ij</sub>|<sup>k</sup> compares them under stated nonzero-gap assumptions; it does not identify them.</li>
+<li>The +1 rung remains open in the source. Preserve it as a research target.</li>
+<li>The general reduced equation keeps its initial-hidden-state source. In a nonreciprocal system, a zero kernel alone need not imply zero coupling.</li>
+<li>A projector evolving under a Hamiltonian is not automatically that Hamiltonian’s instantaneous spectral projector: the latter commutes with it. This distinction matters when applying the speed identity.</li></ul></section><section><h2>4. The Offset Speed Limit v1.1 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.23689131">The Offset Speed Limit v1.1</a></p><ul>
+<li>For compression C=E*PE with 0&lt;C&lt;I, define τ=Tr log(I−C)−Tr log C, g=Tr(Ṗ²)/2 and S=Tr[C(I−C)]<sup>−1</sup>. The sharp inequality is τ̇²≤4gS.</li>
+<li>Its equality tangent and associated Hamiltonian make it a useful positive control, rather than merely a loose inequality tested at random.</li>
+<li>Equal census/defect does not fix signed offset: diag(0.2,0.8) and diag(0.2,0.2) both give C−C²=0.16I, but τ is 0 versus log 16.</li>
+<li>Complement exchange is not time reversal. The scalar offset is not a general perceptual hue coordinate; a normalized two-level density matrix gives τ=0.</li>
+<li>A friction bound needs positive bath weights. It should not turn every mixed state into a thermal state by default.</li></ul></section><section><h2>5. When the Neutrinos Leave v3.1 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.23858157">When the Neutrinos Leave v3.1</a></p><ul>
+<li>Use the paper’s actual angular transport operator L=−ikμ−κ(I−P₀), and its Legendre coefficients c<sub>l</sub>=(l+1)/√((2l+1)(2l+3)). This is the source for density, flux and shear, not a substitute finite-velocity story.</li>
+<li>With separate flux and higher-moment rates κ₁, κ₂, the connection energy is k²κ₁²/3+(4k²/15)(κ₂−κ₁)². At equal rates, its first shear-rate derivative vanishes while the response derivative can be nonzero.</li>
+<li>The exact hidden propagation yields a source plus a Volterra kernel. Both must be carried into the gas/matter construction.</li>
+<li>Same retained moments with different higher angular moments provide the matched-present witness. Finite strong damping suppresses a record; it does not make every nonzero difference exactly zero.</li>
+<li>The two-moment exceptional point belongs to that truncation. Do not promote it to the many-moment transport threshold.</li>
+<li>Audit flag: the printed KB1 grid result differs from its quoted 10⁻⁶ target by about 5.06×10⁻⁴. The underlying analytic two-moment result and a grid-resolution check are different claims; preserve the distinction rather than marking every printed test passed.</li>
+<li>Collapse fits and profile comparisons retain their own model assumptions. They do not settle the separate missing rburst/E1b/E1c ledger files.</li></ul></section><section><h2>6. Dirac Time v3.0.1 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.22979186">The Dirac Time of the Gigantefermion v3.0.1</a></p><ul>
+<li>§§1–3: memory first means predictive distinguishability relative to a declared reduction. Invariant, history, memory and thermodynamic arrow are different objects.</li>
+<li>§9 and Appendix D/P4: common time requires R*HR−iℏR*Ṙ=τ̇H₀+aI. Matching instantaneous spectra alone omits the frame connection; projector geometry alone cannot calibrate seconds.</li>
+<li>§10 and Appendix C: distinguish direct-sum amplitude elimination from tensor-product density-operator reduction. Both retain a kernel and an initial source, but their operators live in different spaces.</li>
+<li>§11.4: the equal-endpoint phase witness has identical local marginals and energy, but later Z=sin(2gt)sin Φ. A second probe reads cos Φ. This is a precise original model of a hidden distinction becoming locally readable.</li>
+<li>Appendix D/P5: for equal present states, later return is equivalent to some RLʲΔ≠0 for 1≤j&lt;d² in a d-dimensional total Hilbert space. A nonzero kernel alone does not guarantee that a particular preparation/probe can read it.</li>
+<li>§12 and Appendix E: retained memory changes later work in the specified repeated-contact engine; Wout=Qh+Qc−ΔEM closes the ledger. Its finite resource contribution telescopes. This is useful for a matter/transport bridge without claiming unlimited work.</li>
+<li>§12.6 repairs the metric-to-dissipation link with explicit population, gap and relaxation weights. No universal entropy bound follows from projector geometry alone.</li>
+<li>§13: the knot laboratory has explicit peripheral/eta records. Their agreement or disagreement does not automatically determine a material phase.</li>
+<li>§§22–23: the tower/well picture has a concrete Schur correction A−BD⁻¹B* and a finite stability model. A subtractive effective correction is not a negative-energy memory substance.</li>
+<li>Maxwell–Dirac source closure, material light-path inheritance, gravity and CCC remain separate physical construction questions as the paper itself states. They should remain visible, not silently deleted or advertised as solved.</li></ul></section><section><h2>7. What Transport Keeps, research edition 3 — full reading</h2><p><a href="https://doi.org/10.5281/zenodo.22543487">What Transport Keeps</a></p><ul>
+<li>The normalized Gram H<sub>N</sub>=B<sub>N</sub>*B<sub>N</sub>/Tr(B<sub>N</sub>*B<sub>N</sub>) gives a scale-free selection diagnostic. A gapped Gram limit selects a line; tied growth can select a fixed line, rotate it, or retain an unresolved block.</li>
+<li>Conserved dual pairing is a different record from singular-vector selection. A nonunitary basis change must transform the instrument’s metric as well as its coordinates.</li>
+<li>Discrete plaquette compatibility and smooth eigenline curvature are different connections. Their coexistence is not a contradiction.</li>
+<li>§6 gives exact projective-circle capacity floor(π/arcsin√ε). Resolution alone can make a census run even when the geometric set does not change. The new gas comparison therefore must hold its resolution protocol fixed while varying size.</li>
+<li>§7 preserves a concrete optical bridge: fixed energy levels, moving projectors, changing dipole loading, and an interface retaining both interior and exterior self-energies.</li>
+<li>Its Catalan calibration does not prove irrationality or identify a universal physical clock. The measure connecting an angular rail integral to physical geometry remains an explicit hypothesis.</li></ul></section><section><h2>Source-derived bridge: the predictive quotient passes Zero/Span</h2><p>This deduction joins Matter’s affine-generator test to Dirac Time §2. It is proved here from those definitions; no claim of first discovery or Lean certification is made.</p><p><b>Theorem.</b> Let V have finite dimension d over a field, L:V→V and R:V→Y be linear, and a≠0. Set L′=aL+bI. Then N∞(L′,R)=N∞(L,R). Consequently the minimal predictive dimension and the criterion for autonomous present-state closure are unchanged.</p><p><b>Proof.</b> For every j, RL′ʲ=Σₖ₌₀ʲ binomial(j,k)bʲ⁻ᵏaᵏRLᵏ. Thus the length-d observability maps differ by an invertible lower-triangular transformation of their output blocks, with diagonal 1,a,…,aᵈ⁻¹. Their kernels coincide. Cayley–Hamilton identifies these finite kernels with N∞. Equivalently L=(L′−bI)/a gives the reverse inclusion directly.</p><p><b>Return-order refinement.</b> If Rδ=…=RLᵐ⁻¹δ=0 and RLᵐδ≠0, then RL′ʲδ=0 for j&lt;m and RL′ᵐδ=aᵐRLᵐδ. The order of first visibility survives while its amplitude changes. For real continuous generators, R exp(tL′)δ=exp(bt) R exp(atL)δ; a positive a preserves the forward-time orientation.</p><p><b>Physical typing.</b> This theorem transforms the continuation generator L. For a quantum Hamiltonian H, an offset bI disappears from the density Liouvillian −i[H,·], while a positive scaling rescales that Liouvillian. Do not confuse an offset of L with a Hamiltonian gauge shift. The quotient is the same vector space but its induced dynamics need not have the same clock rate.</p><p><b>Why it helps.</b> A static boundary census can be too coarse, yet the predictive equivalence relation itself retains the desired affine invariance. The extension can therefore test what the census forgets without abandoning the original Zero/Span discipline.</p><pre>{
+  &quot;status&quot;: &quot;PASS&quot;,
+  &quot;old_derivatives&quot;: [
+    0,
+    0,
+    1
+  ],
+  &quot;new_derivatives&quot;: [
+    0,
+    0,
+    9
+  ],
+  &quot;triangular_matrix&quot;: [
+    [
+      1,
+      0,
+      0
+    ],
+    [
+      5,
+      3,
+      0
+    ],
+    [
+      25,
+      30,
+      9
+    ]
+  ],
+  &quot;determinant&quot;: 27,
+  &quot;identity&quot;: &quot;O(aL+bI)=T O(L)&quot;,
+  &quot;scope&quot;: &quot;exact integer 3-state witness; general proof in reading notes&quot;
+}</pre><details><summary>Exact integer control code</summary><pre>&quot;&quot;&quot;Prediction fixed before run: O(3L+5I)=T O(L), first return order 2 unchanged; amplitude 9.&quot;&quot;&quot;
+import json
+from pathlib import Path
+from math import comb
+L=[[0,1,0],[0,0,1],[0,0,0]]
+I=[[int(i==j) for j in range(3)] for i in range(3)]
+M=[[3*L[i][j]+5*I[i][j] for j in range(3)] for i in range(3)]
+def mul(A,B):return [[sum(x*y for x,y in zip(row,col)) for col in zip(*B)] for row in A]
+def obs(A):
+ p=I;rows=[]
+ for j in range(3):rows.append(p[0]);p=mul(p,A)
+ return rows
+T=[[comb(j,k)*5**(j-k)*3**k if k&lt;=j else 0 for k in range(3)] for j in range(3)]
+O,Op=obs(L),obs(M)
+assert Op==mul(T,O)
+old=[r[2] for r in O];new=[r[2] for r in Op]
+assert old==[0,0,1] and new==[0,0,9]
+assert T[0][0]*T[1][1]*T[2][2]==27
+out={&#x27;status&#x27;:&#x27;PASS&#x27;,&#x27;old_derivatives&#x27;:old,&#x27;new_derivatives&#x27;:new,&#x27;triangular_matrix&#x27;:T,&#x27;determinant&#x27;:27,&#x27;identity&#x27;:&#x27;O(aL+bI)=T O(L)&#x27;,&#x27;scope&#x27;:&#x27;exact integer 3-state witness; general proof in reading notes&#x27;}
+Path(__file__).with_suffix(&#x27;.json&#x27;).write_text(json.dumps(out,indent=2));print(json.dumps(out))
+</pre></details></section><section><h2>Review disposition and revision plan</h2><table><tr><th>Item</th><th>Action justified now</th></tr>
+<tr><td>B1–B13</td><td>Retain as finite scaffolding; attach explicit object definitions and source connections.</td></tr>
+<tr><td>Mixed census</td><td>Label direct-covariance scaling correctly; report threshold curve and total weight, not just a count.</td></tr>
+<tr><td>Warm ring</td><td>Write “below threshold”; retain Tr X≈0.170835 as reported in the existing edition, not a rerun in this pass.</td></tr>
+<tr><td>Gas label</td><td>Restore the source’s asymptotic family and physical interpretation with its evidence grade. State cut, resolution, dimension and order of limits.</td></tr>
+<tr><td>Oblique disk</td><td>Keep BE=A−A² and R<sub>b</sub>=√|1−4λ|=|1−2ν|. No positivity or ordered complex threshold without added structure.</td></tr>
+<tr><td>Memory witness</td><td>Use original Dirac/neutrino definitions. Retain the earlier toy as a toy, not as a replacement framework.</td></tr>
+<tr><td>Lean</td><td>Inspect existing source modules first. High-value additions: typed affine transformations, the norm-normalization counterexample, and the link between census equivalence and predictive equivalence.</td></tr>
+<tr><td>Actual opened chain</td><td>Still needs the source implementation rerun under generator Zero/Span, matched spectral selection, both endpoint treatments, and stated limits.</td></tr></table></section><section><h2>Independent computations completed in this pass</h2><p>Nine prospective protocol groups passed. These are finite algebraic/numerical checks, not new experimental validation or a fresh Lean certificate. The original models tested are named in the code. The simple oblique-projector check is not the full opened-chain experiment.</p><pre>{
+  &quot;generator_projector_300_trials&quot;: {
+    &quot;worst_projector_error&quot;: 4.4214248910106265e-14,
+    &quot;counts_agree&quot;: true
+  },
+  &quot;oblique_generator_affine&quot;: {
+    &quot;errors&quot;: [
+      2.869873865597306e-17,
+      1.1565168780741127e-15,
+      2.869873865597306e-17
+    ],
+    &quot;idempotent_error&quot;: 0.0
+  },
+  &quot;mixed_direct_dilation&quot;: {
+    &quot;eigenvalues&quot;: [
+      0.15000000000000002,
+      0.85
+    ],
+    &quot;counts&quot;: [
+      1,
+      0
+    ],
+    &quot;weights&quot;: [
+      0.12249999999999998,
+      0.030624999999999996
+    ]
+  },
+  &quot;norm_normalisation_fails_zero&quot;: {
+    &quot;counts&quot;: [
+      1,
+      0
+    ],
+    &quot;thresholds&quot;: [
+      0.025,
+      0.048999999999999995
+    ],
+    &quot;unchanged_cross_weight&quot;: 0.04
+  },
+  &quot;spectral_span_shape_observable&quot;: {
+    &quot;normalised_weights&quot;: [
+      0.25,
+      0.2500000000000001,
+      0.2500000000000001
+    ],
+    &quot;status&quot;: &quot;new observable; zero-span excluded&quot;
+  },
+  &quot;gibbs_affine&quot;: {
+    &quot;covariant_parameters_error&quot;: 2.7755575615628914e-16,
+    &quot;fixed_parameters_difference&quot;: 0.17142265272868204
+  },
+  &quot;two_books&quot;: {
+    &quot;base&quot;: [
+      1.0,
+      9.0
+    ],
+    &quot;offset_3&quot;: [
+      1.0,
+      81.0
+    ],
+    &quot;scale_2&quot;: [
+      16.0,
+      144.0
+    ]
+  },
+  &quot;original_hidden_channel&quot;: {
+    &quot;moments&quot;: [
+      [
+        0.9999999999999998,
+        0.9999999999999998,
+        1.9999999999999996,
+        3.999999999999999
+      ],
+      [
+        0.9999999999999998,
+        0.9999999999999998,
+        0.9999999999999998,
+        0.9999999999999998
+      ]
+    ],
+    &quot;kernels_at_pi&quot;: [
+      [
+        0.9999999999999998,
+        1.224646799147353e-16
+      ],
+      [
+        -0.9999999999999998,
+        -1.224646799147353e-16
+      ]
+    ]
+  },
+  &quot;neutrino_original_operator&quot;: {
+    &quot;energy_errors&quot;: [
+      0.0,
+      8.881784197001252e-16,
+      0.0
+    ],
+    &quot;response&quot;: 0.8648648648648648,
+    &quot;response_derivative&quot;: -0.003652300950562903,
+    &quot;predicted_derivative&quot;: -0.003652300949598247,
+    &quot;energy_derivative_at_equal_rates&quot;: 0
+  },
+  &quot;offset_speed_original_theorem&quot;: {
+    &quot;samples&quot;: 100,
+    &quot;largest_ratio&quot;: 0.16413191667829913,
+    &quot;equality_worst_error&quot;: 1.709743457922741e-14
+  },
+  &quot;status&quot;: &quot;PASS \u2014 all nine protocol groups; algebraic checks, not new physical validation&quot;
+}</pre></section><section><h2>Prospective protocol</h2><details><summary>Open complete text</summary><pre># Zero/Span and retained-record checks — protocol
+
+Written before running the new checks, 2026-11-03. These are finite algebraic checks, not new evidence for a physical phase classification or a collapse threshold.
+
+Primary anchors: Matter at a Scale v5 §3; Non-Normality Is Connection Energy v15 §§5, 11; The Weight Between §§1–3; The Offset Speed Limit Theorem 1; When the Neutrinos Leave v3.1 §2 and Appendix A.7.
+
+1. Generator affine change K&#x27; = aK+bI, a&gt;0: carry the selected spectral sector with the transformation. Orthogonal spectral projectors, their compressed spectra and census must agree to 1e-10. Include an oblique Riesz-projector example using the same selected eigenvalue labels. Do not scale the projector itself.
+2. Direct covariance dilation C&#x27; = aC: X&#x27;=a²X. A fixed-threshold count need not agree. Use explicit positive contractions with a count crossing, not an inadmissible state.
+3. Direct covariance offset C&#x27;=C+bI: X is unchanged. Test the norm-normalised count θ‖C‖² too: predict that it can change under an offset. This is a false control against treating norm normalisation as a complete Zero/Span repair.
+4. A declared spectral-span normalisation X/(lambda_max(C)-lambda_min(C))² is invariant under admissible positive affine changes. It is a new shape observable, not the old physical coupling count; exclude zero span explicitly.
+5. Gibbs covariance: K&#x27;=aK+bI, beta&#x27;=beta/a, mu&#x27;=a mu+b keeps C. Fixed beta,mu is a different experiment and need not keep C.
+6. Operator two books: E_minus(K+bI)=E_minus(K); E_plus need not be invariant. Both scale a^4 under full operator dilation. Field-only scaling with unit edges is a different transformation.
+7. Source-specific memory witness: B=(1,1)/sqrt(2), D1=diag(0,2), D2=diag(1,1). First two moments agree; kernels at pi are +1 and -1. No scalar footprint determines the future.
+8. Neutrino chain: commutator energy equals k² kappa1²/3 + 4k²(kappa2-kappa1)²/15. At equal rates the energy derivative vanishes but the three-moment response derivative is -5/1369. Check with an independent matrix inverse and central difference, derivative tolerance 1e-8.
+9. Offset speed bound: random orthogonal projectors and Hamiltonian tangents must obey tau_dot² &lt;= 4gS with relative tolerance 1e-10. The stated equality tangent must saturate to 1e-9. Use exact matrix derivatives, not time finite differences.
+
+No original source is changed by this protocol. A failed check is reported, never relabelled as a test of the whole framework.
+</pre></details></section><section><h2>Complete runnable verification code</h2><details><summary>Open complete text</summary><pre>&quot;&quot;&quot;Independent finite checks; predictions in zero_span_protocol.md precede this run.&quot;&quot;&quot;
+import json
+from pathlib import Path
+import numpy as np
+from scipy.linalg import expm
+from scipy.special import expit
+
+out = {}
+f2 = lambda x: float(np.vdot(x,x).real)
+def projector(k, rank):
+    _,v=np.linalg.eigh(k)
+    return v[:,:rank]@v[:,:rank].conj().T
+def cross(c,m=1):
+    b=c[:m,m:]
+    return b@b.conj().T
+def count(x,t):
+    return int(np.count_nonzero(np.linalg.eigvalsh(x)&gt;=t))
+def books(k):
+    h=k.conj().T
+    return np.array([f2(k@h-h@k)/8,f2(k@k-h@h)/8])
+def gibbs(k,beta,mu):
+    e,v=np.linalg.eigh(k)
+    return (v*expit(-beta*(e-mu)))@v.conj().T
+
+rng=np.random.default_rng(20261103)
+worst=0.
+for _ in range(100):
+    z=rng.normal(size=(8,8))+1j*rng.normal(size=(8,8)); k=(z+z.conj().T)/2
+    p=projector(k,4)
+    for a,b in [(3.,0.),(.2,5.),(7.,-11.)]:
+        pp=projector(a*k+b*np.eye(8),4)
+        worst=max(worst,float(np.linalg.norm(pp-p)))
+        assert count(cross(pp,4),.09)==count(cross(p,4),.09)
+assert worst&lt;1e-10
+out[&#x27;generator_projector_300_trials&#x27;]={&#x27;worst_projector_error&#x27;:worst,&#x27;counts_agree&#x27;:True}
+
+# Riesz projector by a fixed eigenbasis and contour-selected eigenvalue labels.
+s=np.array([[1.,1.,0.],[0.,1.,1.],[0.,0.,1.]])
+k=s@np.diag([-2.,-.5,3.])@np.linalg.inv(s)
+p=s@np.diag([1.,1.,0.])@np.linalg.inv(s)
+errs=[]
+for a,b in [(3.,0.),(.2,5.),(7.,-11.)]:
+    kp=a*k+b*np.eye(3); e,v=np.linalg.eig(kp); sel=(e-b)/a&lt;0
+    pp=v@np.diag(sel.astype(float))@np.linalg.inv(v)
+    errs.append(float(np.linalg.norm(pp-p)))
+assert max(errs)&lt;1e-10
+out[&#x27;oblique_generator_affine&#x27;]={&#x27;errors&#x27;:errs,&#x27;idempotent_error&#x27;:f2(p@p-p)}
+
+c=np.array([[.5,.35],[.35,.5]])
+raw=[count(cross(x),.09) for x in [c,.5*c]]
+assert raw==[1,0] and np.allclose(cross(.5*c),.25*cross(c))
+out[&#x27;mixed_direct_dilation&#x27;]={&#x27;eigenvalues&#x27;:np.linalg.eigvalsh(c).tolist(),&#x27;counts&#x27;:raw,&#x27;weights&#x27;:[float(cross(c)[0,0]),float(cross(.5*c)[0,0])]}
+c=np.array([[.3,.2],[.2,.3]]); shifted=c+.2*np.eye(2)
+normcounts=[count(cross(x),.1*np.linalg.norm(x,2)**2) for x in [c,shifted]]
+assert normcounts==[1,0] and np.allclose(cross(c),cross(shifted))
+out[&#x27;norm_normalisation_fails_zero&#x27;]={&#x27;counts&#x27;:normcounts,&#x27;thresholds&#x27;:[.1*np.linalg.norm(x,2)**2 for x in [c,shifted]],&#x27;unchanged_cross_weight&#x27;:.04}
+normed=[]
+for a,b in [(1.,0.),(.5,.2),(1.,.2)]:
+    x=a*c+b*np.eye(2); e=np.linalg.eigvalsh(x); assert min(e)&gt;0 and max(e)&lt;1
+    normed.append(float(cross(x)[0,0]/np.ptp(e)**2))
+assert np.ptp(normed)&lt;1e-12
+out[&#x27;spectral_span_shape_observable&#x27;]={&#x27;normalised_weights&#x27;:normed,&#x27;status&#x27;:&#x27;new observable; zero-span excluded&#x27;}
+
+k=np.array([[.2,1.],[1.,-.4]]); a,b,beta,mu=3.,.7,2.,.1
+c=gibbs(k,beta,mu)
+err=float(np.linalg.norm(gibbs(a*k+b*np.eye(2),beta/a,a*mu+b)-c))
+fixed=float(np.linalg.norm(gibbs(a*k+b*np.eye(2),beta,mu)-c))
+assert err&lt;1e-12 and fixed&gt;.01
+out[&#x27;gibbs_affine&#x27;]={&#x27;covariant_parameters_error&#x27;:err,&#x27;fixed_parameters_difference&#x27;:fixed}
+k=np.array([[1.,1.],[-1.,2.]])
+base=books(k); shift=books(k+3*np.eye(2)); scale=books(2*k)
+assert np.isclose(base[0],shift[0]) and not np.isclose(base[1],shift[1]) and np.allclose(scale,16*base)
+out[&#x27;two_books&#x27;]={&#x27;base&#x27;:base.tolist(),&#x27;offset_3&#x27;:shift.tolist(),&#x27;scale_2&#x27;:scale.tolist()}
+
+b=np.ones((1,2))/np.sqrt(2); ds=[np.diag([0.,2.]),np.eye(2)]
+moments=[[float((b@np.linalg.matrix_power(d,n)@b.T)[0,0]) for n in range(4)] for d in ds]
+kernels=[complex((b@expm(-1j*np.pi*d)@b.T)[0,0]) for d in ds]
+assert np.allclose(moments[0][:2],moments[1][:2]) and abs(kernels[0]-kernels[1])&gt;1.99
+out[&#x27;original_hidden_channel&#x27;]={&#x27;moments&#x27;:moments,&#x27;kernels_at_pi&#x27;:[[z.real,z.imag] for z in kernels]}
+
+n=20; mu=np.zeros((n,n),complex)
+for l in range(n-1): mu[l,l+1]=mu[l+1,l]=(l+1)/np.sqrt((2*l+1)*(2*l+3))
+errs=[]
+for k,k1,k2 in [(1.,.3,2.),(2.,1.5,.4),(.7,4.,9.)]:
+    l=-1j*k*mu-np.diag([0,k1]+[k2]*(n-2))
+    expected=k*k*k1*k1/3+4*k*k*(k2-k1)**2/15
+    errs.append(abs(books(l)[0]-expected))
+def response(k2):
+    l=-1j*mu[:3,:3]-np.diag([0,1,k2])
+    return float(np.linalg.inv(np.eye(3)-l)[0,0].real)
+h=1e-5;der=(response(1+h)-response(1-h))/(2*h)
+assert max(errs)&lt;1e-10 and abs(response(1)-32/37)&lt;1e-12 and abs(der+5/1369)&lt;1e-8
+out[&#x27;neutrino_original_operator&#x27;]={&#x27;energy_errors&#x27;:errs,&#x27;response&#x27;:response(1),&#x27;response_derivative&#x27;:der,&#x27;predicted_derivative&#x27;:-5/1369,&#x27;energy_derivative_at_equal_rates&#x27;:0}
+
+ratios=[];eqerr=[]
+for _ in range(100):
+    z=rng.normal(size=(8,8))+1j*rng.normal(size=(8,8)); q,_=np.linalg.qr(z)
+    p=q[:,:4]@q[:,:4].conj().T; c=p[:3,:3]; ident=np.eye(8)
+    w=-np.linalg.inv(c@(np.eye(3)-c)); s=-float(np.trace(w).real)
+    f=np.zeros((8,8),complex);f[:3,:3]=w
+    t=p@f@(ident-p)+(ident-p)@f@p
+    z=rng.normal(size=(8,8))+1j*rng.normal(size=(8,8)); h=(z+z.conj().T)/2
+    v=-1j*(h@p-p@h);g=f2(v)/2;dot=float(np.trace(w@v[:3,:3]).real)
+    ratios.append(dot*dot/(4*g*s))
+    ge=f2(t)/2; de=float(np.trace(w@t[:3,:3]).real)
+    eqerr.append(abs(de*de/(4*ge*s)-1))
+assert max(ratios)&lt;=1+1e-10 and max(eqerr)&lt;1e-9
+out[&#x27;offset_speed_original_theorem&#x27;]={&#x27;samples&#x27;:100,&#x27;largest_ratio&#x27;:max(ratios),&#x27;equality_worst_error&#x27;:max(eqerr)}
+out[&#x27;status&#x27;]=&#x27;PASS — all nine protocol groups; algebraic checks, not new physical validation&#x27;
+Path(__file__).with_name(&#x27;zero_span_results.json&#x27;).write_text(json.dumps(out,indent=2))
+print(json.dumps(out,indent=2))
+</pre></details></section><section><h2>Source inventory and honest reading ledger</h2><table><tr><th>Date / source</th><th>Coverage in this pass</th></tr><tr><td>2026-11-01<br><a href="https://doi.org/10.5281/zenodo.23858157">When the Neutrinos Leave: Decoupling History and the Threshold for Primordial Black Hole Formation</a></td><td>Full text and appendices read</td></tr><tr><td>2026-10-31<br><a href="https://doi.org/10.5281/zenodo.23847114">Two Trees in One Ball, version 4</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-30<br><a href="https://doi.org/10.5281/zenodo.23787997">Non-Normality Is Connection Energy</a></td><td>Full text and appendices read</td></tr><tr><td>2026-10-30<br><a href="https://doi.org/10.5281/zenodo.23787997">Non-Normality Is Connection Energy</a></td><td>Full text and appendices read</td></tr><tr><td>2026-10-28<br><a href="https://doi.org/10.5281/zenodo.23726273">Electron Screening in Metal Deuterides: Measurement Systematics, Evolving Target State, and an Experimental Arbitration Protocol (SCREEN-PROG-04)</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-27<br><a href="https://doi.org/10.5281/zenodo.23698438">Colour Selects the Leader</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-27<br><a href="https://doi.org/10.5281/zenodo.23690415">The Weight Between</a></td><td>Full text and appendices read</td></tr><tr><td>2026-10-27<br><a href="https://doi.org/10.5281/zenodo.23689131">The Offset Speed Limit</a></td><td>Full text and appendices read</td></tr><tr><td>2026-10-23<br><a href="https://doi.org/10.5281/zenodo.23590925">Continuous edition v4 · card set v7 (B1–B207)</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-20<br><a href="https://doi.org/10.5281/zenodo.23493466">Beyond the Event Horizon: An Operator-First Theory of Persistent Geometry and Black Hole Dynamics</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-13<br><a href="https://doi.org/10.5281/zenodo.23351688">Band-Edge Rectification Test</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-13<br><a href="https://doi.org/10.5281/zenodo.23351266">Intrinsic Quantum Geometric Tensor on the Grassmannian and Spectral Lower Bounds on Dissipation</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-10-13<br><a href="https://doi.org/10.5281/zenodo.23340757">VOTKP: The Vector of Traits Kept under Peeling</a></td><td>Partially read; original HTML retrieved to recover equations</td></tr><tr><td>2026-10-13<br><a href="https://doi.org/10.5281/zenodo.23340757">VOTKP: The Vector of Traits Kept under Peeling</a></td><td>Partially read; original HTML retrieved to recover equations</td></tr><tr><td>2026-10-08<br><a href="https://doi.org/10.5281/zenodo.23245792">The Permutation Coboundary Constant of the Complete Complex Is \(k/3\) for Every \(k\ge4\): Including the Powers of Two, with Four Hamming-Native Readings That Do Not Obstruct</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-29<br><a href="https://doi.org/10.5281/zenodo.23043570">Light Keeps the Ledger: Matter, Direction, and the Wall Between Them</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-29<br><a href="https://doi.org/10.5281/zenodo.23043570">Light Keeps the Ledger: Matter, Direction, and the Wall Between Them</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-29<br><a href="https://doi.org/10.5281/zenodo.23028785">What Tesla Saw</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-27<br><a href="https://doi.org/10.5281/zenodo.23002919">Universal Projector Geometry from Electrical Measurements A Coordinate-Free Framework for Transport, Persistence, and Emergent Structure</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-27<br><a href="https://doi.org/10.5281/zenodo.22986657">What Russell Saw: Walter Russell&#x27;s Universe of Paired Motion, Read Against a Century of Physics</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-26<br><a href="https://doi.org/10.5281/zenodo.22979186">The Dirac Time of the Gigantefermion: Memory First, Projector Geometry, Retained History, and the Cost of an Arrow</a></td><td>Full text and appendices read</td></tr><tr><td>2026-09-26<br><a href="https://doi.org/10.5281/zenodo.22979186">The Dirac Time of the Gigantefermion: Memory First, Projector Geometry, Retained History, and the Cost of an Arrow</a></td><td>Full text and appendices read</td></tr><tr><td>2026-09-25<br><a href="https://doi.org/10.5281/zenodo.22959910">The Ledger Outlives the Metric: Wall Species, the Reciprocity Obstruction, and a Measured Crossing Behind an Operator-Side Reading of Entropic Gravity</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-25<br><a href="https://doi.org/10.5281/zenodo.22959175">Five-Dimensional Non-Normal Stability Operator with Gradient-Driven Interface Coupling for Zero-Precursor Filamentary Fractures</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-17<br><a href="https://doi.org/10.5281/zenodo.22812168">Certified Obstructions and Exact Forcing: Thickness Bounds, Nine-Colorings, and Integer Dual Certificates for Two Open Benchmarks</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-06<br><a href="https://doi.org/10.5281/zenodo.22555919">The Offset Belongs to the Boundary: the trace split of the entanglement Hamiltonian, a measured Clausius region, and an offset with no bulk</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-09-06<br><a href="https://doi.org/10.5281/zenodo.22543487">What Transport Keeps Projector selection, conserved pairings, and spectral geometry after the Ramanujan Challenge</a></td><td>Full text and appendices read</td></tr><tr><td>2026-09-04<br><a href="https://doi.org/10.5281/zenodo.22307184">A subgraph density obstruction to biplanarity, and the thickness of inflated cycles</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-24<br><a href="https://doi.org/10.5281/zenodo.22080702">The Three-Body Problem, Operator-First: A Complete Spectral Anatomy of Relational Transport on the Shape Sphere, a Conserved Record Measured Along the Figure-Eight, and the Shape Manifold Read as a Birefringent Crystal</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-20<br><a href="https://doi.org/10.5281/zenodo.22019893">Matter at a Scale: Zero, Span, and the Logarithm Between Them</a></td><td>Full text and appendices read</td></tr><tr><td>2026-08-20<br><a href="https://doi.org/10.5281/zenodo.22019893">Matter at a Scale: Zero, Span, and the Logarithm Between Them</a></td><td>Full text and appendices read</td></tr><tr><td>2026-08-19<br><a href="https://doi.org/10.5281/zenodo.22013524">Transient Structure at Solar Rigidity Interfaces and the Exceptional Point of the Dynamo Wave: An Operator-First Study of the Sun</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-17<br><a href="https://doi.org/10.5281/zenodo.21978567">The Operator-First Relational Atlas</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-13<br><a href="https://doi.org/10.5281/zenodo.21918464">The Price of a Direction: Boundary Channel Budgets, Directional Capacity, and Kakeya Structure in Operator Transport</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-09<br><a href="https://doi.org/10.5281/zenodo.21860370">Foundational Operator Field Theory on Stratified Manifolds: Isotropic Backgrounds, Gradient Relaxation, and Projector Stability; A new approach for Resolving Cosmic Singularity and Vacuum Divergence</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-09<br><a href="https://doi.org/10.5281/zenodo.21855591">The Square Case: Gram Reduction and Spectral Transport for N=d+1 Bodies</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-08<br><a href="https://doi.org/10.5281/zenodo.21855787">Spectral Stress on a Conservative Matrix Field curvature of a flat connection&#x27;s spectral sub-bundle, and an exceptional point beside the origin</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-08-05<br><a href="https://doi.org/10.5281/zenodo.21799194">The Companion-Matrix Projector Diagnostic: An Exact Order-2 Theorem, a Confirmed Phase Mechanism for Rotating Order-3 Systems, an Intrinsic Casoratian Invariant, a Calibrated Account of the All-Real-Eigenvalue Order-3 Case, and a Nonzero Projector Curvature over a Flat Conservative Matrix Field</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-06-30<br><a href="https://doi.org/10.5281/zenodo.21089304">Intrinsic Emergent Transport Geometry, Emergent Metrics from Spectral Projector Hierarchies</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-06-30<br><a href="https://doi.org/10.5281/zenodo.21089304">Intrinsic Emergent Transport Geometry, Emergent Metrics from Spectral Projector Hierarchies</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-06-24<br><a href="https://doi.org/10.5281/zenodo.20834719">Spectral Stability Across Obstruction Interfaces in Geometric Transport Systems: Effective Inertia Tensors and Gluing Dynamic</a></td><td>Retrieved/inventoried; full reading pending</td></tr><tr><td>2026-06-23<br><a href="https://doi.org/10.5281/zenodo.20818169">The 5D Spectral Anatomy of Four-Body Obstructions: Kinematic Transport Geometry on Stratified Shape Manifolds</a></td><td>Retrieved/inventoried; full reading pending</td></tr></table></section><section><h2>Remaining work</h2><p>Complete the original VOTKP HTML, then the latest colour/light papers, Two Trees in One Ball, FOFT, Price of a Direction, the boundary-offset and metric-ledger papers, and the remaining relevant catalogue entries. Source reading is not finished. Update the formal edition only after the claim-to-source map and actual-chain checks are reconciled. Preserve failed predictions and explicitly distinguish author-reported numerical results from reruns.</p></section></html>

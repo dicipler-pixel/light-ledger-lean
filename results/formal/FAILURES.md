@@ -1,0 +1,159 @@
+# Failure register
+
+Everything in this audit that did **not** pass, kept so it can be retried a different way later.
+Three kinds: statements false as printed (**A**), true statements not yet formalized and why
+(**B**), numerical claims that did not reproduce (**C**), and formalization attempts that failed
+during this run (**D**, filled from the worker reports).
+
+Nothing here is discarded. An entry is closed only by a compiling theorem or a corrected paper.
+
+---
+
+## A. False as printed — refuted, three of them machine-checked
+
+**A1. MTOD eq. (4) prints "projectors" where WPMK Theorem 8 needs *orthogonal* projectors.**
+Refuted in Lean: `Fit.MThm8_fails_without_orthogonality` (in `Refutations.lean`). The path
+`P(c) = [[c, 10], [c(1−c)/10, 1−c]]` is idempotent, `C = P(c)₀₀ = c ∈ (0,1)`, and at `c = 1/5`
+the printed bound fails: `τ̇² = 625/16` against `4gS = 5009/200`. Fix: one word.
+*Retry:* none needed for the statement. The **true** theorem (`P = P†` ⟹ `τ̇² ≤ 4gS`, WPMK A.5)
+is not in Lean yet — that is a live target.
+
+**A2. MTOD (2) and WPMK §4 give the empty/full log-odds without a Gaussian hypothesis.**
+Refuted in Lean: `Fit.empty_full_needs_gaussian`. Two two-mode states with the same one-body
+`C = diag(1/4,1/4)`: the product state has log-odds `log 9`, the correlated state
+`¾|00⟩⟨00| + ¼|11⟩⟨11|` has `log 3`. Atlas B151 prints the hypothesis ("For a Gaussian fermion
+state"); the two papers drop it.
+*Retry:* formalize the Gaussian version — `P(empty) = Π(1−νᵢ)` for a product state — which is
+finite and doable, and would restore the `[T]` on the right hypothesis.
+
+**A3. MTOD §5's complex chain is asserted for `z ≠ −1` but is ill-posed at `z = 0`.**
+`Fit.gamma_at_zero`: `‖Γ(0)‖ = 1` while `Re 0 = 0`, and `Log 0` is undefined. The repaired
+statement is machine-checked: `Fit.gamma_norm_lt_one_iff` holds for every `z ≠ −1`, including
+`z = 0`, with both sides false.
+*Retry:* none — the Lean statement is the repair.
+
+**A4. WPMK Prop 10(c) omits the branch-domain condition on the shifted contour.**
+*Not* refuted in Lean (needs contour integration). Analytic counterexample: `K = diag(1,10)`,
+`Γ` the ellipse `1.1 + 0.9cos t + 0.2i sin t` (real range `[0.2,2]`, principal-log admissible,
+encloses 1 not 10), `c = −0.8`. Then `K + cI` is positive, `λ + c = 0.2 > 0`, `Γ + c` still
+encloses `0.2` and excludes `9.2` — but `Γ + c` has real range `[−0.6,1.2]`, crosses the cut and
+winds once about the origin, so the integral is undefined as printed.
+*Retry:* for a diagonal `K` the ledger is a finite sum, so this is formalizable without complex
+analysis — a good next target.
+
+**A5. Atlas B124: "the two eigenvalues stay three units apart."** The gap is `3 + y/10`
+(`3.01` at `y = 0.1`); WPMK prints it correctly. Wording only.
+
+**A6. Atlas B126 prints `q_C(b) ≥ 0` without `K = K† > 0` and without `[P,K] = 0`.**
+Witness for the missing positivity: `K = [[2,9],[0,5]]`, `P_Γ = [[1,−3],[0,0]]`, `b = (1,1)` gives
+`q = −1` while `spec K = {2,5}`. **CLOSED in the commuting case, OPEN in general**, by `Fit.b126_nonneg`: under `K.PosDef`,
+`P = Pᴴ = P²` and `P K = K P`, the form is `(P b)† K⁻¹ (P b) ≥ 0`. The commutation hypothesis is
+not in the card either and is required — and it is not cosmetic: `P K = K P` means `K` preserves
+the retained and discarded sectors separately, so the coupling block `P K (1−P)` vanishes. That is
+the *uncoupled* case. A coupled sector split need not give a positive form, and that harder case is
+what the Yang–Mills Schur-inertia certificate is built for. Record the entry as proved under the
+commuting hypothesis and open to the extent the card claims more.
+
+**A7. My own spec's complex shift law was false.** `ledger_shift_log` was written for complex
+`λ, c` with only `λ ≠ 0` and `λ + c ≠ 0`. It fails: `λ = −1, c = 2` gives `log(λ+c) = log 1 = 0`
+against `log(−1) + log(−1) = 2πi`. Refuted in Lean by `Fit.ledger_shift_log_as_stated_false`, with
+the singleton witness `ledger_shift_log_fin1_counterexample`. The repairs are proved:
+`ledger_shift_log_real` (the paper's actual positive-real domain) and
+`diagonalLogLedger_shift_of_arg` (complex, with the argument window that legitimises
+`Complex.log_mul`). *Retry:* none — this one is closed, and it is a reminder that a branch cut is a
+hypothesis, not a technicality.
+
+---
+
+## B. True, not formalized — with the exact obstruction
+
+**B1. `α₀ ≤ 2(g²F)^{1/3}` for a general finite spectrum** (Light Cor. 4.8 = WPMK Cor. 7).
+Obstruction: real cube roots combined with Hölder at exponents `3/2` and `3`. Attempted in batch
+E; see D.
+*Retry:* prove the weighted AM–GM form `3·Σw/t ≤ 2·Σw/t²·?`… the clean route is
+`Real.geom_mean_le_arith_mean_weighted` with weights `wᵢ`.
+
+**B2. The wall metric `g(0,y) = diag(1,−2y)/(1−y³)²`** (WPMK Thm 13). Obstruction: derivative of
+a matrix-valued function of two real parameters; needs a Fréchet-derivative layer over
+`ℝ × ℝ → Matrix (Fin 2) (Fin 2) ℂ`. The *algebraic* parts (idempotence, trace, self-adjointness
+locus) are formalized — batch D.
+
+**B3. The contour ledger. CLOSED for diagonal `K`.** `Fit.ledger_diagonal` proves
+`(2πi)⁻¹∮_{|z−c|=R} f(z) Tr(z−K)⁻¹ dz = Σ f(λᵢ)` for a diagonal `K` whose spectrum lies inside the
+circle, from Mathlib's Cauchy formula — the paper's ledger as an integral, not a definition. With
+`f = log` it is the trace-log. The scalar parts are also proved: the shift law on its real domain,
+the complex shift under an argument window, the scale law, and `τ = log det(I−C) − log det C`
+(MTOD eq. (2)). What remains open is a **general** `K`: the Riesz projector and the contour
+transport need the spectral theorem, so that is a genuine next target, not a variation.
+
+**B4. `A = 2c/π²`, the census logarithm coefficient** (MTOD §1). Obstruction: a CFT asymptotic,
+not finite algebra — no formal statement is even available. Also unreproduced numerically (C1).
+
+**B5. The census exit at `⟨K⟩ = 2`** (MTOD §6.2). Obstruction: a finite-block spectral
+computation whose continuum limit is not established; the value moves with the endpoint filter
+(C2). MTOD itself grades the crossing `[V]` and the explanation `[C]`.
+
+**B6. The neutrino ledger test `W` and the factor ≈ 2** (WPMK §7.4). Obstruction: external
+simulation code; recomputed only from the shipped artifacts (ratio 0.5124).
+
+**B7. Every `[H]` reading** — light as carrier, matter as source, `Γ` as a physical reflection
+coefficient. Not propositions; nothing to formalize.
+
+---
+
+## C. Numerically unreproduced
+
+**C1. `A = 2c/π²` to five digits.** My own free-fermion count, block sizes up to 800, gives
+`N/(ln ℓ · ln 1/ε) ≈ 0.23–0.26`, not 0.2026. Pre-asymptotic, so inconclusive rather than
+refuted; the script behind `0.202692` is not in the shipped package.
+*Retry:* block sizes ~10⁴ with an extrapolation in `1/ln ℓ`, or locate the original script.
+
+**C2. The exit digits at filter `1e-12`.** Shipped record `review/incoming_exit_filter_results.json`
+has `0.1227913656` and `0.4742279558`; the paper's `s09` prints `0.122721579` and `0.474123961`.
+*Retry:* fix the filter protocol before quoting any digit beyond the 5th.
+
+**C3. K2 fails at `0.10069 > 0.05`.** Kept as a designed failure: the paper's own kill line, and
+the reason the ledger's linear reading cannot carry the whole memory claim.
+
+---
+
+## D. Formalization attempts in this run — what failed and what it cost
+
+The batches were run in parallel against the spec in `.scratch/fit/FORMALIZE_SPEC.md`. Result:
+**18 of 18 targets proved exactly as stated, none weakened**, including the two the spec expected
+to resist — `alpha0_cube_bound` (real cube roots and Hölder) and `wallChart_metric_formula` (a
+derivative-defined metric).
+
+| batch | target | outcome |
+|---|---|---|
+| A | `smithPower_eq_normSq`, `gamma_norm_lt_one_iff`, `gamma_norm_eq_one_iff` | proved as stated |
+| B | `exit_quadratic`, `exit_closed_form`, `exit_lt_critical` | proved as stated |
+| C | `books_ratio_scalar_edge`, `traceless_sq_eq_q_smul_one`, `q_eq_zero_iff_sq_eq_zero` | proved as stated |
+| D | `wallChart_idem`, `wallChart_trace`, `wallChart_selfAdjoint_iff`, `wallChart_metric_formula` | proved, including the optional metric formula |
+| E | `ladder_cauchy`, `alpha0_cube_bound` | proved as stated — E2 was expected to resist |
+| F | cross-library dictionary | proved as stated |
+
+**D1. Build-order failure in votkp-lean (tooling, not mathematics).** The first sweep reported
+`built=13 failed=4`; all four errors were `object file ... does not exist` for `VOTKP.Smith.olean`
+and `VOTKP.Observer.olean`. Recompiling in dependency order gave 15/15 with no errors.
+*Retry note:* a `lake build` would have ordered these; with plain `lean` the order is manual.
+
+**D2. The spec's own omission.** Batch C's definitions (`edge`, `bookMinus`, `bookPlus`, `q`) were
+described in words but not given as Lean code; the worker reconstructed them from WPMK's text and
+added `q_eq_half_symmetric_sub_skew` to certify that `q` is the trace form the paper means.
+*Retry note:* a spec for a formalization should ship the definitions, not only their prose.
+
+**D3. What resists and why** — see §B above. Of the two entries I expected to cost a project,
+the B126 positivity turned out short — `P * K⁻¹ = Pᴴ K⁻¹ P` from Hermitian idempotence and
+`[P,K] = 0`, then `K⁻¹ ⪰ 0` — and is now `b126_nonneg` in the package. The contour ledger for a
+diagonal `K` is the one still open.
+
+**D4. `Matrix.PosDef` over `ℂ` needs `open scoped ComplexOrder` — and I got this wrong first.**
+The B126 spec was written with `(hK : K.PosDef)` on a complex matrix and failed with
+`failed to synthesize PartialOrder ℂ`. I recorded that as "`PosDef` does not exist over ℂ"; that is
+false. Mathlib supplies a scoped `PartialOrder ℂ` through `ComplexOrder`, and with
+`open scoped ComplexOrder` everything works, including `Matrix.PosDef.inv`, so no explicit
+`PosDefC` predicate is needed. The worker found this and proved the target unchanged.
+*Retry note:* a missing `open scoped` looks exactly like a missing instance. Check the scoped
+namespaces (`ComplexOrder`, `MatrixOrder`, `Matrix.Norms.L2Operator`) before concluding that a
+Mathlib notion is unavailable over a type.

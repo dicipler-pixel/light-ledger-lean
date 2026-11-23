@@ -1,0 +1,40 @@
+=== exact ground-row dictionary and Holder step ===
+t=[1.  1.5 3. ], w=[0.5 0.3 0.2]
+S_-2=g=0.655555555555556; 2S_-1=alpha=1.53333333333333; S_+1=F=1.55; S_-3=M3=0.596296296296296
+Holder: S_-1=0.766666666666667 <= S_-2^(2/3) S_+1^(1/3)=0.873340433785589
+alpha=1.53333333333333 <= 2(g^2 F)^(1/3)=1.74668086757118; slack=0.213347534237846
+CS identity alpha^2=2.35111111111111 <= 4 F M3=3.69703703703704
+
+=== equality and zero-support edge cases ===
+gaps=[2.0], weights=[3.0]: alpha/bound=1, residual=0
+gaps=[1.0, 2.0], weights=[1.0, 1.0]: alpha/bound=0.896280949311433, residual=0.347164750410847
+gaps=[1.0, 1.0], weights=[1.0, 2.0]: alpha/bound=1, residual=0
+K=diag(1,0), H=diag(0,1): every ground-row S_k=0.0, alpha=g=F=0
+Corollary 7 numerical equality: alpha - 2(g^2F)^(1/3) = 0.0; no active gap; log(S_k) is undefined
+
+=== symbolic divided-difference / Light secant identity ===
+(R(y2)-R(y1))/(y2-y1) = 2*t*w/((-t**2 + y1)*(-t**2 + y2))
+minus Light secant = 0
+at y1=y2=0 Light secant = 2*w/t**3 ; Atlas divided difference is 0/0
+
+=== Atlas B131 shipped numerical witness, recomputed ===
+R(0)=1.53333333333333, R(.5)=2.65546218487395
+B=2.24425770308123, beta=4, B/2=1.12212885154062, 2 M3=1.19259259259259
+B/beta=0.561064425770308 <= g=0.655555555555556 <= F^(1/4)(B/2)^(3/4)=1.21650800530241
+2 a g=1.31111111111111 <= alpha=1.53333333333333 <= 2(g^2F)^(1/3)=1.74668086757118; alpha^2-2FB=-4.60608776844071
+
+=== independent randomized checks (dense positive support) ===
+1000 cases: Holder violations=0 at tolerance 1+1e-12
+rung+1 commutator worst abs/scale error=8.101e-16
+divided-difference vs secant worst abs/scale error=2.945e-13
+
+=== hypothesis stress tests (outside the stated domains) ===
+signed gaps t=[-100.    1.], w=[ 1. 50.]: alpha=99.98, 2(g^2F)^(1/3)=-100.000133333289, alpha<=rhs is False; S_+1=-50.0 so log S_+1 is not real
+signed weights t=[1. 2.], w=[ 1. -3.]: alpha^2=1, 4FM_-3=-12.5, alpha^2<=rhs is False
+also alpha=-1, 2(g^2F)^(1/3)=-1.35720880829745
+
+=== Light 4.7 logarithmic derivative (raw-source check) ===
+simplified d log(beta)/dt = -(t**4 + t**2*ya + t**2*yb - 3*ya*yb)/(t*(t**2 - ya)*(t**2 - yb))
+difference from quoted expression = 0
+numerator over t*(t^2-ya)*(t^2-yb) = -t**4 - t**2*ya - t**2*yb + 3*ya*yb
+at t=1,ya=0,yb=.5 derivative = -3.0

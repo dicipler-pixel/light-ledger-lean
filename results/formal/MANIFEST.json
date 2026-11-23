@@ -1,0 +1,485 @@
+[
+ {
+  "theorem": "smithPower_eq_normSq",
+  "file": "Seams.lean",
+  "statement": "(x y : \u211d) : LightBridges.smithPower x y = Complex.normSq (((x : \u2102) + Complex.I * y - 1) / ((x : \u2102) + Complex.I * y + 1))",
+  "paper_claim": "Light \u00a74.9c / MTOD \u00a72.1",
+  "gloss": "Light `smithPower` is the squared modulus of the Cayley response"
+ },
+ {
+  "theorem": "gamma_norm_lt_one_iff",
+  "file": "Seams.lean",
+  "statement": "(z : \u2102) (hz : z \u2260 -1) : \u2016(z - 1) / (z + 1)\u2016 < 1 \u2194 0 < z.re",
+  "paper_claim": "MTOD \u00a75, \"the half-turn\"",
+  "gloss": "|Gamma(z)| < 1 iff Re z > 0, every z != -1 (z = 0 included)"
+ },
+ {
+  "theorem": "gamma_norm_eq_one_iff",
+  "file": "Seams.lean",
+  "statement": "(z : \u2102) (hz : z \u2260 -1) : \u2016(z - 1) / (z + 1)\u2016 = 1 \u2194 z.re = 0",
+  "paper_claim": "MTOD \u00a75, rim",
+  "gloss": "|Gamma(z)| = 1 iff Re z = 0"
+ },
+ {
+  "theorem": "gamma_sq_eq_smithPower",
+  "file": "Seams.lean",
+  "statement": "(a b : \u211d) (ha : 0 < a) : MatterGas.gamma a b ^ 2 = LightBridges.smithPower (b / a) 0",
+  "paper_claim": "MatterGas gamma / VOTKP Thm 8.1 / Atlas B97",
+  "gloss": "the two libraries' Cayley coordinates agree"
+ },
+ {
+  "theorem": "census_threshold_dictionary",
+  "file": "Seams.lean",
+  "statement": "(nu eps : \u211d) (he : eps < (1 : \u211d) / 2) : LightBridges.transition_window_iff_weight eps nu he.le = (MatterGas.census_threshold_iff nu eps he).symm",
+  "paper_claim": "Light Thm 5.1 / Atlas B133 / MTOD \u00a72",
+  "gloss": "the two census theorems are the same proposition"
+ },
+ {
+  "theorem": "census_threshold_iff_of_le",
+  "file": "Seams.lean",
+  "statement": "(nu eps : \u211d) (he : eps \u2264 (1 : \u211d) / 2) : eps * (1 - eps) \u2264 nu * (1 - nu) \u2194 eps \u2264 nu \u2227 nu \u2264 1 - eps",
+  "paper_claim": "Light Thm 5.1 (eps <= 1/2)",
+  "gloss": "bridge between the two hypothesis forms"
+ },
+ {
+  "theorem": "exit_quadratic",
+  "file": "Seams.lean",
+  "statement": "(u v : \u211d) : (v^2 + 1 - u^2)^2 - 4*v^2 = u^4 \u2194 v^4 - 2*(1+u^2)*v^2 + (1 - 2*u^2) = 0",
+  "paper_claim": "MTOD Prop. 3 (inverse)",
+  "gloss": "E(0)E(pi) = u^2 as a quadratic in v^2"
+ },
+ {
+  "theorem": "exit_closed_form",
+  "file": "Seams.lean",
+  "statement": "(u : \u211d) (hu0 : 0 < u) (hu : u < 1 / Real.sqrt 2) : let v",
+  "paper_claim": "MTOD \u00a76.2 closed form",
+  "gloss": "v_exit^2 = 1+u^2-u sqrt(u^2+4) solves it"
+ },
+ {
+  "theorem": "exit_lt_critical",
+  "file": "Seams.lean",
+  "statement": "(u : \u211d) (hu0 : 0 < u) (hu : u < 1 / Real.sqrt 2) : Real.sqrt (1 + u^2 - u * Real.sqrt (u^2 + 4)) < 1 - u",
+  "paper_claim": "MTOD \u00a76.2",
+  "gloss": "the exit lies strictly before the critical point"
+ },
+ {
+  "theorem": "ladder_cauchy",
+  "file": "Seams.lean",
+  "statement": "{\u03b9 : Type*} [Fintype \u03b9] (w t : \u03b9 \u2192 \u211d) (ht : \u2200 i, 0 < t i) (hw : \u2200 i, 0 \u2264 w i) : (\u2211 i, w i / t i)^2 \u2264 (\u2211 i, w i / t i^2) * (\u2211 i, w i)",
+  "paper_claim": "WPMK Prop. 5, rung (-2,0)",
+  "gloss": "finite Cauchy-Schwarz step"
+ },
+ {
+  "theorem": "alpha0_cube_bound",
+  "file": "Seams.lean",
+  "statement": "{\u03b9 : Type*} [Fintype \u03b9] (w t : \u03b9 \u2192 \u211d) (ht : \u2200 i, 0 < t i) (hw : \u2200 i, 0 \u2264 w i) (hne : \u2203 i, 0 < w i) : 2 * (\u2211 i, w i / t i) \u2264 2 * (((\u2211 i, w i / t i^2)^2 * (\u2211 i, w i * t i)) ^ ((1:\u211d)/3))",
+  "paper_claim": "Light Cor. 4.8 = WPMK Cor. 7",
+  "gloss": "alpha0 <= 2 (g^2 F)^(1/3) for a finite ground row"
+ },
+ {
+  "theorem": "books_ratio_scalar_edge",
+  "file": "Seams.lean",
+  "statement": "(d1 d2 a : \u211d) (hsum : d1 + d2 \u2260 0) (ha : a \u2260 0) : bookMinus (edge d1 d2 a) / bookPlus (edge d1 d2 a) = ((d1 - d2) / (d1 + d2))^2",
+  "paper_claim": "Atlas B189",
+  "gloss": "E-/E+ = Gamma^2 on a scalar edge"
+ },
+ {
+  "theorem": "traceless_sq_eq_q_smul_one",
+  "file": "Seams.lean",
+  "statement": "(T : Matrix (Fin 2) (Fin 2) \u211d) (htr : T 0 0 + T 1 1 = 0) : T * T = q T \u2022 (1 : Matrix (Fin 2) (Fin 2) \u211d)",
+  "paper_claim": "Atlas B199 / WPMK Thm 11",
+  "gloss": "T^2 = q(T) 1 for traceless 2x2"
+ },
+ {
+  "theorem": "q_eq_zero_iff_sq_eq_zero",
+  "file": "Seams.lean",
+  "statement": "(T : Matrix (Fin 2) (Fin 2) \u211d) (htr : T 0 0 + T 1 1 = 0) : q T = 0 \u2194 T * T = 0",
+  "paper_claim": "Atlas B199",
+  "gloss": "q = 0 exactly for nilpotents"
+ },
+ {
+  "theorem": "q_eq_half_symmetric_sub_skew",
+  "file": "Seams.lean",
+  "statement": "(T : Matrix (Fin 2) (Fin 2) \u211d) : q T = (1 / 2 : \u211d) * ((\u2211 i, \u2211 j, ((T i j + T j i) / 2)^2) - \u2211 i, \u2211 j, ((T i j - T j i) / 2)^2)",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "wallChart_idem",
+  "file": "Seams.lean",
+  "statement": "(z w : \u2102) (h : 1 + z * w \u2260 0) : wallChart z w * wallChart z w = wallChart z w",
+  "paper_claim": "WPMK Thm 13 / Atlas B124",
+  "gloss": "the wall chart is an idempotent"
+ },
+ {
+  "theorem": "wallChart_trace",
+  "file": "Seams.lean",
+  "statement": "(z w : \u2102) (h : 1 + z * w \u2260 0) : (wallChart z w).trace = 1",
+  "paper_claim": "WPMK Thm 13",
+  "gloss": "rank one"
+ },
+ {
+  "theorem": "wallChart_selfAdjoint_iff",
+  "file": "Seams.lean",
+  "statement": "(x y : \u211d) (hy : |y| < 1/4) : (wallChart ((x:\u2102) + Complex.I*y) ((x:\u2102) + Complex.I*y^2))\u1d34 = wallChart ((x:\u2102) + Complex.I*y) ((x:\u2102) + Complex.I*y^2) \u2194 y = 0",
+  "paper_claim": "WPMK Prop. 14(i)",
+  "gloss": "self-adjoint exactly on y = 0"
+ },
+ {
+  "theorem": "wallChart_metric_formula",
+  "file": "Seams.lean",
+  "statement": "(y : \u211d) (hy : 1 - y^3 \u2260 0) : wallMetric y = ((1 - y^3)^2)\u207b\u00b9 \u2022 !![1, 0; 0, -2*y]",
+  "paper_claim": "WPMK Thm 13",
+  "gloss": "g(0,y) = diag(1,-2y)/(1-y^3)^2 from the actual derivatives"
+ },
+ {
+  "theorem": "b126_nonneg",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] (K : Matrix n n \u2102) (hK : K.PosDef) (P : Matrix n n \u2102) (hP : P\u1d34 = P) (hP2 : P * P = P) (hcomm : P * K = K * P) (b : n \u2192 \u2102) : 0 \u2264 (star b \u2b1d\u1d65 ((P * K\u207b\u00b9) *\u1d65 b)).re",
+  "paper_claim": "Atlas B126 (positivity)",
+  "gloss": "q >= 0 under K PosDef, P = P^H = P^2, [P,K] = 0"
+ },
+ {
+  "theorem": "diagonalLogLedger_shift_of_arg",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (lam : n \u2192 \u2102) (c : \u2102) (hlam : \u2200 i, lam i \u2260 0) (hq : \u2200 i, 1 + c / lam i \u2260 0) (harg : \u2200 i, (lam i).arg + (1 + c / lam i).arg \u2208 Set.Ioc (-Real.pi) Real.pi) : diagonalLogLedger (fun i => lam i + c) = diagonalLogLedger lam + \u2211 i, Complex.log (1 + c / lam i)",
+  "paper_claim": "WPMK (7)",
+  "gloss": "complex shift law under an argument window"
+ },
+ {
+  "theorem": "ledger_shift_log_real",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (lam : n \u2192 \u211d) (c : \u211d) (hlam : \u2200 i, 0 < lam i) (hshift : \u2200 i, 0 < lam i + c) : realDiagonalLogLedger (fun i => lam i + c) = realDiagonalLogLedger lam + \u2211 i, Real.log (1 + c / lam i)",
+  "paper_claim": "WPMK (7)",
+  "gloss": "shift law on the positive real domain"
+ },
+ {
+  "theorem": "diagonalLogLedger_scale",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (a : \u211d) (ha : 0 < a) (lam : n \u2192 \u2102) (hlam : \u2200 i, lam i \u2260 0) : diagonalLogLedger (fun i => (a : \u2102) * lam i) = diagonalLogLedger lam + (Fintype.card n : \u2102) * Complex.log (a : \u2102)",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "realDiagonalLogLedger_scale",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (a : \u211d) (ha : 0 < a) (lam : n \u2192 \u211d) (hlam : \u2200 i, 0 < lam i) : realDiagonalLogLedger (fun i => a * lam i) = realDiagonalLogLedger lam + (Fintype.card n : \u211d) * Real.log a",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "offset_eq_realDiagonalLogLedger",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (nu : n \u2192 \u211d) : offset nu = realDiagonalLogLedger (fun i => (1 - nu i) / nu i)",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "offset_eq_logdet_sub_logdet",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (nu : n \u2192 \u211d) (hnu : \u2200 i, nu i \u2260 0) (hcomp : \u2200 i, 1 - nu i \u2260 0) : offset nu = realDiagonalLogLedger (fun i => 1 - nu i) - realDiagonalLogLedger nu",
+  "paper_claim": "MTOD eq. (2)",
+  "gloss": "tau = sum log((1-nu)/nu) = log det(I-C) - log det C"
+ },
+ {
+  "theorem": "energyOffset_eq_offset",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (nu : n \u2192 \u211d) : energyOffset (fun i => modeOffset (nu i)) = offset nu",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "energyOffset_shift",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (eps : n \u2192 \u211d) (k : \u211d) : energyOffset (fun i => eps i + k) = energyOffset eps + (Fintype.card n : \u211d) * k",
+  "paper_claim": "Offset v31 Thm 2",
+  "gloss": "energy offset shifts by n k"
+ },
+ {
+  "theorem": "ledger_shift_log_fin1_counterexample",
+  "file": "Seams.lean",
+  "statement": ": let lam : Fin 1 \u2192 \u2102",
+  "paper_claim": "REFUTATION witness",
+  "gloss": "single-mode counterexample"
+ },
+ {
+  "theorem": "ledger_shift_log_as_stated_false",
+  "file": "Seams.lean",
+  "statement": ": \u00ac (\u2200 {n : Type*} [Fintype n] (lam : n \u2192 \u2102) (c : \u2102) (_h : \u2200 i, lam i \u2260 0) (_h' : \u2200 i, lam i + c \u2260 0), (\u2211 i, Complex.log (lam i + c)) = (\u2211 i, Complex.log (lam i)) + \u2211 i, Complex.log (1 + c / lam i))",
+  "paper_claim": "REFUTATION: the spec json shift law",
+  "gloss": "lambda=-1, c=2"
+ },
+ {
+  "theorem": "ledger_diagonal",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] (f : \u2102 \u2192 \u2102) (lam : n \u2192 \u2102) (c : \u2102) (R : \u211d) (hR : 0 < R) (hlam : \u2200 i, lam i \u2208 Metric.ball c R) (hf : ContinuousOn f (Metric.closedBall c R)) (hfd : \u2200 z \u2208 Metric.ball c R, DifferentiableAt \u2102 f z) : (2 * (Real.pi : \u2102) * Complex.I)\u207b\u00b9 * \u222e (z : \u2102) in C(c, R), f z * resolventTrace (Matrix.diagonal lam) z = \u2211 i, f (lam i)",
+  "paper_claim": "WPMK Prop. 10(c)",
+  "gloss": "the contour ledger of a diagonal K is the eigenvalue sum (as a circle integral)"
+ },
+ {
+  "theorem": "ledger_shift_log_claim_false",
+  "file": "Seams.lean",
+  "statement": ": \u00ac LedgerShiftLogClaim",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "ledger_shift_log_of_arg_mem",
+  "file": "Seams.lean",
+  "statement": "{n : Type*} [Fintype n] (lam : n \u2192 \u2102) (c : \u2102) (h : \u2200 i, lam i \u2260 0) (h' : \u2200 i, lam i + c \u2260 0) (hbranch : \u2200 i, (lam i).arg + (1 + c / lam i).arg \u2208 Set.Ioc (-Real.pi) Real.pi) : (\u2211 i, Complex.log (lam i + c)) = (\u2211 i, Complex.log (lam i)) + \u2211 i, Complex.log (1 + c / lam i)",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "Pc_idem",
+  "file": "Refutations.lean",
+  "statement": "(c : \u211d) : Pc c * Pc c = Pc c",
+  "paper_claim": "support for the MTOD (4) refutation",
+  "gloss": "the oblique path is idempotent"
+ },
+ {
+  "theorem": "Pc_not_symmetric",
+  "file": "Refutations.lean",
+  "statement": ": Matrix.transpose (Pc (1/5)) \u2260 Pc (1/5)",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "g_eq",
+  "file": "Refutations.lean",
+  "statement": "(c : \u211d) : (\u2211 i, \u2211 j, (Pdot c i j)^2) / 2 = gOf c",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "values_at_fifth",
+  "file": "Refutations.lean",
+  "statement": ": (\u2211 i, \u2211 j, (Pdot (1/5) i j)^2) / 2 = 5009/5000 \u2227 (1 : \u211d)/((1/5) * (1 - 1/5)) = 25/4 \u2227 (-(1 : \u211d)/((1/5) * (1 - 1/5)))^2 = 625/16",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "MThm8_fails_without_orthogonality",
+  "file": "Refutations.lean",
+  "statement": ": (-(1 : \u211d)/((1/5) * (1 - 1/5)))^2 > 4 * ((\u2211 i, \u2211 j, (Pdot (1/5) i j)^2) / 2) * (1/((1/5) * (1 - 1/5)))",
+  "paper_claim": "REFUTATION: MTOD eq. (4)",
+  "gloss": "oblique idempotent breaks the bound"
+ },
+ {
+  "theorem": "same_one_body",
+  "file": "Refutations.lean",
+  "statement": ": occ1 gaussState = occ1 corrState \u2227 occ2 gaussState = occ2 corrState",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "logOdds_gauss",
+  "file": "Refutations.lean",
+  "statement": ": logOdds gaussState = Real.log 9",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "logOdds_corr",
+  "file": "Refutations.lean",
+  "statement": ": logOdds corrState = Real.log 3",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "det_formula_value",
+  "file": "Refutations.lean",
+  "statement": ": Real.log ((1 - 1/4)) - Real.log (1/4) = Real.log 3",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "empty_full_needs_gaussian",
+  "file": "Refutations.lean",
+  "statement": ": occ1 gaussState = occ1 corrState \u2227 occ2 gaussState = occ2 corrState \u2227 logOdds gaussState \u2260 logOdds corrState",
+  "paper_claim": "REFUTATION: MTOD eq. (2), WPMK \u00a74",
+  "gloss": "same C, different empty/full log-odds"
+ },
+ {
+  "theorem": "gamma_at_zero",
+  "file": "Refutations.lean",
+  "statement": ": \u2016(((0:\u2102) - 1) / ((0:\u2102) + 1))\u2016 = 1",
+  "paper_claim": "REFUTATION: MTOD \u00a75 at z = 0",
+  "gloss": "|Gamma(0)| = 1"
+ },
+ {
+  "theorem": "exp_log_div_two",
+  "file": "Joins.lean",
+  "statement": "(z : \u211d) (hz : 0 < z) : Real.exp (Real.log z / 2) = Real.sqrt z",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "cosh_log_sqrt",
+  "file": "Joins.lean",
+  "statement": "(z : \u211d) (hz : 0 < z) : 2 * Real.cosh (Real.log z / 2) = Real.sqrt z + 1 / Real.sqrt z",
+  "paper_claim": "Two Trees \u00a75 / bridge",
+  "gloss": "2 cosh(log z/2) = sqrt z + 1/sqrt z"
+ },
+ {
+  "theorem": "cosh_log_five",
+  "file": "Joins.lean",
+  "statement": ": 2 * Real.cosh (Real.log 5 / 2) = 6 / Real.sqrt 5",
+  "paper_claim": "bridge obstruction",
+  "gloss": "the ln 5 boost has trace 6/sqrt 5"
+ },
+ {
+  "theorem": "irrational_sqrt_five",
+  "file": "Joins.lean",
+  "statement": ": Irrational (Real.sqrt (5 : \u211d))",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "irrational_six_div_sqrt_five",
+  "file": "Joins.lean",
+  "statement": ": Irrational (6 / Real.sqrt (5 : \u211d))",
+  "paper_claim": "bridge obstruction",
+  "gloss": "6/sqrt 5 irrational"
+ },
+ {
+  "theorem": "no_integral_step_matches_log_five",
+  "file": "Joins.lean",
+  "statement": "(a b : \u2124) : (a * b - 2 : \u211d) \u2260 6 / Real.sqrt 5",
+  "paper_claim": "bridge obstruction",
+  "gloss": "no integers a b give a b - 2 = 6/sqrt 5"
+ },
+ {
+  "theorem": "not_conj_of_trace_ne",
+  "file": "Joins.lean",
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] {A B M : Matrix n n \u211d} (hM : IsUnit M) (htrace : A.trace \u2260 B.trace) : A \u2260 M * B * M\u207b\u00b9",
+  "paper_claim": "(supporting lemma)",
+  "gloss": ""
+ },
+ {
+  "theorem": "no_integral_step_conj_log_five_boost",
+  "file": "Joins.lean",
+  "statement": "{n : Type*} [Fintype n] [DecidableEq n] (a b : \u2124) {step boost M : Matrix n n \u211d} (hM : IsUnit M) (hstep : step.trace = (a * b - 2 : \u211d)) (hboost : boost.trace = 2 * Real.cosh (Real.log 5 / 2)) : step \u2260 M * boost * M\u207b\u00b9",
+  "paper_claim": "BRIDGE OBSTRUCTION",
+  "gloss": "no trace-(ab-2) matrix is similar to a trace-2cosh(ln5/2) one"
+ },
+ {
+  "theorem": "tanh_log_div_two",
+  "file": "Joins.lean",
+  "statement": "(z : \u211d) (hz : 0 < z) : Real.tanh (Real.log z / 2) = (z - 1) / (z + 1)",
+  "paper_claim": "Two Trees / VOTKP 8.1",
+  "gloss": "tanh(log z/2) = (z-1)/(z+1)"
+ },
+ {
+  "theorem": "tanh_sq_of_two_cosh",
+  "file": "Joins.lean",
+  "statement": "(x : \u211d) : (Real.tanh x) ^ 2 = 1 - 4 / (2 * Real.cosh x) ^ 2",
+  "paper_claim": "bridge",
+  "gloss": "Gamma^2 = 1 - 4/t^2"
+ },
+ {
+  "theorem": "gamma_sq_of_trace",
+  "file": "Joins.lean",
+  "statement": "(t \u0393 \u2113 : \u211d) (ht : 2 < t) (ht_eq : t = 2 * Real.cosh (\u2113 / 2)) (h\u0393 : \u0393 = Real.tanh (\u2113 / 2)) : \u0393 ^ 2 = 1 - 4 / t ^ 2",
+  "paper_claim": "bridge dictionary",
+  "gloss": "Gamma^2 = 1-4/t^2 with t = 2cosh(l/2)"
+ },
+ {
+  "theorem": "gamma_sq_of_z",
+  "file": "Joins.lean",
+  "statement": "(z t \u0393 : \u211d) (hz : 0 < z) (ht_eq : t = Real.sqrt z + 1 / Real.sqrt z) (h\u0393 : \u0393 = (z - 1) / (z + 1)) : \u0393 ^ 2 = 1 - 4 / t ^ 2",
+  "paper_claim": "bridge dictionary",
+  "gloss": "the same with z eliminated"
+ },
+ {
+  "theorem": "exit_line_alt_form",
+  "file": "Joins.lean",
+  "statement": "(u v w : \u211d) : ((v + w)^2 - u^2) * ((v - w)^2 - u^2) = u^4 \u2194 (v^2 - w^2)^2 = 2 * u^2 * (v^2 + w^2)",
+  "paper_claim": "Weight Between and Exit Line (23969285)",
+  "gloss": "(w^2-v^2)^2 = 2u^2(w^2+v^2) iff E(0)E(pi)=u^2"
+ },
+ {
+  "theorem": "schur_congruence",
+  "file": "Joins.lean",
+  "statement": "(A : Matrix m m \u211d) (B : Matrix m n \u211d) (D : Matrix n n \u211d) (hA : A.PosDef) : let S",
+  "paper_claim": "join 1",
+  "gloss": "H is congruent to diag(A,S)"
+ },
+ {
+  "theorem": "inertia_add_schur",
+  "file": "Joins.lean",
+  "statement": "(A : Matrix m m \u211d) (B : Matrix m n \u211d) (D : Matrix n n \u211d) (hA : A.PosDef) : let S",
+  "paper_claim": "HAYNSWORTH (join 1)",
+  "gloss": "sigPos and sigNeg split as inertia(A)+inertia(Schur complement)"
+ },
+ {
+  "theorem": "local_defect_le_quarter_C",
+  "file": "Joins.lean",
+  "statement": "{m : Type*} [Fintype m] [DecidableEq m] (A : Matrix m m \u2102) (hA : A.IsHermitian) : A - A * A \u2264 (1 / 4 : \u211d) \u2022 (1 : Matrix m m \u2102)",
+  "paper_claim": "Weight Between and Exit Line \u00a71 (S2)",
+  "gloss": "complex quarter bound: A - A^2 <= 1/4 for Hermitian A"
+ },
+ {
+  "theorem": "boundary_le_quarter_C",
+  "file": "Joins.lean",
+  "statement": "{m n : Type*} [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n] (C : Matrix (m \u2295 n) (m \u2295 n) \u2102) (h0 : 0 \u2264 C) (h1 : C \u2264 1) : MatterGas.boundary C \u2264 (1 / 4 : \u211d) \u2022 (1 : Matrix m m \u2102)",
+  "paper_claim": "Weight Between and Exit Line \u00a71 (S2)",
+  "gloss": "X_A <= 1/4, from the library quarter bound + boundary_le_local_defect"
+ },
+ {
+  "theorem": "charpoly_mul_comm_scaled",
+  "file": "Joins.lean",
+  "statement": "(A : Matrix m n R) (B : Matrix n m R) : X ^ Fintype.card n * (A * B).charpoly = X ^ Fintype.card m * (B * A).charpoly",
+  "paper_claim": "S2-SPECTRUM",
+  "gloss": "X^n chi_(AB) = X^m chi_(BA)"
+ },
+ {
+  "theorem": "eval_charpoly_mul_comm_iff",
+  "file": "Joins.lean",
+  "statement": "(A : Matrix m n K) (B : Matrix n m K) {lam : K} (hlam : lam \u2260 0) : (A * B).charpoly.eval lam = 0 \u2194 (B * A).charpoly.eval lam = 0",
+  "paper_claim": "S2-SPECTRUM",
+  "gloss": "nonzero spectrum membership agrees for AB and BA"
+ },
+ {
+  "theorem": "mem_spectrum_mul_comm_iff",
+  "file": "Joins.lean",
+  "statement": "(A : Matrix m n K) (B : Matrix n m K) {lam : K} (hlam : lam \u2260 0) : lam \u2208 spectrum K (A * B) \u2194 lam \u2208 spectrum K (B * A)",
+  "paper_claim": "S2-SPECTRUM",
+  "gloss": "nonzero eigenvalues agree"
+ },
+ {
+  "theorem": "rootMultiplicity_charpoly_mul_comm",
+  "file": "Joins.lean",
+  "statement": "(A : Matrix m n K) (B : Matrix n m K) {lam : K} (hlam : lam \u2260 0) : (A * B).charpoly.rootMultiplicity lam = (B * A).charpoly.rootMultiplicity lam",
+  "paper_claim": "S2-SPECTRUM",
+  "gloss": "nonzero algebraic multiplicities agree"
+ },
+ {
+  "theorem": "boundary_charpoly_mul_comm_scaled",
+  "file": "Joins.lean",
+  "statement": "(B : Matrix m n \u2102) : X ^ Fintype.card n * (B * B\u1d34).charpoly = X ^ Fintype.card m * (B\u1d34 * B).charpoly",
+  "paper_claim": "S2-SPECTRUM (specialised)",
+  "gloss": "the same for cross blocks of a correlation matrix"
+ },
+ {
+  "theorem": "boundary_mem_spectrum_iff",
+  "file": "Joins.lean",
+  "statement": "(B : Matrix m n \u2102) {lam : \u2102} (hlam : lam \u2260 0) : lam \u2208 spectrum \u2102 (B * B\u1d34) \u2194 lam \u2208 spectrum \u2102 (B\u1d34 * B)",
+  "paper_claim": "S2-SPECTRUM (specialised)",
+  "gloss": "linear with the pair spectrum"
+ },
+ {
+  "theorem": "boundary_rootMultiplicity",
+  "file": "Joins.lean",
+  "statement": "(B : Matrix m n \u2102) {lam : \u2102} (hlam : lam \u2260 0) : (B * B\u1d34).charpoly.rootMultiplicity lam = (B\u1d34 * B).charpoly.rootMultiplicity lam",
+  "paper_claim": "S2-SPECTRUM (specialised)",
+  "gloss": "X_A and X_B have the same nonzero multiplicity"
+ },
+ {
+  "theorem": "boundary_mem_spectrum_ofReal_iff",
+  "file": "Joins.lean",
+  "statement": "(B : Matrix m n \u2102) {lam : \u211d} (hlam : 0 < lam) : (lam : \u2102) \u2208 spectrum \u2102 (B * B\u1d34) \u2194 (lam : \u2102) \u2208 spectrum \u2102 (B\u1d34 * B)",
+  "paper_claim": "S2-SPECTRUM (specialised)",
+  "gloss": "positive-real membership agrees"
+ }
+]

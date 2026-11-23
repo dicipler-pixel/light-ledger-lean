@@ -1,0 +1,215 @@
+# Fit report: *Light Keeps the Ledger* × the gravity papers × *Matter / What the Present Must Keep*
+
+**Authorship of the corpus.** Every document named in this report is by **Jeromie Beasley**
+(Zenodo, ORCID 0009-0006-4645-5643), sole creator on every record checked — *Light Keeps the
+Ledger* 7.2 (23043570), *The Ledger Outlives the Metric* ed. 6 (22959910), *Beyond the Event
+Horizon* (23493466), *What the Present Must Keep* v1.1, *Matter, Then On Down* v1, *Matter at a
+Scale* v5 (22019893), *The Dirac Time of the Gigantefermion* (22979186), *The Weight Between*
+(23690415), *The Offset Speed Limit* (23689131), *When the Neutrinos Leave* (23858157), *VOTKP*
+(23340757), and the Operator-First Atlas with the papers it routes through (*Gravity Ledger*,
+*UPG*, *FOFT*, *IQGT*, *Connection Energy*, *Black Hole*, *Ladder*, *Three-Body*, *Price of a
+Direction*, *What Transport Keeps*, *Suns*, *Offset v31*, *Coboundary*, *Paper XI*, *Filament*,
+*Obstruction Interfaces*, *Directional Transport Geometry*). Labels such as "Light 7.2", "WPMK"
+or "Gravity Ledger Ed. 6" are short names for **his** papers, not other authors. No third party
+is credited with any result in this report.
+
+Prepared 23 Nov. Every verdict below is backed by a locator and, where numerical, by a run in
+this VM. The seam checks were run in parallel by eight machine workers inside this workspace and
+all eight were accepted after spot-checks; no part of this note is third-party work, and no
+authorship of the source papers is assigned to anyone but their author. Sources: `attachments/we-are-going-to-vt2t/`;
+the Light 7.2 PDF (Zenodo record 23043570, MD5 checked when fetched); the two shipped code
+packages; this repository's Lean.
+
+---
+
+## 1. Verdict
+
+**The finite mathematics fits. The prose does not yet.**
+
+* Both halves are machine-checked and both still compile here: Light 7.2 — **122** named
+  theorems, 0 `sorry`, 13 modules, all **six** false controls rejected with unsolved goals;
+  Matter/Gases/VOTKP — **34** named theorems, 0 `sorry`, 5 modules, all **five** false controls
+  rejected. 156 theorems, 11 negative controls, all re-checked on this VM's Lean.
+* Where the two halves touch they state the *same facts*, often the same formula. The gap-ladder
+  dictionary is exact, the census window identity is one lemma proved twice, and the ledger is
+  literally the same contour integral in both papers.
+* What does not fit is the join. The Atlas — the only document that attempts one — keeps the
+  light lane and the gravity lane apart: of 207 bridges, **48** cite no paper but the Atlas,
+  **139** cite exactly one, **20** cite two or more; none of those 20 pairs Light with *Gravity
+  Ledger*, *Black Hole*, *IQGT* or *Connection Energy*. Light meets the rest only through UPG
+  (B30, B128) and *Price of a Direction* (B17).
+* Six repair items are real errors of statement, not taste: a dropped hypothesis in MTOD (4), a
+  dropped branch-domain hypothesis in WPMK Prop 10(c), an over-graded substitution in MTOD §2.2,
+  a dropped Gaussian hypothesis in the empty/full reading, a missing `z ≠ 0` in MTOD's complex
+  Log chain, and one slogan that contradicts WPMK §5 if read literally. Each is a one-clause fix.
+
+---
+
+## 2. What is literally the same
+
+| # | Statement | Where | Evidence |
+|---|---|---|---|
+| S1 | The cut identity `C_A − C_A² = (C−C²)_AA + X_A`, `X_A = C_AB C_BA ≥ 0` | MTOD (3) | MatterGas `block_defect_identity`, `boundary_posSemidef`; Light's `projector_block_coupling` is the pure case `C²=C` |
+| S2 | Census window `ν(1−ν) ≥ ε(1−ε) ⟺ ν ∈ [ε, 1−ε]` | Light Thm 5.1 / Atlas B133 / MTOD §2 | `transition_window_iff_weight` **and** `census_threshold_iff` — same lemma, two libraries, no shared name |
+| S3 | The ledger `Z = (1/2πi)∮_Γ f(z) Tr(zI−H)⁻¹dz` | Light (1.2); WPMK Prop 10(c); Atlas B78 | same definition; Light's `Z_f` with `f=log` *is* WPMK's `Z_Γ` |
+| S4 | Gap-ladder moments `S_k = Σ w_n t_n^k` | WPMK §3.1; Light `LightSpectral` `metric/budget/static/moment3` | dictionary `w_n = |K_n0|²`, `t_n = Δ_n > 0` is exact term by term (`g=S₋₂`, `α₀=2S₋₁`, `F=S₊₁`, `M₋₃=S₋₃`) |
+| S5 | Peel coordinate = book ratio on a scalar edge, `E⁻/E⁺ = Γ²` | Atlas B189 vs MTOD §3–5 | worst error `4.4e-16` over 200 random complex-amplitude edges; independent of the amplitude |
+| S6 | The wall chart `P = (1,z)ᵀ(1,w)/(1+zw)` | WPMK Thm 13 / Prop 14 ≡ Atlas B124 | idempotent exact; `P=P† ⟺ y=0`; `g(0,y)=diag(1,−2y)/(1−y³)²` exact; `sign det g = sign(−y)` on 72/72 grid points; `∂_zP`, `∂_wP` nilpotent |
+| S7 | The peel coordinate itself: `\|Γ\|² = ((x−1)²+y²)/((x+1)²+y²)` | Light `ScalarOptics.smithPower` vs MTOD p.5 / VOTKP §8 | `smithPower` **is** `\|Γ\|²`; `smith_power_identity` is the trichotomy `1−\|Γ\|² = 4x/\|z+1\|²`; `smith_passive` is the disk. Three libraries, three slices, no shared name |
+
+## 3. What is a corollary
+
+| # | Statement | Direction |
+|---|---|---|
+| C1 | Light Cor. 4.8 `α₀ ≤ 2(g²F)^{1/3}` | one Hölder step of WPMK Prop 5 (exponents 3/2, 3; equality iff one gap). Light prints the same proof line: "Hölder gives ∫t⁻¹dμ ≤ g^{2/3}F^{1/3}" |
+| C2 | Light `static_sq_le` (`α₀² ≤ 4F M₋₃`) | the `(a,b,c)=(−3,−1,1)` rung; WPMK's `[L]` covers only `S₀² ≤ S₋₂S₂` |
+| C3 | MTOD (2)–(4) speed limit | WPMK Thm 8/Cor 9 with `g = E_B` |
+| C4 | MTOD one-mode bound | the `m=1` case of Thm 8; the exact gap `4gS − τ̇² = 4(Im b̄ḃ)²/(c(1−c))²` is Lean-checked (`offset_gap_identity`, `offset_gap_nonneg`) |
+| C5 | The three "predicted exits" of MTOD §6.2 | closed form `v_exit = √(1+u² − u√(u²+4))`; residual `E(0)E(π) − u²` ≤ 4e-15 at nine values of u, and `v_exit < 1−u` for all u ∈ (0,1) |
+| C6 | The cone paper's round-trip `Q = M_{+-}M_{-+}/(E_+−E_-)²` | on a simple occupied band `Tr D² = 2Q`, so `Re Q = ½ Re Tr D²` — the wall form `q` restricted to the regular band. This is why "`Re Q ≥ 0` at a Hermitian point" and "`q` changes sign" coexist: different slices of one form |
+
+## 4. Six repairs before merging
+
+**(a) MTOD eq. (4) drops "orthogonal".** WPMK Thm 8 says *orthogonal projectors*; MTOD prints
+"a family of projectors". Exact witness: `P = [[1/5,10],[2/125,4/5]]` is idempotent,
+`C = E†PE = 1/5 ∈ (0,1)`, `g = 5009/5000`, `S = 25/4`, so `τ̇² = 625/16 = 39.06 > 4gS = 25.05`.
+The surrounding paragraph supplies the intention; the printed sentence does not. Fix: one word.
+
+**(b) WPMK Prop 10(c) drops the branch-domain hypothesis.** It requires `λ_j+c>0` and "the
+shifted contour still separating the cluster". Take `K=diag(1,10)`, `Γ` the ellipse
+`1.1+0.9cos t+0.2i sin t` (real range `[0.2,2]`, principal-log admissible, encloses 1 not 10),
+`c=−0.8`. Then `K+cI` is positive, `λ+c=0.2>0`, `Γ+c` still encloses `0.2` and excludes `9.2` —
+but `Γ+c` has real range `[−0.6,1.2]`, crosses the negative axis and winds once about the origin.
+`Z` is not defined by the printed principal-log integral. **Light already states the missing
+clause**: §8.4, "For a logarithmic ledger, the analytic logarithm domain must also remain
+available." Fix: import that sentence.
+
+**(c) MTOD §2.2 renames a covariance block `E_B`.** WPMK proves `g = ½‖Ṗ‖² = E_B = ‖PH(1−P)‖²`
+for a *generator*. MTOD keeps the name and the `[T]` after substituting the correlation matrix.
+The identity of the two expressions is algebra; the identity that makes either the *speed of the
+kept sector* needs the generator. Fix: print "with the correlation matrix in place of the
+generator" as an `[H]` reading, or define a second symbol.
+
+**(d) MTOD §1 "Only ratios are observable" contradicts WPMK §5.** The contour ledger reads the
+constant directly: `Z(K+cI) = Z(K) + Σ log(1+c/λ_j)`. The slogan survives only if "observable"
+is narrowed to the projective/ratio class; the ledger's *shift* is a ratio, its *value* is not.
+Fix: one qualifying clause.
+
+**(e) MTOD (2) and WPMK §4 drop "Gaussian" from the empty/full reading.** The identity
+`τ = log P(N_A=0)/P(N_A=|A|)` needs independent occupations. Atlas B151 opens "For a Gaussian
+fermion state" and its proof uses `P(empty)=Π(1−ν_i)`, which is Wick's theorem; the two papers
+keep the conclusion and drop the hypothesis, with `[T]`. Witness: `C = I/4` on two modes gives
+`τ = log 9`; the Gaussian state has log-odds `log 9`, but `¾|00⟩⟨00| + ¼|11⟩⟨11|` has the *same*
+one-body `C = I/4` and log-odds `log 3`. Fix: restore the hypothesis, or grade the reading `[H]`.
+
+**(f) MTOD's complex-log chain omits `z ≠ 0`.** "Write `Γ = tanh(W/2)` with `W = Log z`, so for
+`z ≠ −1` …" — at `z = 0` the logarithm is undefined, so the displayed equivalence is ill-posed
+on a point it claims. The real slices are already machine-checked elsewhere: VOTKP
+`Smith.lean` has `negative_ratio_leaves_disk` for `z<0`, Light has `smithPower` for complex `z`.
+Fix: state `z ∉ {0} ∪ (−∞,0]` for the complex form.
+
+Three card-level fixes, not paper-level repairs: B124's "the two eigenvalues stay three units
+apart" is false as printed — the gap is `3+y/10` (WPMK prints it correctly); B56's codimension
+count for exceptional points presumes an unrestricted complex perturbation, which the PT class
+violates because `E²` is real there; and B126's displayed `q_C(b) ≥ 0` needs `K = K† > 0`, not
+merely positive eigenvalues — `K=[[2,9],[0,5]]`, `P_Γ=[[1,−3],[0,0]]`, `b=(1,1)` gives `q = −1`
+with `spec K = {2,5}`.
+
+**One provenance item the author should fix now.** WPMK §7.4 says the ledger numbers "can yet be
+checked against stored output" and that the burst/ledger/predict scripts are in no archive. The
+shipped v1.1 package contains `neutrinos/ledger_test/` with those scripts and their JSON, and the
+ratio can be postprocessed from them: `0.015675 / 0.0306 = 0.5124`, with K2 at `0.10069 > 0.05`.
+The caveat is stale for this bundle, not wrong about the older public repository.
+
+## 5. Vocabulary — the collisions worth a dictionary
+
+**First, the grade alphabets clash.** WPMK's `[C]` means "cited result, restated"; MTOD's `[C]`
+means "conjecture". WPMK's `[T]` is "proved here"; MTOD's `[T]` is "proved here or in a cited
+paper of the author". `[V]` in MTOD corresponds to `[N]`/`[M]` in WPMK; Atlas has `conjecture`
+and `derived` but no `[R]`. A merged edition must pick one alphabet and translate the tables.
+
+* **ledger** — (i) Light eq. (1.2) / WPMK Prop 10 / B78: the contour trace-log; (ii) WPMK §7.4:
+  the time-integrated population written by light (`S(ε)=Σ w_k|a_0|²`); (iii) B94/B104:
+  sofic-trace and moment-silence ledgers. Only (i) is shared, and it is shared exactly.
+* **wall** — five loci share the word: (i) the metric-sign wall of the idempotent chart (WPMK §6,
+  B124); (ii) the band-metric/EP wall `|v−w|=u` of the PT chain; (iii) the finite-block census exit
+  before it; (iv) capacity overflow (B17); (v) the Gram/coplanar and horizon/fold "walls" (B66,
+  B179), which cannot change sign at all. Only (i) and (ii) are the same kind of quadratic form.
+* **peel** — VOTKP: a ladder of removal steps composed by `u⊕v`; Light §4.9c: deleting channel
+  weights (`weighted_mono`, `peel_null_persists`). Kin, not the same operation.
+* **Γ** — peel coordinate; book ratio (B189); contour (WPMK Thm 15); Christoffel symbols (B142);
+  the sector-flip gauge (B186).
+* **K** — WPMK's Hermitian probe; Light's reduced excitation-energy operator; MTOD's Petermann
+  factor `K(k)`. A merged text cannot write `F = ⟨K⟩` (as B131 does) and stay readable.
+
+## 6. Numbers re-run here
+
+| claim | result |
+|---|---|
+| `∫ H(ν(ε))dε = π²/3` | 3.28986813374 vs 3.28986813370 ✓ |
+| 5He / 5Li / 8Be outside the disk | z = −28.00, −10.08, −80.24 → 1.074, 1.220, 1.025; bound 7Li 0.123, 4He 0.579 ✓ |
+| `K = 1+u²/E²` and band average `1+u²/(E(0)E(π))` | machine zero on 4000 k-points where `A>|B|` ✓ |
+| MTOD exits 0.7474014 / 0.5291503 / 0.2357262 | ✓ and closed form proven |
+| `E⁻+E⁺ = 2‖DA‖²`, `T²=q(T)I` | 50/50 and 1.9e-15 ✓ |
+| wall chart | ✓ (see S6) |
+| Light false controls / MatterGas false controls | 6/6 and 5/5 rejected on goals ✓ |
+| `A = 2c/π²` | **not reproduced**: my free-fermion count at block ≤ 800 gives 0.23–0.26, pre-asymptotic. The script behind 0.202692 is not in the shipped package |
+| empty/full log-odds need Gaussian | `C=I/4`: `τ=log 9`, Gaussian log-odds `log 9`, correlated `¾\|00⟩⟨00\|+¼\|11⟩⟨11\|` with the same `C` gives `log 3` |
+| Light (5.15) vs Atlas B24 | `2c₂ = ‖J‖²_F` to `1e-16`; pair-sum form of `Z(t)−Z(0)` reproduces `slogdet` to `1e-12` |
+| WPMK ledger ratio / K2 | `0.5124` reproduced from the shipped artifacts; K2 fails at `0.10069 > 0.05`, as the paper itself reports |
+| exit digits at filter 1e-12 | **shipped records disagree with the paper's own `s09`**: package `review/incoming_exit_filter_results.json` has 0.1227913656 / 0.4742279558; the paper prints 0.122721579 / 0.474123961 |
+
+## 7. Two joins the Atlas does not have
+
+**(i) The peel chart is already Lean, in the wrong file.** Light's `ScalarOptics.smithPower` is
+`|Γ|²`, `smith_power_identity` is the trichotomy `Re z>0 ⟺ |Γ|<1`, and `smith_passive` is the
+disk; VOTKP's `Smith.lean` proves `negative_ratio_leaves_disk` for real `z<0` and the `⊕`
+composition; MatterGas proves `gamma_scale`, `gamma_bounds`, `gamma_inverse`. Three libraries
+formalise three slices of one chart and none of them names the others. A merge that does not
+say so will prove it a fourth time.
+
+**(ii) The ledger parity is the transpose symmetry.** Light §5.4 proves the ledger is even to
+every order under `H(t) = H₀ + tE`, `H₀ᵀ=H₀`, `Eᵀ=−E`, and gives
+`Z(t) − Z(0) = Σ_pairs log(1+t²ω_j²)` with `Z''(0) = ‖J‖²_F`, `J = M^{−1/2}EM^{−1/2}`
+(I re-checked both: `2c₂` of Atlas B24 equals `‖J‖²_F` to 1e-16, and the pair sum reproduces
+`slogdet(M+tE) − slogdet(M)` to 1e-12). On that family `H(−t) = H(t)ᵀ`, and Atlas B202 proves
+both books are blind to transposition. So B24 gives the ledger half and B202 the quadratic half,
+but no bridge observes that the fixed family *is* the transpose family. That is the cleanest
+candidate for a new B-number if the corpus is to be joined rather than merely stacked.
+
+## 8. What a merge needs
+
+1. **One cut module.** `C_A`, `X_A`, `ν`, `Γ`, `τ`, with MatterGas's hypotheses canonical and
+   Light's pure-case lemmas as corollaries. This is a rename-and-link job, not new mathematics.
+2. **One ledger definition, three typed readings.** `f=log` contour (shared), `log det` (the
+   full-contour case), and the neutrino `S(ε)` (a different object, keep the word but type it).
+3. **One grade policy.** `[T]` only with every hypothesis printed; `[L]` only with a declaration
+   name; each physical reading `[H]` at the point of use, not only in the summary table.
+4. **One toolchain.** Light pins 4.33.0, MatterGas 4.34.1, this VM has 4.35.0; both build here,
+   so the split is a policy choice. The linking is already done and it compiles: a two-file
+   translation module importing `LightBridges.Census` and `MatterGas.Boundary` proves
+   `census_threshold_iff` from `transition_window_iff_weight` and `boundary_projector` from
+   `projector_block_coupling`, with axioms `propext, Classical.choice, Quot.sound` only.
+   Adopt that file as the seam module rather than writing the lemmas twice.
+5. **Two proofs that would make the join real rather than verbal**: the biorthogonal form of the
+   offset speed limit (MTOD §6.3, open), and the census exit at `⟨K⟩=2` (MTOD §6.2, open — and,
+   per the filter sweep, currently a property of the finite filtered instrument).
+
+## 9. The formal side
+
+`results/formal/` turns the joins into Lean and keeps every failure. Three libraries, all
+recompiled on one toolchain here: Light 7.2 **122** theorems, MatterGas **34**, VOTKP-lean
+**140** — 296 in total, with **26** negative controls all correctly rejected.
+
+On top of that, **69 theorems in this package**:
+
+| file | theorems | what it holds |
+|---|---:|---|
+| `Seams.lean` | 33 | the corpus joined to itself: the Γ chart in complex form, the census identity as one proposition, the exit line and its closed form, the two books, the wall chart with its metric, the contour ledger, the ledger laws, B126's positivity |
+| `Joins.lean` | 25 | the outside joins: Haynsworth's inertia additivity, the Schur dictionary, the reflection-word ↔ boost bridge and its obstruction, the spectrum sharing of `X_A` and `X_B`, and the complex quarter bound |
+| `Refutations.lean` | 11 | four machine-checked refutations of statements false as printed, plus their supporting lemmas |
+
+Every one depends only on `propext`, `Classical.choice`, `Quot.sound`; there is no `sorry` and no
+project axiom outside `retry/stubs/`, which is excluded from the build. `MANIFEST.json` maps all 69
+to the paper claim each formalizes, and `FAILURES.md` is the register of everything that did not
+pass, with the exact obstruction and what a retry needs.

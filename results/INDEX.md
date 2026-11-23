@@ -1,0 +1,52 @@
+# The fit audit — everything, and where it is
+
+One corpus: *Light Keeps the Ledger* 7.2, the gravity papers behind the Atlas, *What the Present
+Must Keep*, *Matter, Then On Down*, *The Weight Between and the Exit Line*, and the Lean libraries
+that ship with them. All of it is Jeromie Beasley's; no third party is credited with any result.
+
+## Start here
+
+| file | what it answers |
+|---|---|
+| [`fit_report.md`](fit_report.md) | do the papers fit? Verdict, the same/corollary/repair tables, the numbers re-run, and the merge plan |
+| [`formal/README.md`](formal/README.md) | what is machine-checked: 296 library theorems recompiled, 69 in this package, 26 negative controls |
+| [`retry/INDEX.md`](retry/INDEX.md) | every claim that did not pass, with the exact obstruction and the next step |
+| [`cross_links.md`](cross_links.md) | the joins to the Yang–Mills, Coxeter and Two Trees projects, and the three corrections they produced |
+| [`edits/`](edits/) | ready-to-paste replacement text for the three sentences the audit found wrong |
+
+## The parts
+
+**The audit.** `fit_report.md` is the synthesis; `fit_appendix/` holds the eight seam reports it is
+built from, each with its own locators and reruns. `atlas_bridges.json` / `.md` is the parsed
+207-bridge Atlas, the source of the citation statistics in the report.
+
+**The formal side.** `formal/` — `Seams.lean` (33 theorems joining the corpus to itself),
+`Joins.lean` (25 joining it to the outside projects), `Refutations.lean` (11, of which four are
+machine-checked refutations of statements false as printed), `MANIFEST.json` (69 entries, each
+mapped to the paper claim it formalizes), and `./build.sh`, which reproduces the check.
+
+**The failures.** `formal/FAILURES.md` is the register — false as printed, true but not yet
+formalized with the exact obstruction, numerically unreproduced, and the formalization failures of
+the run itself. `retry/` turns each open entry into a short work item with a `by sorry` stub in
+`retry/stubs/`, excluded from the build.
+
+**The joins.** `joins/` holds the three reports behind `cross_links.md`: the Schur dictionary, the
+bridge's positive side, and the bridge obstruction. `nilpotent_wall.md` records the one principle
+that unifies the ISCO, critical damping, Koenig/Koide and the peel wall, with the constant settled
+at 18.
+
+**The edits.** `edits/` — the wall paragraph citing v15's nilpotent principle, the v15 list entry
+plus B13's constant, and the Landen repair of the ladder modulus. `revisions/` holds the reworded
+audit HTML and the review-sentence patch, so no outside reviewer is credited with the author's work.
+
+**The specs.** `specs/` keeps the four round specifications as they were issued, so each report can
+be read against what it was asked to do. Paths of the form `.scratch/…` in the historical reports
+are the session's working cache, not part of the repository.
+
+## Reproduce
+
+```sh
+cd results/formal && ./build.sh      # Seams, Refutations, Joins — all three compile
+```
+Needs Lean 4.35.0 with Mathlib prebuilt and the three sibling libraries' oleans; `build.sh` names
+the paths and takes `LIGHT`, `MATTERGAS`, `VOTKP` overrides.
