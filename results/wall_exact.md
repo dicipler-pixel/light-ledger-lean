@@ -57,7 +57,10 @@ so
 
 $$N=1,\qquad Z=\log(2+y/10),\qquad \frac{dZ}{dy}=\frac1{20+y}\neq0 .$$
 
-Confirmed to 15 digits at `y = 0, ±0.1, 0.25` (`|Z − log λ| ≤ 4e-16`).
+Confirmed to 15 digits at `y = 0, ±0.1` and also at `±0.3`, i.e. beyond the paper's open box
+`|y| < 1/4` (`|Z − log λ| ≤ 2e-16`). **The box is not needed for the ledger**: the argument requires
+only `|λ − 2| < 2/5` and `|μ − 2| > 2/5`, which hold throughout, so the identity is not a
+small-`y` statement. The box in the paper is there for the sign-wall discussion, not for this.
 
 **`H` is non-Hermitian off the wall, Hermitian on it** — an earlier version of this note said
 "non-Hermitian throughout", which is false: at `y = 0` the chart is `P = (x, x²; x, x²)/(1+x²)`, real
