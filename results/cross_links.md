@@ -166,8 +166,15 @@ degree-two Landen dictionary
 
     ũ = (1 − k)/(1 + k),
 
-i.e. `4πK(ũ)/K'(ũ) = 2πK'(k)/K(k)` (verified, max deviation `2.5e-13`; DLMF 19.8.11–12 with
-`q = 2√k/(1+k)`). Numerically the ladder follows the new formula: relative residuals `≤3.3e-10`
+i.e. `4πK(ũ)/K'(ũ) = 2πK'(k)/K(k)` (verified, max deviation `2.5e-13`).
+
+**The DLMF citation, checked against the source.** `ũ` is the Landen image: DLMF **19.8.11a** is
+`k₁ = (1−k′)/(1+k′)`, so applying it to `k′` gives exactly `ũ = (1−k)/(1+k)`; DLMF **19.8.12a** is
+`K(k) = (1+k₁)K(k₁)`, and applied at modulus `k′` it gives `K′(k) = (1+ũ)K(ũ)`. Both were verified
+numerically here: 19.8.12a holds to 10 digits for `k = 0.1 … 0.98`, and the complement form gives
+`2.156516` on both sides at `k = ½`. (A red team suggested this should cite DLMF 19.9 instead; 19.9 is
+"Inequalities", so that suggestion is wrong and the citation stands. Also note `ũ′` in some sources
+means the label, not the complement — here `ũ` is a modulus in its own right.) Numerically the ladder follows the new formula: relative residuals `≤3.3e-10`
 on the PT-SSH chain and `≤2.8e-7` on the corpus Ising chain, while `old(k')/measured = 2` exactly.
 
 So MTOD's undefined `ũ` is a defect with a precise repair: with `ũ = k'` the corpus formula is

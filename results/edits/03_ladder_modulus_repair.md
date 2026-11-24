@@ -9,8 +9,9 @@ defined.
 **Replace with:**
 
 > the spacing `Δ = 4πK(ũ)/K'(ũ)` of the entanglement ladder, where `ũ = (1 − k)/(1 + k)` is the
-> **Landen image** of the band modulus `k`. Equivalently `Δ = 2πK'(k)/K(k)` (DLMF 19.8.11–12 with
-> `q = 2√k/(1+k)`), which is the form *The Weight Between and the Exit Line* uses. The naive
+> **Landen image** of the band modulus `k`. Equivalently `Δ = 2πK'(k)/K(k)`, which is the form
+> *The Weight Between and the Exit Line* uses. (DLMF 19.8.11a is `k₁ = (1−k′)/(1+k′)`, which at
+> modulus `k′` gives `ũ`; 19.8.12a then gives `K′(k) = (1+ũ)K(ũ)`.) The naive
 > complementary modulus `k' = √(1−k²)` is **not** the right substitution: it gives exactly twice
 > the spacing, and the data exclude it.
 
