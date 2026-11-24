@@ -12,7 +12,7 @@ source says — never from what a card's reference field claims, and never from 
 | **(ii) same formula, known** | everything the card states is in a source: same formula, same hypotheses, same equality case. |
 | **(iii) known, extended** | a source states the general statement; the card adds a case, a sharper condition, a counterexample, or an interpretation the card itself enters as a reading. |
 | **(iv) different object, same shape** | the bookkeeping transfers, the conclusion does not. |
-| **(v) cannot tell** | — |
+| **(v) cannot tell** | evidence that conflicts, so that neither reading wins. Not "a card nobody reached" — that is a lead, and leads are labelled L. |
 
 The Atlas's own `status (audit)` field is a **different** vocabulary (A own discovery · B rediscovery with
 the source named · C cross-reference to another of his papers · D gate moved to the witness · E earlier
@@ -25,8 +25,9 @@ A card's own `closed` field outranks both: where the card says which part is bor
   obtainable, the publisher's deposited abstract where that is all there is. Quotes are verbatim.
 * **M** — a swarm member read it and left the text or the script under `.ultramath/`; the locator was
   checked here against the arXiv/Crossref record and the quote sampled against the retained file.
-* **L** — locator believed, not fetched. **A lead, not evidence.** Rows at L stay in the table because
-  knowing where a thing is usually proved is useful, but they are not support for a class.
+* **L** — locator believed, not fetched. **A lead, not evidence.** Rows at L stay in a table because
+  knowing where a thing is usually proved is useful, but they are not support for a class. **No row sits at L
+  after this pass**: 56 have a quote (V or M) and B59 has no source to quote.
 
 A **computation** in the class column means the card's own numbers were re-run here (sympy/numpy/mpmath);
 a computation is not a source, and it does not raise a row's tier.
