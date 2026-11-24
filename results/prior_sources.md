@@ -50,10 +50,45 @@ census comparison appear **nowhere** in Peschel's four pages. So Peschel must no
 of Thm 3.1 merely because both start from a correlation matrix. (This is a full-text absence
 observation, not a claim that the theorem is new to mathematics.)
 
+
+## B27 — dissipation, length and the inverse-duration bound
+
+**The card.** `W_diss ≈ ∫ λ̇_μ g^{μν} λ̇_ν dt ≥ L²/τ`, with the caption *"slow driving · L the length of the
+path in the metric g · equality at constant speed"*, and its own `closed`: *"The identification of g with
+the transport metric of the occupied subspace is the atlas's; here g is the friction of a dragged trap."*
+
+**The source.** D. A. Sivak, G. E. Crooks, *Thermodynamic Metrics and Optimal Paths*, PRL **108** (2012)
+190602. Accepted manuscript retrieved and quoted (§III, after Eq. 13):
+
+> "For a fixed control parameter path, the corresponding thermodynamic length is independent of the time
+> interval Δt and the relative control parameter velocities en route, and places a lower bound on the
+> excess work, `W_ex ≥ L²/Δt`. By the Cauchy-Schwarz inequality, this bound is only realized for a protocol
+> with a constant excess power."
+
+P. Salamon, R. S. Berry, PRL **51** (1983) 1127, abstract:
+
+> "the dissipated availability is given by the square of the length of the corresponding curve, times a
+> mean relaxation time, divided by the total time of the process."
+
+**Class (a) — same statement**, up to `g = ζ`, `τ = Δt`, and the excess-work-versus-dissipation
+identification (which needs final equilibration; Sivak–Crooks state that condition and the card does not).
+The bound, its Cauchy–Schwarz route and its equality condition at constant speed are all in the source.
+Salamon–Berry have the same inverse-duration bound with the mean relaxation time displayed separately
+rather than absorbed into the friction metric.
+
+**What is his, and the card says so:** the identification of `g` with the transport metric of the occupied
+subspace. That is exactly the card's `closed` sentence, and it is the part no source has.
+
+**And what is *not* the same:** the audit's `4gS` speed limit is card **B208**, not B27. Read against
+these papers it is class **(d) different object, same shape** — its `S = Tr[(C(I−C))⁻¹]` is a scalar
+sensitivity of the cut's occupation covariance, not a friction tensor or a thermodynamic metric. B208
+cites neither paper, so this is a scope note rather than a mis-citation.
+
 ## Status
 
 | card | source | class | decided by |
 |---|---|---|---|
 | B6 | Peschel 2003 | **(b) special case** | Peschel builds the whole `ρ` including pairing, bosons and finite `T`; the card evaluates one functional of it |
+| B27 | Sivak–Crooks 2012; Salamon–Berry 1983 | **(a) same statement** | `W_ex ≥ L²/Δt` with equality at constant excess power, quoted verbatim from the accepted manuscript |
 
 Rows for the other 47 are being collected; a row appears here only with its source quoted.
