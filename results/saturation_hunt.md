@@ -190,20 +190,39 @@ Hamiltonian — the sentence is not merely an example: the data force it, and th
 **And a second locus I had missed: a purely longitudinal fixed `H`.** With `H = qσ_z` and any state
 off the `z`-axis, `F = −(4/(1−s_z²))|e₁⟩⟨e₁|` commutes with `H`, so `τ̇ = 0` while `g = q²(1−s_z²)` is
 positive: `R = 0` for every such state. The data determine `R` there too — trivially, as zero, but
-they determine it, which is enough to falsify "only transverse". The correct dichotomy on the fixed-`v`
-qubit locus is
+they determine it, which is enough to falsify "only transverse".
 
-$$\text{the data determine } R \iff v_z = 0 \ \text{(transverse)} \ \text{ or }\ v_x = v_y = 0\ \text{(purely longitudinal)},$$
+**The dichotomy is a qubit statement, and I first wrote it without saying so.** On the fixed-`v`
+**two-level** locus with `H` Hermitian and a pure state, the data determine `R` exactly when
 
-and **every oblique `v`** has a same-data fibre with `R` differing — the `σ_x+σ_z` pair below is the
-witness. In `n = 4` the same happens at fixed `H`: with `H = diag(0,0,1,2)` one has `HF = FH = 0` for
-every `P`, so `R = 0` whenever `g > 0`.
+$$v_z = 0 \quad\text{(transverse)}\qquad\text{or}\qquad v_x = v_y = 0 \quad\text{(purely longitudinal)},$$
+
+and every oblique `v` has a same-data fibre on which `R` differs — the `σ_x+σ_z` pair below witnesses
+that. **For `n ≥ 3` it fails even for transverse Hermitian `H`**: with
+`H = [[0, 0.6+0.8i, 0.3−0.4i], [0.6−0.8i, 0, 0], [0.3+0.4i, 0, 0]]` (so `H_AA = H_BB = 0`, transverse
+in the paper's sense), region `e₁`, the two states
+
+$$ψ_1 = (0.3825+0.5947i,\ 0.4788-0.4131i,\ 0.1312+0.2876i),\quad
+ψ_2 = (0.6827-0.1840i,\ 0.1146+0.3225i,\ 0.6112-0.0959i)$$
+
+give `ν = 0.50007` and `0.50002`, `g = 0.62298` and `0.62292`, `Tr X_A = 0.250000` for both, and
+`R = 1.000000` against `R = 0.000000`. The reason is a dimension count, and it is the honest form of
+the statement: **at `n = 2` the two data `(ν, g)` are matched against a two-dimensional state space, so
+the fibres are generically points; for `n ≥ 3` there are more state parameters than data, so every
+fibre is positive-dimensional and `R` is generically free.** "The data determine `R`" is a qubit
+phenomenon, not a small-`n` one.
+
+**`H` must be Hermitian, and that was also unsaid.** With non-Hermitian `H`, `Ṗ` is not Hermitian while
+`T` is, so `R` is not a cosine at all and the real-`λ` proportionality cannot hold: `v = (1, i, 0)` with
+`ν = ½` keeps all four data fixed while `R` runs from `0` to `0.23` across the circle. The paper's
+setting is Hermitian `H`, so this is a hypothesis to name rather than a failure of the paper.
 
 **Zero speed is a separate case, not a limit.** At `g = 0` the ratio is `0/0` and the angle is
 undefined: `P = ½[[1,1],[1,1]]` with `H = I` gives `C = ½`, `T = diag(−2,2)`, `S = 4` and
 `Ṗ = τ̇ = 0`, so the identities hold and `R` does not exist. There is no continuous extension either:
 at that same `P`, `εσ_y` gives `R = 1` and `εσ_z` gives `R = 0` for every `ε ≠ 0`. Every statement in
-this note is therefore for `g > 0`; so is "`R = 1` iff `Ṗ = λT` for real `λ`".
+this note is therefore for **`g > 0`, `0 < ν < 1`** (so that `S` is finite and `T` nondegenerate) and
+**`H` Hermitian**; so is "`R = 1` iff `Ṗ = λT` for real `λ`".
 
 **It does not survive a component along the measurement axis**, and the failure is again exact. With
 `H = σ_x + σ_z` fixed, the two Bloch vectors

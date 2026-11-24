@@ -153,7 +153,7 @@ needs changing. This list is part of the audit, not an appendix to it: an audit 
 
 | item | why it looked like a fault | what it actually is |
 |---|---|---|
-| WPMK/exit paper's saturation sentence (Prop 3.9 and the abstract) | the four data do not force saturation in general | the sentence is **true**, and inside its own model the data even force it — on two loci, transverse *and* purely longitudinal `H` (the second found by the red team after this line first said "transverse" only). The abstract invites a universal reading; that is taste, not error. The scope clause in `edits/05` is **optional** |
+| WPMK/exit paper's saturation sentence (Prop 3.9 and the abstract) | the four data do not force saturation in general | the sentence is **true**, and inside its own model the data even force it — at two levels with `H` transverse *or* purely longitudinal (both found by red teams, which also showed the statement dies at `n ≥ 3`). The abstract invites a universal reading; that is taste, not error. The scope clause in `edits/05` is **optional** |
 | MTOD `s09`'s exit digits at filter `1e-12` (C2) | they disagreed with the shipped JSON in the fifth digit | not a defect: at that filter the level that sets the exit sits at the filter edge, so the number is reproducible only to three or four digits. A resolution floor, not a protocol bug. Quoting fewer digits is a *precision* choice |
 | the spacing tolerance `1.7e-8`/`2e-8` against an observed `2.42e-8` | reads like a wrong bound | implementation-sensitive; the observed maximum depends on the eigensolver. No change needed (`edits/04` is advisory) |
 | K2 fails its kill line | a failed pre-registered test | the paper **prints its own failure three times** and nothing downstream treats the predictor as established. Exculpatory, not a repair |
@@ -276,7 +276,8 @@ sentence in *The Weight Between and the Exit Line*.
   ([`edits/05`](edits/05_saturation_parenthetical.md), reworded twice as the counterexamples came in),
   and the characterisation is worth printing.
   WPMK's own exact gap formula is the `2×2` case of the same identity. The data fix the ratio in
-  two settings — two levels, fixed Hamiltonian transverse *or* purely longitudinal; an oblique component
+  two settings — **two levels**, Hermitian Hamiltonian transverse *or* purely longitudinal (at `n ≥ 3` even
+transverse `H` fails: two states with the same data give `R = 1` against `0`); an oblique component
   (`H = σ_x+σ_z`, `R = 44/93` against `4/31`), a free Hamiltonian (`R = sin²φ ∈ [0,1]`) and `n = 4`
   (`176/651` against `16/217`) all break it, each exactly.
 * **C2 is a resolution floor, not a protocol dispute** ([`retry/C2_filter_digits.md`](retry/C2_filter_digits.md)).

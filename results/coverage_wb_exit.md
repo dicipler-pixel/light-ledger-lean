@@ -60,8 +60,9 @@ corpus's own oblique idempotent (`−2 = 1`), and the object that makes it true 
 which Thm 4.1 already uses. That is the seventh repair. Two printed numbers are too tight (`2e-8` and
 `1.7e-8`, against an observed `2.42e-8`), one constant is sharp only in the class it was proved
 for (`4` mixed, `8 ln 2` pure), and one sentence reads stronger than its proof ("two preparations
-… saturate": the four data fix the ratio only for a two-level Hamiltonian that is transverse **or purely
-longitudinal** — free `H` gives
+… saturate": the four data fix the ratio only for a **two-level** system with Hermitian `H` transverse **or
+purely longitudinal** (at `n ≥ 3` even transverse `H` does not determine it: two states with
+`ν = 0.50007` and `0.50002` at the same `g` give `R = 1` against `0`) — free `H` gives
 `R` from 0 to 1, a longitudinal fixed `H` gives `44/93` against `4/31`, and `n = 4` gives `176/651`
 against `16/217`). Nothing was withdrawn; the first version of this bottom line said "nothing is
 false", and the red team found the clause that made it untrue.
