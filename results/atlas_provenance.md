@@ -8,8 +8,15 @@ the work belongs to.
 
 Three things were wrong with the field as it stood, and all three are now fixed in the HTML:
 
-* seven cards carried **internal test gates** (`GEOWALL-01/02`, `CHECK-B60-01`, `B91`, ...) in the
-  reference slot. A gate is not a citation. They now sit at the end of the **witness**.
+* seven cards **of these forty-eight** carried internal test gates (`GEOWALL-01/02`, `CHECK-B60-01`,
+  `B91`, ...) in the reference slot. A gate is not a citation. Those seven now sit at the end of the
+  **witness**. **The scope matters**: gates are not confined to these cards. About two dozen others
+  across the Atlas carry the same kind of program id in their reference row — B17, B19, B20, B36, B41,
+  B94, B121, B165, B166, B167 and others (`BH-DYNAMO-01`, `SHEAR-LANE-01`, `KAKEYA-BULGE-02R`,
+  `SCREEN-PROG-03`, `COLTOR-GATE-01`, ...). Those were outside the forty-eight and have **not** been
+  migrated: a reader will still find a gate where a citation should be on those cards. An earlier
+  version of this paragraph said "seven cards carried internal test gates" without the scope, which
+  read as a statement about the whole Atlas and was false of it.
 * twenty cards named a **prior source without a citation** — a surname and nothing else.
   Sixteen are now full references with DOIs, checked against Crossref; two are marked *not verified*
   rather than guessed, and two are books with no DOI.

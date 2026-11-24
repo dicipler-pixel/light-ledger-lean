@@ -288,9 +288,9 @@
  "B75": {
   "paper": "",
   "plate": "L2",
-  "method": "exact sums",
-  "third": "internal: \"tripartite sheet\"",
-  "status": "E"
+  "method": "exact sums (named an internal \"tripartite sheet\"; no prior source)",
+  "third": "",
+  "status": "A"
  },
  "B76": {
   "paper": "",
@@ -316,9 +316,9 @@
  "B84": {
   "paper": "",
   "plate": "L2",
-  "method": "slope fits",
-  "third": "internal: \"tripartite sheet\"",
-  "status": "E"
+  "method": "slope fits (named an internal \"tripartite sheet\"; no prior source)",
+  "third": "",
+  "status": "A"
  },
  "B89": {
   "paper": "",

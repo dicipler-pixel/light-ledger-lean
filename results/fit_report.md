@@ -36,7 +36,9 @@ packages; this repository's Lean.
   is the same contour integral in both papers with the branch-domain hypothesis stated in one and
   missing from the other. Section 2 carries the scope difference per row.
 * What does not fit is the join. The Atlas — the only document that attempts one — keeps the
-  light lane and the gravity lane apart: of 207 bridges, **48** cite no paper but the Atlas,
+  light lane and the gravity lane apart. The counts below were taken from the **v4 reference strings**
+  over the 207 original cards (the parsed copy is now regenerated from v5 with the 48 four-field
+  splits, so a recount from it would answer a different question): **48** name no paper of his own,
   **139** cite exactly one, **20** cite two or more; none of those 20 pairs Light with *Gravity
   Ledger*, *Black Hole*, *IQGT* or *Connection Energy*. Light meets the rest only through UPG
   (B30, B128) and *Price of a Direction* (B17).

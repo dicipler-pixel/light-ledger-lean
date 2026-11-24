@@ -23,8 +23,10 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 ## The parts
 
 **The audit.** `fit_report.md` is the synthesis; `fit_appendix/` holds the eight seam reports it is
-built from, each with its own locators and reruns. `atlas_bridges.json` / `.md` is the parsed
-207-bridge Atlas, the source of the citation statistics in the report.
+built from, each with its own locators and reruns. `atlas_bridges.md` is the parsed Atlas, **regenerated from the v5 HTML** by
+[`atlas/parse_atlas.py`](atlas/parse_atlas.py) — 211 cards, with the 48 four-field reference splits
+carried through. The citation statistics in the fit report were taken from the earlier 207-card parse
+of the v4 strings and are labelled as such there.
 
 **The formal side.** `formal/` — `Seams.lean` (33 theorems joining the corpus to itself),
 `Joins.lean` (25 joining it to the outside projects), `Refutations.lean` (11, of which four are
