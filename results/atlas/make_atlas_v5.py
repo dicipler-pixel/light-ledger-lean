@@ -4,6 +4,7 @@ DST = "results/atlas/operator_first_atlas_continuous_v5.html"
 s = open(SRC, encoding='utf-8').read()
 
 COL = {'L0':'#9AA9B2','L1':'#4FA3C7','L2':'#E0793A','L3':'#D8534F','L4':'#C9A227','L5':'#79C089','L6':'#9B7FD4','L7':'#E8E3D4'}
+GRADE_TXT = {'T': 'theorem', 'V': 'measured', 'D': 'derived', 'C': 'conjecture', 'H': 'reading'}
 NAME = {'L0':'Calibration','L1':'Subspace','L2':'Spectrum','L3':'Wall','L4':'Census','L5':'Memory','L6':'Volume','L7':'Realizations'}
 X = {f'L{i}': 12 + 26*i for i in range(8)}
 
@@ -242,6 +243,26 @@ s = s.replace('<div class="imp">',
               '<p class="deck" style="font-size:15px;margin-top:16px">Every bridge here is my own work. '
               'Where a result is already known and was reinvented, the prior source is named in the '
               'card&rsquo;s reference; where nothing is named, the result is mine.</p>\n<div class="imp">', 1)
+
+# --- make every TOC entry agree with its card: hero markup, route and grade
+# (the v4 original drops subscripts in two TOC heroes: B176 'w/T_H' and B198 'a_p^2')
+_toc_fixes = 0
+for _m in re.finditer(r'<article class="card" id="(B\d+)">(.*?)</article>', s, re.S):
+    _cid, _body = _m.group(1), _m.group(2)
+    _h = re.search(r'<p class="bhero">(.*?)</p>', _body, re.S)
+    _r = re.search(r'<span class="broute">(.*?)</span>', _body)
+    _g = re.search(r'<span class="bgrade ([A-Z])">', _body)
+    _t = re.search(r'(<a href="#%s" class="toc-it">)(.*?)(</a>)' % _cid, s, re.S)
+    if not (_h and _r and _g and _t):
+        continue
+    _new = (f'{_t.group(1)}<b style="color:{COL[route[_cid][0]]}">{_cid}</b>'
+            f'<span class="rt">{_r.group(1)}</span>'
+            f'<span class="g" style="color:#79C089">{GRADE_TXT[_g.group(1)]}</span>'
+            f'<span class="h">{_h.group(1).strip()}</span>{_t.group(3)}')
+    if _new != _t.group(0):
+        s = s[:_t.start(0)] + _new + s[_t.end(0):]
+        _toc_fixes += 1
+print('TOC entries resynced to their cards:', _toc_fixes)
 
 # --- the embedded "closing plate" graph
 m = re.search(r'srcdoc="(.*?)"\s*></iframe>', s, re.S)
