@@ -15,8 +15,11 @@ Nothing here is discarded. An entry is closed only by a compiling theorem or a c
 Refuted in Lean: `Fit.MThm8_fails_without_orthogonality` (in `Refutations.lean`). The path
 `P(c) = [[c, 10], [c(1−c)/10, 1−c]]` is idempotent, `C = P(c)₀₀ = c ∈ (0,1)`, and at `c = 1/5`
 the printed bound fails: `τ̇² = 625/16` against `4gS = 5009/200`. Fix: one word.
-*Retry:* none needed for the statement. The **true** theorem (`P = P†` ⟹ `τ̇² ≤ 4gS`, WPMK A.5)
-is not in Lean yet — that is a live target.
+*Retry:* none needed for the statement. The **true** theorem in general form (`P = P†` ⟹ `τ̇² ≤ 4gS`,
+WPMK A.5) is not in Lean yet — that is a live target. **The one-mode case is**: WPMK proves
+`offset_gap_identity`, `offset_gap_nonneg` and `one_mode_speed`, and
+`formal/Thm38_one_mode.lean` restates the inequality in the paper's own symbols
+(`Fit.RedTeam.thm38_one_mode`, axioms standard). What is missing is the general `‖T‖² = 2S` step.
 
 **A2. MTOD (2) and WPMK §4 give the empty/full log-odds without a Gaussian hypothesis.**
 Refuted in Lean: `Fit.empty_full_needs_gaussian`. Two two-mode states with the same one-body
