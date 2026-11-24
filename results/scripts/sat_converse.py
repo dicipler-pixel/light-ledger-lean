@@ -114,24 +114,34 @@ for s in (+1, -1):
 hdr('1b. dtau/dt = Tr[F dC/dt] at generic points, against finite differences of the flow')
 rng0 = np.random.default_rng(3)
 worst_rel = 0.0
-for trial in range(40):
-    n = int(rng0.integers(2, 7))
-    k = int(rng0.integers(1, n))
-    Q, _ = np.linalg.qr(rng0.normal(size=(n, k)) + 1j * rng0.normal(size=(n, k)))
-    P = Q @ Q.conj().T
-    Hr = rng0.normal(size=(n, n)) + 1j * rng0.normal(size=(n, n))
-    H = 0.5 * (Hr + Hr.conj().T)
-    a = int(rng0.integers(1, n))
-    E = np.linalg.qr(rng0.normal(size=(n, a)) + 1j * rng0.normal(size=(n, a)))[0]
-    ev = np.linalg.eigvalsh(blocks(P, E))
-    if ev.min() < 1e-4 or ev.max() > 1 - 1e-4:
-        continue
-    d = data(P, E, H)
-    if abs(d['dtau']) < 1e-6:
-        continue
-    h = 1e-6
-    fd = (tau_at(P, E, H, h) - tau_at(P, E, H, -h)) / (2 * h)
-    worst_rel = max(worst_rel, abs(fd - d['dtau']) / abs(d['dtau']))
+def _generic_check():
+    """Deliberately scoped: this loop must not touch the module-level P, E, H or C used by
+    sections 1 and 2.  (It once did, and section 2 silently ran on a random region.)"""
+    worst = 0.0
+    for _ in range(40):
+        n = int(rng0.integers(2, 7))
+        k = int(rng0.integers(1, n))
+        Q, _ = np.linalg.qr(rng0.normal(size=(n, k)) + 1j * rng0.normal(size=(n, k)))
+        Pg = Q @ Q.conj().T
+        Hr = rng0.normal(size=(n, n)) + 1j * rng0.normal(size=(n, n))
+        Hg = 0.5 * (Hr + Hr.conj().T)
+        a = int(rng0.integers(1, n))
+        Eg = np.linalg.qr(rng0.normal(size=(n, a)) + 1j * rng0.normal(size=(n, a)))[0]
+        ev = np.linalg.eigvalsh(blocks(Pg, Eg))
+        if ev.min() < 1e-4 or ev.max() > 1 - 1e-4:
+            continue
+        dg = data(Pg, Eg, Hg)
+        if abs(dg['dtau']) < 1e-6:
+            continue
+        hh = 1e-6
+        fdg = (tau_at(Pg, Eg, Hg, hh) - tau_at(Pg, Eg, Hg, -hh)) / (2 * hh)
+        worst = max(worst, abs(fdg - dg['dtau']) / abs(dg['dtau']))
+    return worst
+
+
+worst_rel = _generic_check()
+assert np.allclose(E, np.array([[1], [0]], dtype=complex)), 'section 1b clobbered the global region'
+assert np.allclose(C, np.outer(psi, psi.conj())), 'section 1b clobbered the global state'
 print(f'  generic (P, H, region) with 0 < A_C < I: max relative |fd - Tr[F dC/dt]| = {worst_rel:.1e}')
 print('  So the identity dtau/dt = Tr[F dC/dt] = <dC/dt,T> is the paper\'s flow, not just algebra.')
 
@@ -253,18 +263,18 @@ for _ in range(4000):
     P = Q @ Q.conj().T
     Hr = rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n))
     H = 0.5 * (Hr + Hr.conj().T)
-    E = np.linalg.qr(rng.normal(size=(n, a)) + 1j * rng.normal(size=(n, a)))[0]
-    ev = np.linalg.eigvalsh(blocks(P, E))
+    Eg = np.linalg.qr(rng.normal(size=(n, a)) + 1j * rng.normal(size=(n, a)))[0]
+    ev = np.linalg.eigvalsh(blocks(P, Eg))
     if ev.min() < 1e-3 or ev.max() > 1 - 1e-3:
         continue
-    s = data(P, E, H)
+    s = data(P, Eg, H)
     cnt += 1
     err['dtau'] = max(err['dtau'], abs(s['dtau'] - s['inner']) / max(abs(s['dtau']), 1e-300)
                       if abs(s['dtau']) > 1e-8 else 0.0)
     err['T2'] = max(err['T2'], abs(s['T2'] - 2 * s['S']) / max(abs(s['T2']), 1.0))
     err['dC2'] = max(err['dC2'], abs(s['dC2'] - 2 * s['g']) / max(abs(s['dC2']), 1.0))
     err['cos2'] = max(err['cos2'], abs(s['R'] - s['Rcs']) / max(abs(s['R']), 1e-8))
-    F12 = P @ (E @ (-np.linalg.inv(blocks(P, E) @ (np.eye(a) - blocks(P, E)))) @ E.conj().T) @ (np.eye(n) - P)
+    F12 = P @ (Eg @ (-np.linalg.inv(blocks(P, Eg) @ (np.eye(a) - blocks(P, Eg)))) @ Eg.conj().T) @ (np.eye(n) - P)
     err['F12'] = max(err['F12'], abs(np.linalg.norm(F12) ** 2 - s['S']) / max(abs(s['S']), 1.0))
 print(f'  {cnt} admissible random instances, n = 3..7, random rank, random region isometry')
 print(f'  max relative |dtau/dt - <dC/dt,T>|            = {err["dtau"]:.2e}')

@@ -140,9 +140,13 @@ and taking it orthogonal at the same norm gives `R = 0`. Nothing in the four dat
 | π | 0.49 | 4e-16 | 0.25 | 0.25 | 0.000 | 0.000000 |
 | 3π/2 | 0.49 | 4e-16 | 0.25 | 0.25 | −2.800 | **1.000000** |
 
-`R = sin²φ` to `2.2e-16`; all four data constant to `1.1e-16`; `R` covers `[0,1]`. The two aligned
-phases are `φ = π/2, 3π/2`, that is `H = ±ωσ_x`: at the first of them the state `ρ₊` has `R = 1` and
-`τ̇ = +2.8`, at the second the same state has `R = 1` and `τ̇ = −2.8`. Those are the paper's two
+`R = sin²φ` to `2.2e-16`; all four data constant to `1.1e-16`; `R` covers `[0,1]`. **The phase origin
+is not absolute**: for a region whose isometry `a` satisfies `a = (ψ + e^{iθ}ψ⊥)/√2` — the family that
+keeps `ν = ½` — the exact law is `R(φ) = sin²(φ + θ)`, verified to `1e-15` over the family. So the
+aligned phases are `θ`-dependent, and the statement `H = ±ωσ_x` is the `θ = 0` case (`E = e₁`). With
+`E = (e₁+e₂)/√2`, whose relative phase is `−π/2`, the same state at the same `H = +ωσ_x` gives
+`R = 0`. For `E = e₁` the two aligned phases are `φ = π/2, 3π/2`, that is `H = ±ωσ_x`: at the first
+the state `ρ₊` has `R = 1` and `τ̇ = +2.8`, at the second `R = 1` and `τ̇ = −2.8`. Those are the paper's two
 directions, obtained here by flipping the sign of `H` instead of the sign of the state, which is the
 same flow backwards. **Every other phase has the same census, offset, cross weight and coupling and
 does not saturate**; at `φ = 0` the offset is stationary to first order (`R = 0`) while the state
@@ -218,9 +222,12 @@ the transverse two-level case is that condition a function of the four data.
 
 * As printed, Prop 3.9 and the abstract sentence are **true**: that pair does saturate, in opposite
   directions, at equal data. Nothing to withdraw, nothing false found.
-* The universal reading — *the four data force saturation* — is **false**: by a margin of `1.0` at
-  data agreement of `1e-16` with the Hamiltonian free, by `0.344` at data agreement of `0` with the
-  Hamiltonian fixed but longitudinal, and by `0.197` at fixed `H` in `n = 4`.
+* The universal reading — *the four data force saturation* — is **false**, on four independent axes:
+  by `1.0` at data agreement of `1e-16` with the Hamiltonian free; by `0.344` at data agreement of `0`
+  with the Hamiltonian fixed but longitudinal; by `0.197` at fixed `H` in `n = 4`; and — the one I had
+  missed — **by `1.0` at fixed state, fixed `H`, varying only the region**, since `E = (e₁+e₂)/√2`
+  keeps `ν = ½`, `τ = 0`, `Tr X_A = ¼` and `g = ω²` while giving `R = 0` at `H = +ωσ_x`, where
+  `E = e₁` gives `R = 1`.
 * The scope clause therefore belongs, and it has to say what saturation actually is rather than which
   ingredient is missing: *"…in opposite directions (saturation is the alignment condition
   `Ċ ∝ [C,[C,F]]`; the four data fix it only in the transverse two-level case)."*
@@ -234,6 +241,13 @@ the transverse two-level case is that condition a function of the four data.
 Closed since the first draft of this section: the fixed-`H` failure at `n ≥ 4` and the longitudinal
 counterexample are both exact now (the second draft of this file claimed fixed `H` always forces `R`,
 which was true only for transverse `H` and is corrected here).
+
+**A reproducibility failure, since fixed.** `scripts/sat_converse.py`'s generic finite-difference
+section (1b) rebound the module-level `E` and `C`, so section 2 silently ran on a random region and the
+recorded output showed `τ = −0.43`, `R(π/2) = 0.943` for a while. The loop is now scoped in a function
+with assertions that `E` and `C` are untouched, and the recorded output again matches the table above.
+The red team found it; the numbers in this file were right, the file that was supposed to reproduce
+them was not.
 
 Reproduce everything above with `python3 results/scripts/sat_converse.py` (numpy + scipy only); the
 run recorded here is [`scripts/sat_converse.out`](scripts/sat_converse.out).
