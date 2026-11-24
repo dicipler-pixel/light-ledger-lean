@@ -27,7 +27,7 @@
   "paper": "",
   "plate": "L5",
   "method": "signature scan",
-  "third": "J. Levine, <i>Comment. Math. Helv.</i> <b>44</b> (1969) 229&ndash;244, doi:10.1007/BF02564525<br>A. Tristram (1969) &mdash; <b>citation not verified</b>",
+  "third": "J. Levine, <i>Comment. Math. Helv.</i> <b>44</b> (1969) 229&ndash;244, doi:10.1007/BF02564525; A. Tristram (1969) &mdash; <b>citation not verified</b>. <b>The jump-locus statement itself is</b> P. M. Gilmer, C. Livingston, <i>Proc. Amer. Math. Soc.</i> <b>144</b> (2016) 5407&ndash;5417, doi:10.1090/proc/13129: &ldquo;the signature function can have discontinuities only at roots of the Alexander polynomial&rdquo;",
   "status": "B",
   "self": ""
  },
@@ -51,7 +51,7 @@
   "paper": "",
   "plate": "L5/L6",
   "method": "symbolic identity",
-  "third": "R. Riley, <i>Quart. J. Math. Oxford</i> <b>35</b> (1984) 191&ndash;208, doi:10.1093/qmath/35.2.191",
+  "third": "R. Riley, <i>Quart. J. Math. Oxford</i> <b>35</b> (1984) 191&ndash;208, doi:10.1093/qmath/35.2.191; locator for the recursive Riley/Alexander statement: K. Jo, H. Kim, arXiv:2601.17433 (2026), §4",
   "status": "B",
   "self": ""
  },
@@ -156,7 +156,7 @@
   "paper": "",
   "plate": "L5",
   "method": "symbolic discriminant",
-  "third": "T. Dimofte, S. Garoufalidis, <i>Commun. Number Theory Phys.</i> <b>12</b> (2018), doi:10.4310/CNTP.2018.v12.n1.a1<br>Ohtsuki&ndash;Takata &mdash; <b>citation not verified</b>",
+  "third": "T. Dimofte, S. Garoufalidis, <i>Geom. Topol.</i> <b>17</b> (2013) 1253&ndash;1315, doi:10.2140/gt.2013.17.1253 &mdash; <b>corrected</b>: an earlier entry here cited their CNTP 12 (2018) <i>Quantum modularity</i> paper, which contains no Reidemeister torsion; T. Ohtsuki, Y. Takata, <i>Geom. Topol.</i> <b>19</b> (2015) 853&ndash;952, doi:10.2140/gt.2015.19.853; S. Garoufalidis, S. Yoon, arXiv:2411.03801 (2024) &mdash; <b>proves the conjecture for hyperbolic 2-bridge knots</b>, which is what the card&rsquo;s &ldquo;proved for the two-bridge family&rdquo; refers to",
   "status": "B",
   "self": "only the figure-eight factorization is checked here."
  },

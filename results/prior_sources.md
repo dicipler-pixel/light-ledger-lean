@@ -144,6 +144,64 @@ non-normal) have real, correctly ordered spectra.
 numerical check above is mine. What is his is the *consequence drawn*: that defectiveness is confined to
 the boundary divisor and the interior is safe to compute in.
 
+
+## B7 — where the Levine–Tristram signature may jump
+
+**The card.** `σ_K(ω) steps ⇒ Δ_K(ω) = 0 and |ω| = 1`: *"can only change at roots of the Alexander
+polynomial lying on it. May, not must … no claim runs in the other direction."*
+
+**The source.** P. M. Gilmer, C. Livingston, *Signature jumps and Alexander polynomials for links*,
+Proc. Amer. Math. Soc. **144** (2016) 5407–5417, doi:10.1090/proc/13129:
+
+> "The signature function σ_L(ω) can have discontinuities only at roots of Δ_L(t)."
+
+**Class (ii) — same formula, known**, and the card's "may, not must" is also in the source (their
+Theorem 2.4 gives the jump as `2·mult mod 4`, so a root need not produce one).
+
+**A citation gap, now fixed.** The card named Levine 1969 and Tristram 1969 — the papers that *define* the
+signature — but the jump-locus statement is Gilmer–Livingston. Both are now in the reference field, with
+the sentence quoted.
+
+## B10 — the Riley polynomial's constant term
+
+**The card.** `R_K(s,0) = unit · Δ_K(s²)`: *"The constant term in the deformation variable of the Riley
+polynomial is the Alexander polynomial itself, up to a unit."*
+
+**The source.** R. Riley, *Quart. J. Math. Oxford* **35** (1984) 191–208, and for the statement in the
+form quoted, K. Jo, H. Kim, arXiv:2601.17433 (2026) §4: *"By Riley [17], the Alexander polynomial is
+obtained when λ = 0 … up to a unit multiple."*
+
+**Class (ii) — same formula, known.** Riley's own text was **not retrieved**; the statement rests on
+Jo–Kim's attribution to him, which is a secondary source. Marked as such in the reference field.
+
+## B49 — one locus, three names — and a wrong DOI that was mine
+
+**The card.** `det Hess(potential) = adjoint torsion`, and its own `say`: *"The identity is a standing
+conjecture, checked numerically far into the knot tables and proved for the two-bridge family computed on
+here, so it is cited as input rather than claimed."*
+
+**The sources, all three verified here.**
+* The conjecture: T. Dimofte, S. Garoufalidis, *The quantum content of the gluing equations*,
+  **Geom. Topol. 17** (2013) 1253–1315, doi:10.2140/gt.2013.17.1253.
+* T. Ohtsuki, Y. Takata, *On the Kashaev invariant and the twisted Reidemeister torsion of two-bridge
+  knots*, **Geom. Topol. 19** (2015) 853–952, doi:10.2140/gt.2015.19.853 — previously marked
+  "citation not verified", now found.
+* The two-bridge proof: S. Garoufalidis, S. Yoon, arXiv:**2411.03801** (2024), *"1-loop equals torsion for
+  two-bridge knots"*, abstract: *"conjectured that it equals to the adjoint Reidemeister torsion. We prove
+  this conjecture for hyperbolic 2-bridge knots by combining the work of Ohtsuki–Takata with an explicit
+  computation."*
+
+**Class (iii) — known, and his part is the framing.** "One locus, three names" (a degenerate Hessian, a
+pole of the adjoint torsion, a branch point of the character curve) is his reading; the identity is
+Dimofte–Garoufalidis's conjecture and the two-bridge case is **theirs, not his**, so the card's "proved for
+the two-bridge family computed on here" needs that attribution to read correctly.
+
+**The DOI was wrong, and the error was mine.** The provenance pass wrote the DOI of Dimofte–Garoufalidis's
+*Quantum modularity and complex Chern–Simons theory* (CNTP **12**, 2018) into this card. I had chosen it by
+matching the surname and the title keyword "quantum modularity" from memory, rather than from what the card
+is about — and that paper contains no Reidemeister torsion at all. Corrected to the Geom. Topol. 2013
+paper, and the row says so, because a wrong DOI is worse than a missing one: it looks verified.
+
 ## Status
 
 | card | source | class | decided by |
@@ -152,5 +210,8 @@ the boundary divisor and the interior is safe to compute in.
 | B27 | Sivak–Crooks 2012; Salamon–Berry 1983 | **(a) same statement** | `W_ex ≥ L²/Δt` with equality at constant excess power, quoted verbatim from the accepted manuscript |
 | B1, B32, B60 | none named; classical | **(ii) same formula, known** | `4 det g ≥ |Ω|²` is `det Q ≥ 0` for a Gram matrix, identically; equality is rank one, i.e. complex-parallel. His: the reading and the kagome converse |
 | B42 | none named; classical | **(ii) same formula, known** | secular-equation interlacing for `diag + rank-one`; his: the conclusion that defectiveness is confined to the divisor |
+| B7 | Gilmer–Livingston 2016 (+ LeVine, Tristram for the definition) | **(ii) same formula, known** | "discontinuities only at roots of Δ_L(t)", quoted; his: the "may, not must" reading, also in the source |
+| B10 | Riley 1984, via Jo–Kim 2026 | **(ii) same formula, known** | Alexander polynomial = constant term, up to a unit; Riley's text NOT retrieved, rests on Jo–Kim |
+| B49 | Dimofte–Garoufalidis 2013; Ohtsuki–Takata 2015; Garoufalidis–Yoon 2024 | **(iii) known, extended** | the identity is DG's conjecture; the two-bridge case is proved by Garoufalidis–Yoon, not by him. His is the one-locus-three-names framing |
 
 Rows for the other 47 are being collected; a row appears here only with its source quoted.
