@@ -1673,8 +1673,8 @@ REF: Operator-First Atlas v5 · Weight between and exit line v4, Thm 3.8 and Pro
 
 SAY: The bound is tight exactly when the velocity lies along the projected gradient.
 EQ: R = ⟨Ṗ,T⟩² / (‖Ṗ‖²‖T‖²) = cos² ∠(Ṗ,T)
-Saturation is not a property of the census, the offset or the coupling; it is the statement that the velocity is aligned with [P,[P,F]]. In two levels with a transverse Hamiltonian the alignment is forced by the data, which is why the exhibit looks canonical rather than curated. With a longitudinal component it is not forced: two states with identical four data give 44/93 and 4/31.
-CLOSED: On the fixed-v TWO-LEVEL locus with H Hermitian the data determine the ratio iff v_z = 0 (transverse) or v_x = v_y = 0 (purely longitudinal); every oblique v has a same-data fibre with a different ratio (B210). Beyond two levels it fails even for transverse Hermitian H — at n = 3 two states with nu = 0.50007 and 0.50002 and the same g give R = 1 against 0 — because there are more state parameters than data. A free Hamiltonian breaks it outright. All statements need g > 0, 0 < nu < 1 and H Hermitian.
+Saturation is not a property of the census, the offset or the coupling; it is the statement that the velocity is aligned with [P,[P,F]]. In two levels with a transverse Hamiltonian the alignment is forced by the data, which is why the exhibit looks canonical rather than curated. With an oblique component it is not forced: two states with identical four data give 44/93 and 4/31.
+CLOSED: The data determine the ratio when the data-fibre carries a single value: v_z = 0 (transverse), nu = 1/2, maximal coupling g = |v|^2, or a fibre with only one admissible branch. They do not in general — and an oblique H is not automatically a failure: with v = (1,0,1) at nu = 3/4, g = 1 both fibre states give R = 2/3. At n >= 3 failure is generic but not universal (transverse H at nu = 1/4 gives R = (4g - |chi|^2)/(3g) for every state). All statements need g > 0, 0 < nu < 1 and H Hermitian.
 REF: Operator-First Atlas v5 · Weight between and exit line v4, Prop 3.9 · audit: results/saturation_hunt.md, results/scripts/sat_converse.py
 
 ## B210 · L5 → L3 · theorem

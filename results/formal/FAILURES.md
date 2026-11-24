@@ -57,6 +57,18 @@ the *uncoupled* case. A coupled sector split need not give a positive form, and 
 what the Yang–Mills Schur-inertia certificate is built for. Record the entry as proved under the
 commuting hypothesis and open to the extent the card claims more.
 
+**A10. The audit's own universality sentence was false in four successive drafts.** Not a paper claim.
+Draft 1 ("an example, not a consequence of the data") was false at fixed transverse `H`; draft 2 ("the
+Hamiltonian is part of the preparation") false at fixed oblique `H`; draft 3 ("two levels, fixed
+transverse") false at purely longitudinal `H`; draft 4 ("two levels, transverse or purely longitudinal;
+nothing else, and never at `n ≥ 3`") false in the opposite direction — with `v = (1,0,1)` at `ν = ¾`,
+`g = 1` the fibre `s = (½, ±1/√2, ½)` gives `R = 2/3` for **both** states, and at `n = 3` a transverse `H`
+at `ν = ¼` gives `R = (4g−‖χ‖²)/(3g)` for every state (4,000 states to `1.6e-15`). Draft 5 states the
+fibre condition instead of guessing a classification.
+*Retry:* none — but note the pattern: every draft was built by generalising from the counterexample
+that had just been found, and each died to the next one. The five failure axes were always right; it
+was the attempt to turn them into an "iff" that kept failing.
+
 **A9. The proof of Thm 5.4(b) prints a quadratic with an extra `u²`, and its arithmetic does not close.**
 With `W = w′`, `r = E₀E_π` the printed statement is "`w′²` and `v′²` are the roots of
 `x² − (2W² − r + u²)x + W²(W² − r) = 0`". Since `r = w′² − v′²`, one has `2W² − r = w′² + v′²` and

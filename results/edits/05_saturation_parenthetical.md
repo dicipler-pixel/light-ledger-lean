@@ -11,8 +11,10 @@ over-polishing does: each draft chased a counterexample rather than the statemen
 example, not a consequence of the data" — false, the data do force it at fixed transverse `H`.
 Draft 2 said "the Hamiltonian is part of the preparation" — also false, a fixed *oblique* `H` gives
 `44/93` against `4/31` at identical data. Draft 3 restricted it to "transverse" — wrong again, because
-a purely longitudinal `H` does fix the ratio (at zero). Draft 4 restricted it to the two-level case —
-Draft 3 was still false at `n = 3`, where two states with the same data give `R = 1` against `0`. If the
+a purely longitudinal `H` does fix the ratio (at zero). Draft 4 offered a two-level dichotomy — and it too was false: with
+`H = σ_x+σ_z` at `ν = ¾`, `g = 1` the two fibre states both give `R = 2/3`, so an oblique `H` does not
+fail everywhere, and at `n = 3` a transverse `H` at `ν = ¼` gives `R = (4g−‖χ‖²)/(3g)` for every state.
+Draft 5, below, states the fibre condition instead of guessing at a classification. If the
 sentence is left alone, nothing in the paper is wrong; the clause is only ever an invitation-proof.
 
 **Current:** "Two preparations with the same census, offset, cross weight and coupling saturate this
@@ -22,8 +24,8 @@ bound in opposite directions."
 
 > Two preparations with the same census, offset, cross weight and coupling saturate this bound in
 > opposite directions (the bound is saturated exactly when the velocity aligns with `[C,[C,F]]`, and
-> the four data fix that alignment only for a two-level system whose Hamiltonian is transverse to the
-> measurement axis or purely longitudinal along it, in a two-level system).
+> the four data fix that alignment only when the data-fibre carries a single value of the ratio —
+> for instance `ν = ½`, maximal coupling, or a transverse Hamiltonian).
 
 **Why.** Proposition 3.9 is an existence statement and it is correct: the exhibit was re-verified
 independently (`τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16` at three times, `ω = 0.7`). What

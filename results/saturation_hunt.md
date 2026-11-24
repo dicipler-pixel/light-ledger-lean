@@ -192,30 +192,44 @@ off the `z`-axis, `F = −(4/(1−s_z²))|e₁⟩⟨e₁|` commutes with `H`, so
 positive: `R = 0` for every such state. The data determine `R` there too — trivially, as zero, but
 they determine it, which is enough to falsify "only transverse".
 
-**The dichotomy is a qubit statement, and I first wrote it without saying so.** On the fixed-`v`
-**two-level** locus with `H` Hermitian and a pure state, the data determine `R` exactly when
+**There is no dichotomy, and this is the fifth attempt at the sentence.** Two earlier drafts were
+false in one direction and the third and fourth in the other; what follows is a list of what is true,
+without an "if and only if".
 
-$$v_z = 0 \quad\text{(transverse)}\qquad\text{or}\qquad v_x = v_y = 0 \quad\text{(purely longitudinal)},$$
+For a two-level system the fibre of the four data at a state `s` with `H = v·σ` is the set of unit
+`s′` with the same `s_z` and with `v·s′ = ±(v·s)` — the same `ν` and the same `g`. On that fibre
 
-and every oblique `v` has a same-data fibre on which `R` differs — the `σ_x+σ_z` pair below witnesses
-that. **For `n ≥ 3` it fails even for transverse Hermitian `H`**: with
-`H = [[0, 0.6+0.8i, 0.3−0.4i], [0.6−0.8i, 0, 0], [0.3+0.4i, 0, 0]]` (so `H_AA = H_BB = 0`, transverse
-in the paper's sense), region `e₁`, the two states
+$$R(s')=\frac{(v_x s'_y-v_y s'_x)^2}{g\,(1-s_z^2)},$$
 
-$$ψ_1 = (0.3825+0.5947i,\ 0.4788-0.4131i,\ 0.1312+0.2876i),\quad
-ψ_2 = (0.6827-0.1840i,\ 0.1146+0.3225i,\ 0.6112-0.0959i)$$
+so `R` is constant across the fibre — the data determine it — in these cases, and *only* these:
 
-give `ν = 0.50007` and `0.50002`, `g = 0.62298` and `0.62292`, `Tr X_A = 0.250000` for both, and
-`R = 1.000000` against `R = 0.000000`. The reason is a dimension count, and it is the honest form of
-the statement: **at `n = 2` the two data `(ν, g)` are matched against a two-dimensional state space, so
-the fibres are generically points; for `n ≥ 3` there are more state parameters than data, so every
-fibre is positive-dimensional and `R` is generically free.** "The data determine `R`" is a qubit
-phenomenon, not a small-`n` one.
+* **`v_z = 0` (transverse).** Then the numerator does not see the sign that the second branch flips.
+* **`ν = ½` (`s_z = 0`).** Then `R = (g − v_z²)/g` for every `H`, oblique or not.
+* **`g = ‖v‖²` (maximal coupling).** The second branch is not admissible: `v·s′ = −v·s` cannot be met
+  on the sphere at that `s_z`.
+* **the second branch is inadmissible** for the given `(ν, g)` — an inequality on `(ν, g, v)`, not a
+  condition on the direction of `v` alone. This is the case both of my last two drafts missed.
 
-**`H` must be Hermitian, and that was also unsaid.** With non-Hermitian `H`, `Ṗ` is not Hermitian while
-`T` is, so `R` is not a cosine at all and the real-`λ` proportionality cannot hold: `v = (1, i, 0)` with
-`ν = ½` keeps all four data fixed while `R` runs from `0` to `0.23` across the circle. The paper's
-setting is Hermitian `H`, so this is a hypothesis to name rather than a failure of the paper.
+**The counterexample to the fourth draft.** With `v = (1,0,1)` (oblique) and `s_z = ½` (`ν = ¾`), at
+`g = 1` the fibre is `s = (½, ±1/√2, ½)` — two states, same census `3/16`, same `τ = −log 3`, same
+`Tr X_A = 3/16`, same `g = 1` — and **both give `R = 2/3`**, verified to machine precision. So an
+oblique `H` does not fail everywhere; it fails only where the fibre really carries two values.
+
+**And the `n ≥ 3` claim in the fourth draft is also too strong.** For `n = 3`, region `e₁`, and a
+transverse `H = |e₁⟩⟨χ| + h.c.` at `ν = ¼`, one gets
+
+$$R=\frac{4g-\|\chi\|^2}{3g}$$
+
+for **every** state — verified to `1.6e-15` over 4,000 states with `ν = ¼` exactly. So the data do
+determine `R` at `n ≥ 3` in that family. What is true is the weaker, and more honest, statement: at
+`n = 2` there are two real data against a two-dimensional state space, so the fibre is generically
+finite and `R` is generically free; the dimension count explains why failure is *generic* above two
+levels, it does not make it universal.
+
+**What the five failure axes below still establish** is exactly what they were built for: the four data
+do **not** force saturation. They are five exact cases, each with equal data and different `R`. What
+none of them shows — and what I wrongly claimed for two drafts — is that a given `H` direction
+determines whether the data will fix `R`.
 
 **Zero speed is a separate case, not a limit.** At `g = 0` the ratio is `0/0` and the angle is
 undefined: `P = ½[[1,1],[1,1]]` with `H = I` gives `C = ½`, `T = diag(−2,2)`, `S = 4` and
