@@ -94,7 +94,7 @@ mis-citation.
 
 ## The 57 cards: class, source, tier
 
-Class counts: **(i) 7 · (ii) 26 · (iii) 23 · (iv) 1 · (v) 0.**
+Class counts: **(i) 4 · (ii) 24 · (iii) 26 · (iv) 3 · (v) 0.**
 
 | card | class | source named by this audit | tier |
 |---|---|---|---|
@@ -108,49 +108,49 @@ Class counts: **(i) 7 · (ii) 26 · (iii) 23 · (iv) 1 · (v) 0.**
 | B11 | (ii) | Zagier, *The Dilogarithm Function* (2007) Ch. I §4 eq. (9), §5 p. 17 | M |
 | B13 | (ii) | Heiss J. Phys. A 45 (2012) 444016, arXiv:1210.7536 §2–3 | M |
 | B14 | (ii) | Egan–Lineweaver ApJ 710 (2010) 1825, arXiv:0909.3983 | M |
-| B23 | (iii) | Shen–Zhen–Fu; Kunst–Edvardsson; biorthogonal QGT — locators **unverified** | L |
+| B23 | (iii) | Ye et al. PRR 6 023202 (2024) abstract; Shen–Zhen–Fu PRL 120 146402 | M (abstract) |
 | B24 | (ii) | Boyd–Vandenberghe, *Convex Optimization* §3.1.5 p. 74 | M |
-| B28 | (ii) | SLD quantum Fisher: Helstrom/Braunstein–Caves; card names Bures & Uhlmann | L |
+| B28 | (ii) | Wang–Lu–Zhang–Fu–Chen Commun. Theor. Phys. 78 (2026) 055105 eq. (24); Paris arXiv:0804.2981 | M |
 | B29 | (ii) | Vassilevich Phys. Rept. 388 (2003) 279 §2, §4 (`asymptotex`, `a2gen`) | V |
 | B32 | (ii) | Ozawa–Mera arXiv:2103.11582 main text + App. A | V |
-| B33 | (ii) | degree of `n̂:T²→S²` = skyrmion/Chern number (Belavin–Polyakov; TKNN); the `−0.99931` source **unidentified** | L |
-| B34 | (iii) | Bures 1969; Uhlmann 1976; Kendall 1984 (shape sphere = CP¹) | L |
-| B35 | (iii) | Kato, *Perturbation Theory* §III (Riesz projector vs eigenprojector) | L |
-| B36 | (iii) | `dw²/(4w) = dσ²` at `σ = ±2√w` — double-cover regularisation, classical | L |
-| B39 | (ii) | Snell past critical incidence: complex angle, evanescent decay (Fresnel; Born–Wolf §1.5) | L |
-| B40 | (iii) | Kelvin–Helmholtz with inclined field (Chandrasekhar Ch. XI); the 30–32.5° window is his | L |
+| B33 | (ii) | Cayssol–Fuchs arXiv:2012.11941 eq. (162); the unnamed source is Yi et al. arXiv:2301.06090 | M |
+| B34 | (iii) | Bures = Fubini–Study on pure states; Kendall 1984 (Σ₂³ isometric to S²(½)) | M (secondary) |
+| B35 | (ii) | Riesz projection, arXiv:1711.02380 (rank = algebraic multiplicity); arXiv:2608.14752 §6.3 | M |
+| B36 | (iv) | the Hellinger / √p isometry of Fisher–Rao onto a sphere (arXiv:2604.14500 §2) | M |
+| B39 | (iv) | Snell + TIR: Orfanidis ch. 7 §7.5 eqs (7.5.3)–(7.5.4); Wikipedia, *Total internal reflection* | M |
+| B40 | (iii) | Michalke 1964 (kδ = 0.4449); Miura–Pritchett 1982 (angle-dependent stabilisation) | M |
 | B42 | (iii) | Oh–Hu arXiv:1706.00773 §1–2; Golub SIAM Rev. 15 (1973) 318 abstract | M |
-| B45 | (iii) | `Σ_n Ω_n = 0` over a complete band set; projector-polynomial form is his | L |
-| B46 | (i) | **none** for the defect identity in this form; nearest: Absil–Malick SIAM J. Optim. 22 (2012) 135 (retraction, second order) | M |
+| B45 | (ii) | Cayssol–Fuchs arXiv:2012.11941 §III.C eq. (57) | M |
+| B46 | (iii) | nearest: Absil–Malick SIAM J. Optim. 22 (2012) 135 (retraction, second order); the identity in this shape is stated nowhere | M |
 | B49 | (iii) | Dimofte–Garoufalidis Geom. Topol. 17 (2013) 1253 (conjecture); Garoufalidis–Yoon arXiv:2411.03801 (two-bridge proof) | V (earlier session) |
 | B50 | (iii) | Yoon arXiv:2002.12576 eq. (5), Thm 3; Clark–Saito arXiv:1802.08899 Rmk 5.19–5.20 | M |
 | B51 | (iii) | DLMF 18.5.1 (Chebyshev); Frohman–Klassen CMP 66 (1991) 340 (arcs from Alexander roots) | M |
 | B52 | (iii) | Marché arXiv:1001.2408 p. 17 (attached segment vs disjoint circle) | M |
 | B53 | (ii) | Lê arXiv:math/0407521 (2-bridge AJ); Melvin–Morton proved by Bar-Natan–Garoufalidis | M |
-| B54 | (i) | **none** for the nested taxonomy | L |
-| B55 | (i) | **none** for the closed form / EP-free family; nearest: Ye et al. PRR 6 023202 §IV, §VIII A | M |
-| B56 | (iii) | Bergholtz–Budich–Kunst RMP 93 015005 §II B (EP codim 2); Ye et al. Eq. (15) (Hermitian ⇒ semidefinite) | M |
+| B54 | (iii) | Ye et al. PRR 6 023202 (indefinite metric and its degeneration); Shen–Zhen–Fu PRL 120 146402 | M |
+| B55 | (iii) | nearest: Ye et al. PRR 6 023202 §IV, §VIII A | M |
+| B56 | (iii) | Bergholtz–Budich–Kunst RMP 93 015005 §II B (EP codim 2); Ye et al. Eq. (15) | M |
 | B57 | (ii) | Ye et al. PRR 6 023202 §VIII C, Introduction | M |
 | B59 | (i) | **none** for the rule; its two cones are Snell's critical angle and an Abbe-type floor (not fetched) | — |
 | B60 | (ii) | arXiv:2311.11577 eq. (2), App. A.3 eq. (34) — **including** the three-band converse failure | V |
 | B61 | (ii) | Bohr radius `a₀ = ħ/(m_e c α)`; CODATA 2022 value 5.29177210544(82)e-11 m | M |
 | B62 | (iii) | Sosna arXiv:2608.08945 (partial r = 0.301, 0.106 vs 0.080 dex floor) | V (abstract) |
-| B63 | (iii) | Calabrese–Cardy 2004; Casini–Huerta 2004 (single log with a gap) | L |
+| B63 | (iii) | Duff arXiv:hep-th/0208093; Calabrese–Cardy J. Phys. A 42 (2009) 504005 §3 | M |
 | B65 | (iii) | Embree arXiv:2209.01231 §2 (Riesz projector); pseudospectrum `‖(A−λ)⁻¹‖ ≥ 1/ε` | M |
-| B67 | (ii) | Shapere–Wilczek 1989; Montgomery 1993 (falling cat) | L |
+| B67 | (ii) | Rosensteel–Troupe J. Phys. A 34 (2001) L169, arXiv:math-ph/9909031 (falling-cat connection) | M |
 | B68 | (iii) | Schnyder–Ryu–Furusaki–Ludwig PRB 78 195125 §"Chiral classes", §"Winding number in 3D" | M |
-| B69 | (ii) | `−log₁₀|λ₂/λ₁|` digits per step — textbook power iteration; the 42-direction table **unidentified** | L |
-| B70 | (iii) | diabolic `∼r` vs exceptional `∼√r` (von Neumann–Wigner; Heiss; Berry 2004) | L |
+| B69 | (iii) | Driscoll–Braun, *Fundamentals of Numerical Computation* §8.2; the 42-direction table is his | M |
+| B70 | (iii) | Heiss arXiv:1210.7536 (square-root splitting); von Neumann–Wigner (linear) | M |
 | B71 | (ii) | Ozawa–Mera Eq. (5), App. A (two-band always saturated) | V |
-| B72 | (ii) | Davis–Kahan SIAM J. Numer. Anal. 7 (1970) 1 (card names it) | L |
+| B72 | (iii) | Davis–Kahan sin θ theorem (quoted from arXiv:1405.0680 Thm 1); exact singular-value list not retrieved | M |
 | B75 | (iv) | tennis-racket / intermediate-axis theorem (Euler; Landau–Lifshitz §37) | M |
 | B76 | (ii) | Arathoon–Ball–Kvalheim arXiv:2607.27197 (24 > 16); Maxwell's bound in Edelsbrunner et al. arXiv:2501.05315 | V (abstract) |
 | B77 | (ii) | Bianchi–Kwon–Pappu–Zou arXiv:2606.10402 ("from 593 to 604") | V (abstract) |
 | B83 | (iii) | Berry connection gauge law (open path: `γ~ = γ + β(t) − β(0)`); his run 2.7% → 25.8% | M |
 | B84 | (iii) | first-order perturbation `E_n^(1) = ⟨n|V|n⟩`; skew ⇒ zero; normality criterion | M |
-| B89 | (ii) | Onsager reciprocity + modulus-squared protection (card names Mahaux–Weidenmüller) | L |
-| B91 | (iii) | Sylvester's 2×2 positivity criterion; the ordering claim is his | L |
-| B93 | (ii) | eta invariant / spectral asymmetry (APS 1975–76; Agmon 1982 — card names) | L |
+| B89 | (ii) | Beenakker–van Houten arXiv:cond-mat/0412664 eqs (3.15)–(3.16) | M |
+| B91 | (iii) | Sylvester's 2×2 positivity criterion; the strict ordering 0.6847 < 0.7173 is his | M |
+| B93 | (iii) | eta invariant (APS 1975–76); cut dependence in the non-self-adjoint case, Ponge arXiv:math/0310102 | M |
 | B121 | (i) | **none** for the shape–shear decoupling; its diagonal half is the Sylvester/Kronecker spectrum | M |
 | B124 | (i) | **none** for a gapped metric wall; nearest: biorthogonal QGT diverges *at* EPs | M |
 | B133 | (iii) | `C_A − C_A² = BB†` from `P² = P`; `s(B) = sinθ cosθ` (CS decomposition, Hogben Fact 17-15) | M |
@@ -214,6 +214,217 @@ than the Atlas. **No source found for the refraction law with the square** (`R�
 classical relative is the *first-power* Snell/Clairaut law, which is exactly the step the card isolates
 ("ordinary stationarity yields a first power, √R sinθ, and the square arrives at a later step").
 
+### B5 — `Π ↦ {ν_k}` requires ∂ · class (iii)
+
+**The card.** "Without a boundary there is no list to count"; its `closed`: *"The rhyme with boundary charge is
+a reading; the count itself is computed."*
+
+**The source (M).** Gioev–Klich, PRL **96** (2006) 100503, arXiv:quant-ph/0504151, proof of the Theorem:
+
+> "we can make separation of variables Q = ⊗₁^d Q_j … and so PQP = ⊗₁^d T_j" · "we observe that the
+> eigenvalues of PQP are of the form a_{i,1}⋯a_{i,d}" · "Since all the eigenvalues of each operator T_j are
+> strictly less than one, the power series … converges"
+> Theorem (3): `½ L^{d−1}S₁(L) ≤ S ≤ d L^{d−1} S₁(L)` for `Ω = [0,L]^d`.
+
+**The sentence that decides it.** The restricted projector `1_A P 1_A`, its eigenvalues strictly inside (0,1)
+and the boundary-carried scaling are the source's. His are the trivial end (no cut ⇒ every occupation is 0 or
+1, which is `P² = P` and which no source bothers to print) and the boundary-charge reading, which the card
+itself files as a rhyme. **Not retrieved:** the census in exactly the `(ε,1−ε)` form — that is
+Leschke–Sobolev–Spitzer's line, not fetched.
+
+### B7 — `σ_K(ω) steps ⇒ Δ_K(ω) = 0 and |ω| = 1` · class (ii)
+
+**The card.** "Unit-circle roots are where the integer may step"; *"May, not must … no claim runs in the other
+direction."*
+
+**The source (V, earlier session).** Gilmer–Livingston, *Signature jumps and Alexander polynomials for links*,
+Proc. AMS **144** (2016) 5407–5417, doi:10.1090/proc/13129:
+
+> "The signature function σ_L(ω) can have discontinuities only at roots of Δ_L(t)."
+
+**The sentence that decides it.** The jump-locus statement is Gilmer–Livingston's, and their Theorem 2.4 gives
+the jump as `2·mult mod 4`, so a root need not produce one — the card's "may, not must" is in the source. The
+card named Levine 1969 and Tristram 1969, which *define* the signature; both are now in the reference field
+with this sentence.
+
+### B8 — `λ_min(α,β) = 2π·dist((α,β),ℤ²)` · class (ii)
+
+**The card.** "A spectral question becomes a lattice question"; its `closed`: *"The arc coordinates
+(α,β) = (θ,φ)/2π are this rebuild's; the source used its own normalization."*
+
+**The source (M).** Planat, arXiv:2608.16501 (Quantum Rep. **8**(3):88), §2.1 eq. (2) — record checked here:
+
+> "a flat unitary line bundle with holonomies e^{2πiu} around 1 and e^{2πiv} around τ has sections
+> f_{m,n} = exp[2πi((m+u)s + (n+v)t)] and eigenvalues λ_{m,n}(a) = κ²Q_τ((m,n)+a), κ = 2π"
+
+On the unit square torus `√λ_min = 2π·dist(a,ℤ²)`, the card's printed formula. It is also one line of Fourier
+analysis (`−Δ_θ` on the unit torus has eigenvalues `4π²|n+θ|²`).
+
+**Note on provenance only.** The card's `REF` is "prior source —", its status "own discovery — nothing earlier
+known to me", yet its `closed` presupposes *"the source"*. Nothing here says he took it from Planat; it says
+the formula is not new and a source with a different normalisation exists. The identification of a knot
+complement's *peripheral* gap with this distance is his.
+
+### B9 — `wind = (1/2π)∮d arg Φ` · class (ii, with a computed correction)
+
+**The card.** "Around a defect, the winding is what survives"; witness line *"stable where the spectral flow is
+not · the degeneracy has codimension two"*.
+
+**The sources (M).** Berry 1984 (Proc. R. Soc. A **392** 45), restated in arXiv:0806.3529: *"The Berry phase
+γ_n = ∮_C A_n·dR is interpreted as a holonomy associated with the parallel transport along a circuit C"*;
+Berry–Wilkinson, Proc. R. Soc. A **392** (1984) 15, abstract: *"'Accidental' degeneracies … can occur
+generically in a family of Hamiltonians labelled by at least two parameters"*; and the correction, same later
+source: *"for generic Hermitian Hamiltonian the codimension of the diabolic point is three"*.
+
+**Computed correction (kept).** Continuity-tracked eigenvectors around a diabolic point give `Δarg = π`: the
+eigenvector returns as **minus itself**, so the card's "wind" is ½ and the gauge-invariant content is
+`γ = π (mod 2π)`. "An integer that detects an enclosed degeneracy" therefore needs a single-valued frame (a
+determinant, a Wilson-loop eigenvector, the doubled field). The card's `closed` is true of `γ mod 2π`, not of
+`Δarg Φ` itself — and the codimension is 2 for a **real** Hamiltonian or a non-Hermitian EP, 3 generically.
+
+### B10 — `R_K(s,0) = unit · Δ_K(s²)` · class (ii)
+
+**The card.** "Memory is stored in the moduli space."
+
+**The source (M, secondary).** Riley, Quart. J. Math. Oxford **35** (1984) 191–208; for the statement in this
+form, Jo–Kim arXiv:2601.17433 §4: *"By Riley [17], the Alexander polynomial is obtained when λ = 0 … up to a
+unit multiple."* Riley's own text was **not** retrieved; this row rests on a secondary attribution and says so.
+
+### B11 — `Vol(M) = Σ_j D(z_j)` · class (ii)
+
+**The card.** "Volume is a sum of dilogarithms"; witness `4₁: 2D(e^{iπ/3}) = 2.02988321281930725004…`,
+`Whitehead: 4D(i) = 3.66386237670887606…`; PSLQ to 70 digits. Its `closed`: *"Absence of a relation is checked
+up to a coefficient bound, not proved."*
+
+**The source (M).** Zagier, *The Dilogarithm Function* (Springer 2007), Ch. I §4 eq. (9), p. 14:
+
+> "Vol(M) = Σ_{ν=1}^n Vol(Δ_ν) = Σ_{ν=1}^n D(z_ν)"
+
+and §3 p. 10: *"The maximum of D is 1.0149…, attained at the point (1+i√3)/2"* — so the card's
+`D(e^{iπ/3}) = 1.0149416064…` is the classical maximum, the regular ideal tetrahedron. The "field decides"
+half is the Humbert–Borel–Zagier formula, §5 p. 17 (citing Zagier, Invent. Math. **83** (1986) 285 — the
+card's second named source).
+
+**Checked.** `2D(e^{iπ/3}) = (3√3/2)L(2,χ₋₃)` to 41 digits and `4D(i) = 4G = 4L(2,χ₋₄)` to 22 — two
+L-values of two different imaginary quadratic fields, which is exactly why no small relation exists. His is
+the certificate, and his `closed` already calls it a bound.
+
+### B13 — `(1/2π)Δ arg(λ₁−λ₂)² = +1 per loop` · class (ii)
+
+**The card.** "Going around swaps the pair; twice restores it."
+
+**The source (M).** Heiss, J. Phys. A **45** (2012) 444016, arXiv:1210.7536 §2–3:
+
+> "Encircling λ₁ or λ₂ in the λ-plane will interchange the two energy levels."
+> "Repeated encircling … of an EP generates the pattern for the normalised eigenvectors
+> |ψ₁⟩ → −|ψ₂⟩ → −|ψ₁⟩ → |ψ₂⟩ → |ψ₁⟩"
+
+**Checked.** For `H(z) = [[0,1],[z,0]]`, `(λ₁−λ₂)² = 4z` winds exactly +1 per loop; the tracked eigenvalues
+are swapped after one loop and restored after two — the card is exact. Heiss's *normalised eigenvectors* need
+four rounds (biorthogonal normalisation at a self-orthogonal point); the eigenvalue statement needs two. The
+card is stronger than the source there, and the ledger reading is his.
+
+### B14 — `S_horizon ≫ S_matter` · class (ii)
+
+**The card.** "The budget is written on horizons"; *"This is read as a consequence of counting channels rather
+than derived from it here."* Its `closed`: *"The magnitudes are standard; reading them as a channel census is
+the interpretation."*
+
+**The source (M).** Egan–Lineweaver, ApJ **710** (2010) 1825, arXiv:0909.3983, abstract:
+
+> "The total entropy of the observable universe is … S_obs = 3.1₋₁.₇⁺³·⁰ × 10¹⁰⁴ k. We calculate the entropy
+> of the current cosmic event horizon to be S_CEH = 2.6 ± 0.3 × 10¹²² k, **dwarfing the entropy of its
+> interior**, S_CEHint = 1.2₋₀.₇⁺¹·¹ × 10¹⁰³ k."
+
+**Checked.** `2.76e122` (16 Gly), `1.94e90` (4.3e6 M☉), `≈5.1e89` (2.7255 K over 46.1 Gly): every magnitude is
+the textbook value, and the ordering is the source's. Nothing in the card is his except the census reading,
+which the card enters as an interpretation — so (ii), not (iii).
+
+### B23 — `4 det g − |Ω|² < 0` · class (iii)
+
+**The card.** "The bound breaks at any non-Hermiticity"; its family `H = [[0,1],[z,0]]`, with the biorthogonal
+projector, gives `Q = (1/16z²)[[−1,−i],[−i,1]]`, `Ω ≡ 0`, `det g = −|1/16z²|²`. Its `closed` sends the
+multi-band case to B91.
+
+**The sources (M).** Ye et al., PRR **6** 023202 (2024), abstract:
+
+> "Whereas the quantum geometry of Hermitian systems is Riemannian, introducing non-Hermiticity leads to
+> pseudo-Riemannian and complex geometries, thus significantly generalizing from the quantum geometries studied
+> thus far."
+
+and Shen–Zhen–Fu, PRL **120** 146402 (2018), for the biorthogonal geometry.
+
+**Checked.** In the card's own convention the matrix `Q` and `det g = −|1/16z²|²` reproduce to 1.2e-11, so the
+family is right.
+
+**A defect in the card.** "At **any** non-Hermiticity" is too strong. If `H = UDU†` is non-Hermitian but
+**normal**, the right eigenvector is `Ue_i`, the left is `e_i†U†`, so `⟨l|r⟩ = 1` and the biorthogonal projector
+`P = Ue_ie_i†U†` is an ordinary orthogonal projector: the metric stays positive semidefinite and the bound
+survives. What breaks it is the **departure from normality**, which is what the drawn family has. The card's own
+`closed` is careful; the SAY is not.
+
+### B24 — `c₂ = −½Tr(RERE) = −½Σ|E_nm|²/((λ_n+η)(λ_m+η))` · class (ii)
+
+**The card.** "The gaps cancel in the ledger"; *"once the two orderings of a pair are summed, the gaps cancel
+identically in the log-determinant … the ledger keeps the products, the susceptibility keeps the gaps (B25)."*
+
+**The source (M).** Boyd–Vandenberghe, *Convex Optimization* (CUP 2004) §3.1.5, p. 74:
+
+> "g(t) = log det(Z + tV) = Σ log(1 + tλ_i) + log det Z … g′(t) = Σ λ_i/(1+tλ_i),
+> **g″(t) = −Σ λ_i²/(1+tλ_i)²**"
+
+**Checked.** Random 5×5 Hermitian H, E: central-difference `g″(0) = −2.8646596` and `2c₂ = −2.8646596`;
+`−½Tr(RERE) = −½Σ|E_nm|²/(a_n a_m)` to 1e-15; the weights are symmetric under n↔m **exactly**.
+
+**The sentence that decides it.** In `c₂` there is no gap to cancel: the "cancellation" is the symmetry of
+`1/(a_n a_m)`, and the gap-weighted object is B25's. What is his is the bookkeeping — that the two kinds of
+weights belong to two different objects. No earlier source for that contrast was found.
+
+### B28 — `Q^SLD_ij = ¼Tr(ρL_iL_j)` · class (ii)
+
+**The card.** "It does not need pure states"; `say`: *"the real part is the Bures–Fisher metric, the imaginary
+part the Uhlmann curvature. It is still a Gram matrix, so the same bound holds."*
+
+**The source (M).** Wang–Lu–Zhang–Fu–Chen, Commun. Theor. Phys. **78** (2026) 055105, eq. (24):
+
+> "For mixed states ρ, the QGT is given by as (24) `Q_{αβ}(ρ) = ¼ Tr(ρ L_α L_β)`"
+
+with eq. (25) `Ω_{αβ} = −½Im Tr(ρL_αL_β)` and eq. (8) the two-parameter metric-dominates-curvature inequality;
+the real part is the standard QFIM (Paris, arXiv:0804.2981 §2). The card names Bures 1969 and Uhlmann 1976, and
+its audit status already says "rediscovered — source named".
+
+**A defect in the card, and the fix checked.** The displayed decomposition is wrong as printed. With
+`F_ij := ½Tr(ρ{L_i,L_j})`,
+
+  `¼Tr(ρL_iL_j) = ¼F_ij + (1/8)Tr(ρ[L_i,L_j])`,
+
+not `− (i/8)Tr(ρ[L_i,L_j])`: the printed second term is **real** (the commutator trace is purely imaginary) while
+the left side is complex. Verified numerically on a random three-level state and random Hermitian `L_i,L_j`:
+the right-hand side of the corrected form matches to 2e-16, the printed form misses by 0.10–0.11 in both parts.
+The member's proposed replacement was re-derived and confirmed here before adoption — this is exactly the kind
+of "fix" that must be checked, and it holds.
+
+### B29 — `Tr e^{−tΔ} ∼ Σ_k a_k t^{(k−d)/2}` · class (ii)
+
+**The card.** "The coefficients meet the classical ones"; its `closed`: *"The reduction of the operator-derived
+coefficients is the source's theorem; the classical coefficients are verified here."*
+
+**The source (V).** Vassilevich, *Heat kernel expansion: user's manual*, Phys. Rept. **388** (2003) 279,
+arXiv:hep-th/0306138, §2 (label `asymptotex`) and §4 (`a0gen`, `a2gen`), read in the e-print's own TeX:
+
+> `Tr_{L²}(f exp(−tD)) ≅ Σ_{k≥0} t^{(k−n)/2} a_k(f,D)`,  `a_k(f,D) = (4π)^{−n/2} ∫_M b_k(x,x) f(x)`
+> `a_0 = (4π)^{−n/2}∫tr{α₀ f}`, `α₀ = 1`;  `a_2 = (4π)^{−n/2}(1/6)∫tr{f(α₁E + α₂R)}`, `α₁ = 6α₂`, `α₂ = 1`
+
+With `E = 0`, `n = d = 2`: `a₀ = Area/4π`, and the `t⁰` coefficient is `(1/4π)∫R/6`.
+
+**Checked.** `h(t) = Σ_{l≥0}(2l+1)e^{−tl(l+1)}` at 40 digits: `(h − 1/t − 1/3)/t → 1/15`, next `→ 4/315`,
+next `→ 1/315` — the card's `1/3 + t/15 + 4t²/315 + t³/315` is right.
+
+**A defect in the card (recorded, not patched).** On a closed manifold only even `k` survive in
+`Σ_k t^{(k−n)/2}a_k`, so in `d = 2` the `t⁰` coefficient is `a₂`, not `a₁`. The card's `a₁ = (1/4π)∫R/6` is
+Vassilevich's `a₂`: its printed exponent should read `t^{k−d/2}` in the `(4πt)^{−d/2}Σa_k t^k` convention.
+A convention clash, not a numerical error — the series is right.
+
 ### B32 — `|Ω| = 2√det g` · class (ii)
 
 **The card.** "The two-band case sits hard against the bound."
@@ -229,24 +440,111 @@ classical relative is the *first-power* Snell/Clairaut law, which is exactly the
 not "one occupied band": a computation over random families gives `Ω²/(4 det g)` = 1.000000 for (2 levels,
 r=1) but 0.513 / 0.531 / 0.176 for one band of a three-level model, and 0.895 / 0.883 / 0.278 for r=2 of 3.
 
-### B60 — `k(n−k) = 1 ⇒ |Ω|² = 4 det g (converse false)` · class (ii)
+### B33 — `C = (1/4π)∫n̂·(∂_x n̂ × ∂_y n̂)d²q` · class (ii)
 
-**The card.** "Saturation flags a hidden rank-one structure."
+**The card.** "It returns a measured topological number"; `closed`: *"The −0.99931 is the source's, on data not
+reproduced here."* Its reference field said "an unnamed tomography paper".
 
-**The source (V).** *Quantum geometric bound and ideal condition for Euler band topology*, arXiv:2311.11577,
-eq. (2) and App. A.3:
+**The sources (M).** Cayssol–Fuchs, arXiv:2012.11941 §III.D.2 eq. (162):
 
-> "√(det(g_μν(k))) ≥ ½|Ω(k)|" (eq. 2)
-> "0 ≤ det(G_ij) = det(g_μν(k)) − |F₁₂|² … This proves the inequality. For the inequality to be saturated,
-> the determinant should be zero. Note that it is equivalent with (1−P(k))|∂_x u₊(k)⟩ and
-> (1−P(k))|∂_y u₊(k)⟩ being parallel. **For the three-band model, because (1−P(k)) projects to one
-> dimensional subspace,** (1−P(k))|∂_x u₊(k)⟩ and (1−P(k))|∂_y u₊(k)⟩ **are always parallel. Due to this,
-> inequality is always saturated.**"
+> "`C_n = (1/4π)∫d²k (∂d̂/∂k_x × ∂d̂/∂k_y)·d̂`, which is the wrapping number of the map k → d̂(k) between the BZ
+> (torus T²) and the unit sphere S²"
 
-**The sentence that decides it.** The bound, the equality criterion *and* the converse failure are all
-printed: three bands with one occupied give `k(n−k) = 2 ≠ 1` and saturation anyway. The earlier version of
-this file credited the converse counterexample to him; that was wrong, and this row is the correction. What
-remains his is the slogan and the specific kagome instance.
+— the card's equation term for term, with the discrete (plaquette) form two equations later.
+
+**The unnamed source, identified.** Yi–Yu–Yuan–Jiao–Yang–Jiang–Zhang–Chen–Pan, arXiv:2301.06090, *Extracting
+the Quantum Geometric Tensor of an Optical Raman Lattice by Bloch State Tomography*:
+
+> "Chern number `C = ∫_BZ F_xy dq/2π = −1.00 ± 0.02` at `δ = −0.2E_r`"
+> "the distribution of the vectors ⟨σ(q)⟩ … shapes a **skyrmion** structure in the momentum space"
+
+It matches every discriminating feature the card states at once: Raman lattice, Bloch-state tomography, `⟨σ(q)⟩`
+textures, `(V₀,Ω₀,δ) = (4.0,1.0,−0.2)E_r`, `C = −1`.
+
+**And a correction.** `−0.99931` does not occur anywhere in that paper's text; the source prints `−1.00 ± 0.02`.
+So the number is **his recomputation on the source's parameters**, not "the source's, on data not reproduced
+here" — the card's `closed` mis-describes its own number. This is the fourth of the five unnamed sources the
+Atlas listed to be identified (with B62, B76 and B77), and the first where the card mis-states its own number.
+
+### B34 — `d_B(ψ,φ) = arccos|⟨ψ|φ⟩| = ½Θ` · class (iii)
+
+**The card.** "A shape space carries a state-space metric"; `closed`: *"The radius-½ check is a control on the
+solvable two-level case, not a verification of the four-body identification."*
+
+**The sources (M).** Pure-state Bures = Fubini–Study: *"It is a quantum generalization of the Fisher information
+metric, and is identical to the Fubini–Study metric when restricted to the pure states alone"*, with the fidelity
+`√F = |⟨ψ|φ⟩|` giving "the quantum version of Wootters distance arccos(|⟨ψ|φ⟩|)". Kendall's shape sphere:
+*"Kendall showed that it is isometric to the 2-sphere of radius 1/2"*, diameter π/2 (Kendall 1984).
+
+**Checked.** Over 2000 random qubit pairs `max|arccos|⟨ψ|φ⟩| − Θ/2| = 1.0e-14`. So the equation is one classical
+space under two classical names: the pure-qubit state space with the Bures metric **is** Kendall's radius-½
+shape sphere. What is his is the claim that the equal-mass four-body reduction carries it — which his `closed`
+correctly says the radius check does not verify.
+
+**Scope note.** The kicker's "Bures–Wasserstein" is a different function: `√(2−2|⟨ψ|φ⟩|)`, not `arccos`.
+At `|⟨ψ|φ⟩| = ½` they read 1.0000 against 1.0472. The formula on the card is the length.
+
+### B35 — `Tr Π_blk = 2` while `‖Π_b‖` diverges · class (ii)
+
+**The card.** "Phase crosses what amplitude cannot."
+
+**The sources (M).** The contour integral is the Riesz projector, whose rank is the sum of the enclosed
+**algebraic** multiplicities (arXiv:1711.02380 §"Riesz projection": *"m = m₁+…+m_n is the algebraic multiplicity
+of µ"*), and at an EP *"the rank of the Riesz projector continues to count the algebraic multiplicity of the
+isolated spectral cluster even though the number of linearly independent eigenvectors has dropped to one"*
+(arXiv:2608.14752 §6.3). The divergence of the rank-one biorthogonal projectors is `1/|⟨L|R⟩|` with
+`⟨L_EP|R_EP⟩ = 0` (Heiss §2; Schomerus §1).
+
+**Checked.** `A(δ) = [[1,1],[δ,1]]`, contour `|z−1| = ½`: `Tr Π = 2.000000000000`, `‖Π‖ = 1.0000` for
+δ = 1e-2…1e-10, while `cond(V) = δ^{−1/2}`. Both halves of the card are the classical dichotomy; what is his is
+the reading of that projector as the memory that survives along the syzygies.
+
+### B36 — `ds² = dw₃²/(4w₃) = dσ₃²` · class (iv)
+
+**The card.** "One fold, read three ways"; `σ₃ = sign(det X)√w₃`.
+
+**The source (M).** Under `w = σ²`, `Σdw_i²/(4w_i) = Σdσ_i²` exactly (sympy residual 0). This is the classical
+Hellinger / square-root embedding that turns the Fisher–Rao (commuting Bures) metric into the round metric:
+*"φ(p)_i = √p_i isometrically embeds the simplex into the positive orthant of the unit sphere, transforming the
+Fisher metric into the standard spherical metric so that geodesics on the simplex become great circle arcs"*
+(arXiv:2604.14500 §2; the same statement on the Wikipedia *Bures metric* page).
+
+**Class (iv).** The identity is the classical √p isometry on **probability distributions**; the card's object is
+the transport metric of four-body shape space. The same fold removes the coordinate pole in both, but the result
+does not transfer. His: the identification of three failures (metric pole, apparent curvature pole, Jordan block)
+as that one fold, and the reading of `σ₃ = sign(det X)√w₃` — the two sheets of the square root **are** the
+handedness. That leg (Gram space is a 2:1 branched cover of the oriented configurations, branched at the planar
+ones) was proved here, not retrieved.
+
+### B39 — `θ_crit = arcsin√(1/κ)`, `θ₂ = π/2 + i arccosh(√κ sinθ₁)` · class (iv)
+
+**The card.** "Past the critical angle nothing gets through."
+
+**The source (M).** Snell plus total internal reflection: `n sinθ_c = n′` (Orfanidis, *Electromagnetic Waves and
+Antennas* ch. 7 §7.5, eq. 7.5.3), `k_z² = n²k₀²(sin²θ_c − sin²θ)` (7.5.4), *"But, if θ exceeds θ_c, the incident
+wave cannot be refracted and gets completely reflected back into the denser medium"*, and the evanescent wave
+falling off exponentially (Wikipedia, *Total internal reflection*).
+
+**Class (iv).** With `κ = (n₁/n₂)²` the card's `sin²θ₂ = κ sin²θ₁` **is** Snell, `θ_crit` is the textbook critical
+angle, and `θ₂ = π/2 + iψ` gives `ψ = arccosh(√κ sinθ₁)` exactly. What is different is the object: a
+stiffness/inertia ratio `R₁/R₂` of a graded elastic medium and an inertial path, not two dielectrics. His: the
+turning-point reading ("returned whole") and the quoted numbers.
+
+### B40 — `λ/d = 13.96` and a quench between 30° and 32.5° · class (iii)
+
+**The card.** "A prediction placed on the resolution floor"; `closed`: *"Two-dimensional slice at one wavenumber;
+the quench angle moves with v_A."*
+
+**The sources (M).** Michalke 1964: the most amplified mode of the tanh shear layer is `kδ = 0.4449`, i.e.
+`λ ≈ 14δ` (hal-01023344 §1 and Fig. 1; the 0.4457 variant in a NovaSolver note). Miura–Pritchett 1982 and the
+later literature: field-aligned tension stabilises the sheet, and the criterion becomes angle-dependent —
+*"a small perpendicular component of the wavevector is enough to allow the development of the KHi"*.
+
+**A finding about the constant.** The card's own numbers give `kd = 2π/13.963 = 0.4500`, which is Michalke's
+0.4449 to **1.1%** — the size of its own k-step. So `13.96` is the classical mode-selection number of the
+hyperbolic-tangent shear layer recomputed, not a new prediction. What is his is the inversion of an observed
+65 km wavelength into a lane width of 9–19 km *below the instrument's resolution*, and the 30–32.5° window,
+which the card itself calls untested.
 
 ### B42 — `t_(k) < λ_k < t_(k+1) ⇒ σ(A) ⊂ ℝ` · class (iii)
 
@@ -273,7 +571,28 @@ rank-one **downdate**, and realness needs no self-adjointness. The extension is 
 work; what is his is the consequence drawn — that defectiveness is confined to the boundary divisor, so the
 interior is safe to compute in.
 
-### B46 — `(Π + hV)² − (Π + hV) = h²V²` · class (i)
+### B45 — `Σ_b F_b = 0` exactly · class (ii)
+
+**The card.** "Curvature over a provably flat connection"; `closed`: *"The source's amplitude `A = −5√2/16`
+belongs to its own family; here the family is a spin-1 in a field."*
+
+**The source (M).** Cayssol–Fuchs, arXiv:2012.11941 §III.C, after eq. (56):
+
+> "A consequence of Eq. (56) is that the sum over all bands of the Berry curvature at a given k point vanishes:
+> `Σ_n F_ij^n(k) = 0`" (57)
+
+with eqs. (161)–(162) giving the projection form "with no explicit mention of spinors". The card's own "Why it
+holds" (`Σ_b P_b = 1`, so the curvatures of a complete set sum to that of the flat ambient connection) is the
+review's derivation.
+
+**Checked.** Spin-1 in a field: `F = (−sinθ, 0, +sinθ)` and the sum 0 **symbolically**, `P_b² = P_b`,
+`P_b† = P_b`; so the card's witness is exact, not numerical, and `−2, 0, +2` follow from `∫sinθ dθdφ = 4π`.
+
+**One provenance gap left inside the card.** `−5√2/16` is attributed to "the source" while the reference field
+says "prior source —". It is not the spin-1 amplitude (that is `±sinθ`), it is not in the review, and it was not
+found anywhere; the source of that number is unidentified.
+
+### B46 — `(Π + hV)² − (Π + hV) = h²V²` · class (iii)
 
 **The card.** "The failure to close is the mechanism"; `V` tangent, `V = ΠV(1−Π) + (1−Π)VΠ`.
 
@@ -289,113 +608,10 @@ form: the geodesic through `Π` with velocity `V` is `γ(s) = e^{s[V,Π]} Π e^{
 `II(V,V) = 2VΠV − ΠV² − V²Π`, purely normal and **traceless** (trace 0.0 here; the Grassmannian is minimal),
 matched against a five-point difference to 1.6e-6 — while `V²` is block diagonal and not traceless.
 
-**Class (i).** No source states the identity in this shape, and the reading (this residue *is* the feedback
-generating obstruction, refraction and non-normal response) is his. The retraction literature is the nearest
-statement and is named here so the card is not read as new geometry.
-
-### B29 — `Tr e^{−tΔ} ∼ Σ_k a_k t^{(k−d)/2}` · class (ii)
-
-**The card.** "The coefficients meet the classical ones"; its `closed`: *"The reduction of the operator-derived
-coefficients is the source's theorem; the classical coefficients are verified here."*
-
-**The source (V).** Vassilevich, *Heat kernel expansion: user's manual*, Phys. Rept. **388** (2003) 279,
-arXiv:hep-th/0306138, §2 (label `asymptotex`) and §4 (`a0gen`, `a2gen`), read in the e-print's own TeX:
-
-> `Tr_{L²}(f exp(−tD)) ≅ Σ_{k≥0} t^{(k−n)/2} a_k(f,D)`,  `a_k(f,D) = (4π)^{−n/2} ∫_M b_k(x,x) f(x)`
-> `a_0 = (4π)^{−n/2}∫tr{α₀ f}`, `α₀ = 1`;  `a_2 = (4π)^{−n/2}(1/6)∫tr{f(α₁E + α₂R)}`, `α₁ = 6α₂`, `α₂ = 1`
-
-With `E = 0`, `n = d = 2`: `a₀ = Area/4π`, and the `t⁰` coefficient is `(1/4π)∫R/6`.
-
-**Checked.** `h(t) = Σ_{l≥0}(2l+1)e^{−tl(l+1)}` at 40 digits: `(h − 1/t − 1/3)/t → 1/15`, next `→ 4/315`,
-next `→ 1/315` — the card's `1/3 + t/15 + 4t²/315 + t³/315` is right.
-
-**A defect in the card (recorded, not patched).** On a closed manifold only even `k` survive in
-`Σ_k t^{(k−n)/2}a_k`, so in `d = 2` the `t⁰` coefficient is `a₂`, not `a₁`. The card's `a₁ = (1/4π)∫R/6` is
-Vassilevich's `a₂`: its printed exponent should read `t^{k−d/2}` in the `(4πt)^{−d/2}Σa_k t^k` convention.
-A convention clash, not a numerical error — the series is right.
-
-### B61 — `a₀ = ħ/(αmc)` · class (ii)
-
-**The card.** "Size and mass cannot scale the same way"; *"with ħ, c and α fixed, a₀ ∝ 1/m exactly · no
-coefficient to argue about"*.
-
-**The source (M).** The Bohr radius, `a₀ = 4πε₀ħ²/(e²m_e) = ħ/(m_e c α)`; NIST/CODATA, and the reduced-mass
-form `a₀* = (m_e/μ)a₀`.
-
-**Checked.** `a₀*(H) = 5.294654098e−11 m` (card 5.294654e−11), `a₀*(μH) = 2.847475432e−13 m`
-(card 2.847475e−13), ratio 185.9420467 (card 185.942047).
-
-**Two notes.** The card quotes the **2018** CODATA (`5.29177210903e−11 m`); the 2022 value is
-`5.29177210544(82)e−11 m`. And a values paper is not the source of a formula: CODATA supplies the number, the
-Bohr model supplies `a₀ = ħ/(αmc)`. The card's status line ("rediscovered — source named") is the right
-verdict; only the named source is a substitution.
-
-### B65 — `R(z) = (zI−A)⁻¹`, `Π = (1/2πi)∮_Γ(zI−A)⁻¹dz` · class (iii)
-
-**The card.** "Two diagnostics, not two views"; its `closed`: *"Neither number bounds the other in general;
-the quadrant reading is interpretive"*.
-
-**The sources (M).** Embree, arXiv:2209.01231 §2:
-
-> "Define the spectral projector P_j := (1/2πi)∫_{Γ_j}(zI − A)^{-1}dz … Then P_j is a projector onto the
-> invariant subspace of A associated with the eigenvalues Λ_j (see, e.g., [Kato, sect. I.5.3])."
-
-Pseudospectrum: `sp_ε(A) = {λ : ‖(A−λI)⁻¹‖ ≥ 1/ε}` (Böttcher–Silbermann p. 70; Trefethen–Embree 2005).
-
-**Checked.** scaled 4×4 shift, 8 on the superdiagonal: `max‖R‖ = 520.127` (card 520.1), `‖Π‖ = 1.000`;
-`A = [[0,1],[0,0.05]]`: `max‖R‖ = 1.68`, `‖Π₀‖ = 20.025` (card 20.02), contour integral `[[1,−20],[0,0]]`.
-
-**Where the card needs care.** The numerical-analysis literature does not treat the two as unrelated: Embree's
-own GMRES bound carries `‖P_j‖` against the pseudospectral constant `L(Γ_ε)/(2πε)`. So the defensible form is
-"neither **determines** the other"; "neither **bounds** the other" is too strong if read as "no inequality
-contains both". The card's `closed` already says "in general", which is the sharpening, not a correction.
-
-### B68 — `λ ∈ spec(D) ⇒ −λ ∈ spec(D)` · class (iii)
-
-**The card.** "Paired spectrum is where the integers come from"; "the index counts what the pairing cannot
-pair, the signature counts the imbalance on a circle, and the winding counts how the pairing turns".
-
-**The source (M).** Schnyder–Ryu–Furusaki–Ludwig, PRB **78** 195125 (2008), §"Chiral classes":
-
-> "Equations (DEFChiral) and (eq:chiral) imply that all the energy eigenvalues appear in pairs (with a
-> possible exception at zero energy). From an eigenstate ψ with energy E, one can obtain another state with
-> the opposite energy −E by a unitary transformation, c_z ψ."
-
-and §"Winding number in 3D":
-
-> "we can define the winding number ν[q] = ∫d³k/24π² ε^{μνρ} tr[(q⁻¹∂_μq)(q⁻¹∂_νq)(q⁻¹∂_ρq)] … In class
-> AIII, the winding number ν[q] can be any integer."
-
-Index `= dim Ker D − dim Coker D`; eta = #positive − #negative (Atiyah–Singer; APS — secondary retrieval).
-
-**Checked.** Open SSH chain, 120 sites: `(t₁,t₂) = (1.0,0.6)` → 0 zero modes, winding 0; `(0.6,1.0)` → 2 zero
-modes, winding 1 — the card's "0,1,1 … 0,2,2" pattern.
-
-**The sentence that decides it.** Every limb is a quoted classical statement; what is his is the packaging —
-that the three integers are three readings of one pairing, and that without the pairing none is defined.
-
-### B7 — `σ_K(ω) steps ⇒ Δ_K(ω) = 0 and |ω| = 1` · class (ii)
-
-**The card.** "Unit-circle roots are where the integer may step"; *"May, not must … no claim runs in the other
-direction."*
-
-**The source (V, earlier session).** Gilmer–Livingston, *Signature jumps and Alexander polynomials for links*,
-Proc. AMS **144** (2016) 5407–5417, doi:10.1090/proc/13129:
-
-> "The signature function σ_L(ω) can have discontinuities only at roots of Δ_L(t)."
-
-**The sentence that decides it.** The jump-locus statement is Gilmer–Livingston's, and their Theorem 2.4 gives
-the jump as `2·mult mod 4`, so a root need not produce one — the card's "may, not must" is in the source. The
-card named Levine 1969 and Tristram 1969, which *define* the signature; both are now in the reference field
-with this sentence.
-
-### B10 — `R_K(s,0) = unit · Δ_K(s²)` · class (ii)
-
-**The card.** "Memory is stored in the moduli space."
-
-**The source (M, secondary).** Riley, Quart. J. Math. Oxford **35** (1984) 191–208; for the statement in this
-form, Jo–Kim arXiv:2601.17433 §4: *"By Riley [17], the Alexander polynomial is obtained when λ = 0 … up to a
-unit multiple."* Riley's own text was **not** retrieved; this row rests on a secondary attribution and says so.
+**Class (iii).** The identity is two lines and the phenomenon it names — a tangent step failing only at second
+order — is in the retraction literature. What the source does not have is the identity in this shape, the
+observation that the residue is not the second fundamental form, and the reading that this residue *is* the
+feedback generating obstruction, refraction and non-normal response. Known, plus his: (iii).
 
 ### B49 — `det Hess(potential) = adjoint torsion` · class (iii)
 
@@ -479,127 +695,23 @@ is still unidentified.
 (wider class: Lê–Tran arXiv:1111.5258). The card's phrase "proved for many two-bridge knots" is right; the
 reference is the thing to correct.
 
-### B5 — `Π ↦ {ν_k}` requires ∂ · class (iii)
+### B54 — `4 det g = |Ω|² · det g = 0 · coalescence` · class (iii)
 
-**The card.** "Without a boundary there is no list to count"; its `closed`: *"The rhyme with boundary charge is
-a reading; the count itself is computed."*
+**The card.** "Three ways for the bound to fail, and they are nested"; *"the licence lapses first, the metric goes
+next, the spectrum last"*; its `closed`: *"The nesting of the first two is forced; where the exceptional points sit
+depends on the family."*
 
-**The source (M).** Gioev–Klich, PRL **96** (2006) 100503, arXiv:quant-ph/0504151, proof of the Theorem:
+**The sources (M).** Each of the three objects is known: the indefinite (pseudo-Riemannian, complex) non-Hermitian
+metric — Ye et al. PRR **6** 023202, abstract; its degeneration — same paper, *"the metric in non-Hermitian phases
+degenerates in such a way that it effectively reduces the dimensionality of the quantum geometry by one"*;
+coalescence — Shen–Zhen–Fu, PRL **120** 146402.
 
-> "we can make separation of variables Q = ⊗₁^d Q_j … and so PQP = ⊗₁^d T_j" · "we observe that the
-> eigenvalues of PQP are of the form a_{i,1}⋯a_{i,d}" · "Since all the eigenvalues of each operator T_j are
-> strictly less than one, the power series … converges"
-> Theorem (3): `½ L^{d−1}S₁(L) ≤ S ≤ d L^{d−1} S₁(L)` for `Ω = [0,L]^d`.
+**The sentence that decides it — the card supplies it.** "The nesting of the first two is forced", and it is: from
+`det g < 0` comes `4 det g < 0 ≤ |Ω|²`. So the inclusion is elementary and the card says so. What is his is the
+**ordering** in the drawn family (licence wall → determinant zero → exceptional point, with no EP in the family
+drawn) — a numerical fact about that family, which the card also says.
 
-**The sentence that decides it.** The restricted projector `1_A P 1_A`, its eigenvalues strictly inside (0,1)
-and the boundary-carried scaling are the source's. His are the trivial end (no cut ⇒ every occupation is 0 or
-1, which is `P² = P` and which no source bothers to print) and the boundary-charge reading, which the card
-itself files as a rhyme. **Not retrieved:** the census in exactly the `(ε,1−ε)` form — that is
-Leschke–Sobolev–Spitzer's line, not fetched.
-
-### B8 — `λ_min(α,β) = 2π·dist((α,β),ℤ²)` · class (ii)
-
-**The card.** "A spectral question becomes a lattice question"; its `closed`: *"The arc coordinates
-(α,β) = (θ,φ)/2π are this rebuild's; the source used its own normalization."*
-
-**The source (M).** Planat, arXiv:2608.16501 (Quantum Rep. **8**(3):88), §2.1 eq. (2) — record checked here:
-
-> "a flat unitary line bundle with holonomies e^{2πiu} around 1 and e^{2πiv} around τ has sections
-> f_{m,n} = exp[2πi((m+u)s + (n+v)t)] and eigenvalues λ_{m,n}(a) = κ²Q_τ((m,n)+a), κ = 2π"
-
-On the unit square torus `√λ_min = 2π·dist(a,ℤ²)`, the card's printed formula. It is also one line of Fourier
-analysis (`−Δ_θ` on the unit torus has eigenvalues `4π²|n+θ|²`).
-
-**Note on provenance only.** The card's `REF` is "prior source —", its status "own discovery — nothing earlier
-known to me", yet its `closed` presupposes *"the source"*. Nothing here says he took it from Planat; it says
-the formula is not new and a source with a different normalisation exists. The identification of a knot
-complement's *peripheral* gap with this distance is his.
-
-### B9 — `wind = (1/2π)∮d arg Φ` · class (ii, with a computed correction)
-
-**The card.** "Around a defect, the winding is what survives"; witness line *"stable where the spectral flow is
-not · the degeneracy has codimension two"*.
-
-**The sources (M).** Berry 1984 (Proc. R. Soc. A **392** 45), restated in arXiv:0806.3529: *"The Berry phase
-γ_n = ∮_C A_n·dR is interpreted as a holonomy associated with the parallel transport along a circuit C"*;
-Berry–Wilkinson, Proc. R. Soc. A **392** (1984) 15, abstract: *"'Accidental' degeneracies … can occur
-generically in a family of Hamiltonians labelled by at least two parameters"*; and the correction, same later
-source: *"for generic Hermitian Hamiltonian the codimension of the diabolic point is three"*.
-
-**Computed correction (kept).** Continuity-tracked eigenvectors around a diabolic point give `Δarg = π`: the
-eigenvector returns as **minus itself**, so the card's "wind" is ½ and the gauge-invariant content is
-`γ = π (mod 2π)`. "An integer that detects an enclosed degeneracy" therefore needs a single-valued frame (a
-determinant, a Wilson-loop eigenvector, the doubled field). The card's `closed` is true of `γ mod 2π`, not of
-`Δarg Φ` itself — and the codimension is 2 for a **real** Hamiltonian or a non-Hermitian EP, 3 generically.
-
-### B13 — `(1/2π)Δ arg(λ₁−λ₂)² = +1 per loop` · class (ii)
-
-**The card.** "Going around swaps the pair; twice restores it."
-
-**The source (M).** Heiss, J. Phys. A **45** (2012) 444016, arXiv:1210.7536 §2–3:
-
-> "Encircling λ₁ or λ₂ in the λ-plane will interchange the two energy levels."
-> "Repeated encircling … of an EP generates the pattern for the normalised eigenvectors
-> |ψ₁⟩ → −|ψ₂⟩ → −|ψ₁⟩ → |ψ₂⟩ → |ψ₁⟩"
-
-**Checked.** For `H(z) = [[0,1],[z,0]]`, `(λ₁−λ₂)² = 4z` winds exactly +1 per loop; the tracked eigenvalues
-are swapped after one loop and restored after two — the card is exact. Heiss's *normalised eigenvectors* need
-four rounds (biorthogonal normalisation at a self-orthogonal point); the eigenvalue statement needs two. The
-card is stronger than the source there, and the ledger reading is his.
-
-### B11 — `Vol(M) = Σ_j D(z_j)` · class (ii)
-
-**The card.** "Volume is a sum of dilogarithms"; witness `4₁: 2D(e^{iπ/3}) = 2.02988321281930725004…`,
-`Whitehead: 4D(i) = 3.66386237670887606…`; PSLQ to 70 digits. Its `closed`: *"Absence of a relation is checked
-up to a coefficient bound, not proved."*
-
-**The source (M).** Zagier, *The Dilogarithm Function* (Springer 2007), Ch. I §4 eq. (9), p. 14:
-
-> "Vol(M) = Σ_{ν=1}^n Vol(Δ_ν) = Σ_{ν=1}^n D(z_ν)"
-
-and §3 p. 10: *"The maximum of D is 1.0149…, attained at the point (1+i√3)/2"* — so the card's
-`D(e^{iπ/3}) = 1.0149416064…` is the classical maximum, the regular ideal tetrahedron. The "field decides"
-half is the Humbert–Borel–Zagier formula, §5 p. 17 (citing Zagier, Invent. Math. **83** (1986) 285 — the
-card's second named source).
-
-**Checked.** `2D(e^{iπ/3}) = (3√3/2)L(2,χ₋₃)` to 41 digits and `4D(i) = 4G = 4L(2,χ₋₄)` to 22 — two
-L-values of two different imaginary quadratic fields, which is exactly why no small relation exists. His is
-the certificate, and his `closed` already calls it a bound.
-
-### B14 — `S_horizon ≫ S_matter` · class (ii)
-
-**The card.** "The budget is written on horizons"; *"This is read as a consequence of counting channels rather
-than derived from it here."* Its `closed`: *"The magnitudes are standard; reading them as a channel census is
-the interpretation."*
-
-**The source (M).** Egan–Lineweaver, ApJ **710** (2010) 1825, arXiv:0909.3983, abstract:
-
-> "The total entropy of the observable universe is … S_obs = 3.1₋₁.₇⁺³·⁰ × 10¹⁰⁴ k. We calculate the entropy
-> of the current cosmic event horizon to be S_CEH = 2.6 ± 0.3 × 10¹²² k, **dwarfing the entropy of its
-> interior**, S_CEHint = 1.2₋₀.₇⁺¹·¹ × 10¹⁰³ k."
-
-**Checked.** `2.76e122` (16 Gly), `1.94e90` (4.3e6 M☉), `≈5.1e89` (2.7255 K over 46.1 Gly): every magnitude is
-the textbook value, and the ordering is the source's. Nothing in the card is his except the census reading,
-which the card enters as an interpretation — so (ii), not (iii).
-
-### B24 — `c₂ = −½Tr(RERE) = −½Σ|E_nm|²/((λ_n+η)(λ_m+η))` · class (ii)
-
-**The card.** "The gaps cancel in the ledger"; *"once the two orderings of a pair are summed, the gaps cancel
-identically in the log-determinant … the ledger keeps the products, the susceptibility keeps the gaps (B25)."*
-
-**The source (M).** Boyd–Vandenberghe, *Convex Optimization* (CUP 2004) §3.1.5, p. 74:
-
-> "g(t) = log det(Z + tV) = Σ log(1 + tλ_i) + log det Z … g′(t) = Σ λ_i/(1+tλ_i),
-> **g″(t) = −Σ λ_i²/(1+tλ_i)²**"
-
-**Checked.** Random 5×5 Hermitian H, E: central-difference `g″(0) = −2.8646596` and `2c₂ = −2.8646596`;
-`−½Tr(RERE) = −½Σ|E_nm|²/(a_n a_m)` to 1e-15; the weights are symmetric under n↔m **exactly**.
-
-**The sentence that decides it.** In `c₂` there is no gap to cancel: the "cancellation" is the symmetry of
-`1/(a_n a_m)`, and the gap-weighted object is B25's. What is his is the bookkeeping — that the two kinds of
-weights belong to two different objects. No earlier source for that contrast was found.
-
-### B55 — `det g = (1/16)Re(1/s)[Re(1/s) − k²Re(1/s²)]`, `s = k² + (m+iγ)²` · class (i)
+### B55 — `det g = (1/16)Re(1/s)[Re(1/s) − k²Re(1/s²)]`, `s = k² + (m+iγ)²` · class (iii)
 
 **The card.** "Where the geometry fails is a wall of its own"; its `closed`: *"det g > 0 certifies nothing by
 itself: in the core both eigenvalues of g are negative."*
@@ -614,11 +726,12 @@ projector `Π = |u_R⟩⟨u_L|/⟨u_L|u_R⟩` of `H = d·σ`, `d = (k_x,k_y,m+i�
 mixed positive and negative signatures)"*; §IV: *"negative diagonal QMT components … not possible for any
 Hermitian system"*.
 
-**Why (i) and not (iii).** The source has indefinite metrics and puts its degenerate loci at phase
+**Why (iii) rather than (i).** The source has indefinite metrics and puts its degenerate loci at phase
 transitions; it never writes `det g` in closed form, never exhibits an **EP-free** family, and never counts
 signatures. In this family `Im s = 2mγ = 0.7 ≠ 0` makes an EP impossible while `det g` still vanishes on
 three circles — the separation of the geometric wall from the spectrum, which is the card's whole claim, is
-his and is checked (three radii 0.735162 / 0.936750 / 1.526875, min|s| = 0.7000 = 2mγ).
+his and is checked (three radii 0.735162 / 0.936750 / 1.526875, min|s| = 0.7000 = 2mγ). Class (iii): the
+phenomenon is the source's, the closed form, the EP-free family and the census are his additions to it.
 
 ### B56 — `det g = 0: one real equation · coalescence: two` · class (iii)
 
@@ -658,6 +771,41 @@ fetched. **Checked:** at κ = 4, ε = sin²10°, over whole degrees −89…89, 
 directions and the resolvability cone 160; both 42, transmission only 19, resolvable only 118 — the card's
 three numbers.
 
+### B60 — `k(n−k) = 1 ⇒ |Ω|² = 4 det g (converse false)` · class (ii)
+
+**The card.** "Saturation flags a hidden rank-one structure."
+
+**The source (V).** *Quantum geometric bound and ideal condition for Euler band topology*, arXiv:2311.11577,
+eq. (2) and App. A.3:
+
+> "√(det(g_μν(k))) ≥ ½|Ω(k)|" (eq. 2)
+> "0 ≤ det(G_ij) = det(g_μν(k)) − |F₁₂|² … This proves the inequality. For the inequality to be saturated,
+> the determinant should be zero. Note that it is equivalent with (1−P(k))|∂_x u₊(k)⟩ and
+> (1−P(k))|∂_y u₊(k)⟩ being parallel. **For the three-band model, because (1−P(k)) projects to one
+> dimensional subspace,** (1−P(k))|∂_x u₊(k)⟩ and (1−P(k))|∂_y u₊(k)⟩ **are always parallel. Due to this,
+> inequality is always saturated.**"
+
+**The sentence that decides it.** The bound, the equality criterion *and* the converse failure are all
+printed: three bands with one occupied give `k(n−k) = 2 ≠ 1` and saturation anyway. The earlier version of
+this file credited the converse counterexample to him; that was wrong, and this row is the correction. What
+remains his is the slogan and the specific kagome instance.
+
+### B61 — `a₀ = ħ/(αmc)` · class (ii)
+
+**The card.** "Size and mass cannot scale the same way"; *"with ħ, c and α fixed, a₀ ∝ 1/m exactly · no
+coefficient to argue about"*.
+
+**The source (M).** The Bohr radius, `a₀ = 4πε₀ħ²/(e²m_e) = ħ/(m_e c α)`; NIST/CODATA, and the reduced-mass
+form `a₀* = (m_e/μ)a₀`.
+
+**Checked.** `a₀*(H) = 5.294654098e−11 m` (card 5.294654e−11), `a₀*(μH) = 2.847475432e−13 m`
+(card 2.847475e−13), ratio 185.9420467 (card 185.942047).
+
+**Two notes.** The card quotes the **2018** CODATA (`5.29177210903e−11 m`); the 2022 value is
+`5.29177210544(82)e−11 m`. And a values paper is not the source of a formula: CODATA supplies the number, the
+Bohr model supplies `a₀ = ħ/(αmc)`. The card's status line ("rediscovered — source named") is the right
+verdict; only the named source is a substitution.
+
 ### B62 — `partial corr(compactness, surface density | mass) ≈ 1` · class (iii)
 
 **The card.** "The station travels twice."
@@ -670,6 +818,149 @@ absorbable).
 **The sentence that decides it.** The card's `≈ 1` is **not** the source's number. It is his own exact-degeneracy
 identity: with `C = M/R` and `Σ = M/πR²` the partial correlation is exactly 1 — verified here to 1.000000.
 Three of the card's numbers are the paper's, one is his arithmetic, and they are different quantities.
+
+### B63 — `A = (c/π²)log(ξ/a)log(1/ε)` · class (iii)
+
+**The card.** "A rescaling can only be seen as a running"; a *reading*; `closed`: *"what transfers is the shape
+and not the coefficient."*
+
+**The sources (M).** (a) Duff, arXiv:hep-th/0208093: *"the time variation of dimensional constants, such as ℏ,
+c, G, e, k, … which are merely human constructs whose number and values differ from one choice of units to the
+next, has no operational meaning"* (and Dirac: *"Talking about whether a thing is constant or not does not have
+any absolute meaning unless that quantity is dimensionless"*). (b) Calabrese–Cardy, J. Phys. A **42** (2009)
+504005 §3: `S_A = (c/6)log(2ℓ/a)`, "the coefficient in front of the logarithm is one-half of the one with
+periodic boundary conditions".
+
+**Checked.** Dimerised SSH chain, 1600 sites, 600-cell interval, half filling: slopes `dS/dlogξ` of
+0.332, 0.370, 0.403, 0.435, 0.465, 0.486, 0.499 as ξ grows 200 → 2.8, falling onto `1/3 = 2(c/6)` with c = 1;
+at ξ ≈ 9.5, S = 1.27047 against the card's 1.270. So the plotted coefficient is the classical one. His: the
+double log and the `(6/π²)S` rate that converts entropy to `A`.
+
+### B65 — `R(z) = (zI−A)⁻¹`, `Π = (1/2πi)∮_Γ(zI−A)⁻¹dz` · class (iii)
+
+**The card.** "Two diagnostics, not two views"; its `closed`: *"Neither number bounds the other in general;
+the quadrant reading is interpretive"*.
+
+**The sources (M).** Embree, arXiv:2209.01231 §2:
+
+> "Define the spectral projector P_j := (1/2πi)∫_{Γ_j}(zI − A)^{-1}dz … Then P_j is a projector onto the
+> invariant subspace of A associated with the eigenvalues Λ_j (see, e.g., [Kato, sect. I.5.3])."
+
+Pseudospectrum: `sp_ε(A) = {λ : ‖(A−λI)⁻¹‖ ≥ 1/ε}` (Böttcher–Silbermann p. 70; Trefethen–Embree 2005).
+
+**Checked.** scaled 4×4 shift, 8 on the superdiagonal: `max‖R‖ = 520.127` (card 520.1), `‖Π‖ = 1.000`;
+`A = [[0,1],[0,0.05]]`: `max‖R‖ = 1.68`, `‖Π₀‖ = 20.025` (card 20.02), contour integral `[[1,−20],[0,0]]`.
+
+**Where the card needs care.** The numerical-analysis literature does not treat the two as unrelated: Embree's
+own GMRES bound carries `‖P_j‖` against the pseudospectral constant `L(Γ_ε)/(2πε)`. So the defensible form is
+"neither **determines** the other"; "neither **bounds** the other" is too strong if read as "no inequality
+contains both". The card's `closed` already says "in general", which is the sharpening, not a correction.
+
+### B67 — `closed loop in Σ ⇒ open lift in P, the gap ∈ SO(d)` · class (ii)
+
+**The card.** "A record that is a group element."
+
+**The sources (M).** Rosensteel–Troupe, *Gauge theory of Riemann ellipsoids*, J. Phys. A **34** (2001) L169,
+arXiv:math-ph/9909031: *"The nonholonomic constraints to irrotational flow and the falling cat problem correspond
+to the Riemannian connection and the invariant connection, respectively"*; *"A curve γ in the base manifold Q
+defines curves ξ = (q(t); S(t)) in the bundle P known as horizontal lifts"*; *"The curvature form determines the
+fluid's field tensor"*. The area law is Ambrose–Singer (abstract not retrieved).
+
+**Checked.** Three equal masses, mechanical connection, path-ordered exponential round a rectangular loop:
+rotation/area = 0.1697, 0.1913, 0.2033, 0.2095 for ε = 0.2, 0.1, 0.05, 0.025 — converging, so rotation ∝ enclosed
+area; and `det I(q) = 0` **exactly** at the collinear configurations, so the connection is genuinely undefined on
+the isotropy stratum, as the card says. The group-valued lift and the area law are the falling-cat literature's;
+his is the N-body `SO(d)` setting and the four-body theorem.
+
+### B68 — `λ ∈ spec(D) ⇒ −λ ∈ spec(D)` · class (iii)
+
+**The card.** "Paired spectrum is where the integers come from"; "the index counts what the pairing cannot
+pair, the signature counts the imbalance on a circle, and the winding counts how the pairing turns".
+
+**The source (M).** Schnyder–Ryu–Furusaki–Ludwig, PRB **78** 195125 (2008), §"Chiral classes":
+
+> "Equations (DEFChiral) and (eq:chiral) imply that all the energy eigenvalues appear in pairs (with a
+> possible exception at zero energy). From an eigenstate ψ with energy E, one can obtain another state with
+> the opposite energy −E by a unitary transformation, c_z ψ."
+
+and §"Winding number in 3D":
+
+> "we can define the winding number ν[q] = ∫d³k/24π² ε^{μνρ} tr[(q⁻¹∂_μq)(q⁻¹∂_νq)(q⁻¹∂_ρq)] … In class
+> AIII, the winding number ν[q] can be any integer."
+
+Index `= dim Ker D − dim Coker D`; eta = #positive − #negative (Atiyah–Singer; APS — secondary retrieval).
+
+**Checked.** Open SSH chain, 120 sites: `(t₁,t₂) = (1.0,0.6)` → 0 zero modes, winding 0; `(0.6,1.0)` → 2 zero
+modes, winding 1 — the card's "0,1,1 … 0,2,2" pattern.
+
+**The sentence that decides it.** Every limb is a quoted classical statement; what is his is the packaging —
+that the three integers are three readings of one pairing, and that without the pairing none is defined.
+
+### B69 — `digits per step = −log₁₀|λ₂/λ₁|` · class (iii)
+
+**The card.** "A gap predicts a rate, and picks the route."
+
+**The source (M).** Driscoll–Braun, *Fundamentals of Numerical Computation* §8.2: *"This is linear convergence with
+factor r₂: the error in the power iteration eigenvalue estimates β_k is reduced asymptotically by a constant factor
+λ₂/λ₁ at each iteration."*
+
+**Checked.** `A` with eigenvalues 1, 0.6, 0.15: `−log₁₀|λ₂/λ₁| = 0.22185`; measured per-step rates 0.23786,
+0.22980, 0.22583 at K = 10, 20, 40 — converging to it, with the transient the card's own caveat describes. The
+rate is the textbook contraction factor relabelled in digits; what is his is the second half — that the same
+ratio, from one 3×3 diagonalisation, **ranks** 42 candidate directions and picks the route blind.
+
+### B70 — `kernel along the locus vs kernel across it` · class (iii)
+
+**The card.** "Two null-space questions, and confusing them costs a programme"; `diabolical gap ∼ r` vs
+`exceptional gap ∼ √r`.
+
+**The sources (M).** Heiss, J. Phys. A **45** (2012) 444016, arXiv:1210.7536: *"For δ_k ≠ 0 the energy levels have
+a square root singularity as a function of λ"*, with the explicit `E_{1,2}`; the linear side is first-order
+degenerate perturbation theory (von Neumann–Wigner 1929; "diabolical point" is Berry–Wilkinson 1984). Both
+exponents are derived on the card itself (`Why it holds`), and were re-checked symbolically: `E = ±r` for the
+Hermitian crossing, `E = ±√r` for `[[0,δ],[1,0]]`.
+
+**The sentence that decides it.** Both exponents are textbook; the content not in those sources is the pairing —
+the kernel *along* the degenerate locus (the projector constant, the locus a coordinate pole) versus *across* it
+(a genuine stratum) — and the claim that one word is being used for two questions.
+
+### B71 — `√det g = |Ω|/2 (two bands)` · class (ii)
+
+**The card.** "Distance is blind to orientation; holonomy is not."
+
+**The source (V).** Ozawa–Mera Eq. (5) and App. A, quoted at B32 above; the same passage states the two-band
+saturation. **Checked.** Generic two-band `d(k)·σ`: `√det g = |Ω|/2 = 0.0472589801` (ratio 1.000000000000); a
+three-band model gives `det g = 4.390e-04` against `Ω²/4 = 1.631e-06` (ratio 16.4), so the `closed` field's
+"with more bands it becomes an inequality" is also true.
+
+### B72 — `dΣ ↦ dΠ`, singular values `1/|λ_in − λ_out|` · class (iii)
+
+**The card.** "The gap is a stiffness"; the card names Davis–Kahan.
+
+**The source (M).** Davis–Kahan's sin θ theorem, quoted from arXiv:1405.0680 Thm 1:
+`‖sin Θ‖ ≤ ‖Σ̂ − Σ‖/δ`; and the kernel `1/(λ_i − λ_j)` is first-order perturbation theory.
+
+**Not retrieved:** the exact singular-value list the card prints (`each twice, everything else …`). The theorem
+is the source's; the enumerated spectrum is his computation, and it is why this is (iii) rather than (ii).
+
+### B75 — extremal/middle cancellation · class (iv)
+
+**The card.** "The middle of an ordered spectrum cancels"; *"The bookkeeping is the tennis-racket theorem's,
+with eigenvalues in place of moments of inertia."* Its `closed`: *"The cancellation is leading-order; the size
+of what remains depends on the weights."*
+
+**The source (M).** The intermediate-axis theorem: for `I₁ < I₂ < I₃`,
+`I₁I₃ω″₁ = (I₃−I₂)(I₂−I₁)ω₂²ω₁` — positive coefficient, instability about the middle axis; about an extremal
+axis the two factors have opposite signs. Landau–Lifshitz §37 is the usual proof locus, not fetched.
+
+**Checked, and the counter-check is the point.** Odd kernel `1/(λ_i−λ_j)` on `{−3,−1,0,1,3}`: `T = [−1.25,
+−1.25, −5.6e-17, +1.25, +1.25]` — the middle cancels exactly. But with weights, `Σ_j|V_ij|²/(λ_i−λ_j)` gives
+`[−0.1225, −0.225, −0.3467, +0.2525, +0.4417]`: the middle entry is the **largest**. So the cancellation is a
+property of the weights as well as of the position, exactly as the card's `closed` concedes.
+
+**Class (iv).** The sign bookkeeping transfers; the conclusion does not — there, a positive product means
+instability, here opposite signs mean cancellation. The spectral version and its decay consequence were found
+in no source, and are not claimed as established either way.
 
 ### B76 — `24 > (n−1)² = 16 at n = 5` · class (ii)
 
@@ -699,34 +990,6 @@ the card's `ε = ¾` at 60° **is** the definition of the kissing number as a sp
 "dictionary's extremal limit" is an identity, not a theorem. And 604 is a **lower-bound** record — the exact
 11-dimensional kissing number is open, which the card does say.
 
-### B71 — `√det g = |Ω|/2 (two bands)` · class (ii)
-
-**The card.** "Distance is blind to orientation; holonomy is not."
-
-**The source (V).** Ozawa–Mera Eq. (5) and App. A, quoted at B32 above; the same passage states the two-band
-saturation. **Checked.** Generic two-band `d(k)·σ`: `√det g = |Ω|/2 = 0.0472589801` (ratio 1.000000000000); a
-three-band model gives `det g = 4.390e-04` against `Ω²/4 = 1.631e-06` (ratio 16.4), so the `closed` field's
-"with more bands it becomes an inequality" is also true.
-
-### B75 — extremal/middle cancellation · class (iv)
-
-**The card.** "The middle of an ordered spectrum cancels"; *"The bookkeeping is the tennis-racket theorem's,
-with eigenvalues in place of moments of inertia."* Its `closed`: *"The cancellation is leading-order; the size
-of what remains depends on the weights."*
-
-**The source (M).** The intermediate-axis theorem: for `I₁ < I₂ < I₃`,
-`I₁I₃ω″₁ = (I₃−I₂)(I₂−I₁)ω₂²ω₁` — positive coefficient, instability about the middle axis; about an extremal
-axis the two factors have opposite signs. Landau–Lifshitz §37 is the usual proof locus, not fetched.
-
-**Checked, and the counter-check is the point.** Odd kernel `1/(λ_i−λ_j)` on `{−3,−1,0,1,3}`: `T = [−1.25,
-−1.25, −5.6e-17, +1.25, +1.25]` — the middle cancels exactly. But with weights, `Σ_j|V_ij|²/(λ_i−λ_j)` gives
-`[−0.1225, −0.225, −0.3467, +0.2525, +0.4417]`: the middle entry is the **largest**. So the cancellation is a
-property of the weights as well as of the position, exactly as the card's `closed` concedes.
-
-**Class (iv).** The sign bookkeeping transfers; the conclusion does not — there, a positive product means
-instability, here opposite signs mean cancellation. The spectral version and its decay consequence were found
-in no source, and are not claimed as established either way.
-
 ### B83 — `same trajectory, same data; only the frame changes` · class (iii)
 
 **The card.** "The frame is part of the instrument"; its `closed`: *"The source's 2.7% → 25.8% and 1.7×10⁻⁵
@@ -755,6 +1018,47 @@ eigenvalue moves at any odd order**, not merely at first. Sympy: `−9ε²λ + 2
 coefficients 0. Numerically `max|Δλ| = 2.4493ε²` while `‖MMᵀ−MᵀM‖/ε = 28.4253` stays linear — the card's
 sentence, on an explicit model. His is the split of the symmetric part into transport background plus
 obstruction sector.
+
+### B89 — `‖S − Sᵀ‖ ∼ b`, `ΔG/G ∼ b²` · class (ii)
+
+**The card.** "Reciprocity breaks at first order; conductance can only see it at second"; `closed`: *"Two-terminal
+conductance only; multi-terminal resistances can be odd in the field."*
+
+**The source (M).** Beenakker–van Houten, *Quantum transport in semiconductor nanostructures*, Solid State
+Physics **44** (1991) 1, arXiv:cond-mat/0412664 §III.A:
+
+> "The transmission probabilities have the symmetry `t_βα,nm(B) = t_αβ,mn(−B) ⇒ T_α→β(B) = T_β→α(−B)` (3.15) …
+> implies a reciprocity relation for the four-terminal resistance: `R_αβ,γδ(B) = R_γδ,αβ(−B)` (3.16) … **A
+> special case of Eq. (3.16) is that the two-terminal resistance `R_αβ,αβ` is even in B.**"
+
+**The sentence that decides it.** (3.15) is the card's `S(b) = Sᵀ(−b)`; "the two-terminal resistance is even in
+B" is `ΔG/G ∼ b²`; and (3.16) unspecialised is the card's own multi-terminal caveat. All three parts are on one
+page of the source, and the card's status already says "rediscovered — source named" (Mahaux–Weidenmüller,
+which was not obtained: book, no DOI). His is the comparison of the two observables.
+
+### B91 — `Q ⪰ 0 ⟺ g₁₁ ≥ 0 and 4 det g ≥ |Ω|²` · class (iii)
+
+**The card.** "The licence lapses before the metric degenerates"; *"licence lapses at 0.6847, metric at 0.7173"*
+in a three-band family.
+
+**The source (M).** Sylvester's criterion: *"a Hermitian matrix M is positive-semidefinite if and only if all
+principal minors of M are nonnegative"* — with `det Q = det g − Ω²/4`, that is the equation, and it is textbook
+linear algebra, not a bound that could fail.
+
+**What is his** is the geometric reading of `4 det g = |Ω|²` as a codimension-one wall strictly inside
+`det g > 0`, and the two-threshold computation 0.6847 < 0.7173 — a fact about his family.
+
+### B93 — `η = #{right of the cut} − #{left of the cut}` · class (iii)
+
+**The card.** "A branch condition is not a positivity condition."
+
+**The sources (M).** The eta invariant of a self-adjoint elliptic operator is "formally the number of positive
+eigenvalues minus the number of negative eigenvalues"; for the non-self-adjoint case the cut dependence is
+Ponge's, arXiv:math/0310102. Finite ray count = leading piece of the zeta-regularised eta; ray-independence
+inside a gap is spectral flow (APS 1975–76).
+
+**The sentence that decides it.** The count **is** the eta invariant, so no new formula; his is the reading that
+what survives is a branch condition on a cut rather than a positivity statement, and the ray sweep that shows it.
 
 ### B121 — `A|_{w₃=0} = A_shape ⊕ diag(t₁+t₂, t₁+t₃, t₂+t₃)` · class (i)
 
@@ -819,123 +1123,135 @@ states it; the reading (the syzygy carries a Riesz projector, the equilateral po
 
 ---
 
-## Still only a lead: eighteen cards with a believed locator, no quote
-
-These are classified from knowledge of the classical statement. The locator is what the statement is *usually*
-proved in, fetched by nobody. They are listed so the next pass knows exactly where to start, and they are
-**not** evidence for anything said elsewhere in this file.
-
-| card | class | believed classical statement | where it is usually proved |
-|---|---|---|---|
-| B23 | (iii) | the biorthogonal QGT is not positive semidefinite, so the metric–curvature bound can fail | Shen–Zhen–Fu; Kunst–Edvardsson; Yokomizo–Murakami — **locators unverified** |
-| B28 | (ii) | SLD quantum Fisher `Q_ij = ¼Tr(ρ{L_i,L_j})`; Bures/Uhlmann metric | Helstrom; Braunstein–Caves 1994 |
-| B33 | (ii) | `C = (1/4π)∫n̂·(∂_x n̂ × ∂_y n̂)` is the degree of `n̂:T²→S²` = skyrmion = Chern number | Belavin–Polyakov 1975; TKNN 1982; the `−0.99931` source **unidentified** |
-| B34 | (iii) | Bures = Fubini–Study = ½ Bloch angle; triangle shape sphere = CP¹ = Kendall's sphere | Bures 1969; Uhlmann 1976; Kendall 1984 |
-| B35 | (iii) | Riesz projector analytic with trace = algebraic multiplicity while eigenprojectors diverge | Kato, *Perturbation Theory* §III |
-| B36 | (iii) | `dw²/(4w) = dσ²` at `σ = ±2√w`: a singularity removed by a double cover | classical regularisation |
-| B39 | (ii) | Snell past critical incidence ⇒ complex angle, evanescent decay | Fresnel; Born–Wolf §1.5 |
-| B40 | (iii) | Kelvin–Helmholtz in an inclined field, suppressed above a critical angle | Chandrasekhar Ch. XI; Miura–Pritchett 1982 (his numbers 13.96, 30–32.5°) |
-| B45 | (iii) | `Σ_n Ω_n = 0` over a complete band set (trivial total bundle) | standard Chern-insulator work; the projector-polynomial form is his |
-| B54 | (i) | **none** for the nested taxonomy (equality · `det g = 0` · coalescence) | — |
-| B63 | (iii) | single-log entanglement law with a mass gap, `S = (c/3)ln(ξ/a)` | Calabrese–Cardy 2004; Casini–Huerta 2004 |
-| B67 | (ii) | geometric phase of a deformable body = SO(3) holonomy of a cyclic shape change | Shapere–Wilczek 1989; Montgomery 1993 |
-| B69 | (ii) | `−log₁₀|λ₂/λ₁|` digits per power-iteration step | textbook numerical analysis; the 42-direction table **unidentified** |
-| B70 | (iii) | diabolic splitting `∼r`, exceptional `∼√r` | von Neumann–Wigner 1929; Heiss 2012; Berry 2004 |
-| B72 | (ii) | Davis–Kahan: singular values `1/|λ_in − λ_out|`, each twice | Davis–Kahan, SIAM J. Numer. Anal. **7** (1970) 1 (the card names it) |
-| B89 | (ii) | Onsager reciprocity ⇒ conductance even in `b`, so `ΔG/G ∼ b²` while `‖S−Sᵀ‖ ∼ b` | Onsager 1931; Büttiker 1986 (the card names Mahaux–Weidenmüller) |
-| B91 | (iii) | `Q ⪰ 0 ⟺ g₁₁ ≥ 0 ∧ 4 det g ≥ |Ω|²` is Sylvester's 2×2 criterion; the ordering claim is his | Sylvester |
-| B93 | (ii) | `η = #{right} − #{left}` is the eta invariant / spectral asymmetry | APS 1975–76; Agmon 1982 (the card names both) |
-
-Four sources the cards name are **still unidentified**, and that is a provenance hole, not a classification
-problem: B33's tomography paper (`−0.99931`), B52's "gap overlap" source, B83's run (`2.7% → 25.8%`, `1.7e-5`),
-B69's 42-direction table. B83's `closed` calls its numbers "the source's" while naming none; B69's and B83's
-may be his own earlier papers.
-
 ---
 
 ## Defects in the cards found by this pass
 
-Each is a defect *in a card*, found while matching it to a source. None is patched here; `results/edits/` is
-where a proposal would go, and the two manuscript defects A8/A9 in `results/formal/FAILURES.md` are separate.
+Each is a defect *in a card* found while matching it to a source. None is patched here: the reference-field
+proposals are [`edits/09`](edits/09_atlas_reference_fields.md), and the two manuscript defects in
+[`formal/FAILURES.md`](formal/FAILURES.md) A8/A9 are separate.
 
-1. **B29, index off by one.** On a closed manifold only even `k` survive in `Σ_k t^{(k−n)/2}a_k`, so in `d = 2`
+1. **B28, a missing `i`.** `¼Tr(ρL_iL_j) = ¼F_ij − (i/8)Tr(ρ[L_i,L_j])` is wrong as printed: with
+   `F_ij := ½Tr(ρ{L_i,L_j})` the identity is `¼F_ij + (1/8)Tr(ρ[L_i,L_j])`. The printed second term is real
+   while the left side is complex. Verified numerically on a random three-level state — the corrected form
+   matches to 2e-16, the printed form misses by 0.10–0.11 in both parts. The member's proposed replacement was
+   re-derived before adoption and holds.
+2. **B29, index off by one.** On a closed manifold only even `k` survive in `Σ_k t^{(k−n)/2}a_k`, so in `d = 2`
    the `t⁰` coefficient is `a₂`. The card's `a₁ = (1/4π)∫R/6` is Vassilevich's `a₂`; its exponent should read
-   `t^{k−d/2}` in the `(4πt)^{−d/2}Σa_k t^k` convention. A convention clash; the series is numerically right.
-2. **B9, half-integer wind.** The tracked eigenvector returns as `−itself`, so `(1/2π)∮d argΦ = ½` and the
-   gauge-invariant content is `γ = π (mod 2π)`. An integer needs a single-valued frame. Also: a generic
-   Hermitian degeneracy has codimension **3**; 2 is the real-Hamiltonian / non-Hermitian-EP case, and the card
-   does not say which it means.
-3. **B65, "bounds" versus "determines".** Embree's GMRES bound carries `‖P_j‖` against the pseudospectral
+   `t^{k−d/2}`. A convention clash; the series is numerically right.
+3. **B33, the number is not the source's.** `−0.99931` does not occur in Yi et al.'s text, which prints
+   `−1.00 ± 0.02`. So it is his recomputation on the source's parameters, and the card's `closed` sentence —
+   "the source's, on data not reproduced here" — mis-describes its own number.
+4. **B23, "at any non-Hermiticity" is too strong.** For a non-Hermitian but **normal** `H`, the biorthogonal
+   projector is an orthogonal projector, the metric stays semidefinite and the bound survives. What breaks it is
+   the departure from normality.
+5. **B9, half-integer wind.** The tracked eigenvector returns as `−itself`, so `(1/2π)∮d argΦ = ½` and the
+   gauge-invariant content is `γ = π (mod 2π)`. An integer needs a single-valued frame. Also: a generic Hermitian
+   degeneracy has codimension **3**; 2 is the real-Hamiltonian / non-Hermitian-EP case.
+6. **B65, "bounds" versus "determines".** Embree's GMRES bound carries `‖P_j‖` against the pseudospectral
    constant, so the two diagnostics *are* coupled in one inequality. "Neither determines the other" survives;
    "neither bounds the other" does not, read literally.
-4. **B61, CODATA version.** The card's `5.29177210903e−11 m` is CODATA-2018; 2022 gives `5.29177210544(82)e−11 m`.
-5. **B60, the converse was not his.** The three-band converse failure is printed in the source
-   (§App. A.3). The earlier version of this file credited it to him; corrected here.
-6. **B53, wrong reference for the 2-bridge AJ case.** The card names Garoufalidis–Lê (q-holonomicity); the
-   proof of the two-bridge case is Lê arXiv:math/0407521. The card's *claim* is right and conservative.
-7. **B75, cancellation needs the weights.** With `|V_ij|²/(λ_i−λ_j)` the middle entry can be the largest. The
-   card's `closed` already says the remainder depends on the weights, so this is a sharpening of the slogan,
-   not of the card.
-8. **B155, `M` is not the shape-space metric.** It is the Gram of the coordinate map restricted to the sphere
-   (a linear projection's singular values); the round metric is Montgomery's `½(dθ² + sin²θ dφ²)`.
-9. **B4, only the right half is a theorem.** No source found for the squared refraction law; the classical law
-   is first power. The card says this itself.
+7. **B61, CODATA version.** The card's `5.29177210903e−11 m` is CODATA-2018; 2022 gives `5.29177210544(82)e−11 m`.
+8. **B60, the converse was not his.** The three-band converse failure is printed in the source (§App. A.3). The
+   earlier version of this file credited it to him; corrected here.
+9. **B53, wrong reference for the 2-bridge AJ case.** The card names Garoufalidis–Lê (q-holonomicity); the proof
+   of the two-bridge case is Lê arXiv:math/0407521. The card's *claim* is right and conservative.
+10. **B75, cancellation needs the weights.** With `|V_ij|²/(λ_i−λ_j)` the middle entry can be the largest. The
+    card's `closed` already says the remainder depends on the weights, so this is a sharpening of the slogan.
+11. **B155, `M` is not the shape-space metric.** It is the Gram of the coordinate map restricted to the sphere (a
+    linear projection's singular values); the round metric is Montgomery's `½(dθ² + sin²θ dφ²)`.
+12. **B45, an amplitude with no source.** `−5√2/16` is called "the source's" in `closed` while the reference field
+    reads "prior source —". It is not the spin-1 amplitude (`±sinθ`), it is not in the review, and it was not
+    found anywhere: the source of that number is unidentified.
+13. **B40, the constant is Michalke's.** The card's own arithmetic gives `kd = 2π/13.963 = 0.4500`, which is
+    Michalke's classical `kδ = 0.4449` to 1.1% — so `13.96` is the most-amplified mode of the tanh shear layer,
+    not a new prediction. What is his is the resolution-floor inversion and the untested 30–32.5° window.
+14. **B4, only the right half is a theorem.** No source found for the squared refraction law; the classical law is
+    first power. The card says this itself.
 
----
+## What is genuinely his
 
-## The seven that are his, and why each is (i)
-
-Read this as the list of what in these 57 cards is not a rediscovery. Each carries the nearest classical
-statement so that (i) cannot be read as "new mathematics".
+Four cards are **(i)** — no earlier statement of the object found:
 
 | card | what it is | the nearest classical statement, and why it is not the card |
 |---|---|---|
-| **B46** | `(Π+hV)² − (Π+hV) = h²V²`, and the reading that this defect *is* the mechanism behind obstruction, refraction and non-normal response | second-order retraction (Absil–Malick). The identity is two lines and the retraction is classical; the identity in this shape, and the three-failure reading, are stated nowhere. Checked: the residue is `h²V²`, and it is **not** the second fundamental form |
-| **B54** | `4 det g = \|Ω\|²`, `det g = 0`, coalescence as three **nested** failure modes | each mode is known separately (B60, B55, B56); the nesting is his |
-| **B55** | the closed-form wall of the oblique band projector, its three radii, its signature census, and the fact that it is EP-free | Ye et al. have indefinite non-Hermitian QMT and put degeneracies at phase transitions; no closed form, no EP-free family, no census |
-| **B59** | "goal scope ≠ admissible continuation" | no formula to match; the card grades it a rule of the atlas |
-| **B121** | `{w₃ = 0} = A_shape ⊕ diag(t₁+t₂, t₁+t₃, t₂+t₃)` | its diagonal half is the Sylvester spectrum; the vanishing of the shape–shear coupling at the coplanar wall is not in any source |
+| **B59** | "goal scope ≠ admissible continuation" | no formula to match; its two cones are Snell's critical angle and an Abbe-type floor, and the rule that neither implies the other has no earlier statement |
+| **B121** | `A\|_{w₃=0} = A_shape ⊕ diag(t₁+t₂, t₁+t₃, t₂+t₃)` | its diagonal half is the Sylvester spectrum; the vanishing of the shape–shear coupling at the coplanar wall is in no source |
 | **B124** | an analytic oblique rank-one family whose metric wall sits where no eigenvalues meet | that this is *possible* follows from codimension counting; the family and the gap `3 + y/10` are his |
 | **B155** | the coordinate Gram `diag(cos²ϑ, 1)` on the shape sphere | Montgomery has the round shape-sphere metric (`½, ½sin²θ`), a different object; the coordinate Gram is a two-line Jacobian stated nowhere |
 
-Note what the seven have in common: **five are computations on a family he chose, one is a reading, one is an
-identification.** Not one is a new general theorem. That is the shape of the whole sweep: the general
-statements are classical, and what is distinctly his is the choice of object (the offset, the cross weight,
-the cut sensitivity `S`), the computations on specific families, and the readings.
+Three more were **demoted from (i) to (iii) by the evidence**, and each keeps a named residue:
 
----
+* **B46** — the identity `(Π+hV)² − (Π+hV) = h²V²` in this shape, the observation that the residue is **not** the
+  second fundamental form, and the reading of it as the mechanism behind obstruction, refraction and non-normal
+  response. The phenomenon (a tangent step failing only at second order) is Absil–Malick's.
+* **B54** — the ordering in the drawn family (licence wall → `det g = 0` → coalescence, with no EP in the family).
+  The three modes are the non-Hermitian metric literature's and the card itself says the nesting is forced.
+* **B55** — the closed form of the wall, the EP-free family, and the signature census. The indefinite
+  non-Hermitian metric is Ye et al.'s.
+
+And the rest of what is his is spread across the (iii) rows as **families and readings**: the wall's three radii
+and census (B55), the shape–shear split (B121), the exact `k(n−k)=1` reading (B32), the tensor-product framing
+(B60), the kagome instance, the four-body identification (B34), the resolution-floor inversion (B40), the
+three-failure identification of one fold (B36), the 42-direction blind ranking (B69), the two-census reading of
+`η` (B93), the transport-background/obstruction split (B84).
+
+Note the shape of it, because it is the answer to the question this sweep was asked: **not one card in the 57 is
+a new general theorem, and not one is a straight copy.** The general statements are classical; what is distinctly
+his is the *choice of object* (the offset, the cross weight, the cut sensitivity `S`, the distance Gram), the
+*computations on families he built*, and the *readings* — and the readings are the part no retrieval can check.
 
 ## Counts, and what this pass changed
 
-**Class, 57 cards: (i) 7 · (ii) 26 · (iii) 23 · (iv) 1 · (v) 0.**
+**Class, 57 cards: (i) 4 · (ii) 24 · (iii) 26 · (iv) 3 · (v) 0.**
 
-**Evidence, 57 cards: 39 rows now carry a quoted source** — 11 at tier V (read in the source's own text during
-this audit; three of those from abstracts only, two from an earlier session), 27 at tier M (member-retrieved,
-the artifact or locator checked here; one of those is a secondary attribution), **18 at L** (table above), and
-one — B59 — resting on no source at all, because the rule it states has none.
+**Evidence: 56 of the 57 rows carry a quoted source** — 11 at tier V (read in the source's own text during this
+audit; three of those from abstracts only, two from an earlier session) and 45 at tier M (member-retrieved, the
+artifact or the locator checked here; one of those a secondary attribution). **One row — B59 — rests on no
+source**, because the rule it states has none.
 
-**Before this pass the file disagreed with itself**: its first section carried nine cards with quoted sources,
-and its "full sweep" section said only three of the 57 rested on a retrieved quotation. Both sentences were
-about the same 57 cards. That is the defect this pass was for, and it is why every row now carries a tier.
+Before this pass the file disagreed with itself: its first section carried nine cards with quoted sources and its
+"full sweep" section said only three of the 57 did. Both sentences were about the same 57 cards. That is the
+defect this pass was for, and it is why every row now carries a tier.
 
-**What changed in the classification, with the reason:**
+**Class changes, with the reason:**
 
-* **B60 (iii → ii).** The source prints the equality criterion *and* the three-band converse failure. The
-  kagome converse is not his.
-* **B14 (iii → ii).** Every number and the ordering are Egan–Lineweaver's; the census reading is entered by the
-  card as an interpretation, not as a result.
-* **B68 (ii → iii).** Three limbs, each quoted, and a packaging that no source states.
-* **B75 (iii → iv).** The sign bookkeeping is the tennis-racket theorem's; the conclusion is not, and with
-  weights the middle need not cancel.
-* **B57 (iii → ii), B56 (iii, unchanged).** Ye et al. print "a direction of zero metric length along which the
-  system still moves"; that is the card's sentence, not a special case of it.
-* **B46, B55, B155 (kept at i).** Each has a nearest classical statement that members proposed as a demotion.
-  In each case the source states something adjacent — second-order retraction, indefinite non-Hermitian QMT,
-  the round shape-sphere metric — and not the card's object. The nearest statement is now printed in the row,
-  which is the honest form of (i).
+| card | was | now | why |
+|---|---|---|---|
+| B60 | (iii) | (ii) | the source prints the equality criterion *and* the three-band converse failure |
+| B45 | (iii) | (ii) | `Σ_n F_ij^n = 0` is eq. (57) of a review, with the projection form |
+| B14 | (iii) | (ii) | every number and the ordering are Egan–Lineweaver's; the census reading is entered as interpretation |
+| B23, B54, B91 | (i)/(i)/(iii) | (iii) | the indefinite non-Hermitian metric, its degeneration and the PSD criterion are in sources |
+| B46, B55 | (i) | (iii) | the phenomenon is in a source; the identity/family is the addition |
+| B35 | (iii) | (ii) | Riesz projector rank = algebraic multiplicity, exactly the card's dichotomy |
+| B36, B39 | (iii)/(ii) | (iv) | same shape, different object: the √p isometry; Snell with `n²→R` |
+| B40 | (iii) | (iii) | unchanged, but `13.96` is now known to be Michalke's constant |
+| B57 | (iii) | (ii) | Ye et al. print "a direction of zero metric length along which the system moves" |
+| B68 | (ii) | (iii) | three limbs quoted, and a packaging no source states |
+| B69, B72, B93 | (ii) | (iii) | the rate/theorem is classical, the enumerated spectrum or the ranking is his |
+| B75 | (iii) | (iv) | the sign bookkeeping is the tennis-racket theorem's; the conclusion is not |
+| B133 | (iii) | (iii) | unchanged: identity classical, finite-ε census his |
 
-**What this file does not claim.** No card in the 57 turned out to be a new general theorem, and none turned out
-to be a straight copy: 26 are the known formula, 23 are known plus something of his, 7 are his. A card naming
-no paper is a plate-and-method card, not an unattributed result, and (i) here does not mean "not in the
-literature" — it means "no earlier statement of this object was found", which is a statement about a search,
-with its tiers stated per row.
+## What is still not retrieved, and what is still unidentified
+
+* **Two cards have an optics leg fetched only from a transcript or Wikipedia**: B39 (the publisher's chapter
+  returned 403; a full-text transcript and the Wikipedia article were read) and B59 (Snell's critical angle and
+  the Abbe floor are named, not fetched).
+* **Four primary texts are named and not opened**: Shapere–Wilczek 1989 and Montgomery 1993 (B67 — the
+  mechanism is quoted from Rosensteel–Troupe instead); von Neumann–Wigner 1929 and Berry–Wilkinson 1984 (B70 —
+  the linear exponent was verified symbolically); Riley 1984 (B10 — rests on Jo–Kim's attribution); Ambrose–Singer
+  1953 (B67's area law). Landau–Lifshitz §37 for B75 and Mahaux–Weidenmüller for B89 (B89's formula comes from
+  Beenakker–van Houten) are in the same class.
+* **Four provenance gaps remain inside cards — down from five, one of them now closed**: B33's tomography paper is
+  **identified** (Yi et al. arXiv:2301.06090); still unidentified are B52's "gap overlap" source, B83's run
+  (`2.7% → 25.8%`, `1.7e-5`, called "the source's" with no source named), B69's 42-direction table, and B45's
+  `−5√2/16`. The last two may be his own earlier work, which is not a provenance problem but should be said.
+* **B5's census in the exact `(ε,1−ε)` form** was not found; the quoted Gioev–Klich supplies the restricted
+  projector, the eigenvalues strictly inside (0,1) and the boundary-carried scaling, not the letter `N(ε,A)`.
+  That is the Leschke–Sobolev–Spitzer line, not fetched.
+
+**What this file does not claim.** No card in the 57 is a new general theorem and none is a straight copy:
+24 are the known formula, 26 are known plus something of his, 3 are a different object carrying the same shape,
+and 4 are his. A card naming no paper is a plate-and-method card, not an unattributed result, and (i) does not
+mean "not in the literature" — it means "no earlier statement of this object was found", which is a statement
+about a search, with its evidence stated per row.

@@ -1,10 +1,10 @@
-# Edit 9 — four Atlas reference fields the provenance pass identified
+# Edit 9 — five Atlas reference fields the provenance pass identified
 
-**Where:** `results/atlas/prov_fields.json`, four entries. **Not applied.** Applying changes the Atlas HTML,
+**Where:** `results/atlas/prov_fields.json`, five entries. **Not applied.** Applying changes the Atlas HTML,
 which is the author's document, so it waits for his word.
 
-The Atlas's own "What is still open" list says five cards name a source and do not identify it. Three of the
-five are now identified, from the card's own quoted numbers, and a fourth reference field has a wrong locator.
+The Atlas's own "What is still open" list says five cards name a source and do not identify it. **Four of the
+five are now identified**, from the card's own quoted numbers, and a fifth reference field has a wrong locator.
 The strings below are in the field format the generator expects (`prov_fields.json` uses HTML entities and
 `<i>`/`<b>` because it is inserted into the HTML).
 
@@ -23,6 +23,23 @@ Acceleration Relation in SPARC*. Its numbers are the card's (the per-galaxy nuis
 partial correlation); the card's `≈ 1` is **not** its `r = 0.301` — it is his exact identity
 (`C = M/R`, `Σ = M/πR²` ⇒ partial correlation 1 exactly, checked). Keeping that distinction inside the field is
 the point of the replacement. Status stays **F**.
+
+
+## B33 — "an unnamed tomography paper"
+
+**Current:** `an unnamed tomography paper` · status **F**
+
+**Replace with:**
+
+```
+C.-R. Yi, J. Yu, H. Yuan, R.-H. Jiao, Y.-M. Yang, X. Jiang, J.-Y. Zhang, S. Chen, J.-W. Pan, arXiv:2301.06090 (2023) &mdash; its value is C = &minus;1.00 &plusmn; 0.02; the card&rsquo;s &minus;0.99931 is a recomputation on its parameters, not its printed number
+```
+
+**Why.** arXiv:2301.06090 is *Extracting the Quantum Geometric Tensor of an Optical Raman Lattice by Bloch State
+Tomography*; it matches every discriminating feature the card states at once (Raman lattice, tomography,
+`⟨σ(q)⟩` skyrmion textures, `(V₀,Ω₀,δ) = (4.0,1.0,−0.2)E_r`, `C = −1`). But **`−0.99931` does not appear in
+that paper**, which prints `−1.00 ± 0.02`: the card's number is his own recomputation, and its `closed` sentence
+says the opposite. The field records both facts because the distinction is the audit's finding.
 
 ## B76 — "a 2026 counterexample to the Maxwell bound"
 
@@ -66,9 +83,9 @@ arXiv:1111.5258). The card's claim is right; the locator is the thing that needs
 
 ## What applying it does — measured, not predicted
 
-I tested the four strings by running the generator on a patched copy and then restoring the tree:
+I tested the five strings by running the generator on a patched copy and then restoring the tree:
 
-* `make_atlas_v5.py` changes **exactly four lines** of the HTML — the four cards' reference rows. The graph
+* `make_atlas_v5.py` changes **exactly five lines** of the HTML — the five cards' reference rows. The graph
   block is untouched (211 bridges, 638 links, 174 crossing, 37 internal, 53 joins, grades T153 V34 D6 C10 H8).
 * `prov_doc.py` then prints **E 0 cards, F 12 cards** (was E 2, F 10); A17 B10 C2 D7 are unchanged.
 * The restored tree reproduces the committed HTML **byte for byte** (sha256 `5e2640507df7e5d7…`), so nothing
@@ -79,9 +96,17 @@ Applying it is: edit `prov_fields.json`, `python3 results/atlas/make_atlas_v5.py
 
 ## Not in this edit: the card-text defects
 
-Five card *texts* also carry defects found while matching them to sources — B29's off-by-one heat-kernel index,
-B9's half-integer wind, B65's "bounds" where "determines" is meant, B61's 2018 CODATA value, B155's Gram read as
-the shape-space metric. They are recorded with their witnesses in
-[`../prior_sources.md`](../prior_sources.md) §"Defects in the cards found by this pass". They are not drafted as
-edits here because each needs its exact HTML sentence lifted before a patch can be written, and none of them is
-a claim that is false as printed — they are precision defects.
+Ten card *texts* also carry defects or precision problems found while matching them to sources. They are
+recorded with their witnesses in [`../prior_sources.md`](../prior_sources.md) §"Defects in the cards found by
+this pass"; none is drafted as an edit here because each needs its exact HTML sentence lifted before a patch can
+be written:
+
+* **equation-level, and the card is wrong as printed:** B28's decomposition is missing an `i`
+  (`¼F_ij + (1/8)Tr(ρ[L_i,L_j])` is the identity; verified numerically); B33's `closed` calls `−0.99931` the
+  source's when it is his recomputation; B29's heat-kernel index is off by one (a convention clash, the series
+  is right).
+* **over-strong wording:** B9's integer wind (it is `π mod 2π` in the natural normalisation) and its "codimension
+  two" (generic Hermitian is three); B23's "at any non-Hermiticity" (it needs non-normality); B65's "neither
+  bounds" (it should be "neither determines"); B155's Gram read as the shape-space metric.
+* **a stale value and an unattributed number:** B61 quotes CODATA-2018; B45's `−5√2/16` is called "the
+  source's" with no source named, and no source was found.
