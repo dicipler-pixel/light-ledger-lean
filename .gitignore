@@ -3,3 +3,6 @@ build.log
 verification/
 __pycache__/
 .scratch/
+results/scripts/c1/run_full/
+results/scripts/c1/run_safe/
+results/scripts/c1/run_slope/
