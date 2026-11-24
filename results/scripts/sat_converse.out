@@ -49,8 +49,8 @@
 ====================================================================================
   closed form (derived in the report): R = s_y^2 / ((1-s_z^2)(s_y^2+s_z^2)),
      1 - R = s_x^2 s_z^2 / ((1-s_z^2)(s_y^2+s_z^2)),  so R = 1 iff <sigma_x> = 0 or nu = 1/2.
-  grid 201 x 201 over the Bloch sphere: max |R - closed form| = 9.6e-14
-  fibres of the data map (same nu, same g; pairs differing in sign(s_y)): 201
+  grid 401 x 401 = 160,801 points over the Bloch sphere: max |R - closed form| = 9.6e-14
+  fibres of the data map (same nu, same g; pairs differing in sign(s_y)): 401
   max R spread inside one fibre = 0.0e+00  -> R is a function of the data
   examples (s_x, s_y, s_z) -> nu, g/omega^2, R:
     ( 0.00, 1.0000, 0.00)  nu = 0.5000  g = 1.0000  R = 1.000000
@@ -105,3 +105,9 @@
   176/651 = 0.270353302611    16/217 = 0.073732718894
   So the four data determine R only for a transverse two-level Hamiltonian; that is the
   whole of the case in which Proposition 3.9 is a consequence rather than an example.
+
+====================================================================================
+7. WPMK's rank-one gap is the 2x2 Gram determinant
+====================================================================================
+  50 random rank-one states and Hamiltonians: max |Gram determinant - WPMK gap| = 4.8e-13
+  with a finite-difference taudot: max |4gS - taudot^2 - WPMK gap| = 9.3e-08

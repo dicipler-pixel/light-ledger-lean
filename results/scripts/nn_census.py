@@ -208,3 +208,34 @@ print("the printed original Holder bound gives equality: 1 <= 2*sqrt(1/4)=1")
 print("coverage's formula |1-2lambda| at lambda=1/4 gives 1/2, not Gamma_b=0")
 
 print("ALL EXACT CHECKS PASSED")
+
+# ---------------------------------------------------------------- additions: the examples the card quotes
+print()
+print("ADDED: the exact examples quoted in the Atlas card and in coverage_wb_thm 4.1")
+import numpy as np
+for nu in (1/3, 0.5):
+    A = np.array([[nu, 1.0], [0.0, nu]])
+    Y = A - A @ A
+    ev = np.linalg.eigvals(Y)
+    geom = Y.shape[0] - np.linalg.matrix_rank(Y - ev[0] * np.eye(2))
+    print(f"  nu = {nu}: Y_A = {np.round(Y.real,6).tolist()}  lambda = {nu*(1-nu):.6f}  "
+          f"algebraic multiplicity 2, geometric {geom}")
+print("  (nu = 1/3 is defective; nu = 1/2 collapses to a scalar block, since p'(1/2) = 0)")
+
+print()
+print("ADDED: the dilation C(A) = [[A,I],[A-A^2,I-A]] on random A, m = 1..4")
+rng = np.random.default_rng(11)
+worst_idem = 0.0
+worst_spec = 0.0
+for m in (1, 2, 3, 4):
+    for _ in range(50):
+        A = rng.normal(size=(m, m)) + 1j * rng.normal(size=(m, m))
+        I = np.eye(m)
+        C = np.block([[A, I], [A - A @ A, I - A]])
+        worst_idem = max(worst_idem, np.linalg.norm(C @ C - C))
+        sA = np.sort(np.linalg.eigvals(A))
+        sY = np.sort(np.linalg.eigvals(A - A @ A))
+        sP = np.sort(sA - sA ** 2)
+        worst_spec = max(worst_spec, np.max(np.abs(sY - sP)))
+print(f"  200 random A: max ||C^2 - C|| = {worst_idem:.1e}")
+print(f"  max |spec(Y_A) - nu(1-nu)| over spec(A) = {worst_spec:.1e}")

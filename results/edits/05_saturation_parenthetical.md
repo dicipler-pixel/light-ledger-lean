@@ -6,13 +6,13 @@ there rather than curated. Nothing below is a finding. What the clause buys is o
 cannot hear a universal claim; whether that is worth a parenthesis in an abstract is the author's
 call.
 
-It is worth recording that **my own first two drafts of this clause were wrong**, because that is what
+It is worth recording that **three drafts of this clause have now been wrong**, because that is what
 over-polishing does: each draft chased a counterexample rather than the statement. Draft 1 said "an
 example, not a consequence of the data" — false, the data do force it at fixed transverse `H`.
-Draft 2 said "the Hamiltonian is part of the preparation" — also false, a fixed *longitudinal* `H`
-gives `44/93` against `4/31` at identical data. Draft 3, below, is the one that survived every test,
-and it says what saturation *is* rather than what is missing. If the sentence is left alone, nothing
-in the paper is wrong.
+Draft 2 said "the Hamiltonian is part of the preparation" — also false, a fixed *oblique* `H` gives
+`44/93` against `4/31` at identical data. Draft 3 restricted it to "transverse" — wrong again, because
+a purely longitudinal `H` does fix the ratio (at zero). Draft 4, below, states the dichotomy. If the
+sentence is left alone, nothing in the paper is wrong; the clause is only ever an invitation-proof.
 
 **Current:** "Two preparations with the same census, offset, cross weight and coupling saturate this
 bound in opposite directions."
@@ -21,7 +21,8 @@ bound in opposite directions."
 
 > Two preparations with the same census, offset, cross weight and coupling saturate this bound in
 > opposite directions (the bound is saturated exactly when the velocity aligns with `[C,[C,F]]`, and
-> the four data fix that alignment only for a two-level system with a transverse Hamiltonian).
+> the four data fix that alignment only for a two-level system whose Hamiltonian is transverse to the
+> measurement axis or purely longitudinal along it).
 
 **Why.** Proposition 3.9 is an existence statement and it is correct: the exhibit was re-verified
 independently (`τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16` at three times, `ω = 0.7`). What

@@ -190,9 +190,9 @@ def R_qubit(nx, ny, nz):
 worst = 0.0
 mism = 0
 fibre = {}
-for nz in np.linspace(-0.999, 0.999, 201):
+for nz in np.linspace(-0.999, 0.999, 401):
     r = np.sqrt(max(0.0, 1 - nz * nz))
-    for th in np.linspace(0, 2 * np.pi, 201):
+    for th in np.linspace(0, 2 * np.pi, 401):
         nx, ny = r * np.cos(th), r * np.sin(th)
         R, nu = R_qubit(nx, ny, nz)
         if R is None or not np.isfinite(R):
@@ -201,7 +201,7 @@ for nz in np.linspace(-0.999, 0.999, 201):
         worst = max(worst, abs(R - pred))
         fibre.setdefault((round(abs(nx), 6), round(nz, 6)), []).append(R)
 spreads = [max(v) - min(v) for v in fibre.values() if len(v) == 2]
-print(f'  grid 201 x 201 over the Bloch sphere: max |R - closed form| = {worst:.1e}')
+print(f'  grid 401 x 401 = 160,801 points over the Bloch sphere: max |R - closed form| = {worst:.1e}')
 print(f'  fibres of the data map (same nu, same g; pairs differing in sign(s_y)): {len(spreads)}')
 print(f'  max R spread inside one fibre = {max(spreads):.1e}  -> R is a function of the data')
 print('  examples (s_x, s_y, s_z) -> nu, g/omega^2, R:')
@@ -347,3 +347,49 @@ for nm, r in (('s1', r1), ('s2', r2)):
 print(f'  176/651 = {176/651:.12f}    16/217 = {16/217:.12f}')
 print('  So the four data determine R only for a transverse two-level Hamiltonian; that is the')
 print('  whole of the case in which Proposition 3.9 is a consequence rather than an example.')
+
+
+# ---------------------------------------------------------------- 7
+hdr('7. WPMK\'s rank-one gap is the 2x2 Gram determinant')
+rng7 = np.random.default_rng(5)
+worst_gap = 0.0
+for _ in range(50):
+    v = rng7.normal(size=2) + 1j * rng7.normal(size=2)
+    v /= np.linalg.norm(v)
+    Pq = np.outer(v, v.conj())
+    c = float(np.real(Pq[0, 0]))
+    if not 1e-3 < c < 1 - 1e-3:
+        continue
+    Hr = rng7.normal(size=(2, 2)) + 1j * rng7.normal(size=(2, 2))
+    Hq = 0.5 * (Hr + Hr.conj().T)
+    Pdot = -1j * (Hq @ Pq - Pq @ Hq)
+    d = data(Pq, Em, Hq)
+    F = np.zeros((2, 2), dtype=complex)
+    F[0, 0] = -1.0 / (c * (1 - c))
+    T = Pq @ (Pq @ F - F @ Pq) - (Pq @ F - F @ Pq) @ Pq
+    gram = np.linalg.norm(Pdot) ** 2 * np.linalg.norm(T) ** 2 - np.real(np.trace(Pdot @ T)) ** 2
+    wpmk = 4 * (np.imag(np.conj(Pq[0, 1]) * Pdot[0, 1])) ** 2 / (c * (1 - c)) ** 2
+    worst_gap = max(worst_gap, abs(gram - wpmk), abs(4 * d['g'] * d['S'] - d['dtau'] ** 2 - wpmk))
+print(f'  50 random rank-one states and Hamiltonians: max |Gram determinant - WPMK gap| = {worst_gap:.1e}')
+fd7 = 0.0
+for _ in range(20):
+    v = rng7.normal(size=2) + 1j * rng7.normal(size=2)
+    v /= np.linalg.norm(v)
+    Pq = np.outer(v, v.conj())
+    c = float(np.real(Pq[0, 0]))
+    if not 1e-3 < c < 1 - 1e-3:
+        continue
+    Hr = rng7.normal(size=(2, 2)) + 1j * rng7.normal(size=(2, 2))
+    Hq = 0.5 * (Hr + Hr.conj().T)
+    Pdot = -1j * (Hq @ Pq - Pq @ Hq)
+    def _tau(t):
+        U = expm(-1j * Hq * t)
+        cc = float(np.real((U @ Pq @ U.conj().T)[0, 0]))
+        return np.log((1 - cc) / cc)
+    hh = 1e-6
+    td = (_tau(hh) - _tau(-hh)) / (2 * hh)
+    g7 = 0.5 * np.linalg.norm(Pdot) ** 2
+    S7 = 1.0 / (c * (1 - c))
+    wpmk = 4 * (np.imag(np.conj(Pq[0, 1]) * Pdot[0, 1])) ** 2 / (c * (1 - c)) ** 2
+    fd7 = max(fd7, abs(4 * g7 * S7 - td ** 2 - wpmk))
+print(f'  with a finite-difference taudot: max |4gS - taudot^2 - WPMK gap| = {fd7:.1e}')

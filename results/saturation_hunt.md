@@ -167,11 +167,12 @@ machine zero, and `R = 1` versus `R = 0`:
 `|ΔR| = 1` against a kill line of `1e-6`; and `|cos∠(Ċ,T)| = 1.000000000000000` for `H₁`, which is
 the equality case of Thm 3.8 to fifteen digits.
 
-### The one setting in which `(C)` survives — and how narrow it is
+### Where `(C)` survives — two loci, not one
 
 Hold the Hamiltonian fixed and let only the state vary. In the qubit with a **transverse** Hamiltonian
-`H = qσ_x` (no component along the measurement axis) and Bloch vector `s`, the region being the `z`
-mode so that `ν = (1+s_z)/2`:
+`H = qσ_x` (no component along the measurement axis) and a pure state with Bloch vector `s` (`|s| = 1`,
+which is what makes `g = |v|² − (v·s)²` the right expression rather than `|v|²|s|² − (v·s)²`), the
+region being the `z` mode so that `ν = (1+s_z)/2`:
 
 $$R=\frac{g-q^2s_z^2}{g(1-s_z^2)}=\frac{s_y^2}{(1-s_z^2)(s_y^2+s_z^2)},
 \qquad
@@ -185,6 +186,24 @@ Checked over 160,801 points of the Bloch sphere: closed form to `9.6e-14`, `R` c
 of the data map (201 fibres, spread `0.0`). So in the paper's own setting — two-level, fixed transverse
 Hamiltonian — the sentence is not merely an example: the data force it, and the exhibit sits at
 `ν = ½`, one of the two saturating loci (the other is maximal coupling, `⟨σ_x⟩ = 0`).
+
+**And a second locus I had missed: a purely longitudinal fixed `H`.** With `H = qσ_z` and any state
+off the `z`-axis, `F = −(4/(1−s_z²))|e₁⟩⟨e₁|` commutes with `H`, so `τ̇ = 0` while `g = q²(1−s_z²)` is
+positive: `R = 0` for every such state. The data determine `R` there too — trivially, as zero, but
+they determine it, which is enough to falsify "only transverse". The correct dichotomy on the fixed-`v`
+qubit locus is
+
+$$\text{the data determine } R \iff v_z = 0 \ \text{(transverse)} \ \text{ or }\ v_x = v_y = 0\ \text{(purely longitudinal)},$$
+
+and **every oblique `v`** has a same-data fibre with `R` differing — the `σ_x+σ_z` pair below is the
+witness. In `n = 4` the same happens at fixed `H`: with `H = diag(0,0,1,2)` one has `HF = FH = 0` for
+every `P`, so `R = 0` whenever `g > 0`.
+
+**Zero speed is a separate case, not a limit.** At `g = 0` the ratio is `0/0` and the angle is
+undefined: `P = ½[[1,1],[1,1]]` with `H = I` gives `C = ½`, `T = diag(−2,2)`, `S = 4` and
+`Ṗ = τ̇ = 0`, so the identities hold and `R` does not exist. There is no continuous extension either:
+at that same `P`, `εσ_y` gives `R = 1` and `εσ_z` gives `R = 0` for every `ε ≠ 0`. Every statement in
+this note is therefore for `g > 0`; so is "`R = 1` iff `Ṗ = λT` for real `λ`".
 
 **It does not survive a component along the measurement axis**, and the failure is again exact. With
 `H = σ_x + σ_z` fixed, the two Bloch vectors
@@ -222,15 +241,17 @@ the transverse two-level case is that condition a function of the four data.
 
 * As printed, Prop 3.9 and the abstract sentence are **true**: that pair does saturate, in opposite
   directions, at equal data. Nothing to withdraw, nothing false found.
-* The universal reading — *the four data force saturation* — is **false**, on four independent axes:
+* The universal reading — *the four data force saturation* — is **false**, on five independent axes:
   by `1.0` at data agreement of `1e-16` with the Hamiltonian free; by `0.344` at data agreement of `0`
   with the Hamiltonian fixed but longitudinal; by `0.197` at fixed `H` in `n = 4`; and — the one I had
   missed — **by `1.0` at fixed state, fixed `H`, varying only the region**, since `E = (e₁+e₂)/√2`
   keeps `ν = ½`, `τ = 0`, `Tr X_A = ¼` and `g = ω²` while giving `R = 0` at `H = +ωσ_x`, where
-  `E = e₁` gives `R = 1`.
+  `E = e₁` gives `R = 1`; and by `1.0` with the Hamiltonian **oblique** in a direction I had wrongly
+  excluded, since a purely longitudinal `H` does determine `R` (`= 0`) while `σ_x + σ_z` does not.
 * The scope clause therefore belongs, and it has to say what saturation actually is rather than which
   ingredient is missing: *"…in opposite directions (saturation is the alignment condition
-  `Ċ ∝ [C,[C,F]]`; the four data fix it only in the transverse two-level case)."*
+  `Ċ ∝ [C,[C,F]]`; the four data fix it only in the transverse and purely longitudinal two-level
+  cases)."*
 * **All of the above is the orthogonal branch.** The non-normal branch gets its own statement, and
   the printed bound does not survive there; see `nonnormal_speed_limit.md`.
 * Prop 3.9 **gains a characterisation it does not have**: with a transverse fixed `H`, `R =

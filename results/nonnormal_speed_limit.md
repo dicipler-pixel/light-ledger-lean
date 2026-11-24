@@ -63,13 +63,20 @@ and the bound is `|τ̇|² ≤ 2gK`. Checked directly: with an orthonormal basis
 `|Tr(FX)|² = ‖X‖²K` holds at the maximizer (`380.1001380504` both sides, `n = 2`), and `K` matches
 the closed form below to every digit.
 
-**A one-parameter exact family.** For `P(c,b) = [[c,b],[c(1−c)/b,1−c]]`, `E = e₁`, `t = c(1−c)`,
-`Δ = 2b⁴ + (2c−1)²b² + 2t²`,
+**A one-parameter exact family, for real `b`.** For `P(c,b) = [[c,b],[c(1−c)/b,1−c]]`, `E = e₁`,
+`t = c(1−c)`, `Δ = 2b⁴ + (2c−1)²b² + 2t²`,
 
 $$K=\frac{b^4+t^2}{t^2\,\Delta},$$
 
 with an explicit exact maximizer. At `b² = t` the matrix is orthogonal and `K = 2/t = 2S`, so
 `2gK = 4gS` — the reduction to the printed theorem, inside the formula.
+
+**It needs `b` real, and that is not a formality.** For complex `b` the printed form is wrong, and
+provably so: at `c = 1/5, b = 2i/5` it returns `625/14 = 44.643`, while `‖F‖_F² = 625/16 = 39.063`
+is an absolute upper bound on `K` (since `K = ‖Π_V(F*)‖² ≤ ‖F‖²`), and the true value is
+`‖Π_V(F*)‖² = 25/2 = 12.5`. The repair is to read `β = |b|²` in place of `b²`: with `Δ` built from
+`β`, the formula gives `12.5` to `1.8e-15`. For real `b` the printed form is exact (checked at
+`b = 0.4, 1, 10` against the projection to `2e-13`).
 
 **A1 is the extremal case, not merely a violation.** At `c = 1/5, b = 10`:
 `K = 122070625/6261266 = 19.4961570072` and `2gK = 39.0625001797` against `τ̇² = 39.0625000000` —
