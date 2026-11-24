@@ -42,7 +42,7 @@ total              296
 `propext, Classical.choice, Quot.sound`; there is no `sorry` and no project axiom outside
 `retry/stubs/`, which the build does not touch.
 
-`MANIFEST.json` maps all 69 theorems to the paper claim each formalizes.
+`MANIFEST.json` maps all 69 theorems of the first three files to the paper claim each formalizes; `Thm38_one_mode.lean` (3 more, 72 in total) was added later and is not yet in the manifest.
 
 **Final run of `./build.sh`:** exit 0, `== Seams, Refutations and Joins compiled`, 0 error lines,
 0 `sorryAx`, 29 `#print axioms` lines all reading `[propext, Classical.choice, Quot.sound]`. It took

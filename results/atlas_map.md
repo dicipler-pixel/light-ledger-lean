@@ -245,13 +245,14 @@ candidate for a new B-number if the corpus is to be joined rather than merely st
 recompiled on one toolchain here: Light 7.2 **122** theorems, MatterGas **34**, VOTKP-lean
 **140** — 296 in total, with **26** negative controls all correctly rejected.
 
-On top of that, **69 theorems in this package**:
+On top of that, **72 theorems in this package**:
 
 | file | theorems | what it holds |
 |---|---:|---|
 | `Seams.lean` | 33 | the corpus joined to itself: the Γ chart in complex form, the census identity as one proposition, the exit line and its closed form, the two books, the wall chart with its metric, the contour ledger, the ledger laws, B126's positivity |
 | `Joins.lean` | 25 | the outside joins: Haynsworth's inertia additivity, the Schur dictionary, the reflection-word ↔ boost bridge and its obstruction, the spectrum sharing of `X_A` and `X_B`, and the complex quarter bound |
 | `Refutations.lean` | 11 | four machine-checked refutations of statements false as printed, plus their supporting lemmas |
+| `Thm38_one_mode.lean` | 3 | the offset speed limit in the one-mode chart, in the paper's own symbols |
 
 Every one depends only on `propext`, `Classical.choice`, `Quot.sound`; there is no `sorry` and no
 project axiom outside `retry/stubs/`, which is excluded from the build. `MANIFEST.json` maps all 69
