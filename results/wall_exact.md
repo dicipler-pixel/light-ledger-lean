@@ -22,7 +22,11 @@ does not contradict neutrality of the full real tangent space.
 ## The chart, and the wall is `y = 0` (Atlas B124 / WPMK Thm 13)
 
 `P(x,y) = (1+zw)⁻¹ [[1,w],[z,zw]]` with `z = x+iy`, `w = x+iy²`. Idempotent wherever `1+zw ≠ 0`
-(checked to `1.4e-16`); self-adjoint exactly on `y = 0` (`wallChart_selfAdjoint_iff` in Lean). On
+(checked to `1.4e-16`); self-adjoint exactly on `y = 0` **within the stated box `|x|, |y| < 1/4`**
+(`wallChart_selfAdjoint_iff` in Lean carries that hypothesis). The box is not decoration: `y = −1` gives
+`w = x + i = conj(z)`, so the chart is Hermitian there as well, and `P(0,1)` is undefined because
+`1 + zw = x² + 2ix` vanishes at `x = 0`. A global "orthogonal iff `y = 0`" is false; the scoped one is
+what the paper and Lean state. On
 `x = 0`, with the metric `g = ½Tr(∂P∂P)` as `Seams.lean:506` defines it,
 
 $$g(0,y)=\frac{\mathrm{diag}(1,-2y)}{(1-y^3)^2},$$

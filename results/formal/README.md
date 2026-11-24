@@ -33,7 +33,7 @@ build here — `/opt/mathlib` is root-owned — so every file is checked with `l
 | `q_eq_zero_iff_sq_eq_zero` | `q = 0` exactly for nilpotents | Atlas B199 | C |
 | `wallChart_idem` | the wall chart is an idempotent | WPMK Thm 13 | D |
 | `wallChart_trace` | rank one | WPMK Thm 13 | D |
-| `wallChart_selfAdjoint_iff` | self-adjoint exactly on `y = 0` | WPMK Prop. 14(i) | D |
+| `wallChart_selfAdjoint_iff` | self-adjoint exactly on `y = 0` for `|y| < 1/4` (outside that box `y = −1` is Hermitian too) | WPMK Prop. 14(i) | D |
 | `wallChart_metric_formula` | `g(0,y) = diag(1,−2y)/(1−y³)²` from the actual derivatives | **WPMK Thm 13's metric** | D |
 | `ladder_cauchy` | finite Cauchy–Schwarz rung of the ladder | WPMK Prop. 5 | E |
 | `alpha0_cube_bound` | `α₀ ≤ 2(g²F)^{1/3}` for a finite ground row | **Light Cor. 4.8 = WPMK Cor. 7** | E |
