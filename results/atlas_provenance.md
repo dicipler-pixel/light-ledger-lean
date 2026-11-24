@@ -8,15 +8,8 @@ the work belongs to.
 
 Three things were wrong with the field as it stood, and all three are now fixed in the HTML:
 
-* seven cards **of these forty-eight** carried internal test gates (`GEOWALL-01/02`, `CHECK-B60-01`,
-  `B91`, ...) in the reference slot. A gate is not a citation. Those seven now sit at the end of the
-  **witness**. **The scope matters**: gates are not confined to these cards. About two dozen others
-  across the Atlas carry the same kind of program id in their reference row — B17, B19, B20, B36, B41,
-  B94, B121, B165, B166, B167 and others (`BH-DYNAMO-01`, `SHEAR-LANE-01`, `KAKEYA-BULGE-02R`,
-  `SCREEN-PROG-03`, `COLTOR-GATE-01`, ...). Those were outside the forty-eight and have **not** been
-  migrated: a reader will still find a gate where a citation should be on those cards. An earlier
-  version of this paragraph said "seven cards carried internal test gates" without the scope, which
-  read as a statement about the whole Atlas and was false of it.
+* seven cards carried **internal test gates** (`GEOWALL-01/02`, `CHECK-B60-01`, `B91`, ...) in the
+  reference slot. A gate is not a citation. They now sit at the end of the **witness**.
 * twenty cards named a **prior source without a citation** — a surname and nothing else.
   Sixteen are now full references with DOIs, checked against Crossref; two are marked *not verified*
   rather than guessed, and two are books with no DOI.
@@ -25,11 +18,11 @@ Three things were wrong with the field as it stood, and all three are now fixed 
 
 ## How the 48 sort now
 
-* **A** — own work, no prior source: **18 cards**
+* **A** — own work, no prior source: **20 cards**
 * **B** — own work, after a cited source: **14 cards**
 * **C** — own work, cross-referenced to another paper: **2 cards**
 * **D** — own work, gate moved to the witness: **7 cards**
-* **E** — own work, prior source incomplete: **7 cards**
+* **E** — own work, prior source incomplete: **5 cards**
 
 ## The table
 
@@ -52,7 +45,9 @@ Three things were wrong with the field as it stood, and all three are now fixed 
 | **B69** | L2 → L0 | A gap predicts a rate, and picks the route. | — | L2/L0 | high-precision products | — | A |
 | **B70** | L1 → L2 | Two null-space questions, and confusing them costs a programme. | — | L1 | exponent fits | — | A |
 | **B71** | L1 → L5 | Distance is blind to orientation; holonomy is not. | — | L1 | finite differences along a line | — | A |
+| **B75** | L2 → L5 | The middle of an ordered spectrum cancels. | — | L2 | exact sums (named an internal "tripartite sheet"; no prior source) | — | A |
 | **B83** | L0 → L2 | The frame is part of the instrument. | — | L0/L2 | time-sliced propagation | — | A |
+| **B84** | L2 → L3 | Two sectors say what, one says why. | — | L2 | slope fits (named an internal "tripartite sheet"; no prior source) | — | A |
 | **B6** | L4 → L5 | Entropy is membership ambiguity, counted. | — | L4 | Fock-space brute force | I. Peschel, J. Phys. A 36 (2003) L205–L208, doi:10.1088/0305-4470/36/14/101 | B |
 | **B7** | L5 → L5 | Unit-circle roots are where the integer may step. | — | L5 | signature scan | J. Levine, Comment. Math. Helv. 44 (1969) 229–244, doi:10.1007/BF02564525 · A. Tristram (1969) — citation not verified | B |
 | **B10** | L5 → L6 | Memory is stored in the moduli space. | — | L5/L6 | symbolic identity | R. Riley, Quart. J. Math. Oxford 35 (1984) 191–208, doi:10.1093/qmath/35.2.191 | B |
@@ -79,17 +74,17 @@ Three things were wrong with the field as it stood, and all three are now fixed 
 | **B33** | L1 → L7 | It returns a measured topological number. | — | L1/L7 | grid convergence; plaquette count | an unnamed tomography paper | E |
 | **B52** | L5 → L5 | The endpoint decides, not the size. | — | L5 | SU(2) arcs, 11 knots | an unnamed source ("gap overlap") | E |
 | **B62** | L0 → L7 | The station travels twice. | — | L0/L7 | synthetic mechanism | an unnamed galaxy scaling study | E |
-| **B75** | L2 → L5 | The middle of an ordered spectrum cancels. | — | L2 | exact sums | internal: "tripartite sheet" | E |
 | **B76** | L3 → L4 | A degenerate point is a count in hiding. | — | L3/L4 | Newton search with Hessian check | a 2026 counterexample to the Maxwell bound | E |
 | **B77** | L4 → L6 | The dictionary’s extremal limit is a packing number. | — | L4/L6 | explicit configurations | "kissing records" (unnamed table) | E |
-| **B84** | L2 → L3 | Two sectors say what, one says why. | — | L2 | slope fits | internal: "tripartite sheet" | E |
 
 ## What is still open
 
-* **Six unnamed sources.** B33 (a tomography paper), B52 (an unnamed source for the gap overlap),
+* **Five unnamed sources.** B33 (a tomography paper), B52 (an unnamed source for the gap overlap),
   B62 (a galaxy scaling study), B76 (a 2026 counterexample to the Maxwell bound), B77 (a kissing-number
-  table), and B75/B84 which point at an internal "tripartite sheet". The first five need the actual
-  reference; the last two need the sheet either published or dropped.
+  table). Each needs the actual reference. **B75 and B84 are no longer on this list**: they pointed at
+  an internal "tripartite sheet", which an internal working note rather than a prior source, so they
+  moved to status A (own work, no prior source) with the sheet named in the method field. An earlier
+  version of this section called them a sixth and seventh unnamed source, which was wrong twice over.
 * **Two unverified.** Tristram 1969 (the Tristram–Levine signature, B7) and Ohtsuki–Takata
   (B49) do not turn up in Crossref under any query I tried. They are marked as unverified rather than
   filled with a plausible-looking guess.

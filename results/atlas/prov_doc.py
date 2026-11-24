@@ -1,6 +1,16 @@
 import json, re, html, collections
 F = json.load(open('results/atlas/prov_fields.json'))
-R = {r['id']: r for r in json.load(open('(parsed from SRC)'))}
+import re as _re, html as _html
+_S = open('results/atlas/operator_first_atlas_continuous_v5.html', encoding='utf-8').read()
+def _clean(x):
+    return ' '.join(_html.unescape(_re.sub(r'<[^>]+>', ' ', x)).split())
+R = {}
+for _m in _re.finditer(r'<article class="card" id="(B\d+)">(.*?)</article>', _S, _re.S):
+    _cid, _b = _m.group(1), _m.group(2)
+    _r = _re.search(r'<span class="broute">(.*?)</span>', _b)
+    _h = _re.search(r'<p class="bhero">(.*?)</p>', _b, _re.S)
+    R[_cid] = {'id': _cid, 'route': _clean(_r.group(1)) if _r else '',
+               'hero': _clean(_h.group(1)) if _h else ''}
 def plain(x):
     x = (x or '').replace('<br>', ' · ')
     return ' '.join(html.unescape(re.sub(r'<[^>]+>', '', x)).split())
@@ -38,10 +48,12 @@ for code in order:
         w(f"| **{cid}** | {r['route']} | {plain(r['hero'])} | {plain(f['paper']) or '—'} | {f['plate']} | {plain(f['method'])} | "
           f"{plain(f['third']) or '—'} | {code} |")
 w('\n## What is still open\n')
-w('* **Six unnamed sources.** B33 (a tomography paper), B52 (an unnamed source for the gap overlap),\n'
+w('* **Five unnamed sources.** B33 (a tomography paper), B52 (an unnamed source for the gap overlap),\n'
   '  B62 (a galaxy scaling study), B76 (a 2026 counterexample to the Maxwell bound), B77 (a kissing-number\n'
-  '  table), and B75/B84 which point at an internal "tripartite sheet". The first five need the actual\n'
-  '  reference; the last two need the sheet either published or dropped.\n'
+  '  table). Each needs the actual reference. **B75 and B84 are no longer on this list**: they pointed at\n'
+  '  an internal "tripartite sheet", which an internal working note rather than a prior source, so they\n'
+  '  moved to status A (own work, no prior source) with the sheet named in the method field. An earlier\n'
+  '  version of this section called them a sixth and seventh unnamed source, which was wrong twice over.\n'
   '* **Two unverified.** Tristram 1969 (the Tristram&ndash;Levine signature, B7) and Ohtsuki&ndash;Takata\n'
   '  (B49) do not turn up in Crossref under any query I tried. They are marked as unverified rather than\n'
   '  filled with a plausible-looking guess.\n'
