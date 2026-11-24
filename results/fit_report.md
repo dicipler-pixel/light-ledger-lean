@@ -44,10 +44,12 @@ packages; this repository's Lean.
   busiest with **54** of the 207 bridges. See [`atlas_map.md`](atlas_map.md). The map joins the ideas;
   what it does not yet do is name, per bridge, which of the papers supplies the proof — and that is
   the only sense in which the lanes are apart.
-* Six repair items are real errors of statement, not taste: a dropped hypothesis in MTOD (4), a
+* **Seven** repair items are real errors of statement, not taste: a dropped hypothesis in MTOD (4), a
   dropped branch-domain hypothesis in WPMK Prop 10(c), an over-graded substitution in MTOD §2.2,
   a dropped Gaussian hypothesis in the empty/full reading, a missing `z ≠ 0` in MTOD's complex
-  Log chain, and one slogan that contradicts WPMK §5 if read literally. Each is a one-clause fix.
+  Log chain, one slogan that contradicts WPMK §5 if read literally, and — found by the red team, after
+  this report first claimed there were six — the clause *"and this needs no Hermiticity"* in the exit
+  paper's Thm 3.1(1), which fails on the corpus's own oblique idempotent. Each is a one-clause fix.
 
 ---
 
@@ -74,7 +76,7 @@ packages; this repository's Lean.
 | C5 | The three "predicted exits" of MTOD §6.2 | closed form `v_exit = √(1+u² − u√(u²+4))`; residual `E(0)E(π) − u²` ≤ 4e-15 at nine values of u, and `v_exit < 1−u` for all u ∈ (0,1) |
 | C6 | The cone paper's round-trip `Q = M_{+-}M_{-+}/(E_+−E_-)²` | on a simple occupied band `Tr D² = 2Q`, so `Re Q = ½ Re Tr D²` — the wall form `q` restricted to the regular band. This is why "`Re Q ≥ 0` at a Hermitian point" and "`q` changes sign" coexist: different slices of one form |
 
-## 4. Six repairs before merging
+## 4. Seven repairs before merging
 
 **(a) MTOD eq. (4) drops "orthogonal".** WPMK Thm 8 says *orthogonal projectors*; MTOD prints
 "a family of projectors". Exact witness: `P = [[1/5,10],[2/125,4/5]]` is idempotent,
@@ -113,6 +115,13 @@ one-body `C = I/4` and log-odds `log 3`. Fix: restore the hypothesis, or grade t
 on a point it claims. The real slices are already machine-checked elsewhere: VOTKP
 `Smith.lean` has `negative_ratio_leaves_disk` for `z<0`, Light has `smithPower` for complex `z`.
 Fix: state `z ∉ {0} ∪ (−∞,0]` for the complex form.
+
+**(g) The exit paper's Thm 3.1(1) says "and this needs no Hermiticity".** With `X_A = B_C B_C^*` and
+the corpus's own oblique idempotent `C = [[2,1],[−2,−1]]`: `A_C − A_C² = −2`, `T_A = 0`,
+`X_A = B_C B_C^* = 1`, so the printed split asserts `−2 = 1`. The object that makes the split true off
+the Hermitian locus is `Y_A = B_C E_C` — which Thm 4.1 already uses, so §3 and §4 disagree. Fix:
+delete the clause, or replace `X_A` by `Y_A` throughout §3 and stop writing the `(1,0)` block as
+`B_C^*`. One clause either way.
 
 Three card-level fixes, not paper-level repairs: B124's "the two eigenvalues stay three units
 apart" is false as printed — the gap is `3+y/10` (WPMK prints it correctly); B56's codimension

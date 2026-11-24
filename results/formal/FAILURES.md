@@ -54,6 +54,18 @@ the *uncoupled* case. A coupled sector split need not give a positive form, and 
 what the Yang–Mills Schur-inertia certificate is built for. Record the entry as proved under the
 commuting hypothesis and open to the extent the card claims more.
 
+**A8. The exit paper's Thm 3.1(1) prints a clause that is false: "and this needs no Hermiticity".**
+With the paper's own definition `X_A = B_C B_C^*` and the corpus's own oblique idempotent
+`C = [[2,1],[−2,−1]]` (`C² = C`, `C ≠ C*`): `A_C = 2`, so `A_C − A_C² = −2`; `T_A = (C−C²)_{AA} = 0`;
+`B_C = 1`, so `X_A = 1`. The printed split `F_A = T_A + X_A` therefore asserts `−2 = 1`. The correct
+non-Hermitian object is `Y_A = B_C E_C`, where `E_C` is the `(1,0)` block — block multiplication gives
+`F_A = T_A + Y_A`, and for idempotents `Y_A = A_C − A_C²`. That is exactly what Thm 4.1 already uses,
+so §3 and §4 disagree. Two repairs, either suffices: delete the clause, or replace `X_A` by `Y_A`
+throughout §3 (and stop writing the `(1,0)` block as `B_C^*`, which is what makes the identity look
+free). The same witness is already in the shipped exit-filter protocol (`Y_A = −2`).
+*Retry:* none for the statement; the formalised `boundary_posSemidef` and `boundary_le_quarter_C` are
+scoped to Hermitian `C` and stay valid.
+
 **A7. My own spec's complex shift law was false.** `ledger_shift_log` was written for complex
 `λ, c` with only `λ ≠ 0` and `λ + c ≠ 0`. It fails: `λ = −1, c = 2` gives `log(λ+c) = log 1 = 0`
 against `log(−1) + log(−1) = 2πi`. Refuted in Lean by `Fit.ledger_shift_log_as_stated_false`, with

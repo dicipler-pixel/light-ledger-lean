@@ -8,7 +8,7 @@ available.
 |---|---|---|---|
 | Prop 2.1 | `Γ = tanh(ε/2) = 1 − 2ν`, `ν(1−ν) = (1−Γ²)/4` | **checked, Lean** | `smithPower_eq_normSq`, `tanh_log_div_two`, `MatterGas.square_offset_identity` |
 | Thm 2.2 | `\|Γ\|<1 ⟺ Re z>0` | **checked, Lean** | `gamma_norm_lt_one_iff` (all `z ≠ −1`, `z=0` included) |
-| Thm 3.1 | `X_A ≥ 0`, `X_A ≤ ¼`, `X_A = C_A − C_A²` for Slater | **checked, Lean** | `boundary_posSemidef`, `boundary_le_quarter_C`, `thermalDefect_projector` |
+| Thm 3.1 | `X_A ≥ 0`, `X_A ≤ ¼`, `X_A = C_A − C_A²` for Slater | **checked, Lean — one clause false** | `boundary_posSemidef`, `boundary_le_quarter_C`, `thermalDefect_projector` cover the Hermitian case, which is the theorem's hypothesis. But item 1's parenthetical *"and this needs no Hermiticity"* is **false**: with `C = [[2,1],[−2,−1]]` (idempotent, non-Hermitian) the printed split asserts `−2 = 1`. The correct object is `Y_A = B_C E_C`, as Thm 4.1 already uses — **repair 7** |
 | Thm 3.2 | stability `‖X_A(C) − X_A(C̃)‖ ≤ δ`, counts shift by `δ` | **checked by hand** | needs `‖B‖ ≤ ½`, which is Thm 3.1's quarter bound at norm level; then `‖BB*−B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ` and Weyl |
 | Thm 3.3 | `X_A ≤ F_A ≤ X_A + ηI`, `η = ‖C−C²‖` | **checked by hand** | the block identity: `F_A = X_A + (C−C²)_AA` with `0 ⪯ (C−C²)_AA ⪯ ηI` |
 | Prop 3.4 | `\|Γ_b(λ) − Γ_b(λ̃)\| ≤ 2√\|λ−λ̃\|`, and `(2/g)\|λ−λ̃\|` when both radii are at least `g` | **checked by hand — corrected 23 Nov** | `Γ_b = √(1−4λ)` on the attained `λ`. The `√` form is `\|√a−√b\| ≤ √\|a−b\|` with `a = 1−4λ`; the linear form is `\|√a−√b\| = \|a−b\|/(√a+√b) ≤ (2/g)\|λ−λ̃\|` when `√a, √b ≥ g`. **There is no global 2-Lipschitz bound** — `λ: 0 → ¼` gives `\|ΔΓ\| = 1` against `2\|Δλ\| = ½` — so the paper's `√` is necessary, not slack. An earlier version of this row said `Γ_b = \|1−2λ\|` and claimed 2-Lipschitz; both were wrong |
@@ -54,9 +54,13 @@ Three things the earlier passes had not produced:
 
 ## The honest bottom line
 
-Every numbered statement in this paper is correct. Two printed numbers are too tight (`2e-8` and
+Every numbered statement in this paper is **true as a theorem**, but one carries a false clause and
+that is enough to count as printed: Thm 3.1(1)'s *"and this needs no Hermiticity"* fails on the
+corpus's own oblique idempotent (`−2 = 1`), and the object that makes it true is `Y_A = B_C E_C`,
+which Thm 4.1 already uses. That is the seventh repair. Two printed numbers are too tight (`2e-8` and
 `1.7e-8`, against an observed `2.42e-8`), one constant is sharp only in the class it was proved
 for (`4` mixed, `8 ln 2` pure), and one sentence reads stronger than its proof ("two preparations
 … saturate": the four data fix the ratio only for a transverse two-level Hamiltonian — free `H` gives
 `R` from 0 to 1, a longitudinal fixed `H` gives `44/93` against `4/31`, and `n = 4` gives `176/651`
-against `16/217`). Nothing is false, and nothing was withdrawn.
+against `16/217`). Nothing was withdrawn; the first version of this bottom line said "nothing is
+false", and the red team found the clause that made it untrue.
