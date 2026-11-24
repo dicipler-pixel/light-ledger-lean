@@ -30,9 +30,11 @@ packages; this repository's Lean.
   theorems, 0 `sorry`, 13 modules, all **six** false controls rejected with unsolved goals;
   Matter/Gases/VOTKP — **34** named theorems, 0 `sorry`, 5 modules, all **five** false controls
   rejected. 156 theorems, 11 negative controls, all re-checked on this VM's Lean.
-* Where the two halves touch they state the *same facts*, often the same formula. The gap-ladder
-  dictionary is exact, the census window identity is one lemma proved twice, and the ledger is
-  literally the same contour integral in both papers.
+* Where the two halves touch they state the *same facts*, usually the same formula. Precisely: the
+  gap-ladder dictionary is exact **on the ground row** (`S_k^(0)`, not the full two-sided `S_k`), the
+  census window is one lemma proved twice with the hypotheses differing only at `ε = ½`, and the ledger
+  is the same contour integral in both papers with the branch-domain hypothesis stated in one and
+  missing from the other. Section 2 carries the scope difference per row.
 * What does not fit is the join. The Atlas — the only document that attempts one — keeps the
   light lane and the gravity lane apart: of 207 bridges, **48** cite no paper but the Atlas,
   **139** cite exactly one, **20** cite two or more; none of those 20 pairs Light with *Gravity
@@ -53,17 +55,23 @@ packages; this repository's Lean.
 
 ---
 
-## 2. What is literally the same
+## 2. What is the same identity, and at what scope
 
-| # | Statement | Where | Evidence |
-|---|---|---|---|
-| S1 | The cut identity `C_A − C_A² = (C−C²)_AA + X_A`, `X_A = C_AB C_BA ≥ 0` | MTOD (3) | MatterGas `block_defect_identity`, `boundary_posSemidef`; Light's `projector_block_coupling` is the pure case `C²=C` |
-| S2 | Census window `ν(1−ν) ≥ ε(1−ε) ⟺ ν ∈ [ε, 1−ε]` | Light Thm 5.1 / Atlas B133 / MTOD §2 | `transition_window_iff_weight` **and** `census_threshold_iff` — same lemma, two libraries, no shared name |
-| S3 | The ledger `Z = (1/2πi)∮_Γ f(z) Tr(zI−H)⁻¹dz` | Light (1.2); WPMK Prop 10(c); Atlas B78 | same definition; Light's `Z_f` with `f=log` *is* WPMK's `Z_Γ` |
-| S4 | Gap-ladder moments `S_k = Σ w_n t_n^k` | WPMK §3.1; Light `LightSpectral` `metric/budget/static/moment3` | dictionary `w_n = |K_n0|²`, `t_n = Δ_n > 0` is exact term by term (`g=S₋₂`, `α₀=2S₋₁`, `F=S₊₁`, `M₋₃=S₋₃`) |
-| S5 | Peel coordinate = book ratio on a scalar edge, `E⁻/E⁺ = Γ²` | Atlas B189 vs MTOD §3–5 | worst error `4.4e-16` over 200 random complex-amplitude edges; independent of the amplitude |
-| S6 | The wall chart `P = (1,z)ᵀ(1,w)/(1+zw)` | WPMK Thm 13 / Prop 14 ≡ Atlas B124 | idempotent exact; `P=P† ⟺ y=0`; `g(0,y)=diag(1,−2y)/(1−y³)²` exact; `sign det g = sign(−y)` on 72/72 grid points; `∂_zP`, `∂_wP` nilpotent |
-| S7 | The peel coordinate itself: `\|Γ\|² = ((x−1)²+y²)/((x+1)²+y²)` | Light `ScalarOptics.smithPower` vs MTOD p.5 / VOTKP §8 | `smithPower` **is** `\|Γ\|²`; `smith_power_identity` is the trichotomy `1−\|Γ\|² = 4x/\|z+1\|²`; `smith_passive` is the disk. Three libraries, three slices, no shared name |
+**Read the last column before the row.** These are the same *identities*, but not always the same
+*theorem*: in two cases one library proves the general statement and the other a strict specialization,
+and in one case the two sum over different index sets. A red-team pass found that a flat "literally the
+same" grading overstated the join in five of the seven rows — the mathematics is sound, the word was
+too strong. The scope column says what each pair actually shares.
+
+| # | Statement | Where | Evidence | Scope, and what differs |
+|---|---|---|---|---|
+| S1 | The cut identity `C_A − C_A² = (C−C²)_AA + X_A`, `X_A = C_AB C_BA ≥ 0` | MTOD (3) | MatterGas `block_defect_identity`, `boundary_posSemidef`; Light's `projector_block_coupling` is the pure case `C²=C` | **Corollary, not the same theorem.** MatterGas needs only `C` Hermitian and covers mixed `0 ≤ C ≤ I`; Light needs the full projector `P² = P`. At `C = ½I` the mixed identity reads `¼ = ¼ + 0` while Light's pure form would read `¼ = 0` — so the general case is MatterGas's, and Light's is the specialization |
+| S2 | Census window `ν(1−ν) ≥ ε(1−ε) ⟺ ν ∈ [ε, 1−ε]` | Light Thm 5.1 / Atlas B133 / MTOD §2 | `transition_window_iff_weight` **and** `census_threshold_iff` — same lemma, two libraries, no shared name | **Same lemma, hypotheses differ at the boundary.** Light takes `ε ≤ ½`, MatterGas `ε < ½`; `Seams.lean` carries both a strict bridge and `census_threshold_iff_of_le`, which is the package itself conceding the gap. Only `ε = ½` separates them |
+| S3 | The ledger `Z = (1/2πi)∮_Γ f(z) Tr(zI−H)⁻¹dz` | Light (1.2); WPMK Prop 10(c); Atlas B78 | same definition; Light's `Z_f` with `f=log` *is* WPMK's `Z_Γ` | **Same definition, different hypotheses.** WPMK's Prop 10(c) omits the branch-domain condition that Light §8.4 states — repair (b), and `B3` remains open for general `K` |
+| S4 | Gap-ladder moments `S_k = Σ w_n t_n^k` | WPMK §3.1; Light `LightSpectral` `metric/budget/static/moment3` | dictionary `w_n = |K_n0|²`, `t_n = Δ_n > 0` is exact term by term (`g=S₋₂`, `α₀=2S₋₁`, `F=S₊₁`, `M₋₃=S₋₃`) | **Exact only on the ground row.** WPMK introduces a two-sided `S_k = Σ_{i≠j}|K_ij|²|Δ_ij|^k` and then switches to `S_k^(0) = Σ_{n≠0}|K_n0|²Δ_n^k`; Light's measure is ground-row by construction. Three levels with `d = (0,1,2)`: `S₋₂^(0) = 1.25` against `S₋₂^full = 4.5`. The dictionary is exact for `S_k^(0)` and says nothing about the full `S_k` |
+| S5 | Peel coordinate = book ratio on a scalar edge, `E⁻/E⁺ = Γ²` | Atlas B189 vs MTOD §3–5 | worst error `4.4e-16` over 200 random complex-amplitude edges; independent of the amplitude | **Same theorem; the evidence is narrower than the claim** — the 200-edge check covers scalar edges, not the rank-one matrix case the section is about |
+| S6 | The wall chart `P = (1,z)ᵀ(1,w)/(1+zw)` | WPMK Thm 13 / Prop 14 ≡ Atlas B124 | idempotent exact; `P=P† ⟺ y=0`; `g(0,y)=diag(1,−2y)/(1−y³)²` exact; `sign det g = sign(−y)` on 72/72 grid points; `∂_zP`, `∂_wP` nilpotent | **Both statements need the box `|x|,|y| < 1/4`.** Outside it `y = −1` is Hermitian too, and B124's constant "three units" is `3 + y/10` — repairs the red team forced |
+| S7 | The peel coordinate itself: `\|Γ\|² = ((x−1)²+y²)/((x+1)²+y²)` | Light `ScalarOptics.smithPower` vs MTOD p.5 / VOTKP §8 | `smithPower` **is** `\|Γ\|²`; `smith_power_identity` is the trichotomy `1−\|Γ\|² = 4x/\|z+1\|²`; `smith_passive` is the disk. Three libraries, three slices, no shared name | **Same, modulo `z = 0`.** MTOD's complex-log chain writes `W = Log z` for `z ≠ −1` and is ill-posed at `z = 0` — repair (f) |
 
 ## 3. What is a corollary
 
