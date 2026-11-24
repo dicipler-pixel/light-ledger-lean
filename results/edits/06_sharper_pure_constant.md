@@ -20,13 +20,23 @@ The scalar inequality
 
 $$h(\nu)\ \ge\ 4\ln 2\;\nu(1-\nu),\qquad \text{equality exactly at } \nu = \tfrac12,$$
 
-follows by minimising `h(ν)/(ν(1−ν))`; the minimum is `4 ln 2 = 2.772589` at `ν = ½` (checked on
-`2·10⁵` points). Hence
+**is an inequality with a one-line argument, not a numerical finding.** Put `φ(ν) = h(ν)/(ν(1−ν))` on
+`(0,1)`. Substituting `ν = (1+x)/2` gives
+
+$$\phi=\frac{2\ln 2-g(x)}{x^{2}/2},\qquad g(x)=(1+x)\ln(1+x)+(1-x)\ln(1-x)=\sum_{k\ge1}\frac{x^{2k}}{2k(2k-1)},$$
+
+so `φ ≥ 4 ln 2` is exactly `g(x) ≤ 2x² ln 2`, and since `g(x)/x²` increases in `|x|` (its series has
+non-negative coefficients) the supremum is at `|x| = 1`, i.e. `2 ln 2`. Equality at `x = 0` only,
+`ν = ½`; at the endpoints the inequality holds trivially with both sides zero while `φ → ∞`, so `½` is
+the only interior equality case. The numerical check over `2·10⁵` points confirms the minimum value
+`2.772589` but is not the argument. Hence
 
 $$I_G\ \ge\ 8\ln 2\;\operatorname{Tr}X_A\ =\ 5.5452\,\operatorname{Tr}X_A ,$$
 
 with equality for a region whose occupations are all `½` — a maximally mixed block, e.g. a maximally
-entangled cut. So `8 ln 2` is attained and sharp, and it is strictly better than `4`.
+entangled cut, or concretely `C(A) = ½[[I, I],[I, I]]` for any block size. The ratio `I_G/Tr X_A` at
+`ν = ½` is exactly `8 ln 2 = 5.545177`, and it rises to `∞` as any `ν → 0` or `1`. So `8 ln 2` is
+attained and sharp, and strictly better than the mixed-state `4`.
 
 Independent check: 3,000 random pure Slater states on `6` modes with a `3|3` cut gave
 `min I_G/Tr X_A = 5.6476`, never below `8 ln 2 = 5.5452`, and far above `4`.
