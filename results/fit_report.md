@@ -45,7 +45,7 @@ packages; this repository's Lean.
   **Read that as provenance, not as the map.** Those counts come from the `reference` fields — which
   papers each bridge cites. The Atlas's own structure is dense and connected: eight strata, routes
   `Lᵢ → Lⱼ` on every card, **26 of the 28** stratum pairs bridged, no island, and the Wall stratum the
-  busiest with **54** of the 207 bridges. See [`atlas_map.md`](atlas_map.md). The map joins the ideas;
+  busiest with **52** of the 207 original bridges (54 of the 211 in v5). See [`atlas_map.md`](atlas_map.md). The map joins the ideas;
   what it does not yet do is name, per bridge, which of the papers supplies the proof — and that is
   the only sense in which the lanes are apart.
 * **Seven** repair items are real errors of statement, not taste: a dropped hypothesis in MTOD (4), a
@@ -247,16 +247,17 @@ candidate for a new B-number if the corpus is to be joined rather than merely st
 recompiled on one toolchain here: Light 7.2 **122** theorems, MatterGas **34**, VOTKP-lean
 **140** — 296 in total, with **26** negative controls all correctly rejected.
 
-On top of that, **69 theorems in this package**:
+On top of that, **72 theorems in this package**:
 
 | file | theorems | what it holds |
 |---|---:|---|
 | `Seams.lean` | 33 | the corpus joined to itself: the Γ chart in complex form, the census identity as one proposition, the exit line and its closed form, the two books, the wall chart with its metric, the contour ledger, the ledger laws, B126's positivity |
 | `Joins.lean` | 25 | the outside joins: Haynsworth's inertia additivity, the Schur dictionary, the reflection-word ↔ boost bridge and its obstruction, the spectrum sharing of `X_A` and `X_B`, and the complex quarter bound |
 | `Refutations.lean` | 11 | four machine-checked refutations of statements false as printed, plus their supporting lemmas |
+| `Thm38_one_mode.lean` | 3 | the offset speed limit in the one-mode chart, in the paper's own symbols (`one_mode_gap`, `thm38_one_mode`, plus the restated corpus lemma) |
 
 Every one depends only on `propext`, `Classical.choice`, `Quot.sound`; there is no `sorry` and no
-project axiom outside `retry/stubs/`, which is excluded from the build. `MANIFEST.json` maps all 69
+project axiom outside `retry/stubs/`, which is excluded from the build. `MANIFEST.json` maps all 69 of the first three files
 to the paper claim each formalizes, and `FAILURES.md` is the register of everything that did not
 pass, with the exact obstruction and what a retry needs.
 
@@ -279,7 +280,7 @@ sentence in *The Weight Between and the Exit Line*.
   and the characterisation is worth printing.
   WPMK's own exact gap formula is the `2×2` case of the same identity. The data fix the ratio in
   two settings — **two levels**, Hermitian Hamiltonian transverse *or* purely longitudinal (at `n ≥ 3` even
-transverse `H` fails: two states with the same data give `R = 1` against `0`); an oblique component
+transverse `H` fails: two states *close* in data (`Δν = 5.6e-5`, `Δg = 6.3e-5`, not exact) give `R = 1` against `0`); an oblique component
   (`H = σ_x+σ_z`, `R = 44/93` against `4/31`), a free Hamiltonian (`R = sin²φ ∈ [0,1]`) and `n = 4`
   (`176/651` against `16/217`) all break it, each exactly.
 * **C2 is a resolution floor, not a protocol dispute** ([`retry/C2_filter_digits.md`](retry/C2_filter_digits.md)).

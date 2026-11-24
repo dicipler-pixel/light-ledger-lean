@@ -67,7 +67,7 @@ Every theorem in both files depends only on `propext`, `Classical.choice`, `Quot
 ./build.sh
 ```
 
-It compiles `Seams.lean` and `Refutations.lean` with
+It compiles `Seams.lean`, `Refutations.lean`, `Joins.lean` and `Thm38_one_mode.lean` with
 
 ```
 LEAN_PATH=<here>:<light>:<mattergas>:<votkp>:$LEAN_PATH

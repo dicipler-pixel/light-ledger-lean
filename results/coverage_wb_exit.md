@@ -48,7 +48,7 @@ Three things the earlier passes had not produced:
    `H = v·σ` the ratio is `R = (v_x s_y − v_y s_x)²/(g(1−s_z²))`; for transverse `v` this reduces to
    `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or
    `⟨σ_x⟩ = 0`. The exhibit then sits at `ν = ½` instead of looking curated — and the general formula
-   also shows why the four data stop fixing `R` the moment `v` has a component along the measurement axis (oblique).
+   also shows why a component along *each* axis (oblique, neither transverse nor purely longitudinal) is what breaks the fix — note `v = (0,0,q)` has a component along the measurement axis and is purely longitudinal, and there `R = 0` is determined.
 4. **Prop 3.5 is the paper's sharpest example and deserves the abstract.** A single positive
    contraction `A` extends to a projector with `X_A = A − A²` and to a disconnected state with
    `X_A = 0` — the same local block, the empty and the full weight. That is the cleanest

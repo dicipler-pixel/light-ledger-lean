@@ -221,10 +221,14 @@ transverse `H = |e₁⟩⟨χ| + h.c.` at `ν = ¼`, one gets
 $$R=\frac{4g-\|\chi\|^2}{3g}$$
 
 for **every** state — verified to `1.6e-15` over 4,000 states with `ν = ¼` exactly. So the data do
-determine `R` at `n ≥ 3` in that family. What is true is the weaker, and more honest, statement: at
-`n = 2` there are two real data against a two-dimensional state space, so the fibre is generically
-finite and `R` is generically free; the dimension count explains why failure is *generic* above two
-levels, it does not make it universal.
+determine `R` at `n ≥ 3` in that family.
+
+**Do not read this as a dimension count, in either direction.** Two drafts of this note tried that and
+both halves are false. At `n = 2` the fibre can be a finite set of four points and still carry two
+values of `R` — the `σ_x+σ_z` pair below is exactly that, `R = 44/93` against `4/31` on four points. And
+at `n ≥ 3` the fibre can be a one-parameter circle and still carry a single value: for
+`H = [[0,1,0],[1,0,0],[0,0,0]]` at `ν = 1/10` the whole circle of states gives `R = 0`. Counting
+parameters says nothing; the question is whether the fibre meets more than one level set of `R`.
 
 **What the five failure axes below still establish** is exactly what they were built for: the four data
 do **not** force saturation. They are five exact cases, each with equal data and different `R`. What

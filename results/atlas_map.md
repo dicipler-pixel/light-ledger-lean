@@ -277,7 +277,7 @@ sentence in *The Weight Between and the Exit Line*.
   and the characterisation is worth printing.
   WPMK's own exact gap formula is the `2×2` case of the same identity. The data fix the ratio in
   two settings — **two levels**, Hermitian Hamiltonian transverse *or* purely longitudinal (at `n ≥ 3` even
-transverse `H` fails: two states with the same data give `R = 1` against `0`); an oblique component
+transverse `H` fails: two states *close* in data (`Δν = 5.6e-5`, `Δg = 6.3e-5`, not exact) give `R = 1` against `0`); an oblique component
   (`H = σ_x+σ_z`, `R = 44/93` against `4/31`), a free Hamiltonian (`R = sin²φ ∈ [0,1]`) and `n = 4`
   (`176/651` against `16/217`) all break it, each exactly.
 * **C2 is a resolution floor, not a protocol dispute** ([`retry/C2_filter_digits.md`](retry/C2_filter_digits.md)).

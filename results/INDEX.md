@@ -30,7 +30,8 @@ of the v4 strings and are labelled as such there.
 
 **The formal side.** `formal/` — `Seams.lean` (33 theorems joining the corpus to itself),
 `Joins.lean` (25 joining it to the outside projects), `Refutations.lean` (11, of which four are
-machine-checked refutations of statements false as printed), `MANIFEST.json` (69 entries, each
+machine-checked refutations of statements false as printed), `Thm38_one_mode.lean` (3, the one-mode
+speed limit in the paper's symbols), `MANIFEST.json` (69 entries for the first three, each
 mapped to the paper claim it formalizes), and `./build.sh`, which reproduces the check.
 
 **The failures.** `formal/FAILURES.md` is the register — false as printed, true but not yet
@@ -55,7 +56,7 @@ are the session's working cache, not part of the repository.
 ## Reproduce
 
 ```sh
-cd results/formal && ./build.sh      # Seams, Refutations, Joins — all three compile
+cd results/formal && ./build.sh      # Seams, Refutations, Joins, Thm38_one_mode — all four compile
 ```
 Needs Lean 4.35.0 with Mathlib prebuilt and the three sibling libraries' oleans; `build.sh` names
 the paths and takes `LIGHT`, `MATTERGAS`, `VOTKP` overrides.

@@ -30,7 +30,7 @@ bound in opposite directions."
 **Why.** Proposition 3.9 is an existence statement and it is correct: the exhibit was re-verified
 independently (`τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16` at three times, `ω = 0.7`). What
 the sentence invites, and does not say, is that the four data force the saturation. They do so in
-**exactly one setting**, and it happens to be the paper's:
+**identified settings**, one of which happens to be the paper's:
 
 * **Transverse fixed Hamiltonian, two levels — the data do force it.** With `H = qσ_x` and Bloch
   vector `s`, `R = s_y²/((1−s_z²)(s_y²+s_z²))` and `1−R = s_x²s_z²/((1−s_z²)(s_y²+s_z²))`, so `R = 1`

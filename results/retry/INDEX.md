@@ -42,8 +42,8 @@ It exited 0 (linter warnings only). The relevant output, including the source fi
 'Fit.wallChart_metric_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-For the canonical package check, run `results/formal/build.sh`; it compiles only
-`Seams.lean` and `Refutations.lean`. Nothing in `retry/stubs/` is imported or built. Stubs contain
+For the canonical package check, run `results/formal/build.sh`; it compiles
+`Seams.lean`, `Refutations.lean`, `Joins.lean` and `Thm38_one_mode.lean`. Nothing in `retry/stubs/` is imported or built. Stubs contain
 `sorry`, are not evidence of closure, and deliberately have no `#print axioms` audit.
 Each of `A4_contour_branch.lean`, `B3_contour_ledger.lean`, and `A6_b126_positivity.lean`
 was separately checked with `lean <stub-file>` after its final edit: exit 0, with only the expected
