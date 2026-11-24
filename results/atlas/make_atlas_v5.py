@@ -5,6 +5,8 @@ s = open(SRC, encoding='utf-8').read()
 
 COL = {'L0':'#9AA9B2','L1':'#4FA3C7','L2':'#E0793A','L3':'#D8534F','L4':'#C9A227','L5':'#79C089','L6':'#9B7FD4','L7':'#E8E3D4'}
 GRADE_TXT = {'T': 'theorem', 'V': 'measured', 'D': 'derived', 'C': 'conjecture', 'H': 'reading'}
+# the colour per grade, read off the original TOC (T green, V blue, D violet, C gold, H grey)
+GRADE_COL = {'T': '#79C089', 'V': '#4FA3C7', 'D': '#9B7FD4', 'C': '#C9A227', 'H': '#9AA9B2'}
 NAME = {'L0':'Calibration','L1':'Subspace','L2':'Spectrum','L3':'Wall','L4':'Census','L5':'Memory','L6':'Volume','L7':'Realizations'}
 X = {f'L{i}': 12 + 26*i for i in range(8)}
 
@@ -222,6 +224,10 @@ NEW = [
 for n in NEW:
     heroes[n['cid']] = n['hero']
     route[n['cid']] = (n['a'], n['b'])
+for _n in NEW:
+    assert f'<article class="card" id="{_n["cid"]}">' not in s, (
+        f'{_n["cid"]} already present in the source - this generator expects the v4 original, '
+        f'not its own output (running it on v5 would duplicate the new cards)')
 body = ''.join(card(grade='theorem', **n) for n in NEW)
 anchor = '</article>\n<div id="web"'
 assert s.count(anchor) == 1
@@ -257,7 +263,7 @@ for _m in re.finditer(r'<article class="card" id="(B\d+)">(.*?)</article>', s, r
         continue
     _new = (f'{_t.group(1)}<b style="color:{COL[route[_cid][0]]}">{_cid}</b>'
             f'<span class="rt">{_r.group(1)}</span>'
-            f'<span class="g" style="color:#79C089">{GRADE_TXT[_g.group(1)]}</span>'
+            f'<span class="g" style="color:{GRADE_COL[_g.group(1)]}">{GRADE_TXT[_g.group(1)]}</span>'
             f'<span class="h">{_h.group(1).strip()}</span>{_t.group(3)}')
     if _new != _t.group(0):
         s = s[:_t.start(0)] + _new + s[_t.end(0):]
