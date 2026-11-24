@@ -9,3 +9,87 @@ L=  3200 N(eps=1e-3)=  14 entropy=3.416368996352 seconds=0.334
 L=  4800 N(eps=1e-3)=  14 entropy=3.551524033342 seconds=1.251
 L=  6400 N(eps=1e-3)=  14 entropy=3.647418057866 seconds=3.881
 L=  8000 N(eps=1e-3)=  14 entropy=3.721799241862 seconds=7.932
+L= 10000 N(eps=1e-3)=  16 entropy=3.796180425726 seconds=21.498
+L= 12000 N(eps=1e-3)=  16 entropy=3.856954278178 seconds=40.421
+L= 16000 N(eps=1e-3)=  16 entropy=3.952848302686 seconds=94.336
+
+FITS (full range / dropping largest)
+eps=1.0e-02: A_inf=-0.508633142815 fitSE=3.415e-01 drop=-0.477183772273 shift=3.145e-02 c1=11.707558 c2=-44.469947
+eps=1.0e-03 PRIMARY: A_inf=0.352711698926 fitSE=2.865e-01 drop=0.387353220135 shift=3.464e-02 c1=-2.058685 c2=9.448363
+eps=1.0e-04: A_inf=0.083867087914 fitSE=2.183e-01 drop=0.178845708245 shift=9.498e-02 c1=2.316787 c2=-8.863515
+eps=1.0e-05: A_inf=0.290427343077 fitSE=1.878e-01 drop=0.143075137358 shift=1.474e-01 c1=-1.242262 c2=6.047524
+eps=1.0e-06: A_inf=0.191878255806 fitSE=1.515e-01 drop=0.123489536434 shift=6.839e-02 c1=0.276041 c2=0.078195
+eps=1.0e-08: A_inf=0.220907759116 fitSE=1.170e-01 drop=0.284692676881 shift=6.378e-02 c1=-0.192132 c2=1.398430
+2/pi^2=0.202642367285; quoted=0.202692; quoted-minus-2/pi^2=4.963271532446e-05
+wrote run_full/c1_table.csv and run_full/c1_fits.json; total seconds=169.919
+reflection_split_check=6.661e-16
+L=   200 N=[8, 14, 18, 24, 28, 32] slope=0.960000000000 Ahat=0.181189599185 seconds=0.001
+L=   400 N=[8, 14, 20, 26, 32, 38] slope=1.200000000000 Ahat=0.200284920417 seconds=0.002
+L=   800 N=[8, 16, 22, 30, 36, 42] slope=1.360000000000 Ahat=0.203452355261 seconds=0.010
+L=  1200 N=[10, 16, 24, 30, 38, 44] slope=1.382857142857 Ahat=0.195041206871 seconds=0.027
+L=  1600 N=[10, 18, 24, 32, 38, 46] slope=1.417142857143 Ahat=0.192083107455 seconds=0.052
+L=  2400 N=[10, 18, 26, 34, 40, 48] slope=1.508571428571 Ahat=0.193823462540 seconds=0.144
+L=  3200 N=[10, 18, 28, 34, 42, 50] slope=1.588571428571 Ahat=0.196826900362 seconds=0.327
+L=  4800 N=[10, 20, 28, 36, 44, 52] slope=1.657142857143 Ahat=0.195501449695 seconds=1.362
+L=  6400 N=[10, 20, 30, 38, 46, 54] slope=1.748571428571 Ahat=0.199516293983 seconds=3.666
+L=  8000 N=[10, 20, 30, 38, 48, 56] slope=1.840000000000 Ahat=0.204735696426 seconds=7.564
+L= 10000 N=[12, 22, 30, 40, 48, 56] slope=1.760000000000 Ahat=0.191089572037 seconds=17.515
+L= 12000 N=[12, 22, 32, 40, 50, 58] slope=1.840000000000 Ahat=0.195897607510 seconds=32.565
+L= 16000 N=[12, 22, 32, 42, 50, 60] slope=1.908571428571 Ahat=0.197159463376 seconds=91.871
+L= 24000 N=[12, 22, 34, 44, 52, 62] slope=2.000000000000 Ahat=0.198298418929 seconds=304.606
+{
+  "n_points": 12,
+  "L_min": 800,
+  "L_max": 24000,
+  "A_inf": 0.29812650703367927,
+  "coefficients": [
+    0.29812650703367927,
+    -1.6678347347874092,
+    6.763274728508694
+  ],
+  "fit_standard_error": 0.08726876158713229,
+  "residual_rmse": 0.00366431956406826,
+  "max_abs_residual": 0.008452871066616713,
+  "drop_largest": {
+    "n_points": 11,
+    "L_min": 800,
+    "L_max": 16000,
+    "A_inf": 0.3182235960834239,
+    "coefficients": [
+      0.3182235960834239,
+      -1.982142564358513,
+      7.977738385312137
+    ],
+    "fit_standard_error": 0.11454408129382719,
+    "residual_rmse": 0.003806624214604299,
+    "max_abs_residual": 0.008292497596902676
+  },
+  "drop_largest_shift": 0.02009708904974461
+}
+2/pi^2= 0.20264236728467555 quoted diff full= 0.09543450703367926
+entropy tail= {'slope_a': 0.33333333079800104, 'inverse_log_coefficient': -2.9820306368666394e-07, 'constant': 0.7260670242521482, 'central_charge_3a': 0.9999999923940031, 'interval_A_6a_over_pi2': 0.20264236574337832}
+total seconds 459.731763763004
+Largest successful L: 24000
+canonical_5_25: A_inf=0.205784498998 fitSE=0.00566533 drop=0.205847655315 shift=6.31563e-05 quoted-minus-fit=-0.003092499
+canonical Ahat by L: [(200, 0.198045275), (400, 0.199551961), (800, 0.19919496), (1200, 0.198943793), (1600, 0.198888835), (2400, 0.19933762), (3200, 0.199977514), (4800, 0.199891335), (6400, 0.200047872), (8000, 0.199573051), (10000, 0.200117581), (12000, 0.199859828), (16000, 0.200265758), (24000, 0.200336712)]
+wide_1_25: A_inf=0.204981706959 fitSE=0.00320973 drop=0.206144619067 shift=0.00116291 quoted-minus-fit=-0.002289707
+middle_2_25: A_inf=0.202263686903 fitSE=0.00325527 drop=0.203541170941 shift=0.00127748 quoted-minus-fit=+0.000428313
+canonical_end_5_24: A_inf=0.206772580681 fitSE=0.00420659 drop=0.205886655209 shift=0.000885925 quoted-minus-fit=-0.004080581
+wide_end_1_24: A_inf=0.205658698146 fitSE=0.00306031 drop=0.206281715896 shift=0.000623018 quoted-minus-fit=-0.002966698
+middle_end_2_24: A_inf=0.202735162632 fitSE=0.00357336 drop=0.203425522692 shift=0.00069036 quoted-minus-fit=-0.000043163
+entropy checks: {'200': {'slope_a': 0.33333311308749336, 'inverse_log_coefficient': -1.5351280601594297e-05, 'constant': 0.726070672043513, 'central_charge_3a': 0.9999993392624801, 'interval_A_6a_over_pi2': 0.20264223339126036}, '800': {'slope_a': 0.33333330433719444, 'inverse_log_coefficient': -2.368935202334832e-06, 'constant': 0.7260674940228017, 'central_charge_3a': 0.9999999130115833, 'interval_A_6a_over_pi2': 0.20264234965713687}, '1600': {'slope_a': 0.33333332336185356, 'inverse_log_coefficient': -9.130393018308425e-07, 'constant': 0.7260671597906933, 'central_charge_3a': 0.9999999700855606, 'interval_A_6a_over_pi2': 0.20264236122274273}, '3200': {'slope_a': 0.33333333079800104, 'inverse_log_coefficient': -2.9820306368666394e-07, 'constant': 0.7260670242521482, 'central_charge_3a': 0.9999999923940031, 'interval_A_6a_over_pi2': 0.20264236574337832}}
+worst endpoint numerical diagnostics: {'L': 24000, 'nu_min': -1.4876988529977098e-14, 'nu_max': 1.0000000000000129, 'pair_symmetry_error': 1.7408297026122455e-13, 'trace_error': 3.637978807091713e-12, 'eps_at_Lambda_25': 1.3887943864771144e-11, 'epsilon25_over_pair_error': 79.77772807949705, 'eps_at_Lambda_30': 9.357622968839299e-14, 'epsilon30_over_pair_error': 0.5375381035145186, 'entropy': 4.088003338932351}
+wrote run_safe/c1_dense_table.csv and run_safe/c1_dense_fits.json
+L=12: full/split max eigenvalue difference=6.661e-16
+L=40: full/split max eigenvalue difference=9.992e-16
+L=200: full/split max eigenvalue difference=2.665e-15
+L=400: full/split max eigenvalue difference=4.663e-15
+window equivalence eps<=nu<=1-eps iff |log((1-nu)/nu)|<=Lambda: all cached spectra PASS
+mean(Lambda)=15; sum((Lambda-15)^2)= 342935/16 = 21433.4375
+closed-form slope independently matches all canonical table rows
+independent polyfit: A_inf=0.205784498997684; fitSE=0.005665329535017
+target 2/pi^2=0.202642367284676
+quoted-target=4.963271532446023e-05; relative=0.024492763%
+center-quoted=3.092498997685822e-03; center relative to quoted=1.525713397%
+quoted discrepancy in fit standard errors=0.545863922
+all validation checks PASS

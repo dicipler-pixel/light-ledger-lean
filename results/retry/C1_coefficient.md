@@ -39,9 +39,11 @@ shown to be asserted rather than computed. Size: M → S for the wording, L for 
   quoted digits, with any paper corrections applied. Neither the range above nor a finite-size
   agreement closes [B4](B4_central_charge.md), which needs the continuum statement, not a fit.
 
-- **Reproduce.** [`scripts/c1/c1_dense_table.csv`](../scripts/c1/c1_dense_table.csv) (14 block sizes ×
-  6 windows, the raw `Ahat`/slope/intercept table), [`scripts/c1/c1_dense_fits.json`](../scripts/c1/c1_dense_fits.json)
-  (the fits and their covariance), and [`scripts/c1/reproduce.sh`](../scripts/c1/reproduce.sh) which
-  regenerates both — run here in 5 m 39 s, exit 0, every validation check passing
-  ([`reproduce.out`](../scripts/c1/reproduce.out)). The estimator itself is
-  [`scripts/c1_estimator.py`](../scripts/c1_estimator.py).
+- **Reproduce, and it does.** [`scripts/c1/reproduce.sh`](../scripts/c1/reproduce.sh) runs the whole
+  pipeline — the completeness check, the eleven block sizes up to `L = 24000`, the dense-window
+  analysis, and the validation — in **10 m 31 s, exit 0, all validation checks passing**
+  ([`reproduce.out`](../scripts/c1/reproduce.out)). It regenerates the committed artefacts **exactly**:
+  all **84 rows** of [`c1_dense_table.csv`](../scripts/c1/c1_dense_table.csv) agree with the committed
+  file to `0.000e+00` in every column, and [`c1_dense_fits.json`](../scripts/c1/c1_dense_fits.json)
+  matches in all 294 keys with nothing differing. (An earlier version of this entry pointed at a script
+  that exited 2 for want of four files; those are now beside it, and this is the diff.)
