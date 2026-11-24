@@ -10,8 +10,9 @@ shown to be asserted rather than computed. Size: M → S for the wording, L for 
 
 - **What is now settled.**
   * **The source digit is hard-coded.** The recovered `LADDER-CHECK-01` prints `measured 0.202692`
-    beside `2/pi^2` (line 15) and computes nothing. There is no generating finite-block protocol in
-    the package. So the printed digits were never a computation that could be reproduced.
+    beside `2/pi^2` (line 15) and computes nothing. That proves this reporting gate did not compute it;
+    it does **not** prove the number was never computed anywhere, and the correct statement is that its
+    **generating protocol was not recovered**.
   * **The convention.** The window is inclusive, $\varepsilon\le\nu\le1-\varepsilon$, which is
     exactly $\lvert\log\frac{1-\nu}{\nu}\rvert\le\Lambda_\varepsilon$ with
     $\Lambda_\varepsilon=\log\frac{1-\varepsilon}{\varepsilon}$ — the exact $\Lambda$, not the

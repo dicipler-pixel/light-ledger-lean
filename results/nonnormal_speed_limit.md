@@ -78,14 +78,20 @@ is an absolute upper bound on `K` (since `K = ‖Π_V(F*)‖² ≤ ‖F‖²`), 
 `β`, the formula gives `12.5` to `1.8e-15`. For real `b` the printed form is exact (checked at
 `b = 0.4, 1, 10` against the projection to `2e-13`).
 
-**A1 is the extremal case, not merely a violation.** At `c = 1/5, b = 10`:
-`K = 122070625/6261266 = 19.4961570072` and `2gK = 39.0625001797` against `τ̇² = 39.0625000000` —
-slack `1.8×10⁻⁷`. So the printed bound understates the sharp one by exactly
-`K/(2S) = 1.5597 = 39.0625/25.045`, and the corpus's witness is (to seven digits) the vector that
-attains the sharp constant.
+**A1 is near-extremal, not extremal.** At `c = 1/5, b = 10`: `K = 122070625/6261266 = 19.4961570072`
+and `2gK = 39.0625001797` against `τ̇² = 39.0625000000` — slack `9/50090128 = 1.797×10⁻⁷`, so the
+utilisation is `1956645625/1956645634 = 1 − 4.6×10⁻⁹`. A1's velocity is therefore *not* the maximiser;
+it misses it in the ninth digit. Consequently the printed bound understates the sharp one by `1.5597`
+to eight digits, and **not** "exactly `K/(2S)`": `K/(2S) = 1.5596925605780` while
+`τ̇²/(4gS) = 1.5596925534039`, a difference of `7.2×10⁻⁹`. Both round the same, which is exactly why
+the error survived.
 
 **No functional of `C` alone can be sharp.** The same `C = 1/5` with `b = 10, 1, 0.4 = √t` gives
 `K = 19.4962, 16.6152, 12.5`. The best `C`-only repair is `K ≤ ‖[C(I−C)]⁻¹‖_F²`, valid and loose.
+
+One further scope note: no Hermitian `H` generates A1's particular real velocity, although the sharp
+constant over complex Hamiltonians still equals `K_V` — so A1 witnesses the size of the gap, not an
+achievable flow of that kind.
 
 What is still open is only the optimality *among* non-sharp `C`-only relaxations — which matters if
 a paper wants a bound computable from the census alone, and not otherwise.

@@ -50,15 +50,21 @@ equivalence, and it should be read that way.
 
 ## The ledger passes through, without Hermiticity
 
-With `λ = 2+y/10`, `μ = 5+y/5`, `H = λP + μ(I−P)` — non-Hermitian throughout — the algebraic resolvent
-identity `(ζI−H)⁻¹ = (ζ−λ)⁻¹P + (ζ−μ)⁻¹(I−P)` needs no normality, so
+With `λ = 2+y/10`, `μ = 5+y/5`, `H = λP + μ(I−P)`: the algebraic resolvent identity
+`(ζI−H)⁻¹ = (ζ−λ)⁻¹P + (ζ−μ)⁻¹(I−P)` needs no normality, so
 `Tr(ζI−H)⁻¹ = 1/(ζ−λ) + 1/(ζ−μ)`. On the fixed contour `|ζ−2| = 2/5`, `λ` is inside and `μ` outside,
 so
 
 $$N=1,\qquad Z=\log(2+y/10),\qquad \frac{dZ}{dy}=\frac1{20+y}\neq0 .$$
 
-Confirmed to 15 digits at `y = 0, ±0.1, 0.25` (`|Z − log λ| ≤ 4e-16`). The trace-log is real analytic
-through the wall; regularity is not a Hermitian phenomenon.
+Confirmed to 15 digits at `y = 0, ±0.1, 0.25` (`|Z − log λ| ≤ 4e-16`).
+
+**`H` is non-Hermitian off the wall, Hermitian on it** — an earlier version of this note said
+"non-Hermitian throughout", which is false: at `y = 0` the chart is `P = (x, x²; x, x²)/(1+x²)`, real
+symmetric, so `H = 5I − 3P` is real symmetric there (at `(0,0)`, `H = diag(2,5)`; `‖H − H†‖ = 0`
+exactly). The point stands and is stronger stated this way: **the argument never uses normality in
+either case**, so the ledger's regularity is not a Hermitian phenomenon — it is a resolvent identity for
+any idempotent `P`.
 
 ## The correction the record already had
 
