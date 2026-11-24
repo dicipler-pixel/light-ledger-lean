@@ -84,11 +84,73 @@ these papers it is class **(d) different object, same shape** — its `S = Tr[(C
 sensitivity of the cut's occupation covariance, not a friction tensor or a thermodynamic metric. B208
 cites neither paper, so this is a scope note rather than a mis-citation.
 
+
+## B1, B32, B60 — the quantum geometric tensor bound, and what saturating it means
+
+**The cards.**
+* B1: `4 det g ≥ |Ω|²`, with its own `say`: *"The bound is Cauchy–Schwarz on a 2×2 Gram matrix, and it
+  inherits that hypothesis: definiteness of the pairing is what makes it hold."*
+* B32: `|Ω| = 2√(det g)` — the two-band case saturates.
+* B60: `k(n−k) = 1 ⇒ |Ω|² = 4 det g` (converse false), with *"The bound is tight exactly when the two
+  projected tangent vectors are complex-parallel."*
+
+**The classical statement.** All three are one fact about the quantum geometric tensor
+`Q_ij = ⟨∂_i u|(1−P)|∂_j u⟩ = g_ij − (i/2)Ω_ij`, which is a **Gram matrix** and therefore positive
+semidefinite. On two real parameters (`i,j = 1,2`) a Hermitian `2×2` matrix is PSD exactly when its
+trace and determinant are non-negative, and
+
+$$\det Q \;=\; \det g - \Omega^2/4 \qquad\text{identically,}$$
+
+so `4 det g ≥ Ω²` **is** `det Q ≥ 0`. Verified symbolically: with `Q = [[a, b−iω/2],[b+iω/2, c]]`,
+`det Q = ac − b² − ω²/4 = det g − ω²/4`, no identity assumed beyond the block form.
+
+**Class (ii) — same formula, known**, and it is classical in the strongest sense: it is not a theorem
+about the tensor, it is the positivity of a Gram matrix. Equality likewise: a `2×2` PSD matrix is singular
+exactly when it has rank one, i.e. when the two projected tangent vectors `(1−P)∂_i u` are
+**ℂ-linearly dependent** — Cauchy–Schwarz equality. So B60's criterion is the classical equality case,
+stated for this object; and B32's saturation is forced because `k(n−k) = 1` makes the tangent space a
+single complex line, so its Gram matrix cannot have rank two.
+
+**What is his, in each card.** Not the inequality, the criterion, or the saturation. His are:
+B1's *reading* (curvature is paid for out of the same capacity that measures distance — an
+interpretation, and his `closed` correctly sends the non-Hermitian case to B23/B54/B91); B60's
+**converse counterexample**, a chiral three-band kagome model at flux `π/2` per triangle saturating
+across the whole zone with curvature present — a numerical finding about a specific model, not a
+statement about tensors; and B32's framing as "no geometric slack".
+
+**Evidence tier.** The algebra above is verified here (symbolic, exact). The attribution of `Q` and the
+inequality to the literature is **NOT RETRIEVED**: the classical statement is that `Q` is a Gram matrix,
+which needs no source, and I did not retrieve Provost–Vallée (1980) — where `Q` is introduced — to quote
+the inequality's first appearance. What is certain without retrieval: nothing in these three cards is a
+new theorem about tensors; what is theirs is the reading and the kagome counterexample.
+
+## B42 — interlacing, and why a non-normal operator still has real spectrum
+
+**The card.** `t_(k) < λ_k < t_(k+1) ⇒ σ(A) ⊂ ℝ` on the regular stratum: *"The secular roots interlace the
+entries of T, one in each gap, so the spectrum stays real throughout the regular interior even though the
+operator is plainly non-normal."*
+
+**The classical statement.** The secular equation for a diagonal matrix plus a rank-one (or rank-`k`)
+update: with `T = diag(t_1 < … < t_n)` and any rank-one perturbation, the eigenvalues are real and
+**interlace** the `t_i`, one in each gap — the classical Cauchy-interlacing / secular-equation result. It
+is a statement about a specific structured family, not about non-normal operators in general.
+
+**Class (ii) — same formula, known**, with his own use of it: the card's point is that non-normality does
+**not** imply a complex spectrum, and interlacing is the mechanism that keeps this family real. Verified
+here: 199 of 199 random `diag + rank-one` matrices (rank-one update built from complex vectors, so plainly
+non-normal) have real, correctly ordered spectra.
+
+**Evidence tier.** The interlacing itself is textbook — no retrieval needed and none attempted; the
+numerical check above is mine. What is his is the *consequence drawn*: that defectiveness is confined to
+the boundary divisor and the interior is safe to compute in.
+
 ## Status
 
 | card | source | class | decided by |
 |---|---|---|---|
 | B6 | Peschel 2003 | **(b) special case** | Peschel builds the whole `ρ` including pairing, bosons and finite `T`; the card evaluates one functional of it |
 | B27 | Sivak–Crooks 2012; Salamon–Berry 1983 | **(a) same statement** | `W_ex ≥ L²/Δt` with equality at constant excess power, quoted verbatim from the accepted manuscript |
+| B1, B32, B60 | none named; classical | **(ii) same formula, known** | `4 det g ≥ |Ω|²` is `det Q ≥ 0` for a Gram matrix, identically; equality is rank one, i.e. complex-parallel. His: the reading and the kagome converse |
+| B42 | none named; classical | **(ii) same formula, known** | secular-equation interlacing for `diag + rank-one`; his: the conclusion that defectiveness is confined to the divisor |
 
 Rows for the other 47 are being collected; a row appears here only with its source quoted.
