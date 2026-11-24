@@ -1,0 +1,345 @@
+{
+ "B4": {
+  "paper": "",
+  "plate": "L1/L3",
+  "method": "principal angles, path integration",
+  "third": "",
+  "status": "A"
+ },
+ "B5": {
+  "paper": "FOFT v2 §10.2",
+  "plate": "L3/L4",
+  "method": "free-fermion covariance",
+  "third": "",
+  "status": "C"
+ },
+ "B6": {
+  "paper": "",
+  "plate": "L4",
+  "method": "Fock-space brute force",
+  "third": "I. Peschel, <i>J. Phys. A</i> <b>36</b> (2003) L205&ndash;L208, doi:10.1088/0305-4470/36/14/101",
+  "status": "B"
+ },
+ "B7": {
+  "paper": "",
+  "plate": "L5",
+  "method": "signature scan",
+  "third": "J. Levine, <i>Comment. Math. Helv.</i> <b>44</b> (1969) 229&ndash;244, doi:10.1007/BF02564525<br>A. Tristram (1969) &mdash; <b>citation not verified</b>",
+  "status": "B"
+ },
+ "B8": {
+  "paper": "",
+  "plate": "L5",
+  "method": "finite-difference spectra",
+  "third": "",
+  "status": "A"
+ },
+ "B9": {
+  "paper": "",
+  "plate": "L1/L5",
+  "method": "2000-point loops",
+  "third": "",
+  "status": "A"
+ },
+ "B10": {
+  "paper": "",
+  "plate": "L5/L6",
+  "method": "symbolic identity",
+  "third": "R. Riley, <i>Quart. J. Math. Oxford</i> <b>35</b> (1984) 191&ndash;208, doi:10.1093/qmath/35.2.191",
+  "status": "B"
+ },
+ "B11": {
+  "paper": "",
+  "plate": "L6",
+  "method": "70-digit arithmetic",
+  "third": "W. P. Thurston, <i>Bull. Amer. Math. Soc.</i> <b>6</b> (1982) 357&ndash;381, doi:10.1090/S0273-0979-1982-15003-0<br>D. Zagier, <i>Invent. Math.</i> <b>83</b> (1986), doi:10.1007/BF01388964",
+  "status": "B"
+ },
+ "B13": {
+  "paper": "",
+  "plate": "L2/L7",
+  "method": "continuity-tracked loops",
+  "third": "",
+  "status": "A"
+ },
+ "B14": {
+  "paper": "",
+  "plate": "L4/L7",
+  "method": "closed-form evaluation",
+  "third": "C. A. Egan, C. H. Lineweaver, <i>Astrophys. J.</i> <b>710</b> (2010) 1825, doi:10.1088/0004-637X/710/2/1825",
+  "status": "B"
+ },
+ "B23": {
+  "paper": "",
+  "plate": "L1",
+  "method": "finite-difference biorthogonal QGT",
+  "third": "",
+  "status": "D",
+  "tag": "B23-GATE-01/02"
+ },
+ "B24": {
+  "paper": "",
+  "plate": "L1/L6",
+  "method": "finite differences",
+  "third": "",
+  "status": "A"
+ },
+ "B27": {
+  "paper": "",
+  "plate": "L1/L7",
+  "method": "exact linear dynamics",
+  "third": "P. Salamon, R. S. Berry, <i>Phys. Rev. Lett.</i> <b>51</b> (1983) 1127, doi:10.1103/PhysRevLett.51.1127<br>D. A. Sivak, G. E. Crooks, <i>Phys. Rev. Lett.</i> <b>108</b> (2012) 190602, doi:10.1103/PhysRevLett.108.190602",
+  "status": "B"
+ },
+ "B28": {
+  "paper": "",
+  "plate": "L1",
+  "method": "SLD solved in the eigenbasis",
+  "third": "D. Bures, <i>Trans. Amer. Math. Soc.</i> <b>135</b> (1969) 199&ndash;212, doi:10.1090/S0002-9947-1969-0236719-2<br>A. Uhlmann, <i>Rep. Math. Phys.</i> <b>9</b> (1976) 273&ndash;279, doi:10.1016/0034-4877(76)90060-4",
+  "status": "B"
+ },
+ "B29": {
+  "paper": "",
+  "plate": "L2/L6",
+  "method": "exact spectrum",
+  "third": "R. T. Seeley, <i>Proc. Sympos. Pure Math.</i> <b>10</b> (1967) 288&ndash;307, doi:10.1090/pspum/010/0237943<br>B. S. DeWitt, <i>Dynamical Theory of Groups and Fields</i>, Gordon &amp; Breach (1965) &mdash; book, no DOI",
+  "status": "B"
+ },
+ "B32": {
+  "paper": "",
+  "plate": "L1",
+  "method": "random families",
+  "third": "",
+  "status": "A"
+ },
+ "B33": {
+  "paper": "",
+  "plate": "L1/L7",
+  "method": "grid convergence; plaquette count",
+  "third": "an unnamed tomography paper",
+  "status": "E"
+ },
+ "B45": {
+  "paper": "",
+  "plate": "L1/L6",
+  "method": "projector polynomials",
+  "third": "",
+  "status": "A"
+ },
+ "B46": {
+  "paper": "",
+  "plate": "L1/L3",
+  "method": "finite steps",
+  "third": "",
+  "status": "A"
+ },
+ "B49": {
+  "paper": "",
+  "plate": "L5",
+  "method": "symbolic discriminant",
+  "third": "T. Dimofte, S. Garoufalidis, <i>Commun. Number Theory Phys.</i> <b>12</b> (2018), doi:10.4310/CNTP.2018.v12.n1.a1<br>Ohtsuki&ndash;Takata &mdash; <b>citation not verified</b>",
+  "status": "B"
+ },
+ "B50": {
+  "paper": "",
+  "plate": "L5/L6",
+  "method": "SU(2) arcs, 4000 to 16000 points",
+  "third": "",
+  "status": "A"
+ },
+ "B51": {
+  "paper": "",
+  "plate": "L5",
+  "method": "reduction, roots and arcs agree 11/11",
+  "third": "",
+  "status": "A"
+ },
+ "B52": {
+  "paper": "",
+  "plate": "L5",
+  "method": "SU(2) arcs, 11 knots",
+  "third": "an unnamed source (\"gap overlap\")",
+  "status": "E"
+ },
+ "B53": {
+  "paper": "",
+  "plate": "L5/L6",
+  "method": "40-digit sums; A-polynomial residual",
+  "third": "S. Garoufalidis, T. T. Q. Le, <i>Geom. Topol.</i> <b>9</b> (2005) 1253&ndash;1295, doi:10.2140/gt.2005.9.1253",
+  "status": "B"
+ },
+ "B54": {
+  "paper": "",
+  "plate": "L1",
+  "method": "closed form and finite differences",
+  "third": "",
+  "status": "D",
+  "tag": "B54 revision, GEOWALL-01"
+ },
+ "B55": {
+  "paper": "",
+  "plate": "L1",
+  "method": "closed form vs numerics",
+  "third": "",
+  "status": "D",
+  "tag": "GEOWALL-01/02"
+ },
+ "B56": {
+  "paper": "",
+  "plate": "L1",
+  "method": "grid scan",
+  "third": "",
+  "status": "D",
+  "tag": "GEOWALL-02"
+ },
+ "B57": {
+  "paper": "",
+  "plate": "L1",
+  "method": "finite differences",
+  "third": "",
+  "status": "D",
+  "tag": "GEOWALL-02"
+ },
+ "B59": {
+  "paper": "",
+  "plate": "L3",
+  "method": "set comparison",
+  "third": "",
+  "status": "A"
+ },
+ "B60": {
+  "paper": "",
+  "plate": "L1",
+  "method": "zone scan, finite differences",
+  "third": "",
+  "status": "D",
+  "tag": "CHECK-B60-01, PUBLISHED-BANDS-02"
+ },
+ "B61": {
+  "paper": "",
+  "plate": "L0/L6",
+  "method": "arithmetic",
+  "third": "E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, <i>Rev. Mod. Phys.</i> <b>93</b> (2021) 025010, doi:10.1103/RevModPhys.93.025010",
+  "status": "B"
+ },
+ "B62": {
+  "paper": "",
+  "plate": "L0/L7",
+  "method": "synthetic mechanism",
+  "third": "an unnamed galaxy scaling study",
+  "status": "E"
+ },
+ "B63": {
+  "paper": "",
+  "plate": "L6/L7",
+  "method": "free-fermion spectra",
+  "third": "",
+  "status": "A"
+ },
+ "B65": {
+  "paper": "",
+  "plate": "L2",
+  "method": "contour quadrature, resolvent norms",
+  "third": "",
+  "status": "A"
+ },
+ "B67": {
+  "paper": "Four-Body Problem Thm 1",
+  "plate": "L1/L5",
+  "method": "numerical lift",
+  "third": "",
+  "status": "C"
+ },
+ "B68": {
+  "paper": "",
+  "plate": "L2/L5",
+  "method": "random block; SSH chain",
+  "third": "",
+  "status": "A"
+ },
+ "B69": {
+  "paper": "",
+  "plate": "L2/L0",
+  "method": "high-precision products",
+  "third": "",
+  "status": "A"
+ },
+ "B70": {
+  "paper": "",
+  "plate": "L1",
+  "method": "exponent fits",
+  "third": "",
+  "status": "A"
+ },
+ "B71": {
+  "paper": "",
+  "plate": "L1",
+  "method": "finite differences along a line",
+  "third": "",
+  "status": "A"
+ },
+ "B72": {
+  "paper": "",
+  "plate": "L2",
+  "method": "finite-difference Jacobian",
+  "third": "C. Davis, W. M. Kahan, <i>SIAM J. Numer. Anal.</i> <b>7</b> (1970) 1&ndash;46, doi:10.1137/0707001",
+  "status": "B"
+ },
+ "B75": {
+  "paper": "",
+  "plate": "L2",
+  "method": "exact sums",
+  "third": "internal: \"tripartite sheet\"",
+  "status": "E"
+ },
+ "B76": {
+  "paper": "",
+  "plate": "L3/L4",
+  "method": "Newton search with Hessian check",
+  "third": "a 2026 counterexample to the Maxwell bound",
+  "status": "E"
+ },
+ "B77": {
+  "paper": "",
+  "plate": "L4/L6",
+  "method": "explicit configurations",
+  "third": "\"kissing records\" (unnamed table)",
+  "status": "E"
+ },
+ "B83": {
+  "paper": "",
+  "plate": "L0/L2",
+  "method": "time-sliced propagation",
+  "third": "",
+  "status": "A"
+ },
+ "B84": {
+  "paper": "",
+  "plate": "L2",
+  "method": "slope fits",
+  "third": "internal: \"tripartite sheet\"",
+  "status": "E"
+ },
+ "B89": {
+  "paper": "",
+  "plate": "L5/L7",
+  "method": "scattering calculation",
+  "third": "C. Mahaux, H. A. Weidenm&uuml;ller, <i>Shell-Model Approach to Nuclear Reactions</i>, North-Holland (1969) &mdash; book, no DOI",
+  "status": "B"
+ },
+ "B91": {
+  "paper": "",
+  "plate": "L1",
+  "method": "threshold roots, eigenvalue check",
+  "third": "",
+  "status": "D",
+  "tag": "B91"
+ },
+ "B93": {
+  "paper": "",
+  "plate": "L4/L5",
+  "method": "argument principle, ray sweep",
+  "third": "M. F. Atiyah, V. K. Patodi, I. M. Singer, <i>Math. Proc. Cambridge Philos. Soc.</i> <b>77</b> (1975) 43&ndash;69 (I), <b>78</b> (1975) 405&ndash;432 (II), <b>79</b> (1976) 71&ndash;99 (III) &mdash; no DOI checked<br>S. Agmon, <i>Lectures on Exponential Decay of Solutions of Second-Order Elliptic Equations</i>, Princeton Univ. Press (1982), doi:10.1515/9781400853076",
+  "status": "B"
+ }
+}

@@ -144,13 +144,16 @@ def card(cid, a, b, grade, hero, eq, mathc, cap, say, carry, check, arrive, clos
 </div></article>
 '''
 
-# known card data needed for chips and routes
-recs = __import__('json').load(open('.scratch/fit/atlas_bridges.json'))
-heroes = {r['id']: r['hero'] for r in recs}
-route = {}
-for r in recs:
-    m = re.match(r'\s*(L\d)\s*→\s*(L\d)', r['route'] or '')
-    if m: route[r['id']] = (m.group(1), m.group(2))
+# heroes and routes for the existing cards, parsed from SRC so this script needs nothing but SRC
+heroes, route = {}, {}
+for _m in re.finditer(r'<article class="card" id="(B\d+)">(.*?)</article>', s, re.S):
+    _cid, _body = _m.group(1), _m.group(2)
+    _h = re.search(r'<p class="bhero">(.*?)</p>', _body, re.S)
+    heroes[_cid] = html.unescape(re.sub(r'<[^>]+>', '', _h.group(1))).strip() if _h else ''
+    _r = re.search(r'<span class="broute">(.*?)</span>', _body)
+    if _r:
+        _rt = re.match(r'\s*(L\d)\s*→\s*(L\d)', _r.group(1))
+        if _rt: route[_cid] = (_rt.group(1), _rt.group(2))
 
 NEW = [
  dict(cid='B208', a='L4', b='L5',
@@ -171,13 +174,13 @@ NEW = [
  dict(cid='B209', a='L4', b='L4',
       hero='The bound is tight exactly when the velocity lies along the projected gradient.',
       eq='R = &lang;P&#775;,T&rang;&sup2; / (&#8214;P&#775;&#8214;&sup2;&#8214;T&#8214;&sup2;) = cos&sup2; &ang;(P&#775;,T)',
-      mathc='two-level, transverse H: R = s<sub>y</sub>&sup2;/((1&minus;s<sub>z</sub>&sup2;)(s<sub>y</sub>&sup2;+s<sub>z</sub>&sup2;)) &middot; saturated &hArr; &nu; = &frac12; or &lang;&sigma;<sub>x</sub>&rang; = 0',
+      mathc='two-level, transverse H, g &gt; 0: R = s<sub>y</sub>&sup2;/((1&minus;s<sub>z</sub>&sup2;)(s<sub>y</sub>&sup2;+s<sub>z</sub>&sup2;)) &middot; saturated &hArr; &nu; = &frac12; or &lang;&sigma;<sub>x</sub>&rang; = 0',
       cap='the ratio is a squared cosine, so it sees the direction of the velocity',
       say='Saturation is not a property of the census, the offset or the coupling; it is the statement that the velocity is aligned with [P,[P,F]]. In two levels with a transverse Hamiltonian the alignment is forced by the data, which is why the exhibit looks canonical rather than curated. With a longitudinal component it is not forced: two states with identical four data give 44/93 and 4/31.',
       carry='A state, a Hamiltonian, and the four data: census, offset, cross weight, coupling.',
       check='R is a squared cosine, so it depends on the direction of P&#775;, which the four data do not fix.',
       arrive='Saturation &hArr; alignment, and a reading of which data determine the ratio.',
-      closed='The data fix the ratio only for two levels with H transverse to the measurement axis; a free Hamiltonian or a longitudinal component breaks it (B210).',
+      closed='On the fixed-v TWO-LEVEL locus with H Hermitian the data determine the ratio iff v_z = 0 (transverse) or v_x = v_y = 0 (purely longitudinal); every oblique v has a same-data fibre with a different ratio (B210). Beyond two levels it fails even for transverse Hermitian H — at n = 3 two states with nu = 0.50007 and 0.50002 and the same g give R = 1 against 0 — because there are more state parameters than data. A free Hamiltonian breaks it outright. All statements need g &gt; 0, 0 &lt; nu &lt; 1 and H Hermitian.',
       why='&lang;P&#775;,T&rang;&sup2; &le; &#8214;P&#775;&#8214;&sup2;&#8214;T&#8214;&sup2; is Cauchy&ndash;Schwarz with equality iff P&#775; &prop; T. The data fix C and &#8214;P&#775;&#8214;&sup2; = 2g, never the direction. For a general fixed two-level H = v&middot;&sigma;, R = (v<sub>x</sub>s<sub>y</sub> &minus; v<sub>y</sub>s<sub>x</sub>)&sup2;/(g(1&minus;s<sub>z</sub>&sup2;)) with g = |v|&sup2; &minus; (v&middot;s)&sup2;.',
       witness='At fixed data, H(&phi;) = h|&psi;&rang;&lang;&psi;<sub>&perp;</sub>| + h.c. with |h| = &omega; gives R = sin&sup2;&phi; to 2.2e-16 over a full phase circle, the four data constant to 1.1e-16. H = &sigma;<sub>x</sub>+&sigma;<sub>z</sub> with s<sub>1</sub> = (&minus;&frac14;, &radic;11/4, &frac12;) and s<sub>2</sub> = (&minus;&frac34;, &radic;3/4, &frac12;): &nu; = &frac34;, &tau; = &minus;log 3, Tr X<sub>A</sub> = 3/16, g = 31/16 for both, and R = 44/93 against 4/31. At fixed transverse H the ratio is a function of the data (201 fibres, spread 0).',
       ref='Operator-First Atlas v5 &middot; Weight between and exit line v4, Prop 3.9 &middot; audit: results/saturation_hunt.md, results/scripts/sat_converse.py',
@@ -192,16 +195,16 @@ NEW = [
       carry='An idempotent P (P&sup2; = P, P &ne; P*), a region E, C = E&dagger;PE, and a velocity.',
       check='The diagonal blocks of H still cancel, so only S is at risk; Q = I &minus; P.',
       arrive='An exact violation, the sharp constant, and why it cannot be read off the census.',
-      closed='Sharp off the locus but not computable from the census; the best C-only repair is K &le; &#8214;[C(I&minus;C)]&#8315;&sup1;&#8214;<sub>F</sub>&sup2;, valid and loose. On the orthogonal locus K = 2S and the two agree; in the family P(c,b) the exact constant is K = (b&#8308;+t&sup2;)/(t&sup2;&Delta;).',
+      closed='Sharp off the locus but not computable from the census; the best C-only repair is K &le; &#8214;[C(I&minus;C)]&#8315;&sup1;&#8214;<sub>F</sub>&sup2;, valid and loose. On the orthogonal locus K = 2S and the two agree; in the family P(c,b) with b REAL the exact constant is K = (b&#8308;+t&sup2;)/(t&sup2;&Delta;). For complex b that form fails &mdash; it can exceed &#8214;F&#8214;&sup2; &mdash; and the repair is &beta; = |b|&sup2; in place of b&sup2;.',
       why='Tr(FP&#775;) = Tr(PFQ&middot;QP&#775;P) + Tr(QFP&middot;PP&#775;Q), and &lang;F*,X&rang; over X &isin; V is maximised at X = &Pi;<sub>V</sub>(F*) with squared value &#8214;&Pi;<sub>V</sub>(F*)&#8214;&sup2;. S = Tr[(C(I&minus;C))&#8315;&sup1;] equals half of &#8214;PFQ&#8214;&sup2;+&#8214;QFP&#8214;&sup2; only when C is Hermitian and P orthogonal, because &#8214;PFQ&#8214;&sup2; = Tr[W(I&minus;C)WC] uses the adjoint structure.',
-      witness='P(c,b) = [[c,b],[c(1&minus;c)/b,1&minus;c]] is idempotent, and at c = 1/5, b = 10 it is the corpus&rsquo;s A1 witness: τ̇&sup2; = 39.0625 against 4gS = 25.045, machine-checked as Fit.MThm8_fails_without_orthogonality. It is extremal: K = 122070625/6261266 = 19.4961570072, so 2gK = 39.0625001797 against 39.0625000000 &mdash; slack 1.8e-7 &mdash; and 4gS understates the sharp bound by exactly K/(2S) = 1.5597. The same C = 1/5 with b = 10, 1, 0.4 gives K = 19.4962, 16.6152, 12.5.',
+      witness='P(c,b) = [[c,b],[c(1&minus;c)/b,1&minus;c]] is idempotent, and at c = 1/5, b = 10 it is the corpus&rsquo;s A1 witness: τ̇&sup2; = 39.0625 against 4gS = 25.045, machine-checked as Fit.MThm8_fails_without_orthogonality. It is **near-extremal**: K = 122070625/6261266 = 19.4961570072, so 2gK = 39.0625001797 against 39.0625000000 &mdash; slack 9/50090128 = 1.797e-7, utilisation 1 &minus; 4.6e-9 &mdash; and 4gS understates the sharp bound by 1.5597 to eight digits, though not exactly by K/(2S) (K/(2S) = 1.5596925606 against taudot&sup2;/(4gS) = 1.5596925534). The same C = 1/5 with b = 10, 1, 0.4 gives K = 19.4962, 16.6152, 12.5.',
       ref='Operator-First Atlas v5 &middot; MTOD eq. (4) / WPMK Thm 8 &middot; FAILURES A1 &middot; audit: results/nonnormal_speed_limit.md, results/scripts/nonnormal_bound.py, nn_sharp.py',
       links=[('B23','contrasts'),('B208','contrasts'),('B91','pairs with')],
       fig=fig_break(), ext='B23&rsquo;s statement for the geometric tensor, carried to the offset, with the sharp constant and the extremal witness.'),
  dict(cid='B211', a='L3', b='L4',
       hero='Off the orthogonal locus the census has no quarter bound, and an eigenvalue is not a level.',
       eq='&lambda; = &nu;(1&minus;&nu;): every &lambda; &isin; &#8450; is attained',
-      mathc='C(A) = [[A,I],[A&minus;A&sup2;,I&minus;A]] &middot; &Gamma;<sub>b</sub> = &radic;(1&minus;4&lambda;) &isin; [0,&infin;), not [0,1]',
+      mathc='C(A) = [[A,I],[A&minus;A&sup2;,I&minus;A]] &middot; &Gamma;<sub>b</sub> = |1&minus;2&nu| = &radic;|1&minus;4&lambda;| &isin; [0,&infin;), not [0,1]',
       cap='the census survives as an algebraic-multiplicity identity and nothing more',
       say='With an idempotent cut, Y<sub>A</sub> = A &minus; A&sup2; = &nu;(1&minus;&nu;) and the eigenvalues of Y<sub>A</sub> are the image of those of A, with algebraic multiplicity; no positivity is used. But the image of &#8450; under &nu; &#8614; &nu;(1&minus;&nu;) is all of &#8450;, so there is no quarter bound to inherit: the boundary coordinate &radic;(1&minus;4&lambda;) leaves the disk, and past &lambda; = &frac14; it is imaginary. Orthogonality is what restores &lambda; &isin; [0,&frac14;] and |&Gamma;<sub>b</sub>| &le; 1. What survives opening is the algebraic-multiplicity statement, which is weaker than it sounds: a defective block can carry two counted levels and one eigenvector.',
       carry='An idempotent cut C with block A, and no positivity.',
@@ -209,7 +212,7 @@ NEW = [
       arrive='Every &lambda; &isin; &#8450; attained, &Gamma;<sub>b</sub> out of the disk, and the count an algebraic-multiplicity statement.',
       closed='Sharp as stated: every &lambda; is attained by the dilation C(A) for arbitrary A, so no further restriction exists. On the orthogonal locus &lambda; &isin; [0,&frac14;] and the wall chart of B124 applies.',
       why='Schur-triangularise A: spec(A &minus; A&sup2;) = {&nu;(1&minus;&nu;)} with algebraic multiplicity. The dilation C(A) = [[A,I],[A&minus;A&sup2;,I&minus;A]] is idempotent with Y<sub>A</sub> = A&minus;A&sup2; for every A, so the achievable set is the whole image of &#8450;, namely &#8450;. And &Gamma;<sub>b</sub> = &radic;(1&minus;4&lambda;) is real only for &lambda; &le; &frac14;.',
-      witness='&nu; = 2 gives C = [[2,1],[&minus;2,&minus;1]] &mdash; the corpus&rsquo;s oblique example &mdash; with Y<sub>A</sub> = &minus;2 and &Gamma;<sub>b</sub> = 3, outside the disk. &nu; = &#8531; gives Y<sub>A</sub> = [[2/9,&#8531;],[0,2/9]]: algebraic multiplicity 2, geometric 1. &nu; = &frac12; gives a scalar block. The dilation is idempotent to 3e-14 on random A through m = 4, and spec(A&minus;A&sup2;) = {&nu;(1&minus;&nu;)} to 1e-13.',
+      witness='&nu; = 2 gives C = [[2,1],[&minus;2,&minus;1]] &mdash; the corpus&rsquo;s oblique example &mdash; with Y<sub>A</sub> = &minus;2 and &Gamma;<sub>b</sub> = 3, outside the disk. &nu; = &#8531; gives Y<sub>A</sub> = [[2/9,&#8531;],[0,2/9]]: algebraic multiplicity 2, geometric 1. &nu; = &frac12; gives a scalar block (p&prime;(1/2) = 0). The dilation is idempotent to 1.9e-14 on 200 random A through m = 4, and spec(A&minus;A&sup2;) = {&nu;(1&minus;&nu;)} to 5.0e-14. Note &Gamma;<sub>b</sub> is the modulus |1&minus;2&nu| = &radic;|1&minus;4&lambda;|; the complex root carries a branch (&nu; = (1&minus;i&radic;3)/2 gives &lambda; = 1 and root i&radic;3).',
       ref='Operator-First Atlas v5 &middot; Weight between and exit line v4, Thm 4.1 &middot; audit: results/scripts/nn_census.py, results/wall_exact.md',
       links=[('B5','pairs with'),('B76','pairs with'),('B124','contrasts')],
       fig=fig_census_range(), ext='The range statement behind Thm 4.1: the census survives opening, but only as a statement about algebraic multiplicity, and the boundary coordinate is not confined to the disk.'),
@@ -235,7 +238,10 @@ N_ALL = 207 + len(NEW)
 s = s.replace('<span>207 bridges</span>', f'<span>{N_ALL} bridges</span>')
 s = s.replace('<span>207 cards</span>', f'<span>{N_ALL} cards</span>')
 s = s.replace('color:#79C089">149 theorem', f'color:#79C089">{149+len(NEW)} theorem')
-s = s.replace('207 bridges\n', '210 bridges\n')
+s = s.replace('<div class="imp">',
+              '<p class="deck" style="font-size:15px;margin-top:16px">Every bridge here is my own work. '
+              'Where a result is already known and was reinvented, the prior source is named in the '
+              'card&rsquo;s reference; where nothing is named, the result is mine.</p>\n<div class="imp">', 1)
 
 # --- the embedded "closing plate" graph
 m = re.search(r'srcdoc="(.*?)"\s*></iframe>', s, re.S)
@@ -258,6 +264,46 @@ d['stats']['grades']['T'] = sum(1 for n in d['nodes'] if n['grade']=='T')
 inner2 = inner[:mm.start(2)] + json.dumps(d) + inner[mm.end(2):]
 s = s[:m.start(1)] + html.escape(inner2, quote=True) + s[m.end(1):]
 print('graph patched:', d['stats'])
+
+# --- the four-field reference split, for the cards that name no paper
+import json as _json
+PROV = _json.load(open('results/atlas/prov_fields.json'))
+STATUS_TXT = {'A': 'own work &mdash; no prior source named',
+              'B': 'own work, after the cited source',
+              'C': 'own work, cross-referenced to another of my papers',
+              'D': 'own work &mdash; test gate moved to the witness',
+              'E': 'own work, prior source named but not cited in full'}
+def refblock(f):
+    bits = []
+    def span(label, val):
+        return (f'<span style="color:#4E6470">{label}</span> <b style="font-weight:400">{val}</b>')
+    bits.append(span('paper', f['paper'] or '&mdash;'))
+    bits.append(span('plate', f['plate']))
+    bits.append(span('method', f['method']))
+    bits.append(span('third party', f['third'] or '&mdash;'))
+    bits.append(span('status', STATUS_TXT[f['status']]))
+    return ' <span style="color:#4E6470">&middot;</span> '.join(bits)
+
+for cid, f in PROV.items():
+    ai = s.find(f'<article class="card" id="{cid}">')
+    assert ai > 0, cid
+    aj = s.find('</article>', ai)
+    seg = s[ai:aj]
+    m = re.search(r'<div class="srcrow ref">(.*?)</div>', seg, re.S)
+    assert m, cid
+    old = m.group(1)
+    new = (f'<span title="{html.escape(re.sub(chr(60)+chr(94)+chr(62)+"+", " ", old))}">' + refblock(f) + '</span>')
+    seg2 = seg[:m.start(1)] + new + seg[m.end(1):]
+    if f.get('tag'):
+        wm = re.search(r'<span class="lab">Witness</span><div class="srcrow">(.*?)</div>', seg2, re.S)
+        if wm:
+            wit = wm.group(1).rstrip()
+            add = (f'<br><span style="color:#4E6470">Test gate</span> '
+                   f'<b style="font-weight:400">{f["tag"]}</b>&nbsp;&mdash; an internal gate identifier, kept '
+                   f'here rather than in the reference.')
+            seg2 = seg2[:wm.start(1)] + wit + add + seg2[wm.end(1):]
+    s = s[:ai] + seg2 + s[aj:]
+print('ref blocks rewritten:', len(PROV))
 
 open(DST, 'w', encoding='utf-8').write(s)
 print('written', DST, len(s), 'bytes')
