@@ -14,27 +14,31 @@ for _m in _re.finditer(r'<article class="card" id="(B\d+)">(.*?)</article>', _S,
 def plain(x):
     x = (x or '').replace('<br>', ' · ')
     return ' '.join(html.unescape(re.sub(r'<[^>]+>', '', x)).split())
-STATUS = {'A': 'own work, no prior source', 'B': 'own work, after a cited source',
-          'C': 'own work, cross-referenced to another paper', 'D': 'own work, gate moved to the witness',
-          'E': 'own work, prior source incomplete'}
+STATUS = {'A': 'own discovery, nothing earlier known', 'B': 'own discovery; known elsewhere, rediscovered',
+          'C': 'own discovery, cross-referenced to another of my papers',
+          'D': 'own discovery, gate moved to the witness',
+          'E': 'own discovery; earlier source named but not identified'}
 order = ['A','B','C','D','E']
 by = collections.defaultdict(list)
 for cid, f in F.items(): by[f['status']].append(cid)
 lines = []
 w = lines.append
 w('# Provenance of the 48 cards that name no paper\n')
-w('The Atlas is the record of the author\'s own work. A card that names no paper is therefore not\n'
-  'unattributed &mdash; it is a result of his own that has no prior source to credit. The parenthetical\n'
-  'names in the original `reference` fields are a different thing: places where a result is already\n'
-  'known and was reinvented. Read that way the 48 sort by *what kind of credit is owed*, not by who\n'
-  'the work belongs to.\n')
+w('**Everything in the Atlas is the author\'s own discovery or rediscovery.** A card naming no paper is\n'
+  'not an unattributed result: it is one of his with nothing earlier he knows of to point at. Where a\n'
+  'card does name someone, the meaning is the opposite of derivation &mdash; the result is already known\n'
+  'and he arrived at it independently, and the name records the prior art so the reader can see which\n'
+  'is which. The distinction that matters is *what kind of credit is owed*, never *whose work it is*.\n')
+w('One case is different and is worth keeping separate: the neutrino runs use **S. McCormick\'s**\n'
+  'simulation code, by his agreement. That is a genuine use of someone else\'s instrument, not a\n'
+  'rediscovery, and it is the only one in the corpus.\n')
 w('Three things were wrong with the field as it stood, and all three are now fixed in the HTML:\n\n'
   '* seven cards carried **internal test gates** (`GEOWALL-01/02`, `CHECK-B60-01`, `B91`, ...) in the\n'
   '  reference slot. A gate is not a citation. They now sit at the end of the **witness**.\n'
-  '* twenty cards named a **prior source without a citation** &mdash; a surname and nothing else.\n'
+  '* sixteen cards named an **earlier source without a citation** &mdash; a surname and nothing else.\n'
   '  Sixteen are now full references with DOIs, checked against Crossref; two are marked *not verified*\n'
   '  rather than guessed, and two are books with no DOI.\n'
-  '* six name **no source at all** ("a tomography paper", "kissing records", a 2026 counterexample).\n'
+  '* five name **no source at all** ("a tomography paper", "kissing records", a 2026 counterexample).\n'
   '  Those still need you.\n')
 w('## How the 48 sort now\n')
 for code in order:

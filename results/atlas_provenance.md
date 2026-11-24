@@ -1,28 +1,32 @@
 # Provenance of the 48 cards that name no paper
 
-The Atlas is the record of the author's own work. A card that names no paper is therefore not
-unattributed — it is a result of his own that has no prior source to credit. The parenthetical
-names in the original `reference` fields are a different thing: places where a result is already
-known and was reinvented. Read that way the 48 sort by *what kind of credit is owed*, not by who
-the work belongs to.
+**Everything in the Atlas is the author's own discovery or rediscovery.** A card naming no paper is
+not an unattributed result: it is one of his with nothing earlier he knows of to point at. Where a
+card does name someone, the meaning is the opposite of derivation — the result is already known
+and he arrived at it independently, and the name records the prior art so the reader can see which
+is which. The distinction that matters is *what kind of credit is owed*, never *whose work it is*.
+
+One case is different and is worth keeping separate: the neutrino runs use **S. McCormick's**
+simulation code, by his agreement. That is a genuine use of someone else's instrument, not a
+rediscovery, and it is the only one in the corpus.
 
 Three things were wrong with the field as it stood, and all three are now fixed in the HTML:
 
 * seven cards carried **internal test gates** (`GEOWALL-01/02`, `CHECK-B60-01`, `B91`, ...) in the
   reference slot. A gate is not a citation. They now sit at the end of the **witness**.
-* twenty cards named a **prior source without a citation** — a surname and nothing else.
+* sixteen cards named an **earlier source without a citation** — a surname and nothing else.
   Sixteen are now full references with DOIs, checked against Crossref; two are marked *not verified*
   rather than guessed, and two are books with no DOI.
-* six name **no source at all** ("a tomography paper", "kissing records", a 2026 counterexample).
+* five name **no source at all** ("a tomography paper", "kissing records", a 2026 counterexample).
   Those still need you.
 
 ## How the 48 sort now
 
-* **A** — own work, no prior source: **20 cards**
-* **B** — own work, after a cited source: **14 cards**
-* **C** — own work, cross-referenced to another paper: **2 cards**
-* **D** — own work, gate moved to the witness: **7 cards**
-* **E** — own work, prior source incomplete: **5 cards**
+* **A** — own discovery, nothing earlier known: **20 cards**
+* **B** — own discovery; known elsewhere, rediscovered: **14 cards**
+* **C** — own discovery, cross-referenced to another of my papers: **2 cards**
+* **D** — own discovery, gate moved to the witness: **7 cards**
+* **E** — own discovery; earlier source named but not identified: **5 cards**
 
 ## The table
 

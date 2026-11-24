@@ -21,7 +21,7 @@ s = open(SRC, encoding='utf-8').read()
 out = ['# The Atlas, parsed', '',
        'Generated from `results/atlas/operator_first_atlas_continuous_v5.html` by',
        '`results/atlas/parse_atlas.py`. **Do not edit by hand** — regenerate.',
-       'The 48 cards whose reference was split carry `paper · plate · method · third party · status`;',
+       'The 48 cards whose reference was split carry `paper · plate · method · prior source · status`;',
        'the rest carry the original string.', '']
 n = 0
 for m in re.finditer(r'<article class="card" id="(B\d+)">(.*?)</article>', s, re.S):

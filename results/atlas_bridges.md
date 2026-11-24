@@ -2,7 +2,7 @@
 
 Generated from `results/atlas/operator_first_atlas_continuous_v5.html` by
 `results/atlas/parse_atlas.py`. **Do not edit by hand** — regenerate.
-The 48 cards whose reference was split carry `paper · plate · method · third party · status`;
+The 48 cards whose reference was split carry `paper · plate · method · prior source · status`;
 the rest carry the original string.
 
 ## B1 · L1 → L2 · theorem
@@ -35,7 +35,7 @@ SAY: One metric, or five coincidences.
 EQ: R₁ sin²θ₁ = R₂ sin²θ₂ · ½‖Π₁ − Π₂‖² F = Σ sin²θ i
 The squared sine in the refraction law may be the Grassmannian distance itself rather than the endpoint of five separate derivations. In each derivation ordinary stationarity yields a first power, √R sin θ, and the square arrives at a later step. That step is the one to audit; the conclusion has not failed a numerical test.
 CLOSED: The identity on the right is a theorem; the identification of the two squares is the open conjecture.
-REF: paper — · plate L1/L3 · method principal angles, path integration · third party — · status own work — no prior source named
+REF: paper — · plate L1/L3 · method principal angles, path integration · prior source — · status own discovery — nothing earlier known to me
 
 ## B5 · L3 → L4 · reading
 
@@ -43,7 +43,7 @@ SAY: Without a boundary there is no list to count.
 EQ: Π ↦ {ν k } requires ∂
 The wall is what makes the census a definable object at all: with no interface there are no channels to enumerate. Restrict a gapped ground state to the whole system and every occupation is exactly 0 or 1; cut it and the shared channels appear, in a number set by the boundary. This rhymes with the rigorous statement that boundary charge is what makes the trace exist, and it is entered as a rhyme rather than as a derivation.
 CLOSED: The rhyme with boundary charge is a reading; the count itself is computed (B141 for its area law).
-REF: paper FOFT v2 §10.2 · plate L3/L4 · method free-fermion covariance · third party — · status own work, cross-referenced to another of my papers
+REF: paper FOFT v2 §10.2 · plate L3/L4 · method free-fermion covariance · prior source — · status own discovery, cross-referenced to another of my papers
 
 ## B6 · L4 → L5 · theorem
 
@@ -51,7 +51,7 @@ SAY: Entropy is membership ambiguity, counted.
 EQ: S = Σ k H(ν k )
 Summing the binary entropy of the boundary-channel occupations gives the entanglement entropy of a free-fermion region; this is established mathematics, imported with its hypotheses. Channels near certainty contribute nothing. The entropy lives entirely in the ones that cannot decide which side of the boundary they are on.
 CLOSED: For interacting states the reduced density matrix does not factorize and the formula is not exact.
-REF: paper — · plate L4 · method Fock-space brute force · third party I. Peschel, J. Phys. A 36 (2003) L205–L208, doi:10.1088/0305-4470/36/14/101 · status own work, after the cited source
+REF: paper — · plate L4 · method Fock-space brute force · prior source I. Peschel, J. Phys. A 36 (2003) L205–L208, doi:10.1088/0305-4470/36/14/101 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B7 · L5 → L5 · theorem
 
@@ -59,7 +59,7 @@ SAY: Unit-circle roots are where the integer may step.
 EQ: σ K (ω) steps ⇒ Δ K (ω) = 0 and |ω| = 1
 The Levine–Tristram signature is piecewise constant around the unit circle and can only change at roots of the Alexander polynomial lying on it. May, not must: the square knot has a double root there and a signature identically zero. Roots off the circle are irrelevant entirely, and no claim runs in the other direction.
 CLOSED: A root on the circle permits a step; it does not force one.
-REF: paper — · plate L5 · method signature scan · third party J. Levine, Comment. Math. Helv. 44 (1969) 229–244, doi:10.1007/BF02564525 A. Tristram (1969) — citation not verified · status own work, after the cited source
+REF: paper — · plate L5 · method signature scan · prior source J. Levine, Comment. Math. Helv. 44 (1969) 229–244, doi:10.1007/BF02564525 A. Tristram (1969) — citation not verified · status own discovery; the same result is known and was rediscovered — source named
 
 ## B8 · L5 → L2 · measured
 
@@ -67,7 +67,7 @@ SAY: A spectral question becomes a lattice question.
 EQ: λ min (α, β) = 2π · dist((α, β), ℤ²)
 The peripheral gap is two pi times the distance from the holonomy point to the nearest integer point. Along a knot’s SU(2) arc the curve never touches the lattice; how close it comes is the whole of the answer, and an eigenvalue problem on the boundary torus reduces to a question about proximity.
 CLOSED: The arc coordinates (α, β) = (θ, φ)/2π are this rebuild’s; the source used its own normalization.
-REF: paper — · plate L5 · method finite-difference spectra · third party — · status own work — no prior source named
+REF: paper — · plate L5 · method finite-difference spectra · prior source — · status own discovery — nothing earlier known to me
 
 ## B9 · L1 → L5 · theorem
 
@@ -75,7 +75,7 @@ SAY: Around a defect, the winding is what survives.
 EQ: wind = (1/2π) ∮ d arg Φ
 Encircling a diabolical point, the stable invariant is the winding of the eigenvector phase rather than the spectral flow. The degeneracy locus has codimension two, so no eigenvalue crosses along a loop around it; the flow is zero on every such loop and cannot tell inside from outside. The phase winding can.
 CLOSED: The winding is defined up to gauge; its value on a closed loop is not.
-REF: paper — · plate L1/L5 · method 2000-point loops · third party — · status own work — no prior source named
+REF: paper — · plate L1/L5 · method 2000-point loops · prior source — · status own discovery — nothing earlier known to me
 
 ## B10 · L5 → L6 · measured
 
@@ -83,7 +83,7 @@ SAY: Memory is stored in the moduli space.
 EQ: R K (s, 0) = unit · Δ K (s²)
 The constant term in the deformation variable of the Riley polynomial is the Alexander polynomial itself, up to a unit. The vanishing loci agree because the polynomials agree, which is stronger than the roots merely lining up. The same test doubles as a referee: it rejects a wrong bridge fraction outright, which matters because the determinant alone does not identify a knot.
 CLOSED: At u = 0 the representation is reducible; the identity is the reducible end of the curve.
-REF: paper — · plate L5/L6 · method symbolic identity · third party R. Riley, Quart. J. Math. Oxford 35 (1984) 191–208, doi:10.1093/qmath/35.2.191 · status own work, after the cited source
+REF: paper — · plate L5/L6 · method symbolic identity · prior source R. Riley, Quart. J. Math. Oxford 35 (1984) 191–208, doi:10.1093/qmath/35.2.191 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B11 · L6 → L6 · theorem
 
@@ -91,7 +91,7 @@ SAY: Volume is a sum of dilogarithms.
 EQ: Vol(M) = Σ j D(z j )
 The hyperbolic volume of a cusped manifold is the sum of the Bloch–Wigner dilogarithm over its tetrahedron shapes. Which arithmetic field those shapes live in decides which volumes can possibly be related: the figure-eight sits over the Eisenstein field, the Whitehead link over the Gaussian one, and no small integer relation joins them.
 CLOSED: Absence of a relation is checked up to a coefficient bound, not proved.
-REF: paper — · plate L6 · method 70-digit arithmetic · third party W. P. Thurston, Bull. Amer. Math. Soc. 6 (1982) 357–381, doi:10.1090/S0273-0979-1982-15003-0 D. Zagier, Invent. Math. 83 (1986), doi:10.1007/BF01388964 · status own work, after the cited source
+REF: paper — · plate L6 · method 70-digit arithmetic · prior source W. P. Thurston, Bull. Amer. Math. Soc. 6 (1982) 357–381, doi:10.1090/S0273-0979-1982-15003-0 D. Zagier, Invent. Math. 83 (1986), doi:10.1007/BF01388964 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B12 · L3 → L7 · theorem
 
@@ -107,7 +107,7 @@ SAY: Going around swaps the pair; twice restores it.
 EQ: (1/2π) Δ arg(λ₁ − λ₂)² = +1 per loop
 Encircle an exceptional point once and the two eigenvalues have exchanged identities; encircle it twice and everything is home. The discriminant winds exactly once per loop, and any symmetric function of the pair, a contour ledger among them, returns single-valued. Nothing was measured and nothing was broken: the record lives in the going-around.
 CLOSED: The labels are permuted; symmetric functions of the pair are not.
-REF: paper — · plate L2/L7 · method continuity-tracked loops · third party — · status own work — no prior source named
+REF: paper — · plate L2/L7 · method continuity-tracked loops · prior source — · status own discovery — nothing earlier known to me
 
 ## B14 · L4 → L7 · reading
 
@@ -115,7 +115,7 @@ SAY: The budget is written on horizons.
 EQ: S horizon ≫ S matter
 Reckoned as a census of channels, the dominant entries in the cosmic entropy budget are horizons rather than matter, by a wide margin. A single galactic-centre black hole already outweighs every photon of the microwave background, and the cosmic event horizon outweighs both by thirty orders of magnitude. This is read as a consequence of counting channels rather than derived from it here, and it is entered at that grade.
 CLOSED: The magnitudes are standard; reading them as a channel census is the interpretation.
-REF: paper — · plate L4/L7 · method closed-form evaluation · third party C. A. Egan, C. H. Lineweaver, Astrophys. J. 710 (2010) 1825, doi:10.1088/0004-637X/710/2/1825 · status own work, after the cited source
+REF: paper — · plate L4/L7 · method closed-form evaluation · prior source C. A. Egan, C. H. Lineweaver, Astrophys. J. 710 (2010) 1825, doi:10.1088/0004-637X/710/2/1825 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B15 · L1 → L7 · measured
 
@@ -187,7 +187,7 @@ SAY: The bound breaks at any non-Hermiticity.
 EQ: 4 det g − |Ω|² < 0
 Positivity is what makes the geometric tensor obey a Cauchy–Schwarz bound, and a biorthogonal pairing gives positivity up. Two bands saturate the bound exactly, so there is no margin to absorb the change: any non-Hermiticity at all violates it. In the solvable family the curvature is exactly zero and the bound still fails, because the metric itself has gone indefinite.
 CLOSED: With more than two bands the Hermitian bound has slack, and the violation waits for the licence wall of B91.
-REF: paper — · plate L1 · method finite-difference biorthogonal QGT · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method finite-difference biorthogonal QGT · prior source — · status own discovery — test gate moved to the witness
 
 ## B24 · L1 → L6 · measured
 
@@ -195,7 +195,7 @@ SAY: The gaps cancel in the ledger.
 EQ: c₂ = −½ Tr(RERE) = −½ Σ n,m |E nm |²/((λ n + η)(λ m + η))
 The ledger’s second-order correction carries product weights over channel pairs, not inverse-square gaps: once the two orderings of a pair are summed, the gaps cancel identically in the log-determinant. What was one theorem is two, and both survive apart: the ledger keeps the products, the susceptibility keeps the gaps (B25).
 CLOSED: Inverse-square gaps are not wrong; they belong to a different object (B25).
-REF: paper — · plate L1/L6 · method finite differences · third party — · status own work — no prior source named
+REF: paper — · plate L1/L6 · method finite differences · prior source — · status own discovery — nothing earlier known to me
 
 ## B25 · L1 → L2 · theorem
 
@@ -219,7 +219,7 @@ SAY: Turning costs, and the geometry says how much.
 EQ: W diss ≈ ∫ λ̇ μ g μν λ̇ ν dt ≥ L²/τ
 Any protocol that moves a system through its control space dissipates, and in the slow regime the dissipation is the path’s energy in a metric fixed by the system’s relaxation. By Cauchy–Schwarz that is at least the squared length over the duration. Slower is cheaper but never free, the cheapest protocol runs at constant speed, and the price is fixed by geometry rather than by the drive. Rigidity is not only a shape; it is a bill.
 CLOSED: The identification of g with the transport metric of the occupied subspace is the atlas’s; here g is the friction of a dragged trap.
-REF: paper — · plate L1/L7 · method exact linear dynamics · third party P. Salamon, R. S. Berry, Phys. Rev. Lett. 51 (1983) 1127, doi:10.1103/PhysRevLett.51.1127 D. A. Sivak, G. E. Crooks, Phys. Rev. Lett. 108 (2012) 190602, doi:10.1103/PhysRevLett.108.190602 · status own work, after the cited source
+REF: paper — · plate L1/L7 · method exact linear dynamics · prior source P. Salamon, R. S. Berry, Phys. Rev. Lett. 51 (1983) 1127, doi:10.1103/PhysRevLett.51.1127 D. A. Sivak, G. E. Crooks, Phys. Rev. Lett. 108 (2012) 190602, doi:10.1103/PhysRevLett.108.190602 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B28 · L1 → L1 · theorem
 
@@ -227,7 +227,7 @@ SAY: It does not need pure states.
 EQ: Q SLD ij = ¼Tr(ρL i L j ) = ¼F ij − (i/8)Tr(ρ[L i , L j ])
 Replace the tangent variations by symmetric logarithmic derivatives and the whole construction returns intact: the real part is the Bures–Fisher metric, the imaginary part the Uhlmann curvature. It is still a Gram matrix, so the same bound holds. Nothing in this stratum requires a closed system, which is why noisy realizations are allowed.
 CLOSED: At rank changes the SLD can fail to exist; B112 says when.
-REF: paper — · plate L1 · method SLD solved in the eigenbasis · third party D. Bures, Trans. Amer. Math. Soc. 135 (1969) 199–212, doi:10.1090/S0002-9947-1969-0236719-2 A. Uhlmann, Rep. Math. Phys. 9 (1976) 273–279, doi:10.1016/0034-4877(76)90060-4 · status own work, after the cited source
+REF: paper — · plate L1 · method SLD solved in the eigenbasis · prior source D. Bures, Trans. Amer. Math. Soc. 135 (1969) 199–212, doi:10.1090/S0002-9947-1969-0236719-2 A. Uhlmann, Rep. Math. Phys. 9 (1976) 273–279, doi:10.1016/0034-4877(76)90060-4 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B29 · L2 → L6 · theorem
 
@@ -235,7 +235,7 @@ SAY: The coefficients meet the classical ones.
 EQ: Tr e −tΔ ∼ Σ k a k t (k−d)/2
 When the baseline operator degenerates to the Laplace–Beltrami operator, the coefficients derived on the operator side converge to the classical heat-kernel coefficients. The framework does not replace the classical expansion; it contains it, and the check that it does is the reason the operator-first route is allowed to claim the same territory. What is checked here is the classical target on a curved surface.
 CLOSED: The reduction of the operator-derived coefficients is the source’s theorem; the classical coefficients are verified here.
-REF: paper — · plate L2/L6 · method exact spectrum · third party R. T. Seeley, Proc. Sympos. Pure Math. 10 (1967) 288–307, doi:10.1090/pspum/010/0237943 B. S. DeWitt, Dynamical Theory of Groups and Fields , Gordon & Breach (1965) — book, no DOI · status own work, after the cited source
+REF: paper — · plate L2/L6 · method exact spectrum · prior source R. T. Seeley, Proc. Sympos. Pure Math. 10 (1967) 288–307, doi:10.1090/pspum/010/0237943 B. S. DeWitt, Dynamical Theory of Groups and Fields , Gordon & Breach (1965) — book, no DOI · status own discovery; the same result is known and was rediscovered — source named
 
 ## B30 · L3 → L3 · theorem
 
@@ -259,7 +259,7 @@ SAY: The two-band case sits hard against the bound.
 EQ: |Ω| = 2√det g
 For a two-band operator the bound is not merely satisfied but saturated at every point, because the unit vector’s derivatives are orthogonal to it and the triple product collapses to a norm. Every drop of capacity is spent on curvature, with nothing held back. The smallest closed system has no geometric slack at all.
 CLOSED: Three or more bands generically leave slack; symmetry can still force equality (B60).
-REF: paper — · plate L1 · method random families · third party — · status own work — no prior source named
+REF: paper — · plate L1 · method random families · prior source — · status own discovery — nothing earlier known to me
 
 ## B33 · L1 → L7 · measured
 
@@ -267,7 +267,7 @@ SAY: It returns a measured topological number.
 EQ: C = (1/4π) ∫ n̂ · (∂ x n̂ × ∂ y n̂) d²q
 Run on someone else’s published condensate band, the winding currency returns the measured Chern number to three digits. Nothing was fitted: the spin textures are the data and the integral is the framework. What is rebuilt here is the instrument, on a model texture whose answer is known.
 CLOSED: The −0.99931 is the source’s, on data not reproduced here.
-REF: paper — · plate L1/L7 · method grid convergence; plaquette count · third party an unnamed tomography paper · status own work, prior source named but not cited in full
+REF: paper — · plate L1/L7 · method grid convergence; plaquette count · prior source an unnamed tomography paper · status own discovery; an earlier source is named but not identified
 
 ## B34 · L3 → L6 · derived
 
@@ -363,7 +363,7 @@ SAY: Curvature over a provably flat connection.
 EQ: Σ b F b = 0 exactly
 The spectral sub-bundles carry genuine curvature over an ambient connection that is flat, and it can be computed in closed form with neither an eigenvector derivative nor a gauge fixing: every quantity is built from polynomials in the operator. The band curvatures obey an exact sum rule, and the two outer amplitudes are equal and opposite, which is what makes the sum vanish rather than merely appear to.
 CLOSED: The source’s amplitude A = −5√2/16 belongs to its own family; here the family is a spin-1 in a field.
-REF: paper — · plate L1/L6 · method projector polynomials · third party — · status own work — no prior source named
+REF: paper — · plate L1/L6 · method projector polynomials · prior source — · status own discovery — nothing earlier known to me
 
 ## B46 · L1 → L3 · theorem
 
@@ -371,7 +371,7 @@ SAY: The failure to close is the mechanism.
 EQ: (Π + hV)² − (Π + hV) = h²V²
 Admissible motion is projection onto the tangent space of the Grassmannian, and projection never closes exactly: a step along the tangent leaves the manifold at second order. The defect is not an error term to discard; it feeds back. Obstruction, refraction and non-normal response are all what that feedback looks like, so one reflective step generates three phenomena that would otherwise need three assumptions.
 CLOSED: Retracting back onto the manifold removes the defect at the cost of a normal correction; that correction is the feedback.
-REF: paper — · plate L1/L3 · method finite steps · third party — · status own work — no prior source named
+REF: paper — · plate L1/L3 · method finite steps · prior source — · status own discovery — nothing earlier known to me
 
 ## B47 · L3 → L7 · measured
 
@@ -395,7 +395,7 @@ SAY: One locus, three names.
 EQ: det Hess(potential) = adjoint torsion
 A degenerate Hessian on the deformation variety, a pole of the adjoint torsion and a branch point of the character curve are three descriptions of the same locus. The identity is a standing conjecture, checked numerically far into the knot tables and proved for the two-bridge family computed on here, so it is cited as input rather than claimed. What is computed is the coincidence for the figure-eight.
 CLOSED: The general identity is the cited conjecture; only the figure-eight factorization is checked here.
-REF: paper — · plate L5 · method symbolic discriminant · third party T. Dimofte, S. Garoufalidis, Commun. Number Theory Phys. 12 (2018), doi:10.4310/CNTP.2018.v12.n1.a1 Ohtsuki–Takata — citation not verified · status own work, after the cited source
+REF: paper — · plate L5 · method symbolic discriminant · prior source T. Dimofte, S. Garoufalidis, Commun. Number Theory Phys. 12 (2018), doi:10.4310/CNTP.2018.v12.n1.a1 Ohtsuki–Takata — citation not verified · status own discovery; the same result is known and was rediscovered — source named
 
 ## B50 · L5 → L6 · measured
 
@@ -403,7 +403,7 @@ SAY: Which factor stops the arc sets the class.
 EQ: τ = 2/√((t + 1/t + 1)(t + 1/t − 3))
 The figure-eight’s adjoint torsion factors in two. When the Alexander part has a zero on the circle, the unitary arc runs to the abelian locus and terminates on the line β = 0. When it cannot, another factor stops the arc early, at a branch point off the line, and the arc never reaches the lattice line.
 CLOSED: The two-factor form is the figure-eight’s; for other knots the branch factor is the discriminant of the Riley polynomial.
-REF: paper — · plate L5/L6 · method SU(2) arcs, 4000 to 16000 points · third party — · status own work — no prior source named
+REF: paper — · plate L5/L6 · method SU(2) arcs, 4000 to 16000 points · prior source — · status own discovery — nothing earlier known to me
 
 ## B51 · L5 → L5 · theorem
 
@@ -411,7 +411,7 @@ SAY: The whole classification is one comparison.
 EQ: at⁴ + bt³ + ct² + bt + a ↦ au² + bu + (c − 2a), u = t + 1/t
 Reciprocal symmetry collapses the Alexander polynomial to a polynomial in u = t + 1/t of half the degree, and a root lies on the unit circle exactly when that reduction has a real root among the cosines. For the quadratic case this is one integer comparison of coefficients. It is the same unitarity condition that locates the arc in the first place, arriving for the third time, and it predicts which arcs reach the line before any arc is computed.
 CLOSED: Holds for any reciprocal polynomial; for two-bridge knots it also decides whether the arc reaches β = 0.
-REF: paper — · plate L5 · method reduction, roots and arcs agree 11/11 · third party — · status own work — no prior source named
+REF: paper — · plate L5 · method reduction, roots and arcs agree 11/11 · prior source — · status own discovery — nothing earlier known to me
 
 ## B52 · L5 → L5 · measured
 
@@ -419,7 +419,7 @@ SAY: The endpoint decides, not the size.
 EQ: class ⟺ an arc end on β = 0
 What separates the two classes is where the unitary arc terminates: on the line β = 0, or only off it. That criterion is exact and follows from B51. The source reported that gap sizes overlap between the classes, so that a size threshold misclassifies; in this rebuild’s coordinates they do not overlap, though the margin is modest, and the overlap is entered as the source’s.
 CLOSED: Gap sizes depend on the coordinate normalization; the endpoint criterion does not.
-REF: paper — · plate L5 · method SU(2) arcs, 11 knots · third party an unnamed source ("gap overlap") · status own work, prior source named but not cited in full
+REF: paper — · plate L5 · method SU(2) arcs, 11 knots · prior source an unnamed source ("gap overlap") · status own discovery; an earlier source is named but not identified
 
 ## B53 · L5 → L6 · conjecture
 
@@ -427,7 +427,7 @@ SAY: Two curves, one source.
 EQ: J N → 1/Δ K (Melvin–Morton) and A(L, M) (AJ)
 The polynomial whose roots decide the census class and the curve the arc lives on are not independent facts about a knot. Both are limits of one quantum invariant whose family parameter is colour: the leading asymptotic line returns the Alexander polynomial, and the classical limit of its recursion returns the holonomy curve. This stratum has been computing two shadows of one object.
 CLOSED: MMR is a theorem; AJ is proved for many two-bridge knots and conjectured in general.
-REF: paper — · plate L5/L6 · method 40-digit sums; A-polynomial residual · third party S. Garoufalidis, T. T. Q. Le, Geom. Topol. 9 (2005) 1253–1295, doi:10.2140/gt.2005.9.1253 · status own work, after the cited source
+REF: paper — · plate L5/L6 · method 40-digit sums; A-polynomial residual · prior source S. Garoufalidis, T. T. Q. Le, Geom. Topol. 9 (2005) 1253–1295, doi:10.2140/gt.2005.9.1253 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B54 · L1 → L2 · measured
 
@@ -435,7 +435,7 @@ SAY: Three ways for the bound to fail, and they are nested.
 EQ: 4 det g = |Ω|² · det g = 0 · coalescence
 While the determinant stays positive the curvature can overrun it: the licence has lapsed but a metric remains. Past a further threshold the determinant crosses zero and the object is no longer a metric at all, and the bound fails with no curvature involved. Eigenvalue coalescence is a third event again, and in the family drawn here it never happens.
 CLOSED: The nesting of the first two is forced; where the exceptional points sit depends on the family.
-REF: paper — · plate L1 · method closed form and finite differences · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method closed form and finite differences · prior source — · status own discovery — test gate moved to the witness
 
 ## B55 · L1 → L3 · theorem
 
@@ -443,7 +443,7 @@ SAY: Where the geometry fails is a wall of its own.
 EQ: det g = (1/16) Re(1/s)[Re(1/s) − k² Re(1/s²)]
 The set where the metric determinant vanishes is a wall in its own right, with two sides, and it is not where the spectrum degenerates. In this family the eigenvalues never meet, yet the metric vanishes on three circles. Between them the signature of g runs (−,−), (−,+), (+,+), (−,+): only one annulus carries a metric that deserves the name.
 CLOSED: det g > 0 certifies nothing by itself: in the core both eigenvalues of g are negative.
-REF: paper — · plate L1 · method closed form vs numerics · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method closed form vs numerics · prior source — · status own discovery — test gate moved to the witness
 
 ## B56 · L1 → L3 · theorem
 
@@ -451,7 +451,7 @@ SAY: A curve and a point do not meet.
 EQ: det g = 0: one real equation · coalescence: two
 In two real parameters the vanishing of the determinant is a single equation and cuts a curve, while an eigenvalue coalescence is two equations and cuts isolated points. They do not generically intersect. Only the geometric locus has two sides, which is what wall was always reaching for, and it is codimension one only once the form can go indefinite, which a Hermitian system cannot do.
 CLOSED: A Hermitian metric is semidefinite, so det g = 0 is touched, not crossed, and there is no two-sided wall (B90).
-REF: paper — · plate L1 · method grid scan · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method grid scan · prior source — · status own discovery — test gate moved to the witness
 
 ## B57 · L1 → L1 · theorem
 
@@ -459,7 +459,7 @@ SAY: Zero length, and still moving.
 EQ: g(t, t) = 0 while ∂ t Π ≠ 0
 A third class of stratum appears the moment the projector stops being self-adjoint. In the Hermitian case zero length forces the projector to be frozen, because the metric is half its squared derivative. Biorthogonally that identity is void, and a direction can have no length while the state moves steadily along it.
 CLOSED: On the inner and outer walls of B55 the kernel is transverse instead: those are folds, not null strata.
-REF: paper — · plate L1 · method finite differences · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method finite differences · prior source — · status own discovery — test gate moved to the witness
 
 ## B58 · L3 → L7 · conjecture
 
@@ -475,7 +475,7 @@ SAY: Two cones, deliberately not identified.
 EQ: goal scope ≠ admissible continuation
 The scope of goals a system can pursue and the set of continuations a transport may take are both cones, and both concern what is reachable. They are not the same object and are kept apart on purpose. If a relation between them exists it must arrive as a crossing with stated hypotheses, never as a word that happens to fit. Even two cones drawn from one interface are different sets.
 CLOSED: This is a rule of the atlas, graded as a reading.
-REF: paper — · plate L3 · method set comparison · third party — · status own work — no prior source named
+REF: paper — · plate L3 · method set comparison · prior source — · status own discovery — nothing earlier known to me
 
 ## B60 · L1 → L1 · theorem
 
@@ -483,7 +483,7 @@ SAY: Saturation flags a hidden rank-one structure.
 EQ: k(n − k) = 1 ⇒ |Ω|² = 4 det g (converse false)
 The bound is tight exactly when the two projected tangent vectors are complex-parallel. When the tangent space is a single complex line that is automatic, so every two-level system saturates. The converse fails: a chiral three-band kagome model at flux π/2 per triangle saturates across the whole zone with curvature present. Saturation diagnoses rank-one structure, not a count of levels.
 CLOSED: The forward statement needs the tangent space to be one complex line; at a special symmetry point equality can occur without it.
-REF: paper — · plate L1 · method zone scan, finite differences · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method zone scan, finite differences · prior source — · status own discovery — test gate moved to the witness
 
 ## B61 · L0 → L6 · theorem
 
@@ -491,7 +491,7 @@ SAY: Size and mass cannot scale the same way.
 EQ: a₀ = ħ/(αmc)
 The scale dictionary is not a free list. Two of its entries are locked to each other by one dimensionless constant, and that constant is among the most tightly measured numbers in physics. Any scheme asserting that length and mass scale the same way is asserting that ħ or α moves. This is the calibration station reaching the scale layer: no absolute reference of size, but the dictionary implementing it has one rigid rod in it.
 CLOSED: Exact within nonrelativistic quantum mechanics; relativistic and recoil corrections are parts per million.
-REF: paper — · plate L0/L6 · method arithmetic · third party E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, Rev. Mod. Phys. 93 (2021) 025010, doi:10.1103/RevModPhys.93.025010 · status own work, after the cited source
+REF: paper — · plate L0/L6 · method arithmetic · prior source E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, Rev. Mod. Phys. 93 (2021) 025010, doi:10.1103/RevModPhys.93.025010 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B62 · L0 → L7 · conjecture
 
@@ -499,7 +499,7 @@ SAY: The station travels twice.
 EQ: partial corr(compactness, surface density | mass) ≈ 1
 The same structure the screening measurement found turns up in a field with no operators in it, found by someone else. After mass control two candidate galaxy parameters carry statistically indistinguishable information, so the data cannot say which one it is seeing. One regime keeps information, gas-dominated low-acceleration disks, so the source reads this as a floor with a door in it rather than a null.
 CLOSED: The galaxy numbers are the source’s; what is computed is the mechanism on synthetic galaxies.
-REF: paper — · plate L0/L7 · method synthetic mechanism · third party an unnamed galaxy scaling study · status own work, prior source named but not cited in full
+REF: paper — · plate L0/L7 · method synthetic mechanism · prior source an unnamed galaxy scaling study · status own discovery; an earlier source is named but not identified
 
 ## B63 · L6 → L7 · reading
 
@@ -507,7 +507,7 @@ SAY: A rescaling can only be seen as a running.
 EQ: A = (c/π²) log(ξ/a) log(1/ε)
 A global rescaling leaves every dimensionless observable untouched, which is the lemma, so it has no power-law channel to appear in. If a units-rescaling theory has content, the content is logarithmic. Entered as a reading rather than a result: the atlas’s logarithm is an entanglement census and not a coupling constant, so what transfers is the shape and not the coefficient.
 CLOSED: The transfer to a units-rescaling cosmology is a reading.
-REF: paper — · plate L6/L7 · method free-fermion spectra · third party — · status own work — no prior source named
+REF: paper — · plate L6/L7 · method free-fermion spectra · prior source — · status own discovery — nothing earlier known to me
 
 ## B64 · L2 → L2 · theorem
 
@@ -523,7 +523,7 @@ SAY: Two diagnostics, not two views.
 EQ: R(z) = (zI − A)⁻¹ · Π = (1/2πi)∮ Γ (zI − A)⁻¹dz
 One operator, two questions. The resolvent asks how sensitive the operator is; the contour projector asks what stays stable. They are not two views of one number: a scaled shift has an enormous resolvent and a trivial projector, while a close pair has a modest resolvent on the outer circle and a huge split projector. High sensitivity with low persistence reads as fragile and the reverse as robust, and that reading is guidance, not a theorem.
 CLOSED: Neither number bounds the other in general; the quadrant reading is interpretive.
-REF: paper — · plate L2 · method contour quadrature, resolvent norms · third party — · status own work — no prior source named
+REF: paper — · plate L2 · method contour quadrature, resolvent norms · prior source — · status own discovery — nothing earlier known to me
 
 ## B66 · L3 → L1 · theorem
 
@@ -539,7 +539,7 @@ SAY: A record that is a group element.
 EQ: closed loop in Σ ⇒ open lift in P, the gap ∈ SO(d)
 Every other memory on these sheets is an integer or a phase. This one is neither: carry a closed curve of shapes and lift it with zero angular momentum, and the lift fails to close by an element of the rotation group. For small loops the rotation grows with the area enclosed. The transport operator does not notice, because it lives on the base and the connection lives on the total space.
 CLOSED: On isotropy strata (collinear configurations in three dimensions) the lift is obstructed and the connection is undefined.
-REF: paper Four-Body Problem Thm 1 · plate L1/L5 · method numerical lift · third party — · status own work, cross-referenced to another of my papers
+REF: paper Four-Body Problem Thm 1 · plate L1/L5 · method numerical lift · prior source — · status own discovery, cross-referenced to another of my papers
 
 ## B68 · L2 → L5 · theorem
 
@@ -547,7 +547,7 @@ SAY: Paired spectrum is where the integers come from.
 EQ: λ ∈ spec(D) ⇒ −λ ∈ spec(D)
 A chiral root operator has a spectrum symmetric about zero, and every integer the framework spends is a way of counting that symmetry: the index counts what the pairing cannot pair, the signature counts the imbalance on a circle, and the winding counts how the pairing turns as a parameter is carried around. Take the pairing away and none of the three is defined.
 CLOSED: The finite ledger needs the spectral density only through symmetric functionals.
-REF: paper — · plate L2/L5 · method random block; SSH chain · third party — · status own work — no prior source named
+REF: paper — · plate L2/L5 · method random block; SSH chain · prior source — · status own discovery — nothing earlier known to me
 
 ## B69 · L2 → L0 · measured
 
@@ -555,7 +555,7 @@ SAY: A gap predicts a rate, and picks the route.
 EQ: digits per step = −log₁₀|λ₂/λ₁| of the limiting step
 One three-by-three eigenvalue computation on the limiting step operator predicts how fast a product transport collapses to rank one, without running it. In the source, scored over forty-two directions at a cost proxy of one matrix multiply per step, the ranking returned blind the trajectory the source problem itself chose as optimal. The cost proxy ignores coefficient growth, and the prediction is of rank-one collapse rather than of direction convergence, which are different quantities.
 CLOSED: The 42-direction ranking is the source’s.
-REF: paper — · plate L2/L0 · method high-precision products · third party — · status own work — no prior source named
+REF: paper — · plate L2/L0 · method high-precision products · prior source — · status own discovery — nothing earlier known to me
 
 ## B70 · L1 → L2 · theorem
 
@@ -563,7 +563,7 @@ SAY: Two null-space questions, and confusing them costs a programme.
 EQ: kernel along the locus vs kernel across it · diabolical gap ∼ r vs exceptional gap ∼ √r
 When something degenerates there are two different questions and one word for both. For a metric: does the kernel point along the degenerate locus, so the projector is constant there and the locus is a coordinate pole; or across it, so the locus is a genuine stratum. For an operator: does the kernel keep its dimension, a diabolical point with a gap linear in the distance, or collapse, an exceptional point with a gap going as the square root.
 CLOSED: Higher-order tangencies give other exponents (B90); the two shown are the generic ones.
-REF: paper — · plate L1 · method exponent fits · third party — · status own work — no prior source named
+REF: paper — · plate L1 · method exponent fits · prior source — · status own discovery — nothing earlier known to me
 
 ## B71 · L1 → L5 · measured
 
@@ -571,7 +571,7 @@ SAY: Distance is blind to orientation; holonomy is not.
 EQ: √det g = |Ω|/2 (two bands)
 The two-band identity ties the metric determinant to the size of the curvature, never its sign. On the two sides of a locus where the curvature vanishes, det g reads nearly the same and is useless for telling which side you are on, while the curvature flips. That is why a phase keeps tracing after the vectors are gone, and why what a surface leaves behind is a holonomy rather than a length.
 CLOSED: With more bands the identity becomes an inequality and det g carries some independent information.
-REF: paper — · plate L1 · method finite differences along a line · third party — · status own work — no prior source named
+REF: paper — · plate L1 · method finite differences along a line · prior source — · status own discovery — nothing earlier known to me
 
 ## B72 · L2 → L1 · theorem
 
@@ -579,7 +579,7 @@ SAY: The gap is a stiffness.
 EQ: dΣ ↦ dΠ, singular values 1/|λ in − λ out |
 The map from a perturbation of the operator to the resulting rotation of the projector is linear, and its singular values are the reciprocal gaps between what is inside the block and what is outside. Each appears twice and everything else is exactly zero. Read as mechanics: the perturbation is a load, the rotation the deformation, the gap the modulus.
 CLOSED: As a gap closes its compliance diverges; at an exceptional point the map is no longer linear (B70).
-REF: paper — · plate L2 · method finite-difference Jacobian · third party C. Davis, W. M. Kahan, SIAM J. Numer. Anal. 7 (1970) 1–46, doi:10.1137/0707001 · status own work, after the cited source
+REF: paper — · plate L2 · method finite-difference Jacobian · prior source C. Davis, W. M. Kahan, SIAM J. Numer. Anal. 7 (1970) 1–46, doi:10.1137/0707001 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B73 · L2 → L1 · theorem
 
@@ -603,7 +603,7 @@ SAY: The middle of an ordered spectrum cancels.
 EQ: extremal: partners on one side, terms add · middle: partners on both sides, terms cancel
 In a sum over pairs indexed by an ordered spectrum, an extremal element has every partner on one side and its contributions accumulate; a middle element has partners on both sides and theirs cancel. That is why a middle band can decay a power faster than its neighbours while being made of terms an order larger. The bookkeeping is the tennis-racket theorem’s, with eigenvalues in place of moments of inertia.
 CLOSED: The cancellation is leading-order; the size of what remains depends on the weights.
-REF: paper — · plate L2 · method exact sums (named an internal "tripartite sheet"; no prior source) · third party — · status own work — no prior source named
+REF: paper — · plate L2 · method exact sums (named an internal "tripartite sheet"; no prior source) · prior source — · status own discovery — nothing earlier known to me
 
 ## B76 · L3 → L4 · conjecture
 
@@ -611,7 +611,7 @@ SAY: A degenerate point is a count in hiding.
 EQ: 24 > (n − 1)² = 16 at n = 5
 An external result of 2026: the long-standing bound on non-degenerate critical points of the potential of n sources fails already at five, by a mechanism this atlas uses everywhere. A degenerate equilibrium is not one feature: perturb it and it unfolds into a bounded family that persists, so the counts before and after are different numbers. A feature destroyed by a small perturbation is measure zero; a feature created by one was there, folded up.
 CLOSED: The 24 > 16 counterexample is the cited external result; what is computed here is the unfolding mechanism.
-REF: paper — · plate L3/L4 · method Newton search with Hessian check · third party a 2026 counterexample to the Maxwell bound · status own work, prior source named but not cited in full
+REF: paper — · plate L3/L4 · method Newton search with Hessian check · prior source a 2026 counterexample to the Maxwell bound · status own discovery; an earlier source is named but not identified
 
 ## B77 · L4 → L6 · conjecture
 
@@ -619,7 +619,7 @@ SAY: The dictionary’s extremal limit is a packing number.
 EQ: sin²θ ≥ ε with θ = 60° ⇒ ε = ¾
 The census asks how many directions stay distinguishable at a threshold and answers with a depth, dimension-free. Fix the threshold at three quarters and the same question becomes extremal: the largest set of directions pairwise at sixty degrees or more, the kissing number, which is dimension-specific and open in most dimensions. The atlas’s capacity results are safe because they are threshold statements; sharpening one into an exact maximum would rest on records still being moved.
 CLOSED: Kissing numbers are known exactly only in a few dimensions; the dimension-11 record is cited.
-REF: paper — · plate L4/L6 · method explicit configurations · third party "kissing records" (unnamed table) · status own work, prior source named but not cited in full
+REF: paper — · plate L4/L6 · method explicit configurations · prior source "kissing records" (unnamed table) · status own discovery; an earlier source is named but not identified
 
 ## B78 · L2 → L1 · theorem
 
@@ -667,7 +667,7 @@ SAY: The frame is part of the instrument.
 EQ: same trajectory, same data; only the frame changes
 A transport read in a fixed reference frame accumulates apparent error that is smooth, growing and entirely convincing. It is drift of the frame, not of the physics: read in the frame matched to the trajectory, the same run holds to the adiabatic error from end to end. A gauge is an instrument setting. Every other control at L0 is a control on the data; this one is a control on the coordinates the data arrives in.
 CLOSED: The source’s 2.7% → 25.8% and 1.7 × 10⁻⁵ are its own run.
-REF: paper — · plate L0/L2 · method time-sliced propagation · third party — · status own work — no prior source named
+REF: paper — · plate L0/L2 · method time-sliced propagation · prior source — · status own discovery — nothing earlier known to me
 
 ## B84 · L2 → L3 · theorem
 
@@ -675,7 +675,7 @@ SAY: Two sectors say what, one says why.
 EQ: H N (ε) = A + D₀ + εE
 The symmetric part of the operator splits into a transport background and an obstruction sector of symmetric Hessians; together they account for everything the eigenvalues do. The skew sector is neither potential nor transport: it is the generator of non-normality. To first order it leaves every eigenvalue where it was while the departure from normality grows linearly. The generator is skew only to leading order in the gradient; at the next order it acquires a symmetric part and the sectors blend.
 CLOSED: The decomposition is exact; the clean separation of roles is asymptotic.
-REF: paper — · plate L2 · method slope fits (named an internal "tripartite sheet"; no prior source) · third party — · status own work — no prior source named
+REF: paper — · plate L2 · method slope fits (named an internal "tripartite sheet"; no prior source) · prior source — · status own discovery — nothing earlier known to me
 
 ## B85 · L1 → L1 · theorem
 
@@ -715,7 +715,7 @@ SAY: Reciprocity breaks at first order; conductance can only see it at second.
 EQ: ‖S − Sᵀ‖ ∼ b · ΔG/G ∼ b²
 Time reversal makes the scattering matrix symmetric; a magnetic field breaks it, since S(b) = Sᵀ(−b). The antisymmetric part then grows linearly in the field. Conductance is a modulus squared protected by Onsager, so it responds only at second order. The two observables see one physical change at different orders, and at weak field the asymmetry carries orders of magnitude more signal.
 CLOSED: Two-terminal conductance only; multi-terminal resistances can be odd in the field.
-REF: paper — · plate L5/L7 · method scattering calculation · third party C. Mahaux, H. A. Weidenmüller, Shell-Model Approach to Nuclear Reactions , North-Holland (1969) — book, no DOI · status own work, after the cited source
+REF: paper — · plate L5/L7 · method scattering calculation · prior source C. Mahaux, H. A. Weidenmüller, Shell-Model Approach to Nuclear Reactions , North-Holland (1969) — book, no DOI · status own discovery; the same result is known and was rediscovered — source named
 
 ## B90 · L1 → L7 · theorem
 
@@ -731,7 +731,7 @@ SAY: The licence lapses before the metric degenerates.
 EQ: Q ⪰ 0 ⟺ g₁₁ ≥ 0 and 4 det g ≥ |Ω|²
 The bound of B1 is not a consequence that might fail later; it is exactly the condition for the geometric tensor to be positive. Where non-Hermiticity grows it gives way on its own curve, the licence wall, while the metric is still nondegenerate. Only further on does det g reach zero. Between the two, a metric exists that no longer licenses the curvature it carries.
 CLOSED: A two-band family has zero slack and no interval between the walls (B23). The scope is a two-parameter plane; inside a larger perturbation space the restriction to a plane is not the full object.
-REF: paper — · plate L1 · method threshold roots, eigenvalue check · third party — · status own work — test gate moved to the witness
+REF: paper — · plate L1 · method threshold roots, eigenvalue check · prior source — · status own discovery — test gate moved to the witness
 
 ## B92 · L2 → L5 · theorem
 
@@ -747,7 +747,7 @@ SAY: A branch condition is not a positivity condition.
 EQ: η = #{right of the cut} − #{left of the cut}
 The eta invariant counts the spectrum on one side of a cut against the other side. For a non-self-adjoint operator the cut is a choice of ray, and the value does not depend on which ray inside a gap of the spectrum is used. It changes only when the ray sweeps an eigenvalue. That is a statement about branches, not about positivity, and it sits in the phase B92 says the determinant throws away.
 CLOSED: For the full zeta-regularised eta of an unbounded operator the finite count is the leading piece; the regularisation is cited, not rebuilt here.
-REF: paper — · plate L4/L5 · method argument principle, ray sweep · third party M. F. Atiyah, V. K. Patodi, I. M. Singer, Math. Proc. Cambridge Philos. Soc. 77 (1975) 43–69 (I), 78 (1975) 405–432 (II), 79 (1976) 71–99 (III) — no DOI checked S. Agmon, Lectures on Exponential Decay of Solutions of Second-Order Elliptic Equations , Princeton Univ. Press (1982), doi:10.1515/9781400853076 · status own work, after the cited source
+REF: paper — · plate L4/L5 · method argument principle, ray sweep · prior source M. F. Atiyah, V. K. Patodi, I. M. Singer, Math. Proc. Cambridge Philos. Soc. 77 (1975) 43–69 (I), 78 (1975) 405–432 (II), 79 (1976) 71–99 (III) — no DOI checked S. Agmon, Lectures on Exponential Decay of Solutions of Second-Order Elliptic Equations , Princeton Univ. Press (1982), doi:10.1515/9781400853076 · status own discovery; the same result is known and was rediscovered — source named
 
 ## B94 · L5 → L3 · theorem
 

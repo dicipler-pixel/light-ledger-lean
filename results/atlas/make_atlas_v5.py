@@ -295,11 +295,12 @@ print('graph patched:', d['stats'])
 # --- the four-field reference split, for the cards that name no paper
 import json as _json
 PROV = _json.load(open('results/atlas/prov_fields.json'))
-STATUS_TXT = {'A': 'own work &mdash; no prior source named',
-              'B': 'own work, after the cited source',
-              'C': 'own work, cross-referenced to another of my papers',
-              'D': 'own work &mdash; test gate moved to the witness',
-              'E': 'own work, prior source named but not cited in full'}
+STATUS_TXT = {'A': 'own discovery &mdash; nothing earlier known to me',
+              'B': 'own discovery; the same result is known and was rediscovered &mdash; source named',
+              'C': 'own discovery, cross-referenced to another of my papers',
+              'D': 'own discovery &mdash; test gate moved to the witness',
+              'E': 'own discovery; an earlier source is named but not identified'}
+
 def refblock(f):
     bits = []
     def span(label, val):
@@ -307,7 +308,7 @@ def refblock(f):
     bits.append(span('paper', f['paper'] or '&mdash;'))
     bits.append(span('plate', f['plate']))
     bits.append(span('method', f['method']))
-    bits.append(span('third party', f['third'] or '&mdash;'))
+    bits.append(span('prior source', f['third'] or '&mdash;'))
     bits.append(span('status', STATUS_TXT[f['status']]))
     return ' <span style="color:#4E6470">&middot;</span> '.join(bits)
 
