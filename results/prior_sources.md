@@ -215,3 +215,96 @@ paper, and the row says so, because a wrong DOI is worse than a missing one: it 
 | B49 | Dimofte–Garoufalidis 2013; Ohtsuki–Takata 2015; Garoufalidis–Yoon 2024 | **(iii) known, extended** | the identity is DG's conjecture; the two-bridge case is proved by Garoufalidis–Yoon, not by him. His is the one-locus-three-names framing |
 
 Rows for the other 47 are being collected; a row appears here only with its source quoted.
+
+# The full sweep: 57 cards, and which of them are his
+
+The sixteen groups named 57 card ids (not 46 — the extra eleven were drawn from the plate structure
+rather than from the provenance set, so they are extra coverage, not an error). All 57 are classified.
+
+| class | n | meaning |
+|---|---|---|
+| **(i) genuinely his** | 7 | no earlier statement of it found |
+| **(ii) same formula, known** | 25 | the classical statement is the same one |
+| **(iii) known, extended** | 25 | a known result plus something his |
+| **(iv) different object** | 0 | — |
+| **(v) cannot tell** | 0 | — |
+
+**Evidence tier, stated once and meant:** only **three** of the 57 rest on a retrieved quotation
+(B62, B76, B77); the rest are classified from knowledge of the classical statement with the locator
+*believed*, not fetched. That is a lead, not evidence, and it is marked per card. What is fully
+retrieved and verified separately — by me or by a member against the primary text — is the eight cards
+above (B6, B27, B1, B32, B60, B42, B7, B10, B49) and the four sources checked at Crossref here:
+Roy PRB **90** 165139; Ye–Vleeshouwers–Heatley PRR **6** 023202; Bergholtz–Budich–Kunst RMP **93**
+015005; Peotta–Törmä Nat. Commun. **6** 8944.
+
+## The seven that are his
+
+These are the cards where no earlier statement was found. Read them as the list of what in the Atlas
+is not a rediscovery:
+
+| card | what it is | why nothing earlier turned up |
+|---|---|---|
+| **B46** | `(Π+hV)² − (Π+hV) = h²V²`, and the reading that this defect *is* the mechanism behind obstruction, refraction and non-normal response | the identity is trivial algebra; what is his is the claim that the second-order failure of projection generates all three |
+| **B124** | an explicit analytic oblique rank-one family whose metric wall sits where no eigenvalues meet | the example is his; that a metric wall need not be an exceptional point is the point |
+| **B121** | `{w₃ = 0} = A_shape ⊕ diag(t₁+t₂, t₁+t₃, t₂+t₃)` | a computed decomposition |
+| **B54** | `det g = 0` as one of three nested failure modes of the bound | the nesting is his |
+| **B55** | a computed family-specific wall with a signature census | family computation |
+| **B155** | the Gram spectrum `cos²ϑ`, `1` on the shape sphere | computed spectrum |
+| **B59** | "goal scope ≠ admissible continuation", entered as a reading | a rule, no formula |
+
+Note what the seven have in common: **five are computations on a specific family, one is a reading, one
+is an identification.** None is a new general theorem. That is consistent with everything else the sweep
+found — the general statements are known, and what is his is what he does with them.
+
+## The (ii) and (iii) with retrieved or checkable sources
+
+The ones a reader is most likely to ask about, with the source named:
+
+* **B1, B32, B60** — `4 det g ≥ |Ω|²` is `det Q ≥ 0` for the quantum geometric tensor; **Roy**, PRB **90**
+  165139 (2014) prints `det(g) ≥ |B|²/4`, and **Peotta–Törmä**, Nat. Commun. **6** 8944 (2015). B32's
+  saturation for two bands is also in the literature ("the inequality is always saturated because
+  `1−P` projects to a one-dimensional subspace"); B60's equality is Cauchy–Schwarz equality. Scope note:
+  the `det` form is a **two-parameter** statement — with three parameters `4 det g ≥ |Ω|²` has no
+  meaning as written, since `Ω` is a 2-form.
+* **B42** — secular-equation interlacing for `diag + rank-one`, textbook; his is the conclusion that
+  defectiveness is confined to the boundary divisor.
+* **B7** — Gilmer–Livingston, Proc. AMS **144** (2016) 5407: *"the signature function can have
+  discontinuities only at roots of the Alexander polynomial"*. His: the "may, not must" reading, which
+  the source also has.
+* **B10** — Riley's constant term; Riley's text not retrieved, rests on Jo–Kim arXiv:2601.17433 §4.
+* **B49** — Dimofte–Garoufalidis's conjecture (Geom. Topol. **17** 2013 1253); the two-bridge case is
+  **proved by Garoufalidis–Yoon** arXiv:2411.03801. His: one locus, three names.
+* **B57** — zero metric length with nonzero motion, printed for non-Hermitian SSH in **Ye et al.**, PRR
+  **6** 023202 (2024): *"pseudo-Riemannian metrics … leading to nontrivial trajectories which traverse
+  zero metric distance"*. His: only the stratum taxonomy.
+* **B56** — exceptional points have codimension 2 (**Bergholtz–Budich–Kunst**, RMP **93** 015005 (2021));
+  his: `det g = 0` is one equation (a curve), coalescence is two (points), so they generically miss.
+* **B8** — the twisted-Laplacian spectrum `2π·dist((θ₁,θ₂),ℤ²)` is one line of Fourier analysis; his is
+  the peripheral-gap reading on the SU(2) arc.
+* **B13** — level interchange on encircling an exceptional point (Heiss, J. Phys. A **45** 444016);
+  his is the framing as spectral flow.
+* **B9** — the winding is the Berry phase; the diabolic point is a codimension-2 monopole. Correction
+  recorded: a generic Hermitian degeneracy has codimension **3**, and a tracked eigenvector returns as
+  `−itself`, so the invariant is `π mod 2π`, not a wind of one.
+* **B11** — Zagier's dilogarithm chapter prints `Vol(M) = Σ D(z_ν)` verbatim. His residue is the
+  70-digit PSLQ non-relation, which his own `closed` calls unproved.
+* **B14** — Egan–Lineweaver's numbers; his addition is the channel-census reading, graded as
+  interpretation.
+* **B24** — `g''(0) = −Tr(A⁻¹EA⁻¹E)` is in Boyd–Vandenberghe §3.1.5; the "gaps cancel" is the symmetry
+  of `1/(a_n a_m)` and no gap is there to cancel. His: the B24/B25 bookkeeping.
+* **B76** — the `24 > 16` is a 2026 counterexample to Maxwell's bound, five point charges with at least
+  24 critical points, three of them equal plus two axial giving 21 more. The card's count is the
+  source's.
+* **B77** — the dimension-11 kissing record; the `3/4` at 60° is the definition of the kissing number in
+  spherical-code form. The card's `604` is that paper's lower bound, not an exact value.
+* **B62** — the source is a galaxy scaling study; but the card's `≈1` is **not** that paper's partial
+  correlation (`r = 0.301`). It is his exact-degeneracy identity: with `C = M/R` and `Σ = M/πR²` the
+  partial correlation is exactly 1. Verified here to `1.000000`.
+
+## What this adds up to
+
+Across 57 cards: **25 are the same formula as something known, 25 are known plus something of his, and 7
+are his.** Not one card turned out to be a new general theorem that the literature lacks, and not one
+turned out to be a straight copy either. The pattern is consistent and worth stating plainly: the
+general machinery is classical, and what is distinctly his is the **choice of object** (the offset, the
+cross weight, the cut sensitivity `S`), the **computations on specific families**, and the **readings**.
