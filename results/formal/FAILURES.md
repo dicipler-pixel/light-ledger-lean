@@ -57,6 +57,18 @@ the *uncoupled* case. A coupled sector split need not give a positive form, and 
 what the Yang–Mills Schur-inertia certificate is built for. Record the entry as proved under the
 commuting hypothesis and open to the extent the card claims more.
 
+**A9. The proof of Thm 5.4(b) prints a quadratic with an extra `u²`, and its arithmetic does not close.**
+With `W = w′`, `r = E₀E_π` the printed statement is "`w′²` and `v′²` are the roots of
+`x² − (2W² − r + u²)x + W²(W² − r) = 0`". Since `r = w′² − v′²`, one has `2W² − r = w′² + v′²` and
+`W²(W² − r) = w′²v′²`, so the quadratic **without** the `+u²` is exactly `(x−w′²)(x−v′²)`; with it,
+neither root works. Exact witness `(v,w,u) = (3/10,1,1/2)`: `Q(v′²) = −u²v′² = −0.031515` and
+`Q(w′²) = −0.178356`, while removing `u²` gives `0` at both. **The repair is not one symbol**: the
+proof then uses `w′² − v′² = ½(u² + r² + D)`, but with the corrected quadratic `w′² − v′² = r` exactly,
+which is `0.587878` against `0.722974` on that instance. So the argument needs reworking, not patching.
+The theorem itself is confirmed numerically (`θ = π/2` on `E₀E_π = u²`, `0.61632976994541` against
+`u* = 0.61632976994552`).
+*Retry:* rework the proof of (b) from the correct quadratic; the conclusion needs no change.
+
 **A8. The exit paper's Thm 3.1(1) prints a clause that is false: "and this needs no Hermiticity".**
 With the paper's own definition `X_A = B_C B_C^*` and the corpus's own oblique idempotent
 `C = [[2,1],[−2,−1]]` (`C² = C`, `C ≠ C*`): `A_C = 2`, so `A_C − A_C² = −2`; `T_A = (C−C²)_{AA} = 0`;

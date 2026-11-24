@@ -1,8 +1,10 @@
 # Coverage — *The Weight Between and the Exit Line* v4, theorem by theorem
 
-A sweep of every numbered statement in the paper, with what this audit did to each. "Checked"
-means verified here or machine-checked; "improved" means true but with a better statement
-available.
+A sweep of every numbered statement in the paper — **seventeen** of them (Theorem, Proposition,
+Lemma, and *Measured statement* 5.3, which an earlier version of this sweep omitted). The earlier claim
+of completeness was false: the table had sixteen rows, and Statement 5.3's evidence had been filed
+under Thm 5.4. "Checked" means verified here or machine-checked; "improved" means true but with a
+better statement available.
 
 | # | statement | status | evidence |
 |---|---|---|---|
@@ -21,7 +23,8 @@ available.
 | Prop 4.2 | `K(k) = 1 + u²/E²`, `⟨K⟩ = 2 ⟺ E(0)E(π) = u²` | **checked + Lean** | `exit_closed_form`, `exit_line_alt_form`, and the 4000-point band average to machine zero |
 | Lemma 5.1 | `E_0, E_π` substitution | **checked** | the algebra behind `exit_line_alt_form` |
 | Thm 5.2 | `[P,T]=0` for `T = ½{X+½,H}`, and `[C_R,T_R]=0` entrywise | **holds off normality** | the symbol commutator is `(i/2)[P,h'] − i h P'`, which cancels identically given `h² = E²I`, scalar `E` and `{A′,A} = 0`; verified to `5e-9` (`scripts/nn_ladder_symbolic.py`). `H^T = H` is unused. A finite open chain is *not* a check — its commutator carries a boundary term |
-| Thm 5.4 | the exit ladder: one phase, one crossing | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`; spacing max `2.42e-8` exceeds the printed bound — `edits/04` |
+| **Statement 5.3** | the edge ladder: one phase, one crossing (`θ = π/2` on `E₀E_π = u²`) | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`, spacing max `2.42e-8` (exceeds the printed `2e-8` — `edits/04`); the abstract's "below `8e-12`" is a third printed number that is too tight (`edits/04`) |
+| Thm 5.4 | (a) the conditional ladder; (b) `θ = π/2` exactly on the Petermann line | **`[T]` — but the proof has a defect** | the conclusion is confirmed numerically (`0.61632976994541` against `u* = 0.61632976994552`), and part (a) is a condition on Statement 5.3's ladder; the proof of (b) however states a quadratic with an extra `u²` whose claimed roots then fail — exact witness in [`edits/08`](edits/08_thm54_quadratic.md) — and the arithmetic after it does not close either. This row previously carried Statement 5.3's evidence, so 5.4's proof had never been audited |
 
 ## What the sweep adds
 
@@ -57,8 +60,8 @@ Three things the earlier passes had not produced:
 Every numbered statement in this paper is **true as a theorem**, but one carries a false clause and
 that is enough to count as printed: Thm 3.1(1)'s *"and this needs no Hermiticity"* fails on the
 corpus's own oblique idempotent (`−2 = 1`), and the object that makes it true is `Y_A = B_C E_C`,
-which Thm 4.1 already uses. That is the seventh repair. Two printed numbers are too tight (`2e-8` and
-`1.7e-8`, against an observed `2.42e-8`), one constant is sharp only in the class it was proved
+which Thm 4.1 already uses. That is the seventh repair. Three printed numbers are too tight (`2e-8` and
+`1.7e-8`, against an observed `2.42e-8`; and the abstract's "below `8e-12`" against `8.3705e-12`), one constant is sharp only in the class it was proved
 for (`4` mixed, `8 ln 2` pure), and one sentence reads stronger than its proof ("two preparations
 … saturate": the four data fix the ratio only for a **two-level** system with Hermitian `H` transverse **or
 purely longitudinal** (at `n ≥ 3` even transverse `H` does not determine it: two states with
