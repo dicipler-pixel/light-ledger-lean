@@ -299,7 +299,8 @@ STATUS_TXT = {'A': 'own discovery &mdash; nothing earlier known to me',
               'B': 'own discovery; the same result is known and was rediscovered &mdash; source named',
               'C': 'own discovery, cross-referenced to another of my papers',
               'D': 'own discovery &mdash; test gate moved to the witness',
-              'E': 'own discovery; an earlier source is named but not identified'}
+              'E': 'own discovery; an earlier source is named but not identified',
+              'F': 'imported &mdash; the card itself names it as the source&rsquo;s'}
 
 def refblock(f):
     bits = []
@@ -309,7 +310,9 @@ def refblock(f):
     bits.append(span('plate', f['plate']))
     bits.append(span('method', f['method']))
     bits.append(span('prior source', f['third'] or '&mdash;'))
-    bits.append(span('status', STATUS_TXT[f['status']]))
+    bits.append(span('status (audit)', STATUS_TXT[f['status']]))
+    if f.get('self'):
+        bits.append(span('in the card&rsquo;s own words', f['self']))
     return ' <span style="color:#4E6470">&middot;</span> '.join(bits)
 
 for cid, f in PROV.items():

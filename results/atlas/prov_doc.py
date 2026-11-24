@@ -17,18 +17,27 @@ def plain(x):
 STATUS = {'A': 'own discovery, nothing earlier known', 'B': 'own discovery; known elsewhere, rediscovered',
           'C': 'own discovery, cross-referenced to another of my papers',
           'D': 'own discovery, gate moved to the witness',
-          'E': 'own discovery; earlier source named but not identified'}
-order = ['A','B','C','D','E']
+          'E': 'own discovery; earlier source named but not identified',
+          'F': 'imported - the card itself names it as the source\'s'}
+order = ['A','B','C','D','E','F']
 by = collections.defaultdict(list)
 for cid, f in F.items(): by[f['status']].append(cid)
 lines = []
 w = lines.append
 w('# Provenance of the 48 cards that name no paper\n')
-w('**Everything in the Atlas is the author\'s own discovery or rediscovery.** A card naming no paper is\n'
-  'not an unattributed result: it is one of his with nothing earlier he knows of to point at. Where a\n'
-  'card does name someone, the meaning is the opposite of derivation &mdash; the result is already known\n'
-  'and he arrived at it independently, and the name records the prior art so the reader can see which\n'
-  'is which. The distinction that matters is *what kind of credit is owed*, never *whose work it is*.\n')
+w('**Everything in the Atlas is the author\'s own work.** Where a card names an earlier source, the\n'
+  'meaning is almost always the opposite of derivation: the result exists elsewhere, he arrived at it\n'
+  'himself, and the name is there so a reader can see which is which. In his words -- a thing that was\n'
+  'elsewhere before him is not his per se, it is a rediscovery, and he does his own way, so sometimes it\n'
+  'is the same and sometimes it is not.\n')
+w('* **A named source does not mean he took it.** Status `B` says so explicitly: known elsewhere, and\n'
+  '  rederived by him.\n'
+  '  * **Ten cards are different and say so themselves -- status `F`**, where the card\'s own prose names\n'
+  '  the result, the numbers or the amplitude as the source\'s: B6 "this is established mathematics,\n'
+  '  imported with its hypotheses"; B29 "the reduction is the source\'s theorem; the classical\n'
+  '  coefficients are verified here"; B27, where the identification with the transport metric "is the\n'
+  '  atlas\'s"; and B33, B45, B52, B62, B69, B83, whose quoted numbers are the source\'s own runs. The\n'
+  '  card states an imported result and does its own thing with it, and the last column quotes how.\n')
 w('One case is different and is worth keeping separate: the neutrino runs use **S. McCormick\'s**\n'
   'simulation code, by his agreement. That is a genuine use of someone else\'s instrument, not a\n'
   'rediscovery, and it is the only one in the corpus.\n')
@@ -41,11 +50,18 @@ w('Three things were wrong with the field as it stood, and all three are now fix
   '* five name **no source at all** ("a tomography paper", "kissing records", a 2026 counterexample).\n'
   '  Those still need you.\n')
 w('## How the 48 sort now\n')
+w('The status column is **the audit\'s reading** and is labelled as such, because twelve of these cards say\n'
+  'in their own prose which part is theirs and the rest say nothing. Where the card speaks, the last\n'
+  'column quotes it, and that quote outranks the letter. Examples: B6 says \"this is established\n'
+  'mathematics, imported with its hypotheses\"; B29 says \"the reduction of the operator-derived\n'
+  'coefficients is the source\'s theorem; the classical coefficients are verified here\"; B27 says the\n'
+  'identification with the transport metric \"is the atlas\'s\".\n')
+
 for code in order:
     w(f'* **{code}** — {STATUS[code]}: **{len(by[code])} cards**')
 w('\n## The table\n')
-w('| card | route | what it says | paper it points at | plate | method | prior source | status |')
-w('|---|---|---|---|---|---|---|---|')
+w('| card | route | what it says | paper it points at | plate | method | prior source | status (audit) | the card\'s own words |')
+w('|---|---|---|---|---|---|---|---|---|')
 for code in order:
     for cid in sorted(by[code], key=lambda c: int(c[1:])):
         f = F[cid]; r = R[cid]
