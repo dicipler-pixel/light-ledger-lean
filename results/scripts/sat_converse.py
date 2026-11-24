@@ -22,7 +22,7 @@ Five things are checked here.
      R = 1 versus R = 0.
   5  The structural identity R = <dC/dt, T>^2 / (||dC/dt||^2 ||T||^2) on random instances:
      R is the squared cosine of the angle between the velocity and T.
-  6  Fixed Hamiltonian with a longitudinal component: the four data stop determining R, exactly.
+  6  Fixed Hamiltonian with an OBLIQUE component (sigma_x+sigma_z): the data stop determining R.
      H = sigma_x + sigma_z, two surd Bloch vectors, R = 44/93 against 4/31, and the same in n = 4
      (176/651 against 16/217). The general fixed-H formula R = (v_x s_y - v_y s_x)^2/(g(1-s_z^2)).
 
@@ -287,7 +287,7 @@ print('  the four data fix C and ||dC/dt|| but not its direction, hence not R.')
 
 
 # ---------------------------------------------------------------- 6
-hdr('6. Fixed H with a longitudinal component: the data stop determining R')
+hdr('6. Fixed OBLIQUE H (sigma_x + sigma_z): the data stop determining R')
 sx2, sz2 = sx, sz
 Em = np.array([[1], [0]], dtype=complex)
 
@@ -345,8 +345,10 @@ for nm, r in (('s1', r1), ('s2', r2)):
           f'{np.round(d["specXA"].real, 12)}  tau = {d["tau"]:.9f}  Tr X_A = {d["trX"]:.9f}'
           f'  g = {d["g"]:.9f}  S = {d["S"]:.9f}  R = {d["R"]:.12f}')
 print(f'  176/651 = {176/651:.12f}    16/217 = {16/217:.12f}')
-print('  So the four data determine R only for a transverse two-level Hamiltonian; that is the')
-print('  whole of the case in which Proposition 3.9 is a consequence rather than an example.')
+print('  Careful with the words: sigma_x + sigma_z is OBLIQUE, not longitudinal. Longitudinal means')
+print('  v aligned with the measurement axis (pure q sigma_z), and there R = 0 is determined.')
+print('  So at two levels with Hermitian H the data determine R for transverse AND purely')
+print('  longitudinal H, and not otherwise; at n >= 3 they do not even for transverse H.')
 
 
 # ---------------------------------------------------------------- 7

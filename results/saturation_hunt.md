@@ -251,22 +251,28 @@ The same failure at fixed `H` in `n = 4`: extend each state by a frozen `P₊` b
 
 $$\bar R_1=\tfrac{176}{651}=0.270353\ldots,\qquad \bar R_2=\tfrac{16}{217}=0.073733\ldots$$
 
-So the data determine the saturation ratio in exactly one setting: two levels, fixed Hamiltonian,
-transverse to the measurement axis. Everywhere else — Hamiltonian free, Hamiltonian longitudinal,
-or `n ≥ 4` — they do not. Saturation is the alignment condition `Ċ ∝ [C,[C,F]]` throughout; only in
-the transverse two-level case is that condition a function of the four data.
+So at two levels with a Hermitian fixed Hamiltonian the data determine the ratio in **two** settings —
+transverse and purely longitudinal (the first section above). Everywhere else they do not: with the
+Hamiltonian free, with an **oblique** fixed `H` such as `σ_x+σ_z` (the pair just computed), or at
+`n ≥ 3` even for transverse `H`. Saturation is the alignment condition `Ċ ∝ [C,[C,F]]` throughout;
+the two two-level loci are the only places where that condition is a function of the four data.
 
 ### Verdict
 
 * As printed, Prop 3.9 and the abstract sentence are **true**: that pair does saturate, in opposite
   directions, at equal data. Nothing to withdraw, nothing false found.
-* The universal reading — *the four data force saturation* — is **false**, on five independent axes:
-  by `1.0` at data agreement of `1e-16` with the Hamiltonian free; by `0.344` at data agreement of `0`
-  with the Hamiltonian fixed but longitudinal; by `0.197` at fixed `H` in `n = 4`; and — the one I had
-  missed — **by `1.0` at fixed state, fixed `H`, varying only the region**, since `E = (e₁+e₂)/√2`
-  keeps `ν = ½`, `τ = 0`, `Tr X_A = ¼` and `g = ω²` while giving `R = 0` at `H = +ωσ_x`, where
-  `E = e₁` gives `R = 1`; and by `1.0` with the Hamiltonian **oblique** in a direction I had wrongly
-  excluded, since a purely longitudinal `H` does determine `R` (`= 0`) while `σ_x + σ_z` does not.
+* The universal reading — *the four data force saturation* — is **false**, on five independent axes,
+  each an exact pair or family with equal four data and different `R`:
+  1. **Hamiltonian free**: at fixed state and fixed `g = ω²`, sweeping the phase of `H`'s off-diagonal
+     block gives `R = sin²φ ∈ [0,1]`, the four data constant to `1e-16`; margin `1.0`.
+  2. **Hamiltonian fixed but oblique** (`σ_x+σ_z`, `v = (1,0,1)`): `R = 44/93` against `4/31` at data
+     agreement of `0`; margin `0.344`.
+  3. **Fixed `H` in `n = 4`**: `176/651` against `16/217`; margin `0.197`.
+  4. **Fixed state, fixed `H`, varying only the region**: `E = e₁` gives `R = 1` and
+     `E = (e₁+e₂)/√2` gives `R = 0`, with `ν = ½`, `τ = 0`, `Tr X_A = ¼`, `g = ω²` for both; margin `1.0`.
+     This is the strongest of the five: it moves nothing but the cut.
+  5. **`n = 3` with Hermitian *transverse* `H`**: `ν = 0.50007` and `0.50002`, `g = 0.62298` and `0.62292`,
+     `R = 1` against `0`; margin `1.0`. Transversality is not enough above two levels.
 * The scope clause therefore belongs, and it has to say what saturation actually is rather than which
   ingredient is missing: *"…in opposite directions (saturation is the alignment condition
   `Ċ ∝ [C,[C,F]]`; the four data fix it only in the transverse and purely longitudinal two-level
@@ -278,8 +284,8 @@ the transverse two-level case is that condition a function of the four data.
   general fixed-`H` formula above shows why that is as far as a two-level state can go. Three lines of
   Bloch algebra, worth printing (`edits/05`).
 
-Closed since the first draft of this section: the fixed-`H` failure at `n ≥ 4` and the longitudinal
-counterexample are both exact now (the second draft of this file claimed fixed `H` always forces `R`,
+Closed since the first draft of this section: the fixed-`H` failure at `n ≥ 3` and the oblique
+counterexample (`σ_x+σ_z`) are both exact now (the second draft of this file claimed fixed `H` always forces `R`,
 which was true only for transverse `H` and is corrected here).
 
 **A reproducibility failure, since fixed.** `scripts/sat_converse.py`'s generic finite-difference

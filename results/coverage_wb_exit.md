@@ -16,7 +16,7 @@ available.
 | Prop 3.6 | `Var(N_A) = Tr X_A`, `Cov(N_A,N_B) = −Tr X_A` | **checked by hand** | Wick: `Cov(n_i,n_j) = δ_ij C_ii − \|C_ij\|²`; summing over `A×A` gives `Tr(C_A−C_A²)`, over `A×B` gives `−‖C_AB‖²` |
 | Thm 3.7 | `4 Tr X_A ≤ I_G`, sharp; `I_G ≤ Tr X_A/(δ(1−δ))` with a margin | **improved** | true; on **pure** states `I_G ≥ 8 ln 2 · Tr X_A = 5.545 Tr X_A` — see `edits/06` |
 | Thm 3.8 | `τ̇² ≤ 4gS`, equality off-diagonal, `g = ‖PH(1−P)‖²` | **checked by exact proof and numerics — not in Lean** | `τ̇ = ⟨Ṗ,T⟩`, `‖T‖² = 2S` and `R = cos²∠(Ṗ,T)` are proved exactly in [`saturation_hunt.md`](saturation_hunt.md) and checked to `2.3e-12` on 1,559 random instances ([`scripts/sat_converse.py`](scripts/sat_converse.py) §5). An earlier version of this row said "checked, Lean + proof" and cited `Fit.b126_nonneg neighbours` — but `b126_nonneg` proves `q(b) ≥ 0` for a commuting `(P,K)` pair, which is a different statement. There is no Lean proof of Thm 3.8 in this package |
-| Prop 3.9 | the two preparations saturate with opposite signs | **checked exactly; converse settled** | `τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16`. With the Hamiltonian free the same four data give `R = sin²φ ∈ [0,1]`; with a *longitudinal* fixed `H = σ_x+σ_z`, `R = 44/93` against `4/31` at identical data; in `n = 4`, `176/651` against `16/217`. The data fix `R` only for a **transverse** two-level `H`, where `R = s_y²/((1−s_z²)(s_y²+s_z²))` and saturation is `ν = ½` or `⟨σ_x⟩ = 0`. Evidence: `saturation_hunt.md`, `scripts/sat_converse.py` |
+| Prop 3.9 | the two preparations saturate with opposite signs | **checked exactly; converse settled** | `τ± = ∓2 artanh(sin 2ωt)`, `τ̇²/(4gS) = 1` to `1e-16`. With the Hamiltonian free the same four data give `R = sin²φ ∈ [0,1]`. With `H` fixed the data determine `R` only at **two levels**, and only when `H` is transverse or purely longitudinal: at transverse `H`, `R = s_y²/((1−s_z²)(s_y²+s_z²))` and saturation is `ν = ½` or `⟨σ_x⟩ = 0`; at purely longitudinal `H = qσ_z`, `R = 0`. An **oblique** fixed `H` such as `σ_x+σ_z` (`v = (1,0,1)`) gives `44/93` against `4/31` at identical data, and at `n ≥ 3` it fails even for transverse `H` (`R = 1` against `0`). Evidence: `saturation_hunt.md`, `scripts/sat_converse.py`, `scripts/wall_exact.md` |
 | Thm 4.1 | biorthogonal idempotent survives opening: `Y_A = C_A − C_A²` | **checked, and the range of `λ` now exact** | the block identity with `C² = C`, no Hermiticity. For every complex `A` the dilation `C(A) = [[A,I],[A−A²,I−A]]` is idempotent with `Y_A = A−A²`, so **every** `λ ∈ ℂ` is attained (any multiset, any multiplicities); the 2×2 family `C_ν = [[ν,1],[ν(1−ν),1−ν]]` gives the corpus's `[[2,1],[−2,−1]]` at `ν = 2` with `Y_A = −2`. `Γ_b = √(1−4λ)` therefore ranges over `[0,∞)` and beyond, not over `[0,1]`; orthogonality restores `λ ∈ [0,¼]`. The census survives only as an algebraic-multiplicity identity: `ν = ⅓` gives `Y_A = [[2/9,⅓],[0,2/9]]`, algebraic 2 and geometric 1, while `ν = ½` collapses to a scalar block. Reproduce with [`scripts/nn_census.py`](scripts/nn_census.py) |
 | Prop 4.2 | `K(k) = 1 + u²/E²`, `⟨K⟩ = 2 ⟺ E(0)E(π) = u²` | **checked + Lean** | `exit_closed_form`, `exit_line_alt_form`, and the 4000-point band average to machine zero |
 | Lemma 5.1 | `E_0, E_π` substitution | **checked** | the algebra behind `exit_line_alt_form` |
@@ -45,7 +45,7 @@ Three things the earlier passes had not produced:
    `H = v·σ` the ratio is `R = (v_x s_y − v_y s_x)²/(g(1−s_z²))`; for transverse `v` this reduces to
    `R = s_y²/((1−s_z²)(s_y²+s_z²))`, so the bound is saturated exactly when `ν = ½` or
    `⟨σ_x⟩ = 0`. The exhibit then sits at `ν = ½` instead of looking curated — and the general formula
-   also shows why the four data stop fixing `R` the moment `v` has a longitudinal component.
+   also shows why the four data stop fixing `R` the moment `v` has a component along the measurement axis (oblique).
 4. **Prop 3.5 is the paper's sharpest example and deserves the abstract.** A single positive
    contraction `A` extends to a projector with `X_A = A − A²` and to a disconnected state with
    `X_A = 0` — the same local block, the empty and the full weight. That is the cleanest
@@ -63,6 +63,6 @@ for (`4` mixed, `8 ln 2` pure), and one sentence reads stronger than its proof (
 … saturate": the four data fix the ratio only for a **two-level** system with Hermitian `H` transverse **or
 purely longitudinal** (at `n ≥ 3` even transverse `H` does not determine it: two states with
 `ν = 0.50007` and `0.50002` at the same `g` give `R = 1` against `0`) — free `H` gives
-`R` from 0 to 1, a longitudinal fixed `H` gives `44/93` against `4/31`, and `n = 4` gives `176/651`
+`R` from 0 to 1, an *oblique* fixed `H` (`σ_x+σ_z`) gives `44/93` against `4/31`, and `n = 4` gives `176/651`
 against `16/217`). Nothing was withdrawn; the first version of this bottom line said "nothing is
 false", and the red team found the clause that made it untrue.

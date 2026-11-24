@@ -179,7 +179,7 @@ NEW = [
       eq='R = &lang;P&#775;,T&rang;&sup2; / (&#8214;P&#775;&#8214;&sup2;&#8214;T&#8214;&sup2;) = cos&sup2; &ang;(P&#775;,T)',
       mathc='two-level, transverse H, g &gt; 0: R = s<sub>y</sub>&sup2;/((1&minus;s<sub>z</sub>&sup2;)(s<sub>y</sub>&sup2;+s<sub>z</sub>&sup2;)) &middot; saturated &hArr; &nu; = &frac12; or &lang;&sigma;<sub>x</sub>&rang; = 0',
       cap='the ratio is a squared cosine, so it sees the direction of the velocity',
-      say='Saturation is not a property of the census, the offset or the coupling; it is the statement that the velocity is aligned with [P,[P,F]]. In two levels with a transverse Hamiltonian the alignment is forced by the data, which is why the exhibit looks canonical rather than curated. With a longitudinal component it is not forced: two states with identical four data give 44/93 and 4/31.',
+      say='Saturation is not a property of the census, the offset or the coupling; it is the statement that the velocity is aligned with [P,[P,F]]. In two levels with a transverse Hamiltonian the alignment is forced by the data, which is why the exhibit looks canonical rather than curated. With an oblique component it is not forced: two states with identical four data give 44/93 and 4/31.',
       carry='A state, a Hamiltonian, and the four data: census, offset, cross weight, coupling.',
       check='R is a squared cosine, so it depends on the direction of P&#775;, which the four data do not fix.',
       arrive='Saturation &hArr; alignment, and a reading of which data determine the ratio.',

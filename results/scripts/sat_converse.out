@@ -86,7 +86,7 @@
   the four data fix C and ||dC/dt|| but not its direction, hence not R.
 
 ====================================================================================
-6. Fixed H with a longitudinal component: the data stop determining R
+6. Fixed OBLIQUE H (sigma_x + sigma_z): the data stop determining R
 ====================================================================================
   H = sigma_x + sigma_z fixed, region = e_1, rank-one states
     state     |s|     nu         tau   Tr X_A         g      dtau/dt                 R
@@ -103,8 +103,10 @@
   s1: spec A_C = [0.5  0.75]  spec X_A = [0.1875 0.25  ]  tau = -1.098612289  Tr X_A = 0.437500000  g = 1.937500000  S = 9.333333333  R = 0.270353302611
   s2: spec A_C = [0.5  0.75]  spec X_A = [0.1875 0.25  ]  tau = -1.098612289  Tr X_A = 0.437500000  g = 1.937500000  S = 9.333333333  R = 0.073732718894
   176/651 = 0.270353302611    16/217 = 0.073732718894
-  So the four data determine R only for a transverse two-level Hamiltonian; that is the
-  whole of the case in which Proposition 3.9 is a consequence rather than an example.
+  Careful with the words: sigma_x + sigma_z is OBLIQUE, not longitudinal. Longitudinal means
+  v aligned with the measurement axis (pure q sigma_z), and there R = 0 is determined.
+  So at two levels with Hermitian H the data determine R for transverse AND purely
+  longitudinal H, and not otherwise; at n >= 3 they do not even for transverse H.
 
 ====================================================================================
 7. WPMK's rank-one gap is the 2x2 Gram determinant
