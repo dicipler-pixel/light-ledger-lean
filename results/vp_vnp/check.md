@@ -136,10 +136,19 @@ three-legged star with independent leg lengths `l₁, l₂, l₃`,
     S₁ = 21Σlᵢ² + 6Σ_{i<j} lᵢlⱼ,   S₂ = 18Σlᵢ² + 12Σ_{i<j} lᵢlⱼ,   9S₂ − 10S₁ = −24Σ_{i<j}(lᵢ−lⱼ)² ≤ 0,
 
 so `R ≤ 5/3` with equality exactly at equal positive legs (I re-derived both forms symbolically).
-Every one of the 32767 cuts also satisfies `9S₂ − 10S₁ ≤ −24`, so no single split reaches 5/3.
+Every one of the 32767 nontrivial cuts satisfies `10S₁ − 9S₂ ≥ 24` (equality at the 5-element
+split `{0,2,3,6,7}`), and the best single-cut ratio is exactly **3/2**, so no single split
+reaches 5/3. For two-split trees the two-variable form satisfies the copositivity test with
+slack ≥ 26.77 over 20000 sampled laminar pairs, so no two-split tree is a counterexample either.
+The cross terms can be *negative* (`10c − 9d = −40` at one nested pair), so the bound cannot be
+proved as a sum of termwise nonnegative pieces — that route is closed.
 Heuristic cluster-star and cluster-tree searches found nothing above 5/3, and a four-point
-inequality LP certificate is infeasible — but no general tree bound exists. Treat
-"sup over trees = 5/3" as conjectural at n=2.
+inequality LP certificate is infeasible. My own independent search: 4000 random
+hierarchical clusterings with optimally chosen weights reach only 1.5164
+([`tree_random_search.py`](tree_random_search.py)), and a hill-climb over laminar families seeded
+at the star — 8 restarts, 900 moves each, weights re-optimised exactly at every step — never
+improves on exactly 5/3 and returns the star ([`tree_hillclimb.py`](tree_hillclimb.py)). So no
+general tree bound exists. Treat "sup over trees = 5/3" as conjectural at n=2.
 
 **5/2 is exact for three-segment character products.** A placement whose three coordinates
 are nonzero linear functionals `φ₁, φ₂, φ₃` of the matrix, with arbitrary nonnegative segment
