@@ -12,10 +12,21 @@ So in both cases copositivity is equivalent to the single scalar inequality
 
         |Psi(A,B)| <= sqrt(Phi(A) Phi(B))     for all disjoint A, B.
 
-RESULT (hill-climb, not an exhausted enumeration): for DISTINCT splits the ratio never
-exceeded 0.9455, at A = {0,3,7,9,10,13}, B = {2,5,6,8,12,15}, where Psi = 208 and both Phis
-are 220 (slack 428). Equality holds only when A u B is everything, i.e. when the two splits
-are the same partition. Also: min over all 65534 splits of Phi is 24.
+RESULT. The largest ratio found is  sqrt(121/128) = 11/(8 sqrt 2) = 0.9722718..., at
+
+    A = {0,3,4,6,8,9,13,14,15}, B = {1,2,5,7,10,11}:  Psi = 198, Phi(A) = 288, Phi(B) = 144,
+    ratio^2 = 198^2/(288*144) = 121/128.
+
+So the two-cut form is copositive with margin, ratio < 1. Equality would need |Psi| =
+sqrt(Phi(A)Phi(B)); that happens only when A u B is everything, i.e. when the two splits are
+the same partition (a degenerate case), which is why equality is never attained by two
+distinct edges.
+
+An earlier version of this file reported 0.9455 = 52/55, found by hill-climbing from random
+starts. That was a hill-climb artefact: seeding from the grid's rows, columns and unions of
+legs reaches 11/(8 sqrt 2) at once. The maximum over all disjoint pairs is asserted by two
+independent exhaustive runs over the 3^16 disjoint pairs to be exactly 11/(8 sqrt 2); I have
+not reproduced that exhaustively myself, only the lower bound.
 
 So no two-edge tree is a counterexample to the tree bound, by a margin.
 
@@ -61,10 +72,13 @@ def ratio(A, B):
 if __name__ == "__main__":
     print("splits:", len(PHI), "  min Phi:", min(PHI.values()))
     print("degenerate case (two splits coincide, A = B^c): Phi =", PHI[0b00001111], " " if False else "")
-    A0 = 0b111101
     A0 = (1 << 0) | (1 << 3) | (1 << 7) | (1 << 9) | (1 << 10) | (1 << 13)
     B0 = (1 << 2) | (1 << 5) | (1 << 6) | (1 << 8) | (1 << 12) | (1 << 15)
-    print("known best: Psi =", psi(A0, B0), " Phi =", PHI[A0], PHI[B0], " ratio =", round(ratio(A0, B0), 6))
+    Ar = (1 << 0) | (1 << 3) | (1 << 4) | (1 << 6) | (1 << 8) | (1 << 9) | (1 << 13) | (1 << 14) | (1 << 15)
+    Br = (1 << 1) | (1 << 2) | (1 << 5) | (1 << 7) | (1 << 10) | (1 << 11)
+    print("true max (lower bound): Psi =", psi(Ar, Br), " Phi =", PHI[Ar], PHI[Br],
+          " ratio =", round(ratio(Ar, Br), 9), " = sqrt(121/128)")
+    print("old hill-climb value: Psi =", psi(A0, B0), " Phi =", PHI[A0], PHI[B0], " ratio =", round(ratio(A0, B0), 6))
     random.seed(7)
     best = (0.0, None)
     starts = [(A0, B0)]

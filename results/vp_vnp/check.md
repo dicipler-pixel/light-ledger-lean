@@ -140,10 +140,13 @@ Every one of the 32767 nontrivial cuts satisfies `10S₁ − 9S₂ ≥ 24`, and 
 is exactly **3/2**, so no single split reaches 5/3. The minimum 24 is attained by 24 splits (12
 partitions), each with `a = b = 24` rank-1/rank-2 crossing pairs; the smallest have five elements,
 e.g. `{0,2,3,6,7}`. For two-split trees the copositivity test reduces to a single scalar inequality
-`|Ψ(A,B)| ≤ √(Φ(A)Φ(B))` on disjoint sets, and hill-climbing that ratio never exceeded **0.9455**
-(at `A = {0,3,7,9,10,13}`, `B = {2,5,6,8,12,15}`, where `Ψ = 208`, `Φ = 220`, `Φ = 220`, slack 428):
+`|Ψ(A,B)| ≤ √(Φ(A)Φ(B))` on disjoint sets, and the largest ratio found is **`√(121/128) = 11/(8√2) = 0.9722718…`**
+(at `A = {0,3,4,6,8,9,13,14,15}`, `B = {1,2,5,7,10,11}`, where `Ψ = 198`, `Ψ²/(Φ_AΦ_B) = 121/128`):
 the two-cut form is copositive with room to spare, and equality occurs only when the two splits
-are the same partition. So no two-split tree is a counterexample — see [`two_cut.py`](two_cut.py).
+are the same partition. (An earlier entry said `0.9455 = 52/55`; that was a hill-climb artefact —
+seeding from the grid's rows and columns finds `11/(8√2)` immediately. Two independent exhaustive
+runs over the `3¹⁶` disjoint pairs report this as the exact maximum; I have reproduced it as a
+lower bound only.) So no two-split tree is a counterexample — see [`two_cut.py`](two_cut.py).
 This is hill-climb evidence, not an exhausted enumeration.
 The cross terms can be *negative* — as low as **−68**, and that is exact: the minimum of
 `10n₁ − 9n₂` over all laminar pairs (equivalently over all disjoint pairs, by the nested-pair
