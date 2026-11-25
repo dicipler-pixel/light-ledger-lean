@@ -92,6 +92,22 @@ paper's convention and A9's side by side. The theorem was never in doubt, and ne
 in a paper but a defect in the audit, and it is kept rather than deleted because the same misreading
 would otherwise be made again.**
 
+**A10. The proof of Thm 5.4(b) needs `v = 0` separated: at `v = 0`, `W = r` and its factorisation
+proves nothing.** A real proof gap (found by the v4 swarm, member m10, and checked here symbolically in
+the paper's symbols). The proof writes *"Since `0 < r < W` and `u > 0`, `F(D) = 0` forces `u² = r²`"*, using
+`F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)`. At `v = 0` one has `E₀ = E_π`, so `W = w′ = E₀` and `r = √(E₀E_π) = E₀`,
+i.e. **`W = r`** and the factor `(W−r)` vanishes; the identity then reads `0 = 0` and carries no
+implication. It is not a formality: at `(v,w,u) = (0,1,½)`, `r = W = √3/2`, `D = 1` and `F = −√3/4`, so
+`F(D) = 0` is false while `F(D)F(−D) = 0` is true.
+`v = 0` is inside the stated domain (the domain lemma says `0 ≤ v < w`) and (b) is quoted at `v = 0`.
+**And `v = 0` is the only such point**: `W² − r² = ((E₀−E_π)/2)²` identically, so `W = r` iff `E₀ = E_π` iff
+`2vw = 0` iff `v = 0`. The conclusion is not in doubt — (c) already proves `θ = π/2 ⟺ u² = E₀E_π` at `v = 0`,
+and at `v = 0` the paper's `F` reduces exactly to `E w²(2u² − w²)`, which vanishes iff `u² = w²/2 = r²`.
+**Repair, one clause:** either restrict the forward implication to `v > 0` and invoke (c) at `v = 0`, or add
+the dimer computation `F = E w²(2u² − w²)` for `v = 0`. Reproducer:
+`results/scripts/exit_v4_thm54_v0_check.py`; ready-to-paste wording in
+[`results/edits/10_thm54_v0.md`](../edits/10_thm54_v0.md).
+
 **A8. The exit paper's Thm 3.1(1) prints a clause that is false: "and this needs no Hermiticity".**
 With the paper's own definition `X_A = B_C B_C^*` and the corpus's own oblique idempotent
 `C = [[2,1],[−2,−1]]` (`C² = C`, `C ≠ C*`): `A_C = 2`, so `A_C − A_C² = −2`; `T_A = (C−C²)_{AA} = 0`;
