@@ -71,6 +71,20 @@ rank-1 partners and the rank-1 graph is connected, so `R` is `0/0` rather than i
 "a nonnegative combination of cuts from a laminar family" means a **rooted** family of sets, i.e. a
 tree together with a choice of root, not an unrooted tree.
 
+**The sharpest form, in one line.** With `χ_M(x) = (−1)^{⟨M,x⟩}` the Walsh characters and
+`E₉`, `E₆` the Walsh energies of `M := 2WK − K∘K` on the nine rank-1 and six rank-2 character
+directions, exactly
+
+    Q = E₉ + (21/2)·E₆,      (84/8 = 21/2)
+
+and the star attains `E₉ = 10.5|E₆|` (`E₉ = 94.5`, `E₆ = −9`). So the tree bound is:
+
+    the rank-2 Walsh energy of a laminar kernel is at most 1/10.5 of its rank-1 Walsh energy.
+
+Practical consequence: in 40 random laminar families `E₆` was **never negative**, so the ratio is
+only tested near the star — which is why two runs of random search found nothing, and where a
+search aimed at the tight case should start.
+
 ## 4. The conjecture
 
 **Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
