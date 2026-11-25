@@ -1,0 +1,136 @@
+# The exit paper v4, tested: what its own archive says when it is run
+
+**What this pass had that the earlier audit did not.** *The Weight Between and the Exit Line* v4 arrived
+complete: the LaTeX (`paper/weight_between_exit_line_v4.tex`, 414 lines), ten Python scripts, their outputs,
+two Lean projects, and the five false controls — plus a v3→v4 review ledger. Until now the paper was a PDF
+and a rendered page, so every claim about it was a claim about prose. Everything below is a claim about
+something that was run.
+
+Sources are under `.scratch/fit/exit_v4/` (extracted from the attachment, untouched); the runner's copy is
+`.scratch/exitrun/`, and the pristine outputs it is compared against are `.scratch/pristine/`. The `.scratch/`
+tree is the cache the audit's own index describes; nothing here is a tracked artefact except this note, the
+reproducer it names, and the two corrections it records.
+
+---
+
+## 1. The one defect that survives, now with a formal witness
+
+**Thm 3.1(1): "… with `C² = C`, `X_A = A_C − A_C²`, and this needs no Hermiticity."** False as printed.
+On the corpus's own oblique idempotent `C = [[2,1],[−2,−1]]`: `A_C = 2`, `F_A = −2`, `T_A = 0`,
+`B_C = 1`, `X_A = B_C B_C^* = 1`, so the printed split asserts `−2 = 1`; the block identity gives
+`F_A = T_A + B_C E_C` with `E_C` the `(1,0)` block, and `B_C E_C = −2` is right.
+
+**New evidence, from the paper's own Lean.** The package proves both halves of the sentence and the
+sentence straddles them:
+
+| file | theorem | hypothesis on `C` | conclusion |
+|---|---|---|---|
+| `MatterGas/Boundary.lean:47` | `block_defect_identity` | `hC : C.IsHermitian` | `A − A² = T_A + X_A` |
+| `VOTKP/MatterDisk.lean:63` | `idempotent_cross` | none | `B E = A − A*A` |
+
+So the `[L]` badge on item (1) points at a theorem that *assumes* the Hermiticity the sentence says is not
+needed, while the paper's Thm 4.1 states the correct non-Hermitian form (`Y_A = BE = A − A²`) and cites it.
+The repair is to make item (1) say what `idempotent_cross` says — no new formalisation required.
+Registered as **A8** in [`formal/FAILURES.md`](formal/FAILURES.md); [`edits/07`](edits/07_thm31_no_hermiticity.md)
+carries the wording.
+
+## 2. The other defect was mine, and it is withdrawn
+
+**A9 is wrong.** It claimed the proof of Thm 5.4(b) carries a spurious `+u²` and that its arithmetic does
+not close. The paper defines `r = √(E₀E_π)` and says the quadratic's roots are `w²`, `v²` (the opened
+hoppings). A9 substituted `r := E₀E_π` and evaluated at `w′²`, `v′²`. In the paper's reading every step of
+the proof is an exact identity — the quadratic is `(x−w²)(x−v²)`, `w² − v′² = ½(u²+r²+D)`,
+`F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)`, and the converse closes on `u² = r²`. The two numbers A9 printed
+(`−0.031515`, `−0.178356`) are `−21/200 ± 3√6/100`: precisely what the misreading computes. A9's real
+witness is `−21/200 + 3√6/100`; the paper's quadratic vanishes at `{9/100, 1} = {v², w²}`.
+
+Reproduce: `python3 results/scripts/exit_v4_thm54_check.py` (prints the paper's four identities and A9's
+two numbers side by side). FAILURES A9 now reads as a withdrawal, [`edits/08`](edits/08_thm54_quadratic.md)
+is withdrawn, and the reason is recorded in the file rather than deleted.
+
+## 3. The Lean package, compiled
+
+Lean 4.35.0, Mathlib prebuilt at `/opt/mathlib`, one file at a time with `LEAN_PATH` (no `lake build` here).
+
+| file | result |
+|---|---|
+| `MatterGas/Boundary.lean` | 0 errors |
+| `MatterGas/Saha.lean` | 0 errors |
+| `MatterGas/Scalar.lean` | 0 errors |
+| `MatterGas/Witness.lean` | 0 errors |
+| `MatterGas.lean` (umbrella) | fails **only** for want of the four `.olean`s — `lean file.lean` does not emit them |
+| `VOTKP/MatterDisk.lean` | 0 errors |
+
+**The five false controls do fail for the intended reason — once the oleans exist.** Without them every
+control dies at `import MatterGas` with "object file … does not exist", which demonstrates nothing; that is
+the state the archive ships in, and it is what the earlier review flagged as unaudited. Building the oleans
+by hand (`lean -o MatterGas/X.olean MatterGas/X.lean`, four times, then the umbrella) makes all five fail
+with `unsolved goals` at their own asserted-false line:
+
+```
+LowMomentsDetermineThird.lean:5:59  QuarterTooSmall.lean:4:39  ReverseChargeOrder.lean:4:69
+ScaleSensitivity.lean:4:63          ThermalAsBoundary.lean:4:35     — all "unsolved goals"
+```
+
+That is a positive result for the package and a one-line fix for it: ship, or document, the olean build.
+
+## 4. The scripts, rerun
+
+`python3` 3.12.14, numpy 2.5.3, sympy 1.14.0, mpmath 1.3.0, scipy 1.18.1 (the README names 3.13.18; the
+libraries match).
+
+| script | verdict |
+|---|---|
+| `s16_weight_between_checks_v2.py` | every quoted line reproduces; two last-digit differences (defect-split residual `3.99e-16` vs `1.87e-16`; projector recovery `5.27e-16` vs `6.80e-16`) — BLAS-rounding, inside the README's tolerance statement |
+| `s17_exit_converse_sympy.py` | output identical |
+| `s05b_predict_exit.py` | exits `0.7474015 / 0.5291503 / 0.2357262`, differences `+3.83e-8, −5.06e-10, −1.39e-8` — inside "about 5×10⁻⁸ or less" |
+| `s06_second_model_exit_law.py` | KILLED at three of four settings, `⟨K⟩ = 1.0224 / 1.0188 / 1.0150`; the paper's "≈1.02" matches |
+| `s11_exit_quarter_turn_v2.py` | KILLED at its own bar; gaps `3.9e-6 … 3.35e-2`, matching the paper's "4×10⁻⁶ to 3.4×10⁻²" |
+| `s15_exit_ladder_v2.py` | verdict 200/200 and residual `8.37e-12` reproduce **exactly**; **spacing `2.22e-8` and phase `6.59e-7` exceed the quoted `2e-8` and `4e-7`** |
+| `s18_census_rotation_vs_abel.py` | `7.57e-7` against the quoted `7.2e-7` — exceeded by 5% |
+
+**Three accuracy figures in the paper are reference-run values, not bounds.** The abstract says "the
+spacing agrees to `2×10⁻⁸`, the phase to `4×10⁻⁷`", and §5.5 says the rotation "equals `θ/π` to
+`7.2×10⁻⁷`". On this machine the corresponding maxima are `2.22×10⁻⁸`, `6.59×10⁻⁷`, `7.57×10⁻⁷` — each
+above the printed figure, the phase by 57%. The conclusion is unaffected (200/200 verdicts, and the
+agreement is still four to six digits), and the README already says quoted values are "the reference run
+quoted in the paper". The *abstract* is where the over-precision sits, and one word fixes it: "to" →
+"to about", or quote the three numbers as a reference run. This is the second environment on which the
+ladder's spacing exceeds its stated bound; the first was recorded in the earlier pass at `2.42×10⁻⁸`.
+
+## 5. Two database checks on the corpus the paper sits in
+
+**KnotInfo (release 2026.11.2, Livingston–Moore).** The twist-knot Alexander polynomials used by Atlas
+B50/B51/B52 are confirmed independently of the earlier derivation: `3_1: 1−t+t²`, `4_1: 1−3t+t²`,
+`5_2: 2−3t+2t²`, `6_1: 2−5t+2t²`, `7_2: 3−5t+3t²`, `8_1: 3−7t+3t²`. Their roots give the reducible
+locus `M = t + 1/t = 2 − 1/n` on the unit circle exactly for `n ≥ 1` (`M = 1, 1.5, 5/3` for 3₁, 5₂, 7₂)
+and off it for `n ≤ −1` (`M = 3, 2.5, 7/3` for 4₁, 6₁, 8₁) — Klassen's odd/even split, as B50's row says.
+And KnotInfo's own `signature_function` jumps at `θ/π = 0.3333333333`, `0.2300534562`, `0.1864294987` for
+3₁, 5₂, 7₂, which are `arccos(M/2)/π` for those same three `M`: the jump locus of B7 is the unit-circle
+Alexander root, confirmed from the database rather than from the derivation.
+
+**LMFDB (via its MCP endpoint).** The two primitive quadratic characters the B11 row needs are `3.b` and
+`4.b` (modulus 3 and 4, conductor 3 and 4, order 2, real) — retrieved. The value query then died:
+`lfunc_lfunctions` has no stored special value, and the endpoint dropped the connection mid-query and
+would not reconnect (two timeouts). So the L-value half was checked locally instead, to 16 digits:
+`2D(e^{iπ/3}) = (3√3/2)L(2,χ₋₃)` (agreement `1.1e-16`) and `4G = 4D(i) = 4L(2,χ₋₄)` (exact), with
+Humbert's `|d|^{3/2}ζ_F(2)/4π² = G/3` for `Q(i)` and `12 × G/3 = 4G`. B11's "two L-values of two
+different imaginary quadratic fields" therefore stands as written; the LMFDB half is a partial
+confirmation (the characters, not the values).
+
+## 6. What this pass does not claim
+
+* No edit has been applied to the paper. `edits/07` is the live one; `edits/08` is withdrawn.
+* The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here
+  (the suite uses no custom axioms by inspection, but that is inspection, not a kernel check).
+* `s15`'s 200 points and the verdict are reproduced; the *ladder form itself* is still [V] and the paper
+  still says so. Nothing here closes the open step.
+* The LMFDB value query failed; that part of §5 rests on mpmath, not on the database.
+
+## 7. One more thing, cross-corpus
+
+The paper's Thm 3.8 (`τ̇² ≤ 4gS` for orthogonal `P`) is Atlas **B208**, and the corpus's own
+`Refutations.lean` (`Fit.MThm8_fails_without_orthogonality`) shows the same inequality **fails** for a
+non-orthogonal idempotent (`625/16 > 5009/200`). The paper states it for projectors, so it is not in
+conflict — but the paper's §3 never says what happens off the orthogonal locus, and the Atlas does
+(B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.
