@@ -199,6 +199,21 @@ boundary in this family.
 | point-set induction on subsets | the restricted inequality fails for subsets at every size 2–10 |
 | Cauchy–Schwarz on `ρ_ef` | tight at the star (`1/2`, `k=3`) but false for `k ≥ 4` (`3/4`) |
 
+**The coarea identity (verified).** Let `P, P'` be independent uniform points of the tree, `L` its
+total length, `A_P` the component of `T∖P` not containing `P'`, `C_P'` likewise, and
+`σ(A,C) = Σ_{x∈A, y∈C} c_xy` with `c = 10[rank 1] − 9[rank 2]`. Then
+
+    Q = L² · E[σ(A_P, C_P')],
+
+with the exact expectation `E[σ] = (1/L²)[Σ_e w_e²Φ_e + Σ_{e≠f} w_e w_f σ(A_e, A_f)]` — which is
+the cut identity in probabilistic dress: for `e = f` the two orders of the two points give
+`σ = Φ_e`, and for `e ≠ f` the side of `e` holding `f` is fixed, so `σ` is constant on the
+rectangle. At the star this reads: `σ = −24` when `P, P'` are in different legs (probability 2/3)
+and `σ = +48` in the same leg (1/3), so `E[σ] = 0 = Q/L²`. **A proof has to reproduce that
+compensation: the good event carries twice the magnitude at half the probability.** (An earlier
+Monte Carlo of mine reported a ratio of 1.07–1.26 here; the bug was mine, in the same-edge case,
+and I withdraw it.)
+
 **The cleanest remaining formulation.** The 16 matrices are the edges of `K_{4,4}` (the grid is the
 line graph `L(K_{4,4})`): rank-2 pairs are **adjacent** edges (48), rank-1 pairs are **disjoint**
 edges (72). So the question is
