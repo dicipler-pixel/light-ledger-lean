@@ -150,6 +150,28 @@ at the star — 8 restarts, 900 moves each, weights re-optimised exactly at ever
 improves on exactly 5/3 and returns the star ([`tree_hillclimb.py`](tree_hillclimb.py)). So no
 general tree bound exists. Treat "sup over trees = 5/3" as conjectural at n=2.
 
+**The grid form (swarm m2, verified here).** There is exactly one unordered pair of
+2-dimensional subspaces `U, V` of `M₂(F₂)` with `U ∩ V = 0` and `(U ∪ V)∖{0} = GL₂`; writing
+`A = u + v` gives a bijection of the 16 matrices with a `4×4` grid, under which
+
+    rank(A−B) = 1  ⟺  A and B differ in both row and column,
+    rank(A−B) = 2  ⟺  A and B share a row or a column.
+
+(Checked over all 120 pairs, 0 mismatches; my first count of "nine such pairs" was wrong — my
+subspace list counted each subspace three times. There are 35 subspaces and one pair.) Hence, with
+`T` the total of `d²` over all pairs and `R, C` the same-row and same-column totals,
+
+    2(10S₁ − 9S₂) = 10T − 19(R + C),
+
+so the tree bound is exactly `R + C ≤ (10/19)T`. The star sits on the boundary: `S₁ = 81`,
+`S₂ = 90`, `T = 171`, and `R + C = 90 = (10/19)·171` exactly.
+
+In grid terms the extremiser is decoded: its three legs are the three colour classes of a
+1-factorisation of a `K_{3,3}` inside the grid, and the other 7 cells are the centre. The
+`K_{4,4}` analogue — four legs of size 4 — gives exactly `S₁ = S₂ = 192`, hence `R = 3/2`, and
+`10S₁ − 9S₂ = 192 > 0`. So size 3 is special: it is the only leg size that puts the bound on its
+boundary in this family.
+
 **Where a proof has to go, and where the two obvious routes die.**
 
 1. *No per-edge certificate.* With `G(S,T) = 10 n₁(S,T) − 9 n₂(S,T)` (`n_r` = rank-`r` pairs
@@ -166,7 +188,11 @@ general tree bound exists. Treat "sup over trees = 5/3" as conjectural at n=2.
    inequality is not preserved by collapsing one point at a time: the induction must carry a
    quantitative strengthening that is not yet identified
    ([`tree_pendant_step.py`](tree_pendant_step.py)).
-3. *Wider searches.* 180k random disjoint-block (star) placements with weights optimised:
+3. *Dead ends, now excluded* (m2, checked where cheap): a per-rectangle inequality
+   `3·(four sides) ≤ 10·(two diagonals)` fails on 3984 of 43200 rectangles; the per-point and
+   per-row forms fail at the star itself; and starifying a branching tree can *increase*
+   `10S₁ − 9S₂` (by 20/261), so "flatten the tree" is not a valid reduction.
+4. *Wider searches.* 180k random disjoint-block (star) placements with weights optimised:
    best **1.6073** ([`tree_partition_search.py`](tree_partition_search.py)). Together with the
    random-tree and hill-climb results, every search lands at or below 5/3 with the star the
    only maximiser found.
