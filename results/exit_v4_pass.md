@@ -177,7 +177,37 @@ Thm 5.2 "with nearest-cell hopping (`H_{ij} = 0` whenever the sites are more tha
 "assuming the cut falls on a bond of zero weight `½(x_i + x_j + 1)`". Reproduce:
 [`scripts/exit_v4_commutator_scope.py`](scripts/exit_v4_commutator_scope.py).
 
-## 7. What this pass does not claim
+## 7. Four directions that ran out of budget, and what their artefacts show
+
+Four of the swarm's nineteen directions were abandoned before a report was written — the members'
+budgets ended, so none of these has a verdict. Their scripts and notes survive under
+`.ultramath/smwwninom/`, and the results are worth keeping, labelled for what they are: evidence, not a
+submission.
+
+* **Prop 3.4 and 3.5 (member m4).** Both Hölder constants are sharp, including equality at `λ = ¼`. And the
+  projector extension is **not unique**: replacing both off-diagonal blocks by `−√(A−A²)` gives another
+  Hermitian idempotent with the same diagonal blocks and the same `X_A`. The member's reading is right and
+  is the point — line 139 says every `A` "has the projector extension `P_A = …`", i.e. exhibits one, and
+  never claims uniqueness. So the obvious attack fails on the paper's own wording. (20,000 seeded complex
+  tests; projector residual `2.2e-15`.)
+* **Thm 5.2's second half (member m7).** The passage from the entrywise identity to eigenvectors is correct,
+  and the proof it gives is what the paper should have: absolute summability from bandedness and exponential
+  decay, `‖C‖ ≤ K(1 + 2q/(1−q))` by Young's inequality, hence `Cr ∈ ℓ²` and `T(Cr) = λCr`, so `Cr` lies in
+  the same eigenspace; simplicity then gives `Cr = νr`, `ν = 0` included. Degenerate spectra, `Cr = 0`,
+  slowly decaying `r = 1/((c+1)log(c+2))` and non-normality do not break it, and the paper's
+  simplicity-qualified wording is exactly what the argument needs.
+* **Thm 4.1 and Prop 4.2 (member m2).** The algebraic-multiplicity statement holds on a *defective* `A`
+  (`Y_A` diagonal `0.25 + 0.18i`, `ν(1−ν)` matching, radial reconstruction error `0.0`), and the band average
+  is an exact integral: at `(v,u) = (0.5,0.3)`, `(0.1,0.8)`, `(0.8,0.05)` the quadrature agrees with
+  `1 + u²/(E₀E_π)` to `0`–`5e-51`.
+* **Thm 3.8 and Prop 3.9 (member m15) — the one I most wanted a verdict on.** Rerun here: on 120 generic
+  paths `τ̇² ≤ 4gS` with `max(lhs − rhs) = 0` and `min(rhs − lhs) = 1.46e3`; `‖T‖² − 2S` to `4e-13`
+  relative; the trace-pairing identity to `1.3e-10`; constructed `Ṗ ∝ T` paths saturate to `4e-13`
+  relative; and the Proposition pair over 4,206 time/sign cases with `|τ₊ + τ₋| ~ 3.7e-08` and
+  `|g − ω²| = 4.4e-16`. No violation of the inequality anywhere. That is what a negative result on this
+  theorem looks like, and it is the same conclusion the v3 round reached by a different route.
+
+## 8. What this pass does not claim
 
 * No edit has been applied to the paper. `edits/07` is the live one; `edits/08` is withdrawn.
 * The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here
