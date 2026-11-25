@@ -1,8 +1,9 @@
 # Edit 4 — the ladder spacing tolerance
 
-**Where:** *The Weight Between and the Exit Line* v4, abstract ("the spacing agrees to
-`2 × 10⁻⁸`") and §B.1 (line 439, "the relative spacing error is at most `1.7 × 10⁻⁸` over 400
-spacing pairs").
+**Where:** *The Weight Between and the Exit Line* v4, abstract (line 41: "the eigenvector residual is below
+`8 × 10⁻¹²`, the spacing agrees to `2 × 10⁻⁸`, the phase to `4 × 10⁻⁷`") and §5.3's evidence list
+(line 288: "the relative spacing error is at most `1.7 × 10⁻⁸` over 400 spacing pairs");
+`paper/weight_between_exit_line_v4.tex`, 414 lines.
 
 **What an independent check found.** A clean transcription of Appendix B.1 at all 200 seeded points
 (`N = 6000`, `L = 90`) reproduces 600 levels, 400 pairs, 16 outside, no filtered levels, 200/200
@@ -15,11 +16,24 @@ The tolerance is **implementation-sensitive at the 10⁻⁸ level** — the outl
 logits whose value moves with `L`, `N` and the BLAS threading. So the printed bound is the best case
 of one implementation, not a bound the construction guarantees.
 
+**Then a third implementation (24 Nov 2026).** The first rerun got `2.42 × 10⁻⁸` spacing and
+`2.92 × 10⁻⁷` phase. A second independent rerun of the same script, on a different machine
+(Python 3.12.14, numpy 2.5.3, mpmath 1.3.0), gets **spacing `2.22 × 10⁻⁸` and phase `6.59 × 10⁻⁷`**,
+with the residual and the 200/200 verdict reproduced exactly. So the phase is *also* above its printed
+`4.21 × 10⁻⁷`, by 57%, and it is above the `3 × 10⁻⁷` this edit first proposed to print. A bound that two
+implementations exceed is not a bound; it is a reference value.
+
 **Replace both figures with:**
 
-> the spacing agrees to `2.4 × 10⁻⁸` and the phase to `3 × 10⁻⁷` on the tested levels
-> (`N = 6000`, `L = 90`, single-threaded BLAS); the spacing outliers are near-saturated logits and
-> move in the eighth digit with `L`, `N` and the linear-algebra backend.
+> the spacing agrees to `2.5 × 10⁻⁸` and the phase to `7 × 10⁻⁷` on the tested levels
+> (`N = 6000`, `L = 90`, single-threaded BLAS); both maxima are reference values for that protocol — the
+> outliers are near-saturated logits whose value moves in the low digits with `L`, `N` and the
+> linear-algebra backend.
+
+And, separately, **the abstract's "the eigenvector residual is below `8 × 10⁻¹²`" is refuted by the
+paper's own appendix**: `s15_exit_ladder_v2` prints `8.37 × 10⁻¹²`, and both reruns reproduce
+`8.37 × 10⁻¹²`. Replace "below `8 × 10⁻¹²`" by "below `9 × 10⁻¹²`" (or print `8.4 × 10⁻¹²`), which costs
+nothing and cannot be contradicted by the page next to it.
 
 **Why print the larger number:** a reader who reimplements gets `2.42 × 10⁻⁸`, and a paper that
 claimed `1.7 × 10⁻⁸` would look wrong when it is merely tight. Printing the observed maximum with

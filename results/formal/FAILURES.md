@@ -6,6 +6,8 @@ Three kinds: statements false as printed (**A**), true statements not yet formal
 during this run (**D**, filled from the worker reports).
 
 Nothing here is discarded. An entry is closed only by a compiling theorem or a corrected paper.
+**One entry, A9, was withdrawn because the finding itself was wrong; it is kept, with the reason,
+as the record of the one time this audit manufactured a defect.**
 
 ---
 

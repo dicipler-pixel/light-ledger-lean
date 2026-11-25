@@ -98,6 +98,13 @@ quoted in the paper". The *abstract* is where the over-precision sits, and one w
 "to about", or quote the three numbers as a reference run. This is the second environment on which the
 ladder's spacing exceeds its stated bound; the first was recorded in the earlier pass at `2.42×10⁻⁸`.
 
+**A fourth is worse, because the paper's own appendix contradicts it.** The abstract says "the eigenvector
+residual is below `8×10⁻¹²`". Its own `s15_exit_ladder_v2` prints `8.37e-12`, and this rerun reproduces
+`8.37e-12` to three digits — so the residual is *not* below `8×10⁻¹²`, on the reference run or on this
+one. That is a printed bound violated by the printed evidence beside it, not an environment effect. The
+earlier pass recorded the same thing (`coverage_wb_exit.md`, `edits/04`); it stands, and it is the one
+number here that a reader can refute without running anything.
+
 ## 5. Two database checks on the corpus the paper sits in
 
 **KnotInfo (release 2026.11.2, Livingston–Moore).** The twist-knot Alexander polynomials used by Atlas
