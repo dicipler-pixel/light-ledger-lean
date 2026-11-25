@@ -81,9 +81,12 @@ and the star attains `E₉ = 10.5|E₆|` (`E₉ = 94.5`, `E₆ = −9`). So the 
 
     the rank-2 Walsh energy of a laminar kernel is at most 1/10.5 of its rank-1 Walsh energy.
 
-Practical consequence: in 40 random laminar families `E₆` was **never negative**, so the ratio is
-only tested near the star — which is why two runs of random search found nothing, and where a
-search aimed at the tight case should start.
+Practical consequence, and it is the most useful thing in this note: over 200 random laminar
+families `E₆` was **never negative** (smallest value `+16.0`), so the inequality is never actually
+tested by random sampling — the tight case lives near the star. Two runs of search, some 200,000
+families in total, found nothing for that reason and not because the bound is easy. Absence of
+counterexamples in random search here is **no evidence at all**; a search aimed at the tight case
+must start from the star's neighbourhood.
 
 ## 4. The conjecture
 
