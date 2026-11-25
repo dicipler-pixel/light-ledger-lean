@@ -145,7 +145,12 @@ e.g. `{0,2,3,6,7}`. For two-split trees the copositivity test reduces to a singl
 the two-cut form is copositive, and its **margin is only** `√(288·144) − 198 = 144√2 − 198 =
 5.6468…`, i.e. the ratio sits at `0.9723` of the bound. Equality occurs only when the two splits
 are the same partition. So the two-cut case is nearly tight — consistent with the star lying
-exactly on the boundary at `k = 3`. (An earlier entry said `0.9455 = 52/55`; that was a hill-climb artefact —
+exactly on the boundary at `k = 3`. The most negative *signed* ratio is exactly `−3/4`:
+`A = {5}` (a singleton, `Φ = 36`) against `B = {2,3,8,11,12,14}`, where `Ψ = −54` and
+`Φ(B) = 144`, so `−54/72 = −3/4`. Note `Φ(B) = 144 ≫ 48`: **the extreme negative correlation
+needs a cut with large `Φ`**, which undercuts the idea that a violating family must consist of
+low-`Φ` cuts, and therefore blocks upgrading the `k = 4,5` enumerations to unconditional ones by
+that route. (An earlier entry said `0.9455 = 52/55`; that was a hill-climb artefact —
 seeding from the grid's rows and columns finds `11/(8√2)` immediately. Two independent exhaustive
 runs over the `3¹⁶` disjoint pairs report this as the exact maximum; I have reproduced it as a
 lower bound only.) So no two-split tree is a counterexample — see [`two_cut.py`](two_cut.py).
