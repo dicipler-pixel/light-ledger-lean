@@ -225,6 +225,22 @@ boundary in this family.
 | Schur / variable elimination | the correct condition is *piecewise* (`b·w' ≥ 0 ⟹ C ≥ 0`, `b·w' < 0 ⟹ AC ≥ (b·w')²`), not `AC − (b·w')² ≥ 0`; exact counterexample with pivots `90, 6804, −816480` and `m* = 26.03 > 0`. And `Φ_k G' − ggᵀ` is not PSD (`−8596.47`) |
 | any pairwise-only argument | the star saturates `ρ_ef = 1/2 = 1/(k−1)` on **all three pairs at once**, so no argument built from two-split estimates can prove the bound — a `k`-wise inequality is required |
 
+**A closed form for star (disjoint) families.** The characters `χ_M(x) = (−1)^{⟨M,x⟩}` diagonalise
+`C` with eigenvalues `36` (trivial), `28` (nine of rank 1) and `−48` (six of rank 2), so
+`c_xy = (1/16)Σ_M λ_Mχ_M(x)χ_M(y)`. With `α_S(M) = Σ_{x∈S}χ_M(x)`, any two sets satisfy
+`Ψ(S,T) = (1/16)Σ_Mλ_Mα_S(M)α_T(M)`, and for a **disjoint** family (a star) collecting terms gives
+
+    Q = Σ_e w_e²[ (9/2)|S_e|(8−|S_e|) − (1/8)Σ_{M≠0}λ_Mα_e(M)² ]
+        + (1/16)Σ_M λ_M ( Σ_e w_eα_e(M) )².
+
+Verified exactly at the star (`Q = 0, 144, 156` for three weight vectors) and against direct
+computation on 500 random disjoint families with **zero** mismatches
+([`star_closed_form.py`](star_closed_form.py)). Note the baseline `(9/2)|S|(8−|S|)`: positive
+exactly when every block has at most 8 points, and at the three-line star it is exactly cancelled
+by the six rank-2 characters. This is the analytic handle for the star case; for **nested**
+families the corresponding character sums do not add, which is precisely where the difficulty
+sits.
+
 **The coarea identity (verified).** Let `P, P'` be independent uniform points of the tree, `L` its
 total length, `A_P` the component of `T∖P` not containing `P'`, `C_P'` likewise, and
 `σ(A,C) = Σ_{x∈A, y∈C} c_xy` with `c = 10[rank 1] − 9[rank 2]`. Then
