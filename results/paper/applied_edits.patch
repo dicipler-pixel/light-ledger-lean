@@ -1,0 +1,85 @@
+--- .scratch/pristine_paper/weight_between_exit_line_v4.tex	2026-11-25 23:22:02.880241284 +0000
++++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/paper/weight_between_exit_line_v4.tex	2026-11-25 23:23:12.568690081 +0000
+@@ -61,11 +61,12 @@
+ \begin{proof}
+ $z-1=(1-2\nu)/\nu$ and $z+1=1/\nu$; $(e^\varepsilon-1)/(e^\varepsilon+1)=\tanh(\varepsilon/2)$; $1-(1-2\nu)^2=4\nu(1-\nu)$.
+ \end{proof}
+-Summed over the levels of the region, the rapidity is the signed offset
++The tangent form is machine-checked as \texttt{Fit.tanh\_log\_div\_two}; the odds identity and the window, the latter with no hypothesis on $\delta$, are \texttt{bridge\_general} and \texttt{real\_window\_iff} in \texttt{formal/Section2.lean}.
++For $0<C<I$ the rapidity, summed over the levels of the region, is the signed offset
+ \begin{equation}\label{eq:offset}
+ \tau=\sum_\nu\varepsilon_\nu=\Tr[\log(I-C)-\log C]=\log\frac{\det(I-C)}{\det C},
+ \end{equation}
+-which for a number-conserving Gaussian state is $\log P(N_A=0)/P(N_A=|A|)$. The reduced state is a product over the eigenmodes of $C$, so $P(0)=\prod(1-\nu)$ and $P(|A|)=\prod\nu$ \grade{T}. The census counts levels with $\nu(1-\nu)$ above a threshold, and is blind to the sign of $\Gamma$. For example, $\mathrm{diag}(0.2,0.8)$ and $\mathrm{diag}(0.2,0.2)$ have the same defect $C-C^2=0.16I$ and offsets $0$ and $\log16$.
++which for a number-conserving Gaussian state is $\log P(N_A=0)/P(N_A=|A|)$. The reduced state is a product over the eigenmodes of $C$, so $P(0)=\prod(1-\nu)$ and $P(|A|)=\prod\nu$ \grade{T}. A mode with $\nu\in\{0,1\}$ saturates one of the two products and the ratio is undefined there, with no continuous extension: along $C_t=\operatorname{diag}(at,1-bt)$ the offset tends to $\log(b/a)$, so two paths to the same endpoint give different values. The census counts levels with $\nu(1-\nu)$ above a threshold, and is blind to the sign of $\Gamma$. For example, $\mathrm{diag}(0.2,0.8)$ and $\mathrm{diag}(0.2,0.2)$ have the same defect $C-C^2=0.16I$ and offsets $0$ and $\log16$.
+ 
+ \begin{theorem}[the Cayley domain]\label{thm:cayley}
+ For $z\ne-1$, $|z+1|^2-|z-1|^2=4\Rea z$, so $|\Gamma|<1\iff\Rea z>0$ and $|\Gamma|=1\iff\Rea z=0$. For $z=e^W$, $|\tanh(W/2)|<1\iff\cos(\Ima W)>0$; on the principal branch this is $|\Ima W|<\pi/2$. \grade{T}
+@@ -85,7 +86,7 @@
+ \begin{theorem}[the weight between]\label{thm:weight}
+ For every such $C$:
+ \begin{enumerate}
+-\item (defect split) $F_A=T_A+X_A$; with $C^2=C$, $X_A=A_C-A_C^2$, and this needs no Hermiticity. \grade{T}\grade{L}
++\item (defect split) $F_A=T_A+X_A$ for $C=C^*$; for idempotents $X_A=A_C-A_C^2$. (Off the Hermitian locus the split uses $B_CD_C$, not $B_CB_C^*$ --- see Theorem~\ref{thm:open}.) \grade{T}\grade{L}
+ \item (order and size) $0\le X_A\le F_A\le\tfrac14I$, $0\le T_A\le F_A$, $\|B_C\|\le\tfrac12$, attained by $C=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$. \grade{T}\grade{L}
+ \item (two-sided) $X_A$ and $X_B$ have the same positive eigenvalues with multiplicity. So $N^\partial_\varepsilon(A)=N^\partial_\varepsilon(B)\le\rank B_C\le\min(a,b)$, and $\Tr X_A=\Tr X_B=\|B_C\|_F^2\le\tfrac14\min(a,b)$. \grade{T}
+ \item (comparison and recovery) $N^\partial_\varepsilon\le N^{\mathrm{raw}}_\varepsilon$, with equality when $C^2=C$. \grade{T}
+@@ -232,7 +233,7 @@
+ \subsection{An operator that commutes with the half-chain block}
+ Let $X$ be the cell-position operator, $X_{(c,\alpha),(c',\beta)}=c\,\delta_{cc'}\delta_{\alpha\beta}$.
+ \begin{theorem}[the commuting operator]\label{thm:commute}
+-Let $T=\tfrac12\{X+\tfrac12,H\}$. Then $[P,T]=0$, and $T=T_L\oplus T_R$ has no entries across the cut between cells $-1$ and $0$. Consequently
++Let $T=\tfrac12\{X+\tfrac12,H\}$, with nearest-cell hopping, so that the cut between cells $-1$ and $0$ falls on a single bond. Then $[P,T]=0$, and $T=T_L\oplus T_R$ has no entries across that cut, because the one crossing bond carries weight $\tfrac12(x_i+x_j+1)=0$. Consequently
+ \[
+ [C_R,T_R]=0,
+ \]
+@@ -252,7 +253,7 @@
+ 
+ The entry $T_{ij}=\tfrac12(x_i+x_j+1)H_{ij}$ crosses the cut only for $i=(-1,b)$, $j=(0,a)$, where $x_i+x_j+1=0$. So $T=T_L\oplus T_R$. Then $(PT)_{RR}=C_RT_R+P_{RL}T_{LR}=C_RT_R$ and $(TP)_{RR}=T_RC_R$. The listed entries follow from those of $H$.
+ \end{proof}
+-The construction is that of Peschel and of Eisler and Peschel for Hermitian chains~\cite{peschel03,peschel04,eislerpeschel13,eislerpeschel17}. What is new here is that it uses only $h(k)^2=E(k)^2I$. That relation survives the non-Hermitian opening, so the commuting operator survives with it. On the same PT-symmetric SSH model, Rottoli, Fossati and Calabrese find numerically a linearly weighted lattice entanglement Hamiltonian in a gapped setting~\cite{rottoli24}; their hopping and cut conventions differ from those used here and must be translated before sectors are compared. Biorthogonal entanglement spectra of non-Hermitian free fermions are developed in~\cite{chang20,herviou19}. This paper adds the exact entrywise commutation proof, valid without Hermiticity, the elliptic (Abel) phase tested against the edge levels, and its exact crossing on the Petermann line.
++The construction is that of Peschel and of Eisler and Peschel for Hermitian chains~\cite{peschel03,peschel04,eislerpeschel13,eislerpeschel17}. What is new here is that it uses only $h(k)^2=E(k)^2I$, together with the cut falling on a bond of zero weight. Without the second hypothesis $[P,T]=0$ survives but $T$ no longer splits at the cut, and $[C_R,T_R]\ne0$: a two-cell hop with $q^2=I$ and $h^2=E^2I$ gives $[C_R,T_R]_{(1,b),(2,b)}=25/32$ exactly. That relation survives the non-Hermitian opening, so the commuting operator survives with it. On the same PT-symmetric SSH model, Rottoli, Fossati and Calabrese find numerically a linearly weighted lattice entanglement Hamiltonian in a gapped setting~\cite{rottoli24}; their hopping and cut conventions differ from those used here and must be translated before sectors are compared. Biorthogonal entanglement spectra of non-Hermitian free fermions are developed in~\cite{chang20,herviou19}. This paper adds the exact entrywise commutation proof, valid without Hermiticity, the elliptic (Abel) phase tested against the edge levels, and its exact crossing on the Petermann line.
+ 
+ To pass from the entrywise identity to eigenvectors, take $T_R$ as its maximal operator on $\ell^2$, with domain $\{r\in\ell^2: T_Rr\in\ell^2\}$. For an eigenvector $r\in\ell^2$ of $T_R$, the kernel of $C_R$ decays exponentially and the entries of $T_R$ grow only linearly, so the sums defining $T_RC_Rr$ and $C_RT_Rr$ converge absolutely and agree. Hence $C_R$ maps each eigenspace of $T_R$ into itself, and a simple eigenvector of $T_R$ is an eigenvector of $C_R$. No completeness or diagonalizability of $T_R$ is claimed.
+ 
+@@ -315,7 +316,7 @@
+ \[
+ \mathcal F(D)\,\mathcal F(-D)=W\,r^2u^2\,(W+r)^2\,(W-r)\,(u^2-r^2).
+ \]
+-Since $0<r<W$ and $u>0$, $\mathcal F(D)=0$ forces $u^2=r^2=E(0)E(\pi)$.
++For $v>0$ one has $W^2-r^2=((E_0-E_\pi)/2)^2>0$, so $W>r$ and $\mathcal F(D)=0$ forces $u^2=r^2=E(0)E(\pi)$. At $v=0$, where $W=r=E_0$, the same $\mathcal F$ reduces exactly to $\mathcal F=E_0w^2(2u^2-w^2)$, which vanishes if and only if $u^2=w^2/2=r^2$.
+ 
+ Conversely, on $u^2=r^2$ we have $\delta=0$, $D=2Wu$, $w^2=W(W+u)$ and $w^2-v'^2=u(W+u)$. Then $s^2=w^2/(W+u)^2=W/(W+u)=1/(1+k')$. The remaining equivalences are Proposition~\ref{prop:petermann}.
+ 
+@@ -323,7 +324,7 @@
+ 
+ (c) At $v=0$, $H$ is a direct sum of dimers on $\{(c,b),(c+1,a)\}$ with matrix $\begin{pmatrix}-iu&w\\w&iu\end{pmatrix}$ and $E=\sqrt{w^2-u^2}$. The half-chain $c\ge0$ contains whole dimers, whose blocks are idempotent with $\nu\in\{0,1\}$, and the single site $(0,a)$ of the cut dimer. For that site, $\nu=\tfrac12(1-iu/E)$, so $z=(E+iu)/(E-iu)$ has $|z|=1$ and $\varepsilon=2i\arctan(u/E)=2i\arcsin(u/w)$. At $v=0$ we have $v'=0$, $k=0$, $K=\pi/2$ and $F(\phi\,|\,0)=\phi$, so $s=u/w$ and $\theta=2\arcsin(u/w)$. The level leaves where $2\arcsin(u/w)=\pi/2$, that is $w^2=2u^2$, and $E(0)E(\pi)=w^2-u^2=u^2$ there.
+ \end{proof}
+-Sympy confirms that $\mathcal F$ vanishes on the line, and that the product reduces to the factored form above. Script \texttt{s15\_exit\_ladder\_v2} returns $|\theta-\pi/2|\le6.7\times10^{-16}$ on the line at six values of $v$, and the dimer limit to $2.2\times10^{-16}$ \grade{V}.
++Sympy confirms that $\mathcal F$ vanishes on the line, and that the product reduces to the factored form above. Script \texttt{s15\_exit\_ladder\_v2} returns $|\theta-\pi/2|\le6.7\times10^{-16}$ on the line at six values of $v$; its dimer branch checks the $k=0$ reduction $\theta=2\arcsin(u/w)$ to $2.2\times10^{-16}$. The dimer spectrum itself is checked separately: at $v=0$ the block is $C_R=[\nu]\oplus P_d\oplus\cdots$ with $P_d^2=P_d$, the single level has $\Gamma=iu/\sqrt{w^2-u^2}$, and it crosses the rim exactly at $w^2=2u^2$ \grade{V}.
+ 
+ \begin{figure}[!htbp]\centering
+ \includegraphics[width=\textwidth]{../figures/fig09_exit_ladder_v2.png}
+@@ -346,8 +347,9 @@
+ \begin{tabular}{p{0.62\textwidth}l}\toprule
+ Result & Grade\\\midrule
+ Bridge & \grade{T}\grade{L}\\
+-Cayley domain (real cases also in Lean) & \grade{T}\\
+-Weight between: split, order, two-sidedness, comparison, trace, local unitaries & \grade{T}\grade{L} (Lean: algebraic subclaim)\\
++Cayley domain (real cases also in Lean) & \grade{T}\grade{L}\\
++Weight between: split, order, trace & \grade{T}\grade{L} (Lean: algebraic subclaim)\\
++Weight between: two-sidedness, comparison, local unitaries & \grade{T}\\
+ Operator-norm stability, near-projector comparison, Hölder radius & \grade{T}\\
+ Projector extension and three exact limits of the one-body record & \grade{T}\\
+ $4\Tr X_A\le I_G$, sharp; upper bound with margin, none without & \grade{T}\grade{V}\\
+--- .scratch/pristine_paper/README.md	2026-11-25 23:22:48.061804900 +0000
++++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/README.md	2026-11-25 23:22:48.068472222 +0000
+@@ -24,7 +24,7 @@
+ 
+ | Script | What it checks | Run time |
+ | :--- | :--- | :--- |
+-| `s15_exit_ladder_v2.py` | Eigenvector residual of `C_R` on the selected edge eigenvectors of `T_R` (600 levels, three per point, asserted), the ladder spacing (400 pairs) and phase at 200 random points, the in/out verdict, the dimer limit, the exit line, the maximum of s at the test points | about 15 s |
++| `s15_exit_ladder_v2.py` | Eigenvector residual of `C_R` on the selected edge eigenvectors of `T_R` (600 levels, three per point, asserted), the ladder spacing (400 pairs) and phase at 200 random points, the in/out verdict, the `k = 0` phase identity, the exit line, the maximum of s at the test points | about 15 s |
+ | `s16_weight_between_checks_v2.py` | On 400 random contractions: the defect identity, the two order diagnostics, the positive-spectrum agreement, the ordered-eigenvalue comparison and the norm-stability estimate. On 64 interior covariances: the two information inequalities. Also the sharp family, 100 orthogonal projectors (pure Slater states) and the saturating pair | about 2 s |
+ | `s17_exit_converse_sympy.py` | The symbolic factorisation behind Theorem 5.4(b), both directions | about 10 s |
+ | `s18_census_rotation_vs_abel.py` | Plain finite blocks, no commuting operator: the census rotation against the Abel phase at nine points | about 1 s |
