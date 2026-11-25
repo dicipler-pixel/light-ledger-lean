@@ -142,8 +142,10 @@ partitions), each with `a = b = 24` rank-1/rank-2 crossing pairs; the smallest h
 e.g. `{0,2,3,6,7}`. For two-split trees the copositivity test reduces to a single scalar inequality
 `|Ψ(A,B)| ≤ √(Φ(A)Φ(B))` on disjoint sets, and the largest ratio found is **`√(121/128) = 11/(8√2) = 0.9722718…`**
 (at `A = {0,3,4,6,8,9,13,14,15}`, `B = {1,2,5,7,10,11}`, where `Ψ = 198`, `Ψ²/(Φ_AΦ_B) = 121/128`):
-the two-cut form is copositive with room to spare, and equality occurs only when the two splits
-are the same partition. (An earlier entry said `0.9455 = 52/55`; that was a hill-climb artefact —
+the two-cut form is copositive, and its **margin is only** `√(288·144) − 198 = 144√2 − 198 =
+5.6468…`, i.e. the ratio sits at `0.9723` of the bound. Equality occurs only when the two splits
+are the same partition. So the two-cut case is nearly tight — consistent with the star lying
+exactly on the boundary at `k = 3`. (An earlier entry said `0.9455 = 52/55`; that was a hill-climb artefact —
 seeding from the grid's rows and columns finds `11/(8√2)` immediately. Two independent exhaustive
 runs over the `3¹⁶` disjoint pairs report this as the exact maximum; I have reproduced it as a
 lower bound only.) So no two-split tree is a counterexample — see [`two_cut.py`](two_cut.py).
