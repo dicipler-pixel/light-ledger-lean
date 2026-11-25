@@ -204,7 +204,7 @@ boundary in this family.
 | route | why it fails |
 |---|---|
 | per-edge / per-split certificates | a laminar pair gives `G(S,T)` as low as **−68** (exactly; exhaustively, at the nested pair `T = {9,11,13,15} ⊂ S = {0,2,4,6}ᶜ`, where `n₁ = 4`, `n₂ = 12`), so no sum of nonnegative per-edge terms exists — see [`cross_term.py`](cross_term.py) |
-| pendant-edge induction | the step needs `Q₀ ≥ T²/36`, false in 2343 of 6000 random tests |
+| pendant-edge induction | **not excluded — an earlier entry here was wrong.** The step needs `Q₀ ≥ T²/36` only when `T < 0`; the old number came from trees built on subsets of the points and from applying the test without that restriction. Corrected: over 3000 trees on all 16 points there are 49,402 collapses with `T < 0`, and the minimum of `36Q₀ − T²` among them is **+75,719** — the condition held in every case that bites. So this route is **open** and is the most classical of those left — see [`pendant_condition.py`](pendant_condition.py) |
 | per-rectangle inequality in the grid | no constant works: at the star the rectangle ratios are 2, 3, 4, and over all four-point tree metrics the ratio is **unbounded** (two points coincident on one side of a long internal edge). The exact bookkeeping is `Σ_rect sides = 3S₂`, `Σ_rect diagonals = S₁`, so the bound is `Σ_rect(sides − 3·diagonals) ≤ S₁/3`, with equality at the star — see [`rectangles.py`](rectangles.py) |
 | per-row, per-point forms | already fail **at the star itself** |
 | starification of a branching tree | can increase `10S₁ − 9S₂` (by 20/261), so "flatten the tree" is not a reduction |
@@ -263,15 +263,24 @@ families may be the natural repair of the "$k\le5$" attempt.
    splits have `G(S,S) ≥ 24`, but the cross terms are genuinely negative: one nested pair gives
    `10n₁ − 9n₂ = −40`. So the form is not a sum of nonnegative per-edge pieces, and no
    termwise sum-of-squares certificate can exist. Any proof must use the laminar family globally.
-2. *The one-point induction needs a stronger hypothesis than the theorem.* Fix a matrix `A` at
+2. *The one-point induction is OPEN, not closed — and this entry was wrong once already.* Fix a matrix `A` at
    distance `l` from an attachment point `p` of a tree on the other 15. Then exactly
    `10S₁ − 9S₂ = Q₀ + 2Tl + 36l²`, with `Q₀` the value when `A` is collapsed onto `p`,
    `T = Σ_B w(A,B) d(p,B)`, `w = +10` on rank-1 and `−9` on rank-2 pairs, and `36 = 10·9 − 9·6`
    (every matrix has exactly 9 rank-1 and 6 rank-2 partners). So `Q ≥ 0` for all `l ≥ 0` iff
-   `Q₀ ≥ T²/36`. That sufficient condition **fails** in 2343 of 6000 random tests, so the
-   inequality is not preserved by collapsing one point at a time: the induction must carry a
-   quantitative strengthening that is not yet identified
-   ([`tree_pendant_step.py`](tree_pendant_step.py)).
+   `Q₀ ≥ T²/36`, but **only when `T < 0`** (for `T ≥ 0` the quadratic opens upwards and the
+   condition is automatic). A first version of this entry claimed the condition fails in 2343 of
+   6000 tests; both the trees and the test were wrong — the trees were built on random *subsets*
+   of the 16 matrices, and cases with `T > 0` were counted as failures (the star's unrestricted
+   minimum of `36Q₀ − T²` is `−8100` at `T = +90`, which is harmless). Corrected
+   ([`pendant_condition.py`](pendant_condition.py)): over 3000 trees on all 16 points, of the
+   49,402 collapses with `T < 0` the minimum of `36Q₀ − T²` is **+75,719**. No failure. So the
+   induction is a live route, needing the statement
+
+       for every tree, every matrix `A` and every point `p` of it,  `Q(A moved onto p) ≥ T(A,p)²/36` whenever `T(A,p) < 0`,
+
+   a strict strengthening of the conjecture which implies it by induction on the number of
+   distinct locations. Nothing here proves that strengthening.
 3. *Dead ends, now excluded* (m2, checked where cheap): a per-rectangle inequality
    `3·(four sides) ≤ 10·(two diagonals)` fails on 3984 of 43200 rectangles; the per-point and
    per-row forms fail at the star itself; and starifying a branching tree can *increase*

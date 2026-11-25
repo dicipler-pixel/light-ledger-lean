@@ -151,7 +151,7 @@ from the star returns the star, never above 5/3; and exact per-topology optimisa
 of topologies found no value above 5/3, the star being the only case where the minimum `m*` is 0.
 
 Ruled out, each for a specific reason: per-edge certificates (a laminar pair gives `G` as low as `−68`, exactly, at `{9,11,13,15} ⊂ {0,2,4,6}ᶜ`, so no termwise certificate exists);
-pendant-edge induction (needs `Q₀ ≥ T²/36`, false in 2343 of 6000 tests); per-rectangle and
+the one-point induction (open, not closed: it needs `Q₀ ≥ T²/36` when `T < 0`, and that survived 49,402 exact tests, so this route is live); per-rectangle and
 per-row inequalities (fail at the star); starification (can increase `Q`); the tangent cone at the
 star (every direction non-negative); a Delsarte/spectral argument on the rook graph (the graph carries only two classes, so such an
 argument returns nothing beyond `S₁` and `S₂`);
