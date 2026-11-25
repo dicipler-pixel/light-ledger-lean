@@ -105,6 +105,25 @@ does not live at the four-point level.
 So the tree value, if the conjecture holds, is strictly between the Euclidean 3/2 and the `ℓ¹` 5/2.
 Products do not help: an `ℓ²` product is a weighted average of its factors.
 
+**Two positivity facts, and an exact closed form.** Write `C` for the 16×16 weight matrix
+`c_xy`, `W` for the total length of the tree, `D = (d_xy)`, and `K := W·J − 2D`. Then
+
+1. every row of `C` sums to `10·9 − 9·6 = 36`, so `L := 36I − C` is **positive semidefinite**
+   (eigenvalues `0, 8^{×9}, 84^{×6}`). Hence `Σ_{x<y} c_xy (z_x − z_y)² = ⟨z, Lz⟩ ≥ 0` for
+   **every** real `z`, even though `C` has entries `−9`. The weight matrix defines a positive
+   semidefinite difference form;
+2. `K = Σ_e w_e σ_eσ_eᵀ` is a sum of positive semidefinite rank-one terms, hence **positive
+   semidefinite** — which is the classical statement that tree metrics are of negative type, in
+   one line;
+3. with `A := Σ_{x<y} c_xy = 288`, exactly
+   `Q = ¼[ W²A − W·tr(CK) + ½⟨C, K∘K⟩ ]`, where `∘` is the Hadamard product (checked against
+   direct computation to `10⁻¹⁵` on 200 random laminar families, and exactly at the star).
+
+So the conjecture can be stated with no reference to trees at all: *that expression is
+nonnegative for every `K` of the form `Σ_e w_e σ_eσ_eᵀ` with `σ_e` the indicator of a split in a
+laminar family.* Every previous route used the splits individually; facts 1–3 are the first that
+use only the two cones (`L ⪰ 0`, `K ⪰ 0`), and no one has exploited them yet.
+
 ## 6. Evidence, and what has been ruled out
 
 Exact search: every one of the 32767 splits has `10S₁ − 9S₂ ≥ 24`, with the best single-cut ratio
