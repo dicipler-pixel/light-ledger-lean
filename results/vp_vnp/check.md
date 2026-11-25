@@ -139,8 +139,12 @@ so `R ≤ 5/3` with equality exactly at equal positive legs (I re-derived both f
 Every one of the 32767 nontrivial cuts satisfies `10S₁ − 9S₂ ≥ 24`, and the best single-cut ratio
 is exactly **3/2**, so no single split reaches 5/3. The minimum 24 is attained by 24 splits (12
 partitions), each with `a = b = 24` rank-1/rank-2 crossing pairs; the smallest have five elements,
-e.g. `{0,2,3,6,7}`. For two-split trees the two-variable form satisfies the copositivity test with
-slack ≥ 26.77 over 20000 sampled laminar pairs, so no two-split tree is a counterexample either.
+e.g. `{0,2,3,6,7}`. For two-split trees the copositivity test reduces to a single scalar inequality
+`|Ψ(A,B)| ≤ √(Φ(A)Φ(B))` on disjoint sets, and hill-climbing that ratio never exceeded **0.9455**
+(at `A = {0,3,7,9,10,13}`, `B = {2,5,6,8,12,15}`, where `Ψ = 208`, `Φ = 220`, `Φ = 220`, slack 428):
+the two-cut form is copositive with room to spare, and equality occurs only when the two splits
+are the same partition. So no two-split tree is a counterexample — see [`two_cut.py`](two_cut.py).
+This is hill-climb evidence, not an exhausted enumeration.
 The cross terms can be *negative* — as low as **−68**, and that is exact: the minimum of
 `10n₁ − 9n₂` over all laminar pairs (equivalently over all disjoint pairs, by the nested-pair
 reduction) is −68, attained at `{9,11,13,15} ⊂ {0,2,4,6}ᶜ` with `n₁ = 4`, `n₂ = 12`. So the bound
