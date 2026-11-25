@@ -83,7 +83,18 @@ statement about CAT(0) or "prices", and the claim that 2101/1219 is the supremum
 ./build.sh
 ```
 
-It compiles `Seams.lean`, `Refutations.lean`, `Joins.lean` and `Thm38_one_mode.lean` with
+`Section2.lean` — the three statements *The Weight Between and the Exit Line* grades `[L]` on
+Proposition 2.1 but whose own package does not prove (3 theorems). Copied unchanged from the v4 swarm's
+member m5 and compiled here, so the claim has a durable path:
+
+| theorem | statement |
+|---|---|
+| `bridge_general` | `Γ = 1 − 2ν` for the odds `z = (1−ν)/ν`, with only `ν ≠ 0` (not `0 < ν < 1`) |
+| `real_window_iff` | `δ ≤ ν ∧ ν ≤ 1−δ ↔ \|1−2ν\| ≤ 1−2δ`, **with no hypothesis on `δ`** — covers reversed and empty windows |
+| `real_window_squared` | `(1−2δ)² − (1−2ν)² = 4(ν−δ)(1−δ−ν)` |
+
+It compiles `Seams.lean`, `Refutations.lean`, `Joins.lean`, `Thm38_one_mode.lean`, `VpVnp.lean` and
+`Section2.lean` with
 
 ```
 LEAN_PATH=<here>:<light>:<mattergas>:<votkp>:$LEAN_PATH

@@ -71,7 +71,7 @@ are the session's working cache, not part of the repository.
 ## Reproduce
 
 ```sh
-cd results/formal && ./build.sh      # Seams, Refutations, Joins, Thm38_one_mode — all four compile
+cd results/formal && ./build.sh      # Seams, Refutations, Joins, Thm38_one_mode, VpVnp, Section2 — all six compile
 ```
 Needs Lean 4.35.0 with Mathlib prebuilt and the three sibling libraries' oleans; `build.sh` names
 the paths and takes `LIGHT`, `MATTERGAS`, `VOTKP` overrides.
