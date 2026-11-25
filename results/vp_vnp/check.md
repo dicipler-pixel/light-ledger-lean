@@ -249,6 +249,13 @@ boundary, with the `2:1` coarea balance and the elimination `48 → 1728 → 0`)
 specific, checked reasons. What is not: the inequality itself. The evidence that (Q) is true is
 now very strong and completely non-deductive.
 
+**Claimed proofs that fail.** Three submissions claimed to settle the bound; each is a correct
+reformulation followed by a step that assumes it is closer to an inequality than it is. See
+[`claimed_proofs.md`](claimed_proofs.md) for the claims and the exact failing step. One by-product
+is worth keeping: over laminar families of size 6–20 the Gram matrix had at most **3** negative
+eigenvalues, against **14** for 40 arbitrary splits, so a sparse-certificate lemma for laminar
+families may be the natural repair of the "$k\le5$" attempt.
+
 **Where a proof has to go, and where the two obvious routes die.**
 
 1. *No per-edge certificate.* With `G(S,T) = 10 n₁(S,T) − 9 n₂(S,T)` (`n_r` = rank-`r` pairs
