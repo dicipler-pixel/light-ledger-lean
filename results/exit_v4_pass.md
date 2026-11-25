@@ -116,7 +116,17 @@ the claim should also be softened, because both routes degrade as `k → 0` (`k 
 `−1.4e-11`) and the slider reaches `v = 0.001`; and this touches nothing mathematical — not the ladder, not a
 quoted number, only the page's arithmetic about itself. (Found by the swarm's member m2; verified here.)
 
-**A fourth is worse, because the paper's own appendix contradicts it.** The abstract says "the eigenvector
+One robustness note from the same audit, recorded because it is *not* a contradiction and could be mistaken
+for one: `s11`'s per-point gate at `(u,v) = (0.7, 0.0656)` flips PASS→FAIL between runs, because the gate's
+non-increase slack is `1e-9` and the displayed gap moves from `9.93e-6` to `9.94e-6`. The paper quotes no
+per-point PASS, so nothing printed is wrong; the gate is just too tight to be portable.
+
+**A fourth needs no rerun at all, because the paper contradicts itself.** Line 41 says the residual is
+"below `8 × 10⁻¹²`"; line 287 says it is "at most `8.4 × 10⁻¹²`"; the shipped output prints `8.37e-12`. One
+number, three sentences, two pages apart — that is readable without running anything, and it is the sharpest
+form of the defect (swarm member m11's phrasing, which replaces my earlier rerun-based version).
+
+**A fifth, in the same family.** The abstract says "the eigenvector
 residual is below `8×10⁻¹²`". Its own `s15_exit_ladder_v2` prints `8.37e-12`, and this rerun reproduces
 `8.37e-12` to three digits — so the residual is *not* below `8×10⁻¹²`, on the reference run or on this
 one. That is a printed bound violated by the printed evidence beside it, not an environment effect. The

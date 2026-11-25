@@ -30,10 +30,11 @@ implementations exceed is not a bound; it is a reference value.
 > outliers are near-saturated logits whose value moves in the low digits with `L`, `N` and the
 > linear-algebra backend.
 
-And, separately, **the abstract's "the eigenvector residual is below `8 × 10⁻¹²`" is refuted by the
-paper's own appendix**: `s15_exit_ladder_v2` prints `8.37 × 10⁻¹²`, and both reruns reproduce
-`8.37 × 10⁻¹²`. Replace "below `8 × 10⁻¹²`" by "below `9 × 10⁻¹²`" (or print `8.4 × 10⁻¹²`), which costs
-nothing and cannot be contradicted by the page next to it.
+And, separately, **the abstract contradicts the paper's own body**: line 41 says "the eigenvector residual
+is below `8 × 10⁻¹²`", line 287 says it is "at most `8.4 × 10⁻¹²`", and the shipped
+`outputs/s15_exit_ladder_v2.txt:2` prints `8.37 × 10⁻¹²`. All three sentences are about one number, so this
+needs no rerun and no environment to refute — only reading two pages apart. Replace "below `8 × 10⁻¹²`" by
+"at most `8.4 × 10⁻¹²` in the reference run", which is what line 287 already says.
 
 **Why print the larger number:** a reader who reimplements gets `2.42 × 10⁻⁸`, and a paper that
 claimed `1.7 × 10⁻⁸` would look wrong when it is merely tight. Printing the observed maximum with
