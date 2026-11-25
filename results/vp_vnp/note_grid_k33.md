@@ -78,6 +78,19 @@ Equivalently, in any of the equivalent forms: `10S₁ ≥ 9S₂`; `R + C ≤ (10
 `K_{4,4}`, the total of `d²` over disjoint edge pairs is at least `9/10` of the total over adjacent
 pairs.
 
+**Why the four-point level cannot settle it.** Of the 36 sub-rectangles of the grid, each
+rank-1 pair is the diagonal of exactly one and each rank-2 pair is a side of exactly three, so
+the sums of squared distances over all rectangles satisfy
+
+    Σ_rect (four sides) = 3S₂,     Σ_rect (two diagonals) = S₁
+
+exactly. The conjecture is therefore equivalent to `Σ_rect (sides − 3·diagonals) ≤ S₁/3`, and at
+the star this is an **equality**: the left side is 27 and `S₁/3 = 27`. But no per-rectangle
+inequality can deliver it: at the star the rectangle ratios are 2, 3 and 4, and over all
+four-point tree metrics the ratio is unbounded (two points coincident on one side of a long
+internal edge). The difficulty is genuinely that the rectangles cannot all be bad at once — it
+does not live at the four-point level.
+
 ## 5. Where 5/3 sits
 
 | class of spaces | exact value of `sup R` | status |
