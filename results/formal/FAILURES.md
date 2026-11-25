@@ -92,6 +92,22 @@ paper's convention and A9's side by side. The theorem was never in doubt, and ne
 in a paper but a defect in the audit, and it is kept rather than deleted because the same misreading
 would otherwise be made again.**
 
+**A11. The commuting operator needs the cut to fall on a zero-weight bond, and the paper says so only four
+pages later.** Two independent findings of the same fact (this audit's own probe, and the v4 swarm's member
+m13, whose witness is exact). §5.2's sentence *"What is new here is that it uses only `h(k)² = E(k)²I`"*
+(line 255) omits the other hypothesis; the theorem statement omits it too. §5.5 item 4 does say "nearest-cell
+hopping", so the paper is not misdescribing itself in the end — but as printed, `T = T_L ⊕ T_R` fails as soon
+as a hop spans two cells, and `[C_R,T_R]` is then nonzero.
+**Exact witness (m13).** `z = e^{ik}`, `e(k) = 3 + z + z^{−1} ≥ 1`,
+`q = [[3i/4, 5z²/4],[5z^{−2}/4, −3i/4]]`, `h = e·q`, `E = e`, `P = (I−q)/2`. Then `q² = I`, so `h² = E²I`; `P`
+is idempotent with range two; the **global** `[P,T] = 0` holds; and on the half-chain
+`[C_R,T_R]_{(1,b),(2,b)} = 25/32` exactly (antisymmetric partner `−25/32`), while nearest-cell hopping gives
+`½(−1+0+1) = 0` for the one crossing bond. Verified here independently (0.7812499999999959 against 25/32).
+**Repair, one clause:** in Thm 5.2 and at line 255, add "with nearest-cell hopping" (or "assuming the cut
+falls on a bond of weight `½(x_i+x_j+1) = 0`"), and note that `[P,T] = 0` alone does not descend to the block.
+Reproducers: `results/scripts/exit_v4_commutator_scope.py` (numeric, `t₂ = 0.3`, interior commutator `7.8e1`)
+and the swarm's `check_commutation_counterexample.py` (exact).
+
 **A10. The proof of Thm 5.4(b) needs `v = 0` separated: at `v = 0`, `W = r` and its factorisation
 proves nothing.** A real proof gap (found by the v4 swarm, member m10, and checked here symbolically in
 the paper's symbols). The proof writes *"Since `0 < r < W` and `u > 0`, `F(D) = 0` forces `u² = r²`"*, using

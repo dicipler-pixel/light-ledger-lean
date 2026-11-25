@@ -150,6 +150,15 @@ one has `h² = (|q|² − u²)I` for *any* `q` — and the symbol identity `{∂
 `½(−2 + 0 + 1) = −½` instead of 0, so `(CT)_{RR} = C_RT_R + C_{RL}T_{LR}` keeps its second term and the
 **interior** commutator is `7.8 × 10¹` — not an artefact, and stable in the window.
 
+**An exact witness, found independently by the swarm (member m13) and verified here.** Take
+`z = e^{ik}`, `e = 3 + z + z^{−1} ≥ 1`, `q = [[3i/4, 5z²/4],[5z^{−2}/4, −3i/4]]`, `h = e·q`, `E = e`,
+`P = (I−q)/2`. Then `q² = I` so `h² = E²I`; `P` is idempotent with range two; the **global** `[P,T] = 0`
+holds; and `[C_R,T_R]_{(1,b),(2,b)} = 25/32` **exactly** (partner `−25/32`), computed from
+`[C_R,T_R] = T_RL P_LR − P_RL T_LR` with rational entries. I reproduced it independently
+(`0.7812499999999959`), and the reason my first two attempts read zero is worth recording: they were
+computing `[C,T]`'s RR block, which is zero *because* the global identity holds — the zero confirmed the
+premise and not the conclusion.
+
 The paper knows the hypothesis: §5.5 item 4 says "Theorem 5.2 uses only `h(k)² = E(k)²I` **and
 nearest-cell hopping**". But the theorem's own statement does not say it, and the abstract's "commutes
 entrywise with the half-chain correlation block" does not either. **Repair, one clause:** add to
