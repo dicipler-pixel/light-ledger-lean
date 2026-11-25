@@ -80,8 +80,8 @@ if __name__ == "__main__":
           " ratio =", round(ratio(Ar, Br), 9), " = sqrt(121/128)")
     print("old hill-climb value: Psi =", psi(A0, B0), " Phi =", PHI[A0], PHI[B0], " ratio =", round(ratio(A0, B0), 6))
     random.seed(7)
-    best = (0.0, None)
-    starts = [(A0, B0)]
+    best = (ratio(Ar, Br), (Ar, Br))          # seeded with the known optimum
+    starts = [(Ar, Br), (A0, B0)]
     for _ in range(60):
         a = random.getrandbits(16)
         b = random.getrandbits(16) & ~a
@@ -106,8 +106,41 @@ if __name__ == "__main__":
                 break
         if cur > best[0]:
             best = (cur, (A, B))
+    # structured seeds: grid rows, columns and unions of legs
+    U = [0, 6, 11, 13]; V = [0, 7, 9, 14]
+    cell = {u ^ v: (i, j) for i, u in enumerate(U) for j, v in enumerate(V)}
+    inv = {v: k for k, v in cell.items()}
+    seeds = []
+    for i in range(4):
+        seeds.append(sum(1 << inv[(i, j)] for j in range(4)))
+    for j in range(4):
+        seeds.append(sum(1 << inv[(i, j)] for i in range(4)))
+    for rows in ((0, 3), (1, 2), (0, 2), (1, 3)):
+        for cols in ((0, 1), (2, 3), (0, 2), (1, 3)):
+            seeds.append(sum(1 << inv[(i, j)] for i in rows for j in cols))
+    for s1 in seeds:
+        for s2 in seeds:
+            if s1 and s2 and (s1 & s2) == 0 and (s1 | s2) != FULL:
+                A, B = s1, s2
+                cur = ratio(A, B)
+                if cur is None:
+                    continue
+                for _ in range(4000):
+                    moved = False
+                    for _ in range(80):
+                        bit = 1 << random.randrange(16)
+                        A2, B2 = (A ^ bit, B) if random.random() < 0.5 else (A, B ^ bit)
+                        r2 = ratio(A2, B2)
+                        if r2 is not None and r2 > cur + 1e-15:
+                            A, B, cur = A2, B2, r2
+                            moved = True
+                            break
+                    if not moved:
+                        break
+                if cur > best[0]:
+                    best = (cur, (A, B))
     A, B = best[1]
-    print("best DISTINCT-split ratio found:", round(best[0], 6), "(copositive iff <= 1)")
+    print("best DISTINCT-split ratio found:", round(best[0], 9), "(copositive iff <= 1)")
     print("   A =", [x for x in range(16) if (A >> x) & 1])
     print("   B =", [x for x in range(16) if (B >> x) & 1])
     print("   Psi =", psi(A, B), " Phi(A) =", PHI[A], " Phi(B) =", PHI[B],
