@@ -150,6 +150,27 @@ at the star — 8 restarts, 900 moves each, weights re-optimised exactly at ever
 improves on exactly 5/3 and returns the star ([`tree_hillclimb.py`](tree_hillclimb.py)). So no
 general tree bound exists. Treat "sup over trees = 5/3" as conjectural at n=2.
 
+**Where a proof has to go, and where the two obvious routes die.**
+
+1. *No per-edge certificate.* With `G(S,T) = 10 n₁(S,T) − 9 n₂(S,T)` (`n_r` = rank-`r` pairs
+   separated by both splits), a tree gives `10S₁ − 9S₂ = Σ_{e,f} l_e l_f G(S_e,S_f)`. Single
+   splits have `G(S,S) ≥ 24`, but the cross terms are genuinely negative: one nested pair gives
+   `10n₁ − 9n₂ = −40`. So the form is not a sum of nonnegative per-edge pieces, and no
+   termwise sum-of-squares certificate can exist. Any proof must use the laminar family globally.
+2. *The one-point induction needs a stronger hypothesis than the theorem.* Fix a matrix `A` at
+   distance `l` from an attachment point `p` of a tree on the other 15. Then exactly
+   `10S₁ − 9S₂ = Q₀ + 2Tl + 36l²`, with `Q₀` the value when `A` is collapsed onto `p`,
+   `T = Σ_B w(A,B) d(p,B)`, `w = +10` on rank-1 and `−9` on rank-2 pairs, and `36 = 10·9 − 9·6`
+   (every matrix has exactly 9 rank-1 and 6 rank-2 partners). So `Q ≥ 0` for all `l ≥ 0` iff
+   `Q₀ ≥ T²/36`. That sufficient condition **fails** in 2343 of 6000 random tests, so the
+   inequality is not preserved by collapsing one point at a time: the induction must carry a
+   quantitative strengthening that is not yet identified
+   ([`tree_pendant_step.py`](tree_pendant_step.py)).
+3. *Wider searches.* 180k random disjoint-block (star) placements with weights optimised:
+   best **1.6073** ([`tree_partition_search.py`](tree_partition_search.py)). Together with the
+   random-tree and hill-climb results, every search lands at or below 5/3 with the star the
+   only maximiser found.
+
 **5/2 is exact for three-segment character products.** A placement whose three coordinates
 are nonzero linear functionals `φ₁, φ₂, φ₃` of the matrix, with arbitrary nonnegative segment
 lengths `w`, has `R ≤ 5/2`, and 5/2 is attained. With `G_r` the Gram matrix of the cut
