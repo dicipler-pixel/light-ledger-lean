@@ -105,6 +105,17 @@ quoted in the paper". The *abstract* is where the over-precision sits, and one w
 "to about", or quote the three numbers as a reference run. This is the second environment on which the
 ladder's spacing exceeds its stated bound; the first was recorded in the earlier pass at `2.42×10⁻⁸`.
 
+**And the rendered page makes a fifth claim about itself that its own JavaScript breaks.** The Conventions
+say the browser's Carlson-`R_F` integrals match the scripts "to `10⁻¹⁵`". The page computes
+`kp = sqrt(1-k*k); Kp = Kk(kp)` with `Kk(k) = RF(0, 1-k*k, 1)`, so the parameter `kp²` is the square of a
+rounded root: at the seed-15 point `k = 0.03127755104545996` the page gives `4.852091395600401` where the
+scripts give `4.852091395600344` (80-digit truth `4.85209139560034339…`) — a disagreement of `5.7 × 10⁻¹⁴`,
+58 times the claim. The repair is an identity rather than an approximation: `K(k′) = R_F(0, k², 1)`, since
+`K(m) = R_F(0, 1−m, 1)` with `m = 1−k²`, so `kp` need never be formed. Two caveats when it is applied:
+the claim should also be softened, because both routes degrade as `k → 0` (`k = 10⁻³`: page `4e-11`, scripts
+`−1.4e-11`) and the slider reaches `v = 0.001`; and this touches nothing mathematical — not the ladder, not a
+quoted number, only the page's arithmetic about itself. (Found by the swarm's member m2; verified here.)
+
 **A fourth is worse, because the paper's own appendix contradicts it.** The abstract says "the eigenvector
 residual is below `8×10⁻¹²`". Its own `s15_exit_ladder_v2` prints `8.37e-12`, and this rerun reproduces
 `8.37e-12` to three digits — so the residual is *not* below `8×10⁻¹²`, on the reference run or on this
