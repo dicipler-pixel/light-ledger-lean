@@ -1,0 +1,123 @@
+# The sixteen-matrix test: a grid, a `K_{3,3}`, and one open inequality
+
+Draft note. Everything labelled **proved** or **exact** has been checked as stated; the tree bound
+is stated as a **conjecture** and nothing here closes it.
+
+## 1. The test
+
+Let `S = M₂(F₂)`, 16 matrices. For a placement `x: S → X` into a metric space, let
+
+    R(x) = [ mean over pairs with rank(A−B) = 2 of d(x_A,x_B)² ]
+         / [ mean over pairs with rank(A−B) = 1 of d(x_A,x_B)² ].
+
+There are 9 rank-1 matrices, 6 invertible ones and the zero matrix, hence **72 rank-1 pairs and
+48 rank-2 pairs**, and `R = (S₂/48)/(S₁/72)` for the sums `S_k` over the class `k`. `R` is
+scale-invariant.
+
+## 2. The grid
+
+**Proved.** There is exactly one unordered pair of 2-dimensional subspaces `U, V ⊂ M₂(F₂)` with
+`U ∩ V = 0` and `(U ∪ V)∖{0} = GL₂(F₂)`, namely
+
+    U = {0, 6, 11, 13},   V = {0, 7, 9, 14}
+
+(matrices indexed by their four entries as bits). Every matrix is uniquely `u + v` with `u ∈ U`,
+`v ∈ V`, so the 16 matrices sit in a **4×4 grid**. In that grid
+
+    rank(A−B) = 1   ⟺   A and B differ in both row and column,
+    rank(A−B) = 2   ⟺   A and B share a row or a column.
+
+Checked over all 120 pairs, no exceptions. Equivalently the rank-2 relation is the **rook graph**
+`L(K_{4,4})`: the 16 matrices are the edges of `K_{4,4}`, rank-2 pairs are *adjacent* edges (48)
+and rank-1 pairs are *disjoint* edges (72).
+
+**Consequence (proved from the grid).** With `T` the total of `d²` over all pairs and `R, C` the
+same-row and same-column totals,
+
+    Q := 10S₁ − 9S₂ = 10T − 19(R + C).
+
+So `R ≤ 5/3 ⟺ Q ≥ 0 ⟺ R + C ≤ (10/19)T`. The test is a statement about a 4×4 array and carries no
+matrices at all.
+
+## 3. The extremiser
+
+**Exact.** Put the seven matrices of rank ≠ 1 at one centre and, for each of the three nonzero
+column vectors, the three rank-1 matrices `uvᵀ` at one point at distance `L` from the centre. Then
+
+    S₁ = 81L²,  S₂ = 90L²,  T = 171L²,  R + C = 90L²,  R = 5/3,
+
+and `R + C = 90 = (10/19)·171` exactly: the configuration sits **on** the boundary.
+
+In grid language the three legs are the three colour classes of a **1-factorisation of a `K_{3,3}`**
+inside the grid, and the centre is the complementary seven cells. The `K_{4,4}` analogue is not
+extremal: four legs of size 4 give `S₁ = S₂ = 192`, hence `R = 3/2` and `Q = 192 > 0`. Leg size 3 is
+what puts the bound on its boundary.
+
+Two independent descriptions of why the equality is exact:
+
+* *Cut form.* For splits `S, T` let `G(S,T) = 10n₁ − 9n₂` with `n_k` the rank-`k` pairs separated by
+  both. Then `Q = Σ_{e,f} l_e l_f G(S_e,S_f)`, `G(L_i,L_i) = 48`, `G(L_i,L_j) = −24`, so
+  `Q = 24Σ_{i<j}(l_i − l_j)²`, zero exactly at equal legs. Eliminating one leg gives
+  `48 → 1728(w₂ − w₃)² → 0`, the last pivot being the kernel.
+* *Coarea form.* Let `P, P'` be independent uniform points of the tree, `A_P` the component of
+  `T∖P` not containing `P'` and `C_{P'}` likewise. Then `Q = L²·E[σ(A_P,C_{P'})]` with
+  `σ(A,C) = Σ_{x∈A,y∈C} c_xy`, `c = 10[rank 1] − 9[rank 2]`. At the star `σ = −24` when `P, P'`
+  fall in different legs (probability 2/3) and `σ = +48` in the same leg (1/3): the expectation
+  vanishes because the good event carries twice the magnitude at half the probability.
+
+## 4. The conjecture
+
+**Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
+matrices to its points,
+
+    R ≤ 5/3,
+
+with equality exactly at the equal-legged three-line star above.
+
+Equivalently, in any of the equivalent forms: `10S₁ ≥ 9S₂`; `R + C ≤ (10/19)T`; or, on the edges of
+`K_{4,4}`, the total of `d²` over disjoint edge pairs is at least `9/10` of the total over adjacent
+pairs.
+
+## 5. Where 5/3 sits
+
+| class of spaces | exact value of `sup R` | status |
+|---|---|---|
+| Euclidean, any dimension | **3/2** (rank-2 numerator) | proved |
+| Euclidean, full-rank numerator | `2 − 2^{1−n}` | proved; checked exactly at `n = 2,3,4` |
+| **tree metrics** | **5/3, conjectured** | open |
+| `ℓ¹`, two trees | ≥ **2101/1219** | exact example |
+| `ℓ¹`, three segments (character coordinates) | **= 5/2** | proved over all 455 triples |
+| all metric spaces | **= 4** | proved, attained by `rank(A−B)` |
+
+So the tree value, if the conjecture holds, is strictly between the Euclidean 3/2 and the `ℓ¹` 5/2.
+Products do not help: an `ℓ²` product is a weighted average of its factors.
+
+## 6. Evidence, and what has been ruled out
+
+Exact search: every one of the 32767 splits has `10S₁ − 9S₂ ≥ 24`, with the best single-cut ratio
+exactly 3/2; two-split trees satisfy the copositivity test with slack; 4000 random trees reach only
+1.5164; 179,912 random disjoint-block placements reach 1.6073; hill-climbing over laminar families
+from the star returns the star, never above 5/3; and exact per-topology optimisation over thousands
+of topologies found no value above 5/3, the star being the only case where the minimum `m*` is 0.
+
+Ruled out, each for a specific reason: per-edge certificates (a nested pair gives `G = −40`);
+pendant-edge induction (needs `Q₀ ≥ T²/36`, false in 2343 of 6000 tests); per-rectangle and
+per-row inequalities (fail at the star); starification (can increase `Q`); the tangent cone at the
+star (every direction non-negative); a Delsarte/spectral argument on the rook graph (the graph carries only two classes, so such an
+argument returns nothing beyond `S₁` and `S₂`);
+subset induction (fails at every size 2–10); Cauchy–Schwarz on
+`ρ_ef = −σ_ef/√(Φ_eΦ_f)` (tight at the star at `1/2 = 1/(k−1)`, false for `k ≥ 4` at `3/4`); and
+Schur elimination (the correct condition is piecewise, and `Φ_k G' − ggᵀ` is not PSD).
+
+The last two say what a proof must do. The star saturates the pairwise bound on all three pairs at
+once, so **no pairwise-only argument can work**: the inequality needed is genuinely `k`-wise. And
+every local certificate is tight at the star and fails away from `k = 3`, so the proof has to
+couple the whole laminar family.
+
+## 7. Machine-checked
+
+`results/formal/VpVnp.lean` (21 theorems, compiled by `results/formal/build.sh`, axioms
+`[propext, Classical.choice, Quot.sound]` only) checks the finite content: 72/48 pairs, `S₁ = 81`,
+`S₂ = 90` and `R = 5/3` for the star, `R = 3/2` for the flat 120° star, `R = 5/2` for the cube
+`A ↦ (ΣA, a₁₁, a₂₂)`, `R = 4` for the rank metric, and `R = 2101/1219` for the `ℓ¹` product. The
+conjecture itself is of course not in that file.
