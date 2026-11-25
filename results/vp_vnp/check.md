@@ -225,6 +225,19 @@ boundary in this family.
 | Schur / variable elimination | the correct condition is *piecewise* (`b·w' ≥ 0 ⟹ C ≥ 0`, `b·w' < 0 ⟹ AC ≥ (b·w')²`), not `AC − (b·w')² ≥ 0`; exact counterexample with pivots `90, 6804, −816480` and `m* = 26.03 > 0`. And `Φ_k G' − ggᵀ` is not PSD (`−8596.47`) |
 | any pairwise-only argument | the star saturates `ρ_ef = 1/2 = 1/(k−1)` on **all three pairs at once**, so no argument built from two-split estimates can prove the bound — a `k`-wise inequality is required |
 
+**The sharpest form: an eigenspace ratio.** Splitting `tr(LM)` over the character eigenspaces of
+`L` and writing `E₉`, `E₆` for the traces of `M := 2WK − K∘K` on the nine rank-1 and six rank-2
+character directions (`L` has eigenvalues `0, 8^{×9}, 84^{×6}` on them),
+
+    Q = E₉ + (21/2)·E₆      (since 84/8 = 21/2),
+
+so the tree bound is `E₉ ≥ (21/2)|E₆|` whenever `E₆ < 0`. **The star sits exactly at equality**:
+`E₉ = 94.5`, `E₆ = −9`, ratio `10.5 = 21/2`, `Q = 0`. Verified as an identity on random laminar
+families and at the star ([`eigenspace_split.py`](eigenspace_split.py)). This is the cleanest
+statement of the problem: a laminar kernel may carry at most `1/10.5` as much rank-2 character
+energy as rank-1 character energy, and the constant is attained. Every earlier form — cuts,
+rectangles, coarea, the pendant step — is a route to that one ratio.
+
 **A closed form for star (disjoint) families.** The characters `χ_M(x) = (−1)^{⟨M,x⟩}` diagonalise
 `C` with eigenvalues `36` (trivial), `28` (nine of rank 1) and `−48` (six of rank 2), so
 `c_xy = (1/16)Σ_M λ_Mχ_M(x)χ_M(y)`. With `α_S(M) = Σ_{x∈S}χ_M(x)`, any two sets satisfy
