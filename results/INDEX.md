@@ -9,7 +9,7 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | file | what it answers |
 |---|---|
 | [`fit_report.md`](fit_report.md) | do the papers fit? Verdict, the same/corollary/repair tables, the numbers re-run, and the merge plan |
-| [`formal/README.md`](formal/README.md) | what is machine-checked: 296 library theorems recompiled, 69 in this package, 26 negative controls |
+| [`formal/README.md`](formal/README.md) | what is machine-checked: 296 library theorems recompiled, 69 in the first three files of this package (the count predates `Thm38_one_mode.lean` and `VpVnp.lean`), 26 negative controls |
 | [`retry/INDEX.md`](retry/INDEX.md) | every claim that did not pass, with the exact obstruction and the next step |
 | [`cross_links.md`](cross_links.md) | the joins to the Yang–Mills, Coxeter and Two Trees projects, and the three corrections they produced |
 | [`edits/`](edits/) | ready-to-paste replacement text for the sentences the audit found wrong, and one sharper constant |

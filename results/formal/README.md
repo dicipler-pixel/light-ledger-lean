@@ -61,6 +61,22 @@ without "orthogonal", the two states with equal `C` and different empty/full log
 
 Every theorem in both files depends only on `propext`, `Classical.choice`, `Quot.sound`.
 
+`VpVnp.lean` — the sixteen-matrix ratio of the vp-vnp note, as finite exact arithmetic
+(21 theorems, all closed by kernel computation):
+
+| theorem | statement |
+|---|---|
+| `card_rank1`, `card_rank2` | 72 rank-1 pairs, 48 rank-2 pairs in `M₂(F₂)` |
+| `star_ratio` | the three-legged star gives exactly **5/3** (tree metric, any leg length) |
+| `star_flat_ratio` | the same star at 120° in the plane gives exactly **3/2** |
+| `cube_ratio` | the code `A ↦ (ΣA, a₁₁, a₂₂)` in `F₂³` with Hamming distance gives exactly **5/2** |
+| `rank_ratio` | the rank metric `d(A,B) = rank(A−B)` gives exactly **4** |
+| `prod_ratio` | the `ℓ¹` product of the star with a segment of length 4/5 gives exactly **2101/1219** |
+
+The kernels are the squared distances, so `√3` never appears. What is *not* in this file: the
+upper bound 3/2 over all Euclidean placements (that is the character/Laplacian argument), any
+statement about CAT(0) or "prices", and the claim that 2101/1219 is the supremum over products.
+
 ## Build
 
 ```sh

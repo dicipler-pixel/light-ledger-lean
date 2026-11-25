@@ -1,0 +1,63 @@
+==============================================================================
+1. PAIR COUNTS
+  n=2: 16 matrices, rank histogram {0: 1, 1: 9, 2: 6}
+       pairs: rank 1: 72, rank 2: 48
+  n=3: 512 matrices, rank histogram {0: 1, 1: 49, 2: 294, 3: 168}
+       pairs: rank 1: 12544, rank 2: 75264, rank 3: 43008
+  n=4: 65536 matrices, rank histogram {0: 1, 1: 225, 2: 7350, 3: 37800, 4: 20160}
+       pairs: rank 1: 7372800, rank 2: 240844800, rank 3: 1238630400, rank 4: 660602880
+==============================================================================
+2. FLAT (EUCLIDEAN) MAXIMUM
+   sum over class-r pairs of |x_A-x_B|^2 = x^T L_r x, L_r the Cayley Laplacian
+   on (F_2)^{n^2}; both are diagonalised by chi_M(X)=(-1)^{tr(M^T X)}, so
+   sup = (C1/Cr) * max_{M!=0} (|S_r|-N_r(M))/(|S_1|-N_1(M)).
+   n=2  rank-2 numerator: 3/2 = 1.5000000000    full-rank numerator: 3/2 = 1.5000000000
+   n=3  rank-2 numerator: 3/2 = 1.5000000000    full-rank numerator: 7/4 = 1.7500000000
+   n=4  rank-2 numerator: 3/2 = 1.5000000000    full-rank numerator: 15/8 = 1.8750000000
+   claimed in the note, as the rank-2 maximum: 2-2^(1-n) = 3/2, 7/4, 15/8
+   actual 2-2^(1-n) = the FULL-RANK numerator maximum, exactly, for n=2,3,4.
+==============================================================================
+3. THE THREE-LEGGED STAR
+   n=2, tree metric (leg 1, leg-to-leg 2):  R = 5/3 = 5/3
+   n=2, Euclidean 120 degrees (leg-to-leg 3): R = 3/2 = 3/2
+   n=3, same construction with 7 legs (tree): R = 55/49
+==============================================================================
+4. THE STAR IN THE HYPERBOLIC PLANE (curvature -1), legs at 120 degrees
+   cosh d = cosh^2 L + (1/2) sinh^2 L  for two leg ends; as L->inf, d = 2L - ln(4/3)
+   L=  1  R=1.535876
+   L=  2  R=1.582804
+   L=  4  R=1.623491
+   L=  8  R=1.645209
+   L= 16  R=1.655975
+   L= 32  R=1.661330
+   L= 64  R=1.664001
+   (the note's 1.536, 1.583, 1.623, 1.645, 1.656, 1.662 = L doubling from 1)
+   limit L->inf is 5/3 = 1.666667
+==============================================================================
+5. l2 PRODUCTS OF TWO SPACES: R is a weighted average of the two factors' R
+   l2 product of tree star (5/3) and flat star (3/2): R = 1.5882352941
+   weighted average of 5/3 and 3/2 with weights (81.0, 72.0) : 1.5882352941
+   => no l2 product of two spaces can beat the better factor.
+==============================================================================
+6. l1 PRODUCT OF TWO TREES (star x segment), the swarm's exact construction
+   pair table rank1: {(0, 0): 10, (0, 1): 8, (1, 0): 25, (1, 1): 20, (2, 0): 5, (2, 1): 4}
+   pair table rank2: {(0, 0): 4, (0, 1): 8, (1, 0): 6, (1, 1): 12, (2, 0): 6, (2, 1): 12}
+   R(4/5) = 2101/1219 = 1.723543888433142  > 5/3 = 1.6666666666666667
+==============================================================================
+7. A NONPOSITIVELY CURVED (l1 / CAT(0) cube) PLACEMENT WITH R = 5/2
+   code(A) = (sum of the four entries of A, a11, a22) in F_2^3, Hamming metric.
+   These three functionals are independent (kernel = {0, [[0,1],[1,0]]}), so the
+   16 matrices map onto 8 vertices of the 3-cube, 8 rank-2 pairs colliding.
+   rank-1 squared-distance histogram: {1: 48, 2: 24}
+   rank-2 squared-distance histogram: {0: 8, 2: 24, 3: 16}
+   mean rank-1 squared distance = 2   mean rank-2 = 5   R = 5/2
+   (F_2^3 with Hamming distance sits isometrically in (R^3,l1), a product of
+    three lines, which is CAT(0).  The three cuts {sum=1}, {a11=1}, {a22=1}
+    pairwise cross, so this is neither a tree nor a product of two trees.)
+   Adding a fourth coordinate eps*a12 separates the 8 collisions, so injective
+   placements approach 5/2 as eps -> 0:  R(eps=0.01) = 2.497768
+==============================================================================
+8. THE SCALED RANK METRIC d(A,B)=rank(A-B) -- a genuine metric space
+   rank-1 pairs: all at distance 1 -> mean square 1
+   rank-2 pairs: all at distance 2 -> mean square 4  R = 4
+   so no bound of 2 holds for metric spaces in general; 2 is a bound for prices.
