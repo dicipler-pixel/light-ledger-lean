@@ -185,6 +185,29 @@ boundary in this family.
    (`ρ = 0.75` on a 7-split family). The remaining difficulty is therefore precise: a proof must
    show that pairs with large `ρ` cannot all carry weight at once.
 
+**Routes now excluded** (second run, 8 members; each checked by its author and, where cheap, by me):
+
+| route | why it fails |
+|---|---|
+| per-edge / per-split certificates | a nested pair gives `G(S,T) = -40`, so no sum of nonnegative per-edge terms exists |
+| pendant-edge induction | the step needs `Q₀ ≥ T²/36`, false in 2343 of 6000 random tests |
+| per-rectangle inequality in the grid | fails (sides 1616 vs diagonals 16 at one rectangle; 3984 of 43200 by another count) |
+| per-row, per-point forms | already fail **at the star itself** |
+| starification of a branching tree | can increase `10S₁ − 9S₂` (by 20/261), so "flatten the tree" is not a reduction |
+| tangent cone at the star | every direction is nonnegative: `10T₁ − 9T₂ ≥ 0` pointwise, second-order form `36I + W` copositive, all 1058 laminar 4th cuts give `≥ 0`, gradient 0 |
+| Delsarte / rook-graph spectral | vacuous: a 2-class association scheme carries only `S₁` and `S₂`, so `tr(CZ) = 2(10S₁ − 9S₂)` is the trivial identity |
+| point-set induction on subsets | the restricted inequality fails for subsets at every size 2–10 |
+| Cauchy–Schwarz on `ρ_ef` | tight at the star (`1/2`, `k=3`) but false for `k ≥ 4` (`3/4`) |
+
+**The cleanest remaining formulation.** The 16 matrices are the edges of `K_{4,4}` (the grid is the
+line graph `L(K_{4,4})`): rank-2 pairs are **adjacent** edges (48), rank-1 pairs are **disjoint**
+edges (72). So the question is
+
+    Σ_{disjoint edge pairs} d² ≥ (9/10) · Σ_{adjacent edge pairs} d²   for every tree metric on E(K_{4,4}),
+
+an edge-isoperimetric statement, extremal at the 1-factorisation of a `K_{3,3}` inside `K_{4,4}`.
+That is the framing I would give a third run.
+
 **Where a proof has to go, and where the two obvious routes die.**
 
 1. *No per-edge certificate.* With `G(S,T) = 10 n₁(S,T) − 9 n₂(S,T)` (`n_r` = rank-`r` pairs
