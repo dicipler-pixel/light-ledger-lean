@@ -21,7 +21,21 @@ W = sum of the tree's edge lengths, D = (d_xy), and K := W*J - 2*D.
     where o is the Hadamard product.  Checked against direct computation to 1e-15 on 200
     random laminar families and exactly at the star (both sides 0).
 
-So the conjecture is: that expression is nonnegative for every K arising from a laminar family.
+Substituting C = 36I - L and using tr K = 16W and tr(K o K) = 16 W^2, the W^2 terms cancel and
+
+        Q = (1/8) <L, 2 W K - K o K>,
+
+so the conjecture is exactly
+
+        < L , 2 W K - K o K >  >= 0      for every K = sum_e w_e sigma_e sigma_e^T, w >= 0, laminar.
+
+(The cancellation is the point: the constant A = 288 disappears. Verified off the star, where Q
+does not vanish, to 5e-16 on random families.)
+
+The obvious sufficient condition FAILS: 2WK - K o K is not positive semidefinite. At the star its
+minimum eigenvalue is -31.6, and over 3000 random laminar families it was negative in 2998, as low
+as -287.1. So the pairing with L is essential - the negative directions of 2WK - K o K must be
+absorbed by L, and that is exactly where the difficulty sits.
 
 Run: python3 results/vp_vnp/kernel_form.py
 """
