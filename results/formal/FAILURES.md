@@ -69,17 +69,26 @@ fibre condition instead of guessing a classification.
 that had just been found, and each died to the next one. The five failure axes were always right; it
 was the attempt to turn them into an "iff" that kept failing.
 
-**A9. The proof of Thm 5.4(b) prints a quadratic with an extra `u²`, and its arithmetic does not close.**
-With `W = w′`, `r = E₀E_π` the printed statement is "`w′²` and `v′²` are the roots of
-`x² − (2W² − r + u²)x + W²(W² − r) = 0`". Since `r = w′² − v′²`, one has `2W² − r = w′² + v′²` and
-`W²(W² − r) = w′²v′²`, so the quadratic **without** the `+u²` is exactly `(x−w′²)(x−v′²)`; with it,
-neither root works. Exact witness `(v,w,u) = (3/10,1,1/2)`: `Q(v′²) = −u²v′² = −0.031515` and
-`Q(w′²) = −0.178356`, while removing `u²` gives `0` at both. **The repair is not one symbol**: the
-proof then uses `w′² − v′² = ½(u² + r² + D)`, but with the corrected quadratic `w′² − v′² = r` exactly,
-which is `0.587878` against `0.722974` on that instance. So the argument needs reworking, not patching.
-The theorem itself is confirmed numerically (`θ = π/2` on `E₀E_π = u²`, `0.61632976994541` against
-`u* = 0.61632976994552`).
-*Retry:* rework the proof of (b) from the correct quadratic; the conclusion needs no change.
+**A9. WITHDRAWN — this finding was wrong, and the error was mine.**
+It claimed the proof of Thm 5.4(b) prints a quadratic with an extra `u²` and that the arithmetic after
+it does not close. Both claims came from misreading one symbol. The paper writes *"Put `W = w′` and
+`r = √(E₀E_π)`"* — `r` is the **square root** of `E₀E_π` — and *"Lemma 5.1 makes `w²` and `v²` the
+roots"* — the roots are the **opened** hoppings, not `w′²`, `v′²`. The entry above was computed with
+`r := E₀E_π` (so `w′² − v′² = r` instead of `r²`) and evaluated at `w′²`, `v′²`. With the paper's own
+convention every step is an exact identity:
+
+* `2W² − r² = w′² + v′²` and `W²(W² − r²) = w′²v′²`, so `x² − (2W² − r² + u²)x + W²(W² − r²)` is
+  `(x − w²)(x − v²)` — the `+u²` is `u²` in `v² + w² = 2W² − r² + u²`, and it belongs there;
+* `w² − v′² = ½(u² + r² + D)` exactly;
+* `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)` exactly, and `F = 0` on `u² = r²`.
+
+Both witnesses in the old entry are what the misreading computes: on `(v,w,u) = (3/10,1,1/2)` they are
+`−21/200 ± 3√6/100` = `−0.031515`, `−0.178356`, while the paper's quadratic vanishes at its own roots
+`{9/100, 1} = {v², w²}`. Reproduce with `results/scripts/exit_v4_thm54_check.py`, which runs the
+paper's convention and A9's side by side. The theorem was never in doubt, and neither is its proof.
+`results/edits/08` is withdrawn with it. **This is the one entry in this register that was not a defect
+in a paper but a defect in the audit, and it is kept rather than deleted because the same misreading
+would otherwise be made again.**
 
 **A8. The exit paper's Thm 3.1(1) prints a clause that is false: "and this needs no Hermiticity".**
 With the paper's own definition `X_A = B_C B_C^*` and the corpus's own oblique idempotent
@@ -91,7 +100,13 @@ so §3 and §4 disagree. Two repairs, either suffices: delete the clause, or rep
 throughout §3 (and stop writing the `(1,0)` block as `B_C^*`, which is what makes the identity look
 free). The same witness is already in the shipped exit-filter protocol (`Y_A = −2`).
 *Retry:* none for the statement; the formalised `boundary_posSemidef` and `boundary_le_quarter_C` are
-scoped to Hermitian `C` and stay valid.
+scoped to Hermitian `C` and stay valid. **Added when v4's own Lean was compiled (24 Nov 2026):** the
+package contains both halves and the paper's sentence straddles them. `MatterGas.block_defect_identity`
+carries the hypothesis `hC : C.IsHermitian` — the [L] badge on item (1) points at *that* theorem — while
+`VOTKP.MatterDisk.idempotent_cross` proves `B * E = A - A * A` from `C² = C` alone, **with no
+Hermiticity**, i.e. exactly the sentence the paper should have printed. The repair is therefore not new
+work: it is to make item (1) say what `idempotent_cross` says, or to drop the clause. Both files
+typecheck (see `results/exit_v4_pass.md`).
 
 **A7. My own spec's complex shift law was false.** `ledger_shift_log` was written for complex
 `λ, c` with only `λ ≠ 0` and `λ + c ≠ 0`. It fails: `λ = −1, c = 2` gives `log(λ+c) = log 1 = 0`

@@ -1,40 +1,38 @@
-# Edit 8 — the quadratic in the proof of Thm 5.4(b) carries an extra `u²`
+# Edit 8 — WITHDRAWN. The quadratic in the proof of Thm 5.4(b) is correct.
 
-**Where:** *The Weight Between and the Exit Line* v4, proof of Theorem 5.4(b).
+**Status: withdrawn 24 Nov 2026, before anything was applied to the paper.** Kept as a file so the
+claim is not silently deleted and so nobody repeats the mistake.
 
-**As printed** (with `W = w′`, `r = E₀E_π`):
+**What this edit used to say.** That the proof of Theorem 5.4(b) printed a quadratic with an extra `u²`
+and that the arithmetic after it did not close, so the proof needed reworking rather than a one-symbol
+patch.
 
-> Lemma 5.1 makes `w′²` and `v′²` the roots of `x² − (2W² − r + u²)x + W²(W² − r) = 0`.
+**Why it was wrong.** It misread two symbols.
 
-**Why it fails.** With Lemma 5.1, `E₀E_π = w′² − v′²`, so `r = W² − v′²`. Then
+1. The paper writes *"Put `W = w′` and `r = √(E₀E_π)`"*. The edit set `r := E₀E_π` — the square. With
+   the paper's `r`, `w′² − v′² = r²`, and `2W² − r² = w′² + v′²`, `W²(W² − r²) = w′²v′²`.
+2. The paper writes *"Lemma 5.1 makes `w²` and `v²` the roots"* — the **opened** hoppings. The edit
+   evaluated the quadratic at `w′²` and `v′²` — the **hidden Hermitian** ones.
 
-$$2W^2-r \;=\; W^2+v'^2 \quad\text{and}\quad W^2(W^2-r)\;=\;W^2v'^2,$$
+With the paper's own reading, every step of the proof of (b) is an exact identity:
 
-i.e. the quadratic **without** the `+u²` is exactly `(x − w′²)(x − v′²)`. With it, neither root works.
-Exact instance `(v,w,u) = (3/10, 1, 1/2)`, inside the gapped domain:
+* `v² + w² = 2W² − r² + u²` (the `+u²` belongs there: `v² + w² = W² + v′² + u²`) and
+  `v²w² = W²(W² − r²)`, so the printed quadratic is `(x − w²)(x − v²)`;
+* `w² − v′² = ½(u² + r² + D)` exactly, with `δ = u² − r²` and `D = √(4W²u² + δ²)`;
+* `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)` exactly, so `F(D) = 0` forces `u² = r²`;
+* on `u² = r²`: `s² = W/(W+u) = 1/(1+k′)` — the converse closes.
 
-| quantity | value |
-|---|---|
-| `W = w′`, `r = E₀E_π` | `0.844949`, `0.587878` |
-| `w′²`, `v′²` | `0.713939`, `0.126061` |
-| `2W² − r` | `0.840000` = `w′² + v′²` |
-| `W²(W² − r)` | `0.090000` = `w′²v′²` |
-| `Q_printed(v′²)` | `−u²v′² = −0.031515` |
-| `Q_printed(w′²)` | `−(√6+6)²/400 = −0.178356` |
-| `Q_without_u²(w′²)` and `(v′²)` | `0` and `0` |
+**The two numbers the edit printed** (`−0.031515`, `−0.178356`) are what the misreading computes:
+they are `−21/200 ± 3√6/100`. The paper's quadratic vanishes at its own roots `{9/100, 1} = {v², w²}`.
+Run [`../scripts/exit_v4_thm54_check.py`](../scripts/exit_v4_thm54_check.py) to see both side by side.
 
-**Repair:** delete the `+u²` from the coefficient. The claimed roots are then correct, and the
-identity is exact: `x² − (2W² − r)x + W²(W² − r) = (x − w′²)(x − v′²)`.
+**What this does not change.** A8 stands: Thm 3.1(1)'s clause "and this needs no Hermiticity" is false,
+and the paper's own `VOTKP.MatterDisk.idempotent_cross` proves the sentence it should have had. The
+record is corrected in [`../formal/FAILURES.md`](../formal/FAILURES.md) A9, which now reads as a
+withdrawal rather than as a defect.
 
-**But that is not the end of it, and this is the part to read carefully.** The proof goes on to use
-`δ = u² − r²`, `D = √(4W²u² + δ²)` and `w′² − v′² = ½(u² + r² + D)`. With the corrected quadratic,
-`w′² − v′² = r` exactly, which is *not* `½(u²+r²+D)`: on the instance above the first is `0.587878`
-and the second `0.722974`. So the arithmetic that follows the quadratic does not close either. The
-theorem itself is not in doubt — `θ = π/2` exactly on `E₀E_π = u²` is confirmed numerically
-(`0.61632976994541` against `u* = 0.61632976994552`) — but **this proof needs the author's eye, not a
-one-symbol fix.** Flagging it as a repair of record would be dishonest.
-
-**What this means for the audit.** Theorem 5.4 is graded `[T]` and its proof had never been audited:
-the coverage row for it was carrying *Statement* 5.3's numerical evidence (residual `8.3705e-12`,
-spacing `2.42e-8`) as if it were 5.4's. Both rows are now separate, and 5.4's is marked
-"`[T]` — proof has a defect, see edit 8".
+**Lesson to keep.** Both misreadings replaced a symbol standing for `√(E₀E_π)` by that quantity itself,
+and a subscript `′` by its absence. A defect found by substituting into another author's symbols has to
+be checked against that author's own definitions before it is written down — twice here, once for each
+symbol. The audit's dominant failure mode is propagation; this one was manufacture, and it is worse,
+because it cost the author a day of doubt about a correct proof.
