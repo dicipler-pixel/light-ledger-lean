@@ -132,7 +132,32 @@ Humbert's `|d|^{3/2}ζ_F(2)/4π² = G/3` for `Q(i)` and `12 × G/3 = 4G`. B11's 
 different imaginary quadratic fields" therefore stands as written; the LMFDB half is a partial
 confirmation (the characters, not the values).
 
-## 6. What this pass does not claim
+## 6. Thm 5.2: one positive result and one scope defect
+
+**Positive: the author was right to quote a residual and not an operator norm.** The finite-window
+commutator `‖[C_R,T_R]‖` on the paper's own chain is *not* small — 12.85, 25.7, 38.5 for windows of
+40, 80, 120 cells — because `T`'s entries grow linearly with the cell index and the window's **far** end
+is a truncation artefact. Restricted to interior cells `[5,25)` the commutator is `1.24 × 10⁻¹³`, and it
+does not change with the window size. So anyone who had quoted the operator norm would have reported a
+spectacular failure of a correct identity, and the review ledger's insistence that `8.4 × 10⁻¹²` is "not
+an operator norm of `[C_R,T_R]`" is not a hedge — it is the only honest number. (The compressed block is
+also not idempotent: `‖C_R² − C_R‖ = 0.55`, again a truncation effect, at the same end.)
+
+**Scope defect: `h² = E²I` alone does not give `[C_R,T_R] = 0`.** Add a next-nearest-cell hop
+`t₂ = 0.3` to the same chain. `h(k)² = E(k)²I` still holds exactly — with `q(k) = v + we^{-ik} + t₂e^{-2ik}`
+one has `h² = (|q|² − u²)I` for *any* `q` — and the symbol identity `{∂_k(h/E), h} = 0` still holds, so
+`[P,T] = 0` survives. But `T = T_L ⊕ T_R` fails: the bond `(−2,b)–(0,a)` crosses the cut with weight
+`½(−2 + 0 + 1) = −½` instead of 0, so `(CT)_{RR} = C_RT_R + C_{RL}T_{LR}` keeps its second term and the
+**interior** commutator is `7.8 × 10¹` — not an artefact, and stable in the window.
+
+The paper knows the hypothesis: §5.5 item 4 says "Theorem 5.2 uses only `h(k)² = E(k)²I` **and
+nearest-cell hopping**". But the theorem's own statement does not say it, and the abstract's "commutes
+entrywise with the half-chain correlation block" does not either. **Repair, one clause:** add to
+Thm 5.2 "with nearest-cell hopping (`H_{ij} = 0` whenever the sites are more than one cell apart)", or
+"assuming the cut falls on a bond of zero weight `½(x_i + x_j + 1)`". Reproduce:
+[`scripts/exit_v4_commutator_scope.py`](scripts/exit_v4_commutator_scope.py).
+
+## 7. What this pass does not claim
 
 * No edit has been applied to the paper. `edits/07` is the live one; `edits/08` is withdrawn.
 * The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here
@@ -140,6 +165,11 @@ confirmation (the characters, not the values).
 * `s15`'s 200 points and the verdict are reproduced; the *ladder form itself* is still [V] and the paper
   still says so. Nothing here closes the open step.
 * The LMFDB value query failed; that part of §5 rests on mpmath, not on the database.
+* §6's next-nearest-hop example is a defect of the *statement*, not of the theorem as used: the paper
+  never applies Thm 5.2 outside nearest-cell hopping, and §5.5 says so. Nothing in §5's ladder rests on
+  the missing clause.
+* The `7.8 × 10¹` interior commutator is quoted as a norm of the window block; the check that it is
+  stable in the window (rather than another artefact) is the pair of rows in the script, not a proof.
 
 ## 7. One more thing, cross-corpus
 
