@@ -136,9 +136,10 @@ three-legged star with independent leg lengths `l₁, l₂, l₃`,
     S₁ = 21Σlᵢ² + 6Σ_{i<j} lᵢlⱼ,   S₂ = 18Σlᵢ² + 12Σ_{i<j} lᵢlⱼ,   9S₂ − 10S₁ = −24Σ_{i<j}(lᵢ−lⱼ)² ≤ 0,
 
 so `R ≤ 5/3` with equality exactly at equal positive legs (I re-derived both forms symbolically).
-Every one of the 32767 nontrivial cuts satisfies `10S₁ − 9S₂ ≥ 24` (equality at the 5-element
-split `{0,2,3,6,7}`), and the best single-cut ratio is exactly **3/2**, so no single split
-reaches 5/3. For two-split trees the two-variable form satisfies the copositivity test with
+Every one of the 32767 nontrivial cuts satisfies `10S₁ − 9S₂ ≥ 24`, and the best single-cut ratio
+is exactly **3/2**, so no single split reaches 5/3. The minimum 24 is attained by 24 splits (12
+partitions), each with `a = b = 24` rank-1/rank-2 crossing pairs; the smallest have five elements,
+e.g. `{0,2,3,6,7}`. For two-split trees the two-variable form satisfies the copositivity test with
 slack ≥ 26.77 over 20000 sampled laminar pairs, so no two-split tree is a counterexample either.
 The cross terms can be *negative* (`10c − 9d = −40` at one nested pair), so the bound cannot be
 proved as a sum of termwise nonnegative pieces — that route is closed.
@@ -161,10 +162,16 @@ general tree bound exists. Treat "sup over trees = 5/3" as conjectural at n=2.
 subspace list counted each subspace three times. There are 35 subspaces and one pair.) Hence, with
 `T` the total of `d²` over all pairs and `R, C` the same-row and same-column totals,
 
-    2(10S₁ − 9S₂) = 10T − 19(R + C),
+    Q := 10S₁ − 9S₂ = 10T − 19(R + C),
 
 so the tree bound is exactly `R + C ≤ (10/19)T`. The star sits on the boundary: `S₁ = 81`,
 `S₂ = 90`, `T = 171`, and `R + C = 90 = (10/19)·171` exactly.
+
+*Correction (found by two independent breakers in an adversarial run, and confirmed).* An earlier
+draft of this file carried `2(10S₁ − 9S₂) = 10T − 19(R + C)`, with a factor 2 too many. The error
+survived my own check because I verified it **at the star, where both sides are 0** — a check that
+cannot detect a scale error. The identity above is the correct one and is verified on a random
+metric with both sides equal to `251.4077…` and `2Q = 502.8…`.
 
 In grid terms the extremiser is decoded: its three legs are the three colour classes of a
 1-factorisation of a `K_{3,3}` inside the grid, and the other 7 cells are the centre. The

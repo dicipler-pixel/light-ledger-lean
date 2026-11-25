@@ -32,7 +32,7 @@ Checked over all 120 pairs, no exceptions. Equivalently the rank-2 relation is t
 and rank-1 pairs are *disjoint* edges (72).
 
 **Consequence (proved from the grid).** With `T` the total of `d²` over all pairs and `R, C` the
-same-row and same-column totals,
+same-row and same-column totals (all sums over unordered pairs, so `T = S₁ + S₂` and `R + C = S₂`),
 
     Q := 10S₁ − 9S₂ = 10T − 19(R + C).
 
@@ -64,6 +64,12 @@ Two independent descriptions of why the equality is exact:
   `σ(A,C) = Σ_{x∈A,y∈C} c_xy`, `c = 10[rank 1] − 9[rank 2]`. At the star `σ = −24` when `P, P'`
   fall in different legs (probability 2/3) and `σ = +48` in the same leg (1/3): the expectation
   vanishes because the good event carries twice the magnitude at half the probability.
+
+Two standing hypotheses, which the statement needs and an earlier draft omitted: the ratio requires
+`S₁ > 0` (if every rank-1 pair has distance zero then every pair does, since each matrix has nine
+rank-1 partners and the rank-1 graph is connected, so `R` is `0/0` rather than infinite); and
+"a nonnegative combination of cuts from a laminar family" means a **rooted** family of sets, i.e. a
+tree together with a choice of root, not an unrooted tree.
 
 ## 4. The conjecture
 
