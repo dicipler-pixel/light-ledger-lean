@@ -121,14 +121,26 @@ Products do not help: an `ℓ²` product is a weighted average of its factors.
 2. `K = Σ_e w_e σ_eσ_eᵀ` is a sum of positive semidefinite rank-one terms, hence **positive
    semidefinite** — which is the classical statement that tree metrics are of negative type, in
    one line;
-3. with `A := Σ_{x<y} c_xy = 288`, exactly
-   `Q = ¼[ W²A − W·tr(CK) + ½⟨C, K∘K⟩ ]`, where `∘` is the Hadamard product (checked against
-   direct computation to `10⁻¹⁵` on 200 random laminar families, and exactly at the star).
+3. with `A := Σ_{x<y} c_xy = 288`, `Q = ¼[ W²A − W·tr(CK) + ½⟨C, K∘K⟩ ]`, where `∘` is the
+   Hadamard product (checked to `10⁻¹⁵` on 200 random laminar families, and exactly at the star);
+4. substituting `C = 36I − L`, `tr K = 16W` and `tr(K∘K) = 16W²` (as `K_xx = W`), the `W²` terms
+   cancel — `288 − 576 + 288 = 0` — and
 
-So the conjecture can be stated with no reference to trees at all: *that expression is
-nonnegative for every `K` of the form `Σ_e w_e σ_eσ_eᵀ` with `σ_e` the indicator of a split in a
-laminar family.* Every previous route used the splits individually; facts 1–3 are the first that
-use only the two cones (`L ⪰ 0`, `K ⪰ 0`), and no one has exploited them yet.
+        Q = ⅛ ⟨ L , 2WK − K∘K ⟩ .
+
+So the conjecture can be stated with no reference to trees at all:
+
+    ⟨ L , 2WK − K∘K ⟩  ≥  0    for every K = Σ_e w_e σ_eσ_eᵀ with w ≥ 0 on a laminar family,
+
+where `L = 36I − C ⪰ 0` has spectrum `0, 8^{×9}, 84^{×6}` and `K ⪰ 0`. Every earlier route used
+the splits one or two at a time; this uses only the two cones.
+
+**The shortcut that fails.** If `2WK − K∘K` were positive semidefinite, `L ⪰ 0` would give the
+bound in one line. It is not: at the star its minimum eigenvalue is `−31.6`, and over 3000 random
+laminar families it was negative in 2998, as low as `−287.1`. So no argument from `K ⪰ 0` alone can
+work, and a proof must show that the negative directions of `2WK − K∘K` are carried by the *small*
+eigenvalues of `L` — the `8`s on the nine rank-1 character directions. That is the precise
+remaining demand.
 
 ## 6. Evidence, and what has been ruled out
 
