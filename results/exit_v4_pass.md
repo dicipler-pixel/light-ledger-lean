@@ -74,6 +74,13 @@ ScaleSensitivity.lean:4:63          ThermalAsBoundary.lean:4:35     — all "uns
 
 That is a positive result for the package and a one-line fix for it: ship, or document, the olean build.
 
+**Elaboration is not a cost here** (measured, warm cache, one file at a time): `MatterGas/Boundary.lean`
+1.77 s at 3.2 GB RSS (it imports five targeted Mathlib modules, not all of Mathlib);
+`VOTKP/MatterDisk.lean` 3.62 s at 6.8 GB against a bare `import Mathlib` floor of 3.23 s at 6.8 GB — so
+the paper's real content adds about 0.4 s over the import. Nothing needs profiling; the only build
+obstacle is that this environment has no `lake build` (Mathlib is root-owned), which is why the oleans had
+to be written by hand.
+
 ## 4. The scripts, rerun
 
 `python3` 3.12.14, numpy 2.5.3, sympy 1.14.0, mpmath 1.3.0, scipy 1.18.1 (the README names 3.13.18; the
