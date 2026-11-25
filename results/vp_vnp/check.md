@@ -198,6 +198,8 @@ boundary in this family.
 | Delsarte / rook-graph spectral | vacuous: a 2-class association scheme carries only `S₁` and `S₂`, so `tr(CZ) = 2(10S₁ − 9S₂)` is the trivial identity |
 | point-set induction on subsets | the restricted inequality fails for subsets at every size 2–10 |
 | Cauchy–Schwarz on `ρ_ef` | tight at the star (`1/2`, `k=3`) but false for `k ≥ 4` (`3/4`) |
+| Schur / variable elimination | the correct condition is *piecewise* (`b·w' ≥ 0 ⟹ C ≥ 0`, `b·w' < 0 ⟹ AC ≥ (b·w')²`), not `AC − (b·w')² ≥ 0`; exact counterexample with pivots `90, 6804, −816480` and `m* = 26.03 > 0`. And `Φ_k G' − ggᵀ` is not PSD (`−8596.47`) |
+| any pairwise-only argument | the star saturates `ρ_ef = 1/2 = 1/(k−1)` on **all three pairs at once**, so no argument built from two-split estimates can prove the bound — a `k`-wise inequality is required |
 
 **The coarea identity (verified).** Let `P, P'` be independent uniform points of the tree, `L` its
 total length, `A_P` the component of `T∖P` not containing `P'`, `C_P'` likewise, and
@@ -214,6 +216,9 @@ compensation: the good event carries twice the magnitude at half the probability
 Monte Carlo of mine reported a ratio of 1.07–1.26 here; the bug was mine, in the same-edge case,
 and I withdraw it.)
 
+At the star the elimination runs `48 → 1728(w₂−w₃)² → 0`: the second pivot is zero, the kernel, so
+the star is on the boundary of the piecewise criterion too.
+
 **The cleanest remaining formulation.** The 16 matrices are the edges of `K_{4,4}` (the grid is the
 line graph `L(K_{4,4})`): rank-2 pairs are **adjacent** edges (48), rank-1 pairs are **disjoint**
 edges (72). So the question is
@@ -222,6 +227,13 @@ edges (72). So the question is
 
 an edge-isoperimetric statement, extremal at the 1-factorisation of a `K_{3,3}` inside `K_{4,4}`.
 That is the framing I would give a third run.
+
+**Summary of the two runs.** Thirteen directions registered, none accepted, no proof and no
+counterexample. What is settled: the extremiser (the `K_{3,3}` 1-factorisation, exactly on the
+boundary, with the `2:1` coarea balance and the elimination `48 → 1728 → 0`); the reformulations
+(grid, rook graph, `K_{4,4}` edges, cuts, coarea); the spectrum; and eleven routes excluded for
+specific, checked reasons. What is not: the inequality itself. The evidence that (Q) is true is
+now very strong and completely non-deductive.
 
 **Where a proof has to go, and where the two obvious routes die.**
 
