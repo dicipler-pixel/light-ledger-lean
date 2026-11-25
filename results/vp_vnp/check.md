@@ -172,6 +172,19 @@ In grid terms the extremiser is decoded: its three legs are the three colour cla
 `10S₁ − 9S₂ = 192 > 0`. So size 3 is special: it is the only leg size that puts the bound on its
 boundary in this family.
 
+**Two clean facts from the second run, both verified.**
+
+1. *The weight matrix has three eigenvalues.* `c_xy = 10[rank 1] − 9[rank 2]` (zero diagonal) has
+   spectrum **36 once, 28 nine times, −48 six times**, trace 0. So the entire negative part of the
+   quadratic form lives in the 6-dimensional space of the `GL₂` characters — any obstruction is
+   confined there.
+2. *The Cauchy–Schwarz test, and exactly where it fails.* With `σ_ef = G(S_e,S_f)`,
+   `ρ_ef = −σ_ef/√(Φ_eΦ_f)` and `u_e = λ_e√Φ_e`, Cauchy–Schwarz gives
+   `Q ≥ Σ u_e²(1 − ρ_max(k−1))`. So `ρ_ef ≤ 1/(k−1)` for all pairs would prove the bound. It is
+   **exactly tight at the star** (`ρ = 24/48 = 1/2`, `k = 3`), and it **fails for `k ≥ 4`**
+   (`ρ = 0.75` on a 7-split family). The remaining difficulty is therefore precise: a proof must
+   show that pairs with large `ρ` cannot all carry weight at once.
+
 **Where a proof has to go, and where the two obvious routes die.**
 
 1. *No per-edge certificate.* With `G(S,T) = 10 n₁(S,T) − 9 n₂(S,T)` (`n_r` = rank-`r` pairs
