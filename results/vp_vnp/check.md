@@ -141,8 +141,11 @@ is exactly **3/2**, so no single split reaches 5/3. The minimum 24 is attained b
 partitions), each with `a = b = 24` rank-1/rank-2 crossing pairs; the smallest have five elements,
 e.g. `{0,2,3,6,7}`. For two-split trees the two-variable form satisfies the copositivity test with
 slack ≥ 26.77 over 20000 sampled laminar pairs, so no two-split tree is a counterexample either.
-The cross terms can be *negative* (`10c − 9d = −40` at one nested pair), so the bound cannot be
-proved as a sum of termwise nonnegative pieces — that route is closed.
+The cross terms can be *negative* — as low as **−68**, and that is exact: the minimum of
+`10n₁ − 9n₂` over all laminar pairs (equivalently over all disjoint pairs, by the nested-pair
+reduction) is −68, attained at `{9,11,13,15} ⊂ {0,2,4,6}ᶜ` with `n₁ = 4`, `n₂ = 12`. So the bound
+cannot be proved as a sum of termwise nonnegative pieces; that route is closed. (An earlier draft
+said −40; that was only the worst of a random sample.)
 Heuristic cluster-star and cluster-tree searches found nothing above 5/3, and a four-point
 inequality LP certificate is infeasible. My own independent search: 4000 random
 hierarchical clusterings with optimally chosen weights reach only 1.5164
@@ -196,7 +199,7 @@ boundary in this family.
 
 | route | why it fails |
 |---|---|
-| per-edge / per-split certificates | a nested pair gives `G(S,T) = -40`, so no sum of nonnegative per-edge terms exists |
+| per-edge / per-split certificates | a laminar pair gives `G(S,T)` as low as **−68** (exactly; exhaustively, at the nested pair `T = {9,11,13,15} ⊂ S = {0,2,4,6}ᶜ`, where `n₁ = 4`, `n₂ = 12`), so no sum of nonnegative per-edge terms exists — see [`cross_term.py`](cross_term.py) |
 | pendant-edge induction | the step needs `Q₀ ≥ T²/36`, false in 2343 of 6000 random tests |
 | per-rectangle inequality in the grid | no constant works: at the star the rectangle ratios are 2, 3, 4, and over all four-point tree metrics the ratio is **unbounded** (two points coincident on one side of a long internal edge). The exact bookkeeping is `Σ_rect sides = 3S₂`, `Σ_rect diagonals = S₁`, so the bound is `Σ_rect(sides − 3·diagonals) ≤ S₁/3`, with equality at the star — see [`rectangles.py`](rectangles.py) |
 | per-row, per-point forms | already fail **at the star itself** |

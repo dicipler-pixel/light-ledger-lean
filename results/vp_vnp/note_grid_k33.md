@@ -56,7 +56,7 @@ what puts the bound on its boundary.
 Two independent descriptions of why the equality is exact:
 
 * *Cut form.* For splits `S, T` let `G(S,T) = 10n₁ − 9n₂` with `n_k` the rank-`k` pairs separated by
-  both. Then `Q = Σ_{e,f} l_e l_f G(S_e,S_f)`, `G(L_i,L_i) = 48`, `G(L_i,L_j) = −24`, so
+  both (this can be as low as `−68`). Then `Q = Σ_{e,f} l_e l_f G(S_e,S_f)`, `G(L_i,L_i) = 48`, `G(L_i,L_j) = −24`, so
   `Q = 24Σ_{i<j}(l_i − l_j)²`, zero exactly at equal legs. Eliminating one leg gives
   `48 → 1728(w₂ − w₃)² → 0`, the last pivot being the kernel.
 * *Coarea form.* Let `P, P'` be independent uniform points of the tree, `A_P` the component of
@@ -138,7 +138,7 @@ exactly 3/2; two-split trees satisfy the copositivity test with slack; 4000 rand
 from the star returns the star, never above 5/3; and exact per-topology optimisation over thousands
 of topologies found no value above 5/3, the star being the only case where the minimum `m*` is 0.
 
-Ruled out, each for a specific reason: per-edge certificates (a nested pair gives `G = −40`);
+Ruled out, each for a specific reason: per-edge certificates (a laminar pair gives `G` as low as `−68`, exactly, at `{9,11,13,15} ⊂ {0,2,4,6}ᶜ`, so no termwise certificate exists);
 pendant-edge induction (needs `Q₀ ≥ T²/36`, false in 2343 of 6000 tests); per-rectangle and
 per-row inequalities (fail at the star); starification (can increase `Q`); the tangent cone at the
 star (every direction non-negative); a Delsarte/spectral argument on the rook graph (the graph carries only two classes, so such an
