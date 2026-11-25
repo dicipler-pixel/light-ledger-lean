@@ -191,7 +191,7 @@ boundary in this family.
 |---|---|
 | per-edge / per-split certificates | a nested pair gives `G(S,T) = -40`, so no sum of nonnegative per-edge terms exists |
 | pendant-edge induction | the step needs `Q₀ ≥ T²/36`, false in 2343 of 6000 random tests |
-| per-rectangle inequality in the grid | fails (sides 1616 vs diagonals 16 at one rectangle; 3984 of 43200 by another count) |
+| per-rectangle inequality in the grid | no constant works: at the star the rectangle ratios are 2, 3, 4, and over all four-point tree metrics the ratio is **unbounded** (two points coincident on one side of a long internal edge). The exact bookkeeping is `Σ_rect sides = 3S₂`, `Σ_rect diagonals = S₁`, so the bound is `Σ_rect(sides − 3·diagonals) ≤ S₁/3`, with equality at the star — see [`rectangles.py`](rectangles.py) |
 | per-row, per-point forms | already fail **at the star itself** |
 | starification of a branching tree | can increase `10S₁ − 9S₂` (by 20/261), so "flatten the tree" is not a reduction |
 | tangent cone at the star | every direction is nonnegative: `10T₁ − 9T₂ ≥ 0` pointwise, second-order form `36I + W` copositive, all 1058 laminar 4th cuts give `≥ 0`, gradient 0 |
