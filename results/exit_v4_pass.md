@@ -207,7 +207,21 @@ submission.
   `|g − ω²| = 4.4e-16`. No violation of the inequality anywhere. That is what a negative result on this
   theorem looks like, and it is the same conclusion the v3 round reached by a different route.
 
-## 8. What this pass does not claim
+## 8. One strengthening the paper could print
+
+**Every dimension pair attains the quarter bound in norm and in trace at once.** Thm 3.1(2) prints
+`C = ½[[1,1],[1,1]]` as the case attaining `‖B_C‖ = ½`, and item (3) prints
+`Tr X_A ≤ ¼min(a,b)`; both are attained by that single example only at `a = b = 1`. The swarm's member
+m1 exhibits a family that attains both **for every `(a,b)`**:
+
+$$C=\tfrac12\begin{pmatrix}I_a&J\\ J^{\mathsf T}&I_b\end{pmatrix},\qquad J\ \text{a partial isometry }(\min(a,b)\ \text{ones}),$$
+
+for which `U = [[0,J],[Jᵀ,0]]` satisfies `U² = diag(I_a, I_a ⊕ 0) ⪯ I`, so `C ⪰ 0` and `‖C‖ ≤ 1`; and then
+`‖B_C‖ = ½` and `Tr X_A = min(a,b)/4` simultaneously. Checked exactly over all 36 pairs with `a,b ≤ 6`, and
+I re-derived the `(2,3)` case here. This is a strict sharpening of the printed statement rather than a
+correction — the sort of thing a referee would ask for and the paper does not yet say.
+
+## 9. What this pass does not claim
 
 * No edit has been applied to the paper. `edits/07` is the live one; `edits/08` is withdrawn.
 * The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here
