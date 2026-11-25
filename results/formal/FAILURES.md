@@ -92,6 +92,19 @@ paper's convention and A9's side by side. The theorem was never in doubt, and ne
 in a paper but a defect in the audit, and it is kept rather than deleted because the same misreading
 would otherwise be made again.**
 
+**A12. §2's signed offset is stated without the hypothesis that makes it defined: `0 < C < I`.**
+Found by the v4 swarm (member m7) and checked here symbolically. `C = diag(0,1)` is a valid occupation
+list — one filled mode, one empty — and then `det C = det(I−C) = 0`, `∏(1−ν) = ∏ν = 0`, so the printed
+`τ = Tr[log(I−C) − log C] = log(det(I−C)/det C) = log P(N_A=0)/P(N_A=|A|)` is `0/0` and both matrix
+logarithms are singular. **There is no continuity repair**: along `C_t = diag(at, 1−bt)` inside the open
+interior, `τ(C_t) → log(b/a)`, which is `0` for `a = b` and `log 2` for `b = 2a`, so two admissible paths
+to the same endpoint give two different limits.
+**Repair, one clause:** state eq. (offset) for `0 < C < I` — the same hypothesis Theorem 3.8 already carries
+three pages later — or, if saturated modes are to be kept, remove them and require the two probabilities to
+be nonzero. Note what is *not* wrong: the `[T]` on `P(0) = ∏(1−ν)` and `P(|A|) = ∏ν` is correct at
+endpoints; it is only the unqualified ratio that fails. Related but distinct from A2, whose Gaussian
+hypothesis this paper does state. Reproducer: the swarm's `offset_domain_counterexample.py` (sympy, exits 0).
+
 **A11. The commuting operator needs the cut to fall on a zero-weight bond, and the paper says so only four
 pages later.** Two independent findings of the same fact (this audit's own probe, and the v4 swarm's member
 m13, whose witness is exact). §5.2's sentence *"What is new here is that it uses only `h(k)² = E(k)²I`"*
