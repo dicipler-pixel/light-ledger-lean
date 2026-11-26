@@ -88,6 +88,31 @@ families in total, found nothing for that reason and not because the bound is ea
 counterexamples in random search here is **no evidence at all**; a search aimed at the tight case
 must start from the star's neighbourhood.
 
+## 3e. A theorem inside this picture: trees with at most four vertices
+
+Before the conjecture, one unconditional result, because it bounds how the problem must be attacked.
+
+> **Theorem.** `Q ≥ 0` for every map of the 16 matrices onto the vertices of any tree with at most
+> 4 vertices, and every choice of nonnegative edge lengths.
+
+A tree with at most 4 vertices has at most 3 edges, so `Q` is a quadratic form in at most three
+variables and copositivity is decided on the faces of the simplex. Two cases:
+
+* **Path.** All splits are nested, so `d(x,y) = |p_x − p_y|` where `p` is the arc-length
+  coordinate. Hence
+  `Q = Σ_{x<y} c_xy (p_x − p_y)² = ⟨p, Lp⟩` with `L = 36I − C`,
+  and `L` is positive semidefinite (spectrum `0, 8^{×9}, 84^{×6}`), so `Q ≥ 0` for **every** real
+  `p`, with equality exactly on the constants. One line, no enumeration.
+* **Three-legged star.** Boundary: `Φ(S) ≥ 24` on every nontrivial split, exact. Edges: the two-cut
+  bound `|Ψ| ≤ 0.9723√(ΦΦ) < √(ΦΦ)`. Interior: `Gw = λ1` forces `w = v/σ`, `λ = Δ/σ` with
+  `v = adj(G)𝟏`, `σ = Σv`. Enumerated exhaustively over the `42,915,650` ordered disjoint leg pairs
+  and `11,304,752` interior tests: no negative value, the only singular Gram being
+  `48I − 24(J−I) = 24Σ(wᵢ−wⱼ)²`. Certificate in [`star_certificate/`](star_certificate/).
+
+The consequence for everything below: the `k ≤ 3` part of the conjecture is **not** in doubt, and any
+counterexample must have at least four edges. It also retires the `Φ ≤ 48` route, which was an
+attempt to make exactly this range unconditional by another means.
+
 ## 4. The conjecture
 
 **Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
