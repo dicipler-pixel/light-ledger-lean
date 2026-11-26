@@ -217,6 +217,28 @@ nonnegative terms, and `Q ≥ 0` outright.** Hence:
 > the entire remaining difficulty is the **unsatisfiable** case, and only there does a negative
 > active entry survive.
 
+**And the folding bound is exactly as strong as satisfiability — no stronger.** The correction
+`4Σ_{active}G(S_e,S_f)w_ew_f` has **no diagonal terms**. A symmetric form with zero diagonal is
+copositive iff every off-diagonal entry is nonnegative: if some `G_ij < 0`, take `w = e_i + e_j` and
+the value is `2G_ij < 0`; if all are `≥ 0`, every term is. So
+
+    the folding bound proves Q ≥ 0  ⟺  some signing makes every active entry nonnegative
+                                     ⟺  every negative entry is made inactive
+                                     ⟺  the constraint system is SATISFIABLE.
+
+Frustration is therefore not one obstruction among several: it is the **exact boundary of the
+folding method**. Measured on the five-legged star, over 20,000 random maps: 17,490 have a negative
+pair and **374 (2.1% of those, 1.9% of all) are frustrated**. So folding disposes of 98% of the space
+cheaply and the whole difficulty is a 2% residue — which is why the two closed six-vertex shapes
+needed enumeration and KKT on top of folding rather than folding alone.
+
+This also says what a fix must look like. The identity `Q = ⟨p,Lp⟩ + Σ c_xy[d² − (p_x−p_y)²]` holds
+for **any** real `p`, not only signed walks; folding takes `p` from a signing, which forces the
+zero diagonal. The useful reformulation is therefore: find `p` with `⟨p,Lp⟩ ≤ Q(d)`. A signed walk
+achieves that exactly when the constraint system is satisfiable, and beating the frustrated cases
+means finding a better `p` — a placement that approximates the tree metric well in the `L`-norm,
+not a better signing of the same one.
+
 This is what "sign frustration" means, and it is now a graph condition rather than a slogan. For a
 star every pair is disjoint, so all constraints are inequalities and satisfaction is exactly
 bipartiteness of the negative graph; a triangle of negative `G` is the minimal frustration. The three
