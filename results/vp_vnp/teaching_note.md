@@ -65,6 +65,27 @@ vertex) and then *solve* for the weights — for a fixed map, `G` is a small int
 best weights come from a copositive quadratic programme `min wᵀGw` subject to `Σ d² = 1`. This
 reaches the boundary (`R = 5/3` exactly) instead of missing it. It is still not a proof.
 
+## 3a. What that theorem reduces to (the sharpest available handle)
+
+A tree with at most 4 vertices has at most 3 edges, so the whole question is copositivity of a
+`3×3` Gram matrix. Three kinds of check: the **vertices** of the simplex (`G(S,S) = Φ(S) ≥ 24`,
+known exactly), the **edges** (every `2×2` principal form — that is the two-cut condition, and
+`|Ψ|/√(ΦΦ) ≤ 11/(8√2) < 1`, known), and the **interior** (`Gw = λ1`, `Σw = 1`, `w > 0`).
+
+So the theorem is *entirely about the interior*, and on the simplex every interior critical point
+has the **same** value: if `G(w₁−w₂) = (λ₁−λ₂)1` with `1'(w₁−w₂) = 0` then
+`(w₁−w₂)'G(w₁−w₂) = 0` and `λ₁−λ₂ = 2(λ₁−λ₂)`, so `λ₁ = λ₂`. Hence
+
+    the theorem ⇔ λ ≥ 0 whenever a positive critical point exists.
+
+The interior check is **not vacuous**: the vertex and edge conditions would allow
+`Φᵢ = 24` with `Ψᵢⱼ = −21` (ratio `0.875 < 0.9723`), and
+`[[24,−21,−21],[−21,24,−21],[−21,−21,24]]` is `−54` at `w = (1,1,1)`. So it is real content.
+Exact sympy KKT checks, singular cases included, over 289 random four-part partitions for each of
+the two three-edge shapes give no negative interior value, the smallest being `7.31` (star) and
+`11.21` (path) — consistent with the star at `k = 3` being the only tight case.
+[`small_trees.py`](small_trees.py).
+
 ## 4. A reachable theorem
 
 Every map of the 16 cells onto a tree with **at most 4 vertices** — the star is one — is a finite
