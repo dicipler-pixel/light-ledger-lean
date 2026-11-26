@@ -141,8 +141,11 @@ the dimer computation `F = E w²(2u² − w²)` for `v = 0`. Reproducer:
 With the paper's own definition `X_A = B_C B_C^*` and the corpus's own oblique idempotent
 `C = [[2,1],[−2,−1]]` (`C² = C`, `C ≠ C*`): `A_C = 2`, so `A_C − A_C² = −2`; `T_A = (C−C²)_{AA} = 0`;
 `B_C = 1`, so `X_A = 1`. The printed split `F_A = T_A + X_A` therefore asserts `−2 = 1`. The correct
-non-Hermitian object is `Y_A = B_C E_C`, where `E_C` is the `(1,0)` block — block multiplication gives
-`F_A = T_A + Y_A`, and for idempotents `Y_A = A_C − A_C²`. That is exactly what Thm 4.1 already uses,
+non-Hermitian object is the product of the two off-diagonal blocks, Thm 4.1's `Y_A = BE` (the `(2,1)` block
+times the `(1,2)` block; in §3's notation the `(2,1)` block is written `B_C^*`) — block multiplication gives
+`F_A = T_A + Y_A`, and for idempotents `Y_A = A_C − A_C²`. **Not** `B_C D_C`: §3's `D_C` is the `(2,2)`
+block, so that product is `a×b`, and on the witness below it is `−1` against `−2` (caught by the check
+swarm, which is why this line no longer says `E_C` either — `E` is the isometry in Thm 3.8). That is exactly what Thm 4.1 already uses,
 so §3 and §4 disagree. Two repairs, either suffices: delete the clause, or replace `X_A` by `Y_A`
 throughout §3 (and stop writing the `(1,0)` block as `B_C^*`, which is what makes the identity look
 free). The same witness is already in the shipped exit-filter protocol (`Y_A = −2`).

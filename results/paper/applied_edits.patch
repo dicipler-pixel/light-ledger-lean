@@ -1,5 +1,5 @@
 --- .scratch/pristine_paper/weight_between_exit_line_v4.tex	2026-11-25 23:22:02.880241284 +0000
-+++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/paper/weight_between_exit_line_v4.tex	2026-11-25 23:25:45.412493874 +0000
++++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/paper/weight_between_exit_line_v4.tex	2026-11-26 02:17:21.262403774 +0000
 @@ -61,11 +61,12 @@
  \begin{proof}
  $z-1=(1-2\nu)/\nu$ and $z+1=1/\nu$; $(e^\varepsilon-1)/(e^\varepsilon+1)=\tanh(\varepsilon/2)$; $1-(1-2\nu)^2=4\nu(1-\nu)$.
@@ -20,7 +20,7 @@
  For every such $C$:
  \begin{enumerate}
 -\item (defect split) $F_A=T_A+X_A$; with $C^2=C$, $X_A=A_C-A_C^2$, and this needs no Hermiticity. \grade{T}\grade{L}
-+\item (defect split) $F_A=T_A+X_A$ for $C=C^*$; for idempotents $X_A=A_C-A_C^2$. (Off the Hermitian locus the split uses $B_CD_C$, not $B_CB_C^*$ --- see Theorem~\ref{thm:open}.) \grade{T}\grade{L}
++\item (defect split) $F_A=T_A+X_A$ for $C=C^*$; for idempotents $X_A=A_C-A_C^2$. (Off the Hermitian locus the split uses the product of the two off-diagonal blocks, written $Y_A=BE$ in Theorem~\ref{thm:open}, not $B_CB_C^*$.) \grade{T}\grade{L}
  \item (order and size) $0\le X_A\le F_A\le\tfrac14I$, $0\le T_A\le F_A$, $\|B_C\|\le\tfrac12$, attained by $C=\tfrac12\begin{pmatrix}1&1\\1&1\end{pmatrix}$. \grade{T}\grade{L}
  \item (two-sided) $X_A$ and $X_B$ have the same positive eigenvalues with multiplicity. So $N^\partial_\varepsilon(A)=N^\partial_\varepsilon(B)\le\rank B_C\le\min(a,b)$, and $\Tr X_A=\Tr X_B=\|B_C\|_F^2\le\tfrac14\min(a,b)$. \grade{T}
  \item (comparison and recovery) $N^\partial_\varepsilon\le N^{\mathrm{raw}}_\varepsilon$, with equality when $C^2=C$. \grade{T}

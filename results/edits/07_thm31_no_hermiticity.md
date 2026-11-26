@@ -13,13 +13,15 @@ $$C=\begin{pmatrix}2&1\\-2&-1\end{pmatrix},\qquad C^2=C,\qquad C\neq C^*.$$
 Then `A_C = 2` so `A_C − A_C² = −2`; `T_A = (C − C²)_{AA} = 0`; and with the paper's definition `X_A = B_C B_C^*`
 we get `B_C = 1`, hence `X_A = 1`. The printed split asserts `−2 = 1`.
 
-**What is true.** If `B_C` and `D_C` are the `(1,2)` and `(2,1)` blocks (`C = [[A_C, B_C],[D_C, ·]]`), block
-multiplication gives
+**What is true.** Write `C = [[A, B],[E, D]]` with `E` the `(2,1)` block — Theorem 4.1's naming.
+Block multiplication gives
 
-$$F_A = T_A + B_C D_C,$$
+$$F_A = T_A + BE,$$
 
-and for idempotents `B_C D_C = A_C − A_C²`. Thm 4.1 already uses exactly this object, written `Y_A = BE`
-with the blocks named `A, B, E, D`.
+and for idempotents `BE = A − A²`. **Do not write `B_CD_C` here**: in §3 the paper's `D_C` is the `(2,2)`
+block (the `(2,1)` block is written `B_C^*`), so `B_CD_C` is `a×b` and not an `a×a` object at all.
+A first draft of this edit did write it that way; the check swarm caught it — on the paper's own witness
+`C = [[2,1],[−2,−1]]`, `B_CD_C = −1` while `A_C − A_C² = BE = −2`.
 
 **Replace with — this wording only.** An earlier draft of this edit offered a first alternative that
 replaced `X_A` by `Y_A` *throughout* §3. It is inadmissible: items (2) and (4) are derived from item (1).
@@ -32,8 +34,10 @@ object those two items are about. The second wording is the one to use:
 
 **Two cautions, both from checking.**
 
-* **`B_C D_C` needs its blocks named.** Thm 4.1 writes the blocks `A, B, E, D`; there is no `E_C` in the
-  paper, and introducing one collides with the isometry `E`. Use `D_C` (or spell out "the `(2,1)` block").
+* **Every symbol here is a collision hazard.** Thm 4.1 writes the blocks `A, B, E, D`; the paper already
+  spends `E` on an isometry (Thm 3.8) and `D_C` on the `(2,2)` block, so neither a fresh `E_C` nor a reused
+  `D_C` works. The wording that was applied names the object by description and cross-refers to Theorem 4.1
+  instead.
 * **"`Y_A = X_A` exactly when `C = C^*`" is false** — it holds in one direction only. `C = [[1,0],[1,0]]`
   is idempotent and not Hermitian, yet `B_C = 0`, so `Y_A = X_A = 0`. The correct statement is that
   `Y_A = X_A` **when** `C = C^*`; the converse fails whenever `B_C = 0`.
