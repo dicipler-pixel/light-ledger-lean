@@ -457,7 +457,9 @@ documents with it in the same commit, which is the failure mode this audit has n
 correction applied to the paper and not to the pages that describe it.</p>
 <h2><span class="n">11</span>What this pass does not claim</h2>
 <ul>
-<li>No edit has been applied to the paper. <code>edits/07</code> is the live one; <code>edits/08</code> is withdrawn.</li>
+<li>Edits 07, 10, 11, 12 and 13 <strong>are applied</strong> to the paper (the eight-hunk patch, md5 <code>65cf9e23…</code>);
+<code>edits/08</code> is withdrawn; <code>edits/01</code>–<code>06</code> and <code>09</code> are still proposals for other documents, and
+<code>edits/04</code> is the exit paper's one pending proposal, carried as A14 in the register.</li>
 <li>The Lean is typechecked, not axiom-audited: <code>#print axioms</code> was not run on the package's theorems here
 (the suite uses no custom axioms by inspection, but that is inspection, not a kernel check).</li>
 <li><code>s15</code>'s 200 points and the verdict are reproduced; the <em>ladder form itself</em> is still <span class="g v">V</span> and the paper
@@ -477,7 +479,7 @@ conflict — but the paper's §3 never says what happens off the orthogonal locu
 (B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.</p>
 <h2><span class="n">13</span>Pending paper edits, found after the freeze</h2>
 <p>Recorded, not applied: the paper is frozen at <code>.tex</code> md5 <code>65cf9e23…</code> while the swarm runs, so that the
-artefact does not move under each member that verifies it. These three must go in the same final pass.</p>
+artefact does not move under each member that verifies it. These four must go in the same final pass.</p>
 <p><strong>P1. The abstract still contradicts the footnote.</strong> Line 41 says <em>&quot;The proof uses only <code>H(k)² = E(k)²I</code>, so
 it holds without Hermiticity&quot;</em>, while the §5.2 footnote added by A11 exhibits <code>h = e·q</code> with <code>h² = E²I</code> and
 <code>[C_R,T_R]_{(1,b),(2,b)} = 25/32</code>. The eight-hunk diff never touched line 41. Repair: <em>&quot;…uses only
@@ -494,6 +496,16 @@ Repair: one clause at its first use — <em>&quot;hoppings only within a cell an
 (Member m4.)</p>
 <p>A fourth, from the same report: the abstract's <em>&quot;only <code>H(k)² = E(k)²I</code>&quot;</em> and P1 are the same sentence, so
 one edit closes both.</p>
+<p><strong>P4. The sentence that repairs P1/A11 asserts a consequence that is false.</strong> Line 256 ends <em>&quot;Without the
+second hypothesis <code>[P,T]=0</code> survives but <code>T</code> no longer splits at the cut, and <code>[C_R,T_R]\ne0</code>.&quot;</em> The first two
+clauses hold; the last does not. (Found by the check swarm's member m5; reproduced here in exact arithmetic,
+independently of its scripts — register entry <strong>A15</strong> carries the witness and the numbers.) The nonvanishing is
+carried by the <em>dispersive</em> <code>±1</code> hops, not by the span: <code>h = 3q</code>, a purely two-cell chain, has <code>T</code> failing to
+split and <code>[C_R,T_R] = 0</code> exactly. Repair: <em>&quot;…and <code>[C_R,T_R]</code> need no longer vanish (for the example in the
+footnote it is <code>25/32</code>)&quot;</em>. Same pass as P1–P3. Two housekeeping items in <strong>A11</strong> go with it: the entry still
+reads in the present tense although its repair is applied, and its line reference <code>255</code> is now <code>256</code>.</p>
+<p>So the final pass carries <strong>four</strong> paper edits (P1–P4), one of which is a correction to prose this audit itself
+added, plus <code>edits/04</code>/A14.</p>
 
 </div>
 <footer>THE LEDGER · AUDIT · exit_v4_pass.md</footer>

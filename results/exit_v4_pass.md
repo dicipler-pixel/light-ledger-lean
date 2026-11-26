@@ -264,7 +264,9 @@ correction applied to the paper and not to the pages that describe it.
 
 ## 11. What this pass does not claim
 
-* No edit has been applied to the paper. `edits/07` is the live one; `edits/08` is withdrawn.
+* Edits 07, 10, 11, 12 and 13 **are applied** to the paper (the eight-hunk patch, md5 `65cf9e23…`);
+  `edits/08` is withdrawn; `edits/01`–`06` and `09` are still proposals for other documents, and
+  `edits/04` is the exit paper's one pending proposal, carried as A14 in the register.
 * The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here
   (the suite uses no custom axioms by inspection, but that is inspection, not a kernel check).
 * `s15`'s 200 points and the verdict are reproduced; the *ladder form itself* is still [V] and the paper
@@ -287,7 +289,7 @@ conflict — but the paper's §3 never says what happens off the orthogonal locu
 ## 13. Pending paper edits, found after the freeze
 
 Recorded, not applied: the paper is frozen at `.tex` md5 `65cf9e23…` while the swarm runs, so that the
-artefact does not move under each member that verifies it. These three must go in the same final pass.
+artefact does not move under each member that verifies it. These four must go in the same final pass.
 
 **P1. The abstract still contradicts the footnote.** Line 41 says *"The proof uses only `H(k)² = E(k)²I`, so
 it holds without Hermiticity"*, while the §5.2 footnote added by A11 exhibits `h = e·q` with `h² = E²I` and
@@ -308,3 +310,15 @@ Repair: one clause at its first use — *"hoppings only within a cell and betwee
 
 A fourth, from the same report: the abstract's *"only `H(k)² = E(k)²I`"* and P1 are the same sentence, so
 one edit closes both.
+
+**P4. The sentence that repairs P1/A11 asserts a consequence that is false.** Line 256 ends *"Without the
+second hypothesis `[P,T]=0` survives but `T` no longer splits at the cut, and `[C_R,T_R]\ne0`."* The first two
+clauses hold; the last does not. (Found by the check swarm's member m5; reproduced here in exact arithmetic,
+independently of its scripts — register entry **A15** carries the witness and the numbers.) The nonvanishing is
+carried by the *dispersive* `±1` hops, not by the span: `h = 3q`, a purely two-cell chain, has `T` failing to
+split and `[C_R,T_R] = 0` exactly. Repair: *"…and `[C_R,T_R]` need no longer vanish (for the example in the
+footnote it is `25/32`)"*. Same pass as P1–P3. Two housekeeping items in **A11** go with it: the entry still
+reads in the present tense although its repair is applied, and its line reference `255` is now `256`.
+
+So the final pass carries **four** paper edits (P1–P4), one of which is a correction to prose this audit itself
+added, plus `edits/04`/A14.

@@ -7,7 +7,9 @@ during this run (**D**, filled from the worker reports).
 
 Nothing here is discarded. An entry is closed only by a compiling theorem or a corrected paper.
 **One entry, A9, was withdrawn because the finding itself was wrong; it is kept, with the reason,
-as the record of the one time this audit manufactured a defect.**
+as the record of the one time this audit manufactured a defect.** A15 is the same failure in another
+form and is *not* withdrawn: the sentence this audit wrote to repair A11 asserts a consequence that is
+false, so the repair itself became a defect (open until P4 is applied).
 
 ---
 
@@ -110,7 +112,8 @@ pages later.** Two independent findings of the same fact (this audit's own probe
 m13, whose witness is exact). §5.2's sentence *"What is new here is that it uses only `h(k)² = E(k)²I`"*
 (line 255) omits the other hypothesis; the theorem statement omits it too. §5.5 item 4 does say "nearest-cell
 hopping", so the paper is not misdescribing itself in the end — but as printed, `T = T_L ⊕ T_R` fails as soon
-as a hop spans two cells, and `[C_R,T_R]` is then nonzero.
+as a hop spans two cells, and `[C_R,T_R]` is then no longer *forced* to vanish (it still can; **A15** gives
+`h = 3q` with `h² = 9I`, a `15/8` crossing entry and `[C_R,T_R] = 0` exactly).
 **Exact witness (m13).** `z = e^{ik}`, `e(k) = 3 + z + z^{−1} ≥ 1`,
 `q = [[3i/4, 5z²/4],[5z^{−2}/4, −3i/4]]`, `h = e·q`, `E = e`, `P = (I−q)/2`. Then `q² = I`, so `h² = E²I`; `P`
 is idempotent with range two; the **global** `[P,T] = 0` holds; and on the half-chain
@@ -118,8 +121,32 @@ is idempotent with range two; the **global** `[P,T] = 0` holds; and on the half-
 `½(−1+0+1) = 0` for the one crossing bond. Verified here independently (0.7812499999999959 against 25/32).
 **Repair, one clause:** in Thm 5.2 and at line 255, add "with nearest-cell hopping" (or "assuming the cut
 falls on a bond of weight `½(x_i+x_j+1) = 0`"), and note that `[P,T] = 0` alone does not descend to the block.
+**Status: the repair is applied** (line 256 of the applied `.tex`), but the sentence it added over-claims
+in its last clause — see **A15**. The line reference in this entry is the pristine file's; after the edits
+the sentence is line 256.
 Reproducers: `results/scripts/exit_v4_commutator_scope.py` (numeric, `t₂ = 0.3`, interior commutator `7.8e1`)
 and the swarm's `check_commutation_counterexample.py` (exact).
+
+**A15. A11's repaired sentence asserts a consequence that is false: dropping the second hypothesis does not
+force `[C_R,T_R] ≠ 0`.** In prose this audit itself added. Found by the check swarm (member m5) and
+reproduced here in exact arithmetic independently of its scripts. The applied line 256 ends *"Without the
+second hypothesis `[P,T]=0` survives but `T` no longer splits at the cut, and `[C_R,T_R]\ne0`."* The first
+two clauses hold; the third does not. Keep the footnote's `q` and put `e_t = 3 + t(z+z^{-1})`,
+`h_t = e_t q`, `E = e_t ≥ 1` (so `E > 0` for `|t| ≤ 1`), `P = ½(I−q)`, which is independent of `t`. Then
+`q² = I`, so `h_t² = E²I` for every `t`, and `P = ½(I − h_t/E)` is an idempotent with the global `[P,T] = 0`.
+Exactly, the only nonzero entries of the half-chain commutator are
+`[C_R,T_R]_{(1,b),(2,b)} = 25t/32` and its antisymmetric partner. At `t = 0` the hopping is purely two-cell:
+`h = 3q`, `h² = 9I`, `T_{(-1,a),(1,b)} = ½(−1+1+1)·15/4 = 15/8 ≠ 0` so `T` does **not** split, and yet
+`[C_R,T_R] = 0` identically. So "a hop spans two cells" does not force the commutator to be nonzero: the
+nonvanishing is carried by the dispersive `±1` hops, and is proportional to their weight. The paper's intent
+is right — the natural dispersive two-cell analogue `h = [[iu, v+wz^{-2}],[v+wz², −iu]]` does have
+`[C_R,T_R] ≠ 0` (`max 6.45e-2` interior) — only the universal wording is wrong.
+**Repair, one clause:** line 256 "and `[C_R,T_R]\ne0`" → "and `[C_R,T_R]` need no longer vanish (for the
+example in the footnote it is `25/32`)". Carried as **P4** in [`exit_v4_pass.md`](../exit_v4_pass.md) §13.
+**Checked here** (`.scratch/judge/final.py`, exact sympy on a 60-cell window, `[P,T]` zero on every interior
+entry at each `t`): `t = 1` gives `25/32`, `t = ½` gives `25/64`, `t = 0` gives `0` with the `15/8` crossing
+entry present. Reproducers: the swarm's `check_thm52.py` §D and `pure2cell_num.py`.
+
 
 **A14. The abstract contradicts the body on the same number, and the body is right.** Line 41 says the
 eigenvector residual is "below `8×10⁻¹²`"; line 287 says it is "at most `8.4×10⁻¹²`"; the shipped
