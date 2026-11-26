@@ -182,6 +182,29 @@ nothing about them.
 Verified here: identity to `6.5×10⁻¹⁶` on 300 random maps; criterion and certificate with zero
 mismatches in 4000 random trials. [`vertex_slide.py`](vertex_slide.py).
 
+## 3h. Where six vertices stands: two shapes done, three open with named obstructions
+
+A tree on 6 vertices is one of six shapes. The path is settled. Of the other five, after a run on
+them:
+
+| shape | status |
+|---|---|
+| `K_{1,5}` | **open**. Reduced by folding to the residual case where the negative `g_ij` graph is *connected and non-bipartite on all five legs*; the bipartite and disconnected cases close by folding and by smaller-tree faces. This is the same obstruction as the four-vertex star, which was closed only because there are few such graphs on four vertices. |
+| arms `(1,1,1,2)` | **open**, reduced two ways: `Q = Q_{K_{1,5}}(A,B,C,U,V; a,b,c,d,d+e) − 4d(d+e)F(U,V)`, so a nonpositive `F(U,V)` settles it, plus the slide identity below. |
+| double star `(3,3,1,1,1,1)` | **done** by enumeration over the full `6^16` space with folding and exact KKT, including singular bordered systems; independently sampled here — 400 random maps, exact copositivity on every simplex face, no violation. |
+| arms `(1,1,3)` | **done** the same way: 15,053,984,033 representatives whose class counts sum exactly, singular KKT systems proved inconsistent; independently sampled here — 300 random maps, no violation. |
+| arms `(1,2,2)` | **open**. Reduces to sign patterns with a *frustrated cycle* — a negative-cross structure no bipartition resolves and folding cannot remove. |
+
+Two honest caveats on the two completed shapes: the enumerations were not re-run here (they are
+`10^9`–`10^10` representatives), and my sampling skips singular bordered systems where the solver
+fails, so **singular bordered KKT is the one place a gap could still hide in either**. Both need
+that case checked independently before either is called proved without qualification.
+
+The structural picture that emerged, and it is the useful part: the folding theorem turns every
+shape into "find a signing whose active part is copositive", and the residue in every open shape is
+**sign frustration** — a cycle of negative `G` on which no signing (bipartition) works. That is now
+the single obstruction standing between this method and the conjecture.
+
 ## 4. The conjecture
 
 **Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
