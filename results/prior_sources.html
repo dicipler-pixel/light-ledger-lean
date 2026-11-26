@@ -1051,7 +1051,10 @@ One-Parameter Structural Corrections to the Radial Acceleration Relation in SPAR
 correlation after mass control is <strong>r = 0.301</strong>, with a per-galaxy nuisance floor of 0.106 dex (0.080 dex
 absorbable).</p>
 <p><strong>The sentence that decides it.</strong> The card's <code>≈ 1</code> is <strong>not</strong> the source's number. It is his own exact-degeneracy
-identity: with <code>C = M/R</code> and <code>Σ = M/πR²</code> the partial correlation is exactly 1 — verified here to 1.000000.
+identity: with <code>C = M/R</code> and <code>Σ = M/πR²</code> one has <code>Σ = C²/(πM)</code>, so the <strong>log</strong> partial correlation is exactly 1
+(<code>log Σ = 2 log C − log πM</code> is affine in <code>log C</code> given <code>log M</code>) — verified here to <code>1.000000000000000</code> — while
+the raw Pearson partial correlation of <code>C</code> and <code>Σ</code> given <code>M</code> is <code>0.98</code> on 4000 draws, not 1 (corrected here:
+controlling for <code>R</code> instead gives <code>0.880</code>, for both <code>0.973</code>; only the log statement is exact).
 Three of the card's numbers are the paper's, one is his arithmetic, and they are different quantities.</p>
 <h3>B63 — <code>A = (c/π²)log(ξ/a)log(1/ε)</code> · class (iii)</h3>
 <p><strong>The card.</strong> &quot;A rescaling can only be seen as a running&quot;; a <em>reading</em>; <code>closed</code>: <em>&quot;what transfers is the shape
@@ -1074,7 +1077,11 @@ the quadrant reading is interpretive&quot;</em>.</p>
 invariant subspace of A associated with the eigenvalues Λ_j (see, e.g., [Kato, sect. I.5.3]).&quot;</div>
 <p>Pseudospectrum: <code>sp_ε(A) = {λ : ‖(A−λI)⁻¹‖ ≥ 1/ε}</code> (Böttcher–Silbermann p. 70; Trefethen–Embree 2005).</p>
 <p><strong>Checked.</strong> scaled 4×4 shift, 8 on the superdiagonal: <code>max‖R‖ = 520.127</code> (card 520.1), <code>‖Π‖ = 1.000</code>;
-<code>A = [[0,1],[0,0.05]]</code>: <code>max‖R‖ = 1.68</code>, <code>‖Π₀‖ = 20.025</code> (card 20.02), contour integral <code>[[1,−20],[0,0]]</code>.</p>
+<code>A = [[0,1],[0,0.05]]</code>: on <code>|z| = 1</code> the resolvent maximum is <code>max‖R‖₂ = 1.6804</code> (card 1.68); on the contour
+<code>|z| = 0.025</code> that produces the projector, <code>‖Π₀‖ = 20.025</code> (card 20.02) and <code>Π₀ = [[1,−20],[0,0]]</code> exactly.
+The two numbers belong to <strong>different</strong> contours — on <code>|z| = 0.025</code> the resolvent maximum is <code>1601</code>, since the
+entry <code>1/(z(z−0.05))</code> diverges as the contour shrinks onto the eigenvalue (corrected here: the earlier version
+named no contour for the 1.68).</p>
 <p><strong>Where the card needs care.</strong> The numerical-analysis literature does not treat the two as unrelated: Embree's
 own GMRES bound carries <code>‖P_j‖</code> against the pseudospectral constant <code>L(Γ_ε)/(2πε)</code>. So the defensible form is
 &quot;neither <strong>determines</strong> the other&quot;; &quot;neither <strong>bounds</strong> the other&quot; is too strong if read as &quot;no inequality
@@ -1167,7 +1174,10 @@ number many).</p>
 <p><strong>The source (V, abstract).</strong> Bianchi–Kwon–Pappu–Zou, arXiv:2606.10402 (authors and abstract checked here):
 <em>&quot;One notable example is the kissing number problem in dimension 11, where the platform improved the best
 known lower bound from 593 to <strong>604</strong>.&quot;</em></p>
-<p><strong>The sentence that decides it.</strong> With <code>‖x_i‖ = 2</code>, <code>‖x_i−x_j‖² = 8 − 2⟨x_i,x_j⟩ ≥ 4 ⟺ cosθ ≤ ½ ⟺ sin²θ ≥ ¾</code>:
+<p><strong>The sentence that decides it.</strong> With <code>‖x_i‖ = 2</code>, <code>‖x_i−x_j‖² = 8 − 2⟨x_i,x_j⟩ ≥ 4 ⟺ cosθ ≤ ½</code>, and on the
+acute branch <code>0 ≤ θ ≤ π/2</code> this is <code>sin²θ ≥ ¾</code>. The second equivalence does <strong>not</strong> hold on the obtuse branch:
+at <code>θ = 150°</code>, <code>cosθ = −0.866 ≤ ½</code> while <code>sin²θ = 0.25 &lt; 0.75</code> (corrected here; the 60° conclusion below is
+unaffected, since the extremal code point is acute):
 the card's <code>ε = ¾</code> at 60° <strong>is</strong> the definition of the kissing number as a spherical code, so the
 &quot;dictionary's extremal limit&quot; is an identity, not a theorem. And 604 is a <strong>lower-bound</strong> record — the exact
 11-dimensional kissing number is open, which the card does say.</p>
@@ -1251,7 +1261,13 @@ bases for the subspaces … The singular values of X</em>Y are the cosines of th
 <h3>B155 — <code>M = diag(cos²ϑ, 1)</code> · class (i)</h3>
 <p><strong>The card.</strong> &quot;On the shape sphere the Gram spectrum is cos²ϑ and 1&quot;; <code>dΦ(e_ϑ) = (cosϑcosφ, cosϑsinφ)</code>,
 <code>dΦ(e_φ) = (−sinφ, cosφ)</code>.</p>
-<p><strong>Checked.</strong> The Gram of those two vectors is <code>diag(cos²ϑ, 1)</code> exactly (verified here in sympy), <code>det M = cos²ϑ</code>.</p>
+<p><strong>Checked, and corrected here.</strong> The Gram of those two vectors is <code>diag(cos²ϑ, 1)</code> exactly (verified in sympy),
+<code>det M = cos²ϑ</code> — but the two printed vectors are not the differential of one map: if
+<code>∂_ϑΦ = (cosϑcosφ, cosϑsinφ)</code> then <code>Φ = (sinϑcosφ, sinϑsinφ)</code> and <code>∂_φΦ = sinϑ(−sinφ, cosφ)</code>, so the printed
+<code>dΦ(e_φ)</code> is missing its <code>sinϑ</code> (the <code>φ</code>-derivative of the printed <code>ϑ</code>-derivative is <code>cosϑ(−sinφ, cosφ) ≠ (0,0)</code>).
+With the correct pair the Gram is <code>diag(cos²ϑ, sin²ϑ)</code>, which is what the scope note below already uses. So the
+card's <code>M</code> and the card's <code>dΦ(e_φ)</code> cannot both be right; the numbers in the card's title are the ones its own
+pullback contradicts.</p>
 <p><strong>The nearest source (M).</strong> Montgomery, <em>The three-body problem and the shape sphere</em>, arXiv:1402.0841
 (= Amer. Math. Monthly <strong>122</strong> (2015) 299), §7.1: <em>&quot;Although the shape space geometry is not Euclidean, it is
 spherically symmetric, so that the geometry of each sphere {R = c} centered at triple collision is that of the
@@ -1269,6 +1285,12 @@ states it; the reading (the syzygy carries a Riesz projector, the equilateral po
 <p>Each is a defect <em>in a card</em> found while matching it to a source. None is patched here: the reference-field
 proposals are <a href="edits/09_atlas_reference_fields.md"><code>edits/09</code></a>, and the two manuscript defects in
 <a href="formal/FAILURES.md"><code>formal/FAILURES.md</code></a> A8/A9 are separate.</p>
+<p>The whole list was re-executed afterwards (check swarm, member m3: 57 tallies and identities recomputed, route
+E). Three expectations of this document itself failed in that pass and are corrected in place above, marked
+&quot;corrected here&quot;: <strong>B77</strong>'s <code>cosθ ≤ ½ ⟺ sin²θ ≥ ¾</code> (false on the obtuse branch), <strong>B62</strong>'s &quot;partial correlation
+exactly 1&quot; (true in log space only), and <strong>B35</strong>'s <code>max‖R‖ = 1.68</code> (which belongs to <code>|z| = 1</code>, not to the
+<code>|z| = 0.025</code> contour that gives the projector). The tier sentence's &quot;one of those a secondary attribution&quot; was
+two (B10, B34), and <strong>B155</strong>'s card gained the missing <code>sinϑ</code> — the one new card defect the pass found.</p>
 <ol>
 <li><strong>B28, a missing <code>i</code>.</strong> <code>¼Tr(ρL_iL_j) = ¼F_ij − (i/8)Tr(ρ[L_i,L_j])</code> is wrong as printed: with
 <code>F_ij := ½Tr(ρ{L_i,L_j})</code> the identity is <code>¼F_ij + (1/8)Tr(ρ[L_i,L_j])</code>. The printed second term is real
@@ -1297,8 +1319,11 @@ earlier version of this file credited it to him; corrected here.</li>
 of the two-bridge case is Lê arXiv:math/0407521. The card's <em>claim</em> is right and conservative.</li>
 <li><strong>B75, cancellation needs the weights.</strong> With <code>|V_ij|²/(λ_i−λ_j)</code> the middle entry can be the largest. The
 card's <code>closed</code> already says the remainder depends on the weights, so this is a sharpening of the slogan.</li>
-<li><strong>B155, <code>M</code> is not the shape-space metric.</strong> It is the Gram of the coordinate map restricted to the sphere (a
-linear projection's singular values); the round metric is Montgomery's <code>½(dθ² + sin²θ dφ²)</code>.</li>
+<li><strong>B155, <code>M</code> is not the shape-space metric, and its printed <code>dΦ(e_φ)</code> is missing a <code>sinϑ</code>.</strong> It is the Gram
+of the coordinate map restricted to the sphere (a linear projection's singular values); the round metric is
+Montgomery's <code>½(dθ² + sin²θ dφ²)</code>. Separately, the two displayed differentials cannot both come from one map:
+with <code>dΦ(e_ϑ) = (cosϑcosφ, cosϑsinφ)</code> the <code>φ</code>-derivative must be <code>sinϑ(−sinφ, cosφ)</code>, and the corrected pair
+has Gram <code>diag(cos²ϑ, sin²ϑ)</code>, not <code>diag(cos²ϑ, 1)</code>.</li>
 <li><strong>B45, an amplitude with no source.</strong> <code>−5√2/16</code> is called &quot;the source's&quot; in <code>closed</code> while the reference field
 reads &quot;prior source —&quot;. It is not the spin-1 amplitude (<code>±sinθ</code>), it is not in the review, and it was not
 found anywhere: the source of that number is unidentified.</li>
@@ -1364,7 +1389,7 @@ his is the <em>choice of object</em> (the offset, the cross weight, the cut sens
 <p><strong>Class, 57 cards: (i) 4 · (ii) 24 · (iii) 26 · (iv) 3 · (v) 0.</strong></p>
 <p><strong>Evidence: 56 of the 57 rows carry a quoted source</strong> — 11 at tier V (read in the source's own text during this
 audit; three of those from abstracts only, two from an earlier session) and 45 at tier M (member-retrieved, the
-artifact or the locator checked here; one of those a secondary attribution). <strong>One row — B59 — rests on no
+artifact or the locator checked here; two of those a secondary attribution — B10 and B34). <strong>One row — B59 — rests on no
 source</strong>, because the rule it states has none.</p>
 <p>Before this pass the file disagreed with itself: its first section carried nine cards with quoted sources and its
 &quot;full sweep&quot; section said only three of the 57 did. Both sentences were about the same 57 cards. That is the

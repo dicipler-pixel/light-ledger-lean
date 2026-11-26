@@ -817,7 +817,10 @@ correlation after mass control is **r = 0.301**, with a per-galaxy nuisance floo
 absorbable).
 
 **The sentence that decides it.** The card's `≈ 1` is **not** the source's number. It is his own exact-degeneracy
-identity: with `C = M/R` and `Σ = M/πR²` the partial correlation is exactly 1 — verified here to 1.000000.
+identity: with `C = M/R` and `Σ = M/πR²` one has `Σ = C²/(πM)`, so the **log** partial correlation is exactly 1
+(`log Σ = 2 log C − log πM` is affine in `log C` given `log M`) — verified here to `1.000000000000000` — while
+the raw Pearson partial correlation of `C` and `Σ` given `M` is `0.98` on 4000 draws, not 1 (corrected here:
+controlling for `R` instead gives `0.880`, for both `0.973`; only the log statement is exact).
 Three of the card's numbers are the paper's, one is his arithmetic, and they are different quantities.
 
 ### B63 — `A = (c/π²)log(ξ/a)log(1/ε)` · class (iii)
@@ -850,7 +853,11 @@ the quadrant reading is interpretive"*.
 Pseudospectrum: `sp_ε(A) = {λ : ‖(A−λI)⁻¹‖ ≥ 1/ε}` (Böttcher–Silbermann p. 70; Trefethen–Embree 2005).
 
 **Checked.** scaled 4×4 shift, 8 on the superdiagonal: `max‖R‖ = 520.127` (card 520.1), `‖Π‖ = 1.000`;
-`A = [[0,1],[0,0.05]]`: `max‖R‖ = 1.68`, `‖Π₀‖ = 20.025` (card 20.02), contour integral `[[1,−20],[0,0]]`.
+`A = [[0,1],[0,0.05]]`: on `|z| = 1` the resolvent maximum is `max‖R‖₂ = 1.6804` (card 1.68); on the contour
+`|z| = 0.025` that produces the projector, `‖Π₀‖ = 20.025` (card 20.02) and `Π₀ = [[1,−20],[0,0]]` exactly.
+The two numbers belong to **different** contours — on `|z| = 0.025` the resolvent maximum is `1601`, since the
+entry `1/(z(z−0.05))` diverges as the contour shrinks onto the eigenvalue (corrected here: the earlier version
+named no contour for the 1.68).
 
 **Where the card needs care.** The numerical-analysis literature does not treat the two as unrelated: Embree's
 own GMRES bound carries `‖P_j‖` against the pseudospectral constant `L(Γ_ε)/(2πε)`. So the defensible form is
@@ -986,7 +993,10 @@ number many).
 *"One notable example is the kissing number problem in dimension 11, where the platform improved the best
 known lower bound from 593 to **604**."*
 
-**The sentence that decides it.** With `‖x_i‖ = 2`, `‖x_i−x_j‖² = 8 − 2⟨x_i,x_j⟩ ≥ 4 ⟺ cosθ ≤ ½ ⟺ sin²θ ≥ ¾`:
+**The sentence that decides it.** With `‖x_i‖ = 2`, `‖x_i−x_j‖² = 8 − 2⟨x_i,x_j⟩ ≥ 4 ⟺ cosθ ≤ ½`, and on the
+acute branch `0 ≤ θ ≤ π/2` this is `sin²θ ≥ ¾`. The second equivalence does **not** hold on the obtuse branch:
+at `θ = 150°`, `cosθ = −0.866 ≤ ½` while `sin²θ = 0.25 < 0.75` (corrected here; the 60° conclusion below is
+unaffected, since the extremal code point is acute):
 the card's `ε = ¾` at 60° **is** the definition of the kissing number as a spherical code, so the
 "dictionary's extremal limit" is an identity, not a theorem. And 604 is a **lower-bound** record — the exact
 11-dimensional kissing number is open, which the card does say.
@@ -1106,8 +1116,13 @@ bases for the subspaces … The singular values of X*Y are the cosines of the pr
 **The card.** "On the shape sphere the Gram spectrum is cos²ϑ and 1"; `dΦ(e_ϑ) = (cosϑcosφ, cosϑsinφ)`,
 `dΦ(e_φ) = (−sinφ, cosφ)`.
 
-**Checked.** The Gram of those two vectors is `diag(cos²ϑ, 1)` exactly (verified here in sympy), `det M =
-cos²ϑ`.
+**Checked, and corrected here.** The Gram of those two vectors is `diag(cos²ϑ, 1)` exactly (verified in sympy),
+`det M = cos²ϑ` — but the two printed vectors are not the differential of one map: if
+`∂_ϑΦ = (cosϑcosφ, cosϑsinφ)` then `Φ = (sinϑcosφ, sinϑsinφ)` and `∂_φΦ = sinϑ(−sinφ, cosφ)`, so the printed
+`dΦ(e_φ)` is missing its `sinϑ` (the `φ`-derivative of the printed `ϑ`-derivative is `cosϑ(−sinφ, cosφ) ≠ (0,0)`).
+With the correct pair the Gram is `diag(cos²ϑ, sin²ϑ)`, which is what the scope note below already uses. So the
+card's `M` and the card's `dΦ(e_φ)` cannot both be right; the numbers in the card's title are the ones its own
+pullback contradicts.
 
 **The nearest source (M).** Montgomery, *The three-body problem and the shape sphere*, arXiv:1402.0841
 (= Amer. Math. Monthly **122** (2015) 299), §7.1: *"Although the shape space geometry is not Euclidean, it is
@@ -1131,6 +1146,13 @@ states it; the reading (the syzygy carries a Riesz projector, the equilateral po
 Each is a defect *in a card* found while matching it to a source. None is patched here: the reference-field
 proposals are [`edits/09`](edits/09_atlas_reference_fields.md), and the two manuscript defects in
 [`formal/FAILURES.md`](formal/FAILURES.md) A8/A9 are separate.
+
+The whole list was re-executed afterwards (check swarm, member m3: 57 tallies and identities recomputed, route
+E). Three expectations of this document itself failed in that pass and are corrected in place above, marked
+"corrected here": **B77**'s `cosθ ≤ ½ ⟺ sin²θ ≥ ¾` (false on the obtuse branch), **B62**'s "partial correlation
+exactly 1" (true in log space only), and **B35**'s `max‖R‖ = 1.68` (which belongs to `|z| = 1`, not to the
+`|z| = 0.025` contour that gives the projector). The tier sentence's "one of those a secondary attribution" was
+two (B10, B34), and **B155**'s card gained the missing `sinϑ` — the one new card defect the pass found.
 
 1. **B28, a missing `i`.** `¼Tr(ρL_iL_j) = ¼F_ij − (i/8)Tr(ρ[L_i,L_j])` is wrong as printed: with
    `F_ij := ½Tr(ρ{L_i,L_j})` the identity is `¼F_ij + (1/8)Tr(ρ[L_i,L_j])`. The printed second term is real
@@ -1159,8 +1181,11 @@ proposals are [`edits/09`](edits/09_atlas_reference_fields.md), and the two manu
    of the two-bridge case is Lê arXiv:math/0407521. The card's *claim* is right and conservative.
 10. **B75, cancellation needs the weights.** With `|V_ij|²/(λ_i−λ_j)` the middle entry can be the largest. The
     card's `closed` already says the remainder depends on the weights, so this is a sharpening of the slogan.
-11. **B155, `M` is not the shape-space metric.** It is the Gram of the coordinate map restricted to the sphere (a
-    linear projection's singular values); the round metric is Montgomery's `½(dθ² + sin²θ dφ²)`.
+11. **B155, `M` is not the shape-space metric, and its printed `dΦ(e_φ)` is missing a `sinϑ`.** It is the Gram
+    of the coordinate map restricted to the sphere (a linear projection's singular values); the round metric is
+    Montgomery's `½(dθ² + sin²θ dφ²)`. Separately, the two displayed differentials cannot both come from one map:
+    with `dΦ(e_ϑ) = (cosϑcosφ, cosϑsinφ)` the `φ`-derivative must be `sinϑ(−sinφ, cosφ)`, and the corrected pair
+    has Gram `diag(cos²ϑ, sin²ϑ)`, not `diag(cos²ϑ, 1)`.
 12. **B45, an amplitude with no source.** `−5√2/16` is called "the source's" in `closed` while the reference field
     reads "prior source —". It is not the spin-1 amplitude (`±sinθ`), it is not in the review, and it was not
     found anywhere: the source of that number is unidentified.
@@ -1208,7 +1233,7 @@ his is the *choice of object* (the offset, the cross weight, the cut sensitivity
 
 **Evidence: 56 of the 57 rows carry a quoted source** — 11 at tier V (read in the source's own text during this
 audit; three of those from abstracts only, two from an earlier session) and 45 at tier M (member-retrieved, the
-artifact or the locator checked here; one of those a secondary attribution). **One row — B59 — rests on no
+artifact or the locator checked here; two of those a secondary attribution — B10 and B34). **One row — B59 — rests on no
 source**, because the rule it states has none.
 
 Before this pass the file disagreed with itself: its first section carried nine cards with quoted sources and its

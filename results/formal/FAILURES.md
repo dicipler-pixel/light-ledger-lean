@@ -146,9 +146,11 @@ is right — the natural dispersive two-cell analogue `h = [[iu, v+wz^{-2}],[v+w
 `[C_R,T_R] ≠ 0` (`max 6.45e-2` interior) — only the universal wording is wrong.
 **Repair, one clause:** line 256 "and `[C_R,T_R]\ne0`" → "and `[C_R,T_R]` need no longer vanish (for the
 example in the footnote it is `25/32`)". Carried as **P4** in [`exit_v4_pass.md`](../exit_v4_pass.md) §13.
-**Checked here** (`.scratch/judge/final.py`, exact sympy on a 60-cell window, `[P,T]` zero on every interior
-entry at each `t`): `t = 1` gives `25/32`, `t = ½` gives `25/64`, `t = 0` gives `0` with the `15/8` crossing
-entry present. Reproducers: the swarm's `check_thm52.py` §D and `pure2cell_num.py`.
+**Checked here** ([`results/scripts/exit_v4_thm52_counterexample.py`](../scripts/exit_v4_thm52_counterexample.py),
+exact sympy on a 60-cell window; `[P,T]` vanishes on every interior entry at each `t`): `t = 1` gives `25/32`,
+`t = ½` gives `25/64`, `t = 0` gives `0` with the crossing entries `T_{(-2,a),(0,b)} = −15/8` and
+`T_{(-1,a),(1,b)} = 15/8` present. Reproducers: that script, and the swarm's `check_thm52.py` §D and
+`pure2cell_num.py`.
 **Closed by the corrected paper.** P4 is applied: the sentence now reads "…and `[C_R,T_R]` need no longer
 vanish (for the example in the footnote it is `25/32`)". A11's own over-claim was corrected at the same time.
 

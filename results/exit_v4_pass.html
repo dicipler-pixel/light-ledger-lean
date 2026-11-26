@@ -464,6 +464,12 @@ the final pass then applied the six pending edits and <code>edits/04</code> in o
 <p>built twice with <code>pdflatex -halt-on-error</code> (exit 0 both passes, no <code>LaTeX Warning</code>, no undefined
 reference or citation), and the patch still reconstructs the applied <code>.tex</code> byte-identically from
 <code>.scratch/pristine_paper/weight_between_exit_line_v4.tex</code> with no fuzz and no offset.</p>
+<p>Two build prerequisites worth stating because they are easy to miss: the <code>.tex</code> <code>\input</code>s <code>v4/literate.tex</code>
+and lists <code>../scripts/s15_exit_ladder_v2.py</code>, so it builds <strong>only inside the package tree</strong> (paper/, v4/,
+scripts/, figures/) — the <code>.tex</code> alone does not build. Rebuild entry point, verified after this pass: copy
+the package, replace <code>paper/weight_between_exit_line_v4.tex</code> with the pristine file, <code>patch -p2</code> it with
+<code>applied_edits.patch</code>, then <code>pdflatex</code> twice; that gives 22 pages and a PDF whose extracted text is identical
+to the shipped one.</p>
 <h2><span class="n">11</span>What this pass does not claim</h2>
 <ul>
 <li>Edits 07, 10, 11, 12, 13 <strong>and 04 are applied</strong> to the paper (the twelve-hunk patch, md5 <code>cd444596…</code>);
