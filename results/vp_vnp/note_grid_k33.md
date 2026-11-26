@@ -200,10 +200,30 @@ Two honest caveats on the two completed shapes: the enumerations were not re-run
 fails, so **singular bordered KKT is the one place a gap could still hide in either**. Both need
 that case checked independently before either is called proved without qualification.
 
-The structural picture that emerged, and it is the useful part: the folding theorem turns every
-shape into "find a signing whose active part is copositive", and the residue in every open shape is
-**sign frustration** — a cycle of negative `G` on which no signing (bipartition) works. That is now
-the single obstruction standing between this method and the conjecture.
+### Frustration, stated exactly
+
+A negative entry `G(S_e,S_f) < 0` is made **inactive** by a signing under one condition only:
+
+| pair | active when | so a negative entry needs |
+|---|---|---|
+| nested | `s_e ≠ s_f` | `s_e = s_f`  — an **equality** |
+| disjoint | `s_e = s_f` | `s_e ≠ s_f` — an **inequality** |
+
+So each negative off-diagonal contributes one equality or one inequality, and the system is
+satisfiable iff the resulting signed graph has no contradictory cycle — a union-find with parity,
+linear time. **If it is satisfiable, every negative entry is inactive, the active part is a sum of
+nonnegative terms, and `Q ≥ 0` outright.** Hence:
+
+> the entire remaining difficulty is the **unsatisfiable** case, and only there does a negative
+> active entry survive.
+
+This is what "sign frustration" means, and it is now a graph condition rather than a slogan. For a
+star every pair is disjoint, so all constraints are inequalities and satisfaction is exactly
+bipartiteness of the negative graph; a triangle of negative `G` is the minimal frustration. The three
+open six-vertex shapes are precisely those where frustration occurs, and the open question is
+whether a frustrated configuration still admits a signing — not necessarily the maximal one — whose
+active part is copositive. That is the single obstruction standing between this method and the
+conjecture.
 
 ## 4. The conjecture
 
