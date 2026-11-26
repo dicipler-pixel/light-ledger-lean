@@ -46,9 +46,15 @@ nothing was lost or diverged between the two names. The workspace copies agree t
    either that file goes into the zip before the next deposit, or the sentence names the audit repository
    instead. This is exactly the badge standard the audit applied: a badge must be backed by what the
    deposit contains.
+   **Status (after the final pass):** the file is now in the package tree, at
+   `lean/formal_suite/Section2.lean` (md5 `873bf19c…`, identical to `results/formal/Section2.lean`, compiles
+   against the prebuilt Mathlib), and the paper's sentence says "`Section2.lean` of the accompanying formal
+   suite" with no repository path. So a *rebuilt zip* now backs the sentence; the deposited zip still does
+   not, and the version under concept DOI `23969284` is unchanged.
 6. **The deposit predates today's ten changes.** Deposited PDF `695 336` bytes (`3bbcee56…`); the rebuilt one
-   with edits 07/10/11/12/13 and A11 is `783 271` bytes. A re-deposit is a new version under the same
-   concept DOI, with the filenames cleaned and the version field set.
+   with edits 07/10/11/12/13 and A11 was `783 271` bytes, and with the final pass (P1–P6 and `edits/04`) is
+   `783 861` bytes (`.tex` md5 `cd444596…`). A re-deposit is a new version under the same concept DOI, with
+   the filenames cleaned and the version field set.
 
 ## What is in the folder that is not on Zenodo
 

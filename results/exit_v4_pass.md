@@ -266,11 +266,18 @@ correction applied to the paper and not to the pages that describe it.
 the final pass then applied the six pending edits and `edits/04` in one commit. The paper is now
 
 * `.tex` md5 `cd444596f862a44643ef530ba629026c`, 22 pages, `783861` bytes, PDF md5
-  `ebb1a7ef254a40efc0aca24630fd2e05`, patch **12 hunks / 17 removed / 20 added**;
+  `ebb1a7ef254a40efc0aca24630fd2e05`, patch **13 hunks / 17 removed / 21 added** (twelve in the `.tex`,
+  one row added to the package README's Lean-grade table for `Section2.lean`);
 
 built twice with `pdflatex -halt-on-error` (exit 0 both passes, no `LaTeX Warning`, no undefined
 reference or citation), and the patch still reconstructs the applied `.tex` byte-identically from
 `.scratch/pristine_paper/weight_between_exit_line_v4.tex` with no fuzz and no offset.
+
+`results/formal/Section2.lean` now also sits in the package, at
+`lean/formal_suite/Section2.lean` (md5 `873bf19c…`, byte-identical to the audit copy), and compiles there with
+`lean -o` against the prebuilt Mathlib — so the paper's Prop 2.1 sentence ("`bridge_general` and
+`real_window_iff` in `Section2.lean` of the accompanying formal suite") is backed by a shipped file, and the
+README's grade table has a row for it. What is still not decided is whether to re-deposit.
 
 Two build prerequisites worth stating because they are easy to miss: the `.tex` `\input`s `v4/literate.tex`
 and lists `../scripts/s15_exit_ladder_v2.py`, so it builds **only inside the package tree** (paper/, v4/,

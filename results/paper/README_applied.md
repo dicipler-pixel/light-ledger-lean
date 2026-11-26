@@ -54,6 +54,7 @@ Reference environment: Python 3.13.18, NumPy 2.5.3, SciPy 1.18.1, SymPy 1.14.0, 
 | Theorem 3.1(5), trace zero iff no cross block | `boundary_trace_zero_iff` | `MatterGas/Boundary.lean` |
 | Theorem 4.1, every square block is the compression of an idempotent | `arbitrary_block_idempotent` | `MatterGas/Boundary.lean` |
 | Proposition 4.2, final equivalence `1 + u²/p = 2 ⇔ p = u²` | `exit_line` | `MatterDisk.lean` |
+| Proposition 2.1, the tangent form and the δ-window (no hypothesis on δ) | `bridge_general`, `real_window_iff`; tangent form `tanh_log_div_two` | `lean/formal_suite/Section2.lean`; tangent form in the audit repository's `Joins.lean` |
 
 The Cayley domain for complex ratios, the commuting operator (Theorem 5.2) and the exit-ladder
 theorem (Theorem 5.4) are proved in the paper and are not yet in Lean. Neither Lean folder

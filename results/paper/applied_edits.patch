@@ -122,7 +122,7 @@
  \end{tabular}
  \end{center}
 --- .scratch/pristine_paper/README.md	2026-11-25 23:22:48.061804900 +0000
-+++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/README.md	2026-11-25 23:22:48.068472222 +0000
++++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/README.md	2026-11-26 02:34:46.520080551 +0000
 @@ -24,7 +24,7 @@
  
  | Script | What it checks | Run time |
@@ -132,3 +132,11 @@
  | `s16_weight_between_checks_v2.py` | On 400 random contractions: the defect identity, the two order diagnostics, the positive-spectrum agreement, the ordered-eigenvalue comparison and the norm-stability estimate. On 64 interior covariances: the two information inequalities. Also the sharp family, 100 orthogonal projectors (pure Slater states) and the saturating pair | about 2 s |
  | `s17_exit_converse_sympy.py` | The symbolic factorisation behind Theorem 5.4(b), both directions | about 10 s |
  | `s18_census_rotation_vs_abel.py` | Plain finite blocks, no commuting operator: the census rotation against the Abel phase at nine points | about 1 s |
+@@ -54,6 +54,7 @@
+ | Theorem 3.1(5), trace zero iff no cross block | `boundary_trace_zero_iff` | `MatterGas/Boundary.lean` |
+ | Theorem 4.1, every square block is the compression of an idempotent | `arbitrary_block_idempotent` | `MatterGas/Boundary.lean` |
+ | Proposition 4.2, final equivalence `1 + u²/p = 2 ⇔ p = u²` | `exit_line` | `MatterDisk.lean` |
++| Proposition 2.1, the tangent form and the δ-window (no hypothesis on δ) | `bridge_general`, `real_window_iff`; tangent form `tanh_log_div_two` | `lean/formal_suite/Section2.lean`; tangent form in the audit repository's `Joins.lean` |
+ 
+ The Cayley domain for complex ratios, the commuting operator (Theorem 5.2) and the exit-ladder
+ theorem (Theorem 5.4) are proved in the paper and are not yet in Lean. Neither Lean folder
