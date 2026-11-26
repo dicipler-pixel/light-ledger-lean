@@ -161,6 +161,27 @@ Stated and proved by a swarm member (`smwx4tgh4` d1); verified independently her
 cases each for 4, 5, 6 and 7 vertex trees, to `1.5×10⁻¹⁵`. An earlier draft of mine, with a sign
 free on every edge, is **false** — `folding_lemma.py` exhibits the failure.
 
+## 3g. The vertex-slide lemma
+
+Let `U` be a degree-2 vertex with neighbours `R` (edge `d`) and `V` (edge `e`), `t = d+e`, `s = e/t`,
+and let `A`, `B` be the values of `Q` when `U` is contracted onto `R`, respectively `V`. Then
+
+    Q(s) = (1−s)A + sB − t² H(U) s(1−s),    H(U) = Φ(rest) − 2G(rest, S_V) + Φ(S_V),
+
+and with `A, B ≥ 0`,
+
+    Q ≥ 0 for every slide  ⟺  t²H(U) ≤ A + B + 2√(AB),
+
+with the exact certificate `t²Q = (d√A − e√B)² + de(A + B + 2√(AB) − C)`. Note `H(U)` is the Gram of
+the **difference** of the two splits at `U`; taking it as the single entry `G(S_V, rest)` fails by
+40%. Since the five-vertex theorem gives `A, B ≥ 0` unconditionally, any six-vertex shape with a
+degree-2 vertex reduces to one scalar inequality — that covers arms `(1,1,1,2)`, `(1,1,3)` and
+`(1,2,2)`. The double star `(3,3,1,1,1,1)` and `K_{1,5}` have no degree-2 vertex and this lemma says
+nothing about them.
+
+Verified here: identity to `6.5×10⁻¹⁶` on 300 random maps; criterion and certificate with zero
+mismatches in 4000 random trials. [`vertex_slide.py`](vertex_slide.py).
+
 ## 4. The conjecture
 
 **Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
