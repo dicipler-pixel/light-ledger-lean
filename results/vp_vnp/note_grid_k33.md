@@ -173,6 +173,14 @@ A tree with five vertices is a path, `K_{1,4}`, or the `T` (arms `1,1,2`).
 **Theorem.** `Q ≥ 0` for every tree with at most five vertices, unconditionally. Hence any
 counterexample to the conjecture needs **at least six vertices** — five edges.
 
+One case needs a word, because it is the trap that costs submissions at six vertices (§6.4): an empty
+fibre at a vertex of degree `≥ 3` does not contract. In these two shapes that means the centre of
+`K_{1,4}` (degree 4) and the centre of the `T` (degree 3), and both enumerations must include it. They
+do — the independent audit records "every centre block, including the empty one" for `K_{1,4}`, and
+enumerates "every subset `A` of `B`, including `0`" for the `T`
+([`audit_k5/`](audit_k5/k5_audit.md)) — but an enumeration that quietly required all five fibres
+nonempty would be a proof of a strictly weaker statement.
+
 **An independent exact rerun.** [`audit_k5/`](audit_k5/k5_audit.md) re-derives this from scratch with
 integer and rational arithmetic only: the four-vertex star certificate re-run (42,915,650 ordered cut
 pairs, 1,779,744 negative pairs, 11,304,752 three-cut interior tests, 192 singular cases, no negative
