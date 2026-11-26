@@ -1,7 +1,8 @@
 # Edit 12 — the "dimer limit" [V] number credits the script with a check it does not make
 
 **Where:** *The Weight Between and the Exit Line* v4, §5.4 evidence (line 326) and `README.md` line 27.
-**Not applied.**
+**Applied** in commit `6b66aa3`, tightened in `7724651` (the sentence now points at Theorem 5.4(c) rather
+than at an unshipped check).
 
 **As printed (line 326):**
 

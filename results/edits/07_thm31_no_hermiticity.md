@@ -1,6 +1,7 @@
 # Edit 7 — Thm 3.1(1)'s "and this needs no Hermiticity" is false
 
-**Where:** *The Weight Between and the Exit Line* v4, Theorem 3.1, item 1.
+**Where:** *The Weight Between and the Exit Line* v4, Theorem 3.1, item 1. **Applied** in commit
+`6b66aa3`; the wording was corrected in `609ea34` after the check swarm found `B_CD_C` to be `a×b`.
 
 **Current:**
 

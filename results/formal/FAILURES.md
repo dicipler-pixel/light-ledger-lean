@@ -121,6 +121,16 @@ falls on a bond of weight `½(x_i+x_j+1) = 0`"), and note that `[P,T] = 0` alone
 Reproducers: `results/scripts/exit_v4_commutator_scope.py` (numeric, `t₂ = 0.3`, interior commutator `7.8e1`)
 and the swarm's `check_commutation_counterexample.py` (exact).
 
+**A14. The abstract contradicts the body on the same number, and the body is right.** Line 41 says the
+eigenvector residual is "below `8×10⁻¹²`"; line 287 says it is "at most `8.4×10⁻¹²`"; the shipped
+`outputs/s15_exit_ladder_v2.txt:2` prints `8.37e-12`, and two independent reruns reproduce `8.37e-12`. One
+number, three sentences, two pages apart — this needs no rerun and no environment to refute, only reading.
+**Repair, one word:** "at most `8.4×10⁻¹²` in the reference run", which is what line 287 already says
+([`edits/04`](../edits/04_spacing_bound.md) carries the wording). The same edit also carries the two
+tolerance figures that are reference values rather than bounds (`2×10⁻⁸` → observed `2.2–2.4×10⁻⁸`,
+`4.2×10⁻⁷` → observed `2.9–6.6×10⁻⁷`). Found by the v4 swarm (members m11, m16) and by this audit's own
+reruns.
+
 **A13. The proof of Thm 5.4(b) needs `v = 0` separated: at `v = 0`, `W = r` and its factorisation
 proves nothing.** A real proof gap (found by the v4 swarm, member m10, and checked here symbolically in
 the paper's symbols). The proof writes *"Since `0 < r < W` and `u > 0`, `F(D) = 0` forces `u² = r²`"*, using

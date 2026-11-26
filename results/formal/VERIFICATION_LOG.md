@@ -37,8 +37,9 @@ total              296
 
 ## 4. The formal package here
 
-`./build.sh` compiles three files: `Seams.lean` (33 theorems), `Joins.lean` (25) and
-`Refutations.lean` (11) — 69 in total. Every `#print axioms` line lists only
+`./build.sh` compiles six files: `Seams.lean` (33 theorems), `Refutations.lean` (11), `Joins.lean` (25)
+— 69 in the three the MANIFEST covers — plus `Thm38_one_mode.lean` (3), `VpVnp.lean` (21) and
+`Section2.lean` (3), 96 in all. Every `#print axioms` line lists only
 `propext, Classical.choice, Quot.sound`; there is no `sorry` and no project axiom outside
 `retry/stubs/`, which the build does not touch.
 

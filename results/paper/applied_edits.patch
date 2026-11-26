@@ -1,11 +1,11 @@
 --- .scratch/pristine_paper/weight_between_exit_line_v4.tex	2026-11-25 23:22:02.880241284 +0000
-+++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/paper/weight_between_exit_line_v4.tex	2026-11-26 02:17:21.262403774 +0000
++++ .scratch/fit/exit_v4/weight_between_exit_line_v4_code_and_proofs/paper/weight_between_exit_line_v4.tex	2026-11-26 02:20:38.974945472 +0000
 @@ -61,11 +61,12 @@
  \begin{proof}
  $z-1=(1-2\nu)/\nu$ and $z+1=1/\nu$; $(e^\varepsilon-1)/(e^\varepsilon+1)=\tanh(\varepsilon/2)$; $1-(1-2\nu)^2=4\nu(1-\nu)$.
  \end{proof}
 -Summed over the levels of the region, the rapidity is the signed offset
-+The tangent form is machine-checked as \texttt{Fit.tanh\_log\_div\_two}; the odds identity and the window, the latter with no hypothesis on $\delta$, are \texttt{bridge\_general} and \texttt{real\_window\_iff} in \texttt{formal/Section2.lean}.
++The tangent form is machine-checked as \texttt{Fit.tanh\_log\_div\_two}; the odds identity and the window, the latter with no hypothesis on $\delta$, are \texttt{bridge\_general} and \texttt{real\_window\_iff} in \texttt{Section2.lean} of the accompanying formal suite.
 +For $0<C<I$ the rapidity, summed over the levels of the region, is the signed offset
  \begin{equation}\label{eq:offset}
  \tau=\sum_\nu\varepsilon_\nu=\Tr[\log(I-C)-\log C]=\log\frac{\det(I-C)}{\det C},

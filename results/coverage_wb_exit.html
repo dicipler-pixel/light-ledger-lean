@@ -143,7 +143,7 @@ footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spaci
 Lemma, the <em>domain of the phase</em> lemma, and <em>Measured statement</em> 5.3, which an earlier version of this
 sweep omitted). The earlier claim of completeness was false twice over: the table had sixteen rows, and
 Statement 5.3's evidence had been filed under Thm 5.4. <strong>v4 then added the domain lemma</strong>, which the
-seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means verified here or machine-checked;
+seventeen-row table did not have; it is row 15 below. &quot;Checked&quot; means verified here or machine-checked;
 &quot;improved&quot; means true but with a better statement available.</p>
 <div class="tablewrap"><table>
 <thead>
@@ -157,8 +157,8 @@ seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means 
 <tbody>
 <tr>
   <td>Prop 2.1</td>
-  <td><code>Γ = tanh(ε/2) = 1 − 2ν</code>, <code>ν(1−ν) = (1−Γ²)/4</code></td>
-  <td><strong>checked, Lean</strong></td>
+  <td><code>Γ = tanh(ε/2) = 1 − 2ν</code>, <code>ν(1−ν) = (1−Γ²)/4</code>, and for real <code>ν</code> the window <code>ν ∈ [δ,1−δ] ⇔ \|Γ\| ≤ 1−2δ</code></td>
+  <td><strong>checked, Lean — all three parts now named</strong></td>
   <td><code>smithPower_eq_normSq</code>, <code>tanh_log_div_two</code>, <code>MatterGas.square_offset_identity</code></td>
 </tr>
 <tr>
@@ -169,8 +169,8 @@ seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means 
 </tr>
 <tr>
   <td>Thm 3.1</td>
-  <td><code>X_A ≥ 0</code>, <code>X_A ≤ ¼</code>, <code>X_A = C_A − C_A²</code> for Slater</td>
-  <td><strong>checked, Lean — one clause false</strong></td>
+  <td><code>X_A ≥ 0</code>, <code>X_A ≤ ¼</code>, <code>X_A = C_A − C_A²</code> for Slater; <em>as printed</em>, item 1 also claimed &quot;and this needs no Hermiticity&quot;</td>
+  <td><strong>checked, Lean — the false clause has been repaired</strong> (edit 07, commit 609ea34: the applied text now says the off-diagonal product, <code>Y_A = BE</code>, not <code>B_CB_C^*</code>)</td>
   <td><code>MatterGas.boundary_posSemidef</code>, <code>Fit.boundary_le_quarter_C</code> and <code>MatterGas.thermalDefect_projector</code> cover the Hermitian case, which is the theorem's hypothesis (the first and third live in the <em>paper's</em> Lean, the second in this repository's; see <a href="exit_v4_pass.md"><code>exit_v4_pass.md</code></a> §3 for both builds). But item 1's parenthetical <em>&quot;and this needs no Hermiticity&quot;</em> is <strong>false</strong>: with <code>C = [[2,1],[−2,−1]]</code> (idempotent, non-Hermitian) the printed split asserts <code>−2 = 1</code>. The correct object is <code>Y_A = B_C E_C</code>, as Thm 4.1 already uses — <strong>repair 7</strong>. The paper's <em>own</em> Lean has both halves: <code>MatterGas.block_defect_identity</code> assumes <code>C.IsHermitian</code>, and <code>VOTKP.MatterDisk.idempotent_cross</code> proves <code>B*E = A − A*A</code> from <code>C² = C</code> alone, with no Hermiticity — the sentence item 1 should print</td>
 </tr>
 <tr>
@@ -199,7 +199,7 @@ seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means 
 </tr>
 <tr>
   <td>Prop 3.6</td>
-  <td><code>Var(N_A) = Tr X_A</code>, <code>Cov(N_A,N_B) = −Tr X_A</code></td>
+  <td><code>Var(N_A) = Tr F_A</code>, <code>Cov(N_A,N_B) = −Tr X_A</code>, and <code>Var(N_A) = Tr X_A</code> on a pure Slater state</td>
   <td><strong>checked by hand</strong></td>
   <td>Wick: <code>Cov(n_i,n_j) = δ_ij C_ii − \|C_ij\|²</code>; summing over <code>A×A</code> gives <code>Tr(C_A−C_A²)</code>, over <code>A×B</code> gives <code>−‖C_AB‖²</code></td>
 </tr>
@@ -240,16 +240,16 @@ seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means 
   <td>the algebra behind <code>exit_line_alt_form</code></td>
 </tr>
 <tr>
+  <td>Thm 5.2</td>
+  <td><code>[P,T]=0</code> for <code>T = half{X+half,H}</code> <strong>with nearest-cell hopping</strong>, and <code>[C_R,T_R]=0</code> entrywise</td>
+  <td><strong>holds off normality -- by algebra, not by a tolerance</strong></td>
+  <td><code>[P,T] = (i/2)[P,h'] - i h P'</code>, and <code>[P,h] = 0</code> because <code>P = half(I - h/E)</code> with <code>h^2 = E^2 I</code> and scalar <code>E</code>; differentiating kills the first term. <code>H^T = H</code> is unused. <code>scripts/nn_ladder_symbolic.py</code> re-checks the identity symbolically at sampled moduli with assertions, not tolerances; a finite-difference check of the same identity returns <code>5e-9</code>, which is the step size rather than an error in the identity. A finite open chain is <em>not</em> a check -- its commutator carries a boundary term</td>
+</tr>
+<tr>
   <td><strong>Domain lemma</strong> (§5.3, new in v4)</td>
   <td><code>s = uw/(w²−v′²) ∈ (0,1)</code>, and <code>s → 1</code> at <code>u → w−v</code></td>
   <td><strong>checked line by line, and it is complete</strong></td>
   <td><code>v′(u) = (E₀−E_π)/2</code> gives <code>dv′/du = (u/2)(1/E_π − 1/E₀) &gt; 0</code> since <code>E_π &lt; E₀</code>; as <code>u↑w−v</code>, <code>E_π→0</code>, <code>E₀→2√(vw)</code>, so <code>v′→√(vw)</code> and hence <code>v′² &lt; vw</code> in the open gapped region; then <code>w²−v′² &gt; w(w−v) &gt; wu &gt; 0</code> and <code>0 &lt; s &lt; 1</code>. The <code>v=0</code> case is separate and correct (<code>v′=0</code>, <code>s=u/w&lt;1</code> since <code>u&lt;w</code>). Every step is used; nothing is asserted by sampling. This row was missing from the table because the table predates v4</td>
-</tr>
-<tr>
-  <td>Thm 5.2</td>
-  <td><code>[P,T]=0</code> for <code>T = half{X+half,H}</code>, and <code>[C_R,T_R]=0</code> entrywise</td>
-  <td><strong>holds off normality -- by algebra, not by a tolerance</strong></td>
-  <td><code>[P,T] = (i/2)[P,h'] - i h P'</code>, and <code>[P,h] = 0</code> because <code>P = half(I - h/E)</code> with <code>h^2 = E^2 I</code> and scalar <code>E</code>; differentiating kills the first term. <code>H^T = H</code> is unused. <code>scripts/nn_ladder_symbolic.py</code> re-checks the identity symbolically at sampled moduli with assertions, not tolerances; a finite-difference check of the same identity returns <code>5e-9</code>, which is the step size rather than an error in the identity. A finite open chain is <em>not</em> a check -- its commutator carries a boundary term</td>
 </tr>
 <tr>
   <td><strong>Statement 5.3</strong></td>
@@ -259,7 +259,7 @@ seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means 
 </tr>
 <tr>
   <td>Thm 5.4</td>
-  <td>(a) the conditional ladder; (b) <code>θ = π/2</code> exactly on the Petermann line</td>
+  <td>(a) the conditional ladder; (b) <code>θ = π/2</code> exactly on the Petermann line; (c) the exact dimer limit</td>
   <td><strong><code><span class="g">T</span></code> — proof checked line by line and correct</strong></td>
   <td>(b) was audited and <strong>passed</strong>: with the paper's own <code>r = √(E₀E_π)</code> and its own roots <code>w²</code>, <code>v²</code>, the quadratic is <code>(x−w²)(x−v²)</code>, <code>w² − v′² = ½(u²+r²+D)</code>, <code>F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)</code>, and the converse closes on <code>u² = r²</code> (<a href="scripts/exit_v4_thm54_check.py"><code>scripts/exit_v4_thm54_check.py</code></a>). The earlier entry here claimed a spurious <code>u²</code> and a broken arithmetic: it substituted <code>r := E₀E_π</code> and the roots <code>w′²</code>, <code>v′²</code>. That finding is withdrawn in <a href="formal/FAILURES.md"><code>formal/FAILURES.md</code></a> A9 and <a href="edits/08_thm54_quadratic.md"><code>edits/08</code></a></td>
 </tr>

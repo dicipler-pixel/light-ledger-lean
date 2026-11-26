@@ -1,7 +1,7 @@
 # Edit 13 — the signed offset needs `0 < C < I`
 
 **Where:** *The Weight Between and the Exit Line* v4, §2, equation `eq:offset` and the sentence after it
-(lines 64–68). **Not applied.**
+(lines 64–68). **Applied** in commit `6b66aa3`.
 
 **As printed:**
 

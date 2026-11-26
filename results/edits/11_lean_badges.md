@@ -1,7 +1,7 @@
 # Edit 11 — the [L] badges, reconciled with the package's own README
 
 **Where:** two places in *The Weight Between and the Exit Line* v4 — Proposition 2.1 (line 59) and the
-Status table (line 350). **Not applied.**
+Status table (line 350). **Applied** in commit `6b66aa3`.
 
 The package ships a table of exactly where each Lean grade lives (`README.md`, "Where each Lean grade
 lives"), and the paper's badges disagree with it **in both directions**. That table is the authority; the
