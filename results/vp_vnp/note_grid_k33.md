@@ -446,8 +446,9 @@ at most five vertices (§4.3), so a negative minimum would be attained at an int
 simplex, where `Gw = λ𝟏` and `λ = Q < 0`. It is therefore enough that no Gram of either sector admits
 a solution of the bordered system `B(G)(w,λ) = (0,𝟏)` with `w > 0` and `λ < 0`.
 
-That is checked exhaustively ([`m7` run, `run_certificate.sh`]: `triangle_exact.cpp`,
-`c5_exact.cpp`, exact Bareiss elimination, no floating point):
+That is checked exhaustively ([`certificates/k15/`](certificates/k15/): `run_certificate.sh`,
+`triangle_exact.cpp`, `c5_exact.cpp`, exact Bareiss elimination, no floating point; the same result
+was reached independently by a second implementation, `run_k15_certificate.sh`, in the same folder):
 
     triangle sector:   141,568 triangles, 478,493,088 assignments, 28,503,536 with Γ connected,
                        every bordered system nonsingular, 0 with w > 0 and λ < 0
@@ -468,7 +469,9 @@ five-tuples, none with 8 or more, maximum exactly 7 — and it agrees.
 
 ### 6.2 The two shapes that resist, and how far each has been pushed
 
-**arms `(1,1,1,2)`, surjective placements: closed.** Modulo the grid symmetries and the six
+**arms `(1,1,1,2)`, surjective placements: closed.**
+([`certificates/arms1112/`](certificates/arms1112/): `b1112_certificate.cpp`,
+`b1112_burnside_audit.py`, `b1112_proof.md`.) Modulo the grid symmetries and the six
 permutations of the three equal arms — `432` transformations, with the cell at the centre fixed —
 there are `762,737,095` canonical surjective placements (independently confirmed by a Burnside count
 over the same 432 actions). Folding closes `750,818,561` of them; of the remaining `11,918,534`, the

@@ -1,0 +1,3 @@
+TRIANGLE triangles=141568 assignments=478493088 connected=28503536 disconnected=449989552 KKT=28503536 unique=28503536 singular_consistent=0 inconsistent=0 negative_lambda=5495744 negative_positive=0 singular_needing_LP=0
+C5 placements=4955328 KKT=4955328 unique=4955328 singular_consistent=0 inconsistent=0 negative_lambda=417888 negative_positive=0 singular_needing_LP=0
+PASS: every connected negative graph is covered; no negative full-simplex stationary point exists.

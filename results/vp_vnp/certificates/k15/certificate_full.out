@@ -1,0 +1,10 @@
+INDEPENDENT IDENTITIES PASS: 1000 surjective maps with rational weights; direct Q == w^T G w exactly
+three-line star: S1 = 81 , S2 = 90 , Q = 0 , R = 90/54 = 5/3
+PASS random bordered systems: unique=200000 singular=0 negative-positive=9456; every returned solution satisfies all six original equations exactly
+SELFTEST PASS: rank pairs=(72,48), row sums=36, direct h/phi tables exhaustive, min Phi=24, max Phi=336, ordered disjoint pairs=42915650, max |cross|=336
+DONE A=1..65535 triples=141568 assignments=478493088 connected=28503536 connfail=449989552 solved=28503536 singular=0 negative_candidates=0 arithmetic_failures=0
+CERTIFICATE: PASS
+SELFTEST PASS: rank pairs=(72,48), row sums=36, direct h/phi tables exhaustive, min Phi=24, max Phi=336, ordered disjoint pairs=42915650, max |cross|=336
+DONE A=1..65535 negAB=889872 paths3=3146169 paths4=16428249 C5=4955328 solved=4955328 singular=0 negative_candidates=0 arithmetic_failures=0
+CERTIFICATE: PASS
+FULL K_{1,5} CERTIFICATE: PASS
