@@ -135,6 +135,32 @@ which closes the face rather than merely excluding an interior stationary point.
 these figures should compare the conventions first. It also retires the `Φ ≤ 48` route, which was an
 attempt to make exactly this range unconditional by another means.
 
+## 3f. The folding theorem: the conjecture becomes a sign choice
+
+Root a tree, put a sign `s_e ∈ {±1}` on each edge, and let `p_x` be the signed walk from the root.
+Then for **every** tree, every sign assignment, every nonnegative length vector and every map,
+
+    Q = ⟨p, Lp⟩ + 4 · Σ_{active {e,f}} G(S_e,S_f) w_e w_f,
+
+where `{e,f}` is **active** exactly when the two splits are nested and `s_e ≠ s_f`, or the two
+splits are disjoint and `s_e = s_f` — and there are no diagonal terms. Since `L ⪰ 0`,
+
+> **`Q ≥ 0` whenever the active part `Σ_{active} G(S_e,S_f)w_ew_f` is nonnegative on the orthant.**
+
+So the conjecture reduces, for every tree and not merely small ones, to a **sign-selection
+statement**: find signs making the active part of the Gram copositive. With 5 edges that is 32
+assignments, 16 modulo global reversal. This is a sufficient condition; nothing asserts that such
+signs always exist.
+
+Specialisations, all exact: a path has every pair nested, so equal signs make the correction vanish
+and the case is `Q = ⟨p,Lp⟩` outright; a star has every pair disjoint, so "active" means equal
+signs — the bipartition rule; the T with signs `(+,+,+,−,−)` leaves only `C–D` active, giving
+`4cd G(C,D)`, and moving `C` to `+` gives the second identity `4c(aG(A,C)+bG(B,C))`.
+
+Stated and proved by a swarm member (`smwx4tgh4` d1); verified independently here on 200 random
+cases each for 4, 5, 6 and 7 vertex trees, to `1.5×10⁻¹⁵`. An earlier draft of mine, with a sign
+free on every edge, is **false** — `folding_lemma.py` exhibits the failure.
+
 ## 4. The conjecture
 
 **Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
