@@ -1,10 +1,10 @@
 # The sixteen-matrix test: a ratio bound for tree metrics
 
 **Status.** The bound is a **conjecture**. It is proved for every path and for every tree with at
-most five vertices. At six vertices, three of the six shapes are proved (P₆ by the path argument, the
-double star and arms `(1,1,3)` by folding plus the matching lemma), `K_{1,5}` is conditional on an
-exhaustive count, and arms `(1,1,1,2)` and arms `(1,2,2)` are open with explicit witnesses that they
-resist the method. Nothing
+most five vertices. At six vertices, four of the six shapes are proved: P₆ by the path argument, the
+double star and arms `(1,1,3)` by folding plus the matching lemma, and `K_{1,5}` by folding plus an
+exact bordered-KKT certificate. arms `(1,1,1,2)` and arms `(1,2,2)` are open, with explicit witnesses
+that they resist the matching lemma. Nothing
 here closes the general case, and this note says at each step which kind of evidence a statement has:
 *proved*, *exhaustively enumerated* (a finite check, with the counts and the script), or
 *verified at this revision* (recomputed by [`verify_paper_claims.py`](verify_paper_claims.py), whose
@@ -388,60 +388,70 @@ arms `(1,2,2)` a placement exists whose negative set is residual, and there the 
 to be shown copositive — the criterion being copositivity of the `Z`-matrix
 `diag(Φ) − |G_H|` on the active negative graph `H`, not merely `H` a matching.
 
-## 6. Six vertices: three shapes proved, one counted, two open
+## 6. Six vertices: four shapes proved, two open
 
 A tree on six vertices is one of six shapes. Three of them are settled **without enumerating
 placements** — P₆ by §4.1, and the double star and arms `(1,1,3)` by folding plus the matching lemma
-(§5.8), whose residual classification comes out empty for those two shapes at every rooting. `K_{1,5}`
-reduces to one finite count of negative pairs (§6.1), and the last two are open. §6.2 says exactly
-what they resist.
+(§5.8), whose residual classification comes out empty for those two shapes at every rooting.
+`K_{1,5}` is proved by folding plus an exact bordered-KKT certificate over its two residual sectors
+(§6.1), and the last two are open. §6.2 says exactly what they resist.
 
 | shape | status |
 |---|---|
 | `P₆` | **proved** — the path argument, §4.1 |
 | double star `(3,3,1,1,1,1)` | **proved** — folding + matching lemma: zero residuals for every rooting ✓ |
 | arms `(1,1,3)` | **proved** — the same: zero residuals for every rooting ✓ |
-| `K_{1,5}` | **conditional on an exhaustive count** — §6.1 |
+| `K_{1,5}` | **proved** — folding + an exact triangle/`C₅` KKT certificate, §6.1 |
 | arms `(1,1,1,2)` | **open** — residuals exist *and are realizable* §6.2 |
 | arms `(1,2,2)` | **open** — the same |
 
-The two "proved" entries replace what an earlier draft recorded as closed by enumerating `10⁹`–`10¹⁰`
-representatives: those enumerations were run by swarm members and never re-run here, and they are no
-longer needed. They are kept in §6.3 as an independent confirmation, not as the proof.
+The double-star and arms `(1,1,3)` entries replace what an earlier draft recorded as closed by
+enumerating `10⁹`–`10¹⁰` representatives: those enumerations were run by swarm members and never
+re-run here, and they are no longer needed. They are kept in §6.3 as an independent confirmation, not
+as the proof.
 
-### 6.1 `K_{1,5}`: no placement has eight negative pairs
+### 6.1 `K_{1,5}`: closed
 
-For `K_{1,5}` the five splits are the five leaf blocks, pairwise disjoint, so every negative pair is a
-disjoint pair and folding's signing is a bipartition problem. By §5.8 a residual there needs **at
-least 8 of the 10 pairs negative** (the 26 residuals are 15 of size 8, 10 of size 9 and one of size
-10 ✓). So the shape closes as soon as no placement puts 8 negative pairs among the five blocks.
+For `K_{1,5}` the five splits are the five leaf blocks, pairwise disjoint, so
 
-That is a finite statement about the 16 matrices and nothing else: for disjoint nonempty `X, Y` the
-entry is negative iff `19e₁(X,Y) < 9|X||Y|` (the form of `G` in §5.1), and one asks whether five
-disjoint nonempty blocks can have eight such pairs among them.
+    Q = Σ_i Φ(A_i) w_i² + 2 Σ_{i<j} G(A_i,A_j) w_i w_j,
 
-**Status of that count.** A swarm member reports it exhaustively, over every 5-tuple of disjoint
-nonempty blocks with a nonempty remainder: at most 7 of the 10 pairs negative, with 8, 9 and 10 never
-occurring. Its pruning is lossless — with at most two non-edges among the ten pairs, *some* ordering
-`(A,B,C,D,E)` of the five blocks has `AB` negative, `C` negative with `A` or `B`, `D` negative with one
-of `A,B,C` and `E` negative with one of the other four, so enumerating only those tuples still meets
-every configuration with eight or more. The re-run here is **not finished**, so `K_{1,5}` is recorded
-as *conditional*: everything else in this section is independent of it.
+and `G(A_i,A_j)` need not be negative. Let `Γ` be the graph on the five leaves with an edge `ij`
+exactly when `G(A_i,A_j) < 0`. Then:
 
-The centre may legitimately be **empty** (the map need not be onto, and a degree-5 centre is allowed
-to carry no matrix), and the reported enumeration's size budgets assume a nonempty remainder. That
-case is outside its coverage: over 4,000 hill-climbing restarts on the 5-block partitions of all 16
-points the maximum found is 5 negative pairs, so the gap is very likely harmless, but it is a gap in
-what has been checked, and a full run including it is what would close the shape.
+* `Γ` with no edges: every term of the form is nonnegative.
+* `Γ` **disconnected**: cross-component entries are nonnegative, so it suffices to make each
+  component-restricted form nonnegative, and setting all other weights to zero leaves a star with
+  at most four legs — a tree with at most five vertices, §4.3.
+* `Γ` **connected bipartite**: give opposite signs to its two colour classes. Every negative entry is
+  a disjoint-pair entry, so all of them become inactive, and folding (§5.3) gives `Q ≥ 0`.
+* `Γ` **connected non-bipartite**: it contains an odd cycle, which on five vertices is a triangle or
+  a 5-cycle; in the triangle-free case any chord would create a triangle, so `Γ` is exactly `C₅`.
 
-Two things about that computation are worth stating because they are where such a count usually goes
-wrong. First, the pruning is lossless: with at most two non-edges among the ten pairs, some ordering
-`(A,B,C,D,E)` of the five blocks has `AB` negative, `C` negative with `A` or `B`, `D` negative with one
-of `A,B,C` and `E` negative with one of the other four — so enumerating only those tuples still meets
-every configuration with eight or more. Second, the centre may legitimately be **empty** (the map need
-not be onto, and a degree-5 centre is allowed to carry no matrix), which is a larger space than the
-one where every point has a home; both are covered here, and the empty-centre case never exceeds 5
-negative pairs in an independent hill-climb over 4,000 restarts.
+So only two sectors remain, and only in their interior: if some length is zero the tree contracts to
+at most five vertices (§4.3), so a negative minimum would be attained at an interior point of the
+simplex, where `Gw = λ𝟏` and `λ = Q < 0`. It is therefore enough that no Gram of either sector admits
+a solution of the bordered system `B(G)(w,λ) = (0,𝟏)` with `w > 0` and `λ < 0`.
+
+That is checked exhaustively ([`m7` run, `run_certificate.sh`]: `triangle_exact.cpp`,
+`c5_exact.cpp`, exact Bareiss elimination, no floating point):
+
+    triangle sector:   141,568 triangles, 478,493,088 assignments, 28,503,536 with Γ connected,
+                       every bordered system nonsingular, 0 with w > 0 and λ < 0
+    C₅ sector:         4,955,328 placements, 4,955,328 systems, 0 with w > 0 and λ < 0
+
+`33,458,864` nonsingular bordered systems in total, none with `w > 0` and `λ < 0`. The enumeration
+takes all five leaf blocks nonempty — an empty leaf fibre is a contracted tree, §4.3 — and leaves the
+**centre fibre free to be empty**, so an unlabelled centre is covered, which is what makes the
+statement "every map onto `K_{1,5}`" rather than "every surjective map".
+
+Re-run here: `FULL K_{1,5} CERTIFICATE: PASS` in 2 m 16 s, reproducing the counts above line for
+line.
+
+**A second, independent route** (kept as a cross-check, and it closes only the surjective case): the
+26 residuals of this pattern all have at least 8 negative pairs (§5.8), so the shape closes if no
+placement puts 8 negatives among the five blocks. That count was re-run here — `1,267,777,957`
+five-tuples, none with 8 or more, maximum exactly 7 — and it agrees.
 
 ### 6.2 The two shapes that resist, and the criterion they need
 
@@ -566,10 +576,9 @@ rational trees; the five ratio instances; and the two-cut witness.
 
 ## 10. What is open
 
-1. **`K_{1,5}`**: one exhaustive count away — no placement may have 8 negative pairs among the five
-   blocks, including when the centre is empty (§6.1).
-2. **arms `(1,1,1,2)` and arms `(1,2,2)`**: realizable residuals exist (§6.2), so the method of §5.8
-   stops there and the active part itself has to be shown copositive.
+1. **arms `(1,1,1,2)` and arms `(1,2,2)`**: realizable residuals exist (§6.2), so the method of §5.8
+   stops there and the active part itself has to be shown copositive — which is exactly what the
+   bordered-KKT certificate of §6.1 does for `K_{1,5}`, and what these two still need.
 3. **The general conjecture**, which the six-vertex case would not settle: the obstruction is
    `k`-wise (§8), so a proof has to handle every laminar family at once.
 4. **Two named obstructions.** Folding cannot pass a frustrated signing (§5.3), and the matching
