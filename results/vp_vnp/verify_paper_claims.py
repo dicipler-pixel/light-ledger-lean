@@ -120,6 +120,12 @@ for Uu in sample:
     inside = sum(1 for x, y in pairs2 if (Uu >> x) & 1 and (Uu >> y) & 1)
     ok3 &= (rhs == 10 * mm * (16 - mm) - 19 * (sum(1 for x, y in pairs2
                                                     if ((Uu >> x) & 1) != ((Uu >> y) & 1))))
+e1_in = np.zeros(len(Uarr), dtype=np.int64)
+for x, y in pairs1:
+    e1_in += (((Uarr >> x) & 1) & ((Uarr >> y) & 1)).astype(np.int64)
+Phi_d = 9 * m * (m + 3) - 38 * e1_in
+say(f"   fourth closed form Phi = 9m(m+3) - 38 e1(U), e1 = rank-1 pairs INSIDE U, on all splits: "
+    f"{bool(np.all(Phi == Phi_d))}")
 say(f"   third closed form 640 - (5/2)(16-2m)^2 - (19/2) sum_v |U xor (U+v)| on 300 random splits: {ok3}")
 
 # ---------------------------------------------------- 5. L = 36I - C: spectrum 0, 8^9, 84^6

@@ -222,4 +222,52 @@ for row in M:
     say("     " + str([int(v) for v in row]))
 neg = [(s, t) for i, s in enumerate(names) for t in names[i + 1:] if G[s, t] < 0]
 say(f"   negative pairs: {neg}  ({len(neg)} of 10)")
+# ------------------------- 6. residuals that are REALIZABLE, for the two shapes that stay open
+say("\n6. realizable residuals for the two open six-vertex shapes (block sets found by search,")
+say("   then verified exactly here; the intermediate vertex is nonempty, so the splits are")
+say("   strictly nested and the tree does not collapse to five vertices):")
+
+def check_shape(label, rel, splits, names):
+    k = len(splits)
+    pairs = [(e, f) for e in range(k) for f in range(e + 1, k)]
+    G = [[0] * k for _ in range(k)]
+    for e in range(k):
+        G[e][e] = Phi(splits[e])
+    for e in range(k):
+        for f in range(e + 1, k):
+            if rel[e][f] == "disjoint":
+                v = Psi(splits[e], splits[f])
+            else:
+                inner, outer = ((splits[e], splits[f]) if splits[e] < splits[f]
+                                else (splits[f], splits[e]))
+                v = Phi(inner) - Psi(inner, outer - inner)
+            G[e][f] = G[f][e] = v
+    neg = frozenset(i for i, (e, f) in enumerate(pairs) if G[e][f] < 0)
+    _, residuals = classify([list(r) for r in rel])
+    is_res = any(frozenset(i for i in range(len(pairs)) if (m >> i) & 1) <= neg for m in residuals)
+    say(f"   {label}:")
+    say(f"     split sets {[sorted(x) for x in splits]}")
+    say(f"     Phi = {[int(G[e][e]) for e in range(k)]}")
+    say(f"     negative pairs: {[(names[e], names[f]) for i, (e, f) in enumerate(pairs) if i in neg]}"
+        f"  ({len(neg)} of {len(pairs)})")
+    say(f"     contains a residual: {is_res};  is itself residual: {neg in [frozenset(i for i in range(len(pairs)) if (m >> i) & 1) for m in residuals]}")
+    return is_res
+
+# arms(1,1,1,2) rooted at the centre: {a},{b},{c},{x,y},{y} with {y} strictly inside {x,y}
+rel_a = [["-"] * 5 for _ in range(5)]
+for e in range(5):
+    for f in range(e + 1, 5):
+        rel_a[e][f] = rel_a[f][e] = "nested" if {e, f} == {3, 4} else "disjoint"
+ok_a = check_shape("arms(1,1,1,2)", rel_a,
+                   [{5, 6, 7}, {3, 11, 14}, {13}, {0, 8, 10}, {0}], "abcxy")
+# arms(1,2,2) rooted at the centre: {a},{2,3},{3},{4,5},{5}
+rel_b = [["-"] * 5 for _ in range(5)]
+for e in range(5):
+    for f in range(e + 1, 5):
+        rel_b[e][f] = rel_b[f][e] = "nested" if (e, f) in {(1, 2), (3, 4)} else "disjoint"
+ok_b = check_shape("arms(1,2,2)", rel_b,
+                   [{5, 8, 9, 11, 13}, {4, 6, 14}, {14}, {0, 2, 3}, {0, 3}], "aUbUcVW"[:5])
+say(f"   => both open shapes have a strictly-nested placement whose negative set is residual: "
+    f"{ok_a and ok_b}")
+
 open("results/vp_vnp/verify_matching_lemma.out", "w").write("\n".join(out) + "\n")

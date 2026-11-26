@@ -5,6 +5,7 @@
    rank-2 pairs that share a row or a column: 48 of 48
 4. Phi = 10m(16-m) - 19r(U) equals 10n1 - 9n2 and 19n1 - 9m(16-m) on all 65534 splits: True
    Phi >= 24 everywhere: True; minimum 24, attained by 48 splits; maximum 336; distinct values 40
+   fourth closed form Phi = 9m(m+3) - 38 e1(U), e1 = rank-1 pairs INSIDE U, on all splits: True
    third closed form 640 - (5/2)(16-2m)^2 - (19/2) sum_v |U xor (U+v)| on 300 random splits: True
 5. row sums of C: {36}
    charpoly of L = t*(t - 84)**6*(t - 8)**9

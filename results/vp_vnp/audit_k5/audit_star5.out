@@ -1,0 +1,6 @@
+selftest PASS: rank pairs=(72,48)
+negative triangles (A<B<C): 141568
+connected non-bipartite representatives (triangle multiplicities retained): 1624112
+strictly interior full-face stationary points: 725792; lambda>=0: 725792
+singular bordered systems: 0; distinct singular Grams: 0
+CERTIFICATE (modulo proper-face/star4 and folding arguments): PASS

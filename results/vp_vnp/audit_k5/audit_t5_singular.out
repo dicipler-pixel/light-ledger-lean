@@ -1,0 +1,7 @@
+placement records: 424800
+distinct singular Grams: 469
+family: 469
+family_lambda_nonnegative: 469
+family_lambda_positive: 467
+family_lambda_zero: 2
+VERDICT: PASS

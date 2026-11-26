@@ -1,0 +1,7 @@
+selftest: rank pairs = (72,48), min nontrivial Phi = 24
+ordered nonempty disjoint cut pairs: 42915650
+negative cut pairs: 1779744; bad two-cut forms: 0; tight negative pairs: 0
+C expansions after negative pairs: 461719040
+three-cut interior tests (first leg central): 11304752
+no interior=483360 positive interior=10821200 zero SOS=192 negative=0 unknown=0
+CERTIFICATE: PASS

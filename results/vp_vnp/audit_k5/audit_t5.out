@@ -1,0 +1,6 @@
+selftest PASS: rank pairs=(72,48)
+phase 1: candidates=82056192 interior_lambda_nonnegative=8914416 singular=424704
+phase 2: candidates=5697504 interior_lambda_nonnegative=3507552 singular=424800
+phase 3: candidates=1870704 interior_lambda_nonnegative=1714032 singular=0
+TOTAL candidates=89624400 interior_lambda_nonnegative=14136000 singular=849504 distinct singular records=424800
+NONSINGULAR CERTIFICATE: PASS

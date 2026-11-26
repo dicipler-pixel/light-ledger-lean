@@ -1,7 +1,10 @@
 # The sixteen-matrix test: a ratio bound for tree metrics
 
 **Status.** The bound is a **conjecture**. It is proved for every path and for every tree with at
-most five vertices; at six vertices three of the six shapes are closed and three are open. Nothing
+most five vertices. At six vertices, three of the six shapes are proved (P₆ by the path argument, the
+double star and arms `(1,1,3)` by folding plus the matching lemma), `K_{1,5}` is conditional on an
+exhaustive count, and arms `(1,1,1,2)` and arms `(1,2,2)` are open with explicit witnesses that they
+resist the method. Nothing
 here closes the general case, and this note says at each step which kind of evidence a statement has:
 *proved*, *exhaustively enumerated* (a finite check, with the counts and the script), or
 *verified at this revision* (recomputed by [`verify_paper_claims.py`](verify_paper_claims.py), whose
@@ -158,6 +161,17 @@ A tree with five vertices is a path, `K_{1,4}`, or the `T` (arms `1,1,2`).
 **Theorem.** `Q ≥ 0` for every tree with at most five vertices, unconditionally. Hence any
 counterexample to the conjecture needs **at least six vertices** — five edges.
 
+**An independent exact rerun.** [`audit_k5/`](audit_k5/k5_audit.md) re-derives this from scratch with
+integer and rational arithmetic only: the four-vertex star certificate re-run (42,915,650 ordered cut
+pairs, 1,779,744 negative pairs, 11,304,752 three-cut interior tests, 192 singular cases, no negative
+value, `PASS`), and fresh enumerations of `K_{1,4}` and the `T` in which every candidate's bordered
+KKT system is solved by 64-bit Bareiss determinants, so no float enters a decision. Its counts are not
+directly comparable with the ones above — it keeps triangle multiplicities rather than quotienting by
+graph isomorphism — which is exactly the convention warning repeated below. It also records a defect
+in `small_trees.py`, an early sampling script: a binary face was tested only at equal weights, whereas
+unequal diagonal entries need `G_ij² ≤ G_iiG_jj` when `G_ij < 0`. The certificate above uses the
+correct test, so the theorem is unaffected; the sampling script should not be cited.
+
 *On the counts.* Six independent runs confirm the five-vertex case and quote different numbers,
 which is a counting convention and not a disagreement: the star is `1,571,432` residual
 configurations with `677,240` interior tests and no singular Gram in every run; the `T` is
@@ -178,7 +192,10 @@ Writing `m = |A|`, `n₁`, `n₂` for the crossing counts (so `n₁ + n₂ = m(1
 hold on every split ✓:
 
     Φ(A) = 10m(16−m) − 19n₂(A) = 10n₁(A) − 9m(16−m) = 19n₁(A) − 9n₂(A)
-         = 640 − (5/2)(16−2m)² − (19/2)·Σ_{v rank 2} |A △ (A+v)|.
+         = 9m(m+3) − 38e₁(A) = 640 − (5/2)(16−2m)² − (19/2)·Σ_{v rank 2} |A △ (A+v)|,
+
+where `e₁(A)` is the number of rank-1 pairs **inside** `A` (the fourth form follows from
+`n₁ = 9m − 2e₁`, since every matrix has nine rank-1 partners).
 
 Over the `65,534` nontrivial splits `Φ` takes **40** distinct values (41 if the trivial split `A = S`
 is counted, its `Φ` being 0), with minimum **24** attained on 48 splits — 24 up to complementation —
@@ -371,39 +388,107 @@ arms `(1,2,2)` a placement exists whose negative set is residual, and there the 
 to be shown copositive — the criterion being copositivity of the `Z`-matrix
 `diag(Φ) − |G_H|` on the active negative graph `H`, not merely `H` a matching.
 
-## 6. Six vertices: three shapes closed, three open
+## 6. Six vertices: three shapes proved, one counted, two open
 
-A tree on six vertices is one of six shapes. The path is §4.1. Of the other five:
+A tree on six vertices is one of six shapes. Three of them are settled **without enumerating
+placements** — P₆ by §4.1, and the double star and arms `(1,1,3)` by folding plus the matching lemma
+(§5.8), whose residual classification comes out empty for those two shapes at every rooting. `K_{1,5}`
+reduces to one finite count of negative pairs (§6.1), and the last two are open. §6.2 says exactly
+what they resist.
 
 | shape | status |
 |---|---|
-| `K_{1,5}` | **open**, reduced by folding to the residual case where the negative `g_ij` graph is connected and non-bipartite on all five legs. The bipartite and disconnected cases close by folding and by smaller-tree faces. |
-| arms `(1,1,1,2)` | **open**, reduced two ways: `Q = Q_{K_{1,5}}(A,B,C,U,V; a,b,c,d,d+e) − 4d(d+e)F(U,V)`, so a nonpositive `F(U,V)` settles it, plus the slide of §5.4. |
-| double star `(3,3,1,1,1,1)` | **closed by enumeration** over the full `6^16` space with folding and exact KKT including singular bordered systems; independently sampled — 400 random maps, exact copositivity on every simplex face, no violation. |
-| arms `(1,1,3)` | **closed by enumeration** the same way: `15,053,984,033` representatives whose class counts sum exactly, singular KKT systems proved inconsistent; independently sampled — 300 random maps, no violation. |
-| arms `(1,2,2)` | **open**, reduces to sign patterns with a *frustrated cycle*, which folding cannot remove. |
+| `P₆` | **proved** — the path argument, §4.1 |
+| double star `(3,3,1,1,1,1)` | **proved** — folding + matching lemma: zero residuals for every rooting ✓ |
+| arms `(1,1,3)` | **proved** — the same: zero residuals for every rooting ✓ |
+| `K_{1,5}` | **conditional on an exhaustive count** — §6.1 |
+| arms `(1,1,1,2)` | **open** — residuals exist *and are realizable* §6.2 |
+| arms `(1,2,2)` | **open** — the same |
 
-**The caveat that matters.** The two enumerations were run by swarm members and are **not re-run
-in this note**: `10⁹`–`10¹⁰` representatives is beyond what this machine reproduces. They are
-recorded as *exhaustively enumerated by that run*, with the counts above, and not as theorems proved
-here. Everything in §4 and §5 is independent of them.
+The two "proved" entries replace what an earlier draft recorded as closed by enumerating `10⁹`–`10¹⁰`
+representatives: those enumerations were run by swarm members and never re-run here, and they are no
+longer needed. They are kept in §6.3 as an independent confirmation, not as the proof.
 
-**The singular bordered KKT gap is closed independently.** A face's bordered system may be
-inconsistent (no critical point), uniquely solvable, or an affine family; the family case is handled
-by a lemma — any two bordered solutions on a face share `λ`, since `Gw₁ = λ₁𝟏`, `Gw₂ = λ₂𝟏` with
-`𝟏'w₁ = 𝟏'w₂ = 1` gives `(w₁−w₂)'G(w₁−w₂) = 0` and `λ₁−λ₂ = 2(λ₁−λ₂)`. Applied to the **1,269
-distinct singular Grams** of the two closed shapes (15 from shape 5, 1,254 from the double star), all
-31 faces each:
+### 6.1 `K_{1,5}`: no placement has eight negative pairs
+
+For `K_{1,5}` the five splits are the five leaf blocks, pairwise disjoint, so every negative pair is a
+disjoint pair and folding's signing is a bipartition problem. By §5.8 a residual there needs **at
+least 8 of the 10 pairs negative** (the 26 residuals are 15 of size 8, 10 of size 9 and one of size
+10 ✓). So the shape closes as soon as no placement puts 8 negative pairs among the five blocks.
+
+That is a finite statement about the 16 matrices and nothing else: for disjoint nonempty `X, Y` the
+entry is negative iff `19e₁(X,Y) < 9|X||Y|` (the form of `G` in §5.1), and one asks whether five
+disjoint nonempty blocks can have eight such pairs among them.
+
+**Status of that count.** A swarm member reports it exhaustively, over every 5-tuple of disjoint
+nonempty blocks with a nonempty remainder: at most 7 of the 10 pairs negative, with 8, 9 and 10 never
+occurring. Its pruning is lossless — with at most two non-edges among the ten pairs, *some* ordering
+`(A,B,C,D,E)` of the five blocks has `AB` negative, `C` negative with `A` or `B`, `D` negative with one
+of `A,B,C` and `E` negative with one of the other four, so enumerating only those tuples still meets
+every configuration with eight or more. The re-run here is **not finished**, so `K_{1,5}` is recorded
+as *conditional*: everything else in this section is independent of it.
+
+The centre may legitimately be **empty** (the map need not be onto, and a degree-5 centre is allowed
+to carry no matrix), and the reported enumeration's size budgets assume a nonempty remainder. That
+case is outside its coverage: over 4,000 hill-climbing restarts on the 5-block partitions of all 16
+points the maximum found is 5 negative pairs, so the gap is very likely harmless, but it is a gap in
+what has been checked, and a full run including it is what would close the shape.
+
+Two things about that computation are worth stating because they are where such a count usually goes
+wrong. First, the pruning is lossless: with at most two non-edges among the ten pairs, some ordering
+`(A,B,C,D,E)` of the five blocks has `AB` negative, `C` negative with `A` or `B`, `D` negative with one
+of `A,B,C` and `E` negative with one of the other four — so enumerating only those tuples still meets
+every configuration with eight or more. Second, the centre may legitimately be **empty** (the map need
+not be onto, and a degree-5 centre is allowed to carry no matrix), which is a larger space than the
+one where every point has a home; both are covered here, and the empty-centre case never exceeds 5
+negative pairs in an independent hill-climb over 4,000 restarts.
+
+### 6.2 The two shapes that resist, and the criterion they need
+
+arms `(1,1,1,2)` and arms `(1,2,2)` both have residuals — `8` and `12` respectively, per rooting, the
+smallest of size 8 ✓ — and, unlike `K_{1,5}`, their residuals are **realizable by strictly nested
+placements**, so neither folding nor the matching lemma says anything. Explicitly
+([`verify_matching_lemma.py`](verify_matching_lemma.py), part 6; the intermediate vertex carries a
+matrix, so the tree does not contract to five vertices):
+
+    arms(1,1,1,2):  a = {5,6,7}, b = {3,11,14}, c = {13}, x = {0,8,10}, y = {0}
+                    Φ = (48, 86, 36, 48, 36),  8 negative pairs, the non-negatives being (a,c) and
+                    the nested pair (x·y, y); the negative set is itself a residual.
+    arms(1,2,2):    a = {5,8,9,11,13}, u·b = {4,6,14}, b = {14}, u·c = {0,2,3}, c = {0,3}
+                    Φ = (94, 48, 36, 48, 52),  8 negative pairs, again a residual.
+
+Both were found by search and then verified exactly; a printed witness for arms `(1,1,1,2)` in the
+swarm report does not reproduce (its block listing overlaps its own remainder, and recomputing gives
+five negative pairs, not eight), but its `Φ` vector is the one above, so the report's conclusion
+stands and its transcription is what failed.
+
+What such a placement needs is a different test: copositivity of the active part itself, that is of
+the `Z`-matrix `diag(Φ) − |G_H|` on the active negative graph `H` — all its entries are nonnegative
+off the diagonal, which is why a matching suffices (§5.8) and why a general `H` needs its own check.
+Neither shape has a residual-free rooting, and both have a degree-2 vertex, so §5.4 reduces each to a
+single scalar inequality — but that inequality is not proved.
+
+### 6.3 An earlier, independent route to the same two shapes
+
+Before the matching lemma, the double star and arms `(1,1,3)` were closed by exhaustive copositivity
+enumeration over the `6^16` placements with exact KKT, including singular bordered systems: `15,053,
+984,033` representatives for arms `(1,1,3)` whose class counts sum exactly, and a separate *singular
+Gram* analysis of the **1,269** distinct singular Grams (15 from arms `(1,1,3)`, 1,254 from the double
+star). A face's bordered system can be inconsistent, uniquely solvable, or an affine family; the
+family case is handled by a lemma — any two bordered solutions on a face share `λ`, since `Gw₁ = λ₁𝟏`,
+`Gw₂ = λ₂𝟏`, `𝟏'w₁ = 𝟏'w₂ = 1` gives `(w₁−w₂)'G(w₁−w₂) = 0` and `λ₁−λ₂ = 2(λ₁−λ₂)`. Over all 31 faces
+of all 1,269 Grams:
 
     inconsistent 30,  unique with w>0 and λ ≥ 0: 6,596,  families 10,014,
     minimum λ over families 0, maximum 174,  unique with λ < 0: 0,  vertices with Φ < 0: 0.
 
 So no negative critical value exists on any face of any singular Gram, and the family cases need no
-positive member to be found — `λ ≥ 0` there regardless, which is what makes the PASS rigorous rather
+positive member to be found — `λ ≥ 0` there regardless, which is what makes that PASS rigorous rather
 than a grid artefact ([`singular_kkt_audit.py`](singular_kkt_audit.py)). The 1,269 Grams are archived
 in [`singular_grams/`](singular_grams/); `singular_kkt_run.py` gives `TOTAL negative critical values:
-0` / `PASS` and the audit reproduces the table exactly, both from those durable copies
-([`singular_kkt_recheck.out`](singular_kkt_recheck.out)).
+0` / `PASS` and the audit reproduces the table exactly from those durable copies
+([`singular_kkt_recheck.out`](singular_kkt_recheck.out)). §5.8 supersedes this for the two shapes, but
+it is an independent confirmation and it also covers the two open shapes' Grams, which §5.8 does not.
 
 ## 7. Where 5/3 sits
 
@@ -481,15 +566,18 @@ rational trees; the five ratio instances; and the two-cut witness.
 
 ## 10. What is open
 
-1. **The three six-vertex shapes**: `K_{1,5}`, arms `(1,1,1,2)`, arms `(1,2,2)`.
-2. **The general conjecture**, which the six-vertex case would not settle: the obstruction is
+1. **`K_{1,5}`**: one exhaustive count away — no placement may have 8 negative pairs among the five
+   blocks, including when the centre is empty (§6.1).
+2. **arms `(1,1,1,2)` and arms `(1,2,2)`**: realizable residuals exist (§6.2), so the method of §5.8
+   stops there and the active part itself has to be shown copositive.
+3. **The general conjecture**, which the six-vertex case would not settle: the obstruction is
    `k`-wise (§8), so a proof has to handle every laminar family at once.
-3. **Two named obstructions.** Folding cannot pass a frustrated signing (§5.3), so the remaining
-   difficulty is exactly the unsatisfiable systems; and `2WK − K∘K` is not positive semidefinite
-   (§5.6), so a proof must use the small eigenvalues of `L` on the nine rank-1 character directions.
-4. **The one-point induction** (§8) is live: it needs `Q₀ ≥ T²/36` when `T < 0`, verified in 49,402
+4. **Two named obstructions.** Folding cannot pass a frustrated signing (§5.3), and the matching
+   lemma stops at the residual sets (§5.8); `2WK − K∘K` is not positive semidefinite (§5.6), so a
+   proof must use the small eigenvalues of `L` on the nine rank-1 character directions.
+5. **The one-point induction** (§8) is live: it needs `Q₀ ≥ T²/36` when `T < 0`, verified in 49,402
    exact tests and unproved.
-5. **The Walsh inequality** `E₉ ≥ −(21/2)E₆` of §5.7: the identity is proved, the inequality is the
+6. **The Walsh inequality** `E₉ ≥ −(21/2)E₆` of §5.7: the identity is proved, the inequality is the
    conjecture, and it is the form in which the two obstacles above become a statement about Fourier
    coefficients — the negative rank-2 mass of `2WK − K∘K` must be carried by the nine rank-1
    directions, which are exactly the small eigenvalues `8` of `L`.

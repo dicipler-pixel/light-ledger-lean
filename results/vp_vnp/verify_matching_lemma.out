@@ -369,3 +369,18 @@
      [3, 3, 1, 52, 20]
      [-8, -8, -9, 20, 36]
    negative pairs: [('a', 'b'), ('a', 'c'), ('a', 'y'), ('b', 'y'), ('c', 'y')]  (5 of 10)
+
+6. realizable residuals for the two open six-vertex shapes (block sets found by search,
+   then verified exactly here; the intermediate vertex is nonempty, so the splits are
+   strictly nested and the tree does not collapse to five vertices):
+   arms(1,1,1,2):
+     split sets [[5, 6, 7], [3, 11, 14], [13], [0, 8, 10], [0]]
+     Phi = [48, 86, 36, 48, 36]
+     negative pairs: [('a', 'b'), ('a', 'x'), ('a', 'y'), ('b', 'c'), ('b', 'x'), ('b', 'y'), ('c', 'x'), ('c', 'y')]  (8 of 10)
+     contains a residual: True;  is itself residual: True
+   arms(1,2,2):
+     split sets [[5, 8, 9, 11, 13], [4, 6, 14], [14], [0, 2, 3], [0, 3]]
+     Phi = [94, 48, 36, 48, 52]
+     negative pairs: [('a', 'U'), ('a', 'b'), ('a', 'U'), ('a', 'c'), ('U', 'U'), ('U', 'c'), ('b', 'U'), ('b', 'c')]  (8 of 10)
+     contains a residual: True;  is itself residual: True
+   => both open shapes have a strictly-nested placement whose negative set is residual: True
