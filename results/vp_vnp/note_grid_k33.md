@@ -472,10 +472,18 @@ Re-run here: `FULL K_{1,5} CERTIFICATE: PASS` in 2 m 16 s, reproducing the count
 line — and again from the archived copy in [`certificates/k15/`](certificates/k15/) in 1 m 21 s,
 which compiles both programs from source, so the citation reproduces from `results/` alone.
 
-**A second, independent route** (kept as a cross-check, and it closes only the surjective case): the
-26 residuals of this pattern all have at least 8 negative pairs (§5.8), so the shape closes if no
-placement puts 8 negatives among the five blocks. That count was re-run here — `1,267,777,957`
-five-tuples, none with 8 or more, maximum exactly 7 — and it agrees.
+**A second, independent route — and a much simpler one.** The 26 residuals of this pattern all have at
+least 8 negative pairs (§5.8), so the shape closes as soon as no placement puts 8 negatives among the
+five blocks. That count uses nothing but `19e₁(X,Y) < 9|X||Y|`: enumerate every 5-tuple of disjoint
+nonempty blocks, with the remaining points free to occupy the centre or not. Re-run here:
+
+    1,267,923,109 five-tuples (145,152 of them with an empty centre)
+    k = 5: 1,026,077,928   k = 6: 222,762,301   k = 7: 19,082,880   k >= 8: 0     max = 7
+
+so no residual is realizable and `Q ≥ 0` for every map, empty centre included. This agrees with the
+certificate above and needs no rational arithmetic at all — a five-minute single-threaded count
+against 33 million bordered systems. The two proofs are independent: one counts negative pairs and
+uses the residual classification, the other tests the interior stationary system directly.
 
 ### 6.2 arms `(1,1,1,2)`: closed
 
