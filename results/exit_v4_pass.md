@@ -237,11 +237,11 @@ The 200-point test samples `E_π ≥ 0.2`. A stress audit outside that region (s
 plain `C` blocks with no finite-`T` selection at 1440 cells, at `(v,u) = (0.9, 0.0999)` where the gap is
 `0.004471` and `u/(w−v) = 0.999`:
 
-| level | `Re` error | `Im` error | `|Δν|` |
+| level | `Re` error | `Im` error | `\|Δν\|` |
 |---|---|---|---|
 | `j = 0` (the level the paper selects) | `5.8e-15` | `1.1e-8` | `5.9e-9` |
 | `j = ±1` | `7.6e-8` | `8.3e-9` | `5.4e-9` |
-| `j = ±2` (never selected: `s15` keeps `|Re ε| < 1.5Δ`) | `8.2e-7` | `1.6e-8` | `4.1e-9` |
+| `j = ±2` (never selected: `s15` keeps `\|Re ε\| < 1.5Δ`) | `8.2e-7` | `1.6e-8` | `4.1e-9` |
 
 So the ladder's *form* survives far outside the sample — this is a negative result for the direction — but
 the **spacing accuracy degrades from the quoted `2×10⁻⁸` to `7.6×10⁻⁸`** at `j = ±1` and `8.2×10⁻⁷` two

@@ -1,0 +1,312 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coverage — *The Weight Between and the Exit Line* v4, theorem by theorem</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],tags:'none'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js" async></script>
+<style>
+/* Layout: one reading column on a night field; instruments (disk, plane, phase) break wider; evidence folds at the end. */
+:root{
+  --night:#060a13; --panel:#0b1322; --panel-2:#0f1a2e;
+  --gold:#e3ad55; --gold-hi:#f7d891; --gold-dim:rgba(227,173,85,.28);
+  --blue:#6fa6ff; --blue-hi:#a9cbff; --blue-dim:rgba(111,166,255,.25);
+  --text:#ebe5d6; --muted:#a8a493; --faint:#6f6c62; --rule:rgba(227,173,85,.22);
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --head:"Cormorant Garamond","Garamond",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-weight:300;font-size:17.5px;line-height:1.68;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.col{max-width:700px;margin:0 auto}
+a{color:var(--blue-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:56px 28px}
+.eyebrow{font-family:var(--display);letter-spacing:.32em;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:500;color:#f3ecdc;font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:.04em;margin:14px 0 6px;text-wrap:balance}
+h1 .sub{display:block;font-size:.46em;letter-spacing:.3em;color:var(--gold);margin-top:14px;font-weight:400}
+.ornament{display:flex;align-items:center;gap:10px;margin:22px 0;color:var(--gold)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ornament span{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.lede{font-family:var(--head);font-size:23px;line-height:1.4;color:#efe7d3;font-style:italic}
+.byline{font-family:var(--display);letter-spacing:.22em;font-size:13px;color:var(--muted);margin-top:18px}
+.thesis{margin-top:22px;padding-block:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center;color:var(--gold-hi);font-size:19px;overflow-x:auto}
+.thesis small{display:block;font-family:var(--display);letter-spacing:.24em;font-size:11px;color:var(--muted);margin-top:6px}
+
+.instrument{background:radial-gradient(120% 90% at 50% 40%,rgba(20,34,62,.85),rgba(6,10,19,.4));border:1px solid var(--rule);border-radius:6px;padding:16px;min-width:0}
+.instrument canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;max-width:100%}
+.ctrls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ctrls input[type=range]{width:100%;accent-color:var(--gold)}
+.ctrls output{color:var(--gold-hi);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.readout div{border-top:1px solid var(--rule);padding-top:6px;min-width:0}
+.readout b{display:block;font-family:var(--display);font-weight:400;letter-spacing:.16em;font-size:10.5px;color:var(--muted)}
+.readout span{font-family:var(--mono);font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.verdict{margin-top:10px;font-family:var(--display);letter-spacing:.2em;font-size:12px;text-align:center}
+.verdict.in{color:var(--blue-hi)} .verdict.on{color:#fff} .verdict.out{color:var(--gold-hi)}
+.model-tag{font-family:var(--display);letter-spacing:.2em;font-size:11px;color:var(--gold);text-align:center;margin-bottom:8px}
+.legend-line{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* text */
+.disclaimer{font-size:14.5px;color:var(--muted);font-style:italic;border-left:1px solid var(--gold-dim);padding-left:14px;margin:34px 0 22px}
+.abstract{background:linear-gradient(180deg,rgba(15,26,46,.75),rgba(11,19,34,.55));border:1px solid var(--rule);border-radius:6px;padding:22px 26px}
+.abstract h2{margin-top:0}
+h2{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:22px;color:var(--gold-hi);margin:64px 0 14px;text-wrap:balance}
+h2 .n{color:var(--gold);margin-right:14px;font-size:.8em}
+h3{font-family:var(--head);font-weight:600;font-size:24px;color:#f2ead7;margin:38px 0 8px;text-wrap:balance}
+p{margin:0 0 14px}
+p,li,.thm{overflow-wrap:anywhere}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+mjx-container svg{max-width:none}
+mjx-assistive-mml{max-width:100%!important}
+main{overflow-x:clip}
+.math-d{overflow-x:auto;overflow-y:hidden;margin:6px 0 16px;padding-block:4px}
+.thm{margin:22px 0;padding:16px 20px;background:rgba(11,19,34,.72);border:1px solid var(--blue-dim);border-radius:5px}
+.thm.gold{border-color:var(--gold-dim)}
+.thm .tag{font-family:var(--display);letter-spacing:.14em;font-size:13.5px;color:var(--blue-hi);margin-bottom:6px;display:block}
+.thm.gold .tag{color:var(--gold-hi)}
+.thm ol,.thm ul{margin:6px 0 4px;padding-left:22px}
+.thm li{margin-bottom:6px}
+.proof{margin:-8px 0 22px;padding:2px 20px 4px;color:#d9d3c3;font-size:16px}
+.proof::before{content:"Proof.";font-style:italic;color:var(--muted);margin-right:6px}
+.proof .qed{float:right;color:var(--gold)}
+.g{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:1px 6px;border-radius:3px;border:1px solid var(--gold-dim);color:var(--gold-hi);white-space:nowrap;margin-left:4px}
+.g.v{border-color:var(--blue-dim);color:var(--blue-hi)}
+.g.c{border-color:rgba(255,255,255,.25);color:#ddd}
+.grades{font-size:15px;color:var(--muted)}
+.evidence{font-size:15.5px;color:#d6d0bf}
+.evidence ul{padding-left:20px;margin:6px 0 14px}
+.num{font-family:var(--mono);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+
+/* figures */
+figure{margin:34px auto;max-width:1000px}
+figure .plate{background:rgba(9,15,28,.85);border:1px solid var(--rule);border-radius:6px;padding:14px;overflow-x:auto}
+.plate>svg{display:block;width:100%;height:auto;min-width:520px}
+figcaption{max-width:700px;margin:10px auto 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+figcaption b{font-family:var(--display);font-weight:500;letter-spacing:.14em;color:var(--gold);font-size:12px;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+
+/* checks band */
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.checks div{border-top:1px solid var(--gold);padding-top:10px;min-width:0}
+.checks b{font-family:var(--mono);font-weight:500;font-size:24px;color:var(--gold-hi);display:block;font-variant-numeric:tabular-nums}
+.checks span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tablewrap{overflow-x:auto;margin:16px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(227,173,85,.14);vertical-align:top}
+th{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+td:last-child{white-space:nowrap}
+
+.refs{font-size:14.5px;color:#cfc8b6;padding-left:22px}
+.refs li{margin-bottom:6px}
+details{border:1px solid var(--rule);border-radius:5px;margin:12px 0;background:rgba(9,15,28,.8)}
+summary{cursor:pointer;padding:12px 16px;font-family:var(--display);letter-spacing:.14em;font-size:13px;color:var(--gold-hi)}
+details pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5;color:#d8e3f5;border-top:1px solid var(--rule)}
+details pre.out{color:var(--gold-hi);background:rgba(227,173,85,.05)}
+footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spacing:.3em;font-size:11px;color:var(--faint)}
+
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){body{font-size:16.5px}.plate>svg{min-width:460px}.abstract{padding:18px 16px}.thm{padding:14px}}
+@media (prefers-reduced-motion:reduce){#field{display:none}}
+</style>
+<main>
+<header class="hero"><div>
+  <div class="eyebrow">Opened matter · the audit</div>
+  <h1>Coverage — *The Weight Between and the Exit Line* v4, theorem by theorem</h1>
+  <div class="ornament"><span></span></div>
+  <p class="lede">A sweep of every numbered statement in the paper — eighteen of them (Theorem, Proposition, Lemma, the domain of the phase lemma, and Measured statement 5.3, which an earlier versio</p>
+  <div class="byline">JEROMIE BEASLEY · AUDIT RECORD</div>
+</div>
+<div class="abstract">
+  <h2><span class="n">§</span>How to read this</h2>
+  <p class="evidence">Typeset in the house style of the papers: the stylesheet, the four font
+  families and the MathJax configuration are copied from the v4 page of
+  <em>The Weight Between and the Exit Line</em> at build time, and the build asserts the
+  stylesheet is byte-identical to the paper's. Mathematics is TeX between <code>$…$</code>.</p>
+</div>
+</header>
+<div class="col">
+
+<p>A sweep of every numbered statement in the paper — <strong>eighteen</strong> of them (Theorem, Proposition,
+Lemma, the <em>domain of the phase</em> lemma, and <em>Measured statement</em> 5.3, which an earlier version of this
+sweep omitted). The earlier claim of completeness was false twice over: the table had sixteen rows, and
+Statement 5.3's evidence had been filed under Thm 5.4. <strong>v4 then added the domain lemma</strong>, which the
+seventeen-row table did not have; it is row 18 below. &quot;Checked&quot; means verified here or machine-checked;
+&quot;improved&quot; means true but with a better statement available.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>statement</th>
+  <th>status</th>
+  <th>evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>Prop 2.1</td>
+  <td><code>Γ = tanh(ε/2) = 1 − 2ν</code>, <code>ν(1−ν) = (1−Γ²)/4</code></td>
+  <td><strong>checked, Lean</strong></td>
+  <td><code>smithPower_eq_normSq</code>, <code>tanh_log_div_two</code>, <code>MatterGas.square_offset_identity</code></td>
+</tr>
+<tr>
+  <td>Thm 2.2</td>
+  <td><code>\|Γ\|&lt;1 ⟺ Re z&gt;0</code></td>
+  <td><strong>checked, Lean</strong></td>
+  <td><code>gamma_norm_lt_one_iff</code> (all <code>z ≠ −1</code>, <code>z=0</code> included)</td>
+</tr>
+<tr>
+  <td>Thm 3.1</td>
+  <td><code>X_A ≥ 0</code>, <code>X_A ≤ ¼</code>, <code>X_A = C_A − C_A²</code> for Slater</td>
+  <td><strong>checked, Lean — one clause false</strong></td>
+  <td><code>MatterGas.boundary_posSemidef</code>, <code>Fit.boundary_le_quarter_C</code> and <code>MatterGas.thermalDefect_projector</code> cover the Hermitian case, which is the theorem's hypothesis (the first and third live in the <em>paper's</em> Lean, the second in this repository's; see <a href="exit_v4_pass.md"><code>exit_v4_pass.md</code></a> §3 for both builds). But item 1's parenthetical <em>&quot;and this needs no Hermiticity&quot;</em> is <strong>false</strong>: with <code>C = [[2,1],[−2,−1]]</code> (idempotent, non-Hermitian) the printed split asserts <code>−2 = 1</code>. The correct object is <code>Y_A = B_C E_C</code>, as Thm 4.1 already uses — <strong>repair 7</strong>. The paper's <em>own</em> Lean has both halves: <code>MatterGas.block_defect_identity</code> assumes <code>C.IsHermitian</code>, and <code>VOTKP.MatterDisk.idempotent_cross</code> proves <code>B*E = A − A*A</code> from <code>C² = C</code> alone, with no Hermiticity — the sentence item 1 should print</td>
+</tr>
+<tr>
+  <td>Thm 3.2</td>
+  <td>stability <code>‖X_A(C) − X_A(C̃)‖ ≤ δ</code>, counts shift by <code>δ</code></td>
+  <td><strong>checked by hand</strong></td>
+  <td>needs <code>‖B‖ ≤ ½</code>, which is Thm 3.1's quarter bound at norm level; then <code>‖BB*−B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ</code> and Weyl</td>
+</tr>
+<tr>
+  <td>Thm 3.3</td>
+  <td><code>X_A ≤ F_A ≤ X_A + ηI</code>, <code>η = ‖C−C²‖</code></td>
+  <td><strong>checked by hand</strong></td>
+  <td>the block identity: <code>F_A = X_A + (C−C²)_AA</code> with <code>0 ⪯ (C−C²)_AA ⪯ ηI</code></td>
+</tr>
+<tr>
+  <td>Prop 3.4</td>
+  <td><code>\|Γ_b(λ) − Γ_b(λ̃)\| ≤ 2√\|λ−λ̃\|</code>, and <code>(2/g)\|λ−λ̃\|</code> when both radii are at least <code>g</code></td>
+  <td><strong>checked by hand — corrected 23 Nov</strong></td>
+  <td><code>Γ_b = √(1−4λ)</code> on the attained <code>λ</code>. The <code>√</code> form is <code>\|√a−√b\| ≤ √\|a−b\|</code> with <code>a = 1−4λ</code>; the linear form is <code>\|√a−√b\| = \|a−b\|/(√a+√b) ≤ (2/g)\|λ−λ̃\|</code> when <code>√a, √b ≥ g</code>. <strong>There is no global 2-Lipschitz bound</strong> — <code>λ: 0 → ¼</code> gives <code>\|ΔΓ\| = 1</code> against <code>2\|Δλ\| = ½</code> — so the paper's <code>√</code> is necessary, not slack. An earlier version of this row said <code>Γ_b = \|1−2λ\|</code> and claimed 2-Lipschitz; both were wrong</td>
+</tr>
+<tr>
+  <td>Prop 3.5</td>
+  <td><code>P_A = [[A, √(A−A²)],[√(A−A²), I−A]]</code> is a projector with <code>X_A = A−A²</code></td>
+  <td><strong>checked by hand</strong></td>
+  <td>multiply out: <code>A²+(A−A²)=A</code>, <code>A√+√(I−A)=√</code>, <code>(A−A²)+(I−A)² = I−A</code>; the disconnected <code>A ⊕ (I−A)</code> gives the same block with <code>X_A = 0</code></td>
+</tr>
+<tr>
+  <td>Prop 3.6</td>
+  <td><code>Var(N_A) = Tr X_A</code>, <code>Cov(N_A,N_B) = −Tr X_A</code></td>
+  <td><strong>checked by hand</strong></td>
+  <td>Wick: <code>Cov(n_i,n_j) = δ_ij C_ii − \|C_ij\|²</code>; summing over <code>A×A</code> gives <code>Tr(C_A−C_A²)</code>, over <code>A×B</code> gives <code>−‖C_AB‖²</code></td>
+</tr>
+<tr>
+  <td>Thm 3.7</td>
+  <td><code>4 Tr X_A ≤ I_G</code>, sharp; <code>I_G ≤ Tr X_A/(δ(1−δ))</code> with a margin</td>
+  <td><strong>improved</strong></td>
+  <td>true; on <strong>pure</strong> states <code>I_G ≥ 8 ln 2 · Tr X_A = 5.545 Tr X_A</code> — see <code>edits/06</code></td>
+</tr>
+<tr>
+  <td>Thm 3.8</td>
+  <td><code>τ̇² ≤ 4gS</code>, equality off-diagonal, <code>g = ‖PH(1−P)‖²</code></td>
+  <td><strong>checked by exact proof and numerics; Lean for the one-mode case only</strong></td>
+  <td>Exact proof of <code>τ̇ = ⟨Ṗ,T⟩</code>, <code>‖T‖² = 2S</code> and <code>R = cos²∠(Ṗ,T)</code> in <a href="saturation_hunt.md"><code>saturation_hunt.md</code></a>, checked to <code>2.3e-12</code> on 1,559 random instances (<a href="scripts/sat_converse.py"><code>scripts/sat_converse.py</code></a> §5). <strong>Lean</strong>: the one-mode case (<code>m = 1</code>) since WPMK's <code>offset_gap_identity</code> / <code>offset_gap_nonneg</code> / <code>one_mode_speed</code> (in WPMK's own <code>lean/Memory.lean</code>, lines 49, 56, 65), restated in the paper's symbols as <code>Fit.RedTeam.thm38_one_mode</code> in <a href="formal/Thm38_one_mode.lean"><code>formal/Thm38_one_mode.lean</code></a>. <strong>Not</strong> in Lean: the general step <code>‖T‖² = 2S</code> and the squared-cosine form. An earlier row said &quot;checked, Lean + proof&quot; citing <code>Fit.b126_nonneg</code>, which is a different statement; the row after that said &quot;not in Lean&quot;, which understated the one-mode case</td>
+</tr>
+<tr>
+  <td>Prop 3.9</td>
+  <td>the two preparations saturate with opposite signs</td>
+  <td><strong>checked exactly; the converse is closed off</strong></td>
+  <td><code>τ± = ∓2 artanh(sin 2ωt)</code>, <code>τ̇²/(4gS) = 1</code> to <code>1e-16</code>. With the Hamiltonian free the same four data give <code>R = sin²φ ∈ [0,1]</code>. With <code>H</code> fixed, the data determine <code>R</code> exactly when the data-fibre carries a single value — transverse <code>H</code> (where <code>R = s_y²/((1−s_z²)(s_y²+s_z²))</code> and saturation is <code>ν = ½</code> or <code>⟨σ_x⟩ = 0</code>), <code>ν = ½</code> (<code>R = (g−v_z²)/g</code> for any <code>H</code>), maximal coupling <code>g = ‖v‖²</code>, or a fibre with one admissible branch. They do <strong>not</strong> in general: <code>σ_x+σ_z</code> at <code>ν = ¾</code> gives <code>44/93</code> against <code>4/31</code>, yet the same <code>H</code> at <code>g = 1</code> gives <code>R = 2/3</code> for both fibre states, so the direction of <code>H</code> alone decides nothing; at <code>n ≥ 3</code> failure is generic but not universal (transverse <code>H</code> at <code>ν = ¼</code> gives <code>R = (4g−‖χ‖²)/(3g)</code>). All statements need <code>g &gt; 0</code>, <code>0 &lt; ν &lt; 1</code>, <code>H</code> Hermitian, pure state</td>
+</tr>
+<tr>
+  <td>Thm 4.1</td>
+  <td>biorthogonal idempotent survives opening: <code>Y_A = C_A - C_A^2</code></td>
+  <td><strong>checked; the range of <code>lambda</code> is by construction, not by sampling</strong></td>
+  <td>the block identity holds with <code>C^2 = C</code> and no Hermiticity. <strong>Range, proved in three lines</strong>: for any multiset <code>lambda_1...lambda_m</code> choose <code>nu_j</code> with <code>nu_j(1-nu_j) = lambda_j</code> (always solvable over C), put <code>A = diag(nu_j)</code>; then <code>C(A) = [[A,I],[A-A^2,I-A]]</code> is idempotent and <code>Y_A = A-A^2 = diag(lambda_j)</code>. So every multiset with any prescribed multiplicities is attained. <code>scripts/nn_census.py</code> <strong>illustrates</strong> this on random <code>A</code> for <code>m &lt;= 4</code> (<code>\|\|C^2-C\|\| &lt;= 1.9e-14</code>, <code>spec(Y_A)</code> matching to <code>5.0e-14</code>) and is where the corpus's <code>nu = 2</code> witness lives -- an illustration of the construction, not its argument</td>
+</tr>
+<tr>
+  <td>Prop 4.2</td>
+  <td><code>K(k) = 1 + u²/E²</code>, <code>⟨K⟩ = 2 ⟺ E(0)E(π) = u²</code></td>
+  <td><strong>checked + Lean</strong></td>
+  <td><code>exit_closed_form</code>, <code>exit_line_alt_form</code>, and the 4000-point band average to machine zero</td>
+</tr>
+<tr>
+  <td>Lemma 5.1</td>
+  <td><code>E_0, E_π</code> substitution</td>
+  <td><strong>checked</strong></td>
+  <td>the algebra behind <code>exit_line_alt_form</code></td>
+</tr>
+<tr>
+  <td><strong>Domain lemma</strong> (§5.3, new in v4)</td>
+  <td><code>s = uw/(w²−v′²) ∈ (0,1)</code>, and <code>s → 1</code> at <code>u → w−v</code></td>
+  <td><strong>checked line by line, and it is complete</strong></td>
+  <td><code>v′(u) = (E₀−E_π)/2</code> gives <code>dv′/du = (u/2)(1/E_π − 1/E₀) &gt; 0</code> since <code>E_π &lt; E₀</code>; as <code>u↑w−v</code>, <code>E_π→0</code>, <code>E₀→2√(vw)</code>, so <code>v′→√(vw)</code> and hence <code>v′² &lt; vw</code> in the open gapped region; then <code>w²−v′² &gt; w(w−v) &gt; wu &gt; 0</code> and <code>0 &lt; s &lt; 1</code>. The <code>v=0</code> case is separate and correct (<code>v′=0</code>, <code>s=u/w&lt;1</code> since <code>u&lt;w</code>). Every step is used; nothing is asserted by sampling. This row was missing from the table because the table predates v4</td>
+</tr>
+<tr>
+  <td>Thm 5.2</td>
+  <td><code>[P,T]=0</code> for <code>T = half{X+half,H}</code>, and <code>[C_R,T_R]=0</code> entrywise</td>
+  <td><strong>holds off normality -- by algebra, not by a tolerance</strong></td>
+  <td><code>[P,T] = (i/2)[P,h'] - i h P'</code>, and <code>[P,h] = 0</code> because <code>P = half(I - h/E)</code> with <code>h^2 = E^2 I</code> and scalar <code>E</code>; differentiating kills the first term. <code>H^T = H</code> is unused. <code>scripts/nn_ladder_symbolic.py</code> re-checks the identity symbolically at sampled moduli with assertions, not tolerances; a finite-difference check of the same identity returns <code>5e-9</code>, which is the step size rather than an error in the identity. A finite open chain is <em>not</em> a check -- its commutator carries a boundary term</td>
+</tr>
+<tr>
+  <td><strong>Statement 5.3</strong></td>
+  <td>the edge ladder: one phase, one crossing (<code>θ = π/2</code> on <code>E₀E_π = u²</code>)</td>
+  <td><strong>reproduced numerically</strong></td>
+  <td>200/200 points, eigenvector residual <code>8.3705e-12</code>, spacing max <code>2.42e-8</code> (exceeds the printed <code>2e-8</code> — <code>edits/04</code>); the abstract's &quot;below <code>8e-12</code>&quot; is a third printed number that is too tight (<code>edits/04</code>)</td>
+</tr>
+<tr>
+  <td>Thm 5.4</td>
+  <td>(a) the conditional ladder; (b) <code>θ = π/2</code> exactly on the Petermann line</td>
+  <td><strong><code><span class="g">T</span></code> — proof checked line by line and correct</strong></td>
+  <td>(b) was audited and <strong>passed</strong>: with the paper's own <code>r = √(E₀E_π)</code> and its own roots <code>w²</code>, <code>v²</code>, the quadratic is <code>(x−w²)(x−v²)</code>, <code>w² − v′² = ½(u²+r²+D)</code>, <code>F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)</code>, and the converse closes on <code>u² = r²</code> (<a href="scripts/exit_v4_thm54_check.py"><code>scripts/exit_v4_thm54_check.py</code></a>). The earlier entry here claimed a spurious <code>u²</code> and a broken arithmetic: it substituted <code>r := E₀E_π</code> and the roots <code>w′²</code>, <code>v′²</code>. That finding is withdrawn in <a href="formal/FAILURES.md"><code>formal/FAILURES.md</code></a> A9 and <a href="edits/08_thm54_quadratic.md"><code>edits/08</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2><span class="n">1</span>What the sweep adds</h2>
+<p>Three things the earlier passes had not produced:</p>
+<ol start="0">
+<li><strong>Sections 5–6 do not use the failed step.</strong> No <code>4gS</code>, no <code>S =</code>, no <code>τ̇</code> appears in them; the exit
+ladder is independent of the identity that breaks in A1 (<code>nonnormal_speed_limit.md</code>, &quot;What this
+does not touch&quot;).</li>
+<li><strong>Thm 3.2's hidden dependency.</strong> Its proof is only valid because <code>‖B‖ ≤ ½</code> for a positive
+contraction, which is the quarter bound of Thm 3.1 at operator-norm level. Stated without that,
+<code>‖BB* − B̃B̃*‖ ≤ (‖B‖+‖B̃‖)‖B−B̃‖ ≤ δ</code> would need <code>‖B‖+‖B̃‖ ≤ 1</code> and would look like an error.
+It is not — but the paper should say where <code>½</code> comes from, because that is the step a referee
+will query.</li>
+<li><strong>Prop 3.4's <code>√</code> is necessary — and this audit had it wrong.</strong> An earlier version of this row
+claimed that on a positive contraction the coordinate is <code>2</code>-Lipschitz and that the paper's <code>√</code>
+was only needed off the normal locus. Both claims are false: <code>λ ↦ √(1−4λ)</code> has unbounded
+derivative at <code>λ = ¼</code>, and <code>λ: 0 → ¼</code> gives <code>|ΔΓ| = 1</code> against <code>2|Δλ| = ½</code>. The paper's
+<code>√</code>-Hölder form is the sharp global statement and the linear form needs the margin <code>g</code>, exactly as
+printed. Withdrawn, and the row above corrected.</li>
+<li><strong>Prop 3.9 admits a characterisation it does not state.</strong> For a fixed two-level
+<code>H = v·σ</code> the ratio is <code>R = (v_x s_y − v_y s_x)²/(g(1−s_z²))</code>; for transverse <code>v</code> this reduces to
+<code>R = s_y²/((1−s_z²)(s_y²+s_z²))</code>, so the bound is saturated exactly when <code>ν = ½</code> or
+<code>⟨σ_x⟩ = 0</code>. The exhibit then sits at <code>ν = ½</code> instead of looking curated — and the general formula
+also shows why a component along <em>each</em> axis (oblique, neither transverse nor purely longitudinal) is what breaks the fix — note <code>v = (0,0,q)</code> has a component along the measurement axis and is purely longitudinal, and there <code>R = 0</code> is determined.</li>
+<li><strong>Prop 3.5 is the paper's sharpest example and deserves the abstract.</strong> A single positive
+contraction <code>A</code> extends to a projector with <code>X_A = A − A²</code> and to a disconnected state with
+<code>X_A = 0</code> — the same local block, the empty and the full weight. That is the cleanest
+demonstration that the one-body record does not determine the cross weight, and it is two
+lines of block multiplication.</li>
+</ol>
+<h2><span class="n">2</span>The honest bottom line</h2>
+<p>Every numbered statement in this paper is <strong>true as a theorem</strong>, but one carries a false clause and
+that is enough to count as printed: Thm 3.1(1)'s <em>&quot;and this needs no Hermiticity&quot;</em> fails on the
+corpus's own oblique idempotent (<code>−2 = 1</code>), and the object that makes it true is <code>Y_A = B_C E_C</code>,
+which Thm 4.1 already uses. That is the seventh repair. Three printed numbers are too tight (<code>2e-8</code> and
+<code>1.7e-8</code>, against an observed <code>2.42e-8</code>; and the abstract's &quot;below <code>8e-12</code>&quot; against <code>8.3705e-12</code>), one constant is sharp only in the class it was proved
+for (<code>4</code> mixed, <code>8 ln 2</code> pure), and one sentence reads stronger than its proof (&quot;two preparations
+… saturate&quot;: the four data fix the ratio only for a <strong>two-level</strong> system with Hermitian <code>H</code> transverse <strong>or
+purely longitudinal</strong> (at <code>n ≥ 3</code> even transverse <code>H</code> does not determine it: two states with
+<code>ν = 0.50007</code> and <code>0.50002</code> at the same <code>g</code> give <code>R = 1</code> against <code>0</code>) — free <code>H</code> gives
+<code>R</code> from 0 to 1, an <em>oblique</em> fixed <code>H</code> (<code>σ_x+σ_z</code>) gives <code>44/93</code> against <code>4/31</code>, and <code>n = 4</code> gives <code>176/651</code>
+against <code>16/217</code>). Nothing was withdrawn; the first version of this bottom line said &quot;nothing is
+false&quot;, and the red team found the clause that made it untrue.</p>
+
+</div>
+<footer>THE LEDGER · AUDIT · coverage_wb_exit.md</footer>
+</main></html>

@@ -1,0 +1,247 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-links to *The Offset Belongs to the Boundary* (v31) and *Light Keeps the Ledger* 7.2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],tags:'none'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js" async></script>
+<style>
+/* Layout: one reading column on a night field; instruments (disk, plane, phase) break wider; evidence folds at the end. */
+:root{
+  --night:#060a13; --panel:#0b1322; --panel-2:#0f1a2e;
+  --gold:#e3ad55; --gold-hi:#f7d891; --gold-dim:rgba(227,173,85,.28);
+  --blue:#6fa6ff; --blue-hi:#a9cbff; --blue-dim:rgba(111,166,255,.25);
+  --text:#ebe5d6; --muted:#a8a493; --faint:#6f6c62; --rule:rgba(227,173,85,.22);
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --head:"Cormorant Garamond","Garamond",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-weight:300;font-size:17.5px;line-height:1.68;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.col{max-width:700px;margin:0 auto}
+a{color:var(--blue-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:56px 28px}
+.eyebrow{font-family:var(--display);letter-spacing:.32em;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:500;color:#f3ecdc;font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:.04em;margin:14px 0 6px;text-wrap:balance}
+h1 .sub{display:block;font-size:.46em;letter-spacing:.3em;color:var(--gold);margin-top:14px;font-weight:400}
+.ornament{display:flex;align-items:center;gap:10px;margin:22px 0;color:var(--gold)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ornament span{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.lede{font-family:var(--head);font-size:23px;line-height:1.4;color:#efe7d3;font-style:italic}
+.byline{font-family:var(--display);letter-spacing:.22em;font-size:13px;color:var(--muted);margin-top:18px}
+.thesis{margin-top:22px;padding-block:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center;color:var(--gold-hi);font-size:19px;overflow-x:auto}
+.thesis small{display:block;font-family:var(--display);letter-spacing:.24em;font-size:11px;color:var(--muted);margin-top:6px}
+
+.instrument{background:radial-gradient(120% 90% at 50% 40%,rgba(20,34,62,.85),rgba(6,10,19,.4));border:1px solid var(--rule);border-radius:6px;padding:16px;min-width:0}
+.instrument canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;max-width:100%}
+.ctrls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ctrls input[type=range]{width:100%;accent-color:var(--gold)}
+.ctrls output{color:var(--gold-hi);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.readout div{border-top:1px solid var(--rule);padding-top:6px;min-width:0}
+.readout b{display:block;font-family:var(--display);font-weight:400;letter-spacing:.16em;font-size:10.5px;color:var(--muted)}
+.readout span{font-family:var(--mono);font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.verdict{margin-top:10px;font-family:var(--display);letter-spacing:.2em;font-size:12px;text-align:center}
+.verdict.in{color:var(--blue-hi)} .verdict.on{color:#fff} .verdict.out{color:var(--gold-hi)}
+.model-tag{font-family:var(--display);letter-spacing:.2em;font-size:11px;color:var(--gold);text-align:center;margin-bottom:8px}
+.legend-line{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* text */
+.disclaimer{font-size:14.5px;color:var(--muted);font-style:italic;border-left:1px solid var(--gold-dim);padding-left:14px;margin:34px 0 22px}
+.abstract{background:linear-gradient(180deg,rgba(15,26,46,.75),rgba(11,19,34,.55));border:1px solid var(--rule);border-radius:6px;padding:22px 26px}
+.abstract h2{margin-top:0}
+h2{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:22px;color:var(--gold-hi);margin:64px 0 14px;text-wrap:balance}
+h2 .n{color:var(--gold);margin-right:14px;font-size:.8em}
+h3{font-family:var(--head);font-weight:600;font-size:24px;color:#f2ead7;margin:38px 0 8px;text-wrap:balance}
+p{margin:0 0 14px}
+p,li,.thm{overflow-wrap:anywhere}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+mjx-container svg{max-width:none}
+mjx-assistive-mml{max-width:100%!important}
+main{overflow-x:clip}
+.math-d{overflow-x:auto;overflow-y:hidden;margin:6px 0 16px;padding-block:4px}
+.thm{margin:22px 0;padding:16px 20px;background:rgba(11,19,34,.72);border:1px solid var(--blue-dim);border-radius:5px}
+.thm.gold{border-color:var(--gold-dim)}
+.thm .tag{font-family:var(--display);letter-spacing:.14em;font-size:13.5px;color:var(--blue-hi);margin-bottom:6px;display:block}
+.thm.gold .tag{color:var(--gold-hi)}
+.thm ol,.thm ul{margin:6px 0 4px;padding-left:22px}
+.thm li{margin-bottom:6px}
+.proof{margin:-8px 0 22px;padding:2px 20px 4px;color:#d9d3c3;font-size:16px}
+.proof::before{content:"Proof.";font-style:italic;color:var(--muted);margin-right:6px}
+.proof .qed{float:right;color:var(--gold)}
+.g{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:1px 6px;border-radius:3px;border:1px solid var(--gold-dim);color:var(--gold-hi);white-space:nowrap;margin-left:4px}
+.g.v{border-color:var(--blue-dim);color:var(--blue-hi)}
+.g.c{border-color:rgba(255,255,255,.25);color:#ddd}
+.grades{font-size:15px;color:var(--muted)}
+.evidence{font-size:15.5px;color:#d6d0bf}
+.evidence ul{padding-left:20px;margin:6px 0 14px}
+.num{font-family:var(--mono);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+
+/* figures */
+figure{margin:34px auto;max-width:1000px}
+figure .plate{background:rgba(9,15,28,.85);border:1px solid var(--rule);border-radius:6px;padding:14px;overflow-x:auto}
+.plate>svg{display:block;width:100%;height:auto;min-width:520px}
+figcaption{max-width:700px;margin:10px auto 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+figcaption b{font-family:var(--display);font-weight:500;letter-spacing:.14em;color:var(--gold);font-size:12px;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+
+/* checks band */
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.checks div{border-top:1px solid var(--gold);padding-top:10px;min-width:0}
+.checks b{font-family:var(--mono);font-weight:500;font-size:24px;color:var(--gold-hi);display:block;font-variant-numeric:tabular-nums}
+.checks span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tablewrap{overflow-x:auto;margin:16px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(227,173,85,.14);vertical-align:top}
+th{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+td:last-child{white-space:nowrap}
+
+.refs{font-size:14.5px;color:#cfc8b6;padding-left:22px}
+.refs li{margin-bottom:6px}
+details{border:1px solid var(--rule);border-radius:5px;margin:12px 0;background:rgba(9,15,28,.8)}
+summary{cursor:pointer;padding:12px 16px;font-family:var(--display);letter-spacing:.14em;font-size:13px;color:var(--gold-hi)}
+details pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5;color:#d8e3f5;border-top:1px solid var(--rule)}
+details pre.out{color:var(--gold-hi);background:rgba(227,173,85,.05)}
+footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spacing:.3em;font-size:11px;color:var(--faint)}
+
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){body{font-size:16.5px}.plate>svg{min-width:460px}.abstract{padding:18px 16px}.thm{padding:14px}}
+@media (prefers-reduced-motion:reduce){#field{display:none}}
+</style>
+<main>
+<header class="hero"><div>
+  <div class="eyebrow">Opened matter · the audit</div>
+  <h1>Cross-links to *The Offset Belongs to the Boundary* (v31) and *Light Keeps the Ledger* 7.2</h1>
+  <div class="ornament"><span></span></div>
+  <p class="lede">A review comment proposing to add self-citations to The Weight Between and the Exit Line v4 was forwarded from another agent. Every item was checked here against the two papers&#x27; ow</p>
+  <div class="byline">JEROMIE BEASLEY · AUDIT RECORD</div>
+</div>
+<div class="abstract">
+  <h2><span class="n">§</span>How to read this</h2>
+  <p class="evidence">Typeset in the house style of the papers: the stylesheet, the four font
+  families and the MathJax configuration are copied from the v4 page of
+  <em>The Weight Between and the Exit Line</em> at build time, and the build asserts the
+  stylesheet is byte-identical to the paper's. Mathematics is TeX between <code>$…$</code>.</p>
+</div>
+</header>
+<div class="col">
+
+<p>A review comment proposing to add self-citations to <em>The Weight Between and the Exit Line</em> v4 was
+forwarded from another agent. Every item was checked here against the two papers' own text and against the
+exit paper's own machinery. <strong>Five claims hold, two do not, and the two that do not would have put false
+statements into the paper.</strong> This file records the checked version.</p>
+<h2><span class="n">1</span>What holds, with the check</h2>
+<p><strong>1. The model is v31's Rice–Mele chain with an imaginary staggered potential.</strong> v31 §7 is the
+half-filled Rice–Mele chain (<code>offset_boundary_v31.txt</code> line 19). The exit paper's
+<code>h(k) = [[iu, v+we^{-ik}],[v+we^{-ik}, −iu]]</code> is that chain with <code>t₁ = v</code>, <code>t₂ = w</code>, staggered potential
+<code>v → iu</code>. Add the citation in §4 and §5.</p>
+<p><strong>2. The exit paper cites nothing of his own</strong>: eight <code>\bibitem</code>s, all outside work, and &quot;Beasley&quot; occurs
+once, in <code>\author</code>.</p>
+<p><strong>3. The exit polynomial is v31's Proposition 10, Eq. (37), at <code>v² = −u²</code>.</strong> Exact:
+<code>(E_min E_max)² − v⁴ = (t₁²−t₂²)² + 2v²(t₁²+t₂²)</code> becomes <code>(E₀E_π)² − u⁴ = (w²−v²)² − 2u²(w²+v²)</code>.
+And Prop 10's <em>content</em> is <code>E_min E_max &gt; v²</code>, i.e. <code>γ := |v|/√(E_min E_max) &lt; 1</code>; under <code>v → iu</code> that is
+<code>u² &lt; E₀E_π</code>, so <strong>the exit line is exactly where v31's strict endpoint bound reaches equality</strong>. One
+sentence and one citation.</p>
+<p><strong>4. The spacing is v31's Eq. (92)/(94), in the same modulus, and this is not a numerical coincidence.</strong>
+v31 §7.4 sets <code>k = E_min/E_max</code> and <code>h = (1−k)/(1+k)</code>, with <code>K(1−h²) = (1+k)K(k²)</code> and
+<code>K(h²) = ((1+k)/2)K(1−k²)</code> (Eq. 93), so <code>Δ* = 2π K(1−h²)/K(h²)</code>. The exit paper's modulus is
+<code>k_exit = (E₀−E_π)/(E₀+E_π) = (1−k)/(1+k) = h</code> — <em>the exit paper's <code>k</code> is v31's <code>h</code></em>. Hence
+<code>Δ_exit = 2πK(1−k_exit²)/K(k_exit²) = Δ*</code> identically. Checked to <code>8e-18…9e-17</code> relative at four
+parameter points. Cite Eq. (92)–(94) and state the modulus dictionary in one line.</p>
+<p><strong>5. The whole-cell block offset is exactly zero, and the argument needs no Hermiticity.</strong> For any <code>2×2</code>
+<code>M</code>, <code>σ_y Mᵀ σ_y = (Tr M)I − M</code> (checked by hand); with <code>U = J ⊗ σ_y</code> the whole-cell block satisfies
+<code>U Cᵀ U† = I − C</code> to <code>1e-14</code>, so <code>det(I−C) = det C</code> and <code>τ = 0</code>. <strong>But v31's Theorem 5 is stated for a
+Hermitian covariance</strong> — the exit paper's block is not Hermitian, so do not cite Thm 5 for it; give the
+determinant argument, which is the same mechanism without the hypothesis.</p>
+<p><strong>6. Light 7.2, Theorem 5.1 is the exit paper's Theorem 3.1 for orthogonal projectors</strong>, and it already
+carries <code>[L: block identity (5.2)]</code>: <code>C_A − C_A² = BB†</code>, <code>N_ε(A) = #{s_j(B)² ≥ ε(1−ε)}</code>,
+<code>N_ε(A) ≤ ‖B‖²_F/(ε(1−ε))</code> — with the sentence &quot;A generic finite-temperature correlation matrix, or an
+oblique Riesz projector, needs a modified statement&quot;, which is exactly the scope the exit paper's §3 takes.
+Light §8.5 is <code>H(γ) = σ_x + iγσ_z</code> with Petermann factor <code>(1−γ²)^{-1}</code> — the exit paper's dimer limit at
+<code>v = 0</code>, <code>γ = u/w</code>, exit at <code>γ² = ½</code>. Both citations are accurate.</p>
+<h2><span class="n">2</span>What does not hold</h2>
+<p><strong>7. The quarter-turn continuation is <em>not</em> the large-block limit of the total offset.</strong> Measured on the
+exit paper's own blocks (endpoint filter <code>1e-9</code>, as its scripts use):</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>point</th>
+  <th><code>2 arctan(u/√(E₀E_π))</code></th>
+  <th>odd-block total <code>Im τ</code> (17→29 sites)</th>
+  <th><code>θ</code> from Statement 5.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>v=0.3, u=0.3</code></td>
+  <td><code>0.647237</code></td>
+  <td><code>0.661366 → 0.661482</code></td>
+  <td><strong><code>0.661482</code></strong> (<code>9e-7</code>)</td>
+</tr>
+<tr>
+  <td><code>v=0.4, u=0.45</code></td>
+  <td><code>1.110563</code></td>
+  <td><code>−1.131315 → −1.143240</code></td>
+  <td><strong><code>1.143387</code></strong> (<code>1.5e-4</code>)</td>
+</tr>
+<tr>
+  <td><code>v=0.3, u=0.62</code> (past the exit)</td>
+  <td><code>1.588118</code></td>
+  <td><code>−1.587200 → −1.586625</code></td>
+  <td><strong><code>1.586616</code></strong> (<code>9e-6</code>)</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the total offset of an odd block converges to <strong><code>θ</code>, the shared ladder phase</strong>, purely imaginary with
+real part at the floor — and it differs from the continuation by 2–3% away from <code>v = 0</code> and the exit line.
+Whole-cell blocks give <code>τ = 0</code>, not the continuation either. This is a <em>stronger</em> statement in the paper's
+favour (the whole phase sits in the total offset), and it is consistent with §5.5 item 2 and with the
+<code>s11</code> KILLED verdict — whereas the forwarded claim contradicts them.</p>
+<p><strong>8. v31's Eq. (95) does not reproduce <code>iθ</code>.</strong> The formula is
+<code>α* = ¼ + F(φ|m)/(4K(m))</code>, <code>sin φ = u_dimer/k_e</code>, <code>m = k_e²</code>, graded <strong>R/V</strong> in v31 itself (&quot;its
+identification with the measured Rice–Mele phase remains R/V&quot;). With the exit paper's parameters the
+dimerization is <code>u_dimer = (v−w)/(v+w)</code> and <code>|u_dimer| &gt; k_e</code> at the tested points, outside v31's own
+amplitude hypothesis <code>|u| ≤ k_e</code>; and evaluating it both with the correct symbol mapping and with the
+staggering substituted for the dimerization gives <code>0.307i</code> against <code>iθ/π = 0.211i</code> at <code>(0.3,0.3)</code>
+(factor <code>1.46</code>), not an identity. <strong>The spacing half of the correspondence is solid; the phase half is not.</strong>
+Until someone produces a script where it holds, do not claim that Statement 5.3 <em>is</em> Eq. (95).</p>
+<p><strong>9. Two numbers in the forwarded message: one reproduces, one does not.</strong> <code>‖I−2P(k)‖</code> at the symbol
+level is <code>(|q|+u)/√(|q|²−u²)</code>, so at <code>|q| = w−v = 0.7</code>, <code>u = 0.01</code> it is <code>1.0144</code> ✓ — the forwarded
+<code>1.014</code> is exactly this, and the point it makes is right: every eigenvalue has <code>|1−2ν| = 1</code> while the
+operator norm exceeds 1 for every <code>u &gt; 0</code>. But at the exit line the same formula gives <code>3.97</code>, not the
+forwarded <code>3.68</code>.</p>
+<h2><span class="n">3</span>What could not be checked here</h2>
+<p>The forwarded message's <code>30 digits at 40 points</code>, <code>1e-62 sine law</code> and <code>all 200 points</code> rest on scripts in
+<code>/home/claude/work/openmath_bob2/</code>, which is not on this machine. What is above was reconstructed from the
+two papers' own text and the exit paper's own scripts; where I could not reconstruct it, I say so rather
+than repeat it.</p>
+<h2><span class="n">4</span>The version worth adding</h2>
+<div class="thm"><strong>Cross-references to the author's earlier work.</strong> The opened chain of §4 is the Rice–Mele chain of
+<em>The Offset Belongs to the Boundary</em> (v31) with <code>t₁ = v</code>, <code>t₂ = w</code> and staggered potential <code>iu</code>; cite it
+in §4–5. The spacing of Statement 5.3 is that paper's Eq. (92)/(94): its §7.4 sets
+<code>k = E_min/E_max</code>, <code>h = (1−k)/(1+k)</code> with the Landen identities Eq. (93), and the modulus used here,
+<code>(E₀−E_π)/(E₀+E_π)</code>, <strong>is</strong> that <code>h</code>, so the two expressions are identical, not merely equal numerically.
+The exit polynomial is that paper's Proposition 10, Eq. (37), continued to <code>v = iu</code>, and the exit line is
+where its strict bound <code>E_min E_max &gt; v²</code> reaches equality. The whole-cell blocks have <code>τ = 0</code> exactly:
+<code>σ_y Mᵀ σ_y = (Tr M)I − M</code> gives <code>U Cᵀ U† = I − C</code>, hence <code>det(I−C) = det C</code>. Finally, the coupling
+census of Theorem 3.1 is Theorem 5.1 of <em>Light Keeps the Ledger</em> 7.2 in the orthogonal case, already
+carried as <code>[L: block identity]</code> there, and §8.5 of that paper is the dimer limit <code>γ = u/w</code> with
+Petermann factor <code>(1−γ²)^{-1}</code>. The analytic derivation of the ladder remains open in both papers, and
+is one problem.</div>
+
+</div>
+<footer>THE LEDGER · AUDIT · cross_links_to_v31_and_light.md</footer>
+</main></html>

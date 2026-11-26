@@ -19,6 +19,7 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`atlas_cards/`](atlas_cards/) | three draft cards in the Atlas's own field structure for the hole — the bound, its saturation, and where it breaks |
 | [`wall_exact.md`](wall_exact.md) | the sign wall off the orthogonal locus: neutral inertia `(2k(n−k), 2k(n−k), 0)`, the nilpotent push `D²=0`, the ledger passing through (`Z = log(2+y/10)`), and the `3+y/10` gap |
 | [`nonnormal_speed_limit.md`](nonnormal_speed_limit.md) | the speed limit off the orthogonal locus: the printed bound fails there (A1), what replaces it, and the exact step that breaks |
+| [`exit_v4_pass.html`](exit_v4_pass.html) | the same record, typeset in the papers' own house style — stylesheet, fonts and MathJax lifted from the v4 page at build time, with the build asserting the stylesheet is byte-identical to it |
 | [`exit_v4_pass.md`](exit_v4_pass.md) | the exit paper v4 run against its own archive: the Lean compiled, the ten scripts rerun, A8 confirmed with a formal witness, **A9 withdrawn as an audit error**, and three of its quoted accuracies shown to be reference values |
 | [`prior_sources.md`](prior_sources.md) | provenance of the 57 audited Atlas cards: the card's statement beside the earlier statement **quoted from the source**, its class (i)–(v), and an evidence tier per row — 56 quoted, one (B59) with no source, and 14 card defects listed |
 | [`atlas_provenance.md`](atlas_provenance.md) | the 48 cards that name no paper: their reference fields, the A–F audit status and its counts, and the five unnamed sources — four of which `prior_sources.md` now identifies |
@@ -67,6 +68,24 @@ audit HTML and the review-sentence patch, so no outside reviewer is credited wit
 **The specs.** `specs/` keeps the four round specifications as they were issued, so each report can
 be read against what it was asked to do. Paths of the form `.scratch/…` in the historical reports
 are the session's working cache, not part of the repository.
+
+## House style
+
+The audit's documents are also published as HTML in the papers' own look:
+`exit_v4_pass.html`, `prior_sources.html`, `coverage_wb_exit.html`,
+[`paper/cross_links_to_v31_and_light.html`](paper/cross_links_to_v31_and_light.html),
+[`paper/zenodo_and_drive_check.html`](paper/zenodo_and_drive_check.html).
+They are generated, not hand-styled:
+
+```sh
+python3 results/paper/house_render.py results/exit_v4_pass.md results/prior_sources.md results/coverage_wb_exit.md \
+    results/paper/cross_links_to_v31_and_light.md results/paper/zenodo_and_drive_check.md
+```
+
+[`house_render.py`](paper/house_render.py) reads the `<style>` block, the four font families and the
+MathJax configuration out of `weight_between_exit_line_v4 (1).html` and pastes them in verbatim; the
+build fails if the stylesheet in any output differs by one byte from the paper's. Restyle the paper,
+re-run it, and every audit page follows.
 
 ## Reproduce
 

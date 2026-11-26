@@ -1,0 +1,471 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The exit paper v4, tested: what its own archive says when it is run</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']],tags:'none'},svg:{fontCache:'global'},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg-full.js" async></script>
+<style>
+/* Layout: one reading column on a night field; instruments (disk, plane, phase) break wider; evidence folds at the end. */
+:root{
+  --night:#060a13; --panel:#0b1322; --panel-2:#0f1a2e;
+  --gold:#e3ad55; --gold-hi:#f7d891; --gold-dim:rgba(227,173,85,.28);
+  --blue:#6fa6ff; --blue-hi:#a9cbff; --blue-dim:rgba(111,166,255,.25);
+  --text:#ebe5d6; --muted:#a8a493; --faint:#6f6c62; --rule:rgba(227,173,85,.22);
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --head:"Cormorant Garamond","Garamond",Georgia,serif;
+  --body:"Spectral",Georgia,"Times New Roman",serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--night)}
+body{background:var(--night);color:var(--text);font-family:var(--body);font-weight:300;font-size:17.5px;line-height:1.68;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+#field{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.9}
+main{position:relative;z-index:1;max-width:1120px;margin:0 auto}
+.col{max-width:700px;margin:0 auto}
+a{color:var(--blue-hi)}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center;padding-block:56px 28px}
+.eyebrow{font-family:var(--display);letter-spacing:.32em;font-size:12.5px;color:var(--gold);text-transform:uppercase}
+h1{font-family:var(--display);font-weight:500;color:#f3ecdc;font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:.04em;margin:14px 0 6px;text-wrap:balance}
+h1 .sub{display:block;font-size:.46em;letter-spacing:.3em;color:var(--gold);margin-top:14px;font-weight:400}
+.ornament{display:flex;align-items:center;gap:10px;margin:22px 0;color:var(--gold)}
+.ornament::before,.ornament::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.ornament span{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold)}
+.lede{font-family:var(--head);font-size:23px;line-height:1.4;color:#efe7d3;font-style:italic}
+.byline{font-family:var(--display);letter-spacing:.22em;font-size:13px;color:var(--muted);margin-top:18px}
+.thesis{margin-top:22px;padding-block:14px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-align:center;color:var(--gold-hi);font-size:19px;overflow-x:auto}
+.thesis small{display:block;font-family:var(--display);letter-spacing:.24em;font-size:11px;color:var(--muted);margin-top:6px}
+
+.instrument{background:radial-gradient(120% 90% at 50% 40%,rgba(20,34,62,.85),rgba(6,10,19,.4));border:1px solid var(--rule);border-radius:6px;padding:16px;min-width:0}
+.instrument canvas{display:block;width:100%;height:auto;aspect-ratio:1/1;max-width:100%}
+.ctrls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 12px;align-items:center;margin-top:10px;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.ctrls input[type=range]{width:100%;accent-color:var(--gold)}
+.ctrls output{color:var(--gold-hi);font-variant-numeric:tabular-nums;min-width:4.5ch;text-align:right}
+.readout{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
+.readout div{border-top:1px solid var(--rule);padding-top:6px;min-width:0}
+.readout b{display:block;font-family:var(--display);font-weight:400;letter-spacing:.16em;font-size:10.5px;color:var(--muted)}
+.readout span{font-family:var(--mono);font-size:15px;color:var(--text);font-variant-numeric:tabular-nums}
+.verdict{margin-top:10px;font-family:var(--display);letter-spacing:.2em;font-size:12px;text-align:center}
+.verdict.in{color:var(--blue-hi)} .verdict.on{color:#fff} .verdict.out{color:var(--gold-hi)}
+.model-tag{font-family:var(--display);letter-spacing:.2em;font-size:11px;color:var(--gold);text-align:center;margin-bottom:8px}
+.legend-line{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+
+/* text */
+.disclaimer{font-size:14.5px;color:var(--muted);font-style:italic;border-left:1px solid var(--gold-dim);padding-left:14px;margin:34px 0 22px}
+.abstract{background:linear-gradient(180deg,rgba(15,26,46,.75),rgba(11,19,34,.55));border:1px solid var(--rule);border-radius:6px;padding:22px 26px}
+.abstract h2{margin-top:0}
+h2{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:22px;color:var(--gold-hi);margin:64px 0 14px;text-wrap:balance}
+h2 .n{color:var(--gold);margin-right:14px;font-size:.8em}
+h3{font-family:var(--head);font-weight:600;font-size:24px;color:#f2ead7;margin:38px 0 8px;text-wrap:balance}
+p{margin:0 0 14px}
+p,li,.thm{overflow-wrap:anywhere}
+mjx-container[display="true"]{display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding-block:2px}
+mjx-container svg{max-width:none}
+mjx-assistive-mml{max-width:100%!important}
+main{overflow-x:clip}
+.math-d{overflow-x:auto;overflow-y:hidden;margin:6px 0 16px;padding-block:4px}
+.thm{margin:22px 0;padding:16px 20px;background:rgba(11,19,34,.72);border:1px solid var(--blue-dim);border-radius:5px}
+.thm.gold{border-color:var(--gold-dim)}
+.thm .tag{font-family:var(--display);letter-spacing:.14em;font-size:13.5px;color:var(--blue-hi);margin-bottom:6px;display:block}
+.thm.gold .tag{color:var(--gold-hi)}
+.thm ol,.thm ul{margin:6px 0 4px;padding-left:22px}
+.thm li{margin-bottom:6px}
+.proof{margin:-8px 0 22px;padding:2px 20px 4px;color:#d9d3c3;font-size:16px}
+.proof::before{content:"Proof.";font-style:italic;color:var(--muted);margin-right:6px}
+.proof .qed{float:right;color:var(--gold)}
+.g{font-family:var(--mono);font-size:11.5px;letter-spacing:.04em;padding:1px 6px;border-radius:3px;border:1px solid var(--gold-dim);color:var(--gold-hi);white-space:nowrap;margin-left:4px}
+.g.v{border-color:var(--blue-dim);color:var(--blue-hi)}
+.g.c{border-color:rgba(255,255,255,.25);color:#ddd}
+.grades{font-size:15px;color:var(--muted)}
+.evidence{font-size:15.5px;color:#d6d0bf}
+.evidence ul{padding-left:20px;margin:6px 0 14px}
+.num{font-family:var(--mono);color:var(--gold-hi);font-variant-numeric:tabular-nums}
+
+/* figures */
+figure{margin:34px auto;max-width:1000px}
+figure .plate{background:rgba(9,15,28,.85);border:1px solid var(--rule);border-radius:6px;padding:14px;overflow-x:auto}
+.plate>svg{display:block;width:100%;height:auto;min-width:520px}
+figcaption{max-width:700px;margin:10px auto 0;font-size:14.5px;color:var(--muted);line-height:1.55}
+figcaption b{font-family:var(--display);font-weight:500;letter-spacing:.14em;color:var(--gold);font-size:12px;margin-right:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+
+/* checks band */
+.checks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:26px 0}
+.checks div{border-top:1px solid var(--gold);padding-top:10px;min-width:0}
+.checks b{font-family:var(--mono);font-weight:500;font-size:24px;color:var(--gold-hi);display:block;font-variant-numeric:tabular-nums}
+.checks span{font-size:13.5px;color:var(--muted);line-height:1.4;display:block}
+
+table{border-collapse:collapse;width:100%;font-size:15px}
+.tablewrap{overflow-x:auto;margin:16px 0}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(227,173,85,.14);vertical-align:top}
+th{font-family:var(--display);font-weight:500;letter-spacing:.14em;font-size:12px;color:var(--gold)}
+td:last-child{white-space:nowrap}
+
+.refs{font-size:14.5px;color:#cfc8b6;padding-left:22px}
+.refs li{margin-bottom:6px}
+details{border:1px solid var(--rule);border-radius:5px;margin:12px 0;background:rgba(9,15,28,.8)}
+summary{cursor:pointer;padding:12px 16px;font-family:var(--display);letter-spacing:.14em;font-size:13px;color:var(--gold-hi)}
+details pre{margin:0;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5;color:#d8e3f5;border-top:1px solid var(--rule)}
+details pre.out{color:var(--gold-hi);background:rgba(227,173,85,.05)}
+footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spacing:.3em;font-size:11px;color:var(--faint)}
+
+@media (max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding-top:32px}.two{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}.readout{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){body{font-size:16.5px}.plate>svg{min-width:460px}.abstract{padding:18px 16px}.thm{padding:14px}}
+@media (prefers-reduced-motion:reduce){#field{display:none}}
+</style>
+<main>
+<header class="hero"><div>
+  <div class="eyebrow">Opened matter · the audit</div>
+  <h1>The exit paper v4, tested: what its own archive says when it is run</h1>
+  <div class="ornament"><span></span></div>
+  <p class="lede">What this pass had that the earlier audit did not. The Weight Between and the Exit Line v4 arrived complete: the LaTeX (paper/weight_between_exit_line_v4.tex, 414 lines), ten Pytho</p>
+  <div class="byline">JEROMIE BEASLEY · AUDIT RECORD</div>
+</div>
+<div class="abstract">
+  <h2><span class="n">§</span>How to read this</h2>
+  <p class="evidence">Typeset in the house style of the papers: the stylesheet, the four font
+  families and the MathJax configuration are copied from the v4 page of
+  <em>The Weight Between and the Exit Line</em> at build time, and the build asserts the
+  stylesheet is byte-identical to the paper's. Mathematics is TeX between <code>$…$</code>.</p>
+</div>
+</header>
+<div class="col">
+
+<p><strong>What this pass had that the earlier audit did not.</strong> <em>The Weight Between and the Exit Line</em> v4 arrived
+complete: the LaTeX (<code>paper/weight_between_exit_line_v4.tex</code>, 414 lines), ten Python scripts, their outputs,
+two Lean projects, and the five false controls — plus a v3→v4 review ledger. Until now the paper was a PDF
+and a rendered page, so every claim about it was a claim about prose. Everything below is a claim about
+something that was run.</p>
+<p>Sources are under <code>.scratch/fit/exit_v4/</code> (extracted from the attachment, untouched); the runner's copy is
+<code>.scratch/exitrun/</code>, and the pristine outputs it is compared against are <code>.scratch/pristine/</code>. The <code>.scratch/</code>
+tree is the cache the audit's own index describes; nothing here is a tracked artefact except this note, the
+reproducer it names, and the two corrections it records.</p>
+<div class="ornament"><span></span></div>
+<h2><span class="n">1</span>The one defect that survives, now with a formal witness</h2>
+<p><strong>Thm 3.1(1): &quot;… with <code>C² = C</code>, <code>X_A = A_C − A_C²</code>, and this needs no Hermiticity.&quot;</strong> False as printed.
+On the corpus's own oblique idempotent <code>C = [[2,1],[−2,−1]]</code>: <code>A_C = 2</code>, <code>F_A = −2</code>, <code>T_A = 0</code>,
+<code>B_C = 1</code>, <code>X_A = B_C B_C^* = 1</code>, so the printed split asserts <code>−2 = 1</code>; the block identity gives
+<code>F_A = T_A + B_C E_C</code> with <code>E_C</code> the <code>(1,0)</code> block, and <code>B_C E_C = −2</code> is right.</p>
+<p><strong>New evidence, from the paper's own Lean.</strong> The package proves both halves of the sentence and the
+sentence straddles them:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>file</th>
+  <th>theorem</th>
+  <th>hypothesis on <code>C</code></th>
+  <th>conclusion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>MatterGas/Boundary.lean:47</code></td>
+  <td><code>block_defect_identity</code></td>
+  <td><code>hC : C.IsHermitian</code></td>
+  <td><code>A − A² = T_A + X_A</code></td>
+</tr>
+<tr>
+  <td><code>VOTKP/MatterDisk.lean:63</code></td>
+  <td><code>idempotent_cross</code></td>
+  <td>none</td>
+  <td><code>B E = A − A*A</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the <code><span class="g">L</span></code> badge on item (1) points at a theorem that <em>assumes</em> the Hermiticity the sentence says is not
+needed, while the paper's Thm 4.1 states the correct non-Hermitian form (<code>Y_A = BE = A − A²</code>) and cites it.
+The repair is to make item (1) say what <code>idempotent_cross</code> says — no new formalisation required.
+Registered as <strong>A8</strong> in <a href="formal/FAILURES.md"><code>formal/FAILURES.md</code></a>; <a href="edits/07_thm31_no_hermiticity.md"><code>edits/07</code></a>
+carries the wording.</p>
+<h2><span class="n">2</span>The other defect was mine, and it is withdrawn</h2>
+<p><strong>A9 is wrong.</strong> It claimed the proof of Thm 5.4(b) carries a spurious <code>+u²</code> and that its arithmetic does
+not close. The paper defines <code>r = √(E₀E_π)</code> and says the quadratic's roots are <code>w²</code>, <code>v²</code> (the opened
+hoppings). A9 substituted <code>r := E₀E_π</code> and evaluated at <code>w′²</code>, <code>v′²</code>. In the paper's reading every step of
+the proof is an exact identity — the quadratic is <code>(x−w²)(x−v²)</code>, <code>w² − v′² = ½(u²+r²+D)</code>,
+<code>F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)</code>, and the converse closes on <code>u² = r²</code>. The two numbers A9 printed
+(<code>−0.031515</code>, <code>−0.178356</code>) are <code>−21/200 ± 3√6/100</code>: precisely what the misreading computes. A9's real
+witness is <code>−21/200 + 3√6/100</code>; the paper's quadratic vanishes at <code>{9/100, 1} = {v², w²}</code>.</p>
+<p>Reproduce: <code>python3 results/scripts/exit_v4_thm54_check.py</code> (prints the paper's four identities and A9's
+two numbers side by side). FAILURES A9 now reads as a withdrawal, <a href="edits/08_thm54_quadratic.md"><code>edits/08</code></a>
+is withdrawn, and the reason is recorded in the file rather than deleted.</p>
+<h2><span class="n">3</span>The Lean package, compiled</h2>
+<p>Lean 4.35.0, Mathlib prebuilt at <code>/opt/mathlib</code>, one file at a time with <code>LEAN_PATH</code> (no <code>lake build</code> here).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>file</th>
+  <th>result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>MatterGas/Boundary.lean</code></td>
+  <td>0 errors</td>
+</tr>
+<tr>
+  <td><code>MatterGas/Saha.lean</code></td>
+  <td>0 errors</td>
+</tr>
+<tr>
+  <td><code>MatterGas/Scalar.lean</code></td>
+  <td>0 errors</td>
+</tr>
+<tr>
+  <td><code>MatterGas/Witness.lean</code></td>
+  <td>0 errors</td>
+</tr>
+<tr>
+  <td><code>MatterGas.lean</code> (umbrella)</td>
+  <td>fails <strong>only</strong> for want of the four <code>.olean</code>s — <code>lean file.lean</code> does not emit them</td>
+</tr>
+<tr>
+  <td><code>VOTKP/MatterDisk.lean</code></td>
+  <td>0 errors</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The five false controls do fail for the intended reason — once the oleans exist.</strong> Without them every
+control dies at <code>import MatterGas</code> with &quot;object file … does not exist&quot;, which demonstrates nothing; that is
+the state the archive ships in, and it is what the earlier review flagged as unaudited. Building the oleans
+by hand (<code>lean -o MatterGas/X.olean MatterGas/X.lean</code>, four times, then the umbrella) makes all five fail
+with <code>unsolved goals</code> at their own asserted-false line:</p>
+<pre><code>LowMomentsDetermineThird.lean:5:59  QuarterTooSmall.lean:4:39  ReverseChargeOrder.lean:4:69
+ScaleSensitivity.lean:4:63          ThermalAsBoundary.lean:4:35     — all &quot;unsolved goals&quot;
+</code></pre>
+<p>That is a positive result for the package and a one-line fix for it: ship, or document, the olean build.</p>
+<p><strong>Elaboration is not a cost here</strong> (measured, warm cache, one file at a time): <code>MatterGas/Boundary.lean</code>
+1.77 s at 3.2 GB RSS (it imports five targeted Mathlib modules, not all of Mathlib);
+<code>VOTKP/MatterDisk.lean</code> 3.62 s at 6.8 GB against a bare <code>import Mathlib</code> floor of 3.23 s at 6.8 GB — so
+the paper's real content adds about 0.4 s over the import. Nothing needs profiling; the only build
+obstacle is that this environment has no <code>lake build</code> (Mathlib is root-owned), which is why the oleans had
+to be written by hand.</p>
+<h2><span class="n">4</span>The scripts, rerun</h2>
+<p><code>python3</code> 3.12.14, numpy 2.5.3, sympy 1.14.0, mpmath 1.3.0, scipy 1.18.1 (the README names 3.13.18; the
+libraries match).</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>script</th>
+  <th>verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>s16_weight_between_checks_v2.py</code></td>
+  <td>every quoted line reproduces; two last-digit differences (defect-split residual <code>3.99e-16</code> vs <code>1.87e-16</code>; projector recovery <code>5.27e-16</code> vs <code>6.80e-16</code>) — BLAS-rounding, inside the README's tolerance statement</td>
+</tr>
+<tr>
+  <td><code>s17_exit_converse_sympy.py</code></td>
+  <td>output identical</td>
+</tr>
+<tr>
+  <td><code>s05b_predict_exit.py</code></td>
+  <td>exits <code>0.7474015 / 0.5291503 / 0.2357262</code>, differences <code>+3.83e-8, −5.06e-10, −1.39e-8</code> — inside &quot;about 5×10⁻⁸ or less&quot;</td>
+</tr>
+<tr>
+  <td><code>s06_second_model_exit_law.py</code></td>
+  <td>KILLED at three of four settings, <code>⟨K⟩ = 1.0224 / 1.0188 / 1.0150</code>; the paper's &quot;≈1.02&quot; matches</td>
+</tr>
+<tr>
+  <td><code>s11_exit_quarter_turn_v2.py</code></td>
+  <td>KILLED at its own bar; gaps <code>3.9e-6 … 3.35e-2</code>, matching the paper's &quot;4×10⁻⁶ to 3.4×10⁻²&quot;</td>
+</tr>
+<tr>
+  <td><code>s15_exit_ladder_v2.py</code></td>
+  <td>verdict 200/200 and residual <code>8.37e-12</code> reproduce <strong>exactly</strong>; <strong>spacing <code>2.22e-8</code> and phase <code>6.59e-7</code> exceed the quoted <code>2e-8</code> and <code>4e-7</code></strong></td>
+</tr>
+<tr>
+  <td><code>s18_census_rotation_vs_abel.py</code></td>
+  <td><code>7.57e-7</code> against the quoted <code>7.2e-7</code> — exceeded by 5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three accuracy figures in the paper are reference-run values, not bounds.</strong> The abstract says &quot;the
+spacing agrees to <code>2×10⁻⁸</code>, the phase to <code>4×10⁻⁷</code>&quot;, and §5.5 says the rotation &quot;equals <code>θ/π</code> to
+<code>7.2×10⁻⁷</code>&quot;. On this machine the corresponding maxima are <code>2.22×10⁻⁸</code>, <code>6.59×10⁻⁷</code>, <code>7.57×10⁻⁷</code> — each
+above the printed figure, the phase by 57%. The conclusion is unaffected (200/200 verdicts, and the
+agreement is still four to six digits), and the README already says quoted values are &quot;the reference run
+quoted in the paper&quot;. The <em>abstract</em> is where the over-precision sits, and one word fixes it: &quot;to&quot; →
+&quot;to about&quot;, or quote the three numbers as a reference run. This is the second environment on which the
+ladder's spacing exceeds its stated bound; the first was recorded in the earlier pass at <code>2.42×10⁻⁸</code>.</p>
+<p><strong>And the rendered page makes a fifth claim about itself that its own JavaScript breaks.</strong> The Conventions
+say the browser's Carlson-<code>R_F</code> integrals match the scripts &quot;to <code>10⁻¹⁵</code>&quot;. The page computes
+<code>kp = sqrt(1-k*k); Kp = Kk(kp)</code> with <code>Kk(k) = RF(0, 1-k*k, 1)</code>, so the parameter <code>kp²</code> is the square of a
+rounded root: at the seed-15 point <code>k = 0.03127755104545996</code> the page gives <code>4.852091395600401</code> where the
+scripts give <code>4.852091395600344</code> (80-digit truth <code>4.85209139560034339…</code>) — a disagreement of <code>5.7 × 10⁻¹⁴</code>,
+58 times the claim. The repair is an identity rather than an approximation: <code>K(k′) = R_F(0, k², 1)</code>, since
+<code>K(m) = R_F(0, 1−m, 1)</code> with <code>m = 1−k²</code>, so <code>kp</code> need never be formed. Two caveats when it is applied:
+the claim should also be softened, because both routes degrade as <code>k → 0</code> (<code>k = 10⁻³</code>: page <code>4e-11</code>, scripts
+<code>−1.4e-11</code>) and the slider reaches <code>v = 0.001</code>; and this touches nothing mathematical — not the ladder, not a
+quoted number, only the page's arithmetic about itself. (Found by the swarm's member m2; verified here.)</p>
+<p>One robustness note from the same audit, recorded because it is <em>not</em> a contradiction and could be mistaken
+for one: <code>s11</code>'s per-point gate at <code>(u,v) = (0.7, 0.0656)</code> flips PASS→FAIL between runs, because the gate's
+non-increase slack is <code>1e-9</code> and the displayed gap moves from <code>9.93e-6</code> to <code>9.94e-6</code>. The paper quotes no
+per-point PASS, so nothing printed is wrong; the gate is just too tight to be portable.</p>
+<p><strong>A fourth needs no rerun at all, because the paper contradicts itself.</strong> Line 41 says the residual is
+&quot;below <code>8 × 10⁻¹²</code>&quot;; line 287 says it is &quot;at most <code>8.4 × 10⁻¹²</code>&quot;; the shipped output prints <code>8.37e-12</code>. One
+number, three sentences, two pages apart — that is readable without running anything, and it is the sharpest
+form of the defect (swarm member m11's phrasing, which replaces my earlier rerun-based version).</p>
+<p><strong>A fifth, in the same family.</strong> The abstract says &quot;the eigenvector
+residual is below <code>8×10⁻¹²</code>&quot;. Its own <code>s15_exit_ladder_v2</code> prints <code>8.37e-12</code>, and this rerun reproduces
+<code>8.37e-12</code> to three digits — so the residual is <em>not</em> below <code>8×10⁻¹²</code>, on the reference run or on this
+one. That is a printed bound violated by the printed evidence beside it, not an environment effect. The
+earlier pass recorded the same thing (<code>coverage_wb_exit.md</code>, <code>edits/04</code>); it stands, and it is the one
+number here that a reader can refute without running anything.</p>
+<h2><span class="n">5</span>Two database checks on the corpus the paper sits in</h2>
+<p><strong>KnotInfo (release 2026.11.2, Livingston–Moore).</strong> The twist-knot Alexander polynomials used by Atlas
+B50/B51/B52 are confirmed independently of the earlier derivation: <code>3_1: 1−t+t²</code>, <code>4_1: 1−3t+t²</code>,
+<code>5_2: 2−3t+2t²</code>, <code>6_1: 2−5t+2t²</code>, <code>7_2: 3−5t+3t²</code>, <code>8_1: 3−7t+3t²</code>. Their roots give the reducible
+locus <code>M = t + 1/t = 2 − 1/n</code> on the unit circle exactly for <code>n ≥ 1</code> (<code>M = 1, 1.5, 5/3</code> for 3₁, 5₂, 7₂)
+and off it for <code>n ≤ −1</code> (<code>M = 3, 2.5, 7/3</code> for 4₁, 6₁, 8₁) — Klassen's odd/even split, as B50's row says.
+And KnotInfo's own <code>signature_function</code> jumps at <code>θ/π = 0.3333333333</code>, <code>0.2300534562</code>, <code>0.1864294987</code> for
+3₁, 5₂, 7₂, which are <code>arccos(M/2)/π</code> for those same three <code>M</code>: the jump locus of B7 is the unit-circle
+Alexander root, confirmed from the database rather than from the derivation.</p>
+<p><strong>LMFDB (via its MCP endpoint).</strong> The two primitive quadratic characters the B11 row needs are <code>3.b</code> and
+<code>4.b</code> (modulus 3 and 4, conductor 3 and 4, order 2, real) — retrieved. The value query then died:
+<code>lfunc_lfunctions</code> has no stored special value, and the endpoint dropped the connection mid-query and
+would not reconnect (two timeouts). So the L-value half was checked locally instead, to 16 digits:
+<code>2D(e^{iπ/3}) = (3√3/2)L(2,χ₋₃)</code> (agreement <code>1.1e-16</code>) and <code>4G = 4D(i) = 4L(2,χ₋₄)</code> (exact), with
+Humbert's <code>|d|^{3/2}ζ_F(2)/4π² = G/3</code> for <code>Q(i)</code> and <code>12 × G/3 = 4G</code>. B11's &quot;two L-values of two
+different imaginary quadratic fields&quot; therefore stands as written; the LMFDB half is a partial
+confirmation (the characters, not the values).</p>
+<h2><span class="n">6</span>Thm 5.2: one positive result and one scope defect</h2>
+<p><strong>Positive: the author was right to quote a residual and not an operator norm.</strong> The finite-window
+commutator <code>‖[C_R,T_R]‖</code> on the paper's own chain is <em>not</em> small — 12.85, 25.7, 38.5 for windows of
+40, 80, 120 cells — because <code>T</code>'s entries grow linearly with the cell index and the window's <strong>far</strong> end
+is a truncation artefact. Restricted to interior cells <code>[5,25)</code> the commutator is <code>1.24 × 10⁻¹³</code>, and it
+does not change with the window size. So anyone who had quoted the operator norm would have reported a
+spectacular failure of a correct identity, and the review ledger's insistence that <code>8.4 × 10⁻¹²</code> is &quot;not
+an operator norm of <code>[C_R,T_R]</code>&quot; is not a hedge — it is the only honest number. (The compressed block is
+also not idempotent: <code>‖C_R² − C_R‖ = 0.55</code>, again a truncation effect, at the same end.)</p>
+<p><strong>Scope defect: <code>h² = E²I</code> alone does not give <code>[C_R,T_R] = 0</code>.</strong> Add a next-nearest-cell hop
+<code>t₂ = 0.3</code> to the same chain. <code>h(k)² = E(k)²I</code> still holds exactly — with <code>q(k) = v + we^{-ik} + t₂e^{-2ik}</code>
+one has <code>h² = (|q|² − u²)I</code> for <em>any</em> <code>q</code> — and the symbol identity <code>{∂_k(h/E), h} = 0</code> still holds, so
+<code>[P,T] = 0</code> survives. But <code>T = T_L ⊕ T_R</code> fails: the bond <code>(−2,b)–(0,a)</code> crosses the cut with weight
+<code>½(−2 + 0 + 1) = −½</code> instead of 0, so <code>(CT)_{RR} = C_RT_R + C_{RL}T_{LR}</code> keeps its second term and the
+<strong>interior</strong> commutator is <code>7.8 × 10¹</code> — not an artefact, and stable in the window.</p>
+<p><strong>An exact witness, found independently by the swarm (member m13) and verified here.</strong> Take
+<code>z = e^{ik}</code>, <code>e = 3 + z + z^{−1} ≥ 1</code>, <code>q = [[3i/4, 5z²/4],[5z^{−2}/4, −3i/4]]</code>, <code>h = e·q</code>, <code>E = e</code>,
+<code>P = (I−q)/2</code>. Then <code>q² = I</code> so <code>h² = E²I</code>; <code>P</code> is idempotent with range two; the <strong>global</strong> <code>[P,T] = 0</code>
+holds; and <code>[C_R,T_R]_{(1,b),(2,b)} = 25/32</code> <strong>exactly</strong> (partner <code>−25/32</code>), computed from
+<code>[C_R,T_R] = T_RL P_LR − P_RL T_LR</code> with rational entries. I reproduced it independently
+(<code>0.7812499999999959</code>), and the reason my first two attempts read zero is worth recording: they were
+computing <code>[C,T]</code>'s RR block, which is zero <em>because</em> the global identity holds — the zero confirmed the
+premise and not the conclusion.</p>
+<p>The paper knows the hypothesis: §5.5 item 4 says &quot;Theorem 5.2 uses only <code>h(k)² = E(k)²I</code> <strong>and
+nearest-cell hopping</strong>&quot;. But the theorem's own statement does not say it, and the abstract's &quot;commutes
+entrywise with the half-chain correlation block&quot; does not either. <strong>Repair, one clause:</strong> add to
+Thm 5.2 &quot;with nearest-cell hopping (<code>H_{ij} = 0</code> whenever the sites are more than one cell apart)&quot;, or
+&quot;assuming the cut falls on a bond of zero weight <code>½(x_i + x_j + 1)</code>&quot;. Reproduce:
+<a href="scripts/exit_v4_commutator_scope.py"><code>scripts/exit_v4_commutator_scope.py</code></a>.</p>
+<h2><span class="n">7</span>Four directions that ran out of budget, and what their artefacts show</h2>
+<p>Four of the swarm's nineteen directions were abandoned before a report was written — the members'
+budgets ended, so none of these has a verdict. Their scripts and notes survive under
+<code>.ultramath/smwwninom/</code>, and the results are worth keeping, labelled for what they are: evidence, not a
+submission.</p>
+<ul>
+<li><strong>Prop 3.4 and 3.5 (member m4).</strong> Both Hölder constants are sharp, including equality at <code>λ = ¼</code>. And the
+projector extension is <strong>not unique</strong>: replacing both off-diagonal blocks by <code>−√(A−A²)</code> gives another
+Hermitian idempotent with the same diagonal blocks and the same <code>X_A</code>. The member's reading is right and
+is the point — line 139 says every <code>A</code> &quot;has the projector extension <code>P_A = …</code>&quot;, i.e. exhibits one, and
+never claims uniqueness. So the obvious attack fails on the paper's own wording. (20,000 seeded complex
+tests; projector residual <code>2.2e-15</code>.)</li>
+<li><strong>Thm 5.2's second half (member m7).</strong> The passage from the entrywise identity to eigenvectors is correct,
+and the proof it gives is what the paper should have: absolute summability from bandedness and exponential
+decay, <code>‖C‖ ≤ K(1 + 2q/(1−q))</code> by Young's inequality, hence <code>Cr ∈ ℓ²</code> and <code>T(Cr) = λCr</code>, so <code>Cr</code> lies in
+the same eigenspace; simplicity then gives <code>Cr = νr</code>, <code>ν = 0</code> included. Degenerate spectra, <code>Cr = 0</code>,
+slowly decaying <code>r = 1/((c+1)log(c+2))</code> and non-normality do not break it, and the paper's
+simplicity-qualified wording is exactly what the argument needs.</li>
+<li><strong>Thm 4.1 and Prop 4.2 (member m2).</strong> The algebraic-multiplicity statement holds on a <em>defective</em> <code>A</code>
+(<code>Y_A</code> diagonal <code>0.25 + 0.18i</code>, <code>ν(1−ν)</code> matching, radial reconstruction error <code>0.0</code>), and the band average
+is an exact integral: at <code>(v,u) = (0.5,0.3)</code>, <code>(0.1,0.8)</code>, <code>(0.8,0.05)</code> the quadrature agrees with
+<code>1 + u²/(E₀E_π)</code> to <code>0</code>–<code>5e-51</code>.</li>
+<li><strong>Thm 3.8 and Prop 3.9 (member m15) — the one I most wanted a verdict on.</strong> Rerun here: on 120 generic
+paths <code>τ̇² ≤ 4gS</code> with <code>max(lhs − rhs) = 0</code> and <code>min(rhs − lhs) = 1.46e3</code>; <code>‖T‖² − 2S</code> to <code>4e-13</code>
+relative; the trace-pairing identity to <code>1.3e-10</code>; constructed <code>Ṗ ∝ T</code> paths saturate to <code>4e-13</code>
+relative; and the Proposition pair over 4,206 time/sign cases with <code>|τ₊ + τ₋| ~ 3.7e-08</code> and
+<code>|g − ω²| = 4.4e-16</code>. No violation of the inequality anywhere. That is what a negative result on this
+theorem looks like, and it is the same conclusion the v3 round reached by a different route.</li>
+</ul>
+<h2><span class="n">8</span>One strengthening the paper could print</h2>
+<p><strong>Every dimension pair attains the quarter bound in norm and in trace at once.</strong> Thm 3.1(2) prints
+<code>C = ½[[1,1],[1,1]]</code> as the case attaining <code>‖B_C‖ = ½</code>, and item (3) prints
+<code>Tr X_A ≤ ¼min(a,b)</code>; both are attained by that single example only at <code>a = b = 1</code>. The swarm's member
+m1 exhibits a family that attains both <strong>for every <code>(a,b)</code></strong>:</p>
+<p>$$C=\tfrac12\begin{pmatrix}I_a&amp;J\ J^{\mathsf T}&amp;I_b\end{pmatrix},\qquad J\ \text{a partial isometry }(\min(a,b)\ \text{ones}),$$</p>
+<p>for which <code>U = [[0,J],[Jᵀ,0]]</code> satisfies <code>U² = diag(I_a, I_a ⊕ 0) ⪯ I</code>, so <code>C ⪰ 0</code> and <code>‖C‖ ≤ 1</code>; and then
+<code>‖B_C‖ = ½</code> and <code>Tr X_A = min(a,b)/4</code> simultaneously. Checked exactly over all 36 pairs with <code>a,b ≤ 6</code>, and
+I re-derived the <code>(2,3)</code> case here. This is a strict sharpening of the printed statement rather than a
+correction — the sort of thing a referee would ask for and the paper does not yet say.</p>
+<h2><span class="n">9</span>Off the sampled region: the ladder degrades, and by how much</h2>
+<p>The 200-point test samples <code>E_π ≥ 0.2</code>. A stress audit outside that region (swarm member m4) diagonalised
+plain <code>C</code> blocks with no finite-<code>T</code> selection at 1440 cells, at <code>(v,u) = (0.9, 0.0999)</code> where the gap is
+<code>0.004471</code> and <code>u/(w−v) = 0.999</code>:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+  <th>level</th>
+  <th><code>Re</code> error</th>
+  <th><code>Im</code> error</th>
+  <th><code>\|Δν\|</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>j = 0</code> (the level the paper selects)</td>
+  <td><code>5.8e-15</code></td>
+  <td><code>1.1e-8</code></td>
+  <td><code>5.9e-9</code></td>
+</tr>
+<tr>
+  <td><code>j = ±1</code></td>
+  <td><code>7.6e-8</code></td>
+  <td><code>8.3e-9</code></td>
+  <td><code>5.4e-9</code></td>
+</tr>
+<tr>
+  <td><code>j = ±2</code> (never selected: <code>s15</code> keeps <code>\|Re ε\| &lt; 1.5Δ</code>)</td>
+  <td><code>8.2e-7</code></td>
+  <td><code>1.6e-8</code></td>
+  <td><code>4.1e-9</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>So the ladder's <em>form</em> survives far outside the sample — this is a negative result for the direction — but
+the <strong>spacing accuracy degrades from the quoted <code>2×10⁻⁸</code> to <code>7.6×10⁻⁸</code></strong> at <code>j = ±1</code> and <code>8.2×10⁻⁷</code> two
+levels out. That is a third independent reason the abstract's &quot;the spacing agrees to <code>2×10⁻⁸</code>&quot; is a
+reference value for the sampled region and not a portable bound (with the near-critical line, where
+<code>s → 1</code> and occupations approach <code>0</code> and <code>1</code>, the conditioning is the paper's own §5.5 story). Recorded as a
+scope datum, not a defect: nothing printed is contradicted, and the degradation is monotone and explicable.</p>
+<h2><span class="n">10</span>What this pass does not claim</h2>
+<ul>
+<li>No edit has been applied to the paper. <code>edits/07</code> is the live one; <code>edits/08</code> is withdrawn.</li>
+<li>The Lean is typechecked, not axiom-audited: <code>#print axioms</code> was not run on the package's theorems here
+(the suite uses no custom axioms by inspection, but that is inspection, not a kernel check).</li>
+<li><code>s15</code>'s 200 points and the verdict are reproduced; the <em>ladder form itself</em> is still <span class="g v">V</span> and the paper
+still says so. Nothing here closes the open step.</li>
+<li>The LMFDB value query failed; that part of §5 rests on mpmath, not on the database.</li>
+<li>§6's next-nearest-hop example is a defect of the <em>statement</em>, not of the theorem as used: the paper
+never applies Thm 5.2 outside nearest-cell hopping, and §5.5 says so. Nothing in §5's ladder rests on
+the missing clause.</li>
+<li>The <code>7.8 × 10¹</code> interior commutator is quoted as a norm of the window block; the check that it is
+stable in the window (rather than another artefact) is the pair of rows in the script, not a proof.</li>
+</ul>
+<h2><span class="n">11</span>One more thing, cross-corpus</h2>
+<p>The paper's Thm 3.8 (<code>τ̇² ≤ 4gS</code> for orthogonal <code>P</code>) is Atlas <strong>B208</strong>, and the corpus's own
+<code>Refutations.lean</code> (<code>Fit.MThm8_fails_without_orthogonality</code>) shows the same inequality <strong>fails</strong> for a
+non-orthogonal idempotent (<code>625/16 &gt; 5009/200</code>). The paper states it for projectors, so it is not in
+conflict — but the paper's §3 never says what happens off the orthogonal locus, and the Atlas does
+(B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.</p>
+
+</div>
+<footer>THE LEDGER · AUDIT · exit_v4_pass.md</footer>
+</main></html>

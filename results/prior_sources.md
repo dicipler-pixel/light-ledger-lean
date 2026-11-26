@@ -148,7 +148,7 @@ Class counts: **(i) 4 · (ii) 24 · (iii) 26 · (iv) 3 · (v) 0.**
 | B76 | (ii) | Arathoon–Ball–Kvalheim arXiv:2607.27197 (24 > 16); Maxwell's bound in Edelsbrunner et al. arXiv:2501.05315 | V (abstract) |
 | B77 | (ii) | Bianchi–Kwon–Pappu–Zou arXiv:2606.10402 ("from 593 to 604") | V (abstract) |
 | B83 | (iii) | Berry connection gauge law (open path: `γ~ = γ + β(t) − β(0)`); his run 2.7% → 25.8% | M |
-| B84 | (iii) | first-order perturbation `E_n^(1) = ⟨n|V|n⟩`; skew ⇒ zero; normality criterion | M |
+| B84 | (iii) | first-order perturbation `E_n^(1) = ⟨n\|V\|n⟩`; skew ⇒ zero; normality criterion | M |
 | B89 | (ii) | Beenakker–van Houten arXiv:cond-mat/0412664 eqs (3.15)–(3.16) | M |
 | B91 | (iii) | Sylvester's 2×2 positivity criterion; the strict ordering 0.6847 < 0.7173 is his | M |
 | B93 | (iii) | eta invariant (APS 1975–76); cut dependence in the non-self-adjoint case, Ponge arXiv:math/0310102 | M |
