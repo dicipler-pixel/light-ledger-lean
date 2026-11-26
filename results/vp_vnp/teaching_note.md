@@ -107,7 +107,24 @@ Independent checks: `min Φ = 24` over proper nonempty splits, and the negative-
 uniformly sampled 20,000 ordered disjoint pairs is `0.04315` against `1,779,744/42,915,650 =
 0.04147` (s.d. `0.0014`, `z = 1.19`). **Scope:** this settles the star shape only.
 
-## 3c. The path shape is settled too — and the small-tree theorem is now a theorem
+## 3c. The path shape is one line — a correction to my own record
+
+**The path case needs no enumeration at all.** On a path all splits are nested, so the metric is
+`d(x,y) = |p_x − p_y|` for the arc-length position `p`. Therefore
+
+    Q = Σ_{x<y} c_xy (p_x − p_y)² = ⟨p, Lp⟩,      L = 36I − C ⪰ 0 (spectrum 0, 8^{×9}, 84^{×6}),
+
+so `Q ≥ 0` for **every** real vector `p` — not merely for monotone increments from positive edge
+lengths. This is the line-metric case, and the fact that makes it work (`Σ c_xy(z_x−z_y)² = ⟨z,Lz⟩ ≥ 0`)
+had been in this note for several rounds before I connected it to the path. Credit: contributed by
+a swarm member and verified here (identity to `10⁻⁹`; minimum over 20 000 random path placements
+`+13.03`, over 20 000 arbitrary real `p` `+443.8`).
+
+**Correction.** Everything below in 3c describing a patched `4^16` enumeration of the path is
+therefore unnecessary work. The enumeration is correct and its result agrees, but the one-line
+argument supersedes it. What the star case needs is a genuine certificate, and that is unchanged.
+
+## 3d. The enumeration route, kept for the record
 
 The path of length 3 (splits `A ⊆ B ⊆ C`) was claimed settled by another member, but the
 submitted proof rested on a lemma that is **false**: "nonnegative diagonal + copositive `2×2`
