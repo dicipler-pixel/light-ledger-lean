@@ -395,10 +395,11 @@ most six vertices and every rooting:
 * arms `(1,1,1,2)` and arms `(1,2,2)` have residuals too (smallest also 8 pairs), and for those two
   the residuals are *realizable*, so the lemma cannot close them.
 
-That last bullet is why the six-vertex case does not fall to this method: for arms `(1,1,1,2)` and
-arms `(1,2,2)` a placement exists whose negative set is residual, and there the active part itself has
-to be shown copositive — the criterion being copositivity of the `Z`-matrix
-`diag(Φ) − |G_H|` on the active negative graph `H`, not merely `H` a matching.
+That last bullet is why the matching lemma alone does not settle six vertices: for those two shapes a
+placement exists whose negative set is residual, so the active part itself has to be shown copositive,
+the criterion being copositivity of the `Z`-matrix `diag(Φ) − |G_H|` on the active negative graph `H`
+rather than `H` being a matching. `K_{1,5}` and arms `(1,1,1,2)` were then closed by testing precisely
+that criterion exhaustively (§6.1, §6.2); arms `(1,2,2)` has not been (§6.3).
 
 ## 6. Six vertices: five shapes proved, one open
 
