@@ -19,3 +19,6 @@
 8. two-cut witness under the note convention: Phi(A) = 288, Phi(B) = 144, Psi = 198, |Psi|/sqrt(PhiA*PhiB) = 121/128  -> sqrt = 0.9722718
 8. two-cut witness under the two_cut.py convention: Phi(A) = 288, Phi(B) = 144, Psi = 198, |Psi|/sqrt(PhiA*PhiB) = 121/128  -> sqrt = 0.9722718
 9. sum c_xy (p_x-p_y)^2 = <p, Lp> on 20 random rational p: True
+10. eigenvalues of C by character rank: rank 0: [Fraction(36, 1)]; rank 1: [Fraction(28, 1)]; rank 2: [Fraction(-48, 1)]
+11. Q = E9 + (21/2) E6 on 40 random rational trees: True;  smallest E6 seen: 242 (242)
+11b. at the three-legged star: E9 = 189/2, E6 = -9, E9/(|E6|) = 21/2

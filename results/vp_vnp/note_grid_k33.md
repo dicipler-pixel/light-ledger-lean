@@ -298,6 +298,31 @@ It is not: at the star its minimum eigenvalue is `−31.6`, and over 3,000 rando
 was negative in 2,998, as low as `−287.1`. So no argument from `K ⪰ 0` alone can work, and a proof
 must show the negative directions of `2WK − K∘K` are carried by the *small* eigenvalues of `L`.
 
+### 5.7 The Walsh form: the sharpest statement
+
+`C` is a Cayley matrix on the group `F₂⁴`, so the characters `χ_M(x) = (−1)^{M·x}` diagonalise it,
+with `M·x` the trace pairing (bit `k` of `M` against bit `k` of `x`). Its eigenvalues are `36` on the
+constants, `28` on the nine directions of rank 1 and `−48` on the six of rank 2 ✓ — which is the
+spectrum of `L` in §4.1 read backwards. Applying that decomposition to `Q = ⅛⟨L, N⟩` of §5.6,
+
+    Q = E₉ + (21/2)·E₆,      E_r = (1/16)·Σ_{rank M = r} χ_Mᵀ N χ_M,    N = 2WK − K∘K,
+
+since `8/8 = 1` and `84/8 = 21/2`. Checked exactly on 40 random rational trees ✓ and at the star,
+where `E₉ = 189/2 = 94.5`, `E₆ = −9`, so `E₉ = 10.5·|E₆|` and `Q = 0` ✓. The conjecture is therefore
+
+    E₉ ≥ −(21/2)·E₆ ,
+
+i.e. the rank-2 Walsh energy of a laminar kernel is at most `1/10.5` of its rank-1 Walsh energy when
+it is negative. This is the sharpest form of the statement in this note, and it is where the
+obstruction is visible: a proof has to bound `E₉` against `−E₆`, that is, show the negative rank-2
+Fourier mass of `2WK − K∘K` is carried by the nine rank-1 directions.
+
+Practical consequence: over random laminar families `E₆` was **never negative** — smallest `+16.0`
+in the earlier run, `242` in this revision's 40 trials; the scale depends on the tree, the sign does
+not — so the inequality is never actually tested by random sampling, the tight case living near the
+star. Two runs totalling some 200,000 families found nothing for that reason and not because the
+bound is easy. Absence of counterexamples in random search here is **no evidence at all**.
+
 ## 6. Six vertices: three shapes closed, three open
 
 A tree on six vertices is one of six shapes. The path is §4.1. Of the other five:
@@ -380,10 +405,8 @@ repeat them.
 * **No pairwise-only argument can work**: the star saturates all three pairwise bounds at once, so
   the inequality needed is genuinely `k`-wise. And every local certificate is tight at the star and
   fails away from `k = 3`, so a proof has to couple the whole laminar family.
-* **Random search is blind here.** Over 200 random laminar families the rank-2 Walsh energy was never
-  negative (smallest `+16.0`), so the inequality is never actually tested by sampling: the tight case
-  lives near the star. Two runs totalling some 200,000 families found nothing for that reason.
-  Absence of counterexamples in random search is **no evidence at all**.
+* **Random search is blind here** — `E₆` was never negative in any random family, so the inequality
+  is never actually tested by sampling (§5.7).
 * **Evidence that exists.** Exact search: every one of the `32767` splits has `10S₁ − 9S₂ ≥ 24`, the
   best single-cut ratio being exactly `3/2`; two-split trees satisfy the copositivity test with
   slack; `4,000` random trees reach only `1.5164`; `179,912` random disjoint-block placements reach
@@ -418,8 +441,7 @@ rational trees; the five ratio instances; and the two-cut witness.
    (§5.6), so a proof must use the small eigenvalues of `L` on the nine rank-1 character directions.
 4. **The one-point induction** (§8) is live: it needs `Q₀ ≥ T²/36` when `T < 0`, verified in 49,402
    exact tests and unproved.
-5. **A Walsh form** of the inequality is recorded in the working record
-   (`Q = E₉ + (21/2)E₆`, with `E₉`, `E₆` the rank-1 and rank-2 Walsh energies of `2WK − K∘K`, and
-   the star attaining `E₉ = 10.5|E₆|` at `E₉ = 94.5`, `E₆ = −9`, which would read as "the rank-2
-   Walsh energy of a laminar kernel is at most `1/10.5` of its rank-1 Walsh energy") but is **not**
-   re-verified at this revision and is not used anywhere above.
+5. **The Walsh inequality** `E₉ ≥ −(21/2)E₆` of §5.7: the identity is proved, the inequality is the
+   conjecture, and it is the form in which the two obstacles above become a statement about Fourier
+   coefficients — the negative rank-2 mass of `2WK − K∘K` must be carried by the nine rank-1
+   directions, which are exactly the small eigenvalues `8` of `L`.

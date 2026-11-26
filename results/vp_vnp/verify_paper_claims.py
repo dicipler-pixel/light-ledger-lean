@@ -272,4 +272,73 @@ for _ in range(20):
     ok_path &= (lhs == rhs)
 say(f"9. sum c_xy (p_x-p_y)^2 = <p, Lp> on 20 random rational p: {ok_path}")
 
+# ------------- 10. the Walsh form: Q = E9 + (21/2) E6, from the spectral decomposition of L
+# C is a Cayley matrix on F_2^4, so the characters chi_M(x) = (-1)^(M.x) diagonalise it; the
+# pairing M.x = sum of bit products is the trace pairing, which is the one that makes rank-1
+# characters the 28-eigenspace and rank-2 characters the -48-eigenspace.
+def chi(M):
+    return [1 if bin(M & x).count("1") % 2 == 0 else -1 for x in range(N)]
+
+eig = {}
+for M in range(N):
+    v = chi(M)
+    lam = sum(C[i, j] * v[i] * v[j] for i in range(N) for j in range(N))
+    eig[M] = Fraction(lam, 16)
+by_rank = {}
+for M in range(N):
+    by_rank.setdefault(rk(M), set()).add(eig[M])
+say(f"10. eigenvalues of C by character rank: " +
+    "; ".join(f"rank {r}: {sorted(v)}" for r, v in sorted(by_rank.items())))
+
+random.seed(31)
+ok_walsh = True
+E6_min = None
+for _ in range(40):
+    parent = [None] + [random.randrange(i) for i in range(1, N)]
+    weights = [Fraction(0)] + [Fraction(random.choice([1, 2, 3]), random.choice([1, 2]))
+                              for _ in range(1, N)]
+    D = tree_dist(N, weights, parent)
+    W = sum(weights)
+    K = sp.zeros(N, N)
+    for i in range(N):
+        for j in range(N):
+            K[i, j] = W if i == j else W - 2 * D[i][j]
+    Nmat = 2 * W * K - sp.matrix_multiply_elementwise(K, K)
+    def energy(rank_of):
+        total = sp.Integer(0)          # exact: Nmat's entries are Fractions, never truncate them
+        for M in range(N):
+            if rk(M) != rank_of:
+                continue
+            v = chi(M)
+            total += sum(v[i] * Nmat[i, j] * v[j] for i in range(N) for j in range(N))
+        return sp.Rational(total, 16)
+    E9, E6 = energy(1), energy(2)
+    Qw = sum(Fraction(10 if rk(x ^ y) == 1 else -9) * D[x][y] ** 2
+             for x, y in combinations(range(N), 2))
+    ok_walsh &= (Qw == E9 + Fraction(21, 2) * E6)
+    E6_min = E6 if E6_min is None or E6 < E6_min else E6_min
+say(f"11. Q = E9 + (21/2) E6 on 40 random rational trees: {ok_walsh};  "
+    f"smallest E6 seen: {E6_min} ({float(E6_min):.4g})")
+
+# the star: the note records E9 = 94.5, E6 = -9, i.e. E9 = 10.5 |E6|
+def walsh_energies(D, W):
+    K = sp.zeros(N, N)
+    for i in range(N):
+        for j in range(N):
+            K[i, j] = W if i == j else W - 2 * D[i][j]
+    Nm = 2 * W * K - sp.matrix_multiply_elementwise(K, K)
+    E = {1: sp.Integer(0), 2: sp.Integer(0)}
+    for M in range(N):
+        if rk(M) in (1, 2):
+            v = chi(M)
+            E[rk(M)] += sum(v[i] * Nm[i, j] * v[j] for i in range(N) for j in range(N))
+    return sp.Rational(E[1], 16), sp.Rational(E[2], 16)
+Dstar = [[Fraction(0)] * N for _ in range(N)]
+for x in range(N):
+    for y in range(N):
+        px, py = leg_of(x), leg_of(y)
+        Dstar[x][y] = Fraction(0) if px == py else Fraction(1 if 3 in (px, py) else 2)
+E9s, E6s = walsh_energies(Dstar, Fraction(3))
+say(f"11b. at the three-legged star: E9 = {E9s}, E6 = {E6s}, E9/(|E6|) = {E9s / abs(E6s)}")
+
 open("results/vp_vnp/verify_paper_claims.out", "w").write("\n".join(out) + "\n")
