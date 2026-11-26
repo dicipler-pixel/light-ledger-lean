@@ -416,3 +416,12 @@ rational trees and at the star, where `E₉ = 189/2`, `E₆ = −9`, hence `E₉
 
 **A fourth closed form for `Φ`:** `Φ(U) = 9m(m+3) − 38e₁(U)` with `e₁` the rank-1 pairs *inside* `U`,
 from `n₁ = 9m − 2e₁`. Checked on all splits.
+
+**arms (1,1,1,2) is closed too — its empty centre is a separate family, enumerated.** After the
+rejection for that exact gap, the empty-centre case was enumerated with the same bordered-KKT test,
+the centre label forbidden and cell 0 normalised to a leaf (144 residual symmetries): `15,636`
+canonical first blocks, `184,267,304` canonical placements, `183,370,453` closed by folding, `896,851`
+bordered systems, **none singular and none with `w > 0` and `λ < 0`**. Re-run here from source in
+28.8 s with identical counts. With the surjective family (`762,737,095` placements, `11,918,534`
+systems, none negative) and the contractible cases, `Q ≥ 0` for every placement into arms (1,1,1,2).
+So five of the six six-vertex shapes are proved, and arms (1,2,2) is the last one open.

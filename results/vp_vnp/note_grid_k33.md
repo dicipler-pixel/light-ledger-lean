@@ -3,10 +3,9 @@
 **Abstract.** Let `S = M₂(F₂)` and `d(A,B) = rank(A−B)`. For a placement of the sixteen matrices into
 a metric space let `R` be the mean of `d²` over the 48 pairs of rank 2 divided by its mean over the 72
 pairs of rank 1. We conjecture `R ≤ 5/3` for every **tree** metric, with equality at a three-legged
-star, and prove it for every path, for every tree with at most five vertices, and for four of the six
-shapes a tree on six vertices can have; of the remaining two, one is proved for every placement whose
-fibres are nonempty and open only at an empty centre, and the other is open. Both are shown to resist
-the method that settles the others. The machinery is a grid
+star, and prove it for every path, for every tree with at most five vertices, and for five of the six
+shapes a tree on six vertices can have; the sixth is open and is shown to resist the method that
+settles the others. The machinery is a grid
 structure on `M₂(F₂)` — one complementary pair of 2-dimensional subspaces — which turns the problem
 into a statement about a 4×4 array, a cut functional `Φ ≥ 24`, a folding identity that reduces the
 conjecture to a choice of signs, a matching lemma, and an exact bordered-KKT criterion for what is
@@ -14,11 +13,10 @@ left. The same ratio is exactly `3/2` for Euclidean space, `5/2` for three segme
 for all metric spaces, so the tree value, if the conjecture holds, lies strictly between the first two.
 
 **Status.** The bound is a **conjecture**. It is proved for every path and for every tree with at
-most five vertices. At six vertices, four of the six shapes are proved: P₆ by the path argument, the
-double star and arms `(1,1,3)` by folding plus the matching lemma, and `K_{1,5}` by folding plus an
-exact bordered-KKT certificate. arms `(1,1,1,2)` is closed for **surjective** placements by an exact
-certificate and open only in its empty-centre case; arms `(1,2,2)` is open. Both have explicit
-witnesses that they resist the matching lemma. Nothing
+most five vertices. At six vertices, five of the six shapes are proved: P₆ by the path argument, the
+double star and arms `(1,1,3)` by folding plus the matching lemma, and `K_{1,5}` and arms `(1,1,1,2)`
+by folding plus an exact bordered-KKT certificate. arms `(1,2,2)` is the one shape left open, with an
+explicit witness that it resists the matching lemma. Nothing
 here closes the general case, and this note says at each step which kind of evidence a statement has:
 *proved*, *exhaustively enumerated* (a finite check, with the counts and the script), or
 *verified at this revision* (recomputed by [`verify_paper_claims.py`](verify_paper_claims.py), whose
@@ -402,14 +400,14 @@ arms `(1,2,2)` a placement exists whose negative set is residual, and there the 
 to be shown copositive — the criterion being copositivity of the `Z`-matrix
 `diag(Φ) − |G_H|` on the active negative graph `H`, not merely `H` a matching.
 
-## 6. Six vertices: four shapes proved, two open
+## 6. Six vertices: five shapes proved, one open
 
 A tree on six vertices is one of six shapes. Three of them are settled **without enumerating
 placements** — P₆ by §4.1, and the double star and arms `(1,1,3)` by folding plus the matching lemma
 (§5.8), whose residual classification comes out empty for those two shapes at every rooting.
 `K_{1,5}` is proved by folding plus an exact bordered-KKT certificate over its two residual sectors
-(§6.1). arms `(1,1,1,2)` is proved for every placement whose six fibres are nonempty and open only
-for an empty centre, and arms `(1,2,2)` is open. §6.2 says exactly how far each got.
+(§6.1), and arms `(1,1,1,2)` by the same instrument applied to its two families, the surjective
+placements and the ones with an empty centre (§6.2). arms `(1,2,2)` is the one shape left (§6.3).
 
 | shape | status |
 |---|---|
@@ -417,8 +415,8 @@ for an empty centre, and arms `(1,2,2)` is open. §6.2 says exactly how far each
 | double star `(3,3,1,1,1,1)` | **proved** — folding + matching lemma: zero residuals for every rooting ✓ |
 | arms `(1,1,3)` | **proved** — the same: zero residuals for every rooting ✓ |
 | `K_{1,5}` | **proved** — folding + an exact triangle/`C₅` KKT certificate, §6.1 |
-| arms `(1,1,1,2)` | **surjective placements proved**; **open** only for an empty centre, §6.2 |
-| arms `(1,2,2)` | **open** — residuals exist *and are realizable*, §6.2 |
+| arms `(1,1,1,2)` | **proved** — folding + bordered-KKT certificate on both families, §6.2 |
+| arms `(1,2,2)` | **open** — residuals exist *and are realizable*, §6.3 |
 
 The double-star and arms `(1,1,3)` entries replace what an earlier draft recorded as closed by
 enumerating `10⁹`–`10¹⁰` representatives: those enumerations were run by swarm members and never
@@ -470,64 +468,59 @@ which compiles both programs from source, so the citation reproduces from `resul
 placement puts 8 negatives among the five blocks. That count was re-run here — `1,267,777,957`
 five-tuples, none with 8 or more, maximum exactly 7 — and it agrees.
 
-### 6.2 The two shapes that resist, and how far each has been pushed
+### 6.2 arms `(1,1,1,2)`: closed
 
-**arms `(1,1,1,2)`, surjective placements: closed.**
-([`certificates/arms1112/`](certificates/arms1112/): `b1112_certificate.cpp`,
-`b1112_burnside_audit.py`, `b1112_proof.md`.) Modulo the grid symmetries and the six
-permutations of the three equal arms — `432` transformations, with the cell at the centre fixed —
-there are `762,737,095` canonical surjective placements (independently confirmed by a Burnside count
-over the same 432 actions). Folding closes `750,818,561` of them; of the remaining `11,918,534`, the
-bordered system is inconsistent for 2 and uniquely solvable for the rest, and **no Gram has a
-solution with all five weights positive and `λ < 0`** — so no interior negative minimum and, the faces
-having been contracted, no negative minimum at all. The run is exact (128-bit rational elimination,
-with the shared-`λ` lemma covering consistent families) and was re-run here to the same numbers.
+This tree has a degree-2 vertex `U` on its long arm and a degree-4 centre `R`, and its placements fall
+into three families, each closed separately. The program and its audits are in
+[`certificates/arms1112/`](certificates/arms1112/); the arithmetic is exact throughout (128-bit
+rational elimination, with the shared-`λ` lemma of §6.1 covering consistent families).
 
-**arms `(1,1,1,2)`, empty centre: open.** That certificate rejects non-surjective placements, and for
-this tree an empty centre cannot be contracted — the trap below. Every partition of the 16 matrices
-into five nonempty blocks at `X₁,X₂,X₃,U,V` with the centre empty is a genuine six-vertex instance, and
-none is covered by either the certificate or the five-vertex theorem. Sampling 3,000 of them (exact
-minimum of `Q` over every face of the simplex) gives a smallest value of `1168/195 ≈ 5.99`, so there
-is no counterexample, but sampling is not proof.
+* **All six fibres nonempty.** Modulo the grid symmetries and the six permutations of the three equal
+  arms — `432` transformations with the cell at the centre fixed — there are `762,737,095` canonical
+  placements (independently confirmed by a Burnside count over the same actions). Folding closes
+  `750,818,561` of them; of the remaining `11,918,534` the bordered system is inconsistent for 2 and
+  uniquely solvable for the rest, and **no Gram has a solution with all five weights positive and
+  `λ < 0`**. Re-run here: 4 m 45 s, same numbers.
+* **Centre empty.** The centre has degree 4, so it does not contract (§6.4) — this is a genuine
+  six-vertex family, not a five-vertex one. Forbidding the centre label, normalising cell 0 to a leaf
+  (144 residual symmetries) and requiring the other five labels to be present gives `184,267,304`
+  canonical placements; folding closes `183,370,453`, and of the remaining `896,851` bordered systems
+  none is singular and **none has `w > 0` with `λ < 0`**. Re-run here: 28.8 s, same numbers.
+* **Any other fibre empty** — a leaf, or the degree-2 vertex `U` — contracts the tree to at most five
+  vertices, which §4.3 covers.
 
-**Both shapes have residuals in the abstract** — `8` for arms `(1,1,1,2)` and `12` for arms
-`(1,2,2)`, per rooting, the smallest of size 8 ✓ — and, unlike `K_{1,5}`, their residuals are
-**realizable by strictly nested placements**, so neither folding nor the matching lemma says
-anything. Explicitly
-([`verify_matching_lemma.py`](verify_matching_lemma.py), part 6; the intermediate vertex carries a
-matrix, so the tree does not contract to five vertices):
+So `Q ≥ 0` for every placement into arms `(1,1,1,2)` and every weight vector.
 
-    arms(1,1,1,2):  a = {5,6,7}, b = {3,11,14}, c = {13}, x = {0,8,10}, y = {0}
-                    Φ = (48, 86, 36, 48, 36),  8 negative pairs, the non-negatives being (a,c) and
-                    the nested pair (x·y, y); the negative set is itself a residual.
-    arms(1,2,2):    a = {5,8,9,11,13}, u·b = {4,6,14}, b = {14}, u·c = {0,2,3}, c = {0,3}
-                    Φ = (94, 48, 36, 48, 52),  8 negative pairs, again a residual.
+Note what this does *not* say: folding alone fails on this shape, and not marginally. There are
+placements whose negative set is a *residual* — neither satisfiable nor matching-activatable — and
+`8` of the `1024` possible negative sets are residual for some rooting, with explicit strictly nested
+witnesses (§6.3). The certificate succeeds because the bordered-KKT test is stronger than folding, not
+because frustration is absent.
 
-**The trap that has cost two submissions.** An unlabelled vertex can be suppressed only when its
-degree is 2. A vertex of degree `≥ 3` that carries no matrix is **not** a contraction: the minimal
-subtree still has it, and the instance is still a tree with that many vertices, so an "at most five
-vertices" theorem does not apply to it. Two independent submissions closed arms `(1,1,1,2)` by
-enumerating surjective placements and dismissing the rest as "at most five image points", which is
-exactly this error. For `K_{1,5}` the same trap was avoided only because that enumeration left the
-centre fibre free (§6.1); for arms `(1,1,1,2)` the empty-centre case is still open — every placement
-with the centre empty is a genuine six-vertex instance, and sampling 3,000 of them (exact minimum over
-every face of the simplex) gives a smallest value of `1168/195 ≈ 5.99 > 0`, no counterexample but no
-proof either.
+### 6.3 arms `(1,2,2)`: the one shape still open
 
-Both witnesses were found by search and then verified exactly; a printed witness for arms `(1,1,1,2)`
-in a swarm report does not reproduce (its block listing overlaps its own remainder, and recomputing gives
-five negative pairs, not eight), but its `Φ` vector is the one above, so the report's conclusion
-stands and its transcription is what failed.
+Twelve residual negative sets per rooting (smallest of size 8 ✓), and they are **realizable by
+strictly nested placements** — for instance `a = {5,8,9,11,13}`, `u·b = {4,6,14}`, `b = {14}`,
+`u·c = {0,2,3}`, `c = {0,3}`, with `Φ = (94, 48, 36, 48, 52)`, eight negative pairs, the negative set
+itself a residual ([`verify_matching_lemma.py`](verify_matching_lemma.py), part 6). So neither folding
+nor the matching lemma applies, and the shaded region that remains is exactly the one §6.1 and §6.2
+dispatched for the other shapes with a bordered-KKT test.
 
-What such a placement needs is a different test: copositivity of the active part itself, that is of
-the `Z`-matrix `diag(Φ) − |G_H|` on the active negative graph `H` — all its entries are nonnegative
-off the diagonal, which is why a matching suffices (§5.8) and why a general `H` needs its own check.
-Neither shape has a residual-free rooting, and both have a degree-2 vertex, so §5.4 reduces each to a
-single scalar inequality — but that inequality is not proved.
+That test has not been carried out for this shape. The two nested pairs make its negative-set
+combinatorics richer than the star's (a negative entry can be nested-disjoint in either direction),
+and the natural certificate is larger; nothing here shows the shape is *hard*, only that it is
+unfinished.
+### 6.4 The trap, and an earlier route to two of the shapes
 
-### 6.3 An earlier, independent route to the same two shapes
+**The trap.** An unlabelled vertex can be suppressed only when its degree is 2. A vertex of degree
+`≥ 3` carrying no matrix is **not** a contraction: the minimal subtree still has it, the instance is
+still a tree with that many vertices, and an "at most five vertices" theorem does not apply. Both
+shapes above have such a vertex — `K_{1,5}` its centre of degree 5, arms `(1,1,1,2)` its centre of
+degree 4 — and in both cases the fix is the same: let the enumeration leave that fibre free (`K_{1,5}`)
+or enumerate it as a separate family (arms `(1,1,1,2)`, §6.2). Two submissions in this project's
+record asserted the reduction without it and were rejected for exactly that gap.
 
-Before the matching lemma, the double star and arms `(1,1,3)` were closed by exhaustive copositivity
+**An earlier route to two of the shapes.** Before the matching lemma, the double star and arms `(1,1,3)` were closed by exhaustive copositivity
 enumeration over the `6^16` placements with exact KKT, including singular bordered systems: `15,053,
 984,033` representatives for arms `(1,1,3)` whose class counts sum exactly, and a separate *singular
 Gram* analysis of the **1,269** distinct singular Grams (15 from arms `(1,1,3)`, 1,254 from the double
@@ -544,8 +537,8 @@ positive member to be found — `λ ≥ 0` there regardless, which is what makes
 than a grid artefact ([`singular_kkt_audit.py`](singular_kkt_audit.py)). The 1,269 Grams are archived
 in [`singular_grams/`](singular_grams/); `singular_kkt_run.py` gives `TOTAL negative critical values:
 0` / `PASS` and the audit reproduces the table exactly from those durable copies
-([`singular_kkt_recheck.out`](singular_kkt_recheck.out)). §5.8 supersedes this for the two shapes, but
-it is an independent confirmation and it also covers the two open shapes' Grams, which §5.8 does not.
+([`singular_kkt_recheck.out`](singular_kkt_recheck.out)). §5.8 supersedes this for the two shapes it closes, but it
+is an independent confirmation of them.
 
 ## 7. Where 5/3 sits
 
@@ -623,9 +616,8 @@ rational trees; the five ratio instances; and the two-cut witness.
 
 ## 10. What is open
 
-1. **arms `(1,1,1,2)` and arms `(1,2,2)`**: realizable residuals exist (§6.2), so the method of §5.8
-   stops there and the active part itself has to be shown copositive — which is exactly what the
-   bordered-KKT certificate of §6.1 does for `K_{1,5}`, and what these two still need.
+1. **arms `(1,2,2)`** (§6.3): realizable residuals exist, so the matching lemma stops there; the
+   bordered-KKT test that closed `K_{1,5}` and arms `(1,1,1,2)` has not been carried out for it.
 3. **The general conjecture**, which the six-vertex case would not settle: the obstruction is
    `k`-wise (§8), so a proof has to handle every laminar family at once.
 4. **Two named obstructions.** Folding cannot pass a frustrated signing (§5.3), and the matching
