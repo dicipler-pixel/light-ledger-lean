@@ -1,7 +1,7 @@
 # The exit paper v4, tested: what its own archive says when it is run
 
 **What this pass had that the earlier audit did not.** *The Weight Between and the Exit Line* v4 arrived
-complete: the LaTeX (`paper/weight_between_exit_line_v4.tex`, 414 lines), ten Python scripts, their outputs,
+complete: the LaTeX (`paper/weight_between_exit_line_v4.tex`, 414 lines as deposited and 416 after the edits), ten Python scripts, their outputs,
 two Lean projects, and the five false controls — plus a v3→v4 review ledger. Until now the paper was a PDF
 and a rendered page, so every claim about it was a claim about prose. Everything below is a claim about
 something that was run.
@@ -25,8 +25,8 @@ sentence straddles them:
 
 | file | theorem | hypothesis on `C` | conclusion |
 |---|---|---|---|
-| `MatterGas/Boundary.lean:47` | `block_defect_identity` | `hC : C.IsHermitian` | `A − A² = T_A + X_A` |
-| `VOTKP/MatterDisk.lean:63` | `idempotent_cross` | none | `B E = A − A*A` |
+| `MatterGas/Boundary.lean:27` | `block_defect_identity` | `hC : C.IsHermitian` | `A − A² = T_A + X_A` |
+| `VOTKP/MatterDisk.lean:57` | `idempotent_cross` | none | `B E = A − A*A` |
 
 So the `[L]` badge on item (1) points at a theorem that *assumes* the Hermiticity the sentence says is not
 needed, while the paper's Thm 4.1 states the correct non-Hermitian form (`Y_A = BE = A − A²`) and cites it.
@@ -122,7 +122,7 @@ non-increase slack is `1e-9` and the displayed gap moves from `9.93e-6` to `9.94
 per-point PASS, so nothing printed is wrong; the gate is just too tight to be portable.
 
 **A fourth needs no rerun at all, because the paper contradicts itself.** Line 41 says the residual is
-"below `8 × 10⁻¹²`"; line 287 says it is "at most `8.4 × 10⁻¹²`"; the shipped output prints `8.37e-12`. One
+"below `8 × 10⁻¹²`"; line 288 of the applied file (287 deposited) says it is "at most `8.4 × 10⁻¹²`"; the shipped output prints `8.37e-12`. One
 number, three sentences, two pages apart — that is readable without running anything, and it is the sharpest
 form of the defect (swarm member m11's phrasing, which replaces my earlier rerun-based version).
 
@@ -276,10 +276,35 @@ correction applied to the paper and not to the pages that describe it.
 * The `7.8 × 10¹` interior commutator is quoted as a norm of the window block; the check that it is
   stable in the window (rather than another artefact) is the pair of rows in the script, not a proof.
 
-## 7. One more thing, cross-corpus
+## 12. One more thing, cross-corpus
 
 The paper's Thm 3.8 (`τ̇² ≤ 4gS` for orthogonal `P`) is Atlas **B208**, and the corpus's own
 `Refutations.lean` (`Fit.MThm8_fails_without_orthogonality`) shows the same inequality **fails** for a
 non-orthogonal idempotent (`625/16 > 5009/200`). The paper states it for projectors, so it is not in
 conflict — but the paper's §3 never says what happens off the orthogonal locus, and the Atlas does
 (B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.
+
+## 13. Pending paper edits, found after the freeze
+
+Recorded, not applied: the paper is frozen at `.tex` md5 `65cf9e23…` while the swarm runs, so that the
+artefact does not move under each member that verifies it. These three must go in the same final pass.
+
+**P1. The abstract still contradicts the footnote.** Line 41 says *"The proof uses only `H(k)² = E(k)²I`, so
+it holds without Hermiticity"*, while the §5.2 footnote added by A11 exhibits `h = e·q` with `h² = E²I` and
+`[C_R,T_R]_{(1,b),(2,b)} = 25/32`. The eight-hunk diff never touched line 41. Repair: *"…uses only
+`H(k)² = E(k)²I` together with nearest-cell hopping"*, matching the theorem's new hypothesis.
+(Found by the check swarm, member m4.)
+
+**P2. "the one crossing bond" is model-specific.** The clause added to Thm 5.2 reads *"with nearest-cell
+hopping, so that the cut … falls on a single bond"*. That implication is false: `h = (3+z+z^{-1})σ_x` is
+nearest-cell, has `h² = E²I`, and crosses the cut on **two** bonds — both of weight zero, so `T` still
+splits and the theorem survives, but the singular "the one crossing bond" is a fact about the SSH chain, not
+about nearest-cell hopping. Repair: *"…so that every bond crossing the cut carries weight
+`½(x_i+x_j+1) = 0`"*. (Member m4.)
+
+**P3. "Nearest-cell hopping" is used but never defined** (it appears at the theorem and at §5.5 item 4 only).
+Repair: one clause at its first use — *"hoppings only within a cell and between neighbouring cells"*.
+(Member m4.)
+
+A fourth, from the same report: the abstract's *"only `H(k)² = E(k)²I`"* and P1 are the same sentence, so
+one edit closes both.

@@ -2,17 +2,17 @@
 
 A review comment proposing to add self-citations to *The Weight Between and the Exit Line* v4 was
 forwarded from another agent. Every item was checked here against the two papers' own text and against the
-exit paper's own machinery. **Five claims hold, two do not, and the two that do not would have put false
+exit paper's own machinery. **Six claims hold, two do not, and the two that do not would have put false
 statements into the paper.** This file records the checked version.
 
 ## What holds, with the check
 
 **1. The model is v31's Rice–Mele chain with an imaginary staggered potential.** v31 §7 is the
 half-filled Rice–Mele chain (`offset_boundary_v31.txt` line 19). The exit paper's
-`h(k) = [[iu, v+we^{-ik}],[v+we^{-ik}, −iu]]` is that chain with `t₁ = v`, `t₂ = w`, staggered potential
+`h(k) = [[iu, v+we^{-ik}],[v+we^{+ik}, −iu]]` is that chain with `t₁ = v`, `t₂ = w`, staggered potential
 `v → iu`. Add the citation in §4 and §5.
 
-**2. The exit paper cites nothing of his own**: eight `\bibitem`s, all outside work, and "Beasley" occurs
+**2. The exit paper cites nothing of his own**: nine `\bibitem`s, all outside work, and "Beasley" occurs
 once, in `\author`.
 
 **3. The exit polynomial is v31's Proposition 10, Eq. (37), at `v² = −u²`.** Exact:
@@ -52,7 +52,8 @@ exit paper's own blocks (endpoint filter `1e-9`, as its scripts use):
 | `v=0.4, u=0.45` | `1.110563` | `−1.131315 → −1.143240` | **`1.143387`** (`1.5e-4`) |
 | `v=0.3, u=0.62` (past the exit) | `1.588118` | `−1.587200 → −1.586625` | **`1.586616`** (`9e-6`) |
 
-So the total offset of an odd block converges to **`θ`, the shared ladder phase**, purely imaginary with
+So the total offset of an odd block converges to **`±θ`**, the shared ladder phase up to sign (the sign is
+set by the parameters: `+θ` at `(0.3,0.3)`, `−θ` at the other two points), purely imaginary with
 real part at the floor — and it differs from the continuation by 2–3% away from `v = 0` and the exit line.
 Whole-cell blocks give `τ = 0`, not the continuation either. This is a *stronger* statement in the paper's
 favour (the whole phase sits in the total offset), and it is consistent with §5.5 item 2 and with the
@@ -64,7 +65,9 @@ identification with the measured Rice–Mele phase remains R/V"). With the exit 
 dimerization is `u_dimer = (v−w)/(v+w)` and `|u_dimer| > k_e` at the tested points, outside v31's own
 amplitude hypothesis `|u| ≤ k_e`; and evaluating it both with the correct symbol mapping and with the
 staggering substituted for the dimerization gives `0.307i` against `iθ/π = 0.211i` at `(0.3,0.3)`
-(factor `1.46`), not an identity. **The spacing half of the correspondence is solid; the phase half is not.**
+(factor `1.46`), and with the dimerization reading (v31's own `u`) it gives `0.0673i` — neither is `iθ/π`.
+The `0.307i` figure is this audit's own mis-mapped evaluation and is quoted only to show the factor; the
+`0.0673i` was computed independently by the check swarm. **The spacing half of the correspondence is solid; the phase half is not.**
 Until someone produces a script where it holds, do not claim that Statement 5.3 *is* Eq. (95).
 
 **9. Two numbers in the forwarded message: one reproduces, one does not.** `‖I−2P(k)‖` at the symbol

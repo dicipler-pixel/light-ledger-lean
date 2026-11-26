@@ -141,14 +141,14 @@ footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spaci
 
 <p>A review comment proposing to add self-citations to <em>The Weight Between and the Exit Line</em> v4 was
 forwarded from another agent. Every item was checked here against the two papers' own text and against the
-exit paper's own machinery. <strong>Five claims hold, two do not, and the two that do not would have put false
+exit paper's own machinery. <strong>Six claims hold, two do not, and the two that do not would have put false
 statements into the paper.</strong> This file records the checked version.</p>
 <h2><span class="n">1</span>What holds, with the check</h2>
 <p><strong>1. The model is v31's Rice–Mele chain with an imaginary staggered potential.</strong> v31 §7 is the
 half-filled Rice–Mele chain (<code>offset_boundary_v31.txt</code> line 19). The exit paper's
-<code>h(k) = [[iu, v+we^{-ik}],[v+we^{-ik}, −iu]]</code> is that chain with <code>t₁ = v</code>, <code>t₂ = w</code>, staggered potential
+<code>h(k) = [[iu, v+we^{-ik}],[v+we^{+ik}, −iu]]</code> is that chain with <code>t₁ = v</code>, <code>t₂ = w</code>, staggered potential
 <code>v → iu</code>. Add the citation in §4 and §5.</p>
-<p><strong>2. The exit paper cites nothing of his own</strong>: eight <code>\bibitem</code>s, all outside work, and &quot;Beasley&quot; occurs
+<p><strong>2. The exit paper cites nothing of his own</strong>: nine <code>\bibitem</code>s, all outside work, and &quot;Beasley&quot; occurs
 once, in <code>\author</code>.</p>
 <p><strong>3. The exit polynomial is v31's Proposition 10, Eq. (37), at <code>v² = −u²</code>.</strong> Exact:
 <code>(E_min E_max)² − v⁴ = (t₁²−t₂²)² + 2v²(t₁²+t₂²)</code> becomes <code>(E₀E_π)² − u⁴ = (w²−v²)² − 2u²(w²+v²)</code>.
@@ -205,7 +205,8 @@ exit paper's own blocks (endpoint filter <code>1e-9</code>, as its scripts use):
 </tr>
 </tbody>
 </table></div>
-<p>So the total offset of an odd block converges to <strong><code>θ</code>, the shared ladder phase</strong>, purely imaginary with
+<p>So the total offset of an odd block converges to <strong><code>±θ</code></strong>, the shared ladder phase up to sign (the sign is
+set by the parameters: <code>+θ</code> at <code>(0.3,0.3)</code>, <code>−θ</code> at the other two points), purely imaginary with
 real part at the floor — and it differs from the continuation by 2–3% away from <code>v = 0</code> and the exit line.
 Whole-cell blocks give <code>τ = 0</code>, not the continuation either. This is a <em>stronger</em> statement in the paper's
 favour (the whole phase sits in the total offset), and it is consistent with §5.5 item 2 and with the
@@ -216,7 +217,9 @@ identification with the measured Rice–Mele phase remains R/V&quot;). With the 
 dimerization is <code>u_dimer = (v−w)/(v+w)</code> and <code>|u_dimer| &gt; k_e</code> at the tested points, outside v31's own
 amplitude hypothesis <code>|u| ≤ k_e</code>; and evaluating it both with the correct symbol mapping and with the
 staggering substituted for the dimerization gives <code>0.307i</code> against <code>iθ/π = 0.211i</code> at <code>(0.3,0.3)</code>
-(factor <code>1.46</code>), not an identity. <strong>The spacing half of the correspondence is solid; the phase half is not.</strong>
+(factor <code>1.46</code>), and with the dimerization reading (v31's own <code>u</code>) it gives <code>0.0673i</code> — neither is <code>iθ/π</code>.
+The <code>0.307i</code> figure is this audit's own mis-mapped evaluation and is quoted only to show the factor; the
+<code>0.0673i</code> was computed independently by the check swarm. <strong>The spacing half of the correspondence is solid; the phase half is not.</strong>
 Until someone produces a script where it holds, do not claim that Statement 5.3 <em>is</em> Eq. (95).</p>
 <p><strong>9. Two numbers in the forwarded message: one reproduces, one does not.</strong> <code>‖I−2P(k)‖</code> at the symbol
 level is <code>(|q|+u)/√(|q|²−u²)</code>, so at <code>|q| = w−v = 0.7</code>, <code>u = 0.01</code> it is <code>1.0144</code> ✓ — the forwarded

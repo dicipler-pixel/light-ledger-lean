@@ -126,7 +126,7 @@ footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spaci
   <div class="eyebrow">Opened matter · the audit</div>
   <h1>The exit paper v4, tested: what its own archive says when it is run</h1>
   <div class="ornament"><span></span></div>
-  <p class="lede">What this pass had that the earlier audit did not. The Weight Between and the Exit Line v4 arrived complete: the LaTeX (paper/weight_between_exit_line_v4.tex, 414 lines), ten Pytho</p>
+  <p class="lede">What this pass had that the earlier audit did not. The Weight Between and the Exit Line v4 arrived complete: the LaTeX (paper/weight_between_exit_line_v4.tex, 414 lines as deposite</p>
   <div class="byline">JEROMIE BEASLEY · AUDIT RECORD</div>
 </div>
 <div class="abstract">
@@ -140,7 +140,7 @@ footer{text-align:center;margin-top:70px;font-family:var(--display);letter-spaci
 <div class="col">
 
 <p><strong>What this pass had that the earlier audit did not.</strong> <em>The Weight Between and the Exit Line</em> v4 arrived
-complete: the LaTeX (<code>paper/weight_between_exit_line_v4.tex</code>, 414 lines), ten Python scripts, their outputs,
+complete: the LaTeX (<code>paper/weight_between_exit_line_v4.tex</code>, 414 lines as deposited and 416 after the edits), ten Python scripts, their outputs,
 two Lean projects, and the five false controls — plus a v3→v4 review ledger. Until now the paper was a PDF
 and a rendered page, so every claim about it was a claim about prose. Everything below is a claim about
 something that was run.</p>
@@ -167,13 +167,13 @@ sentence straddles them:</p>
 </thead>
 <tbody>
 <tr>
-  <td><code>MatterGas/Boundary.lean:47</code></td>
+  <td><code>MatterGas/Boundary.lean:27</code></td>
   <td><code>block_defect_identity</code></td>
   <td><code>hC : C.IsHermitian</code></td>
   <td><code>A − A² = T_A + X_A</code></td>
 </tr>
 <tr>
-  <td><code>VOTKP/MatterDisk.lean:63</code></td>
+  <td><code>VOTKP/MatterDisk.lean:57</code></td>
   <td><code>idempotent_cross</code></td>
   <td>none</td>
   <td><code>B E = A − A*A</code></td>
@@ -311,7 +311,7 @@ for one: <code>s11</code>'s per-point gate at <code>(u,v) = (0.7, 0.0656)</code>
 non-increase slack is <code>1e-9</code> and the displayed gap moves from <code>9.93e-6</code> to <code>9.94e-6</code>. The paper quotes no
 per-point PASS, so nothing printed is wrong; the gate is just too tight to be portable.</p>
 <p><strong>A fourth needs no rerun at all, because the paper contradicts itself.</strong> Line 41 says the residual is
-&quot;below <code>8 × 10⁻¹²</code>&quot;; line 287 says it is &quot;at most <code>8.4 × 10⁻¹²</code>&quot;; the shipped output prints <code>8.37e-12</code>. One
+&quot;below <code>8 × 10⁻¹²</code>&quot;; line 288 of the applied file (287 deposited) says it is &quot;at most <code>8.4 × 10⁻¹²</code>&quot;; the shipped output prints <code>8.37e-12</code>. One
 number, three sentences, two pages apart — that is readable without running anything, and it is the sharpest
 form of the defect (swarm member m11's phrasing, which replaces my earlier rerun-based version).</p>
 <p><strong>A fifth, in the same family.</strong> The abstract says &quot;the eigenvector
@@ -475,6 +475,25 @@ stable in the window (rather than another artefact) is the pair of rows in the s
 non-orthogonal idempotent (<code>625/16 &gt; 5009/200</code>). The paper states it for projectors, so it is not in
 conflict — but the paper's §3 never says what happens off the orthogonal locus, and the Atlas does
 (B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.</p>
+<h2><span class="n">13</span>Pending paper edits, found after the freeze</h2>
+<p>Recorded, not applied: the paper is frozen at <code>.tex</code> md5 <code>65cf9e23…</code> while the swarm runs, so that the
+artefact does not move under each member that verifies it. These three must go in the same final pass.</p>
+<p><strong>P1. The abstract still contradicts the footnote.</strong> Line 41 says <em>&quot;The proof uses only <code>H(k)² = E(k)²I</code>, so
+it holds without Hermiticity&quot;</em>, while the §5.2 footnote added by A11 exhibits <code>h = e·q</code> with <code>h² = E²I</code> and
+<code>[C_R,T_R]_{(1,b),(2,b)} = 25/32</code>. The eight-hunk diff never touched line 41. Repair: <em>&quot;…uses only
+<code>H(k)² = E(k)²I</code> together with nearest-cell hopping&quot;</em>, matching the theorem's new hypothesis.
+(Found by the check swarm, member m4.)</p>
+<p><strong>P2. &quot;the one crossing bond&quot; is model-specific.</strong> The clause added to Thm 5.2 reads <em>&quot;with nearest-cell
+hopping, so that the cut … falls on a single bond&quot;</em>. That implication is false: <code>h = (3+z+z^{-1})σ_x</code> is
+nearest-cell, has <code>h² = E²I</code>, and crosses the cut on <strong>two</strong> bonds — both of weight zero, so <code>T</code> still
+splits and the theorem survives, but the singular &quot;the one crossing bond&quot; is a fact about the SSH chain, not
+about nearest-cell hopping. Repair: <em>&quot;…so that every bond crossing the cut carries weight
+<code>½(x_i+x_j+1) = 0</code>&quot;</em>. (Member m4.)</p>
+<p><strong>P3. &quot;Nearest-cell hopping&quot; is used but never defined</strong> (it appears at the theorem and at §5.5 item 4 only).
+Repair: one clause at its first use — <em>&quot;hoppings only within a cell and between neighbouring cells&quot;</em>.
+(Member m4.)</p>
+<p>A fourth, from the same report: the abstract's <em>&quot;only <code>H(k)² = E(k)²I</code>&quot;</em> and P1 are the same sentence, so
+one edit closes both.</p>
 
 </div>
 <footer>THE LEDGER · AUDIT · exit_v4_pass.md</footer>
