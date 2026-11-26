@@ -485,7 +485,9 @@ rational elimination, with the shared-`λ` lemma of §6.1 covering consistent fa
   six-vertex family, not a five-vertex one. Forbidding the centre label, normalising cell 0 to a leaf
   (144 residual symmetries) and requiring the other five labels to be present gives `184,267,304`
   canonical placements; folding closes `183,370,453`, and of the remaining `896,851` bordered systems
-  none is singular and **none has `w > 0` with `λ < 0`**. Re-run here: 28.8 s, same numbers.
+  none is singular and **none has `w > 0` with `λ < 0`**. Re-run here from source in 28.8 s with the
+  same numbers, and confirmed a third time by the same program with a Cramer-rule solver in place of
+  Gauss-Jordan (`b1112_empty_cramer_audit.out`, digit-identical).
 * **Any other fibre empty** — a leaf, or the degree-2 vertex `U` — contracts the tree to at most five
   vertices, which §4.3 covers.
 
