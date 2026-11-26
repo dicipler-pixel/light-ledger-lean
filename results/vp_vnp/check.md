@@ -425,3 +425,11 @@ bordered systems, **none singular and none with `w > 0` and `λ < 0`**. Re-run h
 28.8 s with identical counts. With the surjective family (`762,737,095` placements, `11,918,534`
 systems, none negative) and the contractible cases, `Q ≥ 0` for every placement into arms (1,1,1,2).
 So five of the six six-vertex shapes are proved, and arms (1,2,2) is the last one open.
+
+**K_{1,5} now has a second and simpler proof — a count.** The 26 residuals of that pattern all need at
+least 8 negative pairs, so it suffices that no placement puts 8 among the five blocks. The count is
+elementary (`19e₁(X,Y) < 9|X||Y|`) and, with the empty centre included in the budgets, covers every
+map: `1,267,923,109` five-tuples, `145,152` of them with an empty centre, histogram `k = 5:
+1,026,077,928`, `k = 6: 222,762,301`, `k = 7: 19,082,880`, none with 8 or more, maximum exactly 7.
+Re-run here single-threaded in 5 m 14 s. So the shape has two independent proofs: this one and the
+bordered-KKT certificate, and the count is by far the shorter to check.
