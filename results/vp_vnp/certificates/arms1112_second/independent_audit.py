@@ -22,12 +22,12 @@ def permutations_det(g):
     return total
 
 
-def placement_from_splits(sp):
+def placement_from_splits(sp, allow_empty_centre=False):
     a, b, c, d, v = sp
     u = d ^ v
     centre = FULL ^ (a | b | c | d)
     blocks = (centre, a, b, c, u, v)
-    assert all(blocks)
+    assert all(blocks[1:]) and (allow_empty_centre or centre != 0)
     union = 0
     for block in blocks:
         assert not (union & block)
@@ -90,6 +90,7 @@ def check_all_sign_graphs():
 
 
 def audit_file(path):
+    allow_empty_centre = 'emptycentre' in path
     records = 0
     positive = 0
     smallest = None
@@ -106,7 +107,9 @@ def audit_file(path):
             assert len(entries) == 25
             logged = tuple(tuple(entries[5*i+j] for j in range(5)) for i in range(5))
             # Rebuild masks from the original placement and rebuild all G entries.
-            labels = placement_from_splits(sp)
+            labels = placement_from_splits(sp, allow_empty_centre)
+
+
             assert splits(labels) == sp
             g = gram(sp)
             assert g == logged, (path, line_number, sp, g, logged)
@@ -140,11 +143,12 @@ if __name__ == '__main__':
     check_all_sign_graphs()
     total = positive_total = 0
     overall_min = None
-    for path in ('results/kkt_audit_path.txt', 'results/kkt_audit_triangle.txt'):
+    for path in ('results/kkt_audit_path.txt', 'results/kkt_audit_triangle.txt',
+                 'results/kkt_audit_emptycentre.txt'):
         n, pos, smallest, record = audit_file(path)
         total += n
         positive_total += pos
-        print('PASS:', path, 'records', n, 'positive stationary', positive_total,
+        print('PASS:', path, 'records', n, 'positive stationary', pos,
               'file minimum', smallest)
         if smallest is not None and (overall_min is None or smallest < overall_min):
             overall_min = smallest

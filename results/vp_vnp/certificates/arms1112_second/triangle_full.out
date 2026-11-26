@@ -1,4 +1,4 @@
-triangle enumeration: triples=141568 seconds=90.875
+triangle enumeration: triples=141568 seconds=95.076
 sector 0 generated=929917248 disconnected=916599808 signed_ok=0 kkt=13317440 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
 sector 1 generated=92684832 disconnected=83688918 signed_ok=0 kkt=8995914 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
 sector 2 generated=209968544 disconnected=188968030 signed_ok=0 kkt=21000514 singular=0 negative=0 skipped_triangle=0 wrong_sector=0

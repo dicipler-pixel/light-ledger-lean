@@ -1,0 +1,12 @@
+triangle enumeration: triples=4917 seconds=0.450
+path enumeration: cores=908877 seconds=0.080
+sector 0 generated=1685526 disconnected=1681020 signed_ok=0 kkt=4506 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 1 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 2 generated=66426 disconnected=65602 signed_ok=0 kkt=824 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 3 generated=142038 disconnected=140330 signed_ok=0 kkt=1708 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 4 generated=1685526 disconnected=1366965 signed_ok=0 kkt=318561 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 5 generated=1685526 disconnected=1573201 signed_ok=0 kkt=112325 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 6 generated=1685526 disconnected=1611428 signed_ok=0 kkt=74098 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 7 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 8 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+TOTAL generated=6950568 disconnected=6438546 signed_ok=0 kkt=512022 no_stationary=0 nonpositive_w=510240 singular=0 zero_lambda=0 negative=0 skipped_triangle=0 wrong_sector=0 failures=0

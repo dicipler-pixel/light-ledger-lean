@@ -1,0 +1,7 @@
+PASS: all 1024 negative-graph patterns agree with parity/brute sectors
+PASS: results/kkt_audit_path.txt records 460 positive stationary 129 file minimum 11931803/2610775
+PASS: results/kkt_audit_triangle.txt records 3389 positive stationary 389 file minimum 14687197/3546374
+PASS: results/kkt_audit_emptycentre.txt records 41 positive stationary 7 file minimum 666313/61206
+PASS: all 3890 independent exact KKT audits; 525 positive stationary points have lambda >= 0
+smallest lambda among positive sampled stationary points: 14687197/3546374
+no singular or nonunique sampled system; all direct-distance Q values agree

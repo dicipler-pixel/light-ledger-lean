@@ -497,12 +497,7 @@ rational elimination, with the shared-`λ` lemma of §6.1 covering consistent fa
   placements (independently confirmed by a Burnside count over the same actions). Folding closes
   `750,818,561` of them; of the remaining `11,918,534` the bordered system is inconsistent for 2 and
   uniquely solvable for the rest, and **no Gram has a solution with all five weights positive and
-  `λ < 0`**. Re-run here: 4 m 45 s, same numbers. A second, independent census of the same family —
-  a different decomposition, by disjoint-triangle, mixed-path and `C₅`-path sectors rather than by
-  orbits — reaches the same verdict on `386,599,952` full-face systems, none with `w > 0` and
-  `λ < 0`, and it reproduces here too
-  ([`certificates/arms1112_second/`](certificates/arms1112_second/): `340,163,696` systems in the
-  triangle sectors, `46,436,256` in the path sectors).
+  `λ < 0`**. Re-run here: 4 m 45 s, same numbers.
 * **Centre empty.** The centre has degree 4, so it does not contract (§6.4) — this is a genuine
   six-vertex family, not a five-vertex one. Forbidding the centre label, normalising cell 0 to a leaf
   (144 residual symmetries) and requiring the other five labels to be present gives `184,267,304`
@@ -514,6 +509,16 @@ rational elimination, with the shared-`λ` lemma of §6.1 covering consistent fa
   vertices, which §4.3 covers.
 
 So `Q ≥ 0` for every placement into arms `(1,1,1,2)` and every weight vector.
+
+**A second, independent proof of the same shape.** A different decomposition — by disjoint-triangle,
+mixed-path and `C₅`-path sectors rather than by orbits — with its own separate census for the
+empty-centre family, reaches the same conclusion over a different system count:
+`391,446,016` full-face systems in total (`386,599,952` with six nonempty fibres, made of
+`340,163,696` triangle-sector and `46,436,256` path-sector systems, plus `4,846,064` with the centre
+empty), and none with `w > 0` and `λ < 0`. It reproduces here too, 2 m 05 s
+([`certificates/arms1112_second/`](certificates/arms1112_second/)). The two proofs differ in how the
+placements are partitioned, in how the empty-centre family is enumerated, and in every count, which is
+what makes the agreement meaningful.
 
 Note what this does *not* say: folding alone fails on this shape, and not marginally. There are
 placements whose negative set is a *residual* — neither satisfiable nor matching-activatable — and

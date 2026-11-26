@@ -1,0 +1,7 @@
+PASS: grid relation, 72/48 classes, 500 direct Gram identities,
+      500 oriented split formulas, 6400 exact folding identities.
+Phi minimum 24 maximum 336
+star line masks (14, 4368, 33824) phi [48, 48, 48]
+star Gram row [48, -24, -24]
+star Gram row [-24, 48, -24]
+star Gram row [-24, -24, 48]

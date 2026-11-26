@@ -1,0 +1,11 @@
+path enumeration: cores=11014304 seconds=9.841
+sector 0 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 1 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 2 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 3 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 4 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 5 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 6 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 7 generated=513220 disconnected=304108 signed_ok=0 kkt=209112 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 8 generated=5045237 disconnected=0 signed_ok=0 kkt=5045237 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+TOTAL generated=5558457 disconnected=304108 signed_ok=0 kkt=5254349 no_stationary=0 nonpositive_w=2906060 singular=0 zero_lambda=0 negative=0 skipped_triangle=0 wrong_sector=0

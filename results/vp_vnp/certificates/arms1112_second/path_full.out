@@ -1,4 +1,4 @@
-path enumeration: cores=98149824 seconds=12.970
+path enumeration: cores=98149824 seconds=18.158
 sector 0 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
 sector 1 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
 sector 2 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0

@@ -35,12 +35,26 @@ rank-two pairs, every $\Phi(S)$ against the direct cut sum, and 1,000 direct
 six-vertex distance calculations against the Gram quadratic (including zero
 and signed test lengths; the actual theorem uses $a_i\ge0$).
 
-Matrices whose image has at most five vertices are covered by the established
-$k\le5$ theorem.  We can and do restrict the finite enumeration to placements
-with all six fibres nonempty.  Similarly, on any proper simplex face, set
-some lengths to zero and contract those edges.  This gives a tree instance
-with at most five vertices, so every proper face is nonnegative.  Thus only
-the strictly positive five-length simplex face remains.
+There are two placement regimes in the finite census.  The first has all six
+fibres nonempty.  The second has the centre fibre empty and all five other
+fibres nonempty.  This second regime is essential: the empty centre has degree
+four and is a required Steiner vertex, so its metric minimal subtree still has
+six vertices and is **not** a five-vertex instance.
+
+If instead one of the five non-centre fibres is empty, the established
+$k\le5$ theorem applies by explicitly changing the tree.  An empty short arm
+or empty $V$-leaf is deleted; if the degree-two fibre $Y$ is empty, suppressing
+its vertex and adding the two incident lengths gives a single edge.  Each
+operation gives a weighted tree with at most five vertices, regardless of
+whether the centre fibre is empty.  These tree operations, not a mere count
+of image points, justify the reduction.  Together with the two census regimes,
+they cover **all maps**.
+
+On any proper simplex face, set some lengths to zero and contract those edges.
+This gives a tree instance with at most five structural vertices, so every
+proper face is nonnegative by $k\le5$, including within the empty-centre
+placement regime.  Thus only the strictly positive five-length simplex face
+remains.
 
 ## 2. Negative graph, disconnected cases, and folding
 
@@ -170,6 +184,18 @@ nonempty masks.  There are 98,149,824 such paths.
 
 Again, overlapping sectors and duplicate representatives are permitted.
 
+The `emptycentre` mode repeats exactly these graphs and loops with the centre
+mask forced to zero.  In triangle sector 0 it only subdivides the remaining
+mask into the two nonempty long-arm fibres.  In sectors 1--3 the entire
+outside mask is the remaining short arm.  In sectors 4--6 it is subdivided
+into the degree-two fibre and remaining arm, and the nested split is
+$D=U\mathbin{\dot\cup}Z$ (in particular, not the outside mask $U\cup R$).
+In both path sectors the outside mask is forced to be the remaining arm or
+degree-two fibre.  Every call to `process` independently asserts that the
+three arms, degree-two fibre, and long-leaf fibre are nonempty and pairwise
+disjoint, and that $Z\subset D$.  An invalid tuple increments the failure
+counter and cannot enter the census.
+
 ## 5. Exact KKT test, with singular faces explicitly accounted for
 
 Homogeneity permits minimizing the quadratic on $\sum_i a_i=1$.  At an interior
@@ -195,7 +221,7 @@ is vacuous here, rather than skipped.
 `det_and_v` uses fraction-free Bareiss elimination on $[G\mid\mathbf1]$ and
 exact back-substitution in $Gv=d\mathbf1$.  Every determinant/adjugate formula
 is tested before enumeration against the permutation definition on fixed
-integer matrices.  More importantly, during every one of the 386,599,952
+integer matrices.  More importantly, during every one of the 391,446,016
 actual KKT checks, the code substitutes $v$ back into all five original
 vector equations $Gv=d\mathbf1$.  There were zero equation failures.
 
@@ -219,7 +245,7 @@ Counts below include duplicate visits by design.  `KKT` is the number of
 connected frustrated instances that reached the exact full-face test; all
 other generated instances were disconnected and reduced to $k\le5$.  No
 connected sector instance was folding-satisfiable, as predicted by the sector
-construction.
+construction.  The first table is the all-six-fibres-nonempty regime.
 
 | sector | generated | disconnected | exact full-face KKT |
 |---|---:|---:|---:|
@@ -232,20 +258,36 @@ construction.
 | disjoint triangle 6 | 929,917,248 | 844,476,556 | 85,440,692 |
 | mixed path | 49,757,472 | 28,404,576 | 21,352,896 |
 | $C_5$ path | 25,083,360 | 0 | 25,083,360 |
-| **total** | **4,396,971,072** | **4,010,371,120** | **386,599,952** |
+| **surjective total** | **4,396,971,072** | **4,010,371,120** | **386,599,952** |
 
-The exact result is
+The centre-empty, five-other-fibres-nonempty mode gives:
+
+| sector | generated | disconnected | exact full-face KKT |
+|---|---:|---:|---:|
+| disjoint triangle 0 | 27,068,928 | 27,009,376 | 59,552 |
+| disjoint triangle 1 | 852,976 | 844,254 | 8,722 |
+| disjoint triangle 2 | 1,663,024 | 1,645,108 | 17,916 |
+| disjoint triangle 3 | 2,332,096 | 2,305,646 | 26,450 |
+| disjoint triangle 4 | 27,068,928 | 25,427,544 | 1,641,384 |
+| disjoint triangle 5 | 27,068,928 | 25,666,956 | 1,401,972 |
+| disjoint triangle 6 | 27,068,928 | 25,783,212 | 1,285,716 |
+| mixed path | 991,728 | 588,528 | 403,200 |
+| $C_5$ path | 1,152 | 0 | 1,152 |
+| **empty-centre total** | **114,116,688** | **109,270,624** | **4,846,064** |
+
+The exact combined result is
 
 * determinant-zero Gram matrices: **0**;
 * no-stationary ($V=0$) matrices: **0**;
-* stationary points not strictly interior to the full face: **333,791,936**;
-* strictly positive stationary points: **52,808,016**;
+* exact full-face KKT systems across both placement regimes: **391,446,016**;
+* stationary points not strictly interior to the full face: **338,107,120**;
+* strictly positive stationary points: **53,338,896**;
 * strictly positive stationary points with $\lambda<0$: **0**;
 * equation-substitution failures: **0**.
 
 Together with the proper-face, disconnected-component, and folding arguments,
-this proves $Q\ge0$ for every nonnegative length vector and every map into the
-six-vertex tree with arms $(1,1,1,2)$.  A negative value anywhere on the
+this proves $Q\ge0$ for every nonnegative length vector and for **every map**,
+including those with an empty centre fibre.  A negative value anywhere on the
 nonnegative cone would, after normalization, have a negative face-interior
 minimum.  Proper faces are covered by $k\le5$, and the full face is exhausted
 above.  $\qquad\blacksquare$
@@ -253,23 +295,26 @@ above.  $\qquad\blacksquare$
 ## 7. Reproduction and independent audit
 
 Run `sh run_certificate.sh` from this directory.  It compiles
-`certify_1112.cpp`, runs both exhaustive parts on four OpenMP threads, and
-runs `independent_audit.py`.  The two enumerations took 13.5 and 138.8 seconds
-on the supplied VM, both using exact integer arithmetic.  OpenMP wall-clock
+`certify_1112.cpp`, runs the surjective path/triangle parts and the separate
+empty-centre census on four OpenMP threads, and runs `independent_audit.py`.
+In the recorded end-to-end run the three enumeration phases took 17.2, 170.4
+and 8.6 seconds on the supplied VM, all using exact integer arithmetic.  OpenMP wall-clock
 readings are timings only and are not used in any mathematical decision.
 `test_core.py` independently verifies the grid conventions, the direct tree
 formula, and the signed folding identity.
 
 The exhaustive run logs a sparse deterministic sample of KKT matrices.
 `independent_audit.py` uses `fractions.Fraction`, not any C++ determinant code,
-to rebuild all 3,847 sampled placements and Gram matrices, solve their
-bordered systems, and recompute $Q$ directly from original tree distances.
-All 3,847 audits passed.  Of these, 538 sampled stationary points had strictly
-positive weights; all had $\lambda\ge0$, and the smallest sampled positive
-$\lambda$ was $136049886/35206021$.  This sample audit is supplementary: the
+to rebuild all 3,887 sampled placements and Gram matrices (including 38 with
+an empty centre), solve their bordered systems, and recompute $Q$ directly
+from original tree distances. All 3,887 audits passed.  Of these, 546 sampled
+stationary points had strictly positive weights; all had $\lambda\ge0$, and
+the smallest sampled positive $\lambda$ was $53549964/12648049$.  The exact
+sampled identities vary with OpenMP scheduling; all census decisions do not.
+This sample audit is supplementary: the
 exhaustive argument uses the full exact C++ census and its all-equation
 substitution checks.
 
-Full outputs are in `results/path_full.out`, `results/triangle_full.out`, and
-`results/independent_audit.out`.  All four singular/negative output files are
-empty.
+Full outputs are in `results/path_full.out`, `results/triangle_full.out`,
+`results/emptycentre_full.out`, and `results/independent_audit.out`.  All six
+singular/negative output files are empty.

@@ -250,6 +250,16 @@ static void log_instance(FILE *out,const char *kind,int sector,const int sp[5],c
 // sp=(A,B,C,D=U+V,V); all six blocks nonempty is checked by callers.
 static inline void process(int sector,const int sp[5]){
  Stats &st=stats[sector][omp_get_thread_num()];st.generated++;
+ int block[5]={sp[0],sp[1],sp[2],sp[3]^sp[4],sp[4]};
+ bool valid=((sp[3]&sp[4])==sp[4]);
+ for(int i=0;i<5;i++){if(!block[i])valid=false;
+  for(int j=i+1;j<5;j++)if(block[i]&block[j])valid=false;}
+ if(!valid){st.failures++;
+  #pragma omp critical
+  {fprintf(negative_file,"INVALID_PLACEMENT sector=%d splits=%d,%d,%d,%d,%d\n",
+           sector,sp[0],sp[1],sp[2],sp[3],sp[4]);}
+  return;
+ }
  int G[5][5];for(int i=0;i<5;i++)G[i][i]=phi[sp[i]];
  for(int i=0;i<5;i++)for(int j=i+1;j<5;j++){
   int z=(i==3&&j==4)?cross(sp[4],FULL^sp[3]):cross(sp[i],sp[j]);
@@ -278,7 +288,7 @@ static inline void process(int sector,const int sp[5]){
  st.negative++;log_instance(negative_file,"NEGATIVE",sector,sp,G,det,V,vv);
 }
 
-static void run_triangles(int firstA,int lastA){
+static void run_triangles(int firstA,int lastA,bool centre_empty){
  uint64_t triples=0;double start=omp_get_wtime();
  #pragma omp parallel for schedule(dynamic,2) reduction(+:triples)
  for(int A=firstA;A<=lastA;A++){
@@ -292,26 +302,32 @@ static void run_triangles(int firstA,int lastA){
     // Sector 0: the three short arms are A<B<C. U,V,centre partition rest.
     int rem=FULL^(A|B|C);
     for(int U=rem;U;U=(U-1)&rem){int r2=rem^U;
-     for(int V=r2;V;V=(V-1)&r2){int centre=r2^V;if(!centre)continue;
+     if(centre_empty){
+      if(r2){int sp[5]={A,B,C,rem,r2};process(0,sp);}
+     }else for(int V=r2;V;V=(V-1)&r2){int centre=r2^V;if(!centre)continue;
       int sp[5]={A,B,C,U|V,V};process(0,sp);
-    }}
+     }}
     // Sectors 1..3: unique D in the negative triangle; other two are arms.
     for(int di=0;di<3;di++){
      int D=M[di],X=M[(di+1)%3],Y=M[(di+2)%3];if(X>Y)std::swap(X,Y);
      int outside=FULL^(D|X|Y);
      for(int V=D;V;V=(V-1)&D){int U=D^V;if(!U)continue;
-      for(int R=outside;R;R=(R-1)&outside){int centre=outside^R;if(!centre)continue;
+      if(centre_empty){
+       if(outside){int sp[5]={X,Y,outside,D,V};process(1+di,sp);}
+      }else for(int R=outside;R;R=(R-1)&outside){int centre=outside^R;if(!centre)continue;
        int sp[5]={X,Y,R,D,V};process(1+di,sp);
-     }}
+      }}
     }
     // Sectors 4..6: unique V in the negative triangle; other two are arms.
     for(int vi=0;vi<3;vi++){
      int V=M[vi],X=M[(vi+1)%3],Y=M[(vi+2)%3];if(X>Y)std::swap(X,Y);
      int outside=FULL^(V|X|Y);
      for(int U=outside;U;U=(U-1)&outside){int r2=outside^U;
-      for(int R=r2;R;R=(R-1)&r2){int centre=r2^R;if(!centre)continue;
+      if(centre_empty){
+       if(r2){int sp[5]={X,Y,r2,U|V,V};process(4+vi,sp);}
+      }else for(int R=r2;R;R=(R-1)&r2){int centre=r2^R;if(!centre)continue;
        int sp[5]={X,Y,R,U|V,V};process(4+vi,sp);
-     }}
+      }}
     }
    }
   }
@@ -319,7 +335,7 @@ static void run_triangles(int firstA,int lastA){
  fprintf(stderr,"triangle enumeration: triples=%llu seconds=%.3f\n",(unsigned long long)triples,omp_get_wtime()-start);
 }
 
-static void run_paths(int firstA,int lastA){
+static void run_paths(int firstA,int lastA,bool centre_empty){
  uint64_t cores=0;double start=omp_get_wtime();
  #pragma omp parallel for schedule(dynamic,2) reduction(+:cores)
  for(int P1=firstA;P1<=lastA;P1++){
@@ -336,8 +352,7 @@ static void run_paths(int firstA,int lastA){
      bool mixed=(ab+bd<0&&bd>=0&&ac+cd>=0&&
                  cross(P4,FULL^P1^P4)<0);
      int p2outside=cross(P2,outside);
-     for(int R=outside;R;R=(R-1)&outside){
-      int centre=outside^R;if(!centre)continue;
+     auto do_R=[&](int R){
       if(mixed){
        int sp[5]={P2,P3,R,P1|P4,P4};process(7,sp);
       }
@@ -348,6 +363,11 @@ static void run_paths(int firstA,int lastA){
          ab+bc+bd+p2outside-cross(R,P2)>=0){
        int sp[5]={P1,P3,P4,R|P2,P2};process(8,sp);
       }
+     };
+     if(centre_empty){
+      if(outside)do_R(outside);
+     }else for(int R=outside;R;R=(R-1)&outside){
+      int centre=outside^R;if(!centre)continue;do_R(R);
      }
     }
    }
@@ -382,18 +402,22 @@ static void print_stats(){
 }
 
 int main(int argc,char**argv){
- if(argc<2||(std::string(argv[1])!="triangle"&&std::string(argv[1])!="path")){
-  fprintf(stderr,"usage: %s triangle|path\n",argv[0]);return 2;
+ if(argc<2||(std::string(argv[1])!="triangle"&&std::string(argv[1])!="path"&&std::string(argv[1])!="emptycentre")){
+  fprintf(stderr,"usage: %s triangle|path|emptycentre\n",argv[0]);return 2;
  }
+ std::string mode=argv[1];
  int first=argc>2?atoi(argv[2]):1,last=argc>3?atoi(argv[3]):FULL;
  if(first<1||last>FULL||first>last){fprintf(stderr,"bad mask range\n");return 2;}
  init_tables();init_stats();selftest_tables_and_direct_q();selftest_determinants();selftest_signing();
- if(std::string(argv[1])=="triangle"){
+ if(mode=="triangle"){
   singular_file=fopen("results/singular_triangle.txt","w");negative_file=fopen("results/negative_triangle.txt","w");
   audit_file=fopen("results/kkt_audit_triangle.txt","w");
- }else{
+ }else if(mode=="path"){
   singular_file=fopen("results/singular_path.txt","w");negative_file=fopen("results/negative_path.txt","w");
   audit_file=fopen("results/kkt_audit_path.txt","w");
+ }else{
+  singular_file=fopen("results/singular_emptycentre.txt","w");negative_file=fopen("results/negative_emptycentre.txt","w");
+  audit_file=fopen("results/kkt_audit_emptycentre.txt","w");
  }
  if(!singular_file||!negative_file||!audit_file){perror("output");return 2;}
  // Determinant identity self-test: star3 extended with two zero-like blocks is
@@ -401,7 +425,9 @@ int main(int argc,char**argv){
  int I[5][5]={{1,0,0,0,0},{0,1,0,0,0},{0,0,1,0,0},{0,0,0,1,0},{0,0,0,0,1}};
  if(det5(I)!=1){fprintf(stderr,"det self-test failed\n");return 2;}
  for(int i=0;i<5;i++)if(det5(I,i)!=1){fprintf(stderr,"adjugate self-test failed\n");return 2;}
- if(std::string(argv[1])=="triangle")run_triangles(first,last);else run_paths(first,last);
+ if(mode=="triangle")run_triangles(first,last,false);
+ else if(mode=="path")run_paths(first,last,false);
+ else{run_triangles(first,last,true);run_paths(first,last,true);}
  print_stats();fclose(singular_file);fclose(negative_file);
  uint64_t bad=0;for(auto &s:aggregate)bad+=s.negative+s.failures+s.singular;
  fclose(audit_file);
