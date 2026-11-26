@@ -109,8 +109,20 @@ variables and copositivity is decided on the faces of the simplex. Two cases:
   and `11,304,752` interior tests: no negative value, the only singular Gram being
   `48I − 24(J−I) = 24Σ(wᵢ−wⱼ)²`. Certificate in [`star_certificate/`](star_certificate/).
 
-The consequence for everything below: the `k ≤ 3` part of the conjecture is **not** in doubt, and any
-counterexample must have at least four edges. It also retires the `Φ ≤ 48` route, which was an
+**Extension: five vertices, `k = 4`, is also done.** A tree with 5 vertices is a path, `K_{1,4}`, or
+the T. Path: the one-line argument. `K_{1,4}`: compare with the path energy at positions `s_iwᵢ`,
+`Q = Q_line + 4Σ_{s_i=s_j} g_ij w_iw_j`; if the graph of negative `g_ij` is bipartite, take its two
+parts as the signs and every survivor is `≥ 0`; if it is disconnected, the components are face
+instances; if it is connected non-bipartite it is a paw, a diamond or `K₄`, enumerated exhaustively
+(1,571,432 configurations, 677,240 interior stationary points, all positive). The T: line
+positions `a+b, b, 0, −c, −d` reproduce every distance except `C–D`, giving
+`Q_T = ⟨p,Lp⟩ + 4cd H(C,D)` and a second identity that between them leave three finite kinds,
+enumerated over 92,668,704 configurations with 17,155,536 interior stationary points all positive;
+the 576 singular cases are two rank-3 Grams whose adjugate has a zero entry, so no interior
+stationary point exists. Both identities verified here to `2×10⁻¹⁵`.
+
+So: **`Q ≥ 0` for every tree with at most 5 vertices**, unconditionally, and any counterexample to the
+conjecture needs **at least five edges**. It also retires the `Φ ≤ 48` route, which was an
 attempt to make exactly this range unconditional by another means.
 
 ## 4. The conjecture
