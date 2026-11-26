@@ -208,7 +208,7 @@ For a split `A | Aᶜ` put
 
     Φ(A) = 10·#{rank-1 pairs crossing} − 9·#{rank-2 pairs crossing}.
 
-Writing `m = |A|`, `n₁`, `n₂` for the crossing counts (so `n₁ + n₂ = m(16−m)`), three exact forms
+Writing `m = |A|`, `n₁`, `n₂` for the crossing counts (so `n₁ + n₂ = m(16−m)`), these exact forms
 hold on every split ✓:
 
     Φ(A) = 10m(16−m) − 19n₂(A) = 10n₁(A) − 9m(16−m) = 19n₁(A) − 9n₂(A)
