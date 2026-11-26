@@ -86,6 +86,28 @@ the two three-edge shapes give no negative interior value, the smallest being `7
 `11.21` (path) — consistent with the star at `k = 3` being the only tight case.
 [`small_trees.py`](small_trees.py).
 
+## 3b. The star shape is now settled unconditionally
+
+`k = 3` for the three-legged star with four vertices is **proved**, with a certificate that
+compiles and runs in 1.7 s: [`star_certificate/`](star_certificate/). The reduction is the one
+above (vertices `Φ ≥ 24`, edges the two-cut condition, interior via `λ = Δ/σ`, `w = v/σ` with
+`v = adj(G)𝟏`), the case split on the number of negative off-diagonals is valid because two
+negatives always share a leg and leg permutation preserves copositivity, and the only singular
+Gram occurring is `G₀ = 48I − 24(J−I)` with kernel spanned by `𝟏`, where `wᵀG₀w = 24Σ(wᵢ−wⱼ)²`
+is an explicit sum of squares.
+
+Counts, reproduced from a clean compile:
+
+    3^16 - 2·2^16 + 1 = 42,915,650 ordered nonempty disjoint pairs
+    1,779,744 of them negative;  0 bad two-cut forms;  0 tight negatives
+    11,304,752 interior tests = 483,360 no-interior + 10,821,200 positive + 192 zero-SOS
+    negative = 0, unknown = 0, PASS
+
+Independent checks: `min Φ = 24` over proper nonempty splits, and the negative-pair fraction in a
+uniformly sampled 20,000 ordered disjoint pairs is `0.04315` against `1,779,744/42,915,650 =
+0.04147` (s.d. `0.0014`, `z = 1.19`). **Scope:** this settles the star shape only. The path of
+length 3 is a separate case and remains open.
+
 ## 4. A reachable theorem
 
 Every map of the 16 cells onto a tree with **at most 4 vertices** — the star is one — is a finite
