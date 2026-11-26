@@ -1,0 +1,11 @@
+triangle enumeration: triples=141568 seconds=90.875
+sector 0 generated=929917248 disconnected=916599808 signed_ok=0 kkt=13317440 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 1 generated=92684832 disconnected=83688918 signed_ok=0 kkt=8995914 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 2 generated=209968544 disconnected=188968030 signed_ok=0 kkt=21000514 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 3 generated=299807872 disconnected=269753516 signed_ok=0 kkt=30054356 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 4 generated=929917248 disconnected=836947824 signed_ok=0 kkt=92969424 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 5 generated=929917248 disconnected=841531892 signed_ok=0 kkt=88385356 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 6 generated=929917248 disconnected=844476556 signed_ok=0 kkt=85440692 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 7 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+sector 8 generated=0 disconnected=0 signed_ok=0 kkt=0 singular=0 negative=0 skipped_triangle=0 wrong_sector=0
+TOTAL generated=4322130240 disconnected=3981966544 signed_ok=0 kkt=340163696 no_stationary=0 nonpositive_w=300756896 singular=0 zero_lambda=0 negative=0 skipped_triangle=0 wrong_sector=0 failures=0

@@ -497,7 +497,12 @@ rational elimination, with the shared-`λ` lemma of §6.1 covering consistent fa
   placements (independently confirmed by a Burnside count over the same actions). Folding closes
   `750,818,561` of them; of the remaining `11,918,534` the bordered system is inconsistent for 2 and
   uniquely solvable for the rest, and **no Gram has a solution with all five weights positive and
-  `λ < 0`**. Re-run here: 4 m 45 s, same numbers.
+  `λ < 0`**. Re-run here: 4 m 45 s, same numbers. A second, independent census of the same family —
+  a different decomposition, by disjoint-triangle, mixed-path and `C₅`-path sectors rather than by
+  orbits — reaches the same verdict on `386,599,952` full-face systems, none with `w > 0` and
+  `λ < 0`, and it reproduces here too
+  ([`certificates/arms1112_second/`](certificates/arms1112_second/): `340,163,696` systems in the
+  triangle sectors, `46,436,256` in the path sectors).
 * **Centre empty.** The centre has degree 4, so it does not contract (§6.4) — this is a genuine
   six-vertex family, not a five-vertex one. Forbidding the centre label, normalising cell 0 to a leaf
   (144 residual symmetries) and requiring the other five labels to be present gives `184,267,304`
