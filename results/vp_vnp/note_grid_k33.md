@@ -467,8 +467,19 @@ matrix, so the tree does not contract to five vertices):
     arms(1,2,2):    a = {5,8,9,11,13}, u·b = {4,6,14}, b = {14}, u·c = {0,2,3}, c = {0,3}
                     Φ = (94, 48, 36, 48, 52),  8 negative pairs, again a residual.
 
-Both were found by search and then verified exactly; a printed witness for arms `(1,1,1,2)` in the
-swarm report does not reproduce (its block listing overlaps its own remainder, and recomputing gives
+**The trap that has cost two submissions.** An unlabelled vertex can be suppressed only when its
+degree is 2. A vertex of degree `≥ 3` that carries no matrix is **not** a contraction: the minimal
+subtree still has it, and the instance is still a tree with that many vertices, so an "at most five
+vertices" theorem does not apply to it. Two independent submissions closed arms `(1,1,1,2)` by
+enumerating surjective placements and dismissing the rest as "at most five image points", which is
+exactly this error. For `K_{1,5}` the same trap was avoided only because that enumeration left the
+centre fibre free (§6.1); for arms `(1,1,1,2)` the empty-centre case is still open — every placement
+with the centre empty is a genuine six-vertex instance, and sampling 3,000 of them (exact minimum over
+every face of the simplex) gives a smallest value of `1168/195 ≈ 5.99 > 0`, no counterexample but no
+proof either.
+
+Both witnesses were found by search and then verified exactly; a printed witness for arms `(1,1,1,2)`
+in a swarm report does not reproduce (its block listing overlaps its own remainder, and recomputing gives
 five negative pairs, not eight), but its `Φ` vector is the one above, so the report's conclusion
 stands and its transcription is what failed.
 
