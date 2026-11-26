@@ -310,7 +310,7 @@ non-orthogonal idempotent (`625/16 > 5009/200`). The paper states it for project
 conflict — but the paper's §3 never says what happens off the orthogonal locus, and the Atlas does
 (B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.
 
-## 13. Pending paper edits, found after the freeze
+## 13. The edits found after the freeze, and how each was applied
 
 **Applied** in the final pass (`.tex` md5 `cd444596…`, patch 12 hunks): the four below, P5, P6 and
 `edits/04`, which the swarm's last five submissions added while the paper was frozen. The wording each
