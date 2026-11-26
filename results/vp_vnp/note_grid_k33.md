@@ -533,7 +533,8 @@ dispatched for the other shapes with a bordered-KKT test.
 That test has not been carried out for this shape. The two nested pairs make its negative-set
 combinatorics richer than the star's (a negative entry can be nested-disjoint in either direction),
 and the natural certificate is larger; nothing here shows the shape is *hard*, only that it is
-unfinished.
+unfinished. Note also that its centre has degree 3, so an empty centre is again a genuine six-vertex
+family (§6.4) and any certificate for this shape must enumerate it rather than contract it.
 ### 6.4 The trap, and an earlier route to two of the shapes
 
 **The trap.** An unlabelled vertex can be suppressed only when its degree is 2. A vertex of degree
