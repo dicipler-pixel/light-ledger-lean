@@ -41,7 +41,7 @@ not close. The paper defines `r = √(E₀E_π)` and says the quadratic's roots 
 hoppings). A9 substituted `r := E₀E_π` and evaluated at `w′²`, `v′²`. In the paper's reading every step of
 the proof is an exact identity — the quadratic is `(x−w²)(x−v²)`, `w² − v′² = ½(u²+r²+D)`,
 `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)`, and the converse closes on `u² = r²`. The two numbers A9 printed
-(`−0.031515`, `−0.178356`) are `−21/200 ± 3√6/100`: precisely what the misreading computes. A9's real
+(`−0.031515`, `−0.178485`) are `−21/200 ± 3√6/100`: precisely what the wrong-roots misreading computes. A9's real
 witness is `−21/200 + 3√6/100`; the paper's quadratic vanishes at `{9/100, 1} = {v², w²}`.
 
 Reproduce: `python3 results/scripts/exit_v4_thm54_check.py` (prints the paper's four identities and A9's

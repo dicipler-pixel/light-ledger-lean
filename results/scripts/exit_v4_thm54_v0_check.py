@@ -1,4 +1,4 @@
-"""Thm 5.4(b), proof gap at v = 0 (register entry A10).
+"""Thm 5.4(b), proof gap at v = 0 (register entry A13).
 
 The proof uses F(D)F(-D) = W r^2 u^2 (W+r)^2 (W-r)(u^2-r^2) and then "Since 0 < r < W and u > 0,
 F(D)=0 forces u^2 = r^2".  At v = 0 the factor (W-r) vanishes, and F need not vanish.

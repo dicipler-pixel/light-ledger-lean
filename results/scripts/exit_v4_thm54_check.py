@@ -7,7 +7,10 @@ So r is the SQUARE ROOT of E0*Epi, and the roots are w^2, v^2 (the opened hoppin
 
 Result: every step is an exact identity. The withdrawn finding A9 substituted r := E0*Epi and
 evaluated the quadratic at w'^2, v'^2; both are misreadings, and its two numeric witnesses
-(-0.031515 and -0.178356) are what that misreading computes.
+(-0.031515 and -0.178485) are what the *wrong-roots* reading computes: the paper's own quadratic
+evaluated at the hidden-band values w'^2, v'^2 instead of the opened w^2, v^2.  Note Q(w'^2) = -u^2 w'^2 is
+independent of r, so that number cannot discriminate between the two readings of r at all -- only the v'^2
+value can, and it is the one that changes sign (+0.110914) when r is read as E0*Epi as well.
 """
 import sympy as sp
 
@@ -37,21 +40,24 @@ print("(3) F(D)F(-D) - W r^2 u^2 (W+r)^2 (W-r) (u^2-r^2) =",
 print("(4) F = 0 on the Petermann line u = r (D = 2Wu) :",
       sp.simplify(F.subs(D, 2*W*u).subs(r, u)))
 
-# --- the withdrawn finding A9, reproduced ---
-print("\n--- what A9 computed: r set to E0*Epi (not its square root), roots w'^2, v'^2 ---")
+# --- the withdrawn finding A9: the three readings, side by side ---
+print("\n--- A9 withdrawal: what each reading of the printed quadratic gives at (v,w,u) = (3/10,1,1/2) ---")
 v, w, uu = sp.Rational(3, 10), sp.Integer(1), sp.Rational(1, 2)
 E0 = sp.sqrt((v + w)**2 - uu**2); Ep = sp.sqrt((w - v)**2 - uu**2)
 Wv = (E0 + Ep)/2; vpv = (E0 - Ep)/2
-r2 = sp.simplify(E0*Ep); rv = sp.sqrt(r2)
-print("W = w' =", sp.nsimplify(sp.simplify(Wv), [sp.sqrt(6)]), "  w'^2 =", sp.nsimplify(sp.simplify(Wv**2), [sp.sqrt(6)]))
-print("r = sqrt(E0Epi) =", sp.nsimplify(sp.simplify(rv), [sp.sqrt(6)]), "  r^2 =", sp.nsimplify(sp.simplify(r2), [sp.sqrt(6)]))
-print("v'^2 =", sp.nsimplify(sp.simplify(vpv**2), [sp.sqrt(6)]))
-Q_A9 = x**2 - (2*Wv**2 - r2 + uu**2)*x + Wv**2*(Wv**2 - r2)
-print("A9's Q at v'^2 =", sp.nsimplify(sp.simplify(Q_A9.subs(x, vpv**2)), [sp.sqrt(6)]),
-      "  [A9 printed -0.031515]")
-print("A9's Q at w'^2 =", sp.nsimplify(sp.simplify(Q_A9.subs(x, Wv**2)), [sp.sqrt(6)]),
-      "  [A9 printed -0.178356]")
-print("A9's Q at the paper's w^2 = 1 :", sp.nsimplify(sp.simplify(Q_A9.subs(x, 1)), [sp.sqrt(6)]))
-Q_paper = x**2 - (2*Wv**2 - r2 + uu**2)*x + Wv**2*(Wv**2 - r2)   # identical coefficients, r^2 in both
-print("the paper's Q has roots", sp.solve(sp.expand(Q_paper), x), "(these are w^2 and v^2)")
-print("so the printed quadratic is (x - w^2)(x - v^2) with the paper's r; A9 used (x - w'^2)(x - v'^2)")
+r2 = sp.simplify(E0*Ep)                 # E0*Epi  ...  note r = sqrt(r2) in the paper
+x = sp.symbols('x')
+Q_paper  = x**2 - (2*Wv**2 - r2   + uu**2)*x + Wv**2*(Wv**2 - r2)    # r^2 = E0Epi   (the paper)
+Q_double = x**2 - (2*Wv**2 - r2**2 + uu**2)*x + Wv**2*(Wv**2 - r2**2) # r := E0Epi and squared as well
+fmt = lambda e: f"{float(sp.N(e)):+.6f}"
+print("  W = w' =", sp.nsimplify(Wv), "  r = sqrt(E0Epi) =", sp.nsimplify(sp.sqrt(r2)), "  v'^2 =", sp.nsimplify(vpv**2))
+print("  (1) paper: r = sqrt(E0Epi), roots w^2, v^2     ->",
+      fmt(Q_paper.subs(x, 1)), fmt(Q_paper.subs(x, sp.Rational(9, 100))), "  (0, 0: the paper is right)")
+print("  (2) wrong roots only: same Q at w'^2, v'^2      ->",
+      fmt(Q_paper.subs(x, Wv**2)), fmt(Q_paper.subs(x, vpv**2)))
+print("  (3) both wrong: r := E0Epi as well              ->",
+      fmt(Q_double.subs(x, Wv**2)), fmt(Q_double.subs(x, vpv**2)),
+      "  roots", [fmt(t) for t in sp.solve(Q_double, x)])
+print("  and Q(W^2) = -u^2 W^2 =", fmt(-uu**2*Wv**2),
+      "-- independent of r, so the w'^2 witness cannot discriminate (2) from (3);")
+print("      only the v'^2 value does: -0.031515 under (2), +0.110914 under (3).")

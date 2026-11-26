@@ -22,7 +22,8 @@ With the paper's own reading, every step of the proof of (b) is an exact identit
 * `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)` exactly, so `F(D) = 0` forces `u² = r²`;
 * on `u² = r²`: `s² = W/(W+u) = 1/(1+k′)` — the converse closes.
 
-**The two numbers the edit printed** (`−0.031515`, `−0.178356`) are what the misreading computes:
+**The two numbers the edit printed** (`−0.031515`, and `−0.178485` — an earlier draft of this note carried
+`−0.178356`, a transposition, corrected by the check swarm) are what the *wrong-roots* misreading computes:
 they are `−21/200 ± 3√6/100`. The paper's quadratic vanishes at its own roots `{9/100, 1} = {v², w²}`.
 Run [`../scripts/exit_v4_thm54_check.py`](../scripts/exit_v4_thm54_check.py) to see both side by side.
 

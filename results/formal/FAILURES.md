@@ -85,7 +85,7 @@ convention every step is an exact identity:
 * `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)` exactly, and `F = 0` on `u² = r²`.
 
 Both witnesses in the old entry are what the misreading computes: on `(v,w,u) = (3/10,1,1/2)` they are
-`−21/200 ± 3√6/100` = `−0.031515`, `−0.178356`, while the paper's quadratic vanishes at its own roots
+`−21/200 ± 3√6/100` = `−0.031515`, `−0.178485`, while the paper's quadratic vanishes at its own roots
 `{9/100, 1} = {v², w²}`. Reproduce with `results/scripts/exit_v4_thm54_check.py`, which runs the
 paper's convention and A9's side by side. The theorem was never in doubt, and neither is its proof.
 `results/edits/08` is withdrawn with it. **This is the one entry in this register that was not a defect
@@ -121,7 +121,7 @@ falls on a bond of weight `½(x_i+x_j+1) = 0`"), and note that `[P,T] = 0` alone
 Reproducers: `results/scripts/exit_v4_commutator_scope.py` (numeric, `t₂ = 0.3`, interior commutator `7.8e1`)
 and the swarm's `check_commutation_counterexample.py` (exact).
 
-**A10. The proof of Thm 5.4(b) needs `v = 0` separated: at `v = 0`, `W = r` and its factorisation
+**A13. The proof of Thm 5.4(b) needs `v = 0` separated: at `v = 0`, `W = r` and its factorisation
 proves nothing.** A real proof gap (found by the v4 swarm, member m10, and checked here symbolically in
 the paper's symbols). The proof writes *"Since `0 < r < W` and `u > 0`, `F(D) = 0` forces `u² = r²`"*, using
 `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)`. At `v = 0` one has `E₀ = E_π`, so `W = w′ = E₀` and `r = √(E₀E_π) = E₀`,
