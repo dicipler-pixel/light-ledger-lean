@@ -433,3 +433,19 @@ map: `1,267,923,109` five-tuples, `145,152` of them with an empty centre, histog
 1,026,077,928`, `k = 6: 222,762,301`, `k = 7: 19,082,880`, none with 8 or more, maximum exactly 7.
 Re-run here single-threaded in 5 m 14 s. So the shape has two independent proofs: this one and the
 bordered-KKT certificate, and the count is by far the shorter to check.
+
+**arms (1,2,2) is closed. Every tree with at most six vertices is now proved.** The last shape is the
+one where both cheap instruments fail — 12 residual negative sets per rooting, realizable — so it took
+the full bordered-KKT treatment over an enumeration that places **no** restriction on the fibres:
+`22,781,583,457` candidates up to the 1152 rank-preserving affine permutations, of which folding closes
+`22,706,476,973`, positive definiteness `54,938,987`, a nonsingular bordered system with no negative
+solution `10,404,655`, a zero row `4,910,985`, and `4,851,857` go to the singular follow-up; the five
+categories sum to the total exactly and there are **0** negative nonsingular solutions. The singular
+occurrences deduplicate to `134,605` Grams: 1 inconsistent, `116,863` with `λ > 0`, 5 with `λ = 0`, and
+`17,736` with `λ < 0`, each of which exact rational Fourier–Motzkin elimination proves has **no**
+strictly positive member. Re-run here end to end: every count and the Fourier–Motzkin pass reproduce.
+
+The reason this shape closed after three earlier submissions on other shapes were rejected is the same
+reason in each case: **no nonemptiness restriction**, so an empty centre is enumerated rather than
+argued away. With boundary faces contracting every edge to at most five vertices, the theorem now reads
+`Q ≥ 0` for every tree with at most six vertices, unconditionally.

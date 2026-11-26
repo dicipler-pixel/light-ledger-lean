@@ -1,0 +1,5 @@
+PASS all 65536 Phi masks directly
+PASS 5000 direct-Q and all-32-signing comparisons
+PASS 3000 Bareiss/permutation determinant comparisons
+PASS 200 random placements have admitted grid-group representatives
+ALL SELFTESTS PASS

@@ -1,0 +1,13 @@
+job 0 final JOB 0 candidate 16349694208 afterLeaf 16349694208 fold 16289078362 pd 44432285 stationary 7497804 zero 4371958 dup 0 singular 4313799 NEG 0
+job 0 unique singular records written 116530
+job 1 final JOB 1 candidate 4115567666 afterLeaf 4115567666 fold 4103650075 pd 8913425 stationary 2022929 zero 491103 dup 0 singular 490134 NEG 0
+job 1 unique singular records written 41086
+job 2 final JOB 2 candidate 846344928 afterLeaf 846344928 fold 845163920 pd 894231 stationary 243683 zero 26264 dup 0 singular 16830 NEG 0
+job 2 unique singular records written 1259
+job 3 final JOB 3 candidate 1469976655 afterLeaf 1469976655 fold 1468584616 pd 699046 stationary 640239 zero 21660 dup 0 singular 31094 NEG 0
+job 3 unique singular records written 1875
+TOTALS {'candidate': 22781583457, 'afterLeaf': 22781583457, 'foldok': 22706476973, 'pdok': 54938987, 'stationaryok': 10404655, 'zeroRow': 4910985, 'dupRow': 0, 'singular': 4851857, 'negative': 0}
+every candidate accounted for: 22781583457
+negative nonsingular stationary points: 0
+union of distinct singular Gram matrices: 134605
+NONSINGULAR CERTIFICATE PASS; singular records ready for exact RREF/Fourier--Motzkin

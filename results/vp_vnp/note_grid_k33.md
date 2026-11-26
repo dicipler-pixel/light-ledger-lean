@@ -3,9 +3,9 @@
 **Abstract.** Let `S = M₂(F₂)` and `d(A,B) = rank(A−B)`. For a placement of the sixteen matrices into
 a metric space let `R` be the mean of `d²` over the 48 pairs of rank 2 divided by its mean over the 72
 pairs of rank 1. We conjecture `R ≤ 5/3` for every **tree** metric, with equality at a three-legged
-star, and prove it for every path, for every tree with at most five vertices, and for five of the six
-shapes a tree on six vertices can have; the sixth is open and is shown to resist the method that
-settles the others. The machinery is a grid
+star, and prove it for **every tree with at most six vertices** — all paths, all trees with at most
+five vertices, and all six shapes a tree on six vertices can have. What remains open is the
+conjecture in general. The machinery is a grid
 structure on `M₂(F₂)` — one complementary pair of 2-dimensional subspaces — which turns the problem
 into a statement about a 4×4 array, a cut functional `Φ ≥ 24`, a folding identity that reduces the
 conjecture to a choice of signs, a matching lemma, and an exact bordered-KKT criterion for what is
@@ -13,10 +13,11 @@ left. The same ratio is exactly `3/2` for Euclidean space, `5/2` for three segme
 for all metric spaces, so the tree value, if the conjecture holds, lies strictly between the first two.
 
 **Status.** The bound is a **conjecture**. It is proved for every path and for every tree with at
-most five vertices. At six vertices, five of the six shapes are proved: P₆ by the path argument, the
-double star and arms `(1,1,3)` by folding plus the matching lemma, and `K_{1,5}` and arms `(1,1,1,2)`
-by folding plus an exact bordered-KKT certificate. arms `(1,2,2)` is the one shape left open, with an
-explicit witness that it resists the matching lemma. Nothing
+most five vertices. At six vertices, all six shapes are proved: P₆ by the path argument, the double
+star and arms `(1,1,3)` by folding plus the matching lemma, and `K_{1,5}`, arms `(1,1,1,2)` and arms
+`(1,2,2)` by folding plus an exact bordered-KKT certificate — the last over an enumeration that
+places no restriction on the fibres. So the theorem holds for **every tree with at most six
+vertices**, and what remains open is the conjecture in general. Nothing
 here closes the general case, and this note says at each step which kind of evidence a statement has:
 *proved*, *exhaustively enumerated* (a finite check, with the counts and the script), or
 *verified at this revision* (recomputed by [`verify_paper_claims.py`](verify_paper_claims.py), whose
@@ -409,14 +410,16 @@ the criterion being copositivity of the `Z`-matrix `diag(Φ) − |G_H|` on the a
 rather than `H` being a matching. `K_{1,5}` and arms `(1,1,1,2)` were then closed by testing precisely
 that criterion exhaustively (§6.1, §6.2); arms `(1,2,2)` has not been (§6.3).
 
-## 6. Six vertices: five shapes proved, one open
+## 6. Six vertices: all six shapes proved
 
 A tree on six vertices is one of six shapes. Three of them are settled **without enumerating
 placements** — P₆ by §4.1, and the double star and arms `(1,1,3)` by folding plus the matching lemma
 (§5.8), whose residual classification comes out empty for those two shapes at every rooting.
 `K_{1,5}` is proved by folding plus an exact bordered-KKT certificate over its two residual sectors
-(§6.1), and arms `(1,1,1,2)` by the same instrument applied to its two families, the surjective
-placements and the ones with an empty centre (§6.2). arms `(1,2,2)` is the one shape left (§6.3).
+(§6.1), arms `(1,1,1,2)` by the same instrument applied to its two families (§6.2), and arms
+`(1,2,2)` by it as well, over an enumeration that places no restriction on the fibres (§6.3). So
+every tree on six vertices is settled, and with §4 the theorem holds for every tree with at most six
+vertices.
 
 | shape | status |
 |---|---|
@@ -425,7 +428,7 @@ placements and the ones with an empty centre (§6.2). arms `(1,2,2)` is the one 
 | arms `(1,1,3)` | **proved** — the same: zero residuals for every rooting ✓ |
 | `K_{1,5}` | **proved** — folding + an exact triangle/`C₅` KKT certificate, §6.1 |
 | arms `(1,1,1,2)` | **proved** — folding + bordered-KKT certificate on both families, §6.2 |
-| arms `(1,2,2)` | **open** — residuals exist *and are realizable*, §6.3 |
+| arms `(1,2,2)` | **proved** — folding + bordered-KKT over all placements, §6.3 |
 
 The double-star and arms `(1,1,3)` entries replace what an earlier draft recorded as closed by
 enumerating `10⁹`–`10¹⁰` representatives: those enumerations were run by swarm members and never
@@ -526,20 +529,37 @@ placements whose negative set is a *residual* — neither satisfiable nor matchi
 witnesses (§6.3). The certificate succeeds because the bordered-KKT test is stronger than folding, not
 because frustration is absent.
 
-### 6.3 arms `(1,2,2)`: the one shape still open
+### 6.3 arms `(1,2,2)`: closed, and with it every tree on six vertices
 
-Twelve residual negative sets per rooting (smallest of size 8 ✓), and they are **realizable by
-strictly nested placements** — for instance `a = {5,8,9,11,13}`, `u·b = {4,6,14}`, `b = {14}`,
-`u·c = {0,2,3}`, `c = {0,3}`, with `Φ = (94, 48, 36, 48, 52)`, eight negative pairs, the negative set
-itself a residual ([`verify_matching_lemma.py`](verify_matching_lemma.py), part 6). So neither folding
-nor the matching lemma applies, and the shaded region that remains is exactly the one §6.1 and §6.2
-dispatched for the other shapes with a bordered-KKT test.
+This is the shape where both cheap instruments fail: `12` residual negative sets per rooting, realizable
+(§5.8), so neither folding nor the matching lemma decides it. The certificate
+([`certificates/arms122/`](certificates/arms122/)) enumerates **every** placement — with no
+restriction that the six fibres be nonempty, so an empty centre, a required Steiner vertex of degree 3
+(§6.4), is enumerated rather than argued away — up to the `1152` rank-preserving affine permutations,
+with no tree-automorphism quotient. Boundary faces contract every edge to at most five vertices, so
+§4.3 covers them; the interior is the bordered test. Of `22,781,583,457` candidates:
 
-That test has not been carried out for this shape. The two nested pairs make its negative-set
-combinatorics richer than the star's (a negative entry can be nested-disjoint in either direction),
-and the natural certificate is larger; nothing here shows the shape is *hard*, only that it is
-unfinished. Note also that its centre has degree 3, so an empty centre is again a genuine six-vertex
-family (§6.4) and any certificate for this shape must enumerate it rather than contract it.
+    closed by folding                                 22,706,476,973
+    positive definite (exact Sylvester)                   54,938,987
+    nonsingular bordered system, no negative solution     10,404,655
+    zero row (so λ = 0 forced)                             4,910,985
+    singular, sent to the exact follow-up                  4,851,857
+    negative nonsingular solutions                                 0
+
+and the five categories sum to the total exactly. The `4,851,857` singular occurrences deduplicate to
+`134,605` distinct Grams; recomputed independently from their vertex labels and solved by rational
+Gauss–Jordan, they give 1 inconsistent, `116,863` with `λ > 0`, 5 with `λ = 0` and `17,736` with
+`λ < 0` — and for each of those last, exact rational Fourier–Motzkin elimination proves the affine
+family has **no strictly positive member**. That is the check the shared-`λ` lemma cannot supply on its
+own, and it is what makes the singular case closed rather than deferred.
+
+Re-run here end to end: all four job counts, the reconciliation, the `134,605` Grams and the
+`17,736`-family Fourier–Motzkin pass reproduce exactly, in about 20 minutes on four cores.
+
+**Theorem.** `Q ≥ 0` for every tree with at most six vertices, unconditionally — every path, every tree
+with at most five vertices (§4), and all six shapes on six vertices (§6.1–§6.3).
+
+
 ### 6.4 The trap, and an earlier route to two of the shapes
 
 **The trap.** An unlabelled vertex can be suppressed only when its degree is 2. A vertex of degree
@@ -646,16 +666,16 @@ rational trees; the five ratio instances; and the two-cut witness.
 
 ## 10. What is open
 
-1. **arms `(1,2,2)`** (§6.3): realizable residuals exist, so the matching lemma stops there; the
-   bordered-KKT test that closed `K_{1,5}` and arms `(1,1,1,2)` has not been carried out for it.
-3. **The general conjecture**, which the six-vertex case would not settle: the obstruction is
-   `k`-wise (§8), so a proof has to handle every laminar family at once.
-4. **Two named obstructions.** Folding cannot pass a frustrated signing (§5.3), and the matching
+1. **The conjecture for seven or more vertices.** Every tree with at most six is settled (§6.3), by an
+   enumerative method that does not extend to larger trees, so a general proof is a different problem.
+   §8's `k`-wise obstruction says it cannot be pairwise: the extremal star saturates all three
+   pairwise bounds at once, so a proof has to couple the whole laminar family.
+2. **Two named obstructions.** Folding cannot pass a frustrated signing (§5.3), and the matching
    lemma stops at the residual sets (§5.8); `2WK − K∘K` is not positive semidefinite (§5.6), so a
    proof must use the small eigenvalues of `L` on the nine rank-1 character directions.
-5. **The one-point induction** (§8) is live: it needs `Q₀ ≥ T²/36` when `T < 0`, verified in 49,402
+3. **The one-point induction** (§8) is live: it needs `Q₀ ≥ T²/36` when `T < 0`, verified in 49,402
    exact tests and unproved.
-6. **The Walsh inequality** `E₉ ≥ −(21/2)E₆` of §5.7: the identity is proved, the inequality is the
-   conjecture, and it is the form in which the two obstacles above become a statement about Fourier
+4. **The Walsh inequality** `E₉ ≥ −(21/2)E₆` of §5.7: the identity is proved, the inequality is the
+   conjecture, and it is the form in which the obstacles above become a statement about Fourier
    coefficients — the negative rank-2 mass of `2WK − K∘K` must be carried by the nine rank-1
    directions, which are exactly the small eigenvalues `8` of `L`.

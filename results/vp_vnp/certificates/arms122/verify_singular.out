@@ -1,0 +1,16 @@
+progress 10000 {'consistent': 10000, 'nullity_1': 9940, 'lambda_positive': 8371, 'nullity_2': 60, 'lambda_negative': 1629}
+progress 20000 {'consistent': 20000, 'nullity_1': 19902, 'lambda_positive': 17737, 'nullity_2': 98, 'lambda_negative': 2263}
+progress 30000 {'consistent': 30000, 'nullity_1': 29874, 'lambda_positive': 27118, 'nullity_2': 126, 'lambda_negative': 2882}
+progress 40000 {'consistent': 40000, 'nullity_1': 39873, 'lambda_positive': 36847, 'nullity_2': 127, 'lambda_negative': 3153}
+progress 50000 {'consistent': 50000, 'nullity_1': 49873, 'lambda_positive': 44699, 'nullity_2': 127, 'lambda_negative': 5301}
+progress 60000 {'consistent': 60000, 'nullity_1': 59811, 'lambda_positive': 52970, 'nullity_2': 189, 'lambda_negative': 7025, 'lambda_zero': 5}
+progress 70000 {'consistent': 70000, 'nullity_1': 69771, 'lambda_positive': 62829, 'nullity_2': 229, 'lambda_negative': 7166, 'lambda_zero': 5}
+progress 80000 {'consistent': 80000, 'nullity_1': 79740, 'lambda_positive': 70613, 'nullity_2': 260, 'lambda_negative': 9382, 'lambda_zero': 5}
+progress 90000 {'consistent': 90000, 'nullity_1': 89714, 'lambda_positive': 77614, 'nullity_2': 286, 'lambda_negative': 12381, 'lambda_zero': 5}
+progress 100000 {'consistent': 100000, 'nullity_1': 99648, 'lambda_positive': 85336, 'nullity_2': 352, 'lambda_negative': 14659, 'lambda_zero': 5}
+progress 110000 {'consistent': 110000, 'nullity_1': 109595, 'lambda_positive': 94789, 'nullity_2': 405, 'lambda_negative': 15206, 'lambda_zero': 5}
+progress 120000 {'consistent': 120000, 'nullity_1': 119591, 'lambda_positive': 103528, 'nullity_2': 409, 'lambda_negative': 16467, 'lambda_zero': 5}
+progress 130000 {'consistent': 129999, 'nullity_1': 129543, 'lambda_positive': 112393, 'nullity_2': 456, 'lambda_negative': 17601, 'lambda_zero': 5, 'inconsistent': 1}
+FINAL COUNTS {'consistent': 134604, 'nullity_1': 134136, 'lambda_positive': 116863, 'nullity_2': 468, 'lambda_negative': 17736, 'lambda_zero': 5, 'inconsistent': 1}
+negative-lambda consistent systems: 17736
+UNRESOLVED: negative lambda but particular solution not strictly positive
