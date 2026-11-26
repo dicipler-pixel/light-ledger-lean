@@ -195,10 +195,21 @@ them:
 | arms `(1,1,3)` | **done** the same way: 15,053,984,033 representatives whose class counts sum exactly, singular KKT systems proved inconsistent; independently sampled here — 300 random maps, no violation. |
 | arms `(1,2,2)` | **open**. Reduces to sign patterns with a *frustrated cycle* — a negative-cross structure no bipartition resolves and folding cannot remove. |
 
-Two honest caveats on the two completed shapes: the enumerations were not re-run here (they are
-`10^9`–`10^10` representatives), and my sampling skips singular bordered systems where the solver
-fails, so **singular bordered KKT is the one place a gap could still hide in either**. Both need
-that case checked independently before either is called proved without qualification.
+**The singular bordered KKT gap is now closed independently.** The complete test is in
+[`singular_kkt.py`](singular_kkt.py): a face's bordered system may be inconsistent (no critical
+point), uniquely solvable, or an affine family, and the family case is handled by a lemma — any two
+bordered solutions on a face share `λ`, since `Gw₁ = λ₁𝟏`, `Gw₂ = λ₂𝟏` with `𝟏'w₁ = 𝟏'w₂ = 1` gives
+`(w₁−w₂)'G(w₁−w₂) = 0` and `λ₁−λ₂ = 2(λ₁−λ₂)`. Applied to the **1,269 distinct singular Grams**
+of the two shapes (15 from shape 5, 1,254 from the double star), all 31 faces each:
+
+    inconsistent 30,  unique with w>0 and λ ≥ 0: 6,596,  families 10,014,
+    minimum λ over families 0, maximum 174,  unique with λ < 0: 0,  vertices with Φ < 0: 0.
+
+So no negative critical value exists on any face of any singular Gram, and the family cases need no
+positive member to be found — `λ ≥ 0` there regardless, which is what makes the PASS rigorous rather
+than a grid artefact ([`singular_kkt_audit.py`](singular_kkt_audit.py)).
+
+What remains un-re-run here is only the *enumeration* itself (10⁹–10¹⁰ representatives).
 
 ### Frustration, stated exactly
 
