@@ -550,8 +550,8 @@ it is an independent confirmation and it also covers the two open shapes' Grams,
 
 | class of spaces | exact value of `sup R` | status |
 |---|---|---|
-| Euclidean, any dimension, rank-2 numerator | **3/2** | proved in the record |
-| Euclidean, full-rank numerator | `2 − 2^{1−n}` | proved in the record; checked at `n = 2,3,4` |
+| Euclidean `(ℝⁿ, ℓ²)`, rank-2 numerator | **3/2** | exact for `n = 2,3,4` by the character formula; the formula is general but its evaluation for arbitrary `n` is recorded, not done symbolically |
+| Euclidean, full-rank numerator | `2 − 2^{1−n}` | exact, matching `3/2, 7/4, 15/8` at `n = 2,3,4` |
 | **tree metrics** | **5/3, conjectured** | open |
 | `ℓ¹`, two trees | ≥ **2101/1219** | exact example ✓ |
 | `ℓ¹`, three segments (character coordinates) | **= 5/2** | proved over all 455 triples |
