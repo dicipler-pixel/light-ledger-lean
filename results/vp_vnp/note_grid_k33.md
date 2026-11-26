@@ -122,7 +122,17 @@ the 576 singular cases are two rank-3 Grams whose adjugate has a zero entry, so 
 stationary point exists. Both identities verified here to `2×10⁻¹⁵`.
 
 So: **`Q ≥ 0` for every tree with at most 5 vertices**, unconditionally, and any counterexample to the
-conjecture needs **at least five edges**. It also retires the `Φ ≤ 48` route, which was an
+conjecture needs **at least five edges**.
+
+*On the counts.* Six independent runs confirm the five-vertex case, and they quote different
+numbers, which is a counting convention and not a disagreement: the star is 1,571,432 residual
+configurations with 677,240 interior tests and no singular Gram in every run; the T is 92,668,704
+configurations and 17,155,536 interior tests when duplicates across the three kinds are removed,
+93,093,408 when empty centres are included, and 109,864,368 incidences with duplicates retained;
+the singular records are 576 (two rank-3 Grams, 288 each) or 2,304 when counted per ordered
+triple. The singular Grams are positive semidefinite outright — eigenvalues `0, 72, 54 ± 2√177` —
+which closes the face rather than merely excluding an interior stationary point. Anyone comparing
+these figures should compare the conventions first. It also retires the `Φ ≤ 48` route, which was an
 attempt to make exactly this range unconditional by another means.
 
 ## 4. The conjecture
