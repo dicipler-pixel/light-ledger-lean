@@ -1,10 +1,23 @@
 # The sixteen-matrix test: a ratio bound for tree metrics
 
+**Abstract.** Let `S = M₂(F₂)` and `d(A,B) = rank(A−B)`. For a placement of the sixteen matrices into
+a metric space let `R` be the mean of `d²` over the 48 pairs of rank 2 divided by its mean over the 72
+pairs of rank 1. We conjecture `R ≤ 5/3` for every **tree** metric, with equality at a three-legged
+star, and prove it for every path, for every tree with at most five vertices, and for four of the six
+shapes a tree on six vertices can have; the two remaining six-vertex shapes are reduced to finite
+statements and are shown to resist the method that settles the others. The machinery is a grid
+structure on `M₂(F₂)` — one complementary pair of 2-dimensional subspaces — which turns the problem
+into a statement about a 4×4 array, a cut functional `Φ ≥ 24`, a folding identity that reduces the
+conjecture to a choice of signs, a matching lemma, and an exact bordered-KKT criterion for what is
+left. The same ratio is exactly `3/2` for Euclidean space, `5/2` for three segment coordinates and `4`
+for all metric spaces, so the tree value, if the conjecture holds, lies strictly between the first two.
+
 **Status.** The bound is a **conjecture**. It is proved for every path and for every tree with at
 most five vertices. At six vertices, four of the six shapes are proved: P₆ by the path argument, the
 double star and arms `(1,1,3)` by folding plus the matching lemma, and `K_{1,5}` by folding plus an
-exact bordered-KKT certificate. arms `(1,1,1,2)` and arms `(1,2,2)` are open, with explicit witnesses
-that they resist the matching lemma. Nothing
+exact bordered-KKT certificate. arms `(1,1,1,2)` is closed for **surjective** placements by an exact
+certificate and open only in its empty-centre case; arms `(1,2,2)` is open. Both have explicit
+witnesses that they resist the matching lemma. Nothing
 here closes the general case, and this note says at each step which kind of evidence a statement has:
 *proved*, *exhaustively enumerated* (a finite check, with the counts and the script), or
 *verified at this revision* (recomputed by [`verify_paper_claims.py`](verify_paper_claims.py), whose
@@ -453,11 +466,28 @@ line.
 placement puts 8 negatives among the five blocks. That count was re-run here — `1,267,777,957`
 five-tuples, none with 8 or more, maximum exactly 7 — and it agrees.
 
-### 6.2 The two shapes that resist, and the criterion they need
+### 6.2 The two shapes that resist, and how far each has been pushed
 
-arms `(1,1,1,2)` and arms `(1,2,2)` both have residuals — `8` and `12` respectively, per rooting, the
-smallest of size 8 ✓ — and, unlike `K_{1,5}`, their residuals are **realizable by strictly nested
-placements**, so neither folding nor the matching lemma says anything. Explicitly
+**arms `(1,1,1,2)`, surjective placements: closed.** Modulo the grid symmetries and the six
+permutations of the three equal arms — `432` transformations, with the cell at the centre fixed —
+there are `762,737,095` canonical surjective placements (independently confirmed by a Burnside count
+over the same 432 actions). Folding closes `750,818,561` of them; of the remaining `11,918,534`, the
+bordered system is inconsistent for 2 and uniquely solvable for the rest, and **no Gram has a
+solution with all five weights positive and `λ < 0`** — so no interior negative minimum and, the faces
+having been contracted, no negative minimum at all. The run is exact (128-bit rational elimination,
+with the shared-`λ` lemma covering consistent families) and was re-run here to the same numbers.
+
+**arms `(1,1,1,2)`, empty centre: open.** That certificate rejects non-surjective placements, and for
+this tree an empty centre cannot be contracted — the trap below. Every partition of the 16 matrices
+into five nonempty blocks at `X₁,X₂,X₃,U,V` with the centre empty is a genuine six-vertex instance, and
+none is covered by either the certificate or the five-vertex theorem. Sampling 3,000 of them (exact
+minimum of `Q` over every face of the simplex) gives a smallest value of `1168/195 ≈ 5.99`, so there
+is no counterexample, but sampling is not proof.
+
+**Both shapes have residuals in the abstract** — `8` for arms `(1,1,1,2)` and `12` for arms
+`(1,2,2)`, per rooting, the smallest of size 8 ✓ — and, unlike `K_{1,5}`, their residuals are
+**realizable by strictly nested placements**, so neither folding nor the matching lemma says
+anything. Explicitly
 ([`verify_matching_lemma.py`](verify_matching_lemma.py), part 6; the intermediate vertex carries a
 matrix, so the tree does not contract to five vertices):
 
