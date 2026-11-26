@@ -407,7 +407,8 @@ A tree on six vertices is one of six shapes. Three of them are settled **without
 placements** — P₆ by §4.1, and the double star and arms `(1,1,3)` by folding plus the matching lemma
 (§5.8), whose residual classification comes out empty for those two shapes at every rooting.
 `K_{1,5}` is proved by folding plus an exact bordered-KKT certificate over its two residual sectors
-(§6.1), and the last two are open. §6.2 says exactly what they resist.
+(§6.1). arms `(1,1,1,2)` is proved for every placement whose six fibres are nonempty and open only
+for an empty centre, and arms `(1,2,2)` is open. §6.2 says exactly how far each got.
 
 | shape | status |
 |---|---|
@@ -415,8 +416,8 @@ placements** — P₆ by §4.1, and the double star and arms `(1,1,3)` by foldin
 | double star `(3,3,1,1,1,1)` | **proved** — folding + matching lemma: zero residuals for every rooting ✓ |
 | arms `(1,1,3)` | **proved** — the same: zero residuals for every rooting ✓ |
 | `K_{1,5}` | **proved** — folding + an exact triangle/`C₅` KKT certificate, §6.1 |
-| arms `(1,1,1,2)` | **open** — residuals exist *and are realizable* §6.2 |
-| arms `(1,2,2)` | **open** — the same |
+| arms `(1,1,1,2)` | **surjective placements proved**; **open** only for an empty centre, §6.2 |
+| arms `(1,2,2)` | **open** — residuals exist *and are realizable*, §6.2 |
 
 The double-star and arms `(1,1,3)` entries replace what an earlier draft recorded as closed by
 enumerating `10⁹`–`10¹⁰` representatives: those enumerations were run by swarm members and never
