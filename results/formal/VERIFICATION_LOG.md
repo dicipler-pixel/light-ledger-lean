@@ -45,10 +45,14 @@ total              296
 
 `MANIFEST.json` maps all 69 theorems of the first three files to the paper claim each formalizes; `Thm38_one_mode.lean` (3 more, 72 in total) was added later and is not yet in the manifest.
 
-**Final run of `./build.sh`:** exit 0, `== Seams, Refutations and Joins compiled`, 0 error lines,
-0 `sorryAx`, 29 `#print axioms` lines all reading `[propext, Classical.choice, Quot.sound]`. It took
-5 minutes rather than seconds because another project on this VM was running three CPU-bound
-replication scripts at the time.
+**Final run of `./build.sh` (26 Nov 2026, after `Section2.lean` joined the build):** exit 0 in 26 s,
+last line `== Seams, Refutations, Joins, Thm38_one_mode, VpVnp and Section2 compiled`, 0 error lines,
+0 `sorryAx`, and 48 `depends on axioms` lines, every one of them
+`[propext, Classical.choice, Quot.sound]` and nothing else (27 style warnings, no `sorry`). The quote
+that stood here before — `== Seams, Refutations and Joins compiled`, 29 axiom lines — was the
+**three-file** run from before `Thm38_one_mode`, `VpVnp` and `Section2` were added; it could not have been
+produced by this `build.sh`, and the check swarm's member m2 caught it. Run from `results/formal` with
+`./build.sh`; the log is deterministic, so a rerun reproduces the same set of lines.
 
 ## 5. What is not in this log
 
