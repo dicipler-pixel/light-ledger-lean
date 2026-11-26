@@ -105,8 +105,32 @@ Counts, reproduced from a clean compile:
 
 Independent checks: `min Φ = 24` over proper nonempty splits, and the negative-pair fraction in a
 uniformly sampled 20,000 ordered disjoint pairs is `0.04315` against `1,779,744/42,915,650 =
-0.04147` (s.d. `0.0014`, `z = 1.19`). **Scope:** this settles the star shape only. The path of
-length 3 is a separate case and remains open.
+0.04147` (s.d. `0.0014`, `z = 1.19`). **Scope:** this settles the star shape only.
+
+## 3c. The path shape is settled too — and the small-tree theorem is now a theorem
+
+The path of length 3 (splits `A ⊆ B ⊆ C`) was claimed settled by another member, but the
+submitted proof rested on a lemma that is **false**: "nonnegative diagonal + copositive `2×2`
+faces + `det ≥ 0` ⟹ copositive". It fails — `[[0,1,−2],[1,0,−2],[−2,−2,4]]` has `det = 4 > 0`,
+all three faces copositive, and value `−0.2353` at `w = (0.3529, 0.3529, 0.2941)`; I found 228
+such matrices in a small box. And in the supplied enumerator the stationary test sat *inside*
+`if (det < 0)`, while the run reported no negative determinants — so the interior was never
+checked.
+
+Patched (the stationary test run on every chain) and re-run over all `4^16 = 4,294,967,296`
+chains: `diagonal_failures = 0`, `edge_failures = 0`, `det ≥ 0` always, `1,607,680,408` chains
+with a positive interior critical point, and **zero** with a negative one, including zero for
+`det > 0`. The singular residue: `171,793,672` chains with `det = 0`, of which those with
+`adj(G)𝟏 ≠ 0` have no interior critical point (the kernel vector is not orthogonal to `𝟏`, so
+`𝟏 ∉ range G`), `393,208` are of rank `≤ 1` hence PSD, and the rest reduce to **13,278 distinct
+Grams**, each solved exactly (`Gz = 𝟏`, `λ = 1/Σz`): all have `λ > 0`.
+
+**So: `Q ≥ 0` for every map of the 16 matrices onto every tree with at most 4 vertices, and every
+choice of nonnegative edge lengths.** That is the first unconditional `k ≤ 3` theorem of this
+problem, and it is now a theorem rather than a claim.
+
+[`path_certificate/`](path_certificate/) holds the patched enumerator, its output, the 13,278
+singular Grams and the exact analysis of them.
 
 ## 4. A reachable theorem
 

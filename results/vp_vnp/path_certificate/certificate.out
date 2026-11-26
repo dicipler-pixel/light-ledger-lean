@@ -1,0 +1,15 @@
+precomputed 43046721 disjoint-pair H values; max |Phi| = 336
+N=16 C_bound=65536
+chains=4294967296
+nonnegative_offdiagonal=3752369744
+diagonal_failures=0
+edge_failures=0
+negative_determinants=0
+positive_stationary_among_det_negative=1607680408
+counterexamples=0
+counterexamples_with_det_positive=0
+det_zero=171793672
+det_zero_and_adjG1_zero=86093440
+distinct rank>=2 singular Grams (det=0, adjG1=0): 13278
+elapsed_seconds=24.589
+complete=true expected=4294967296
