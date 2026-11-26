@@ -5,6 +5,11 @@
 (line 288: "the relative spacing error is at most `1.7 × 10⁻⁸` over 400 spacing pairs");
 `paper/weight_between_exit_line_v4.tex`, 414 lines.
 
+**Status: APPLIED** in the final pass (`.tex` md5 `cd444596…`, twelve-hunk patch). The abstract now reads "at
+most `8.4 × 10⁻¹²` in the reference run … the spacing agrees to `2.5 × 10⁻⁸` and the phase to `7 × 10⁻⁷`",
+§5.3 prints the same two protocol values, and the same treatment went to `s18`'s `7.2 × 10⁻⁷` → `8 × 10⁻⁷`
+in §5.5 and in the status table.
+
 **What an independent check found.** A clean transcription of Appendix B.1 at all 200 seeded points
 (`N = 6000`, `L = 90`) reproduces 600 levels, 400 pairs, 16 outside, no filtered levels, 200/200
 verdicts, and the eigenvector residual to the printed digit (`8.3705 × 10⁻¹²` against `8.37 ×

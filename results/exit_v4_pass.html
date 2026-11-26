@@ -455,11 +455,20 @@ patch still 8 hunks / 10 removed / 12 added;</li>
 <p>and no further edit will be made to it until the swarm has finished. Any later change has to move the
 documents with it in the same commit, which is the failure mode this audit has now produced twice: a
 correction applied to the paper and not to the pages that describe it.</p>
+<p><strong>The freeze is lifted.</strong> The swarm ended solved, 16 submissions accepted across its 21 directions, and
+the final pass then applied the six pending edits and <code>edits/04</code> in one commit. The paper is now</p>
+<ul>
+<li><code>.tex</code> md5 <code>cd444596f862a44643ef530ba629026c</code>, 22 pages, <code>783861</code> bytes, PDF md5
+<code>ebb1a7ef254a40efc0aca24630fd2e05</code>, patch <strong>12 hunks / 17 removed / 20 added</strong>;</li>
+</ul>
+<p>built twice with <code>pdflatex -halt-on-error</code> (exit 0 both passes, no <code>LaTeX Warning</code>, no undefined
+reference or citation), and the patch still reconstructs the applied <code>.tex</code> byte-identically from
+<code>.scratch/pristine_paper/weight_between_exit_line_v4.tex</code> with no fuzz and no offset.</p>
 <h2><span class="n">11</span>What this pass does not claim</h2>
 <ul>
-<li>Edits 07, 10, 11, 12 and 13 <strong>are applied</strong> to the paper (the eight-hunk patch, md5 <code>65cf9e23…</code>);
-<code>edits/08</code> is withdrawn; <code>edits/01</code>–<code>06</code> and <code>09</code> are still proposals for other documents, and
-<code>edits/04</code> is the exit paper's one pending proposal, carried as A14 in the register.</li>
+<li>Edits 07, 10, 11, 12, 13 <strong>and 04 are applied</strong> to the paper (the twelve-hunk patch, md5 <code>cd444596…</code>);
+<code>edits/08</code> is withdrawn; <code>edits/01</code>–<code>03</code>, <code>05</code>, <code>06</code> and <code>09</code> are still proposals for other documents
+(MTOD, v15, the Atlas), which are the author's to accept.</li>
 <li>The Lean is typechecked, not axiom-audited: <code>#print axioms</code> was not run on the package's theorems here
 (the suite uses no custom axioms by inspection, but that is inspection, not a kernel check).</li>
 <li><code>s15</code>'s 200 points and the verdict are reproduced; the <em>ladder form itself</em> is still <span class="g v">V</span> and the paper
@@ -478,22 +487,30 @@ non-orthogonal idempotent (<code>625/16 &gt; 5009/200</code>). The paper states 
 conflict — but the paper's §3 never says what happens off the orthogonal locus, and the Atlas does
 (B210). A reader coming from the Atlas will ask; one sentence pointing at B210 would close it.</p>
 <h2><span class="n">13</span>Pending paper edits, found after the freeze</h2>
-<p>Recorded, not applied: the paper is frozen at <code>.tex</code> md5 <code>65cf9e23…</code> while the swarm runs, so that the
-artefact does not move under each member that verifies it. These four must go in the same final pass.</p>
+<p><strong>Applied</strong> in the final pass (<code>.tex</code> md5 <code>cd444596…</code>, patch 12 hunks): the four below, P5, P6 and
+<code>edits/04</code>, which the swarm's last five submissions added while the paper was frozen. The wording each
+one became is quoted, so a reader can check the page against the plan.</p>
 <p><strong>P1. The abstract still contradicts the footnote.</strong> Line 41 says <em>&quot;The proof uses only <code>H(k)² = E(k)²I</code>, so
 it holds without Hermiticity&quot;</em>, while the §5.2 footnote added by A11 exhibits <code>h = e·q</code> with <code>h² = E²I</code> and
 <code>[C_R,T_R]_{(1,b),(2,b)} = 25/32</code>. The eight-hunk diff never touched line 41. Repair: <em>&quot;…uses only
 <code>H(k)² = E(k)²I</code> together with nearest-cell hopping&quot;</em>, matching the theorem's new hypothesis.
-(Found by the check swarm, member m4.)</p>
+(Found by the check swarm, member m4.)
+<strong>Applied as:</strong> <em>&quot;The proof uses only <code>H(k)² = E(k)²I</code> together with nearest-cell hopping, which puts every
+bond across the cut at weight zero, so it holds without Hermiticity.&quot;</em></p>
 <p><strong>P2. &quot;the one crossing bond&quot; is model-specific.</strong> The clause added to Thm 5.2 reads <em>&quot;with nearest-cell
 hopping, so that the cut … falls on a single bond&quot;</em>. That implication is false: <code>h = (3+z+z^{-1})σ_x</code> is
 nearest-cell, has <code>h² = E²I</code>, and crosses the cut on <strong>two</strong> bonds — both of weight zero, so <code>T</code> still
 splits and the theorem survives, but the singular &quot;the one crossing bond&quot; is a fact about the SSH chain, not
 about nearest-cell hopping. Repair: <em>&quot;…so that every bond crossing the cut carries weight
-<code>½(x_i+x_j+1) = 0</code>&quot;</em>. (Member m4.)</p>
+<code>½(x_i+x_j+1) = 0</code>&quot;</em>. (Member m4.)
+<strong>Applied as:</strong> <em>&quot;…with nearest-cell hopping — hoppings only within a cell and between neighbouring cells.
+Then <code>[P,T]=0</code>, and <code>T=T_L⊕T_R</code> has no entries across the cut between cells <code>−1</code> and <code>0</code>, because every bond
+crossing that cut carries weight <code>½(x_i+x_j+1)=0</code>.&quot;</em> The proof's sentence moved with it: <em>&quot;A nearest-cell hop
+crosses the cut only from cell <code>−1</code> to cell <code>0</code>, where <code>x_i+x_j+1=0</code>; for this chain the crossing entry … is
+the single bond <code>i=(−1,b)</code>, <code>j=(0,a)</code>.&quot;</em></p>
 <p><strong>P3. &quot;Nearest-cell hopping&quot; is used but never defined</strong> (it appears at the theorem and at §5.5 item 4 only).
 Repair: one clause at its first use — <em>&quot;hoppings only within a cell and between neighbouring cells&quot;</em>.
-(Member m4.)</p>
+(Member m4.) <strong>Applied</strong> inside the P2 clause above, which is its first use.</p>
 <p>A fourth, from the same report: the abstract's <em>&quot;only <code>H(k)² = E(k)²I</code>&quot;</em> and P1 are the same sentence, so
 one edit closes both.</p>
 <p><strong>P4. The sentence that repairs P1/A11 asserts a consequence that is false.</strong> Line 256 ends <em>&quot;Without the
@@ -503,9 +520,23 @@ independently of its scripts — register entry <strong>A15</strong> carries the
 carried by the <em>dispersive</em> <code>±1</code> hops, not by the span: <code>h = 3q</code>, a purely two-cell chain, has <code>T</code> failing to
 split and <code>[C_R,T_R] = 0</code> exactly. Repair: <em>&quot;…and <code>[C_R,T_R]</code> need no longer vanish (for the example in the
 footnote it is <code>25/32</code>)&quot;</em>. Same pass as P1–P3. Two housekeeping items in <strong>A11</strong> go with it: the entry still
-reads in the present tense although its repair is applied, and its line reference <code>255</code> is now <code>256</code>.</p>
+reads in the present tense although its repair is applied, and its line reference <code>255</code> is now <code>256</code>.
+<strong>Applied as:</strong> <em>&quot;…and <code>[C_R,T_R]</code> need no longer vanish (for the example in the footnote it is <code>25/32</code>).&quot;</em></p>
 <p>So the final pass carries <strong>four</strong> paper edits (P1–P4), one of which is a correction to prose this audit itself
 added, plus <code>edits/04</code>/A14.</p>
+<p><strong>P5. The <code><span class="g v">V</span></code> tag ended up on a theorem pointer.</strong> Line 327 now reads <em>&quot;…its dimer branch checks the <code>k = 0</code>
+reduction <code>θ = 2 arcsin(u/w)</code> to <code>2.2×10⁻¹⁶</code>. The dimer spectrum itself is Theorem 5.4(c) <code><span class="g v">V</span></code>&quot;</em>, and the
+status table grades the same result <code><span class="g">T</span></code>. No shipped script measures the dimer spectrum — <code>s15</code>'s <code>v = 0</code>
+branch compares the closed form with <code>2 arcsin(u/w)</code> and never builds the block — so a <code><span class="g v">V</span></code> (&quot;verified
+numerically with the stated controls&quot;) survived on a clause nothing verifies. Repair: move the tag one
+clause to the left, <code>… to 2.2×10⁻¹⁶ <span class="g v">V</span>. The dimer spectrum itself is Theorem 5.4(c).</code> (Member m14, who then
+measured the spectrum himself: the cut level is <code>2i arcsin(u/w)</code> to <code>1.4×10⁻¹³</code>, so the theorem is right and
+only the tag was in the wrong place.)</p>
+<p><strong>P6. The abstract prints the offset with no domain.</strong> Line 37 says <em>&quot;The signed boundary offset
+<code>τ = log det(I−C_A)/det C_A</code> moves no faster than <code>τ̇² ≤ 4gS</code>&quot;</em>, after A12/<code>edits/13</code> put <code>0 &lt; C &lt; I</code> on the
+equation and on Theorem 3.8. At <code>C_A = diag(0,1)</code> the abstract's formula is <code>log(0/0)</code>. Defensible as a
+summary of the theorem, but it is the first place a reader meets the formula. Repair: <em>&quot;For <code>0 &lt; C &lt; I</code> the
+signed boundary offset …&quot;</em>. (Member m10.)</p>
 
 </div>
 <footer>THE LEDGER · AUDIT · exit_v4_pass.md</footer>

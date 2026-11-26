@@ -262,11 +262,21 @@ and no further edit will be made to it until the swarm has finished. Any later c
 documents with it in the same commit, which is the failure mode this audit has now produced twice: a
 correction applied to the paper and not to the pages that describe it.
 
+**The freeze is lifted.** The swarm ended solved, 16 submissions accepted across its 21 directions, and
+the final pass then applied the six pending edits and `edits/04` in one commit. The paper is now
+
+* `.tex` md5 `cd444596f862a44643ef530ba629026c`, 22 pages, `783861` bytes, PDF md5
+  `ebb1a7ef254a40efc0aca24630fd2e05`, patch **12 hunks / 17 removed / 20 added**;
+
+built twice with `pdflatex -halt-on-error` (exit 0 both passes, no `LaTeX Warning`, no undefined
+reference or citation), and the patch still reconstructs the applied `.tex` byte-identically from
+`.scratch/pristine_paper/weight_between_exit_line_v4.tex` with no fuzz and no offset.
+
 ## 11. What this pass does not claim
 
-* Edits 07, 10, 11, 12 and 13 **are applied** to the paper (the eight-hunk patch, md5 `65cf9e23…`);
-  `edits/08` is withdrawn; `edits/01`–`06` and `09` are still proposals for other documents, and
-  `edits/04` is the exit paper's one pending proposal, carried as A14 in the register.
+* Edits 07, 10, 11, 12, 13 **and 04 are applied** to the paper (the twelve-hunk patch, md5 `cd444596…`);
+  `edits/08` is withdrawn; `edits/01`–`03`, `05`, `06` and `09` are still proposals for other documents
+  (MTOD, v15, the Atlas), which are the author's to accept.
 * The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here
   (the suite uses no custom axioms by inspection, but that is inspection, not a kernel check).
 * `s15`'s 200 points and the verdict are reproduced; the *ladder form itself* is still [V] and the paper
@@ -288,14 +298,17 @@ conflict — but the paper's §3 never says what happens off the orthogonal locu
 
 ## 13. Pending paper edits, found after the freeze
 
-Recorded, not applied: the paper is frozen at `.tex` md5 `65cf9e23…` while the swarm runs, so that the
-artefact does not move under each member that verifies it. These four must go in the same final pass.
+**Applied** in the final pass (`.tex` md5 `cd444596…`, patch 12 hunks): the four below, P5, P6 and
+`edits/04`, which the swarm's last five submissions added while the paper was frozen. The wording each
+one became is quoted, so a reader can check the page against the plan.
 
 **P1. The abstract still contradicts the footnote.** Line 41 says *"The proof uses only `H(k)² = E(k)²I`, so
 it holds without Hermiticity"*, while the §5.2 footnote added by A11 exhibits `h = e·q` with `h² = E²I` and
 `[C_R,T_R]_{(1,b),(2,b)} = 25/32`. The eight-hunk diff never touched line 41. Repair: *"…uses only
 `H(k)² = E(k)²I` together with nearest-cell hopping"*, matching the theorem's new hypothesis.
 (Found by the check swarm, member m4.)
+**Applied as:** *"The proof uses only `H(k)² = E(k)²I` together with nearest-cell hopping, which puts every
+bond across the cut at weight zero, so it holds without Hermiticity."*
 
 **P2. "the one crossing bond" is model-specific.** The clause added to Thm 5.2 reads *"with nearest-cell
 hopping, so that the cut … falls on a single bond"*. That implication is false: `h = (3+z+z^{-1})σ_x` is
@@ -303,10 +316,15 @@ nearest-cell, has `h² = E²I`, and crosses the cut on **two** bonds — both of
 splits and the theorem survives, but the singular "the one crossing bond" is a fact about the SSH chain, not
 about nearest-cell hopping. Repair: *"…so that every bond crossing the cut carries weight
 `½(x_i+x_j+1) = 0`"*. (Member m4.)
+**Applied as:** *"…with nearest-cell hopping — hoppings only within a cell and between neighbouring cells.
+Then `[P,T]=0`, and `T=T_L⊕T_R` has no entries across the cut between cells `−1` and `0`, because every bond
+crossing that cut carries weight `½(x_i+x_j+1)=0`."* The proof's sentence moved with it: *"A nearest-cell hop
+crosses the cut only from cell `−1` to cell `0`, where `x_i+x_j+1=0`; for this chain the crossing entry … is
+the single bond `i=(−1,b)`, `j=(0,a)`."*
 
 **P3. "Nearest-cell hopping" is used but never defined** (it appears at the theorem and at §5.5 item 4 only).
 Repair: one clause at its first use — *"hoppings only within a cell and between neighbouring cells"*.
-(Member m4.)
+(Member m4.) **Applied** inside the P2 clause above, which is its first use.
 
 A fourth, from the same report: the abstract's *"only `H(k)² = E(k)²I`"* and P1 are the same sentence, so
 one edit closes both.
@@ -319,6 +337,22 @@ carried by the *dispersive* `±1` hops, not by the span: `h = 3q`, a purely two-
 split and `[C_R,T_R] = 0` exactly. Repair: *"…and `[C_R,T_R]` need no longer vanish (for the example in the
 footnote it is `25/32`)"*. Same pass as P1–P3. Two housekeeping items in **A11** go with it: the entry still
 reads in the present tense although its repair is applied, and its line reference `255` is now `256`.
+**Applied as:** *"…and `[C_R,T_R]` need no longer vanish (for the example in the footnote it is `25/32`)."*
 
 So the final pass carries **four** paper edits (P1–P4), one of which is a correction to prose this audit itself
 added, plus `edits/04`/A14.
+
+**P5. The `[V]` tag ended up on a theorem pointer.** Line 327 now reads *"…its dimer branch checks the `k = 0`
+reduction `θ = 2 arcsin(u/w)` to `2.2×10⁻¹⁶`. The dimer spectrum itself is Theorem 5.4(c) `[V]`"*, and the
+status table grades the same result `[T]`. No shipped script measures the dimer spectrum — `s15`'s `v = 0`
+branch compares the closed form with `2 arcsin(u/w)` and never builds the block — so a `[V]` ("verified
+numerically with the stated controls") survived on a clause nothing verifies. Repair: move the tag one
+clause to the left, `… to 2.2×10⁻¹⁶ [V]. The dimer spectrum itself is Theorem 5.4(c).` (Member m14, who then
+measured the spectrum himself: the cut level is `2i arcsin(u/w)` to `1.4×10⁻¹³`, so the theorem is right and
+only the tag was in the wrong place.)
+
+**P6. The abstract prints the offset with no domain.** Line 37 says *"The signed boundary offset
+`τ = log det(I−C_A)/det C_A` moves no faster than `τ̇² ≤ 4gS`"*, after A12/`edits/13` put `0 < C < I` on the
+equation and on Theorem 3.8. At `C_A = diag(0,1)` the abstract's formula is `log(0/0)`. Defensible as a
+summary of the theorem, but it is the first place a reader meets the formula. Repair: *"For `0 < C < I` the
+signed boundary offset …"*. (Member m10.)

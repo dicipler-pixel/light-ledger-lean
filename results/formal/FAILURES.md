@@ -106,6 +106,9 @@ three pages later — or, if saturated modes are to be kept, remove them and req
 be nonzero. Note what is *not* wrong: the `[T]` on `P(0) = ∏(1−ν)` and `P(|A|) = ∏ν` is correct at
 endpoints; it is only the unqualified ratio that fails. Related but distinct from A2, whose Gaussian
 hypothesis this paper does state. Reproducer: the swarm's `offset_domain_counterexample.py` (sympy, exits 0).
+**Closed by the corrected paper.** `edits/13` is applied — eq. (offset) opens "For `0<C<I`" and carries the
+saturated-mode sentence — and the abstract's copy of the formula got the same hypothesis in the final pass
+(P6, `.tex` md5 `cd444596…`).
 
 **A11. The commuting operator needs the cut to fall on a zero-weight bond, and the paper says so only four
 pages later.** Two independent findings of the same fact (this audit's own probe, and the v4 swarm's member
@@ -121,9 +124,9 @@ is idempotent with range two; the **global** `[P,T] = 0` holds; and on the half-
 `½(−1+0+1) = 0` for the one crossing bond. Verified here independently (0.7812499999999959 against 25/32).
 **Repair, one clause:** in Thm 5.2 and at line 255, add "with nearest-cell hopping" (or "assuming the cut
 falls on a bond of weight `½(x_i+x_j+1) = 0`"), and note that `[P,T] = 0` alone does not descend to the block.
-**Status: the repair is applied** (line 256 of the applied `.tex`), but the sentence it added over-claims
-in its last clause — see **A15**. The line reference in this entry is the pristine file's; after the edits
-the sentence is line 256.
+**Status: the repair is applied and the entry is closed** (line 256 of the applied `.tex`, `.tex` md5
+`cd444596…`). The sentence that repair added over-claimed in its last clause; that is **A15**, also closed.
+The line reference in this entry is the pristine file's; after the edits the sentence is line 256.
 Reproducers: `results/scripts/exit_v4_commutator_scope.py` (numeric, `t₂ = 0.3`, interior commutator `7.8e1`)
 and the swarm's `check_commutation_counterexample.py` (exact).
 
@@ -146,6 +149,8 @@ example in the footnote it is `25/32`)". Carried as **P4** in [`exit_v4_pass.md`
 **Checked here** (`.scratch/judge/final.py`, exact sympy on a 60-cell window, `[P,T]` zero on every interior
 entry at each `t`): `t = 1` gives `25/32`, `t = ½` gives `25/64`, `t = 0` gives `0` with the `15/8` crossing
 entry present. Reproducers: the swarm's `check_thm52.py` §D and `pure2cell_num.py`.
+**Closed by the corrected paper.** P4 is applied: the sentence now reads "…and `[C_R,T_R]` need no longer
+vanish (for the example in the footnote it is `25/32`)". A11's own over-claim was corrected at the same time.
 
 
 **A14. The abstract contradicts the body on the same number, and the body is right.** Line 41 says the
@@ -157,6 +162,11 @@ number, three sentences, two pages apart — this needs no rerun and no environm
 tolerance figures that are reference values rather than bounds (`2×10⁻⁸` → observed `2.2–2.4×10⁻⁸`,
 `4.2×10⁻⁷` → observed `2.9–6.6×10⁻⁷`). Found by the v4 swarm (members m11, m16) and by this audit's own
 reruns.
+**Closed by the corrected paper.** `edits/04` is applied (`.tex` md5 `cd444596…`): the abstract now reads "at
+most `8.4×10⁻¹²` in the reference run … the spacing agrees to `2.5×10⁻⁸` and the phase to `7×10⁻⁷`", the
+evidence bullets print the same two protocol values, and `s18`'s `7.2×10⁻⁷` is now `8×10⁻⁷` in both the
+§5.5 sentence and the status table. Three independent environments now sit under the printed figures
+(`2.22–2.42×10⁻⁸` spacing, `6.59×10⁻⁷` phase, `7.57×10⁻⁷` for `s18`).
 
 **A13. The proof of Thm 5.4(b) needs `v = 0` separated: at `v = 0`, `W = r` and its factorisation
 proves nothing.** A real proof gap (found by the v4 swarm, member m10, and checked here symbolically in
@@ -173,6 +183,8 @@ and at `v = 0` the paper's `F` reduces exactly to `E w²(2u² − w²)`, which v
 the dimer computation `F = E w²(2u² − w²)` for `v = 0`. Reproducer:
 `results/scripts/exit_v4_thm54_v0_check.py`; ready-to-paste wording in
 [`results/edits/10_thm54_v0.md`](../edits/10_thm54_v0.md).
+**Closed by the corrected paper.** `edits/10` is applied: Thm 5.4(b)'s proof now separates `v>0` (where
+`W²−r²=((E₀−E_π)/2)²>0`) from `v=0`, where the printed `F` reduces exactly to `F=E₀w²(2u²−w²)`.
 
 **A8. The exit paper's Thm 3.1(1) prints a clause that is false: "and this needs no Hermiticity".**
 With the paper's own definition `X_A = B_C B_C^*` and the corpus's own oblique idempotent

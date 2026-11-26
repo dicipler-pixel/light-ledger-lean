@@ -25,7 +25,7 @@ seventeen-row table did not have; it is row 15 below. "Checked" means verified h
 | Lemma 5.1 | `E_0, E_π` substitution | **checked** | the algebra behind `exit_line_alt_form` |
 | Thm 5.2 | `[P,T]=0` for `T = half{X+half,H}` **with nearest-cell hopping**, and `[C_R,T_R]=0` entrywise | **holds off normality -- by algebra, not by a tolerance** | `[P,T] = (i/2)[P,h'] - i h P'`, and `[P,h] = 0` because `P = half(I - h/E)` with `h^2 = E^2 I` and scalar `E`; differentiating kills the first term. `H^T = H` is unused. `scripts/nn_ladder_symbolic.py` re-checks the identity symbolically at sampled moduli with assertions, not tolerances; a finite-difference check of the same identity returns `5e-9`, which is the step size rather than an error in the identity. A finite open chain is *not* a check -- its commutator carries a boundary term |
 | **Domain lemma** (§5.3, new in v4) | `s = uw/(w²−v′²) ∈ (0,1)`, and `s → 1` at `u → w−v` | **checked line by line, and it is complete** | `v′(u) = (E₀−E_π)/2` gives `dv′/du = (u/2)(1/E_π − 1/E₀) > 0` since `E_π < E₀`; as `u↑w−v`, `E_π→0`, `E₀→2√(vw)`, so `v′→√(vw)` and hence `v′² < vw` in the open gapped region; then `w²−v′² > w(w−v) > wu > 0` and `0 < s < 1`. The `v=0` case is separate and correct (`v′=0`, `s=u/w<1` since `u<w`). Every step is used; nothing is asserted by sampling. This row was missing from the table because the table predates v4 |
-| **Statement 5.3** | the edge ladder: one phase, one crossing (`θ = π/2` on `E₀E_π = u²`) | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`, spacing max `2.42e-8` (exceeds the printed `2e-8` — `edits/04`); the abstract's "below `8e-12`" is a third printed number that is too tight (`edits/04`) |
+| **Statement 5.3** | the edge ladder: one phase, one crossing (`θ = π/2` on `E₀E_π = u²`) | **reproduced numerically** | 200/200 points, eigenvector residual `8.3705e-12`, spacing max `2.22–2.42e-8`, phase `6.59e-7` — all three under the printed figures after `edits/04` was applied (abstract: `8.4e-12` in the reference run, `2.5e-8`, `7e-7`; both maxima declared protocol values) |
 | Thm 5.4 | (a) the conditional ladder; (b) `θ = π/2` exactly on the Petermann line; (c) the exact dimer limit | **`[T]` — proof checked line by line and correct** | (b) was audited and **passed**: with the paper's own `r = √(E₀E_π)` and its own roots `w²`, `v²`, the quadratic is `(x−w²)(x−v²)`, `w² − v′² = ½(u²+r²+D)`, `F(D)F(−D) = W r²u²(W+r)²(W−r)(u²−r²)`, and the converse closes on `u² = r²` ([`scripts/exit_v4_thm54_check.py`](scripts/exit_v4_thm54_check.py)). The earlier entry here claimed a spurious `u²` and a broken arithmetic: it substituted `r := E₀E_π` and the roots `w′²`, `v′²`. That finding is withdrawn in [`formal/FAILURES.md`](formal/FAILURES.md) A9 and [`edits/08`](edits/08_thm54_quadratic.md) |
 
 ## What the sweep adds
@@ -62,8 +62,10 @@ Three things the earlier passes had not produced:
 Every numbered statement in this paper is **true as a theorem**, but one carries a false clause and
 that is enough to count as printed: Thm 3.1(1)'s *"and this needs no Hermiticity"* fails on the
 corpus's own oblique idempotent (`−2 = 1`), and the object that makes it true is `Y_A = B_C E_C`,
-which Thm 4.1 already uses. That is the seventh repair. Three printed numbers are too tight (`2e-8` and
-`1.7e-8`, against an observed `2.42e-8`; and the abstract's "below `8e-12`" against `8.3705e-12`), one constant is sharp only in the class it was proved
+which Thm 4.1 already uses. That is the seventh repair. Three printed numbers were too tight (`2e-8` and
+`1.7e-8` against observed maxima of `2.22e-8` and `2.42e-8`; and the abstract's "below `8e-12`" against
+`8.3705e-12`) — `edits/04` is now applied, so the abstract prints `8.4e-12` in the reference run and the
+spacing and phase as protocol values, `2.5e-8` and `7e-7` — one constant is sharp only in the class it was proved
 for (`4` mixed, `8 ln 2` pure), and one sentence reads stronger than its proof ("two preparations
 … saturate": the four data fix the ratio only for a **two-level** system with Hermitian `H` transverse **or
 purely longitudinal** (at `n ≥ 3` even transverse `H` does not determine it: two states with
