@@ -461,7 +461,8 @@ takes all five leaf blocks nonempty — an empty leaf fibre is a contracted tree
 statement "every map onto `K_{1,5}`" rather than "every surjective map".
 
 Re-run here: `FULL K_{1,5} CERTIFICATE: PASS` in 2 m 16 s, reproducing the counts above line for
-line.
+line — and again from the archived copy in [`certificates/k15/`](certificates/k15/) in 1 m 21 s,
+which compiles both programs from source, so the citation reproduces from `results/` alone.
 
 **A second, independent route** (kept as a cross-check, and it closes only the surjective case): the
 26 residuals of this pattern all have at least 8 negative pairs (§5.8), so the shape closes if no
