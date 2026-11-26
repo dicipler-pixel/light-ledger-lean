@@ -258,6 +258,32 @@ whether a frustrated configuration still admits a signing — not necessarily th
 active part is copositive. That is the single obstruction standing between this method and the
 conjecture.
 
+## 3i. Almost-additivity: the bound as one inequality for one scalar function
+
+Writing `W = Σ_e w_e` and `A_e` for the split of edge `e`, the symmetric-difference identity
+`2G(S,T) = Φ(S)+Φ(T)−Φ(S△T)` gives
+
+    Q = W·Σ_e w_e Φ(A_e) − Σ_{e<f} w_e w_f Φ(A_e △ A_f),
+
+so the tree bound is **exactly**
+
+    Σ_{e<f} w_e w_f Φ(A_e △ A_f)  ≤  W · Σ_e w_e Φ(A_e)      for every laminar family and every w ≥ 0,
+
+an almost-additivity inequality for one explicit integer function on the `2^15` splits. `Φ` has
+three closed forms, verified on all 65,535 nontrivial cuts:
+
+    Φ(U) = 10m(16−m) − 19r(U) = 19n₁(U) − 9m(16−m)
+         = 640 − (5/2)(16−2m)² − (19/2) Σ_{v rank 2} |U △ (U+v)|,
+
+with `m = |U|`, `r` the rank-2 and `n₁` the rank-1 pairs crossing `U`, and `Φ ≥ 24` on splits with
+41 distinct values (min 24 on 24 split classes, max 336).
+
+Evidence for the inequality, exact per shape (smallest first): double star `24/187`, arms `(1,2,2)`
+`40/33`, arms `(1,1,3)` `622605/296372`, arms `(1,1,1,2)` `2585/971`, `K_{1,5}` `24/7`, `P₆`
+`672/107`. The double star is the tightest configuration in the family with all weights and fibres
+nonzero, so any proof must have slack there. The reformulation verified to `9.4×10⁻¹⁶` on 400
+random trees ([`almost_additivity.py`](almost_additivity.py)).
+
 ## 4. The conjecture
 
 **Conjecture.** For every finite tree with nonnegative edge lengths and every map of the 16
