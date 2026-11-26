@@ -206,6 +206,17 @@ The signed minimum is
 retires the "`Φ ≤ 48`" route. [`two_cut.py`](two_cut.py) is the earlier hill-climb, which once
 reported the wrong constant `0.9455` from a bad seed.
 
+**The side that matters is sharper.** `|Ψ|` attains `0.9723` only with `Ψ > 0` (`Ψ = +198` at the
+witness above), and a positive cross term never endangers copositivity. Restricting to `Ψ < 0` — the
+only case a certificate has to handle — the sharp constant is **`3/4`**, not `0.9723`:
+
+    max (−Ψ)/√(Φ(A)Φ(B)) = 3/4,   attained at Φ(A) = 36, Φ(B) = 144, Ψ = −54,
+
+and `3/4` is also the sharp constant for **nested** pairs, where `G(S,T) = Φ(S) − G(S,T∖S)` puts a
+nested pair in bijection with a disjoint one. Both regimes are checked exhaustively over all `3^16`
+assignments by [`two_cut_exhaustive.py`](two_cut_exhaustive.py). This is the bound the matching
+lemma (§5.8) consumes, and it is comfortably below 1.
+
 ### 5.3 Folding: the conjecture becomes a sign choice
 
 Root the tree, put a sign `s_e ∈ {±1}` on each edge and let `p_x` be the signed walk from the root.
@@ -322,6 +333,43 @@ in the earlier run, `242` in this revision's 40 trials; the scale depends on the
 not — so the inequality is never actually tested by random sampling, the tight case living near the
 star. Two runs totalling some 200,000 families found nothing for that reason and not because the
 bound is easy. Absence of counterexamples in random search here is **no evidence at all**.
+
+### 5.8 The matching lemma: a class strictly larger than "satisfiable"
+
+Folding (§5.3) closes the satisfiable case and nothing more. There is a cheap extension that closes
+more, and it only needs the *negative* side of the two-cut bound:
+
+> **Lemma.** Fix a tree, a map, weights `w ≥ 0` and a signing. If the set of **active negative** pairs
+> is a **matching** — no two of them sharing an edge — then `Q ≥ 0`.
+
+*Proof.* The active part of the folding identity is `Σ_e Φ_e w_e² + 2Σ_{active} G_ef w_e w_f`. Dropping
+the positive active pairs can only lower it, so
+
+    active part ≥ Σ_e Φ_e w_e² − 2 Σ_{active negative} |G_ef| w_e w_f.
+
+The active negatives being a matching, this splits over the matched pairs and the unmatched edges;
+an unmatched edge contributes `Φ_e w_e² ≥ 0`, and a matched pair contributes
+`Φ_e w_e² + Φ_f w_f² − 2|G_ef|w_e w_f ≥ 0` because `|G_ef| ≤ √(Φ_eΦ_f)` for laminar pairs — in fact
+`|G_ef| ≤ (3/4)√(Φ_eΦ_f)` on the negative side (§5.2). ∎
+
+So a configuration is closed if *some* signing makes its active negatives a matching. Call a negative
+set **residual** when it is neither satisfiable nor matching-activatable; residual is the honest name
+for "this method says nothing". The classification is purely combinatorial — it depends only on which
+pairs of edges are nested, i.e. on the rooted tree shape — and
+[`verify_matching_lemma.py`](verify_matching_lemma.py) enumerates it for every labelled tree with at
+most six vertices and every rooting:
+
+* the paths `P₂ … P₆`, `K_{1,3}`, `K_{1,4}`, the `T` and the **double star** have **zero** residuals,
+  for every rooting — those shapes are closed by folding and this lemma alone, with no enumeration
+  over placements at all;
+* `K_{1,5}` has 26 residual negative sets, and **every one of them has at least 8 of the 10 pairs**;
+* arms `(1,1,1,2)` and arms `(1,2,2)` have residuals too (smallest also 8 pairs), and for those two
+  the residuals are *realizable*, so the lemma cannot close them.
+
+That last bullet is why the six-vertex case does not fall to this method: for arms `(1,1,1,2)` and
+arms `(1,2,2)` a placement exists whose negative set is residual, and there the active part itself has
+to be shown copositive — the criterion being copositivity of the `Z`-matrix
+`diag(Φ) − |G_H|` on the active negative graph `H`, not merely `H` a matching.
 
 ## 6. Six vertices: three shapes closed, three open
 

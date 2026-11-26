@@ -75,6 +75,8 @@ assert ok
 
 FULL = (1 << N) - 1
 best = (-1.0, None)
+best_neg = (-1.0, None)
+best_nested = (-1.0, None)
 cands = []
 CHUNK = 3 ** 9
 total = 3 ** N
@@ -97,12 +99,28 @@ for start in range(0, total, CHUNK):
     good = (Amask != 0) & (Bmask != 0) & (U != FULL)
     A, B, Uu = Amask[good], Bmask[good], U[good]
     pa, pb, pu = Phi[A], Phi[B], Phi[Uu]
+    psiv = (pa + pb - pu) // 2                    # exact integer: 2 Psi = pa + pb - pu
     num = (pa + pb - pu).astype(np.float64) ** 2
     den = (4 * pa * pb).astype(np.float64)
     r2 = num / den
     k = int(np.argmax(r2))
     if r2[k] > best[0]:
         best = (float(r2[k]), (int(A[k]), int(B[k])))
+    # the NEGATIVE side only: negative G values are the ones a proof cannot ignore
+    negmask = psiv < 0
+    if negmask.any():
+        r2n = np.where(negmask, r2, -1.0)
+        kn = int(np.argmax(r2n))
+        if r2n[kn] > best_neg[0]:
+            best_neg = (float(r2n[kn]), (int(A[kn]), int(B[kn])))
+    # NESTED pairs: T = S u D, and G(S,T) = Phi(S) - G(S,D) exactly
+    nested_val = pa - psiv
+    num2 = nested_val.astype(np.float64) ** 2
+    den2 = (pa * pu).astype(np.float64)
+    r2m = np.where(nested_val < 0, num2 / den2, -1.0)
+    km = int(np.argmax(r2m))
+    if r2m[km] > best_nested[0]:
+        best_nested = (float(r2m[km]), (int(A[km]), int(B[km])))
     # keep the top few for an exact re-check
     top = np.argsort(r2)[-4:]
     cands.extend((float(r2[t]), int(A[t]), int(B[t])) for t in top)
@@ -123,7 +141,18 @@ for val, A, B in cands[:40]:
           f"ratio = {float(r2) ** 0.5:.10f}")
     if len(seen) >= 3:
         break
-print(f"\nclaimed: ratio^2 = 121/128 = {float(Fraction(121,128)):.9f}, "
+print("\nthe three regimes:")
+for tag, (val, AB) in (("all pairs, |Psi|", best), ("NEGATIVE side only, -Psi", best_neg),
+                       ("NESTED pairs, -G(S,T)", best_nested)):
+    A_, B_ = AB
+    pa, pb, pu = int(Phi[A_]), int(Phi[B_]), int(Phi[A_ | B_])
+    if tag.startswith("NESTED"):
+        ps, den = pa - psi(A_, B_), pa * pu
+    else:
+        ps, den = psi(A_, B_), pa * pb
+    print(f"  {tag}: ratio^2 = {val:.12f}, exact = {Fraction(ps * ps, den)} "
+          f"(signed value {ps}) at A = {A_:#06x}, B = {B_:#06x}, Phi = {pa}, {pb}, {pu}")
+print(f"claimed: ratio^2 = 121/128 = {float(Fraction(121,128)):.9f}, "
       f"ratio = 11/(8 sqrt2) = {float(Fraction(121,128))**0.5:.10f}")
 A, B = best[1]
 print(f"best found: ratio^2 = {float(best[0]):.12f} at A = {A:#06x}, B = {B:#06x}, "
