@@ -1,0 +1,53 @@
+== singular_kkt_run ==
+/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/repo/results/vp_vnp/singular_grams/shape5.txt: 123 lines, 15 distinct Grams, negative critical values: 0
+  ... 50 distinct Grams tested
+  ... 100 distinct Grams tested
+  ... 150 distinct Grams tested
+  ... 200 distinct Grams tested
+  ... 250 distinct Grams tested
+  ... 300 distinct Grams tested
+  ... 350 distinct Grams tested
+  ... 400 distinct Grams tested
+  ... 450 distinct Grams tested
+  ... 500 distinct Grams tested
+  ... 550 distinct Grams tested
+  ... 600 distinct Grams tested
+  ... 650 distinct Grams tested
+  ... 700 distinct Grams tested
+  ... 750 distinct Grams tested
+  ... 800 distinct Grams tested
+  ... 850 distinct Grams tested
+  ... 900 distinct Grams tested
+  ... 950 distinct Grams tested
+  ... 1000 distinct Grams tested
+  ... 1050 distinct Grams tested
+  ... 1100 distinct Grams tested
+  ... 1150 distinct Grams tested
+  ... 1200 distinct Grams tested
+  ... 1250 distinct Grams tested
+/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/repo/results/vp_vnp/singular_grams/double_star.txt: 1254 lines, 1254 distinct Grams, negative critical values: 0
+TOTAL negative critical values: 0
+PASS
+
+real	0m42.917s
+user	0m42.865s
+sys	0m0.027s
+== singular_kkt_audit ==
+results/vp_vnp/singular_grams/shape5.txt: 15 distinct Grams audited
+results/vp_vnp/singular_grams/double_star.txt: 1254 distinct Grams audited
+
+case counts over all faces of all Grams:
+   family       10014
+   family_neg   0
+   unique_neg   0
+   vertex_neg   0
+   inconsistent 30
+   unique_pos   6596
+minimum lambda among FAMILY cases: 0
+maximum lambda among FAMILY cases: 174
+
+VERDICT: sound
+
+real	0m32.115s
+user	0m32.047s
+sys	0m0.038s

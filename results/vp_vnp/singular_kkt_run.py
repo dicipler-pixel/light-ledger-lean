@@ -7,9 +7,15 @@ Formats are the ones the certificates use:
   double star: first 15 numbers per line are the upper triangle of the 5x5 Gram, rest ignored;
   shape 5:     16 map labels then the 15 upper-triangle entries.
 """
-import sys, itertools
+import sys, os, itertools
 import sympy as sp
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from singular_kkt import copositive_exact
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
+def P(rel):
+    return os.path.join(ROOT, rel)
 
 def gram_from_tri(tri):
     G = sp.zeros(5, 5); p = 0
@@ -43,7 +49,7 @@ def run(path, skip_first=0):
 
 if __name__ == "__main__":
     total = 0
-    total += run(".ultramath/smwx4tgh4/m4/singular_0.txt", skip_first=16)
-    total += run(".ultramath/smwx4tgh4/m8/bordered_singular.txt", skip_first=0)
+    total += run(P("results/vp_vnp/singular_grams/shape5.txt"), skip_first=16)
+    total += run(P("results/vp_vnp/singular_grams/double_star.txt"), skip_first=0)
     print("TOTAL negative critical values:", total)
     print("PASS" if total == 0 else "FAIL")

@@ -106,7 +106,7 @@ def parse_line(line):
 
 
 if __name__ == "__main__":
-    path = sys.argv[1] if len(sys.argv) > 1 else ".ultramath/smwx4tgh4/m4/singular_0.txt"
+    path = sys.argv[1] if len(sys.argv) > 1 else "results/vp_vnp/singular_grams/shape5.txt"
     lines = [l for l in open(path) if l.strip()]
     print("records in %s: %d" % (path, len(lines)))
     bad = 0

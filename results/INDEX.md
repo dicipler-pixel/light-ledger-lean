@@ -24,6 +24,8 @@ that ship with them. All of it is Jeromie Beasley's; no third party is credited 
 | [`prior_sources.md`](prior_sources.md) | provenance of the 57 audited Atlas cards: the card's statement beside the earlier statement **quoted from the source**, its class (i)–(v), and an evidence tier per row — 56 quoted, one (B59) with no source, and 14 card defects listed |
 | [`atlas_provenance.md`](atlas_provenance.md) | the 48 cards that name no paper: their reference fields, the A–F audit status and its counts, and the five unnamed sources — four of which `prior_sources.md` now identifies |
 | [`vp_vnp/check.md`](vp_vnp/check.md) | the sixteen-matrix ratio (vp-vnp-links), re-derived from its definitions: 3/2 flat and 5/3 star reproduce, the `2−2^{1−n}` formula is the full-rank class not the rank-2 class, and nonpositively curved spaces reach 5/2, exceeding the note's cap of 2 |
+| [`vp_vnp/note_grid_k33.md`](vp_vnp/note_grid_k33.md) | the sixteen-matrix **tree bound**, stated as a conjecture and kept separate from what is proved: the 4×4 grid, the `K_{3,3}` extremiser at `R = 5/3`, the theorems for every tree with at most 5 vertices, the folding and vertex-slide theorems, and the three open six-vertex shapes |
+| [`igp24/note_24T7418.md`](igp24/note_24T7418.md) | degree-24 fields with Galois group 24T7418: `r1` is the fixed-point count of complex conjugation, an involution, so the attainable signatures are exactly `{0,2,…,18,24}` — `r = 20` and `r = 22` are impossible and the signature table is complete, checked from the group and from LMFDB's fields independently |
 
 ## The parts
 

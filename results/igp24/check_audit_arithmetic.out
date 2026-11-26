@@ -1,0 +1,25 @@
+A1: disc = {2: 8, 3: 1, 13: 2} = 129792; square? False
+A1: irreducible over Q: True;  real roots: 4
+A1: roots numerically: -2.75781639626, -0.628051530160, 0.628051530160, 2.75781639626
+A1: Galois group by sympy: (PermutationGroup([
+    (0 1 2 3),
+    (0 3)(1 2)]), False)
+A2: disc = 49 = {7: 2} (square: True); irreducible: True; real roots: 3
+A2: Galois group by sympy: (PermutationGroup([
+    (0 1 2)]), True)
+A3: a^4 + 5 - 2(a^2-2)^2 reduces mod f to 0  (0 means the identity holds in Q(a))
+A4: N(a+4) = 131
+A4: N(a-4) = 131
+A4: N(2a-3) = -159
+A4: N(2a+1) = 17
+A4: N(2a+3) = -159
+A5: Q(a) is totally real: 4 real embeddings of the 4
+A5: t = a+4: #{tau : tau(t)>0} = 4 of 4, so #{sigma : sigma(t)>0} = 12 of 12 and r1 = 2*12 = 24
+A5: t = a-4: #{tau : tau(t)>0} = 0 of 4, so #{sigma : sigma(t)>0} = 0 of 12 and r1 = 2*0 = 0
+A5: t = 2a-3: #{tau : tau(t)>0} = 1 of 4, so #{sigma : sigma(t)>0} = 3 of 12 and r1 = 2*3 = 6
+A5: t = 2a+1: #{tau : tau(t)>0} = 2 of 4, so #{sigma : sigma(t)>0} = 6 of 12 and r1 = 2*6 = 12
+A5: t = 2a+3: #{tau : tau(t)>0} = 3 of 4, so #{sigma : sigma(t)>0} = 9 of 12 and r1 = 2*9 = 18
+A6: P8(y) = y**8 - 16*y**6 + 88*y**4 - 192*y**2 + 131
+A6: P8 irreducible over Q: True;  degree 8;  real roots 8
+A6: Res_y(P8(y), g(x-y))  [beta + c]: degree 24, irreducible True, distinct real roots 24, disc sign 1
+A7: |S4 x S6| = 17280 = {2: 7, 3: 3, 5: 1}; 768 = {2: 8, 3: 1};  2^8 does not divide 2^7*3^3*5, so no subgroup of order 768

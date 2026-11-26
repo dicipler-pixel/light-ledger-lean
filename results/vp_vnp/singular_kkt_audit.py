@@ -61,8 +61,8 @@ def audit(G):
 
 tot={"family":0,"family_neg":0,"unique_neg":0,"vertex_neg":0,"inconsistent":0,"unique_pos":0}
 mins=[]
-for path,skip in ((".ultramath/smwx4tgh4/m4/singular_0.txt",16),
-                  (".ultramath/smwx4tgh4/m8/bordered_singular.txt",0)):
+for path,skip in (("results/vp_vnp/singular_grams/shape5.txt",16),
+                  ("results/vp_vnp/singular_grams/double_star.txt",0)):
     seen=set(); n=0
     for ln in open(path):
         if not ln.strip(): continue

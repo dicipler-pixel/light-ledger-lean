@@ -209,6 +209,13 @@ So no negative critical value exists on any face of any singular Gram, and the f
 positive member to be found — `λ ≥ 0` there regardless, which is what makes the PASS rigorous rather
 than a grid artefact ([`singular_kkt_audit.py`](singular_kkt_audit.py)).
 
+The 1,269 Grams are archived in [`singular_grams/`](singular_grams/) (`shape5.txt`, `double_star.txt`),
+so the sweep no longer depends on a `.ultramath/` directory that is cleaned between sessions. Re-run
+here against those copies: `singular_kkt_run.py` gives `TOTAL negative critical values: 0` / `PASS`
+in 43 s, and `singular_kkt_audit.py` reproduces the table above exactly (`inconsistent 30`,
+`unique_pos 6596`, `family 10014`, `min λ 0`, `max λ 174`, `VERDICT: sound`) in 32 s; output in
+[`singular_kkt_recheck.out`](singular_kkt_recheck.out).
+
 What remains un-re-run here is only the *enumeration* itself (10⁹–10¹⁰ representatives).
 
 ### Frustration, stated exactly
@@ -364,6 +371,7 @@ from the star returns the star, never above 5/3; and exact per-topology optimisa
 of topologies found no value above 5/3, the star being the only case where the minimum `m*` is 0.
 
 Ruled out, each for a specific reason: per-edge certificates (a laminar pair gives `G` as low as `−68`, exactly, at `{9,11,13,15} ⊂ {0,2,4,6}ᶜ`, so no termwise certificate exists);
+the **signing-cone cover** — the hope that the cones `{w : C_σ(w) ≥ 0}` of the 32 signings cover the orthant. They do not: put the three singleton legs at `0`, `I` and `A = [[1,1],[1,0]]`; every pair of them has rank 2, so all three Gram entries are `−9`, and at `w = (1,1,1,0,0)` the correction is `−108` or `−36` for every signing, never nonnegative ([`cone_cover_refuted.py`](cone_cover_refuted.py); the same shape with `10⁻³` in place of the two zeros gives `−35.316` at best over all 8192 placements). That instance has `Q = 54 > 0`, so this kills the route, not the bound; and since three mutually rank-2 singletons exist in any star with at least three legs, folding cannot close a frustrated star by any signing;
 the one-point induction (open, not closed: it needs `Q₀ ≥ T²/36` when `T < 0`, and that survived 49,402 exact tests, so this route is live); per-rectangle and
 per-row inequalities (fail at the star); starification (can increase `Q`); the tangent cone at the
 star (every direction non-negative); a Delsarte/spectral argument on the rook graph (the graph carries only two classes, so such an

@@ -72,3 +72,26 @@ if __name__ == "__main__":
         ww = [1.0, 1.0, 1.0, 1e-3, 1e-3]
         best = max(best, max(correction(gg, ww, s) for s in SIGNS))
     print("strictly positive w = (1,1,1,1e-3,1e-3), best over all 8192 splits: %.3f" % best)
+    # the docstring's other number: the actual Q of the degenerate instance, with the 13
+    # remaining matrices at the centre and lengths (1,1,1,0,0).
+    centre = set(rest)
+    pos = {x: 0 for x in centre}
+    for i, L in enumerate(legs):
+        pos[L] = i + 1
+    w = [1.0, 1.0, 1.0, 0.0, 0.0]
+    d = {}
+    for a in range(16):
+        for b in range(16):
+            p, q = pos[a], pos[b]
+            if p == q:
+                d[a, b] = 0.0
+            elif p == 0:
+                d[a, b] = w[q - 1]
+            elif q == 0:
+                d[a, b] = w[p - 1]
+            else:
+                d[a, b] = w[p - 1] + w[q - 1]
+    S1 = sum(d[a, b] ** 2 for a in range(16) for b in range(a + 1, 16) if rk(a ^ b) == 1)
+    S2 = sum(d[a, b] ** 2 for a in range(16) for b in range(a + 1, 16) if rk(a ^ b) == 2)
+    print("degenerate instance: S1 = %g, S2 = %g, actual Q = 10*S1 - 9*S2 = %g"
+          % (S1, S2, 10 * S1 - 9 * S2))
