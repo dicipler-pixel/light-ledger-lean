@@ -223,9 +223,9 @@ for row in M:
 neg = [(s, t) for i, s in enumerate(names) for t in names[i + 1:] if G[s, t] < 0]
 say(f"   negative pairs: {neg}  ({len(neg)} of 10)")
 # ------------------------- 6. residuals that are REALIZABLE, for the two shapes that stay open
-say("\n6. realizable residuals for the two open six-vertex shapes (block sets found by search,")
-say("   then verified exactly here; the intermediate vertex is nonempty, so the splits are")
-say("   strictly nested and the tree does not collapse to five vertices):")
+say("\n6. realizable residuals for the two shapes on which the matching lemma fails (block sets")
+say("   found by search and then verified exactly here; the intermediate vertex is nonempty, so")
+say("   the splits are strictly nested and the tree does not collapse to five vertices):")
 
 def check_shape(label, rel, splits, names):
     k = len(splits)

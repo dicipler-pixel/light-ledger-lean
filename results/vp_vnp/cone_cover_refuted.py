@@ -23,8 +23,8 @@ WHAT THIS DOES AND DOES NOT SETTLE. It refutes the cone-cover route, not the tre
 degenerate instance still has actual Q = 54 > 0, so the fold simply fails to prove it. And the
 construction is not special to K_{1,5} - three mutually rank-2 singletons exist in any star with at
 least three legs - so folding is provably incapable of proving any frustrated star, in agreement
-with the earlier zero-diagonal observation. The three open six-vertex shapes therefore need full
-enumeration with exact KKT (as the double star and arms (1,1,3) were closed) or a different argument.
+with the earlier zero-diagonal observation. The six-vertex shapes therefore need full enumeration
+with exact KKT (as the double star and arms (1,1,3) were closed) or a different argument.
 
 Contributed by a swarm member and verified independently here.
 """

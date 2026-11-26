@@ -370,9 +370,9 @@
      [-8, -8, -9, 20, 36]
    negative pairs: [('a', 'b'), ('a', 'c'), ('a', 'y'), ('b', 'y'), ('c', 'y')]  (5 of 10)
 
-6. realizable residuals for the two open six-vertex shapes (block sets found by search,
-   then verified exactly here; the intermediate vertex is nonempty, so the splits are
-   strictly nested and the tree does not collapse to five vertices):
+6. realizable residuals for the two shapes on which the matching lemma fails (block sets
+   found by search and then verified exactly here; the intermediate vertex is nonempty, so
+   the splits are strictly nested and the tree does not collapse to five vertices):
    arms(1,1,1,2):
      split sets [[5, 6, 7], [3, 11, 14], [13], [0, 8, 10], [0]]
      Phi = [48, 86, 36, 48, 36]

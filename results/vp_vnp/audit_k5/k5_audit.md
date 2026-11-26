@@ -1,3 +1,6 @@
+> *Archived verbatim. Its phrase "the three open six-vertex shapes" is the count at the time of
+> writing; five of the six are now proved — see [`../note_grid_k33.md`](../note_grid_k33.md) §6.*
+
 # Independent exact audit of the five-vertex theorem
 
 ## Result
