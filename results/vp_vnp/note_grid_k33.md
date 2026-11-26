@@ -4,8 +4,9 @@
 a metric space let `R` be the mean of `d²` over the 48 pairs of rank 2 divided by its mean over the 72
 pairs of rank 1. We conjecture `R ≤ 5/3` for every **tree** metric, with equality at a three-legged
 star, and prove it for every path, for every tree with at most five vertices, and for four of the six
-shapes a tree on six vertices can have; the two remaining six-vertex shapes are reduced to finite
-statements and are shown to resist the method that settles the others. The machinery is a grid
+shapes a tree on six vertices can have; of the remaining two, one is proved for every placement whose
+fibres are nonempty and open only at an empty centre, and the other is open. Both are shown to resist
+the method that settles the others. The machinery is a grid
 structure on `M₂(F₂)` — one complementary pair of 2-dimensional subspaces — which turns the problem
 into a statement about a 4×4 array, a cut functional `Φ ≥ 24`, a folding identity that reduces the
 conjecture to a choice of signs, a matching lemma, and an exact bordered-KKT criterion for what is
