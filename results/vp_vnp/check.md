@@ -349,3 +349,70 @@ sum 10368 and 75264 rank-2 pairs with sum 97920, so the means are 81/98 and 255/
     R = 85/54 = 1.574074…  >  3/2.
 
 So "no tree placement beat the flat 7/4" fails twice: the flat value is 3/2, and a tree exceeds it.
+
+## Round: the paper restructured, and two more six-vertex shapes closed
+
+**Every number in the note is now recomputed by one entry point.** `verify_paper_claims.py` checks,
+exactly: the pair and matrix counts; the uniqueness of the grid `U = {0,6,11,13}`, `V = {0,7,9,14}`;
+the grid/rank equivalence on all 120 pairs; the four closed forms of `Φ` and its range on all 65,534
+nontrivial splits; `charpoly(L) = t(t−84)⁶(t−8)⁹`; `Q = 10T − 19(R+C)` on random rational trees; the
+five ratio instances; the two-cut witness; the Walsh form. First run found **one defect in the note**
+and four bugs in the checker itself (a `Fraction` truncated by `int()`, a list-of-lists indexed as
+`D[i,j]`, the trivial split included in the `Φ` range, and the star's centre indexed as block 3).
+
+**`Φ` has 40 distinct values on the nontrivial splits, not 41.** The 41st is the trivial split, whose
+`Φ` is 0 — so the old sentence contradicted itself twice over, since it also claimed `min Φ = 24`.
+`Φ ≥ 24` itself is right: minimum 24, on 48 splits (24 up to complementation), maximum 336.
+
+**The two-cut constant on the side that matters is 3/4, not 0.9723.** The exhaustive search over all
+`3^16` assignments gives `max |Ψ|/√(ΦΦ') = 121/128`, but that maximum is attained with `Ψ = +198`, and
+a positive cross term never endangers copositivity. Restricted to `Ψ < 0` the maximum is exactly `3/4`
+(`Φ = 36, 144`, `Ψ = −54`), and `3/4` is also the sharp constant for nested pairs, where
+`G(S,T) = Φ(S) − G(S,T∖S)`.
+
+**The matching lemma, and what it closes.** If some signing leaves the *active negative* pairs a
+matching, then `Q ≥ 0`: the active part dominates `ΣΦ_e w_e² − 2Σ|G_ef|w_ew_f`, which splits over the
+matching, and every matched pair is nonnegative by the `3/4` bound. Classifying all 1024 negative sets
+for every rooted tree shape with at most six vertices: the paths, `K_{1,3}`, `K_{1,4}`, the `T`, the
+**double star** and **arms (1,1,3)** have **zero** residuals; `K_{1,5}` has 26 (15 of size 8, 10 of
+size 9, one of size 10); arms (1,2,2) has 12; arms (1,1,1,2) has 8. So the double star and arms
+(1,1,3) are **proved** — folding plus the lemma, no enumeration over placements — which retires the
+two `6^16` enumerations that nobody had re-run.
+
+**`K_{1,5}` is closed.** The negative graph on the five leaves is settled by: disconnected (components
+have at most four legs); connected bipartite (folding); connected non-bipartite (an odd cycle is a
+triangle, or a `C₅`, and triangle-free forces exactly `C₅`). Boundary faces contract to at most five
+vertices, so only the interior remains, where a negative minimum needs `Gw = λ𝟏`, `λ = Q < 0`. Two
+independent implementations enumerated the two sectors — 28,503,536 triangle-sector and 4,955,328
+`C₅` bordered systems, `33,458,864` in total, all nonsingular, none with `w > 0` and `λ < 0` — and
+both were re-run here to identical counts (`certificates/k15/`). The enumeration leaves the **centre
+fibre free to be empty**, which is what makes it "every map" and not "every surjective map".
+
+**The trap: an unlabelled vertex of degree ≥ 3 does not contract.** Only a degree-2 vertex can be
+suppressed. Two independent submissions closed arms (1,1,1,2) by enumerating surjective placements
+and dismissing the rest as "at most five image points"; that is wrong for its degree-4 centre, where
+the minimal subtree still has six vertices — and no 4-legged star realises the empty-centre metric.
+
+**arms (1,1,1,2): surjective placements closed, empty centre open.** `762,737,095` canonical
+surjective placements modulo 432 symmetries (Burnside-confirmed independently); `750,818,561` closed
+by folding; of the `11,918,534` left, 2 bordered systems are inconsistent and none of the rest has a
+solution with all five weights positive and `λ < 0` (`certificates/arms1112/`, re-run here to the same
+numbers). The empty-centre case is not covered by that certificate and has no proof: sampling 3,000
+such placements, minimising `Q` exactly over every face of the simplex, gives a smallest value of
+`1168/195 ≈ 5.99` — no counterexample, no proof.
+
+**Both open shapes do resist the matching lemma, with witnesses.** arms (1,1,1,2): `a = {5,6,7}`,
+`b = {3,11,14}`, `c = {13}`, `x = {0,8,10}`, `y = {0}`, `Φ = (48,86,36,48,36)`, 8 negatives, the set
+itself residual. arms (1,2,2): `a = {5,8,9,11,13}`, `u·b = {4,6,14}`, `b = {14}`, `u·c = {0,2,3}`,
+`c = {0,3}`, `Φ = (94,48,36,48,52)`, also residual. A printed witness for arms (1,1,1,2) in one swarm
+report does **not** reproduce: its remainder overlaps its own `a`-block and recomputing gives five
+negatives, not eight — its `Φ` vector is the one above, so the conclusion was right and the
+transcription wrong.
+
+**The Walsh form is a theorem, not a caveat.** `C` is a Cayley matrix on `F₂⁴`, with eigenvalues 36 on
+constants, 28 on the nine rank-1 characters and −48 on the six rank-2 ones; so
+`Q = E₉ + (21/2)E₆` with `E_r = (1/16)Σ_{rank M = r} χ_Mᵀ(2WK − K∘K)χ_M`, checked exactly on 40 random
+rational trees and at the star, where `E₉ = 189/2`, `E₆ = −9`, hence `E₉ = 10.5|E₆|` and `Q = 0`.
+
+**A fourth closed form for `Φ`:** `Φ(U) = 9m(m+3) − 38e₁(U)` with `e₁` the rank-1 pairs *inside* `U`,
+from `n₁ = 9m − 2e₁`. Checked on all splits.
