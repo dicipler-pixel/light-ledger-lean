@@ -250,7 +250,19 @@ reference value for the sampled region and not a portable bound (with the near-c
 `s → 1` and occupations approach `0` and `1`, the conditioning is the paper's own §5.5 story). Recorded as a
 scope datum, not a defect: nothing printed is contradicted, and the degradation is monotone and explicable.
 
-## 10. What this pass does not claim
+## 10. The paper is frozen; the documents follow it
+
+After the check swarm found six stale coverage rows, five edit headers still saying "not applied" and a
+build log describing a three-file build, the paper itself is frozen at
+
+* `.tex` md5 `65cf9e230b56608651db818eb6c2f225`, 22 pages, `783181` bytes,
+  patch still 8 hunks / 10 removed / 12 added;
+
+and no further edit will be made to it until the swarm has finished. Any later change has to move the
+documents with it in the same commit, which is the failure mode this audit has now produced twice: a
+correction applied to the paper and not to the pages that describe it.
+
+## 11. What this pass does not claim
 
 * No edit has been applied to the paper. `edits/07` is the live one; `edits/08` is withdrawn.
 * The Lean is typechecked, not axiom-audited: `#print axioms` was not run on the package's theorems here

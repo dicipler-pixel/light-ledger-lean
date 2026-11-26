@@ -445,7 +445,17 @@ levels out. That is a third independent reason the abstract's &quot;the spacing 
 reference value for the sampled region and not a portable bound (with the near-critical line, where
 <code>s → 1</code> and occupations approach <code>0</code> and <code>1</code>, the conditioning is the paper's own §5.5 story). Recorded as a
 scope datum, not a defect: nothing printed is contradicted, and the degradation is monotone and explicable.</p>
-<h2><span class="n">10</span>What this pass does not claim</h2>
+<h2><span class="n">10</span>The paper is frozen; the documents follow it</h2>
+<p>After the check swarm found six stale coverage rows, five edit headers still saying &quot;not applied&quot; and a
+build log describing a three-file build, the paper itself is frozen at</p>
+<ul>
+<li><code>.tex</code> md5 <code>65cf9e230b56608651db818eb6c2f225</code>, 22 pages, <code>783181</code> bytes,
+patch still 8 hunks / 10 removed / 12 added;</li>
+</ul>
+<p>and no further edit will be made to it until the swarm has finished. Any later change has to move the
+documents with it in the same commit, which is the failure mode this audit has now produced twice: a
+correction applied to the paper and not to the pages that describe it.</p>
+<h2><span class="n">11</span>What this pass does not claim</h2>
 <ul>
 <li>No edit has been applied to the paper. <code>edits/07</code> is the live one; <code>edits/08</code> is withdrawn.</li>
 <li>The Lean is typechecked, not axiom-audited: <code>#print axioms</code> was not run on the package's theorems here
@@ -459,7 +469,7 @@ the missing clause.</li>
 <li>The <code>7.8 × 10¹</code> interior commutator is quoted as a norm of the window block; the check that it is
 stable in the window (rather than another artefact) is the pair of rows in the script, not a proof.</li>
 </ul>
-<h2><span class="n">11</span>One more thing, cross-corpus</h2>
+<h2><span class="n">12</span>One more thing, cross-corpus</h2>
 <p>The paper's Thm 3.8 (<code>τ̇² ≤ 4gS</code> for orthogonal <code>P</code>) is Atlas <strong>B208</strong>, and the corpus's own
 <code>Refutations.lean</code> (<code>Fit.MThm8_fails_without_orthogonality</code>) shows the same inequality <strong>fails</strong> for a
 non-orthogonal idempotent (<code>625/16 &gt; 5009/200</code>). The paper states it for projectors, so it is not in
