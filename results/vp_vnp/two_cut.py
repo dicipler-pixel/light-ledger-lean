@@ -24,9 +24,10 @@ distinct edges.
 
 An earlier version of this file reported 0.9455 = 52/55, found by hill-climbing from random
 starts. That was a hill-climb artefact: seeding from the grid's rows, columns and unions of
-legs reaches 11/(8 sqrt 2) at once. The maximum over all disjoint pairs is asserted by two
-independent exhaustive runs over the 3^16 disjoint pairs to be exactly 11/(8 sqrt 2); I have
-not reproduced that exhaustively myself, only the lower bound.
+legs reaches 11/(8 sqrt 2) at once. The maximum over all disjoint pairs is exactly 11/(8 sqrt 2)
+and is now verified exhaustively in `two_cut_exhaustive.py`, which searches all 3^16 assignments
+(43,046,721) using 2 Psi = Phi(A) + Phi(B) - Phi(A u B) and finds no larger ratio.  This file
+itself still only exhibits the lower bound.
 
 So no two-edge tree is a counterexample to the tree bound, by a margin.
 

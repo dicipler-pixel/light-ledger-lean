@@ -1,0 +1,21 @@
+1. rank-1 pairs 72, rank-2 pairs 48; matrices of rank 1: 9, rank 2: 6; agree with rk_rev: True
+2. 2-dim subspaces: 35; complementary pairs with (U cup V)-0 = GL_2(F_2): 1
+   U = [0, 6, 11, 13],  V = [0, 7, 9, 14]   (note says U = [0,6,11,13], V = [0,7,9,14])
+3. every matrix is uniquely u+v; rank(A-B)=1 iff A,B differ in BOTH grid coordinates: True
+   rank-2 pairs that share a row or a column: 48 of 48
+4. Phi = 10m(16-m) - 19r(U) equals 10n1 - 9n2 and 19n1 - 9m(16-m) on all 65534 splits: True
+   Phi >= 24 everywhere: True; minimum 24, attained by 48 splits; maximum 336; distinct values 40
+   third closed form 640 - (5/2)(16-2m)^2 - (19/2) sum_v |U xor (U+v)| on 300 random splits: True
+5. row sums of C: {36}
+   charpoly of L = t*(t - 84)**6*(t - 8)**9
+   spectrum of L = 0^(x1), 8^(x9), 84^(x6)
+   L positive semidefinite: True
+6. Q = 10T - 19(R+C) and R+C = S2 on 40 random 16-vertex trees with rational weights: True
+7a. three-legged tree star: S1 = 81, S2 = 90, R = 5/3
+7b. same star drawn flat at 120 deg (leg-to-leg squared 3): S1 = 72, S2 = 72, R = 3/2
+7c. 3-cube code A -> (sum A, a11, a22): S1 = 144, S2 = 240, R = 5/2
+7d. rank metric: S1 = 72, S2 = 192, R = 4
+7e. l1 product of the star with a segment of length 4/5: S1 = 3657, S2 = 4202, R = 2101/1219  (5*3 = True)
+8. two-cut witness under the note convention: Phi(A) = 288, Phi(B) = 144, Psi = 198, |Psi|/sqrt(PhiA*PhiB) = 121/128  -> sqrt = 0.9722718
+8. two-cut witness under the two_cut.py convention: Phi(A) = 288, Phi(B) = 144, Psi = 198, |Psi|/sqrt(PhiA*PhiB) = 121/128  -> sqrt = 0.9722718
+9. sum c_xy (p_x-p_y)^2 = <p, Lp> on 20 random rational p: True

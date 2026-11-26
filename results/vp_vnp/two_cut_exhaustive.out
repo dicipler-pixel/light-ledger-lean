@@ -1,0 +1,10 @@
+Phi: min 24, max 336, distinct 40 on nontrivial splits
+cut identity 2Psi = Phi(A)+Phi(B)-Phi(A u B) on 2000 random disjoint pairs: True
+assignments searched: 43046721 of 43046721
+top candidates, re-checked exactly:
+  A = 0xe359 (9 pts), B = 0x0ca6 (6 pts): Psi = 198, Phi = 288, 144, ratio^2 = 121/128 = 0.945312500, ratio = 0.9722718241
+  A = 0xd3a6 (9 pts), B = 0x0c59 (6 pts): Psi = 198, Phi = 288, 144, ratio^2 = 121/128 = 0.945312500, ratio = 0.9722718241
+  A = 0xcb65 (9 pts), B = 0x309a (6 pts): Psi = 198, Phi = 288, 144, ratio^2 = 121/128 = 0.945312500, ratio = 0.9722718241
+
+claimed: ratio^2 = 121/128 = 0.945312500, ratio = 11/(8 sqrt2) = 0.9722718241
+best found: ratio^2 = 0.945312500000 at A = 0x7ca9, B = 0x0356, exact = 121/128
