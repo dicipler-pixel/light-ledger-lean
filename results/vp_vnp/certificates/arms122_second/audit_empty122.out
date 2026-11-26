@@ -1,0 +1,3 @@
+Burnside fixed-action sum: 26522852688 actions: 144
+Burnside orbits: 184186477 expected scanner 184186477
+Independent direct distance == split Gram on 1000 rational cases: PASS

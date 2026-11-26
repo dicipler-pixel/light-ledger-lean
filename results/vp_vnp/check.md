@@ -449,3 +449,12 @@ The reason this shape closed after three earlier submissions on other shapes wer
 reason in each case: **no nonemptiness restriction**, so an empty centre is enumerated rather than
 argued away. With boundary faces contracting every edge to at most five vertices, the theorem now reads
 `Q ≥ 0` for every tree with at most six vertices, unconditionally.
+
+**arms (1,2,2) has a second proof, and the two share no count.** Where the first enumerates all
+`22,781,583,457` candidates for the price of a coarser orbit reduction, the second splits on whether
+the centre is occupied — `2,286,045,003` canonical orbits with it occupied, `184,186,477` with it
+empty, both equal to independent Burnside counts over the `144` actions — and then runs folding and
+`11,219,284` bordered systems (`11,219,271` unique, each back-substituted row by row into
+`Bw = λ𝟏, 𝟏'w = 1`; 13 inconsistent; no consistent singular family). Re-run here in 3 m 04 s. That
+proof also states the degree-3 trap in its own words before enumerating the case, which is the right
+order to do it in.

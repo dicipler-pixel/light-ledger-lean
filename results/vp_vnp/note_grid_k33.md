@@ -556,6 +556,15 @@ own, and it is what makes the singular case closed rather than deferred.
 Re-run here end to end: all four job counts, the reconciliation, the `134,605` Grams and the
 `17,736`-family Fourier–Motzkin pass reproduce exactly, in about 20 minutes on four cores.
 
+**A second, independent proof of the same shape**, by a different decomposition: instead of one
+unrestricted enumeration, split by whether the centre is occupied — `2,286,045,003` canonical orbits
+with it occupied and `184,186,477` with it empty, each equal to an independent Burnside count over the
+`144` actions — then folding, then `11,219,284` bordered systems of which `11,219,271` are unique
+(each solution back-substituted into `Bw = λ𝟏`, `𝟏'w = 1` row by row) and 13 inconsistent, with no
+consistent singular family at all. Re-run here: 3 m 04 s, `FULL arms (1,2,2) CERTIFICATE: PASS`
+([`certificates/arms122_second/`](certificates/arms122_second/)). The two proofs share no count:
+`2.47 × 10⁹` canonical orbits against `2.28 × 10¹⁰` unrestricted candidates.
+
 **Theorem.** `Q ≥ 0` for every tree with at most six vertices, unconditionally — every path, every tree
 with at most five vertices (§4), and all six shapes on six vertices (§6.1–§6.3).
 
