@@ -1,0 +1,109 @@
+{
+  "definition": "reduced words of length <=4 in F_3; adjacency appends/deletes one letter",
+  "z": 5,
+  "boost_cosh": "13/5",
+  "boost_sinh": "12/5",
+  "level_sizes": [
+    1,
+    6,
+    30,
+    150,
+    750
+  ],
+  "cumulative_sizes": [
+    1,
+    7,
+    37,
+    187,
+    937
+  ],
+  "edges": 936,
+  "exact_point_count": 937,
+  "exact_point_collisions": 0,
+  "points_on_unit_hyperboloid": 937,
+  "edge_minkowski_inner_products": [
+    "-13/5"
+  ],
+  "eccentricity_by_level": {
+    "0": 4,
+    "1": 5,
+    "2": 6,
+    "3": 7,
+    "4": 8
+  },
+  "automorphism_orders": {
+    "uncolored": "384630979862426518092024108480004616348436201436812395484611448145923713765367004571342941730628965979693677291151788996810259005878030164532810390985620420284197685499130228925628244081090328357482004480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "axis_colored": "76957043352332967211482500195592995713046365762627825523336510555167425334955489475418488779072100860950445293568"
+  },
+  "automorphism_order_digits": {
+    "uncolored": 390,
+    "axis_colored": 113
+  },
+  "geometric_full_O3_order": 48,
+  "geometric_axis_color_preserving_order": 8,
+  "geometric_orientation_preserving_order": 24,
+  "geometric_orientation_and_axis_color_preserving_order": 4,
+  "geometric_group": "C2 wr S3 = C2 x S4, SmallGroup [48,48], transitive action 6T11",
+  "geometric_axis_color_preserving_group": "C2^3 (spatial sign flips)",
+  "geometric_proper_group": "S4 (signed permutation matrices of determinant +1)",
+  "index_uncolored_over_geometric": "8013145413800552460250502260000096173925754196600258239262738503040077370111812595236311286054770124576951610232328937433547062622458961761100216478867092089254118447898546435950588418356048507447541760000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+  "index_colored_over_color_geometric": "9619630419041620901435312524449124464130795720328478190417063819395928166869436184427311097384012607618805661696",
+  "nauty": {
+    "depth_1_uncolored": {
+      "lines": [
+        "2 orbits; grpsize=720; 5 gens; 21 nodes; maxlev=6",
+        "cpu time = 0.00 seconds"
+      ],
+      "expected_exact_order": "720"
+    },
+    "depth_1_axis_colored": {
+      "lines": [
+        "7 orbits; grpsize=8; 3 gens; 10 nodes; maxlev=4",
+        "cpu time = 0.00 seconds"
+      ],
+      "expected_exact_order": "8"
+    },
+    "depth_2_uncolored": {
+      "lines": [
+        "3 orbits; grpsize=2.149908480000e15; 29 gens; 435 nodes; maxlev=25",
+        "cpu time = 0.00 seconds"
+      ],
+      "expected_exact_order": "2149908480000000"
+    },
+    "depth_2_axis_colored": {
+      "lines": [
+        "25 orbits; grpsize=32768; 15 gens; 136 nodes; maxlev=16",
+        "cpu time = 0.00 seconds"
+      ],
+      "expected_exact_order": "32768"
+    },
+    "depth_3_uncolored": {
+      "lines": [
+        "4 orbits; grpsize=5.103373499893e77; 149 gens; 10725 nodes; maxlev=126",
+        "cpu time = 0.00 seconds"
+      ],
+      "expected_exact_order": "510337349989266128674567901046889796075520000000000000000000000000000000000000"
+    },
+    "depth_3_axis_colored": {
+      "lines": [
+        "79 orbits; grpsize=3.777893186296e22; 75 gens; 2918 nodes; maxlev=74",
+        "cpu time = 0.01 seconds"
+      ],
+      "expected_exact_order": "37778931862957161709568"
+    },
+    "depth_4_uncolored": {
+      "lines": [
+        "5 orbits; grpsize=3.846309798624e389; 749 gens; 257373 nodes; maxlev=625",
+        "cpu time = 0.50 seconds"
+      ],
+      "expected_exact_order": "384630979862426518092024108480004616348436201436812395484611448145923713765367004571342941730628965979693677291151788996810259005878030164532810390985620420284197685499130228925628244081090328357482004480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "depth_4_axis_colored": {
+      "lines": [
+        "241 orbits; grpsize=7.695704335233e112; 375 gens; 70723 nodes; maxlev=365",
+        "cpu time = 1.02 seconds"
+      ],
+      "expected_exact_order": "76957043352332967211482500195592995713046365762627825523336510555167425334955489475418488779072100860950445293568"
+    }
+  }
+}

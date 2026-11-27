@@ -1,0 +1,7 @@
+rim n= 1: 1 = 1.000000000000; vertices=5
+cover simple: 1235 canonical visited sets; 8021 exact state equations checked
+cover holding: 1235 canonical visited sets; 8021 exact state equations checked
+cover D_1 simple: 47/3
+cover D_1 holding: 113/3
+cover D_2 simple: 11962387494306495298521832280716532/125565830745003282312421930762575 = 95.26785609852323
+cover D_2 holding: 76380525336096087153509009771809303/502263322980013129249687723050300 = 152.0726715279896
