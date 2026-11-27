@@ -1,0 +1,11 @@
+{
+  "n": 29,
+  "L": 587,
+  "case587": true,
+  "pairs": 172578,
+  "status": "UNKNOWN",
+  "elapsed_seconds": 91.23807855905034,
+  "branches": 193424,
+  "conflicts": 23603,
+  "wall_time_solver": 90.155540825
+}

@@ -1,0 +1,105 @@
+{
+  "single_worker_fixed_length_benchmarks": [
+    {
+      "n": 10,
+      "L": 54,
+      "status": "INFEASIBLE",
+      "elapsed_seconds": 15.531718092039227,
+      "branches": 165233,
+      "conflicts": 91892,
+      "wall_time_solver": 15.531373256,
+      "certified_through": 0,
+      "source_file": "results/growth_n10_L54.json",
+      "seconds_limit": 60,
+      "workers": 1,
+      "subruler_bounds": false
+    },
+    {
+      "n": 11,
+      "L": 71,
+      "status": "UNKNOWN",
+      "elapsed_seconds": 60.246846980880946,
+      "branches": 632423,
+      "conflicts": 389718,
+      "wall_time_solver": 60.246733808,
+      "certified_through": 0,
+      "source_file": "results/growth_n11_L71.json",
+      "seconds_limit": 60,
+      "workers": 1,
+      "subruler_bounds": false
+    },
+    {
+      "n": 8,
+      "L": 33,
+      "status": "INFEASIBLE",
+      "elapsed_seconds": 0.5253712080884725,
+      "branches": 9028,
+      "conflicts": 3637,
+      "wall_time_solver": 0.525274027,
+      "certified_through": 0,
+      "source_file": "results/growth_n8_L33.json",
+      "seconds_limit": 60,
+      "workers": 1,
+      "subruler_bounds": false
+    },
+    {
+      "n": 9,
+      "L": 43,
+      "status": "INFEASIBLE",
+      "elapsed_seconds": 2.881282112793997,
+      "branches": 65005,
+      "conflicts": 19744,
+      "wall_time_solver": 2.8811851920000002,
+      "certified_through": 0,
+      "source_file": "results/growth_n9_L43.json",
+      "seconds_limit": 60,
+      "workers": 1,
+      "subruler_bounds": false
+    }
+  ],
+  "four_worker_frontier_trials": [
+    {
+      "n": 29,
+      "L": 587,
+      "status": "UNKNOWN",
+      "elapsed_seconds": 90.00768420984969,
+      "branches": 256123,
+      "conflicts": 111315,
+      "wall_time_solver": 90.00719355300001,
+      "certified_through": 28,
+      "source_file": "results/frontier_29_587_trial.json",
+      "seconds_limit": 90,
+      "workers": 4,
+      "conclusion": "NO CONCLUSION: timeout/UNKNOWN"
+    },
+    {
+      "n": 29,
+      "L": 587,
+      "case587": true,
+      "pairs": 172578,
+      "status": "UNKNOWN",
+      "elapsed_seconds": 91.23807855905034,
+      "branches": 193424,
+      "conflicts": 23603,
+      "wall_time_solver": 90.155540825,
+      "source_file": "results/frontier_bool_29_587_trial.json",
+      "seconds_limit": 90,
+      "workers": 4,
+      "conclusion": "NO CONCLUSION: timeout/UNKNOWN"
+    },
+    {
+      "n": 28,
+      "L": 585,
+      "status": "UNKNOWN",
+      "elapsed_seconds": 90.00804811296985,
+      "branches": 233175,
+      "conflicts": 122202,
+      "wall_time_solver": 90.00753483300001,
+      "certified_through": 28,
+      "source_file": "results/frontier_28_585_second1_trial.json",
+      "seconds_limit": 90,
+      "workers": 4,
+      "conclusion": "NO CONCLUSION: timeout/UNKNOWN"
+    }
+  ]
+}

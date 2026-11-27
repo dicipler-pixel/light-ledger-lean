@@ -1,0 +1,10 @@
+{
+  "n": 9,
+  "L": 43,
+  "status": "INFEASIBLE",
+  "elapsed_seconds": 2.881282112793997,
+  "branches": 65005,
+  "conflicts": 19744,
+  "wall_time_solver": 2.8811851920000002,
+  "certified_through": 0
+}

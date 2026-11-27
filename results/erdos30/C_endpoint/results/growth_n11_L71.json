@@ -1,0 +1,10 @@
+{
+  "n": 11,
+  "L": 71,
+  "status": "UNKNOWN",
+  "elapsed_seconds": 60.246846980880946,
+  "branches": 632423,
+  "conflicts": 389718,
+  "wall_time_solver": 60.246733808,
+  "certified_through": 0
+}

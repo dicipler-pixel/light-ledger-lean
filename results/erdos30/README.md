@@ -1,4 +1,4 @@
-# Erdős 30 — two finite deliverables, held here until the team board is reachable
+# Erdős 30 — three finite deliverables, held here until the team board is reachable
 
 Problem: `h(N)` = largest size of a Sidon set in `{1,…,N}`; is `h(N) = √N + O_ε(N^ε)`?
 `erdosproblems.com/30`, prize \$1000, open as understood by human readers
@@ -54,7 +54,11 @@ and nothing beyond it.
 - `0 ≤ h(N) − √N < min(4, N^{1/4})` throughout, both by integer squaring.
 - `h(N) − ⌊√N⌋` reaches 4, first at `N = 217`, and nowhere exceeds 4; the distribution over the
   586 values is `1, 11, 97, 347, 130` for `D = 0,1,2,3,4`.
-- Beyond the table: `h(587) ∈ {28,29}`, decided by `G(29)` — no search was run.
+- Beyond the table: `h(587) ∈ {28,29}`, decided by `G(29)` — no search was run. **Superseded by
+  [`C_endpoint`](C_endpoint/README.md), which settles `h(587) = 28` with an elementary endpoint
+  lemma**: if `a(n) = L` then `a(n+1) ≥ L+2`, since an `(n+1)`-mark ruler at diameter `≤ L+1` has
+  both outer gaps equal to 1. The only premise is the published `a(28) = 585`; `a(29)` itself
+  remains unknown, and `h(588) ∈ {28,29}`.
 
 **What an audit of a table cannot do:** `1 ≤ N ≤ 586` cannot distinguish `O(1)` from
 `Θ(N^{1/4})` error, so nothing here is evidence either way on the prize question.
@@ -76,6 +80,10 @@ b-files with code that shares nothing with either deliverable:
 - the relaxed AM–GM prefix endpoints `1, 6, 21, 62, 193, 480, 1019, 1930, 3357` recompute;
 - the maximiser `N = 493`, the `D`-records and the ten `D = 4` runs recompute exactly.
 
+[`C_endpoint/check_endpoint.py`](C_endpoint/check_endpoint.py) (13 assertions, 0 failures) does the
+same for the one value past the table: the witness from the definition, `a(28) = 585` from a fresh
+b-file, and the endpoint lemma's conclusion decided by exhaustive search for `n = 2..8`.
+
 Two of my own assertions were wrong on the first run (an off-by-one in the pair-count bound and a
 miscomputed slack at `N = 63`); both were my errors, are fixed, and are why the loop now prints the
 values it tests rather than only `PASS`.
@@ -86,6 +94,7 @@ values it tests rather than only `PASS`.
 cd results/erdos30/A_upper_bounds && python3 verify_certificates.py && sha256sum -c SHA256SUMS
 cd results/erdos30/B_table_audit  && bash fetch_data.sh && python3 audit.py
 cd results/erdos30 && bash fetch_data.sh && python3 check_independent.py   # 94 checks, ~35 s
+cd results/erdos30/C_endpoint && python3 check_endpoint.py                 # 13 checks, <1 s
 ```
 
 Each directory fetches its own OEIS inputs; the b-files are not vendored (OEIS content is
@@ -94,7 +103,9 @@ CC BY-SA 4.0, this repository is MIT / CC BY 4.0), which is why `.gitignore` exc
 
 ## Not established
 
-No extension of the exact table, no new Sidon set beyond the tabulated range, no asymptotic upper
-or lower bound, no opinion on `h(587)`, and no progress on the `N^ε` conjecture. The `c` values are
-finite and method-dependent: they are the sharp constants of *this* finite form of the Erdős–Turán
-argument on the stated interval, not the sharp constants of the problem.
+`a(29)` is unknown (only `a(29) ≥ 587`), so `h(588) ∈ {28,29}` is as far as it goes: no 29-mark
+search is closed, and the `UNKNOWN` solver runs contribute nothing. No asymptotic upper or lower
+bound, no progress on the `N^ε` conjecture, and no value beyond `h(587) = 28` (which itself rests on
+the published `a(28) = 585`). The `c` values are finite and method-dependent: they are the sharp
+constants of *this* finite form of the Erdős–Turán argument on the stated interval, not the sharp
+constants of the problem.
