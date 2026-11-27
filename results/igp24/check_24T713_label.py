@@ -21,6 +21,7 @@ type of P24 modulo the 500+ unramified primes below 4000 must occur in that grou
 Run from this directory: python3 check_24T713_label.py
 """
 import json, re, shutil, subprocess, sys
+from pathlib import Path
 from sympy import Poly, GF, Symbol, discriminant, resultant, factor_list
 from sympy.ntheory import primerange
 
@@ -136,7 +137,7 @@ json.dump({"P24": str(P24.as_expr()), "n_unramified_primes": nprime,
            "label_P24": f"24T{grab('TID')}", "order_P24": int(grab("GORDER") or 0),
            "gap": grab("GAPVER"),
            "frobenius_cycle_types": types},
-          open("check_24T713_label.json", "w"), indent=1)
+          open(Path(__file__).resolve().parent / "check_24T713_label.json", "w"), indent=1)
 print()
 print("FAILURES:", FAIL)
 sys.exit(1 if FAIL else 0)
