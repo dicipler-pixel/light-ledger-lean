@@ -9,6 +9,7 @@
  },
  "label_P24": "24T713",
  "order_P24": 384,
+ "gap": "4.14.0 transgrp 3.6.5",
  "frobenius_cycle_types": [
   [
    12,
