@@ -1,0 +1,19 @@
+PASS  deg P24 = 24
+PASS  P24 is monic with integer coefficients
+PASS  P24 is irreducible over Q
+PASS  P24 has 24 real roots, so K24 is totally real
+PASS  544 unramified primes below 4000 used
+PASS  19 distinct Frobenius cycle types found
+PASS  PARI polgalois ran: POLGALOIS 128 -1 35 [2^4]D(4)
+PASS  Gal(P8) has order 128 (PARI label 8T35, [2^4]D(4))
+PASS  Gal(P8) is 8T35 = [2^4]D(4)
+PASS  product action has order 384 = 3*128
+PASS  the product action is transitive of degree 24
+PASS  TransitiveIdentification gives 24T713
+PASS  24T713 has order 384
+PASS  the product action IS TransitiveGroup(24,713)
+PASS  every observed Frobenius type occurs in 24T713 (missing: 0 [  ])
+PASS  in particular the group is not 24T7418, order 4608
+      tools: GAP 4.14.0 transgrp 3.6.5; PARI/GP 2.17.3
+
+FAILURES: 0

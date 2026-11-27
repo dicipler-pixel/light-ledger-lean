@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check, in exact arithmetic, every arithmetic claim in the IGP24 audit text that does not
-need Magma.  Nothing here decides a Galois-group label; it only separates arithmetic that
-holds from arithmetic that does not.
+"""Check, in exact arithmetic, every arithmetic claim in the IGP24 audit text that needs no
+Galois-group package.  Nothing here decides a Galois-group label -- that is done, without Magma,
+by check_24T713_label.py; this file separates arithmetic that holds from arithmetic that does not.
 
 Claims checked (numbered as they are reported):
   A1  a^4 - 8a^2 + 3 is irreducible over Q, disc = 129792 (non-square), 4 real roots,

@@ -1,0 +1,97 @@
+PASS  A003022 covers k=2..28 (27 values)
+PASS  A106683 has 406 entries, i.e. sum of k=1..28 marks (got 406)
+PASS  A003022 k=1..28 matches the classical OGR table independently
+PASS  A106683 1-mark ruler is Sidon: [0]...
+PASS  A106683 2-mark ruler is Sidon: [0, 1]...
+PASS  A106683 3-mark ruler is Sidon: [0, 1, 3]...
+PASS  A106683 4-mark ruler is Sidon: [0, 1, 4, 6]...
+PASS  A106683 5-mark ruler is Sidon: [0, 1, 4, 9]...
+PASS  A106683 6-mark ruler is Sidon: [0, 1, 4, 10]...
+PASS  A106683 7-mark ruler is Sidon: [0, 1, 4, 10]...
+PASS  A106683 8-mark ruler is Sidon: [0, 1, 4, 9]...
+PASS  A106683 9-mark ruler is Sidon: [0, 1, 5, 12]...
+PASS  A106683 10-mark ruler is Sidon: [0, 1, 6, 10]...
+PASS  A106683 11-mark ruler is Sidon: [0, 1, 4, 13]...
+PASS  A106683 12-mark ruler is Sidon: [0, 2, 6, 24]...
+PASS  A106683 13-mark ruler is Sidon: [0, 2, 5, 25]...
+PASS  A106683 14-mark ruler is Sidon: [0, 4, 6, 20]...
+PASS  A106683 15-mark ruler is Sidon: [0, 4, 20, 30]...
+PASS  A106683 16-mark ruler is Sidon: [0, 1, 4, 11]...
+PASS  A106683 17-mark ruler is Sidon: [0, 5, 7, 17]...
+PASS  A106683 18-mark ruler is Sidon: [0, 2, 10, 22]...
+PASS  A106683 19-mark ruler is Sidon: [0, 1, 6, 25]...
+PASS  A106683 20-mark ruler is Sidon: [0, 1, 8, 11]...
+PASS  A106683 21-mark ruler is Sidon: [0, 2, 24, 56]...
+PASS  A106683 22-mark ruler is Sidon: [0, 1, 9, 14]...
+PASS  A106683 23-mark ruler is Sidon: [0, 3, 7, 17]...
+PASS  A106683 24-mark ruler is Sidon: [0, 9, 33, 37]...
+PASS  A106683 25-mark ruler is Sidon: [0, 12, 29, 39]...
+PASS  A106683 26-mark ruler is Sidon: [0, 1, 33, 83]...
+PASS  A106683 27-mark ruler is Sidon: [0, 3, 15, 41]...
+PASS  A106683 28-mark ruler is Sidon: [0, 3, 15, 41]...
+PASS  A106683 parsed exactly to its last term
+PASS  k=1: ruler diameter 0 equals tabulated G(1)
+PASS  k=2: ruler diameter 1 equals tabulated G(2)
+PASS  k=3: ruler diameter 3 equals tabulated G(3)
+PASS  k=4: ruler diameter 6 equals tabulated G(4)
+PASS  k=5: ruler diameter 11 equals tabulated G(5)
+PASS  k=6: ruler diameter 17 equals tabulated G(6)
+PASS  k=7: ruler diameter 25 equals tabulated G(7)
+PASS  k=8: ruler diameter 34 equals tabulated G(8)
+PASS  k=9: ruler diameter 44 equals tabulated G(9)
+PASS  k=10: ruler diameter 55 equals tabulated G(10)
+PASS  k=11: ruler diameter 72 equals tabulated G(11)
+PASS  k=12: ruler diameter 85 equals tabulated G(12)
+PASS  k=13: ruler diameter 106 equals tabulated G(13)
+PASS  k=14: ruler diameter 127 equals tabulated G(14)
+PASS  k=15: ruler diameter 151 equals tabulated G(15)
+PASS  k=16: ruler diameter 177 equals tabulated G(16)
+PASS  k=17: ruler diameter 199 equals tabulated G(17)
+PASS  k=18: ruler diameter 216 equals tabulated G(18)
+PASS  k=19: ruler diameter 246 equals tabulated G(19)
+PASS  k=20: ruler diameter 283 equals tabulated G(20)
+PASS  k=21: ruler diameter 333 equals tabulated G(21)
+PASS  k=22: ruler diameter 356 equals tabulated G(22)
+PASS  k=23: ruler diameter 372 equals tabulated G(23)
+PASS  k=24: ruler diameter 425 equals tabulated G(24)
+PASS  k=25: ruler diameter 480 equals tabulated G(25)
+PASS  k=26: ruler diameter 492 equals tabulated G(26)
+PASS  k=27: ruler diameter 553 equals tabulated G(27)
+PASS  k=28: ruler diameter 585 equals tabulated G(28)
+PASS  m3 h_values.csv has 586 rows
+PASS  m3 h(N) equals max{k : G(k)<=N-1} for all N<=586 (bad: [])
+PASS  m3 h(N) reproduces OEIS A143824 term by term (bad: [])
+PASS  A143824(0)=0 as m3 states
+PASS  m3 thresholds equal OEIS A227590 (bad: [])
+PASS  exhaustive search agrees with the table for N<=40 (bad: [])
+     exhaustive h(N), N=1..40: [1, 2, 2, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7, 7, 7, 7, 7, 7, 8, 8, 8, 8, 8, 8]
+PASS  m1 uniform certificates: 112 rows
+PASS  all 112 rows: K=isqrt(n)+c+1 and g(n,m,K)>0 by integer arithmetic
+PASS  the four sharp c-ranges cover exactly N<=6,21,62 and [196,218] (got {1: 6, 2: 21, 3: 62, 4: 218})
+PASS  c=4 rows cover 196..218 exactly (23 rows)
+PASS  c=1 sharpness witness is Sidon (2 marks, max 2)
+PASS  c=1 witness forces h(2)-isqrt(2) = 1, so c-1 fails in range
+PASS  c=2 sharpness witness is Sidon (4 marks, max 7)
+PASS  c=2 witness forces h(7)-isqrt(7) = 2, so c-1 fails in range
+PASS  c=3 sharpness witness is Sidon (8 marks, max 35)
+PASS  c=3 witness forces h(35)-isqrt(35) = 3, so c-1 fails in range
+PASS  c=4 sharpness witness is Sidon (18 marks, max 217)
+PASS  c=4 witness forces h(217)-isqrt(217) = 4, so c-1 fails in range
+PASS  m1 exact_h_certificates.csv has 54 rows
+PASS  all 54 exact values: upper bound holds and a valid witness exists
+PASS  the 54 exact values are at 54 distinct N (got 54)
+PASS  m1's exact values agree with m3's table at every shared N (bad: [])
+PASS  prefix endpoints recomputed: [1, 6, 21, 62, 193, 480, 1019, 1930, 3357]
+PASS  the relaxation is the reason c=3 stops at 63: U(63)=11, slack 4 > 3
+PASS  c=4 stops after 218: U(219)-isqrt(219) = 5
+PASS  the maximiser of h(N)-sqrt(N) on N<=586 is 493
+PASS  h(493) = 26
+PASS  3 < 26-sqrt(493) < 4 by integer squaring
+PASS  first N with D(N)=4 is 217
+PASS  max D(N) = 4
+PASS  D distribution [1, 11, 97, 347, 130]
+PASS  D=4 sites: [(217, 224), (247, 255), (284, 288), (357, 360), (373, 399), (426, 440), (481, 483), (493, 528), (554, 575), (586, 586)]
+PASS  h(N) >= sqrt(N) fails at []
+PASS  h(N)-sqrt(N) < N^(1/4) fails at []
+
+FAILURES: 0

@@ -1,0 +1,119 @@
+{
+  "range": [
+    1,
+    586
+  ],
+  "rows_reproduced_from_A143824": 587,
+  "validated_Sidon_witnesses": 28,
+  "sqrt_record_sites": [
+    1,
+    2,
+    4,
+    7,
+    12,
+    18,
+    26,
+    35,
+    45,
+    56,
+    86,
+    200,
+    217,
+    247,
+    373,
+    493
+  ],
+  "sqrt_record_values": {
+    "1": "1-sqrt(1)",
+    "2": "2-sqrt(2)",
+    "4": "3-sqrt(4)",
+    "7": "4-sqrt(7)",
+    "12": "5-sqrt(12)",
+    "18": "6-sqrt(18)",
+    "26": "7-sqrt(26)",
+    "35": "8-sqrt(35)",
+    "45": "9-sqrt(45)",
+    "56": "10-sqrt(56)",
+    "86": "12-sqrt(86)",
+    "200": "17-sqrt(200)",
+    "217": "18-sqrt(217)",
+    "247": "19-sqrt(247)",
+    "373": "23-sqrt(373)",
+    "493": "26-sqrt(493)"
+  },
+  "global_max_h_minus_sqrt": {
+    "N": 493,
+    "value": "26-sqrt(493)"
+  },
+  "global_min_h_minus_sqrt": {
+    "N": 1,
+    "value": "0"
+  },
+  "floor_deviation_minimum": 0,
+  "floor_deviation_maximum": 4,
+  "floor_deviation_counts": {
+    "0": 1,
+    "1": 11,
+    "2": 97,
+    "3": 347,
+    "4": 130
+  },
+  "floor_record_sites_and_values": {
+    "1": 0,
+    "2": 1,
+    "7": 2,
+    "35": 3,
+    "217": 4
+  },
+  "independent_rational_interval_checks": "all record steps and all 585 global-max comparisons separated with denominator 10^6",
+  "maximum_floor_deviation_intervals": [
+    [
+      217,
+      224
+    ],
+    [
+      247,
+      255
+    ],
+    [
+      284,
+      288
+    ],
+    [
+      357,
+      360
+    ],
+    [
+      373,
+      399
+    ],
+    [
+      426,
+      440
+    ],
+    [
+      481,
+      483
+    ],
+    [
+      493,
+      528
+    ],
+    [
+      554,
+      575
+    ],
+    [
+      586,
+      586
+    ]
+  ],
+  "range_bounds_verified": "0 <= h(N)-sqrt(N) < 4 and h(N)-sqrt(N) < N^(1/4), all 1<=N<=586",
+  "near_tie_exact_margin": "89^2-16*493=33, proving E(493)>E(586)",
+  "input_sha256": {
+    "A003022-b003022.txt": "bcc128adb716f4a9576ee527f7f53b4bd6176f11e84b5a6d9cada59ec68255ad",
+    "A106683-b106683.txt": "fa68655cc6c594cdddca8d76e71c042d6d7ada2e80fda4c56cc751e4dc5188ba",
+    "A143824-b143824.txt": "5059eab40e482a911437502b667dfef4e2e4dd3eec5116bacaeade9857ad4e44",
+    "A227590-b227590.txt": "120e56588bd90288f7b93d6a0906509f824e0628694c664931c09f2585b9370f"
+  }
+}
