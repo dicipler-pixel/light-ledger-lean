@@ -27,6 +27,7 @@ Last rewritten: 28 Nov 2026, after the `0.9428095` certificate was replayed from
 | integer refinement of the second rung | real but `O(1)`: bounded correction against a `k²` main term. Keeps its numbers (`c=2` to 34, `c=3` to 79, `c=4` to 223, exact `h` to 375); cannot move a coefficient |
 | negative rungs, inverse moments | Hölder: cannot strengthen the mass–energy–support interpolation |
 | end-gap `(**)` ⇒ `h(588) = 28` | one value of `h`, not a uniform statement. Injective half closed mod 757; the rest reduced to forced cores and a parity split. **Stopped on the owner's instruction**; results in [`C_endpoint/end_gap_swarm.md`](C_endpoint/end_gap_swarm.md) |
+| audits of the BFR / CHO constants | superseded by the `0.9428095` certificate. What survives: BFR's displayed formula optimises exactly to `[0.997939, 0.99794]` (two-sided bracket, both branches binding); CHO's binding cell `b* = 1.96364548408134…` was computed by one member and **independently replayed by another** (byte-identical); and **two members independently flag BFR Claim 4.3's pair count** as false inside its stated moderate hypotheses — a claim about a published paper, recorded as flagged, not established |
 | constructions (Singer, Bose–Chowla, Ruzsa) | they are the known lower bound; the upper side is the difficulty |
 | sixteen-matrix tree bound | a different conjecture of the owner's; separate board |
 
