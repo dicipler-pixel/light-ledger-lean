@@ -51,6 +51,25 @@ rung of that kind is now labelled; the raw higher representation moments and the
 untouched. (Proved inside the Moment-Ladder run; `V ≥ W²/m` is Cauchy–Schwarz and the identity is a
 two-line expansion.)
 
+**The integer refinement buys range.** The counts `r(x)` are integers, so their energy is at least the
+flattest vector's: with `L = N+m−1`, `T = km`, `q = ⌊T/L⌋`, `s = T−qL`,
+
+$$E = Lq^2 + s(2q+1) \;\le\; \sum_x r(x)^2,$$
+
+and `E > m(k+m−1)` excludes `k`. `F(T) = E − T − m(m−1)` is non-decreasing, so one check kills every
+larger cardinality as well. This is strictly stronger than Cauchy–Schwarz whenever `T` is not a
+multiple of `L`, and it moves every boundary here:
+
+| claim | real relaxation (above) | with integer refinement |
+|---|---|---|
+| sharp `c = 2` | `1…21` | `1…22` |
+| sharp `c = 3` | `1…62` | `1…78` |
+| `c = 4` | `1…193`, `196…218`, `225…245`, … | `1…222` (the 194/195 gap closes), `225…249`, `256…278`, `289…309`, `324…341`, `361…375` |
+| exact `h(N)` certified | to `h(218) = 18` | to `h(375) = 23`, adding `h(219…222) = 18`, `h(247…249) = 19`, `h(373…375) = 23` |
+
+`integer_refinement.py` re-derives all of it from the definition and prints the block list; it is the
+entry point for this refinement. Found in the Moment-Ladder run, verified here line by line.
+
 **COMPUTATION**: the same upper bound plus explicit optimal rulers gives **54 exact values of
 `h(N)` on 14 intervals, up to `h(218) = 18`**, with neither published minimality nor an exhaustive
 search assumed for the lower half (the witness set is displayed and its differences checked).
