@@ -23,6 +23,7 @@ times. The prize needs `C_N` itself, **not** `C_N − Z_N`.*
 |---|---|
 | **bridge** | `C_N` (above). Equivalently `D_N = O_ε(N^{1/2+ε})`, or `k² − N = O_ε(N^{1/2+ε})`, or oriented-gap control `k² − D = O_ε(D^{1/2+ε})`. Three independent formulations agree |
 | **verified here** | the identities; the homometric witness (`R = {0,2,7,18,22,31}`, `S = {0,2,15,20,24,31}`, identical difference sets, triple data differs); the `0.9428095` L1 certificate replay; the fixed-prime equidistribution at Ruzsa sets |
+| **running now** | a six-member swarm whose only acceptable output is a bound, a sharpening or a refutation of `C_N`: exact `C_N` for the Singer/BC/Ruzsa families, the quadruple form `a+c = b+e+N`, structural bounds conditional on `k ≥ √N`, and a sharpness hunt for sets with large `C_N`. **Cross-reviews required** — every report names another member and replays one of their results, and a result whose only check is its author's is not accepted. No blind-spot surveys |
 | **ranked next steps** | 1. **bound `C_N` itself** — the only target that reaches the prize. 2. A **degree-sensitive Mahler/zero inequality**, the one unnamed instrument left. 3. Prove a **floor** for the whole class of linear statistics, which would end the search honestly. 4. Relate `C_N` exactly to the oriented-gap object `P_T, Q_T` and see whether either is easier |
 | **what would be a real result here** | an instrument that distinguishes the homometric pair above *and* scales; or a proof that `C_N` cannot be bounded by anything of a stated class |
 

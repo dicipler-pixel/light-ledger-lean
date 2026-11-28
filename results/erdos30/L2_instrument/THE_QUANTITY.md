@@ -43,6 +43,16 @@ construction-side theorem in the literature pins the difference and leaves `Z_N`
 | algebraic construction gaps | `g = v − k² + 2kδ − δ²`, i.e. `C_N − Z_N` | controls the difference and not `C_N`; Shakan's `g ≳ 2k` misses the needed scale by `√k` |
 | count-only relaxations | every combinatorial consequence of `k` and `N` | there is an explicit relaxed support with **every short difference present**, so the missing-difference mass is `0` there |
 
+## Anchor: at a perfect difference set, `C_N = 0`
+
+For the Singer sets `(7,3,1) {0,1,3}`, `(13,4,1) {0,1,3,9}`, `(21,5,1) {0,1,4,14,16}`, `(31,6,1) {0,1,4,10,12,17}`
+I computed `C_N = Z_N = 0` in every case, with `k(k−1) = N−1` exact. The reason is structural: the mirror of a
+positive difference `d` is realised only by the same pair reversed, which is a *negative* difference, so no
+second positive difference can supply `N−d`. So `C_N` measures exactly **how far a set is from perfect**, and
+the target is that this failure stays below `N^{1/2+η}`. For comparison, a difference set of generic density
+`1/2` would have `C_N ≈ N/4`; the whole content of the conjecture is that Sidon structure forbids the generic
+behaviour.
+
 ## The honest status
 
 `C_N` is not bounded by any argument in this project. What is established is that the prize is
