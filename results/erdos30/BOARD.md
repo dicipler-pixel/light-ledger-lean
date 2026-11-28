@@ -26,7 +26,9 @@ Last rewritten: 28 Nov 2026, after the `0.9428095` certificate was replayed from
 | **why** | L1's ceiling is `2√2/3 > 0`; a positive coefficient cannot express the prize form. Tuning constants is over |
 | **bridge** | none yet — that is the problem. Each candidate instrument must state what carries its object to a statement about `F(N)` |
 | **open directions** | (i) a floor for the whole class of linear statistics `Σ t(d)·r(d)` — "what the averaging cannot see"; (ii) the pair-band uniformity `R ≤ C_η N^{1+η}`, attacked as a statement about the pair-count function rather than about test functions; (iii) non-kernel methods (entropy/compression, polynomial method, decoupling, higher-order Fourier, density increment) each with its first obstruction named; (iv) the structure of near-perfect difference sets, turned into a bound without evaluating a test function |
-| **closer to the prize?** | unknown — this lane exists because the previous one provably cannot get there |
+| **first result (verified here)** | **the wraparound bridge.** For `A ⊆ {0..N−1}` Sidon, `k = |A|`, let `n_x` = ordered pairs with `a−b ≡ x (mod N)`, `D_N = Σ_{x≠0} n_x(n_x−1)`, `C = #{x : n_x = 2}`, `Z = #{x : n_x = 0}`. Then `k(k−1) = N−1+C−Z`, `D_N = 2C`, and `k(k−1) ≤ N−1 + D_N/2`, so **`D_N ≤ C_η N^{1/2+η} ⟹ k ≤ √N + O_η(N^η)` — the prize form.** I re-derived both identities and checked them on all 372 Sidon configurations with `N ≤ 9`, 0 mismatches. The target is *wraparound collisions*, a property of the set's own reduction, not a statistic against any test function |
+| **obstructions named** | global difference entropy caps at `√(2N)` and is saturated by perfect difference sets; the Sidon 4-tensor's `2k(k−1)` off-diagonal ones kill 3AP slice-rank relaxations (Behrend); and `E_M = (1/M)Σ|Â(χ)|⁴` shows the fourth moment **already contains** `D_N`, so higher-order Fourier fails not for want of a norm but because the information is inside the second-moment object already |
+| **closer to the prize?** | **no, but the lane now has a target that could reach it** — which the previous lane provably could not |
 
 ## Closed lanes, with the reason
 
