@@ -15,6 +15,13 @@ no leverage. Surviving facts: `C_N = Z_N = 0` at every perfect difference set; a
 maximally asymmetric (`C_N ~ N/17`); so the mirror decomposition is the **wrong lens**. Three formulations
 (`D_N = 2C_N`, the oriented-gap object, the missing-difference mass) all collapse to the same tautology.
 
+**Where the `Θ(N)` comes from — the cut, not the set.** A 234-row audit of Singer/BC/Ruzsa cuts and full
+periods: **every full period has `C_M = 0`; every cut into an interval has `C_N > 0`** (Ruzsa `p = 499`:
+`N = 242490`, `C = 42941 ≈ N/5.6`). The collisions are manufactured by cutting the circle into an interval.
+Every instrument this project tried — Fourier magnitudes, difference counts, residue occupancy — is a
+*circular* invariant read as if it controlled an *interval* quantity. That is the systematic mistake, and
+it is now on the record.
+
 **So: no proxy for `k² − N` exists yet.** The live question is not which quantity but which *inequality
 about a Sidon set* is not equivalent to the one we want. ([The quantity, and its refutation](L2_instrument/THE_QUANTITY.md).)
 

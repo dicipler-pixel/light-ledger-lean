@@ -33,6 +33,18 @@ is false.
 **And it does not refute Erdős 30**, because `Z_N` cancels `C_N`. The prize needs `C_N − Z_N`, which is
 `k(k−1) − (N−1)` — the prize restated, with no leverage gained.
 
+## Where the `Theta(N)` comes from: the cut, not the set
+
+A 234-row audit of Singer/Bose–Chowla/Ruzsa minimum-span cuts and full periods settles this. **Every full
+period has `C_M = 0`** (with a general modular-Sidon proof and exact `Z` formulas), and **every cut into an
+interval has `C_N > 0`**. Largest Ruzsa row: `p = 499`, `N = 242490`, `C = 42941`, `Z = 37924` — about
+`N/5.6`. So the mirror collisions are not a property of the set in the circular picture at all: **they are
+manufactured by cutting the circle into an interval.**
+
+That also names the mistake running through this whole project: every instrument tried — Fourier magnitudes,
+difference counts, residue class occupancy — is a *circular* invariant, and it was being read as though it
+controlled an *interval* quantity. The cut is exactly where that information is destroyed.
+
 ## What survives
 
 1. The identity, and with it: `C_N = Z_N = 0` at every **perfect** difference set (checked on `(7,3,1)`,
