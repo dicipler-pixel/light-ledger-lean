@@ -1,0 +1,20 @@
+validated strict records (168 record-envelope rulers checked in total):
+d>= 0 at N=       1: k=   1, L=       0, differences=0, sums=1
+d>= 1 at N=       2: k=   2, L=       1, differences=1, sums=3
+d>= 2 at N=       7: k=   4, L=       6, differences=6, sums=10
+d>= 3 at N=      35: k=   8, L=      34, differences=28, sums=36
+d>= 4 at N=     217: k=  18, L=     216, differences=153, sums=171
+d>= 5 at N=     624: k=  29, L=     623, differences=406, sums=435
+d>= 6 at N=    2374: k=  54, L=    2373, differences=1431, sums=1485
+d>= 7 at N=    6779: k=  89, L=    6778, differences=3916, sums=4005
+d>= 8 at N=   17125: k= 138, L=   17124, differences=9453, sums=9591
+d>= 9 at N=   29202: k= 179, L=   29201, differences=15931, sums=16110
+d>=10 at N=   80637: k= 293, L=   80636, differences=42778, sums=43071
+d>=11 at N=  122993: k= 361, L=  122992, differences=64980, sums=65341
+d>=12 at N=  277265: k= 538, L=  277264, differences=144453, sums=144991
+d>=13 at N=  352354: k= 606, L=  352353, differences=183315, sums=183921
+d>=14 at N=  672328: k= 833, L=  672327, differences=346528, sums=347361
+d>=15 at N= 1684485: k=1312, L= 1684484, differences=860016, sums=861328
+d>=16 at N= 2514887: k=1601, L= 2514886, differences=1280800, sums=1282401
+d>=17 at N= 4118064: k=2046, L= 4118063, differences=2092035, sums=2094081
+largest: 17 N range 4118064 14258175 number of integer N 26481 number of intervals 10

@@ -95,6 +95,18 @@ definition with a complete powerset (kernel to 9, `native_decide` to 18, the tru
 declared). I rebuilt all four files from source here and the `Plateau.olean` came out byte-identical
 to the one submitted.
 
+## G. How far the excess is known to reach — `G_excess/`
+
+**COMPUTATION**, lower bounds only. Scanning the published rulers through order 3999 over every
+`N ≤ 15,875,645` gives certified records of `h(N) − ⌊√N⌋` for every value `0…17`:
+
+$$h(624) \ge 29,\qquad h(4118064) \ge 2046,\qquad h(4118064)-\lfloor\sqrt{4118064}\rfloor \ge 17 .$$
+
+This does not conflict with B: B's `h(N) − ⌊√N⌋ ≤ 4` is a statement about the tabulated range
+`N ≤ 586`, and G's records start at `N = 624`. What it does kill is any "the excess is bounded by 4
+(or 16) for all `N`" extrapolation. It gives no upper bound, no exact value, and no asymptotics.
+I re-scan independently — all eighteen rows reproduce, and all 168 witnesses are Sidon rulers.
+
 ## What I checked myself
 
 `check_independent.py` (94 assertions, 0 failures, `check.log`) re-derives everything from the raw
@@ -128,6 +140,7 @@ cd results/erdos30/B_table_audit  && bash fetch_data.sh && python3 audit.py
 cd results/erdos30 && bash fetch_data.sh && python3 check_independent.py   # 94 checks, ~35 s
 cd results/erdos30/C_endpoint && python3 check_endpoint.py                 # 13 checks, <1 s
 cd results/erdos30/F_lean && ./build.sh                                    # ~2 min, 4 files + 2 checks
+cd results/erdos30/G_excess && bash fetch_data.sh && python3 check_excess.py # 10 checks, ~20 s
 ```
 
 Each directory fetches its own OEIS inputs; the b-files are not vendored (OEIS content is
