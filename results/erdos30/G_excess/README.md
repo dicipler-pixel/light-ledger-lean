@@ -25,7 +25,12 @@ The arithmetic at the top: `24² ≤ 624 < 25²`, and `2029² = 4,116,841 ≤ 4,
 
 **What this settles.** Any claim of the shape "`h(N) − ⌊√N⌋ ≤ 4` for all `N`" (true on the tabulated
 range, see [`../B_table_audit`](../B_table_audit/report.md)) or "`≤ 16`" is false. The excess
-certifiably grows. **What it does not settle:** `h(624)` may exceed 29 and `h(4,118,064)` may exceed
+certifiably grows. Put beside the Erdős–Turán bound that [`../A_upper_bounds`](../A_upper_bounds/report.md)
+proves (`h(N) ≤ √N + N^{1/4} + 1`), the truth at the far end of this scan is bracketed:
+
+$$17 \;\le\; h(4118064) - \lfloor\sqrt{4118064}\rfloor \;\le\; 2075 - 2029 \;=\; 46 .$$
+
+**What it does not settle:** `h(624)` may exceed 29 and `h(4,118,064)` may exceed
 2046 — these are lower bounds, not values; `N = 624` is the first record *in this scan*, not the first
 `N` whose true excess is 5, since nothing between 587 and 624 is decided here. No upper bound and no
 asymptotic statement is made, and none follows.
