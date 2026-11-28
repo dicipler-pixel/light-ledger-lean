@@ -1,4 +1,4 @@
-# Erdős 30 — three finite deliverables, held here until the team board is reachable
+# Erdős 30 — the computable part, held here until the team board is reachable
 
 Problem: `h(N)` = largest size of a Sidon set in `{1,…,N}`; is `h(N) = √N + O_ε(N^ε)`?
 `erdosproblems.com/30`, prize \$1000, open as understood by human readers
@@ -85,6 +85,16 @@ short README saying what it does and does not imply. D's `q = 27` Singer set is 
 of diameter 585, independent confirmation that `a(28)` is attainable; E exists to keep the cyclic
 and interval notions apart.
 
+## F. The Lean development — `F_lean/`
+
+**PROOF**, kernel-checked: `h N = k−1` and `h (N+1) = k` force `h (N+2) = k` — a value never stands
+alone. With `h(585) = 27` and `h(586) = 28` this gives `h(587) = 28` again, from a different
+argument than [`C_endpoint`](C_endpoint/README.md)'s endpoint lemma; axioms
+`[propext, Classical.choice, Quot.sound]`. The same development computes `h(0..18)` from the
+definition with a complete powerset (kernel to 9, `native_decide` to 18, the trust difference
+declared). I rebuilt all four files from source here and the `Plateau.olean` came out byte-identical
+to the one submitted.
+
 ## What I checked myself
 
 `check_independent.py` (94 assertions, 0 failures, `check.log`) re-derives everything from the raw
@@ -117,6 +127,7 @@ cd results/erdos30/A_upper_bounds && python3 verify_certificates.py && sha256sum
 cd results/erdos30/B_table_audit  && bash fetch_data.sh && python3 audit.py
 cd results/erdos30 && bash fetch_data.sh && python3 check_independent.py   # 94 checks, ~35 s
 cd results/erdos30/C_endpoint && python3 check_endpoint.py                 # 13 checks, <1 s
+cd results/erdos30/F_lean && ./build.sh                                    # ~2 min, 4 files + 2 checks
 ```
 
 Each directory fetches its own OEIS inputs; the b-files are not vendored (OEIS content is

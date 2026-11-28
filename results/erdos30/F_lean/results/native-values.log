@@ -1,0 +1,5 @@
+'SidonCert.h18_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ h18_native._native.native_decide.ax_1_1]
+elapsed=116.64 maxrss=6389120KB

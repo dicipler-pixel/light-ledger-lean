@@ -1,0 +1,5 @@
+'SidonCert.h9_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonCert.diffSidon_iff_sumSidon' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonCert.h_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonCert.witness12' depends on axioms: [propext, Quot.sound]
+elapsed=27.48 maxrss=8040964KB

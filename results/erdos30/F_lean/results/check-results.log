@@ -1,0 +1,2 @@
+PASS: 19 exact values agree with the Lean bench log and literal expected sequence
+PASS: every representative has the claimed size, bounds, and unique nonzero differences
