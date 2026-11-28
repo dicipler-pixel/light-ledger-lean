@@ -365,8 +365,8 @@ and four bugs in the checker itself (a `Fraction` truncated by `int()`, a list-o
 `Φ ≥ 24` itself is right: minimum 24, on 48 splits (24 up to complementation), maximum 336.
 
 **The two-cut constant on the side that matters is 3/4, not 0.9723.** The exhaustive search over all
-`3^16` assignments gives `max |Ψ|/√(ΦΦ') = 121/128`, but that maximum is attained with `Ψ = +198`, and
-a positive cross term never endangers copositivity. Restricted to `Ψ < 0` the maximum is exactly `3/4`
+`3^16` assignments gives `max (|Ψ|/√(ΦΦ'))² = 121/128`, i.e. the ratio `11/(8√2) = 0.97227`, and that
+maximum is attained with `Ψ = +198`; a positive cross term never endangers copositivity. Restricted to `Ψ < 0` the maximum is exactly `3/4`
 (`Φ = 36, 144`, `Ψ = −54`), and `3/4` is also the sharp constant for nested pairs, where
 `G(S,T) = Φ(S) − G(S,T∖S)`.
 
