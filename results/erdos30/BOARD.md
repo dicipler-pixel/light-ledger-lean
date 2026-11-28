@@ -17,7 +17,16 @@ Last rewritten: 28 Nov 2026, after the `0.9428095` certificate was replayed from
 | **before it** | `0.9434925907` (Hou–Zhao, Sept 2026, certified), `0.94304` (Carter–O'Bryant–Tao, Oct 2026, large `k`), `0.98183` (CHO), `0.99703` (O'Bryant), `0.998` (BFR), `1` (Erdős–Turán 1941) |
 | **the lane's own ceiling** | `γ² − 8/9 = 8.48×10⁻⁷`, i.e. `γ` is **within `4.5×10⁻⁷` of `2√2/3 = 0.9428090416…`**, which an unrefereed report states is the sharp floor of the whole vector-valued smoothing method |
 | **closer to the prize?** | **No — and now provably not this way.** The best this family can give is `√N + 0.9428… N^{1/4}`. The prize needs the coefficient to go to **zero**. `2√2/3 > 0`, so the method is finished, near its own optimum |
-| **what is left** | nothing in this lane. A different method is required, or a proof that no `N^{1/4}`-coefficient method can reach the prize. The known obstacles still stand: the pair-band uniformity (`D₊ = O_ε(k^{1+2ε})`, equivalently `R ≤ C_η N^{1+η}`) is what the prize form needs and nothing supplies it |
+| **what is left** | **nothing in this lane — it is closed.** A different instrument is required, and that is now the live lane (L2 below): prove a floor for the whole class of linear statistics, attack the pair-band uniformity directly, survey non-kernel methods honestly, or characterise extreme sets well enough to bound them without a test function |
+
+## L2 — a genuinely different instrument. LIVE (opened 28 Nov).
+
+| | |
+|---|---|
+| **why** | L1's ceiling is `2√2/3 > 0`; a positive coefficient cannot express the prize form. Tuning constants is over |
+| **bridge** | none yet — that is the problem. Each candidate instrument must state what carries its object to a statement about `F(N)` |
+| **open directions** | (i) a floor for the whole class of linear statistics `Σ t(d)·r(d)` — "what the averaging cannot see"; (ii) the pair-band uniformity `R ≤ C_η N^{1+η}`, attacked as a statement about the pair-count function rather than about test functions; (iii) non-kernel methods (entropy/compression, polynomial method, decoupling, higher-order Fourier, density increment) each with its first obstruction named; (iv) the structure of near-perfect difference sets, turned into a bound without evaluating a test function |
+| **closer to the prize?** | unknown — this lane exists because the previous one provably cannot get there |
 
 ## Closed lanes, with the reason
 

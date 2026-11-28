@@ -1,3 +1,7 @@
+> **Reachability.** The whole tree is now on GitHub: branch `handoff/erdos30` of
+> `dicipler-pixel/light-ledger-lean`, at commit `4ec6969`. That branch is a snapshot for transfer into the
+> workbench or anywhere else; it changes nothing on `main` upstream and can be deleted at any time.
+
 # Handoff: what to recover and replay from `results/erdos30`
 
 This is the whole of the Erdős 30 work that was done outside the team workbench, with one entry
