@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+cd "$(dirname "$0")"
 # Run from this report's directory. URLs are primary/public data sources.
 mkdir -p data
 curl -L --fail --silent --show-error https://oeis.org/A003022/b003022.txt -o data/b003022.txt
