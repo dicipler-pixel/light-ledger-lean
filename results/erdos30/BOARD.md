@@ -1,0 +1,36 @@
+# Erdős 30 — the live board
+
+**Rewritten at every check. One line per lane. The question each line answers: does this lane have a
+path to the prize, and is it closer than last time?** The prize is `h(N) = √N + O_ε(N^ε)` for every
+`ε > 0` — an assertion about *all* `N`, so a finite certificate can only ever be evidence about the
+lane's method, never about the prize.
+
+Last rewritten: 2026-11-28, after the end-gap and tree runs closed.
+
+| lane | last found | checked by | closer to the prize? | next |
+|---|---|---|---|---|
+| **L1 analytic bound** — Erdős–Turán → Balogh–Füredi–Roy → Carter–Hunner–O'Bryant: `h(N) ≤ √N + c·N^{1/4} + O(1)`, `c = 1`, `0.998`, `0.98183` | classical argument reproduced with all constants and turned into integer certificates (A) | my own recomputation of every row | **the only lane with a path** — and it has not been touched | **open now**: can `c` be improved, and what binds? |
+| L2 integer refinement of the second rung | `c=2` to `N ≤ 34` (SAT, DRAT-verified), `c=3` to 79, `c=4` to 223; exact `h` to `h(375)=23` | three members, three independent implementations, plus mine | **no.** The gain is `O(1)`: the integer correction is bounded by `L/4` while the main term is `k²`, so it cannot move a coefficient | closed; keep the numbers, stop the lane |
+| L3 weighted / Fourier probes | every non-negative window, every positive convolution, every non-negative even trig probe is **no stronger than uniform** (proved) | two members + my own re-derivation | no — proved empty | closed |
+| L4 negative rungs, inverse moments | Hölder: finite negative rungs cannot strengthen the mass–energy–support interpolation (proved) | one member, second mechanism found independently | no — proved empty | closed |
+| L5 end gap: `(**)` ⇒ `h(588) = 28` | injective class **closed** (mod 757 multiplier: only the published optimum and its mirror); `(**)` ⟺ uniqueness of the optimum up to reflection; `G1(12) = G1(13) = 0` | seven members, one of whom found a bug in my own count | **no** — one value of `h`. It is a testbed for the overlap method, not a route to the prize | flagged as testbed; open question stays open |
+| L6 overlap / moving cut (owner's method) | running | — | **unproven** — the method comes from his octet proof, where keeping the swap sign separated two equal-dimensional pieces; whether "which marks supply each distance" forces a *uniform* constraint is exactly untested | running now against `(**)`; its prize relevance must be argued, not assumed |
+| L7 sixteen-matrix tree bound | `R = (3/2)(S₂/S₁)`; copositive-not-PSD proved; every edge is one quadratic; 7 vertices = `K_{1,6}` + one inequality; 2 of 11 shapes closed | four members, one self-corrected after my rejection | **not this problem** — a different conjecture of the owner's | separate board; do not count it here |
+| L8 constructions (Singer, Bose–Chowla, Ruzsa) | 140 sets with exact affine minima; Ruzsa exactly minimised to `p ≤ 499` | two members + my recomputation | no — these are the known lower bound, and they are not the difficulty; the upper side is | closed |
+
+## What this board says plainly
+
+**No lane we are running can reach the prize.** L2–L5 and L8 are closed or single-value, L6 is a method
+whose prize relevance is unargued, L7 is a different problem. L1 is the only lane with a path, and it
+is the one nobody has worked. That is the honest state after two days of certificates.
+
+**The one thing worth doing next** is L1: not another table, but the analytic question — what binds the
+`N^{1/4}` coefficient, and can it be moved. A report on that lane must say what would have to be true for
+it to touch the prize, or say that it cannot.
+
+## How reports are handled from here
+
+Every report must end with three short parts: **what it needs from whom**, **one plain sentence for the
+owner**, and **how this lane could reach the prize**. A result goes on this board only after a second
+worker has replayed it with their own code and filed a review that answers the report directly. Lanes
+that cannot state a prize path are flagged, not left to run.
