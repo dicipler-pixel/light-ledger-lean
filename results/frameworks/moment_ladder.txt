@@ -1,0 +1,55 @@
+ 
+ The Moment Ladder 
+ Operator-first atlas · 3D card Subspace → Spectrum → Realizations identity: proved hydrogen 43/8: exact rubidium: calibrated 
+ Plain light reads the even rungs. The tensor sits on the odd rung between them. 
+ Jeromie Beasley 
+S(k) = Σ m f m Δ m k ,   f m = 2 Δ m |⟨0|D|m⟩|² 
+ Q = Σ m |⟨0|D|m⟩|² / Δ m ² = ½ S(−3) 
+ α(ω) = S(−2) + ω² S(−4) + ω⁴ S(−6) + …   (ω below the first gap) 
+ Every transition out of the ground state carries one weight: twice its gap times its squared dipole element. Multiply each weight by the gap to the power k and add them up. That is rung k. One distribution, nine rungs, nine different physical quantities. 
+ Below the first gap, the response of the electron to plain (linearly polarized) light of photon energy ω is built from the even rungs −2, −4 and −6. The intrinsic tensor Q is half of rung −3. Move the gold slider: the light's reading swings, changes sign and passes through zero at the tune-out. The blue rung does not move. 
+ Figure: the two-gap model (first gap 1; second gap and its strength set by the blue sliders). Hydrogen's values are in the table below, not in the figure. 
+ photon energy squared, y = ω² 
+ second gap Δ₂ (first gap is 1) 
+ second dipole strength |D₀₂|² (first is 1) 
+ steady field (y = 0) go to the tune-out sweep the light reset to the paper's example 
+ Conditions 
+ A single ground state with every gap Δ m open. 
+ One field direction; the field enters as H(E) = H₀ − E·D. 
+ The series for α(ω) holds below the first gap. Past it, use the exact sum Σ f m / (Δ m ² − ω²), which this card does. 
+ Units with ħ = 1 and unit charge and mass, so that f m = 2Δ m |D|². 
+ How to cross 
+ List the gaps and dipole elements out of the ground state. 
+ Form the weights f m . Rung k is Σ f m Δ m k . 
+ Read the tensor at k = −3 and halve it. 
+ Read the light's response from the even rungs below it. 
+ Divide any rung by the one beneath it to get a weighted mean gap; these fall toward the smallest gap. 
+ The rungs 
+ k what it is hydrogen 
+ +2 electron density at the nucleus 4/3 
+ +1 kinetic energy 2/3 
+ 0 number of electrons 1 
+ −1 spread of the charge cloud 2 
+ −2 steady-field polarizability 9/2 
+ −3 twice the tensor Q (non-adiabatic polarizability) 43/4 
+ −4 first colour term of the response 319/12 
+ −5 next odd rung 9673/144 
+ −6 second colour term 297541/1728 
+ Links to other bridges 
+ B22, projector–metric correspondence: the tensor here is that metric with the electric field as the parameter. 
+ B96, the two rails (a reading): gold is the travelling reference, blue is what the electron holds. 
+ Light Keeps the Ledger, Theorem 4.3 and the tune-out example: polarizability −6(3y − 4)/((y − 4)(y − 1)), zero at y = 4/3 with Q = 2. 
+ What the Peel Keeps, "direction is in the sign": an even quantity cannot tell order. Rung −3 is the first rung that measures lag. 
+ What it says 
+ A light probe can go silent while the tensor stays finite, because the tensor adds the same transitions with positive weights and cannot cancel. 
+ Rung −2 is how far the cloud leans in a steady field. Rung −3 is the correction when the field changes in time: the inertia of the response. 
+ For hydrogen the tensor is exactly 43/8. 
+ Light with a handedness reads the odd rungs through the curvature half of the tensor: sideways dipole = curvature × rate of change of the field. The metric half does not appear at that order. 
+ Rubidium-87, two strong lines: the plain and handed parts cancel at 785.1535 nm; the measured tune-out for circular light is 785.1522(3) nm. 
+ Sources 
+ Tang, Zhang, Zhang, Jiang, Mitroy, arXiv:1205.6883: sum rules for hydrogen-like ions; rung −3 equals 43/(4Z⁶). 
+ arXiv:0905.2110, calculations for lithium isotopes: rung −3 written as twice the non-adiabatic coefficient. 
+ arXiv:2010.01162, dipole oscillator strength distributions of benzene and related molecules: tables of rungs +2 to −6 and the even-rung series of the polarizability. 
+ Phys. Rev. A 105, L030802 (2022): rubidium-87 tune-out measured with circular light. 
+ Kolodrubetz, Sels, Mehta, Polkovnikov, arXiv:1602.01062: the metric as the inverse-square-frequency moment of a noise spectrum. 
+ Gold is light. Blue is the electron. Ring size follows the logarithm of the rung. Each ring is split in two arcs: the solid arc is the share carried by the smaller gap, and the white seam joining the splits shows the ladder handing itself to the smallest gap as k falls. Drag to turn, scroll or pinch to zoom. Jeromie Beasley · text and figure CC BY 4.0 · built with AI assistance · values from scripts MOMENT-LADDER-01, HYDROGEN-EXACT-RUNGS-01, HANDED-LIGHT-02 and RUBIDIUM-HANDED-02. 
