@@ -22,6 +22,13 @@ Every instrument this project tried — Fourier magnitudes, difference counts, r
 *circular* invariant read as if it controlled an *interval* quantity. That is the systematic mistake, and
 it is now on the record.
 
+**The refutation is settled, six ways** (accepted 28 Nov): averaging (m2), Vieta + identity (m6), self-contained
++ 234-row family audit (m1), explicit gap count `T_p = (p−1)p(p+1)(p+2)/24` with `C > p²/48` (m5, m4), and a
+**general** form: for every modular Sidon set, `C_N/N ≥ m²(m+1)²/(8M⁴)` with `liminf ≥ 1/128` along Ruzsa CRT
+sets (m3). Sharpest normalised form: **`C_N/√N` is unbounded** (`> p/96`). Witnesses include `N = 90, k = 10,
+C = 27, Z = 26` and `N = 238, k = 16, C = 68, Z = 65` — both with `k > √N` — and `p = 503, N = 505014,
+C = 27983`. Every one cross-reviewed by another member.
+
 **The test any new instrument must now pass: cut-robustness.** Since the collisions are made by the cut, an
 instrument built from a *circular* invariant must come with a bound on what the cut destroys. No candidate in
 this project has been asked that question, and it is now the first filter.
