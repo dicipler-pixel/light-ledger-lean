@@ -37,6 +37,20 @@ The `c = 1,2,3` rows are simple enough to check by hand; the `c = 4` range is an
 prefix — the relaxation fails at `N = 194,195` and succeeds again on `196…218`, which is why the
 fourth row needed its own certificate block.
 
+**The window family is closed.** The count above uses the uniform window `B = {0,…,m−1}`. No other
+non-negative window, and no positive convolution of one, does better — so this certificate cannot be
+sharpened by re-weighting. With weights `b_0,…,b_{m−1} ≥ 0`, `W = Σb_j`, `V = Σb_j²`, `ν_A(d) = #{a−a' = d}`
+and `C_b(d) = Σ_j b_j b_{j+d}`,
+
+$$\sum_x r_b(x)^2 = kV + 2\sum_{d>0}\nu_A(d)C_b(d) \;\le\; (k-1)V + W^2,$$
+
+because `ν_A(d) ≤ 1` and `C_b(d) ≥ 0`. Cauchy–Schwarz then gives a bound whose strength depends only on
+`V/W²`, and `V ≥ W²/m` with equality exactly at the uniform window: **uniform is the unique optimiser
+of the whole family.** The same reasoning empties the non-negative even trigonometric probes. Every
+rung of that kind is now labelled; the raw higher representation moments and the inverse rungs are
+untouched. (Proved inside the Moment-Ladder run; `V ≥ W²/m` is Cauchy–Schwarz and the identity is a
+two-line expansion.)
+
 **COMPUTATION**: the same upper bound plus explicit optimal rulers gives **54 exact values of
 `h(N)` on 14 intervals, up to `h(218) = 18`**, with neither published minimality nor an exhaustive
 search assumed for the lower half (the witness set is displayed and its differences checked).
