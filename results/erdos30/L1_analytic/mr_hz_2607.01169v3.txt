@@ -1,0 +1,595 @@
+ 
+ An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing 
+ Skip to main content 
+ Report GitHub Issue 
+ × 
+ Title: 
+ Content selection saved. Describe the issue below: 
+ Description: 
+ Submit without GitHub 
+ Submit in GitHub 
+ Why HTML? 
+ Report Issue 
+ Back to Abstract 
+ Download PDF 
+ Contents 
+ Reading mode 
+ Colour theme 
+ Abstract. 
+ 1 Introduction 
+ 2 Vector-valued smoothing theorem 
+ 3 Finite kernel-vector optimization 
+ 3.1 Exact boundary optimization 
+ 3.2 Automatic positivity 
+ 3.3 Nonnegative least-squares form 
+ 3.4 Exploratory outer search 
+ 3.5 Rationalization and feasibility repair 
+ 4 Exact rational certificate and completion of the proof 
+ 5 Concluding remarks 
+ References 
+ License: arXiv.org perpetual non-exclusive license
+arXiv:2607.01169v3 [math.CO] 04 Sep 2026 
+ An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing 
+ Research supported by National Key R&D Program of China (Grant No. 2023YFA1010202). 
+ Jianfeng Hou
+ Address:  Center for Discrete Mathematics, Fuzhou University,
+Fujian 350108, China
+ Email address: jfhou@fzu.edu.cn 
+ and 
+ Hongbin Zhao
+ Address:  Center for Discrete Mathematics, Fuzhou University,
+Fujian 350108, China
+ Email address: hbzhao2024@163.com 
+ Abstract. 
+ Let F(N) denote the largest cardinality of a Sidon subset of
+ \{0,1,\ldots,N-1\} . We prove 
+ F(N)\leq N^{1/2}+\gamma_{0}N^{1/4}+O(1),\qquad\gamma_{0}=0.94349\ldots 
+ This improves the previously published coefficient 0.98183 . Our argument develops a vector-valued smoothing method that
+combines several discrete smoothing kernels, each accompanied by boundary
+weights that compensate for endpoint effects, so that their weighted
+combination satisfies the required finite covering inequalities. We also show
+that averaging systems that satisfy these inequalities individually cannot
+improve upon the best constituent. Numerical optimization is used to find an
+eight-component candidate system, which is then certified by exact rational
+arithmetic. 
+ Key words and phrases:  Sidon set, convolution, kernel, boundary
+ 2020 Mathematics Subject Classification Primary 11B83, Secondary 05B10
+ 1. Introduction 
+ A finite set A\subset\mathbb{Z} is Sidon if every nonzero difference has at most one ordered representation, that is, 
+ a-b=c-d\neq 0,\qquad a,b,c,d\in A, 
+ implies (a,b)=(c,d) . Write 
+ F(N):=\max\bigl\{|A|:A\subset\{0,1,\ldots,N-1\}\text{ is Sidon}\bigr\}. 
+ A natural problem is to understand the asymptotic behavior of F(N) as N\to\infty . For the lower bound, Sidon first showed that F(N)>cN^{1/2} [ 16 ] for some constant c>0 , and
+Erdős and Turán later improved the constant [ 10 ] , proving 
+ F(N)\geq\left(\frac{1}{\sqrt{2}}-o(1)\right)\sqrt{N}. 
+ The finite-field constructions of Singer
+ [ 17 ] and Bose [ 3 ] , together with Chowla’s
+transfer argument [ 5 ] , imply that
+ F(N)\geq(1-o(1))\sqrt{N} . Using the prime-gap theorem of Baker,
+Harman, and Pintz  [ 1 ] , one further obtains 
+ F(N)\geq N^{1/2}-O\bigl(N^{21/80}\bigr). 
+ For the upper bound, observe that the positive differences determined by a Sidon set A are pairwise distinct and all lie in
+ \{1,\ldots,N-1\} . Consequently, \binom{|A|}{2}\leq N-1 ,
+which gives F(N)\leq\sqrt{2N}+O(1) . Erdős and Turán [ 10 ] substantially improved
+this elementary estimate by proving 
+ F(N)\leq N^{1/2}+N^{1/4}+O(1). 
+ (1) 
+ They also posed the following problem, which remains open. 
+ Problem 1.1 (Erdős–Turán) . 
+ Is it true that 
+ F(N)\leq\sqrt{N}+O(1) 
+ for all positive integers N ? 
+ Lindström [ 14 ] later recovered ( 1 ) by a different argument.
+Erdős  [ 7 , 8 , 11 ] subsequently returned to this problem on several occasions. He also offered $500 for a proof or disproof of the following weaker version of Problem  1.1 [ 9 ] : for every \varepsilon>0 , 
+ F(N) 
+ as N\to\infty .
+The problem was later recorded in Guy’s monograph [ 13 ] .
+Ben Green’s collection of 100 open problems [ 12 ] includes as Problem 31 the question of improving the classical bounds for F(N) , at least for infinitely many N . 
+ Since then, progress on the upper bound has mainly concerned the coefficient of the second-order term N^{1/4} . Balogh, Füredi, and Roy [ 2 ] reduced this coefficient to 0.998 , and O’Bryant [ 15 ] subsequently obtained 0.99703 . Carter, Hunter, and O’Bryant [ 4 ] further improved the bound to 
+ F(N)\leq N^{1/2}+0.98183N^{1/4}+O(1). 
+ More recently, Tao reported unpublished joint work with Carter, Georgiev, Gómez-Serrano, Hunter, O’Bryant, and Wagner that reduces the coefficient to 0.97633 [ 6 , 18 ] . In the same forum comment, Tao mentioned a tentative value of approximately 0.947 , subject to confirmation  [ 18 ] . 
+ In this paper, we obtain the following further improvement. 
+ Theorem 1.2 . 
+ There is a constant \gamma_{0}=0.94349\ldots 
+ F(N)\leq N^{1/2}+\gamma_{0}N^{1/4}+O(1). 
+ The contribution is a method rather than merely a new numerical coefficient.
+Theorem  2.1 converts any feasible kernel–boundary system into a Sidon-set bound; the optimized constant is therefore the output of a reusable finite optimization problem. The genuinely vector-valued feature is that no individual kernel–boundary pair need satisfy the finite covering inequalities; only their weighted combination must do so. Proposition  2.2 shows, conversely, that merely averaging scalar-feasible kernel–boundary pairs cannot improve the best constituent coefficient. Thus the possible gain comes from complementary boundary deficits, not from averaging constants. 
+ There are three logically distinct layers. The analytic layer proves the vector-valued smoothing theorem. The exploratory layer carries out a nonconvex outer search numerically in order to find a promising kernel–boundary system. The certification layer rounds that system to rational data and verifies every hypothesis of the analytic theorem by exact arithmetic. Only the first and third layers enter the proof of Theorem  1.2 ; no assertion of global optimality for the numerical search is needed. 
+ The paper is organized as follows. Section  2 establishes the vector-valued smoothing theorem. Section  3 formulates the finite optimization problem and describes the numerical search and the rationalization procedure.
+Section  4 gives the exact eight-pair rational certificate and completes the proof. 
+ 2. Vector-valued smoothing theorem 
+ Fix integers m,L,R\geq 1 . For 1\leq r\leq R , let p^{(r)}=\bigl(p_{0}^{(r)},\ldots,p_{m-1}^{(r)}\bigr) be a symmetric probability vector, which we call a kernel vector , that is, 
+ p_{i}^{(r)}\geq 0,\qquad\sum_{i=0}^{m-1}p_{i}^{(r)}=1,\qquad p_{i}^{(r)}=p_{m-1-i}^{(r)}. 
+ Let \lambda_{1},\ldots,\lambda_{R}\geq 0 be mixing weights with \sum_{r=1}^{R}\lambda_{r}=1 . For every r , let w^{(r)}=\bigl(w_{0}^{(r)},\ldots,w_{Lm-1}^{(r)}\bigr) be a boundary vector with real entries, and set w_{j}^{(r)}=1 for every j\geq Lm . We call \left(p^{(r)},w^{(r)}\right) a kernel–boundary pair ,
+and the collection \left(p^{(r)},w^{(r)}\right)_{r=1}^{R} a kernel–boundary system . We define the finite covering inequalities 
+ \sum_{r=1}^{R}\left(\lambda_{r}\sum_{i=0}^{m-1}p_{i}^{(r)}w_{q+i}^{(r)}\right)\geq 1\qquad\text{ for }\quad 0\leq q\leq Lm. 
+ (2) 
+ Define 
+ a:=m\sum_{r=1}^{R}\lambda_{r}\sum_{i=0}^{m-1}\left(p_{i}^{(r)}\right)^{2}, 
+ (3) 
+ b:=1+2\left(\frac{1}{m}\sum_{r=1}^{R}\lambda_{r}\sum_{j=0}^{Lm-1}\left(w_{j}^{(r)}\right)^{2}-L\right). 
+ (4) 
+ Here a records the kernel energy and b the boundary cost of the system \left(p^{(r)},w^{(r)}\right)_{r=1}^{R} . 
+ Theorem 2.1 . 
+ If ( 2 ) holds and b>0 , then for sufficiently large N , 
+ F(N)\leq N^{1/2}+\sqrt{ab}\,N^{1/4}+O(1). 
+ Proof. 
+ For sufficiently large N , let A\subset\{0,1,\ldots,N-1\} be a Sidon set and set k=|A| . Define the indicator function of A , \mathbf{1}_{A}:\mathbb{Z}\to\{0,1\} by \mathbf{1}_{A}(n)=1 if n\in A , and \mathbf{1}_{A}(n)=0 otherwise. 
+ We begin with the standard device of smoothing \mathbf{1}_{A} by convolution with a finitely supported probability kernel.
+Here and below, a probability kernel on \mathbb{Z} means a nonnegative sequence of total mass one. Let h be a positive integer and set H=mh . For each r , define a finitely supported probability kernel K^{(r)}=(K_{s}^{(r)})_{s\in\mathbb{Z}} by 
+ \displaystyle K_{s}^{(r)}:=\begin{cases}\dfrac{p_{i}^{(r)}}{h},&\text{if }ih\leq s 
+ The symmetry of p^{(r)} gives
+ K_{s}^{(r)}=K_{H-1-s}^{(r)} . For each r , define u_{r}:=\mathbf{1}_{A}*K^{(r)} . That is, for n\in\mathbb{Z} , 
+ u_{r}(n):=(\mathbf{1}_{A}*K^{(r)})(n)=\sum_{x\in A}K^{(r)}_{n-x}. 
+ Consider the weighted energy 
+ \mathcal{E}:=\sum_{r=1}^{R}\lambda_{r}\|u_{r}\|_{2}^{2}. 
+ We first obtain an upper bound of \mathcal{E} from the Sidon set property. Let 
+ C_{r}(d):=\sum_{s\in\mathbb{Z}}K_{s}^{(r)}K_{s+d}^{(r)} 
+ be the autocorrelation of K^{(r)} .
+Clearly, C_{r} is nonnegative.
+A change of variables gives 
+ C_{r}(-d)=\sum_{s\in\mathbb{Z}}K_{s}^{(r)}K_{s-d}^{(r)}=\sum_{t\in\mathbb{Z}}K_{t+d}^{(r)}K_{t}^{(r)}=C_{r}(d), 
+ so C_{r} is even. Moreover, the normalization of K^{(r)} gives 
+ \sum_{d\in\mathbb{Z}}C_{r}(d)=\sum_{s\in\mathbb{Z}}K_{s}^{(r)}\sum_{d\in\mathbb{Z}}K_{s+d}^{(r)}=\left(\sum_{s\in\mathbb{Z}}K_{s}^{(r)}\right)^{2}=1. 
+ Since A is Sidon, the positive differences a-b , with a,b\in A and a>b , are pairwise distinct. Put \Delta(A):=\{a-b:a,b\in A,\ a>b\} .
+Hence 
+ \displaystyle\|u_{r}\|_{2}^{2} 
+ \displaystyle=\sum_{n\in\mathbb{Z}}|u_{r}(n)|^{2}=\sum_{n\in\mathbb{Z}}\left(\sum_{a\in A}K^{(r)}_{n-a}\right)\left(\sum_{b\in A}K^{(r)}_{n-b}\right) 
+ \displaystyle=\sum_{a,b\in A}\sum_{n\in\mathbb{Z}}K^{(r)}_{n-a}K^{(r)}_{n-b}=\sum_{a,b\in A}C_{r}(a-b) 
+ \displaystyle=kC_{r}(0)+2\sum_{d\in\Delta(A)}C_{r}(d)\leq kC_{r}(0)+2\sum_{d\geq 1}C_{r}(d) 
+ \displaystyle=1+(k-1)C_{r}(0). 
+ By the definition of K^{(r)} and H=mh , 
+ C_{r}(0)=\sum_{s}\left(K_{s}^{(r)}\right)^{2}=\frac{m}{H}\sum_{i=0}^{m-1}\left(p_{i}^{(r)}\right)^{2}. 
+ Averaging with respect to the mixing weights \lambda_{r} , and using \sum_{r=1}^{R}\lambda_{r}=1 , we obtain 
+ \displaystyle\mathcal{E} 
+ \displaystyle=\sum_{r=1}^{R}\lambda_{r}\|u_{r}\|_{2}^{2}\leq 1+\frac{k-1}{H}m\sum_{r=1}^{R}\lambda_{r}\sum_{i=0}^{m-1}\bigl(p_{i}^{(r)}\bigr)^{2}=1+\frac{a(k-1)}{H}. 
+ (5) 
+ We now turn to the lower bound. The support of every u_{r} is contained in 
+ J:=\{0,1,\ldots,N+H-2\}. 
+ For the choice of H made at the end of the proof, we have H=O(N^{3/4})=o(N) . Thus, since L is fixed, we may assume throughout that N\geq 2LH . 
+ We next construct auxiliary weight functions that enforce the required covering inequality near the two endpoints while remaining equal to 1 in the interior. Define the left and right boundary regions by B_{\mathrm{L}}:=\{0,\ldots,LH-1\} and B_{\mathrm{R}}:=\{N+H-1-LH,\ldots,N+H-2\} .
+The assumption N\geq 2LH ensures that these regions are disjoint.
+For 0\leq x 
+ Q_{r}(n)=\begin{cases}w_{j}^{(r)},&jh\leq n 
+ We claim that, for every x\in\{0,\ldots,N-1\} , 
+ \sum_{r=1}^{R}\lambda_{r}\sum_{s=0}^{H-1}K_{s}^{(r)}Q_{r}(x+s)\geq 1. 
+ (6) 
+ We distinguish the following three ranges: 
+ 0\leq x 
+ First suppose that 0\leq x\leq LH-1 , and write x=qh+t with 0\leq q 6 ) equals 
+ \displaystyle\left(1-\frac{t}{h}\right)\sum_{r=1}^{R}\lambda_{r}\sum_{i=0}^{m-1}p_{i}^{(r)}w_{q+i}^{(r)}+\frac{t}{h}\sum_{r=1}^{R}\lambda_{r}\sum_{i=0}^{m-1}p_{i}^{(r)}w_{q+i+1}^{(r)}. 
+ This is a convex combination of the finite covering inequalities with indices q and q+1 , and hence is at least 1 by ( 2 ). Notice that the case q=Lm-1 uses the final finite covering inequality with index Lm . 
+ Next suppose that N-LH\leq x\leq N-1 , and write
+ x=N-1-(qh+t) with 0\leq q 
+ N+H-2-(x+s)=qh+t+s^{\prime}. 
+ The reflected definition of Q_{r} therefore reduces the right boundary case
+to the preceding left boundary calculation. 
+ Finally, if
+ LH\leq x\leq N-LH-1 , then x+s lies in neither boundary region for every
+ 0\leq s 6 ). Indeed, in this case its left-hand side
+is 
+ \sum_{r=1}^{R}\lambda_{r}\sum_{s=0}^{H-1}K_{s}^{(r)}=1. 
+ This proves the claim. 
+ Summing ( 6 ) over x\in A and interchanging sums gives 
+ \displaystyle k 
+ \displaystyle\leq\sum_{r=1}^{R}\lambda_{r}\sum_{x\in A}\sum_{s=0}^{H-1}K_{s}^{(r)}Q_{r}(x+s) 
+ \displaystyle=\sum_{r=1}^{R}\lambda_{r}\sum_{n\in J}Q_{r}(n)\sum_{x\in A}K_{n-x}^{(r)}=\sum_{r=1}^{R}\lambda_{r}\langle Q_{r},u_{r}\rangle. 
+ (7) 
+ Since \operatorname{supp}(u_{r})\subseteq J , we may regard each u_{r} as an element of the Hilbert space \ell^{2}(J) . Let \mathcal{H}:=\bigoplus_{r=1}^{R}\ell^{2}(J) be the direct sum of R copies of \ell^{2}(J) , and define \mathbf{Q}:=\bigl(\sqrt{\lambda_{r}}Q_{r}\bigr)_{r=1}^{R} and \mathbf{u}:=\bigl(\sqrt{\lambda_{r}}u_{r}\bigr)_{r=1}^{R} .
+By the definition of the direct-sum inner product, 
+ \displaystyle\langle\mathbf{Q},\mathbf{u}\rangle_{\mathcal{H}}=\sum_{r=1}^{R}\bigl\langle\sqrt{\lambda_{r}}Q_{r},\sqrt{\lambda_{r}}u_{r}\bigr\rangle_{\ell^{2}(J)}=\sum_{r=1}^{R}\lambda_{r}\langle Q_{r},u_{r}\rangle. 
+ (8) 
+ Combining ( 7 ) and ( 8 ), we have 
+ k\leq\langle\mathbf{Q},\mathbf{u}\rangle_{\mathcal{H}}. 
+ Since the latter inner product is nonnegative, we may square this inequality and apply the Cauchy–Schwarz inequality in \mathcal{H} to obtain 
+ \displaystyle k^{2}\leq\bigl|\langle\mathbf{Q},\mathbf{u}\rangle_{\mathcal{H}}\bigr|^{2}\leq\|\mathbf{Q}\|_{\mathcal{H}}^{2}\|\mathbf{u}\|_{\mathcal{H}}^{2}=\left(\sum_{r=1}^{R}\lambda_{r}\|Q_{r}\|_{2}^{2}\right)\mathcal{E}. 
+ (9) 
+ Note that 
+ \displaystyle\|Q_{r}\|_{2}^{2} 
+ \displaystyle=N+H-1-2LH+2h\sum_{j=0}^{Lm-1}\bigl(w_{j}^{(r)}\bigr)^{2} 
+ \displaystyle=N+H-1+2h\sum_{j=0}^{Lm-1}\left(\bigl(w_{j}^{(r)}\bigr)^{2}-1\right). 
+ Averaging this identity over r with \lambda_{r} gives 
+ \sum_{r=1}^{R}\lambda_{r}\|Q_{r}\|_{2}^{2}=N+H-1+2h\sum_{r=1}^{R}\lambda_{r}\sum_{j=0}^{Lm-1}\left(\bigl(w_{j}^{(r)}\bigr)^{2}-1\right)=N+bH-1, 
+ (10) 
+ where the last identity follows from ( 4 ). 
+ Combining ( 9 ) and ( 10 ) gives 
+ \mathcal{E}=\sum_{r=1}^{R}\lambda_{r}\|u_{r}\|_{2}^{2}\geq\frac{k^{2}}{\sum_{r=1}^{R}\lambda_{r}\|Q_{r}\|_{2}^{2}}=\frac{k^{2}}{N+bH-1}. 
+ (11) 
+ Combining this with ( 5 ) gives 
+ k^{2}\leq(N+bH-1)\left(1+\frac{a(k-1)}{H}\right). 
+ (12) 
+ It remains to choose the smoothing scale H . It follows from \binom{k}{2}\leq N-1 that k=O(N^{1/2}) . Moreover, the Cauchy–Schwarz inequality gives 
+ \displaystyle m\sum_{i=0}^{m-1}\left(p_{i}^{(r)}\right)^{2}\geq\left(\sum_{i=0}^{m-1}p_{i}^{(r)}\right)^{2}=1, 
+ for every r . Therefore a\geq 1 . Since b>0 , the following choice is well defined.
+Choose 
+ H\coloneqq m\left\lfloor\frac{1}{m}\sqrt{\frac{a}{b}}\,N^{3/4}+\frac{1}{2}\right\rfloor. 
+ For all sufficiently large N , H=\sqrt{a/b}\,N^{3/4}+O(1) .
+Expanding ( 12 ) and using k=O(N^{1/2}) gives 
+ \displaystyle k^{2}\leq{}N+bH-1+\frac{aN(k-1)}{H}+ab(k-1)-\frac{a(k-1)}{H}. 
+ (13) 
+ We estimate each term on the right-hand side of ( 13 ). The estimate for H gives 
+ \displaystyle\frac{aN}{H}=\sqrt{ab}\,N^{1/4}+O(N^{-1/2}). 
+ By the classical Erdős–Turán bound
+( 1 ),
+ k-1\leq N^{1/2}+O(N^{1/4}) . Combining this with the preceding estimate, 
+ \displaystyle bH=\sqrt{ab}\,N^{3/4}+O(1),\qquad\frac{aN(k-1)}{H} 
+ \displaystyle\leq\sqrt{ab}\,N^{3/4}+O(N^{1/2}). 
+ Moreover, ab(k-1)=O(N^{1/2}) . Therefore ( 13 ) gives 
+ k^{2}\leq N+2\sqrt{ab}\,N^{3/4}+O(N^{1/2}). 
+ Using (1+x)^{1/2}=1+x/2+O(x^{2}) as x\to 0 , we conclude that 
+ k\leq N^{1/2}\left(1+2\sqrt{ab}N^{-1/4}+O(N^{-1/2})\right)^{1/2}=N^{1/2}+\sqrt{ab}\,N^{1/4}+O(1).\qed 
+ We remark that the key idea in our application of Theorem  2.1 is to use a genuinely vector-valued kernel–boundary system, in the sense that it uses more than one positive-weight kernel–boundary pair. The exact eight-pair certificate in Section  4 has the stronger property that all eight mixing weights are positive and every constituent kernel–boundary pair violates at least one scalar covering inequality; only their weighted combination is feasible. This should not be confused with simply averaging several kernel–boundary pairs that are each feasible when used alone, that is, in the scalar case R=1 . In fact, such a mixture can never improve upon the best constituent pair used alone. We now explain this distinction in detail. For a single kernel–boundary pair (p^{(r)},w^{(r)}) , we call it scalar-feasible if it satisfies ( 2 ) by itself (with R=1 and \lambda_{1}=1 ).
+Put 
+ a_{r}:=m\sum_{i=0}^{m-1}\bigl(p_{i}^{(r)}\bigr)^{2},\qquad b_{r}:=1+2\left(\frac{1}{m}\sum_{j=0}^{Lm-1}\bigl(w_{j}^{(r)}\bigr)^{2}-L\right). 
+ For this pair used alone, a_{r} records the kernel energy and b_{r} the boundary cost.
+The argument in Subsection  3.2 , applied with R=1 , gives b_{r}\geq 1/m>0 . Hence Theorem  2.1 applies to (p^{(r)},w^{(r)}) and gives the coefficient \sqrt{a_{r}b_{r}} . By the definitions in ( 3 ) and ( 4 ), the system quantities satisfy 
+ a=\sum_{r=1}^{R}\lambda_{r}a_{r},\qquad b=\sum_{r=1}^{R}\lambda_{r}b_{r}. 
+ Proposition 2.2 . 
+ Suppose that every pair (p^{(r)},w^{(r)}) is scalar-feasible. If
+ \lambda_{r}\geq 0 ,
+ \sum_{r}\lambda_{r}=1 , then 
+ \sqrt{ab}\geq\min_{r:\lambda_{r}>0}\sqrt{a_{r}b_{r}}. 
+ Proof. 
+ The Cauchy–Schwarz inequality gives 
+ ab\geq\left(\sum_{r}\lambda_{r}\sqrt{a_{r}b_{r}}\right)^{2}\geq\min_{r:\lambda_{r}>0}a_{r}b_{r}, 
+ which proves the proposition.
+∎ 
+ We also remark that the hypothesis of Proposition  2.2 is deliberately
+stronger than the finite covering inequalities ( 2 ). Indeed, define the boundary deficit 
+ d_{r}(q):=1-\sum_{i=0}^{m-1}p_{i}^{(r)}w_{q+i}^{(r)}. 
+ If every kernel–boundary pair is scalar-feasible, then 
+ d_{r}(q)\leq 0\qquad\text{for every }r\text{ and every }0\leq q\leq Lm. 
+ By contrast, the finite covering inequalities in ( 2 ) require only 
+ \sum_{r=1}^{R}\lambda_{r}d_{r}(q)\leq 0\qquad\text{for every }0\leq q\leq Lm. 
+ Thus the individual deficits need not be nonpositive: only their
+weighted sum must be nonpositive at each boundary index. 
+ 3. Finite kernel-vector optimization 
+ This section develops the finite optimization needed to construct
+certificates for Theorem  2.1 . The quadratic-program
+identities are exact. By contrast, the outer search in
+Section  3.4 is exploratory and has no logical role in the
+final proof. 
+ 3.1. Exact boundary optimization 
+ For fixed R,m,L , we seek to minimize \sqrt{ab} over the mixing weights \lambda_{r} , symmetric kernel vectors p^{(r)} and boundary vectors w^{(r)} subject to ( 2 ). The full problem is nonconvex because the finite covering inequalities ( 2 ) contain products involving kernel-vector entries, mixing weights, and boundary-vector entries. However, once the kernel vectors and mixing weights are fixed, the boundary problem becomes a strictly convex quadratic program after all zero-weight pairs are discarded. 
+ Put n=Lm . If \lambda_{r}=0 , the corresponding kernel–boundary pair contributes neither to the finite covering inequalities nor to the objective. We may therefore discard every zero-weight pair and relabel the remaining pairs and mixing weights. Henceforth we assume \lambda_{r}>0 for 1\leq r\leq R .
+Write the stacked boundary vector as 
+ w=(w_{j}^{(r)}:1\leq r\leq R,\ 0\leq j 
+ Then D is positive definite. Index the rows of the matrix B\in\mathbb{R}^{n\times Rn} by 0\leq q 
+ B_{q,(r,j)}=\begin{cases}\lambda_{r}p_{j-q}^{(r)},&0\leq j-q 
+ or, equivalently, 
+ B=\bigl(\lambda_{1}B^{(1)}\ \cdots\ \lambda_{R}B^{(R)}\bigr),\qquad B^{(r)}\in\mathbb{R}^{n\times n}, 
+ B^{(r)}_{q,j}=\begin{cases}p_{j-q}^{(r)},&q\leq j\leq\min\{q+m-1,n-1\},\\
+0,&\text{otherwise}.\end{cases} 
+ Observe that each B^{(r)}\in\mathbb{R}^{n\times n} is an upper-triangular
+banded matrix, and 
+ (Bw)_{q}=\sum_{r=1}^{R}\lambda_{r}\sum_{\begin{subarray}{c}0\leq i 
+ Define the residual-coverage vector 
+ c=(c_{0},\ldots,c_{n-1})^{\mathsf{T}}\in\mathbb{R}^{n} 
+ by 
+ c_{q}:=1-\sum_{r=1}^{R}\lambda_{r}\sum_{\begin{subarray}{c}0\leq i 
+ With these definitions, the finite covering inequalities in ( 2 ) take the following standard matrix form: 
+ Bw\geq c. 
+ Indeed, for 0\leq q 
+ \displaystyle\sum_{r=1}^{R}\lambda_{r}\sum_{i=0}^{m-1}p_{i}^{(r)}w_{q+i}^{(r)} 
+ \displaystyle=\sum_{r=1}^{R}\lambda_{r}\sum_{\begin{subarray}{c}0\leq i 
+ \displaystyle=(Bw)_{q}+1-c_{q}. 
+ The remaining finite covering inequality, with q=n , is automatic, since every index q+i then lies in the fixed tail where w_{q+i}^{(r)}=1 . 
+ Probability normalization also gives 
+ c_{q}=\sum_{r=1}^{R}\lambda_{r}\sum_{\begin{subarray}{c}0\leq i 
+ (14) 
+ Thus those indexed by 0\leq q 
+ \Phi_{*}:=\min\{w^{\mathsf{T}}Dw:Bw\geq c\},\qquad b_{*}=1+2\left(\frac{\Phi_{*}}{m}-L\right). 
+ (15) 
+ Lemma 3.1 . 
+ Let G=BD^{-1}B^{\mathsf{T}} . The dual of ( 15 ) is 
+ \Phi_{*}=\max_{y\geq 0}\left\{c^{\mathsf{T}}y-\frac{1}{4}y^{\mathsf{T}}Gy\right\}. 
+ A primal-feasible stacked boundary vector w and a dual-feasible vector y\geq 0 are optimal if 
+ 2Dw=B^{\mathsf{T}}y,\qquad y_{q}\bigl((Bw)_{q}-c_{q}\bigr)=0\quad(0\leq q 
+ (16) 
+ The primal minimizer is unique. 
+ Proof. 
+ For y\geq 0 , consider the Lagrangian 
+ \mathcal{L}(w,y):=w^{\mathsf{T}}Dw-y^{\mathsf{T}}(Bw-c). 
+ Since D is positive definite, completing the square gives 
+ \displaystyle\mathcal{L}(w,y) 
+ \displaystyle=\left(w-\frac{1}{2}D^{-1}B^{\mathsf{T}}y\right)^{\mathsf{T}}D\left(w-\frac{1}{2}D^{-1}B^{\mathsf{T}}y\right) 
+ \displaystyle+c^{\mathsf{T}}y-\frac{1}{4}y^{\mathsf{T}}Gy, 
+ and hence 
+ \inf_{w}\mathcal{L}(w,y)=c^{\mathsf{T}}y-\frac{1}{4}y^{\mathsf{T}}Gy. 
+ This is the stated dual objective and, in particular, proves weak duality. 
+ Recall from ( 14 ) that c=B\mathbf{1}_{Rn} . If the row of B indexed by q is zero, then c_{q}=0 , so the corresponding primal constraint is the identity 0\geq 0 and is redundant. Delete all such rows temporarily. Since B is entrywise nonnegative and every remaining row is nonzero, we have c_{q}=(B\mathbf{1}_{Rn})_{q}>0 for every remaining index q . Hence, for any M>1 , 
+ B(M\mathbf{1}_{Rn})=Mc>c. 
+ Thus M\mathbf{1}_{Rn} is strictly feasible and the reduced problem satisfies
+Slater’s condition. Its feasible set is nonempty and closed. Moreover, if
+ d_{\min}>0 is the smallest diagonal entry of D , then 
+ w^{\mathsf{T}}Dw\geq d_{\min}\lVert w\rVert_{2}^{2}, 
+ so the objective is coercive. Consequently, every minimizing sequence is
+bounded and has a convergent subsequence whose limit is feasible; hence the
+primal minimum is attained. Slater’s theorem now gives a dual maximizer and
+equality of the primal and dual optimal values. Reinstating a deleted row
+changes neither problem, because its primal constraint is 0\geq 0 and its
+dual variable may be set to zero. 
+ It remains to verify the stated optimality conditions explicitly. Suppose
+that w is primal feasible, y\geq 0 , and the two equations in the statement
+hold. For any other primal feasible vector v , stationarity gives 
+ \displaystyle v^{\mathsf{T}}Dv-w^{\mathsf{T}}Dw 
+ \displaystyle=2w^{\mathsf{T}}D(v-w)+(v-w)^{\mathsf{T}}D(v-w) 
+ \displaystyle=y^{\mathsf{T}}B(v-w)+(v-w)^{\mathsf{T}}D(v-w). 
+ By dual feasibility, primal feasibility, and complementary slackness, 
+ y^{\mathsf{T}}B(v-w)=y^{\mathsf{T}}(Bv-c)-y^{\mathsf{T}}(Bw-c)\geq 0. 
+ It follows that v^{\mathsf{T}}Dv\geq w^{\mathsf{T}}Dw , so w is primal
+optimal. Stationarity also says that w minimizes the Lagrangian for this
+ y , while complementary slackness gives 
+ \inf_{v}\mathcal{L}(v,y)=\mathcal{L}(w,y)=w^{\mathsf{T}}Dw-y^{\mathsf{T}}(Bw-c)=w^{\mathsf{T}}Dw. 
+ Thus y is dual optimal as well. Finally, if v\neq w , then positive definiteness of D gives (v-w)^{\mathsf{T}}D(v-w)>0 in the preceding comparison. Hence no second primal minimizer exists, and the primal minimizer is unique.
+∎ 
+ 3.2. Automatic positivity 
+ We now verify that the condition b>0 required in
+Theorem  2.1 holds automatically for every feasible kernel–boundary system. For 0\leq j 
+ P_{j}^{(r)}:=\sum_{i=0}^{\min\{j,m-1\}}p_{i}^{(r)}. 
+ For every column (r,j) of B , 
+ (B^{\mathsf{T}}\mathbf{1}_{n})_{(r,j)}=\sum_{q=0}^{n-1}B_{q,(r,j)}=\lambda_{r}\sum_{i=0}^{\min\{j,m-1\}}p_{i}^{(r)}=\lambda_{r}P_{j}^{(r)}. 
+ Consequently, using c=B\mathbf{1}_{Rn} and the block-diagonal form of
+ D^{-1} , we have 
+ \mathbf{1}_{n}^{\mathsf{T}}c=\sum_{r=1}^{R}\lambda_{r}\sum_{j=0}^{n-1}P_{j}^{(r)},\qquad\mathbf{1}_{n}^{\mathsf{T}}BD^{-1}B^{\mathsf{T}}\mathbf{1}_{n}=\sum_{r=1}^{R}\lambda_{r}\sum_{j=0}^{n-1}\bigl(P_{j}^{(r)}\bigr)^{2}. 
+ Since 2\mathbf{1}_{n} is dual feasible, evaluating the dual objective at this
+point gives 
+ \Phi_{*}\geq\sum_{r=1}^{R}\lambda_{r}\sum_{j=0}^{n-1}\left(2P_{j}^{(r)}-\bigl(P_{j}^{(r)}\bigr)^{2}\right). 
+ (17) 
+ Set f(t)=2t-t^{2} . For 0\leq j\leq m-2 , symmetry gives
+ P_{j}^{(r)}+P_{m-2-j}^{(r)}=1 . Hence, writing
+ t=P_{j}^{(r)}\in[0,1] , each paired contribution satisfies 
+ f\bigl(P_{j}^{(r)}\bigr)+f\bigl(P_{m-2-j}^{(r)}\bigr)=f(t)+f(1-t)=1+2t(1-t)\geq 1. 
+ To make the pairing count explicit, put
+ S_{r}:=\sum_{j=0}^{m-2}f(P_{j}^{(r)}) . Since
+ j\mapsto m-2-j is a permutation of \{0,\ldots,m-2\} , 
+ 2S_{r}=\sum_{j=0}^{m-2}\left(f\bigl(P_{j}^{(r)}\bigr)+f\bigl(P_{m-2-j}^{(r)}\bigr)\right)\geq m-1. 
+ Therefore, 
+ \sum_{j=0}^{m-2}f\bigl(P_{j}^{(r)}\bigr)=S_{r}\geq\frac{m-1}{2}. 
+ For j\geq m-1 , probability normalization gives P_{j}^{(r)}=1 and hence
+ f(P_{j}^{(r)})=1 . There are n-m+1 such indices, so, for every r , 
+ \sum_{j=0}^{n-1}f\bigl(P_{j}^{(r)}\bigr)\geq\frac{m-1}{2}+n-m+1=n-\frac{m-1}{2}. 
+ By ( 17 ), Lemma 3.1 and the fact \sum_{r=1}^{R}\lambda_{r}=1 , we conclude that 
+ \Phi_{*}\geq n-\frac{m-1}{2},\qquad b_{*}\geq 1+2\left(\frac{n-(m-1)/2}{m}-L\right)=\frac{1}{m}>0. 
+ This means 
+ b\geq b_{*}\geq 1/m. 
+ 3.3. Nonnegative least-squares form 
+ To obtain a form convenient for numerical computation, write the dual
+objective in Lemma 3.1 as 
+ g(y):=c^{\mathsf{T}}y-\frac{1}{4}y^{\mathsf{T}}BD^{-1}B^{\mathsf{T}}y. 
+ Here c=B\mathbf{1}_{Rn} and
+ \mathbf{1}_{Rn}^{\mathsf{T}}D\mathbf{1}_{Rn}=n\sum_{r=1}^{R}\lambda_{r}=n . Therefore, for every y\geq 0 , expanding the
+squared norm gives 
+ \displaystyle\left\|D^{1/2}\mathbf{1}_{Rn}-\frac{1}{2}D^{-1/2}B^{\mathsf{T}}y\right\|_{2}^{2} 
+ \displaystyle=\mathbf{1}_{Rn}^{\mathsf{T}}D\mathbf{1}_{Rn}-\mathbf{1}_{Rn}^{\mathsf{T}}B^{\mathsf{T}}y+\frac{1}{4}y^{\mathsf{T}}BD^{-1}B^{\mathsf{T}}y 
+ \displaystyle=n-c^{\mathsf{T}}y+\frac{1}{4}y^{\mathsf{T}}BD^{-1}B^{\mathsf{T}}y 
+ \displaystyle=n-g(y). 
+ Since n is independent of y , maximizing g(y) over y\geq 0 is
+equivalent to the following nonnegative least-squares problem 
+ \min_{y\geq 0}\left\|D^{1/2}\mathbf{1}_{Rn}-\frac{1}{2}D^{-1/2}B^{\mathsf{T}}y\right\|_{2}^{2}. 
+ (18) 
+ This is a standard nonnegative least-squares problem with target vector
+ D^{1/2}\mathbf{1}_{Rn} and design matrix
+ \frac{1}{2}D^{-1/2}B^{\mathsf{T}} . Once a dual maximizer y_{*} has been
+found, strong duality and the KKT conditions recover the unique primal minimizer as 
+ w_{*}=\frac{1}{2}D^{-1}B^{\mathsf{T}}y_{*}. 
+ We used this formulation to solve the boundary problem with fixed kernel vectors and mixing weights during the exploratory computation. 
+ 3.4. Exploratory outer search 
+ For each choice of kernel vectors and mixing weights, we formed B and D , solved ( 18 ), recovered w from ( 16 ), and evaluated \sqrt{ab} . We then varied the kernel-vector and mixing-weight parameters and re-solved the boundary quadratic program. This is a nonconvex floating-point search for a candidate kernel–boundary system, not a proof of optimality. 
+ Initially, we used free symmetric kernel vectors together with the uniform kernel vector. Later kernel vectors were parametrized using six Fourier modes. For x_{i}=(i+1/2)/m-1/2 and \theta\in\mathbb{R}^{6} , such a kernel vector has the form 
+ p_{i}(\theta)=\frac{\displaystyle\exp\!\left(\sum_{\ell=1}^{6}\theta_{\ell}\cos(2\pi\ell x_{i})\right)}{\displaystyle\sum_{j=0}^{m-1}\exp\!\left(\sum_{\ell=1}^{6}\theta_{\ell}\cos(2\pi\ell x_{j})\right)}\qquad(0\leq i 
+ This automatically enforces positivity, normalization, and symmetry. The
+mixing weights were parametrized by 
+ \lambda_{r}=\frac{\exp(\alpha_{r})}{\sum_{s=1}^{R}\exp(\alpha_{s})}\qquad(1\leq r\leq R), 
+ which automatically gives \lambda_{r}>0 and \sum_{r=1}^{R}\lambda_{r}=1 . Starting from the R=2 kernel–boundary system and adding one kernel vector at a time produced the continuation sequence in Table  1 . Further implementation details belong to the exploratory search script and are not needed to verify the theorem. 
+ At m=32 and L=4 , the exploratory search script sidon_numerical_search.py produced the best values encountered in our runs, as shown in Table  1 . 
+ R 
+ search class or certificate 
+ value of \sqrt{ab} 
+ 1 
+ free symmetric kernel vector 
+ 0.9461473014 
+ 2 
+ one free symmetric kernel vector and one uniform kernel vector 
+ 0.9450510577 
+ 3 
+ continued R=2 system plus one free symmetric kernel vector 
+ 0.9437979301 
+ 4 
+ continued R=3 system plus the first six-mode kernel vector 
+ 0.9436448861 
+ 5 
+ continued R=4 system plus the second six-mode kernel vector 
+ 0.9435665926 
+ 6 
+ continued R=5 system plus the third six-mode kernel vector 
+ 0.9435030631 
+ 7 
+ continued R=6 system plus the fourth six-mode kernel vector 
+ 0.9434969530 
+ 8 
+ continued R=7 system plus the fifth six-mode kernel vector 
+ 0.9434925901 
+ 8 
+ rounded exact rational certificate used in
+Theorem  1.2 
+ 0.9434925907\ldots 
+ Table 1. Exploratory kernel-vector comparisons and the final value obtained from the exact rational certificate at
+ m=32 and L=4 . 
+ The first eight entries in Table  1 are floating-point values found within the stated search classes, not certified global optima. In particular, the R=1 row is numerical evidence rather than a lower bound for all R=1 kernel–boundary pairs. The last row has a different logical status: its value is recomputed from the exact rational certificate used in Theorem  1.2 . 
+ 3.5. Rationalization and feasibility repair 
+ Rounding the boundary vectors in a feasible kernel–boundary system can create small violations of the finite covering inequalities. The following repair is useful independently of the present kernel–boundary system. For rational rounded data, set 
+ M(q):=\sum_{r=1}^{R}\lambda_{r}\sum_{i=0}^{m-1}p_{i}^{(r)}w_{q+i}^{(r)}\qquad(0\leq q\leq n), 
+ with w_{j}^{(r)}=1 for j\geq n , and put 
+ \rho_{q}:=c_{q}=\sum_{r=1}^{R}\lambda_{r}\sum_{\begin{subarray}{c}0\leq i 
+ Lemma 3.2 . 
+ If the mixing weights and kernel vectors are nonnegative rational data with the required normalizations and every entry w_{j}^{(r)} , 0\leq j 
+ \widetilde{w}_{j}^{(r)}=\begin{cases}w_{j}^{(r)}+\eta,&0\leq j 
+ is feasible whenever \eta is rational and 
+ \eta\geq\max_{\begin{subarray}{c}0\leq q 0\end{subarray}}\frac{\max\{0,1-M(q)\}}{\rho_{q}}. 
+ Proof. 
+ For 0\leq q 
+ M_{\eta}(q)=M(q)+\eta\rho_{q}. 
+ If \rho_{q}=0 , nonnegativity implies that every kernel vector with \lambda_{r}>0 has zero mass on the indices with q+i 
+ To obtain the final kernel–boundary system, we rounded the mixing weights and symmetric kernel vectors while preserving the mixing-weight normalization and the kernel-vector normalization, symmetry, and nonnegativity, re-solved the boundary quadratic program, rounded every boundary entry to a rational number, and applied Lemma  3.2 . After this repair, we reverified the normalization and nonnegativity of the mixing weights; the normalization, symmetry, and nonnegativity of the kernel vectors; and all finite covering inequalities. We also recomputed the exact values of a and b and performed the final comparison using rational arithmetic alone.
+The numerical optimizer is therefore a discovery tool only. 
+ 4. Exact rational certificate and completion of the proof 
+ This section is logically independent of the floating-point values in
+Table  1 . The proof of Theorem  1.2 uses only
+Theorem  2.1 and the exact assertions in
+Lemma  4.1 below. 
+ We take 
+ R=8,\qquad m=32,\qquad L=4, 
+ and 
+ \displaystyle(\lambda_{1},\ldots,\lambda_{8})=10^{-8}( 
+ \displaystyle 39490874,8624912,135342,12911860, 
+ (19) 
+ \displaystyle 20451562,2832639,9217142,6335669). 
+ The indexing follows the continuation search: the first kernel vector is the original free symmetric kernel vector, while the uniform kernel vector was added as the second kernel vector at the R=2 stage. The remaining exact rational kernel vectors and all boundary vectors are provided in the machine-readable certificate accompanying the paper.
+The common denominator of the kernel-vector entries is 10^{12} . Before the common repair, the rounded boundary entries have denominator 10^{9} , and the common repair increment is \eta=17/250000000000 . 
+ The verifier checks all 129 finite covering inequalities. The final finite covering inequality, with q=128 , holds with equality, while the least positive slack occurs at q=127 and is 
+ \frac{4735171805469436153}{6250000000000000000000000000000}>0. 
+ Lemma 4.1 . 
+ The rational data in the ancillary certificate satisfy all 129 finite covering
+inequalities ( 2 ). Moreover, 
+ a=\frac{497329054138522113993707809619}{390625000000000000000000000000}, 
+ (20) 
+ b=\frac{69918675237166718360455326217}{100000000000000000000000000000}, 
+ (21) 
+ and 
+ ab 
+ (22) 
+ Proof. 
+ The verifier used in this proof is sidon_certificate_8kernel.py . A frozen copy of the exact file identified by the SHA–256 hash below is supplied with the ancillary files of this version.
+The accompanying verifier checks the normalization and nonnegativity of the mixing weights, the normalization, symmetry, and nonnegativity of the kernel vectors, all finite covering inequalities, the exact values of a and b , and ( 22 ). It also confirms the least positive slack displayed above. The certificate data are embedded in the verifier. The SHA–256 hash of sidon_certificate_8kernel.py is 
+ 957a5afadd849ac4f97c2b71252abb5c796c2db3c91a608ab35097e3c49292a8 .
+ This completes the exact verification.
+∎ 
+ Proof of Theorem  1.2 . 
+ Lemma  4.1 supplies a feasible kernel–boundary system with b>0 .
+Applying Theorem  2.1 to this system and setting \gamma_{0}=\sqrt{ab} gives 
+ F(N)\leq N^{1/2}+\gamma_{0}N^{1/4}+O(1). 
+ Evaluating the exact product from ( 20 ) and ( 21 ) gives 
+ \gamma_{0}=0.9434925907135450\ldots.\qed 
+ 5. Concluding remarks 
+ We give an improved upper bound on F(N) using an exact eight-pair rational certificate. More generally, Theorem  2.1 separates the reusable mathematical mechanism from this particular certificate. Any new feasible kernel–boundary system immediately gives a valid coefficient, without repeating the Sidon-set argument. Proposition  2.2 also isolates the source of improvement: averaging scalar-feasible kernel–boundary pairs cannot improve the best constituent coefficient, whereas joint feasibility permits complementary boundary deficits. 
+ The finite framework can be reused with more kernel vectors, other parametrized families of kernel vectors, or different values of m and L . Its two requirements are an autocorrelation estimate controlling the weighted energy and the finite covering inequalities. This suggests analogous programs for bounded-multiplicity difference problems or for constructions with suitable cross-correlation positivity, although such extensions would require separate analytic input. 
+ Problem  1.1 remains the classical open problem in additive number theory.
+Further optimization may reduce the coefficient of N^{1/4} , but the present method does not explain how to eliminate this term. Proving F(N)\leq N^{1/2}+O(1) will likely require a genuinely new structural idea. 
+ Data and code availability 
+ The exact rational certificate and the exploratory search code are distributed separately. The exact rational data and standard-library verifier are contained in sidon_certificate_8kernel.py ; the exploratory search code is sidon_numerical_search.py . Both files accompany the submission and are mirrored in the versioned repository 
+ \texttt{https://github.com/HbZhao1/sidon-vector-smoothing/tree/main}. 
+ The certificate file is identified by the SHA–256 hash in Lemma  4.1 , so the checked artifact is unambiguous even if the repository later changes. The verifier requires Python 3.9 or later and uses only the Python standard library. All verification checks use exact rational arithmetic; floating-point arithmetic is used only to print the decimal approximation of \sqrt{ab} .
+Running 
+ python3 sidon_certificate_8kernel.py 
+ reproduces the exact checks asserted in Lemma  4.1 . 
+ Declaration on the use of AI 
+ The proof strategy was developed by the authors, inspired by the work of Carter, Hunter, and O’Bryant  [ 4 ] . The authors used generative AI tools to help check and simplify routine technical computations. All AI-assisted suggestions and computations were independently checked and
+verified by the authors. 
+ References 
+ [1] 
+R. C. Baker, G. Harman, and J. Pintz.
+ The difference between consecutive primes, II.
+ Proc. London Math. Soc. (3) , 83(3):532–562, 2001.
+ [2] 
+J. Balogh, Z. Füredi, and S. Roy.
+ An upper bound on the size of Sidon sets.
+ Amer. Math. Monthly , 130(5):437–445, 2023.
+ [3] 
+R. C. Bose.
+ An affine analogue of Singer’s theorem.
+ J. Indian Math. Soc. (N.S.) , 6:1–15, 1942.
+ [4] 
+D. Carter, Z. Hunter, and K. O’Bryant.
+ On the diameter of finite Sidon sets.
+ Acta Math. Hungar. , 175(1):108–126, 2025.
+ [5] 
+S. Chowla.
+ Solution of a problem of Erdös and Turan in additive-number theory.
+ Proc. Nat. Acad. Sci. India Sect. A , 14:1–2, 1944.
+ [6] 
+D. Davis, P. Ivanisvili, T. Tao, and contributors.
+ Optimization constants in mathematics.
+ GitHub repository, 2026.
+ [7] 
+P. Erdős.
+ Some problems and results on additive and multiplicative number theory.
+ In Analytic number theory (Philadelphia, Pa., 1980) , volume 899 of Lecture Notes in Math. , pages 171–182. Springer, Berlin-New York, 1981.
+ [8] 
+P. Erdős.
+ Some new problems and results in number theory.
+ In Number theory (Mysore, 1981) , volume 938 of Lecture Notes in Math. , pages 50–74. Springer, Berlin-New York, 1982.
+ [9] 
+P. Erdős.
+ Some problems in number theory, combinatorics and combinatorial geometry.
+ Math. Pannon. , 5(2):261–269, 1994.
+ [10] 
+P. Erdős and P. Turán.
+ On a problem of Sidon in additive number theory, and on some related problems.
+ J. London Math. Soc. , 16:212–215, 1941.
+ [11] 
+P. Erdős.
+ Some problems and results on combinatorial number theory.
+ In Graph theory and its applications: East and West (Jinan, 1986) , volume 576 of Ann. New York Acad. Sci. , pages 132–145. New York Acad. Sci., New York, 1989.
+ [12] 
+B. Green.
+ 100 open problems.
+ Available at https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf , 2026.
+ Most recent update: Jan 2026.
+ [13] 
+R. K. Guy.
+ Unsolved problems in number theory .
+ Problem Books in Mathematics. Springer-Verlag, New York, third edition, 2004.
+ [14] 
+B. Lindström.
+ An inequality for B_{2} -sequences.
+ J. Combinatorial Theory , 6:211–212, 1969.
+ [15] 
+K. O’Bryant.
+ On the size of finite Sidon sets.
+ Ukrainian Math. J. , 76(8):1352–1368, 2025.
+ [16] 
+S. Sidon.
+ Ein Satz über trigonometrische Polynome und seine Anwendung in der Theorie der Fourier-Reihen.
+ Math. Ann. , 106(1):536–539, 1932.
+ [17] 
+J. Singer.
+ A theorem in finite projective geometry and some applications to number theory.
+ Trans. Amer. Math. Soc. , 43(3):377–385, 1938.
+ [18] 
+T. Tao.
+ Comment on Erdős Problem #30.
+ Erdős Problems .
+ February 17, 2026. Accessed July 5, 2026.
+ Experimental support, please
+ view the build logs 
+ for errors. Generated by
+ L
+ A 
+ T
+ E 
+ xml 
+ .
+ Instructions for reporting errors 
+ We are continuing to improve HTML versions of papers, and your feedback helps enhance accessibility and mobile
+ support. To report errors in the HTML that will help us improve conversion and rendering, choose any of the
+ methods listed below: 
+ Click the "Report Issue" ( 
+ ) button, located in the page header. 
+ Tip: You can select the relevant text first, to include it in your report. 
+ Our team has already identified the following issues . We appreciate your time reviewing and reporting rendering errors we
+ may not have found yet. Your efforts will help us improve the HTML versions for all readers, because disability
+ should not be a barrier to accessing research. Thank you for your continued support in championing open access for
+ all. 
+ Have a free development cycle? Help support accessibility at arXiv! Our collaborators at LaTeXML maintain a list of packages that need conversion , and welcome developer contributions . 
+ We gratefully acknowledge support from our major funders ,
+ member institutions , ,
+ and all contributors.
+ About · 
+ Help · 
+ Contact · 
+ Subscribe · 
+ Copyright · 
+ Privacy · 
+ Accessibility · 
+ Operational Status (opens in new tab) 
