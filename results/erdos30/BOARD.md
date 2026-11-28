@@ -22,6 +22,13 @@ Every instrument this project tried — Fourier magnitudes, difference counts, r
 *circular* invariant read as if it controlled an *interval* quantity. That is the systematic mistake, and
 it is now on the record.
 
+**The test any new instrument must now pass: cut-robustness.** Since the collisions are made by the cut, an
+instrument built from a *circular* invariant must come with a bound on what the cut destroys. No candidate in
+this project has been asked that question, and it is now the first filter.
+
+The refutation itself stands on **four independent proofs** from four members, each cross-reviewed, with the
+sharpest stated bound `C > p²/48 = N/192` (gap count: `48T_p − p²L = p(6p²−3p−4) > 0`).
+
 **So: no proxy for `k² − N` exists yet.** The live question is not which quantity but which *inequality
 about a Sidon set* is not equivalent to the one we want. ([The quantity, and its refutation](L2_instrument/THE_QUANTITY.md).)
 

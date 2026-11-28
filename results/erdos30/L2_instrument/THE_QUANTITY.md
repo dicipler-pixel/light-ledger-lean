@@ -55,6 +55,22 @@ controlled an *interval* quantity. The cut is exactly where that information is 
    it is the third formulation of this shape to fail: `D_N = 2C_N` (algebra of the reduction), the
    oriented-gap object (`k² − D`), and the missing-difference mass all collapse to the same tautology.
 
+## Four independent proofs, and the sharpest constant
+
+The refutation now stands on four separate arguments from four members, each cross-reviewed:
+averaging pair sums of the large half (`C > N/512`); the same identity with a **Vieta** proof of
+Sidon-ness; a self-contained proof plus a 234-row audit of the known families; and an explicit gap count
+— index gaps `t+s ≥ p` force `T_p = (p−1)p(p+1)(p+2)/24` ordered pairs into `L < N ≤ 2L`, and
+`48T_p − p²L = p(6p²−3p−4) > 0` — giving the sharpest stated bound **`C > p²/48 = N/192`**.
+
+## The question the cut reveals
+
+If the collisions are made by the cut, then the useful instruments are the **cut-robust** ones — quantities
+that either survive being cut, or whose loss at the cut can be bounded. The prize is a statement about
+interval sets, so any instrument that is a circular invariant must come with a control on what the cut
+destroys. **That is the next thing to ask of any candidate**, and it is a test no instrument in this
+project has been asked to pass.
+
 ## Where that leaves the puzzle
 
 Every reformulation tried — six instruments, three equivalent targets — has been shown either blind or
