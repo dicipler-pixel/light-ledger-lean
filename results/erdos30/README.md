@@ -63,6 +63,28 @@ and nothing beyond it.
 **What an audit of a table cannot do:** `1 ≤ N ≤ 586` cannot distinguish `O(1)` from
 `Θ(N^{1/4})` error, so nothing here is evidence either way on the prize question.
 
+## C. One value past the table — `C_endpoint/`
+
+**PROOF** — if `a(n) = L` then `a(n+1) ≥ L+2`: an `(n+1)`-mark ruler at diameter `≤ L+1` has, after
+deleting each endpoint, both outer gaps equal to 1, hence two pairs with the same difference.
+Applied at `n = 28`, `L = 585` this excludes 29 marks in `{1,…,587}`; the OGR-28 ruler shifted by
+`+1` supplies 28. So
+
+$$h(587) = 28,\qquad a(29)\ge 587,\qquad h(588)\in\{28,29\}.$$
+
+**COMPUTATION**: the witness (378 distinct differences, 406 distinct sums) and the lemma's
+conclusion decided exhaustively for `n = 2..8`. The only premise is the published `a(28) = 585`;
+no 29-mark search is closed, and the `UNKNOWN` solver runs contribute nothing.
+
+## D and E. Supporting finite models — `D_constructions/`, `E_modular/`
+
+Two more `COMPUTATION`s, neither of which settles an `h(N)`: the explicit Singer/Bose–Chowla sets
+with their exact affine minima (D), and the exact cyclic maxima `m(v)` for `v ≤ 100` (E). They are
+here because the team protocol asks for the code and the tables, not only the headline; each has a
+short README saying what it does and does not imply. D's `q = 27` Singer set is a 28-mark Sidon set
+of diameter 585, independent confirmation that `a(28)` is attainable; E exists to keep the cyclic
+and interval notions apart.
+
 ## What I checked myself
 
 `check_independent.py` (94 assertions, 0 failures, `check.log`) re-derives everything from the raw

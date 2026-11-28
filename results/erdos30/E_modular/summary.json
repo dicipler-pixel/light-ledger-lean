@@ -1,0 +1,284 @@
+{
+  "range": [
+    1,
+    100
+  ],
+  "definition": "nonempty A subset Z_v with every nonzero residue having at most one ordered representation a-b, a,b in A",
+  "elementary_bound": "b(v)=max{k>=1:k(k-1)<=v-1}",
+  "maximum_formula": "m(v)=b(v), except m(v)=b(v)-1 at exceptional_v",
+  "exceptional_v": [
+    22,
+    32,
+    33,
+    34,
+    43,
+    44,
+    45,
+    46,
+    47,
+    58,
+    59,
+    60,
+    61,
+    62,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    81,
+    82,
+    83,
+    84,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+  ],
+  "exception_count": 33,
+  "construction_comparisons": [
+    {
+      "q": 2,
+      "q_factorization": "2^1",
+      "construction": "Singer",
+      "v": 7,
+      "size": 3,
+      "computed_cyclic_maximum": 3,
+      "witness_found_by_search": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "q": 2,
+      "q_factorization": "2^1",
+      "construction": "Bose-Chowla",
+      "v": 3,
+      "size": 2,
+      "computed_cyclic_maximum": 2,
+      "witness_found_by_search": [
+        0,
+        1
+      ]
+    },
+    {
+      "q": 3,
+      "q_factorization": "3^1",
+      "construction": "Singer",
+      "v": 13,
+      "size": 4,
+      "computed_cyclic_maximum": 4,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        9
+      ]
+    },
+    {
+      "q": 3,
+      "q_factorization": "3^1",
+      "construction": "Bose-Chowla",
+      "v": 8,
+      "size": 3,
+      "computed_cyclic_maximum": 3,
+      "witness_found_by_search": [
+        0,
+        1,
+        3
+      ]
+    },
+    {
+      "q": 4,
+      "q_factorization": "2^2",
+      "construction": "Singer",
+      "v": 21,
+      "size": 5,
+      "computed_cyclic_maximum": 5,
+      "witness_found_by_search": [
+        0,
+        1,
+        4,
+        14,
+        16
+      ]
+    },
+    {
+      "q": 4,
+      "q_factorization": "2^2",
+      "construction": "Bose-Chowla",
+      "v": 15,
+      "size": 4,
+      "computed_cyclic_maximum": 4,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        7
+      ]
+    },
+    {
+      "q": 5,
+      "q_factorization": "5^1",
+      "construction": "Singer",
+      "v": 31,
+      "size": 6,
+      "computed_cyclic_maximum": 6,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        8,
+        12,
+        18
+      ]
+    },
+    {
+      "q": 5,
+      "q_factorization": "5^1",
+      "construction": "Bose-Chowla",
+      "v": 24,
+      "size": 5,
+      "computed_cyclic_maximum": 5,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        9,
+        20
+      ]
+    },
+    {
+      "q": 7,
+      "q_factorization": "7^1",
+      "construction": "Singer",
+      "v": 57,
+      "size": 8,
+      "computed_cyclic_maximum": 8,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        13,
+        32,
+        36,
+        43,
+        52
+      ]
+    },
+    {
+      "q": 7,
+      "q_factorization": "7^1",
+      "construction": "Bose-Chowla",
+      "v": 48,
+      "size": 7,
+      "computed_cyclic_maximum": 7,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        15,
+        20,
+        38,
+        42
+      ]
+    },
+    {
+      "q": 8,
+      "q_factorization": "2^3",
+      "construction": "Singer",
+      "v": 73,
+      "size": 9,
+      "computed_cyclic_maximum": 9,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        7,
+        15,
+        31,
+        36,
+        54,
+        63
+      ]
+    },
+    {
+      "q": 8,
+      "q_factorization": "2^3",
+      "construction": "Bose-Chowla",
+      "v": 63,
+      "size": 8,
+      "computed_cyclic_maximum": 8,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        7,
+        15,
+        20,
+        31,
+        41
+      ]
+    },
+    {
+      "q": 9,
+      "q_factorization": "3^2",
+      "construction": "Singer",
+      "v": 91,
+      "size": 10,
+      "computed_cyclic_maximum": 10,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        9,
+        27,
+        49,
+        56,
+        61,
+        77,
+        81
+      ]
+    },
+    {
+      "q": 9,
+      "q_factorization": "3^2",
+      "construction": "Bose-Chowla",
+      "v": 80,
+      "size": 9,
+      "computed_cyclic_maximum": 9,
+      "witness_found_by_search": [
+        0,
+        1,
+        3,
+        9,
+        22,
+        27,
+        34,
+        38,
+        66
+      ]
+    }
+  ],
+  "total_search_nodes_including_successful_witness_searches": 640553398,
+  "total_nodes_in_failed_larger_target_searches": 640489313,
+  "sum_of_per_modulus_elapsed_microseconds_display_only": 271895528,
+  "largest_failed_search_by_nodes": {
+    "v": 99,
+    "target": 10,
+    "nodes": 102721647
+  },
+  "one_way_interval_lift": "adding 1 to each witness proves h(v)>=m(v), but proves no interval maximality",
+  "not_established": [
+    "no exact interval h(N) value or interval maximality",
+    "no cyclic result beyond v=100",
+    "no new proof of Singer or Bose-Chowla existence theorems"
+  ]
+}

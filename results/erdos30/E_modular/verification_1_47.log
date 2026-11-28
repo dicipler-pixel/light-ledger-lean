@@ -1,0 +1,5 @@
+PASS: 100 rows; 100 witnesses pass both modular definitions
+PASS: full powerset maxima and definition equivalence for v <= 16
+PASS: unpruned fixed-cardinality decisions for every v <= 47
+Rows with exhaustive larger-target exclusions: 33
+Largest independently unpruned excluded decision: (47, 7)
