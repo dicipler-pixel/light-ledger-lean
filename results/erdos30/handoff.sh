@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 fail=0
 run() { echo "== $*"; if ! "$@"; then echo "   FAILED: $*"; fail=1; fi; }
 
-run bash    -c 'cd A_upper_bounds && python3 verify_certificates.py'
+run bash    -c 'cd A_upper_bounds && python3 verify_certificates.py && python3 integer_refinement.py'
 run bash    -c 'cd A_upper_bounds && sha256sum -c SHA256SUMS >/dev/null && echo "A hashes OK"'
 [ -d fetched ] || run bash fetch_data.sh
 [ -d B_table_audit/data ] || run bash B_table_audit/fetch_data.sh
