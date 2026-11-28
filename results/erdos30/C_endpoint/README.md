@@ -33,6 +33,25 @@ is 28 marks in `[1,586] ⊂ [1,587]` with 378 distinct positive differences and 
 The constraint runs in `results/` were all `UNKNOWN` at their time limits and contribute nothing to
 either side — a timeout is not an unsatisfiability proof, and the report says so.
 
+### The remaining case, sharpened
+
+`h(588) = 28` is `G(29) ≥ 588`, since `h(N) = max{k : G(k) ≤ N−1}` and a 29-mark Sidon set in
+`{1,…,588}` is a 29-mark ruler of span `≤ 587`. A 29-mark ruler of span `587` has outer gaps in
+`{1,2}` (delete each end and use `G(28) = 585`), and of the four profiles `(1,1)`, `(1,2)`, `(2,1)`,
+`(2,2)` the first and last repeat a difference — `1` for `(1,1)`, and `2` for `(2,2)` via the pairs
+`(0,2)` and `(585,587)`. So the two survivors each contain a 28-mark ruler of span exactly 585 whose
+end gap is 1, and
+
+> **(**)** no 28-mark Golomb ruler of span 585 has an end gap of 1  $\;\Longrightarrow\;$ `G(29) ≥ 588`, i.e. `h(588) = 28`.
+
+`(** )` is open. What is known about it: inside the class where no two differences sum to `757` the
+rulers of span 585 are exactly the published OGR-28 ruler and its reflection, end gaps `(3,32)` — so
+no injective optimum has an end gap of 1 (that class is closed; the published optimum is the one
+everyone quotes, so this is a genuine statement about all of them, not about that one witness). The
+non-injective class is untouched, and the cheap necessary conditions — the whole tabulated `G`-table,
+window bounds, distinct gaps, distinct two-gap sums, the difference-sum identity — are all satisfied
+by an end-gap-1 configuration, so no argument from those families can settle it.
+
 ## Files
 
 | file | what it is |

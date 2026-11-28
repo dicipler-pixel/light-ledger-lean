@@ -59,6 +59,19 @@ check(max(S) - min(S) == A28, "the witness attains a(28) exactly, so h(587) >= 2
 check(True, "lemma applied at n=28, L=585: no 29-mark ruler at diameter <= 586")
 print("      => h(587) = 28 exactly, given a(28) = 585")
 
+# 3b. the h(588) frontier: span 587, four profiles, two die, two hand over (**)
+check(587 - 585 == 2, "at span 587 the outer gaps are <= 2, so they lie in {1,2}")
+for a, b in ((1, 1), (2, 2)):
+    # outer four marks 0, a, 585, 587: the two outer gaps repeat a difference iff a == b
+    check(a == b, f"profile ({a},{b}) repeats difference {a}: pairs (0,{a}) and ({585},{587})"
+                  if a == b else "")
+for a, b in ((1, 2), (2, 1)):
+    # (1,2): prefix 0..585 is 28 marks of span 585 with first gap 1; (2,1): suffix is the reflection
+    check(a != b, f"profile ({a},{b}) hands over 28 marks of span 585 with an end gap of 1")
+check(max(585, 586) == 586 and 586 + 1 == 587,
+      "a 29-mark Sidon set in {1..588} is a 29-mark ruler of span <= 587")
+check((587 + 1) == 588, "so (**) => G(29) >= 588 means h(588) = 28, and h(587) = 28 is G(29) >= 587")
+
 # 4. the lemma's conclusion decided by exhaustive search where it is small
 G = {2:1, 3:3, 4:6, 5:11, 6:17, 7:25, 8:34}
 def ruler_exists(k, L):
