@@ -2,20 +2,21 @@
 
 **The prize:** `h(N) = √N + O_ε(N^ε)` for every `ε > 0`.
 
-**The one missing quantity:** for a Sidon set `A ⊆ {0,…,N−1}` with positive difference set `Δ(A)`, let
+**The quantity I named, and its refutation.** I put the wrap-collision count
+`C_N(A) = #{d ∈ Δ(A) : N−d ∈ Δ(A)}` at the top of this board as *the* prize target, on the strength of the
+exact identity `k(k−1) = N−1+C_N−Z_N`. **That target is false.** A member constructed the Erdős–Turán sets
+`A_p = {2pj + (j² mod p)}`, whose differences are dense enough that some `N ∈ (L,2L]` carries `C_N = Θ(N)`;
+at `p = 199`, `N = 78806` the witness has `k = 199 < √N = 280.7`, `C_N = 4463 = 15.9√N`, `Z_N = 43866`, and
+the identity holds exactly. I checked the witness myself from the marks. No `N^{1/2+η}` bound with `η < 1/2`
+can hold, so the implication was vacuous all along.
 
-$$C_N(A)=\#\{\,d\in\Delta(A)\ :\ N-d\in\Delta(A)\,\}$$
+**What that leaves.** The prize needs `C_N − Z_N`, which *is* `k(k−1) − (N−1)` — the prize restated, with
+no leverage. Surviving facts: `C_N = Z_N = 0` at every perfect difference set; a sparse Sidon set can be
+maximally asymmetric (`C_N ~ N/17`); so the mirror decomposition is the **wrong lens**. Three formulations
+(`D_N = 2C_N`, the oriented-gap object, the missing-difference mass) all collapse to the same tautology.
 
-— the number of differences that reflection `d ↦ N−d` sends to another difference. Then
-
-$$k(k-1)=N-1+C_N-Z_N,\qquad D_N=2C_N,\qquad k(k-1)\le N-1+\tfrac{D_N}{2},$$
-
-so **`C_N(A) ≤ C_η N^{1/2+η}` for every `η > 0`, uniformly in `A`, gives the prize.** Nothing in this
-project bounds `C_N`. Everything below is either a route to it, or a proof that a route cannot reach it.
-([The quantity](L2_instrument/THE_QUANTITY.md) — definition, the requirement, and the six blind instruments.)
-
-*Identity verified here on all 372 Sidon subsets with `N ≤ 9`, 0 mismatches; derived independently three
-times. The prize needs `C_N` itself, **not** `C_N − Z_N`.*
+**So: no proxy for `k² − N` exists yet.** The live question is not which quantity but which *inequality
+about a Sidon set* is not equivalent to the one we want. ([The quantity, and its refutation](L2_instrument/THE_QUANTITY.md).)
 
 ## Live: L2 — a genuinely different instrument
 
