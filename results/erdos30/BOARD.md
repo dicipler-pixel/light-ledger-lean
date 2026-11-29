@@ -155,6 +155,22 @@ separates rulers that share all 36 rank-gap tags but improved no exclusion on th
 the composition finding (four measured gaps generate all six published gap conditions, and grouping by their
 sum catches defects the gaps separately miss) is the lead worth carrying.
 
+## The tail lane: two positive techniques, one target
+
+| technique | what it gives | limit |
+|---|---|---|
+| **polynomial certificate**, `Pr(N=0) ≥ E[P(N)]` for `P(0)=1`, `P(n)≤0` | dependence-free; `Γ ≥ 101` at `q=25, r=100`, `Γ ≥ 125` at `q=31, r=124` | reaches `r = 3q, 4q`, not `q log q`; LP obstruction located at growing order |
+| **Stein size-biasing**, `Pr(Γ ≥ r) ≥ (1−e^{−λ_r})(1−B)_+` | priced dependence; `B* < 1` in 259 of 269 exact rows over 32 Singer groups | quantifies, does not remove, dependence |
+
+**The target both point at:** prove `B* < 1 − δ` uniformly in `q` (Stein), or push the polynomial degree to the
+order where the LP stops certifying. Either one, done uniformly, is a genuine gap theorem — and the gap theorem
+is what the saving law needs.
+
+**Closed on this lane, each with its own proof:** CRT/covering (`Γ*_v ≥ 1 + Σ(Γ_i−1) ≤ k` for Singer); spectra
+and moments (all unit images share one spectrum; a zero-free moment-space construction shows the moments cannot
+imply even one empty interval); second-moment extremes (blocked by dependence). **Exact so far:** the pairwise
+dependence, with a favourable sign; the `K = ⟨p,−1⟩` coset reduction (`s = 6m`).
+
 ## Closed: L1 — the analytic bound, at its own ceiling
 
 `F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I

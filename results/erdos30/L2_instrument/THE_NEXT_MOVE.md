@@ -177,6 +177,24 @@ tests locate the obstruction at growing order. So the lane has a positive techni
 not a hope. **The question a proof would have to answer is whether the degree can be pushed to the order at
 which the LP stops certifying.**
 
+## The second positive technique: a priced dependence bound (29 Nov)
+
+With `W_r` = number of circular gaps `≥ r` and `λ_r` its mean, **Stein size-biasing** gives
+
+$$\Pr(\Gamma(uD)\ge r)\ \ge\ (1-e^{-\lambda_r})\,(1-B)_+,$$
+
+where `B` is the **size-bias cost** of the family. So a dependent family still yields a tail bound, and the
+dependence is *priced exactly*: `B*` is an integer-CDF/Wasserstein sum, and counterexamples show it can exceed 1
+while `Var(W)/E W` stays small — so the cost is not a variance effect and the obvious moment ratio does not
+control it.
+
+**The measured domain** (all 32 Singer unit groups `q ≤ 81`, 375 thresholds, exact fractions): of 269
+nonzero-mean rows, `B* < 1` in **259**, `= 1` in 10, `> 1` in none. So the method applies to ~96% of tested
+rows and fails exactly where the cost saturates.
+
+**The exact analytic target this gives:** prove `B* < 1 − δ` uniformly in `q` for the thresholds of interest.
+That is the most concrete analytic task the lane has produced.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
