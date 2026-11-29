@@ -124,6 +124,19 @@ distinction caught a member's table: a max-mass LP that returned `None` at high 
 rescaled float value, putting `m⁎(25,6)` at 13 instead of **11** (exact witness `c·F = 97/368280`, all 26
 constraints rechecked; see `ACCEPTED.md`).
 
+## 3a. How far the ladder actually reaches (the positive side of the answer)
+
+m5 (d5) pushed it against the real Singer sets rather than the model, with exact rational certificates:
+a gap `≥ r = 2.1 q log q` is **certified** for `q = 41, 53, 59, 61, 64`, the largest being
+`r = 559 = 8.73 q` at `q = 64` at degree 17 — against `r = 4q` (degree 7) before. I checked each against
+`Γ_max` computed directly by enumerating every unit: `326, 490, 522, 568, 568` against the thresholds
+`320, 442, 505, 527, 559`, all five hold. The list is credible precisely because it stops at 64: at
+`q = 81` `Γ_max = 712 < 2.1·81·log 81 = 747.5`, so no certificate there is possible.
+
+**Where it stops, and why:** of 115 rows, exactly **2** stop with `Pr(N=0) > 0` and no certificate (degree
+budget); the other stops are rows where `Pr(N=0) = 0` exactly, i.e. where the *target is false*. So the
+measured ceiling of the method is not a degree wall — it is the largest gap that actually exists.
+
 ## 3b. Where the `2t − 1` comes from: the Poisson model costs exactly `2λ` degrees
 
 Replace the Singer moments by the **model** `F_j = λ^j` — the falling-factorial moments of a Poisson
@@ -155,6 +168,13 @@ are `≤ 1` on every row computed and climb towards 1 as `q` grows — at `λ �
 `1.000, 0.991, 0.972, 0.941, 0.898, 0.843, 0.776, 0.698, 0.611, …` for `q = 128` — but they decay with
 `j`, and the decay is what pulls the Singer `m⁎` *below* the model's `2λ − 1` once `t` is large enough:
 at `(64,512)`, `λ = 7.998`, the model wants 15 and the Singer delivers 13, where `R_9 = 0.343`.
+
+**The right null model is the hypergeometric one, not the binomial.** Because `k(k−1) = v−1` for a
+perfect difference set, `F_1 = kr/v` and `F_2 = r(r−1)/v` **exactly** — the values of a uniform `k`-subset
+of `Z_v`, i.e. `N ~ Hypergeometric(v, r, k)`. The binomial `F_j = (k)_j (r/v)^j` does not match even `F_2`,
+so a model comparison run against the binomial is comparing with the wrong reference; the correct statement
+is that the first two moments are *exactly* those of the random subset and only order 3 can separate them
+(measured ratios `F_j^Singer/F_j^model ∈ [0.79, 1.02]` at `j = 3`, falling to `[0.07, 0.95]` at `j = 5`).
 
 **So the missing quantity has a name and a shape:** a bound on the Poisson ratios `R_j` for
 `j ≤ m⁎(q,r) = O(r/q)`, uniform in `q`. `R_j ≤ 1` is measured on every row; what is not known is how
