@@ -84,6 +84,28 @@ about a Sidon set* is not equivalent to the one we want. ([The quantity, and its
 | **ranked next steps** | 1. **bound `C_N` itself** — the only target that reaches the prize. 2. A **degree-sensitive Mahler/zero inequality**, the one unnamed instrument left. 3. Prove a **floor** for the whole class of linear statistics, which would end the search honestly. 4. Relate `C_N` exactly to the oriented-gap object `P_T, Q_T` and see whether either is easier |
 | **what would be a real result here** | an instrument that distinguishes the homometric pair above *and* scales; or a proof that `C_N` cannot be bounded by anything of a stated class |
 
+## The cut-robust lane: verdict, five instruments, one ceiling
+
+All four interval-side instruments were proved, checked against the homometric pair and against the classical
+families, and each came with its own asymptotic:
+
+| instrument | asymptotic | what it does |
+|---|---|---|
+| ordered pair sums over `I_t` | `k(k+1) ≤ 4N−2` | **weaker than counting** |
+| cut loss, `B = Σ_q g_q[q(k−q)]²` | provably weaker near `K ~ L/2` | exact, but `B ≥ K⁴/(4L)` kills it |
+| gap words, `M_t(M_t+1)+2B_t ≤ t(t+1)L`, `B_t ≥ t(t−1)(t+1)²/6` | **exactly classical `k ≤ √L + L^{1/4} + 1`** | tightest: 79 exact / 28 one-high of 107 |
+| ordered-layer autocorrelation, `ρ(d) ≥ k−1−r` | not asymptotic | **first to beat counting on a set** (`S`: 7 vs 8) |
+
+**The lane's conclusion: interval-side is necessary and not sufficient.** Four independent constructions, four
+different objects, and every one of them lands on the classical `N^{1/4}` ceiling or below. The bound keeps
+reappearing, which is now the strongest evidence in this project that the obstacle is not the choice of
+instrument.
+
+**A durable asset came out of it:** an exhaustive line-only oracle reproducing `G(2..13)` and every `h(1..107)`
+exactly, built twice by independent members, with which any future candidate can be tested against exact truth
+instead of argued about. And the calibration warning stands: a bound right on 79 of 107 small cases is still
+asymptotically short.
+
 ## Closed: L1 — the analytic bound, at its own ceiling
 
 `F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I
