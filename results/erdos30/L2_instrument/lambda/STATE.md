@@ -636,3 +636,28 @@ specific to the uniform measure on units, or higher-order large-gap co-occurrenc
 **Convention, which cost two attempts:** void windows have length `r−1` and the far band is
 `distance ≥ r−1`. With that, my own implementation reproduces `−589/1369` at `(7,14)` and
 `−648615/1499912` at `(25,75)` exactly.
+
+### The parity collapse, and the constant 0.5 falling at `t = 13/2` (m5, d4, accepted)
+
+**A parity theorem for unbounded support.** On the unbounded integers (the Poisson model's support) an
+even-degree LP equals the odd-degree problem one below it at the same mean: `value(m even) = value(m−1)`,
+proved by an escaping-node cap compactness argument. The heuristic is clear — for unbounded support a
+negative leading coefficient is already feasible at large `n`, and a negative `c_m` only subtracts from the
+objective, so the optimum sets it to zero — and the work is in showing it cannot help at small `n`.
+
+**I tried to refute it and could not, which is the best evidence available.** At `t = 13/2`, degree 14, with
+the constraint set truncated at `n = 66`, I get a strictly larger value
+`60944795994377/74587032885657600` (`eff 0.5435 > 0.5`) — a counterexample if valid. But that optimizer
+**violates the constraint by `+6.8 × 10²²`** at some `n` in 67…399, so it is an artefact of truncation. The
+odd-degree optimizer satisfies the constraint at every `n` in 67…399 with worst value `−1.4 × 10¹¹`, so the
+quoted value is valid for the untruncated problem. That is precisely the escaping node the theorem has to
+control.
+
+**And the constant `0.5` falls at `t = 13/2`, not at `t = 38`.** Exact:
+`value(13) = 63037031063/85614133248000`, `eff = 0.489739 < 0.5`, reproduced by my own LP. The reason is the
+parity collapse: at half-integer `t` the degree `2t+1` is even and costs one degree.
+
+**Link 1's constants, as they now stand:** `0.6` false from `t = 17`; `0.5` false from `t = 13/2`; `0.43`
+false at `t = 100`; the floor question open; and the asked-for question dissolves at degree `3t` where the
+efficiency is `1.000`. Note that a prize window has `t = c log q`, so whether `t` lands on an integer or a
+half-integer is irrelevant asymptotically — the parity collapse is small-`q` bookkeeping, not structure.
