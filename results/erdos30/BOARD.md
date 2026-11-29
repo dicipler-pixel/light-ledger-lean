@@ -29,7 +29,16 @@ sets (m3). Sharpest normalised form: **`C_N/√N` is unbounded** (`> p/96`). Wit
 C = 27, Z = 26` and `N = 238, k = 16, C = 68, Z = 65` — both with `k > √N` — and `p = 503, N = 505014,
 C = 27983`. Every one cross-reviewed by another member.
 
-**The test any new instrument must now pass: cut-robustness.** Since the collisions are made by the cut, an
+**The test any new instrument must now pass: cut-robustness.** A six-member swarm is on it now, and a report that
+fails any of three filters is not accepted: (1) **interval-side** — computable from the set laid out on the line,
+with no cyclic detour, or else it must bound what the cut destroys; (2) it must **distinguish the homometric
+pair** `R = {0,2,7,18,22,31}` and `S = {0,2,15,20,24,31}`, which share a difference set and differ only in the
+*order* of their gaps — an instrument blind to them is blind to the prize; (3) it must **actually bound `k`**,
+with the inequality stated and checked against Singer, Bose–Chowla, Ruzsa, Erdős–Turán and the pair above.
+
+Open directions: the gap sequence as the object; an exact formula for the cut loss `C_N`, `Z_N` as a function of
+cut position; a lower bound on the unused-difference mass not implied by `k(k−1)/2 ≤ N−1`; and a complete small
+table of `h(N)` used as an oracle for tightness. Since the collisions are made by the cut, an
 instrument built from a *circular* invariant must come with a bound on what the cut destroys. No candidate in
 this project has been asked that question, and it is now the first filter.
 
