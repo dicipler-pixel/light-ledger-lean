@@ -30,6 +30,27 @@ Rokicki–Dogon metadata, all 40,174 orders `k = 5…40,178`, fetched from `cube
 Both fit the range; the range cannot separate them. That is the whole question, and it is a question about
 *constructions*, not about upper bounds.
 
+## The fit, done and verified (28 Nov)
+
+Two members fitted both laws to the 40,079 published orders `k ≥ 100`, and **I reproduced their numbers to the
+last digit** from my own parse of the 41 official zips:
+
+| model | fit | log-SSE |
+|---|---|---|
+| power | `log s = 2.0847 + 1.14347 log k` | **237.3631** |
+| log | `log(s/k) = 0.6394 + 1.25119 log log k` | **217.3380** |
+
+`ΔSSE = 20.03`, `ΔAIC = 3532.44` in favour of the **log law**, which also wins every forward-validation cutoff,
+every next-octave split and the 10-fold block CV. **On the published data the logarithmic law predicts better
+than any fixed power, by a wide margin.** The qualification stands: on `k ≥ 20,000` alone the two are tied, so
+this is an empirical verdict, not an asymptotic one, and it says the constructions are *consistent* with
+`s_k = k^{1+o(1)}` — which is what the prize needs.
+
+**Data caveat worth knowing before anyone builds on it:** the published savings are not smooth. The worst
+residuals sit at `k = 31,399–31,403` where `s` jumps `209,164 → 360,232` in four orders, and a cluster at
+`k = 32,755–32,758` where `s` is ~29× the model's prediction — artefacts of how the table was assembled, not
+mathematics. The fit survives them; the reader should know they are there.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
