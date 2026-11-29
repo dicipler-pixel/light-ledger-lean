@@ -300,7 +300,28 @@ and splitting at the overlap threshold `min(d, v−d) < r`:
    *local* object — both windows lie in a span of `2r`, so the event is determined by the configuration of
    `D` inside `2r` consecutive positions, not by the whole circle.
 
-That is the sharpest statement of what the concentration route needs:
+**CORRECTED (m4, d2, accepted) — the attribution was wrong.** For `0 < e < L` the two `L`-windows at `a` and
+`a+e` overlap and their **union is exactly the `(L+e)`-window**, so `{a : both void} = {a : the (L+e)-window
+is void}` as sets. Verified exactly at `(q,L) = (25,50)` for `e = 1,2,5,20,49` (78.7667, 75.5333, 66.5333,
+34.5667, 7.7000 on both sides). Hence
+
+$$\sum_a I_L(a)I_L(a+e) = H_{L+e}(u)\ \text{exactly},$$
+
+so the **overlap band is purely single-window marginal and contains no four-point information**. All
+four-point input is confined to `|d| ≥ L` — which is exactly the band whose contribution is *negative*
+(measured: `D < 0` in **484 of 485** cells, 171/171 at `q ≥ 25`, sole exception `(167,1336)` at `+0.587`,
+negative out of sample at `q = 257` too). So the local band is *free*, not the hard part; the hard part is the
+far band, and it happens to help.
+
+The exact bookkeeping is `C = (1+2B)/A − P + D` with `B = Σ_{e<L} p_{L+e}/p_L`, `P ≥ 2(L−1)/v`, `D` the
+disjoint part (residual `7×10⁻¹⁶` over 171 cells). Measured `max (1+2B)/A = 3.774380` at `(256,1536)`, so
+
+$$\operatorname{Var}(H) \le 3.78\,A^2 \ \text{ given } D \le 0,$$
+
+and the measured total `3.3434` differs from it by exactly `D = −0.171 A²`. Either way `Pr ≥ 1/(1+C) ≥ 0.209`.
+**Unproved: `D ≤ 0`, `B ≤ C'q`, `A ≥ c q`** — and the constant is not the difficulty, uniformity is.
+
+*Original (superseded) statement of the target:*
 
 $$\sum_{|d| < r} C(d) \;\le\; \frac{C}{v}\,A^2 \quad\text{with } A = v\,p_{r-1},$$
 
