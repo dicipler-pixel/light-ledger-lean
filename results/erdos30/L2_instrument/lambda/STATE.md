@@ -182,3 +182,26 @@ m4's Theorem A, so this gives no unconditional `(I)` at the target. And the `O(q
 amplify a `q^{−c}` vacancy for `c > 1/2`; the standing target there is the local-decay alternative
 `p_{r+L} ≤ (1−θ)p_r` with `L ≤ Bq`, which gives `λ ≥ (Aθ/B)q^{1−c}` and is strictly weaker than a
 `Γ_max = O(q log q)` estimate.
+
+## 9. Where the higher moments live, and a representation trap (m3, d6, accepted)
+
+For prime `v`, the falling moments reduce to **unit-restricted multi-ratio intersections**: for a position
+tuple `x` with a unit anchor, `#{u : all x_i ∈ uD}` is an intersection of the sets `x_i/D`. Pairwise returns
+are exactly `j = 2` — the same return count the structure lane computes — so **the whole content of `F_j` for
+`j ≥ 3` is new information that pairwise data cannot supply**, which is the tensor-level form of m2's
+second-order no-go.
+
+**Witness (verified by me).** On `D = [0,1,3,8,12,18] ⊂ Z_31` the position triples `(1,6,17)` and `(1,3,8)`
+both have unit pair counts `(1,2,2)` but triple counts `0` and `1`. So the triple intersection is not a
+function of the pairwise returns.
+
+**The trap, which changes the statement.** These counts are **not translation-invariant**, while the moments
+`F_j` and the gaps are. On the *certified* Singer representation at the same `v = 31`,
+`D = [1,5,17,22,23,25]`, I enumerated all 4495 position triples and found **zero** classes with differing
+triple returns — the triple *is* determined by the pairwise returns there. So the correct claim is
+
+> no formula depending only on the pairwise returns computes `F_3` **uniformly in the representation of `D`**,
+
+not "no termwise pairwise-return formula exists", which is false at `v = 31` in the certified representation.
+Any multi-ratio argument must name its `D` and carry an explicit translation; that is exactly the kind of
+silent assumption that would break a written proof.
