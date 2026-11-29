@@ -865,3 +865,36 @@ truth at the one `c` where it is supposed to match it** — which is the argumen
 *Corrections propagated to five files on 29 Nov: §14 here, `results.md` L5 / V3 / §5, `ACCEPTED_3.md`,
 `BOARD.md`, `SINGER_GAP_LITERATURE.md`. The nine-`q` sentence in §14 is kept as the historical claim with
 the correction attached, not deleted.*
+
+### §21 addendum: the union foothold I proposed in `smx22zblu`'s brief is closed, and here is by how much
+
+The brief for `smx22zblu` offered this as a foothold: for fixed `x ∈ D`, a unit `u` is *bad* (the mark `ux`
+followed by a void window of length `r`) iff `u ∈ ∪_{d∈D}∪_{1≤j<r}(d−x)/j`, an union of `kr` values against
+`φ(v) ≈ v` units, lossy by a factor `ln q` — so proving (S1) "is equivalent" to finding an overlap of
+factor `c ln q` in that union. m8's §7 does the exact computation, and the conclusion is **no**:
+
+1. **Only unit marks can serve.** A unit witness `u` requires `d` a unit and `j` a unit, so only
+   `u(D) = #{d ∈ D : (d,v) = 1}` of the `k` marks take part: `75` of `164` at `q = 163`, `279` of `434` at
+   `q = 433`. About 36 % of the marks are invisible to a multiplicative window, and they need a
+   non-multiplicative argument. My `kr`-versus-`v` count silently assumed all `k`.
+2. **The union bound's reach is `O(q)`, not `O(q ln q)`.** With `n_{set}(r) = #{j < r : (j,v)=1}` and
+   `u(D)` unit marks, `|U_r| ≤ n_{set}(r)u(D) ~ rk(φ(v)/v)²`, which is `< φ(v)` only for
+   `r < v²/(kφ(v))` = `1.54 q` at `q = 433` and `= q` at `q = 773` (there `v` is prime, `u(D) = k`). That is
+   `c → 0` on the `cq ln q` scale. The overlap factor actually required is `~ c ln q · (φ(v)/v)²`, and it
+   must be **multiplicative** in `ln q`.
+3. **The Frobenius stabiliser supplies an additive `O(ln q)`, not a multiplicative one.** The only exact
+   coincidences in the union are `jD^{-1} = j'D^{-1} ⟺ j'/j ∈ Stab(D) = ⟨q⟩` (order 3); for `j < r/q` the
+   partner `jq` is also `< r`, so there are `⌊(r−1)/q⌋` duplicate sets and the union-bound reach is
+   multiplied by `(1 + 2/q)`. That is additive in `r`. So the "use the multiplier collapse" instinct —
+   which §14's instrument uses to speed up averages — buys **nothing** here. Independently: the "ones"
+   linear form, whose difference set has trivial stabiliser, has the same `Γ_min/(q ln q)` as the trace
+   family.
+
+**Consequence.** The obstruction is now localised, and it is not a counting deficit: the needed statement
+is a small-denominator ratio-set bound,
+`#{(d,d',j,j') : d,d' ∈ D, 1 ≤ j,j' < r, (a+j)d' = (a+j')d} ≳ q² ln q` for some `a`, i.e. that typical
+ratios `d/d'` have `~ ln q` representations as `j/j'` with both below `r`. With `(r−1)² ~ q² ln² q` pairs
+available and only `~0.64 k² ~ q²` ratio hits, this is a near-equidistribution statement about `D/D` in
+short intervals — not something the `(v,k,1)` axioms control (§3's no-go) and not something the stabiliser
+supplies. That is a cleaner description of the remaining hard core than the brief had, and it is the shape
+any future direction has to attack.
