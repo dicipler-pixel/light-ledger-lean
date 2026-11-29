@@ -60,3 +60,39 @@ $$\operatorname{Var}(W_r) \;<\; (1-\delta)\,\mathbb E W_r \quad \text{uniformly 
 
 equivalently the ordered-pair deficit `E[W_r(W_r−1)] < λ_r(λ_r − δ)`. Everything else — existence, the
 fraction, the uniform constant — follows from it. Measured `δ = 0.11` at `c = 1` and `0.76` at `c = 0.5`.
+
+## 5. Two proved bounds, and the composition they make possible (m4, d3, accepted)
+
+**A proved gap bound.** For every unit image `E = uD`, `|Ê(n)|² = q` for `n ≠ 0` (the perfect-difference
+identity), so with the Fejér kernel `ψ = (1_B * 1_{−B})/h`, `B = {0,…,h−1}`, `h = ⌊T_q⌋+1`,
+`T_q = √q·v/(k+√q)`:
+
+$$S(a) = \sum_x ψ(x-a)1_E(x) \;\ge\; \frac{kh-\sqrt q\,(v-h)}{v} > 0,$$
+
+because `ψ̂(n) ≥ 0` and `Σ_n ψ̂(n) = v`. Hence every window of `2h−1` consecutive residues meets `E`, so
+**every gap of every unit image is at most**
+
+$$R_q = 2\big\lfloor \tfrac{\sqrt q\,v}{k+\sqrt q}\big\rfloor + 1 < 2q^{3/2}+2 .$$
+
+Verified numerically on 14 values of `q` (e.g. `3454 ≤ 7713` at `q = 256`), and the companion identity
+`λ_3 = k − 2` holds exactly (no three-term progression, so `T_D({1,2}) = 0`).
+
+**The telescoping inequality.** Since `λ` is non-increasing and `Σ_{s>r} λ_s = v P₀(r)`,
+
+$$\lambda_r \;\ge\; \frac{v\,P_0(r)}{R_q - r}\qquad (r < R_q),$$
+
+so `(I)` at `r = c q log q` for `c ≤ 1/2` follows from a vacancy bound `P₀(r) ≥ A_c q^{−c}`, giving
+`λ_r > (A_c/3)\,q^{1/2−c}`.
+
+**The composition.** That vacancy bound is *almost* what the moment ladder already supplies: the ladder's
+certificate at degree `m` is an exact lower bound on this same `P₀`, and the measured efficiency
+`value(m⁎)/P₀` over 108 decided cells is **median 0.352, max 0.679, and 0.31–0.41 in the window
+`t = 4…8`** that contains the target thresholds for `q ≤ 10⁴`. So
+
+> proving the ladder's certificate at degree `O(r/q)` is `≥ A q^{−c}` closes `(I)` for `c ≤ 1/2`
+> with explicit constants,
+
+and the remaining object is an explicit rational LP value rather than a gap distribution. The efficiency is
+**not** uniformly bounded — `0.0001` at `t = 1`, `0.03` at `t = 10`, `0.003` at `t = 12`, i.e. it collapses
+as `r` approaches the largest gap — so the composition lives in the window where the target actually sits,
+and any statement of it must say so.
