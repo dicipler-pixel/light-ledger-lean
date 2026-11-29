@@ -323,3 +323,45 @@ surface's saturation column in 38 of 38 cases.
 because saturation is an identity *at* `p_r`, not an estimate of it. The remaining input on this route is
 `(LD)`: `max_I #(uD ∩ I_{tq}) ≤ Ct`, which would give `m_c = O(t)` uniformly — the degree-cheap half, not
 `(I)`.
+
+## 13. A certificate for `λ_r` that wastes almost nothing (m1, d3, accepted)
+
+**The identity.** With `A = 1{a ∈ uD}` and `B = #(uD ∩ [a−r+1, a−1])` — a mark and the occupancy of the
+`r−1` slots before it —
+
+$$\Pr(A=1,\,B=0) \;=\; \frac{\lambda_r}{v}$$
+
+exactly, because `{A=1, B=0}` says `a` is a mark whose preceding gap is at least `r`, and there is exactly
+one such mark per gap of length `≥ r`. Verified independently at three cells
+(`53/9765`, `41/19530`, `55/154413`).
+
+**The certificate.** For polynomials `P0, R` of degree `≤ m` with `P0(B) ≤ 0` on `B = 0..k`,
+`P0(B)+R(B) ≤ 0` on `B = 1..k`, and `P0(0)+R(0) = 1`,
+
+$$\lambda_r \;\ge\; v\big(\mathbb E[P_0(B)] + \mathbb E[A\,R(B)]\big),$$
+
+by the pointwise chain `1{A=1,B=0} ≥ P0(B) + A·R(B)` (three cases: `A=0` uses `P0 ≤ 0`; `A=1,B=0` is an
+equality; `A=1,B≥1` uses the second constraint). Both expectations are functionals of the joint moments
+`E[(B)_j]` and `E[A(B)_j]` — **local** objects, involving one mark and the `r−1` slots before it, not the
+whole gap law.
+
+**It is nearly tight.** Reproduced to the digit by my own joint-moment code and LP:
+
+| cell | true `λ_r` | certified at degree `t+3` | efficiency |
+|---|---:|---:|---:|
+| (25,2) | `53/15 = 3.533` | `3.4667` | **98.1%** |
+| (25,3) | `41/30 = 1.367` | `0.791` | 57.9% |
+| (49,4) | `55/63 = 0.873` | `0.469` | 53.7% |
+
+against roughly **14%** for the best ladder-plus-telescoping bound at the same cell. So the certificate is
+no longer where the loss is: `λ_r ≥ λ_0` reduces to estimating the two joint-moment families, with a
+certificate that wastes at most a factor 2 on these cells (and 2% at the best one).
+
+**Two corrections recorded.** `λ_r = v·Pr(N_r = 1)` is **false** (the slot weight is not uniform), and the
+following-slot version is false because the `a`-average is not reflection-invariant.
+
+**And the ceiling of the Fejér route, now explicit.** Even with a *perfect* ladder the composition gives only
+`v p_r/(R_q−r) ~ q^{1/2}p_r/2 ~ q^{1/2−c}/2`, which tends to `0` for every `c > 1/2`, equals `1/2` at
+`c = 1/2` and diverges below it. (At `(64,4)` it would need `eff ≥ 1.10`, which is impossible.) So **target A
+is confined to `c ≤ 1/2` by the route itself, not by the certificate.** The joint certificate is the way past
+that confinement, because it bounds `λ_r` directly rather than through `p_r`.
