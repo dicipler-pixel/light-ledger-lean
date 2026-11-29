@@ -41,6 +41,12 @@ with the inequality stated and checked against Singer, Bose–Chowla, Ruzsa, Erd
 yields only `k(k+1) ≤ 4N−2`, **weaker than difference counting**; `B_{k−1} = L` makes `max_t B_t` tautological.
 So interval-side does not mean stronger. The third filter did its job.
 
+**Second exercised case — an exact instrument with a proved ceiling:** with `B = Σ_{d,e}|I_d ∩ I_e| = Σ_q g_q[q(k−q)]²`
+one gets `t·C_{L+t} ≤ B` and `k(k−1) ≤ L+t−1+B/t`, order-sensitive, exact, and it beats sparse counting. But
+`B ≥ K⁴/(4L)`, so `B = Ω(L³)` near `K ~ L/2` and the bound is **weaker than `k(k−1) ≤ 2L` exactly where it
+matters** — the first proof in this project that a member's own instrument cannot reach the prize. The
+intersection count is the wrong accumulator.
+
 Open directions: the gap sequence as the object; an exact formula for the cut loss `C_N`, `Z_N` as a function of
 cut position; a lower bound on the unused-difference mass not implied by `k(k−1)/2 ≤ N−1`; and a complete small
 table of `h(N)` used as an oracle for tightness. Since the collisions are made by the cut, an
