@@ -158,6 +158,25 @@ insufficient» is now a theorem, not an observation.
 pairwise dependence (favourable sign), the lane's position is precise — pairwise known, moments and spectra
 provably insufficient, higher order the only lever.
 
+## The first positive result: a dependence-free polynomial certificate (29 Nov)
+
+**The trick.** For any polynomial `P` with `P(0) = 1` and `P(n) ≤ 0` on positive integers,
+`Pr(N = 0) ≥ E[P(N)]` — a two-line proof, and it converts a polynomial inequality into a probability bound
+**with no independence assumption at all**. This is the first technique in the project that walks around the
+dependence obstacle instead of into it; it applies to the joint multiplier/window law directly.
+
+**The numbers** (exact root-product certificates on all Singer units):
+
+| `q` | `v` | `k` | `r` | certificate | conclusion |
+|---|---|---|---|---|---|
+| 25 | 651 | 26 | 100 | deg 5, `P₀ ≥ 4751/878850` | **some unit has `Γ ≥ 101`** |
+| 31 | 993 | 32 | 124 | deg 7, `P₀ ≥ 10712/2457675` | **some unit has `Γ ≥ 125`** |
+
+**The limit, measured:** this reaches `r = 3q` and `4q`, not `q log q`, and the exploratory higher-order LP
+tests locate the obstruction at growing order. So the lane has a positive technique with a *measured ceiling*,
+not a hope. **The question a proof would have to answer is whether the degree can be pushed to the order at
+which the LP stops certifying.**
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
