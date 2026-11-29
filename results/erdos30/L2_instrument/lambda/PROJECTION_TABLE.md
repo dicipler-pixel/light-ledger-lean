@@ -48,6 +48,13 @@ prime factor**, and it is that constant `2/p_min` which the method delivers.
   `d*/k = 1.24` — the projection has no room).
 * **56 of the 114 `q` have `p_min = 3`** (`q = 1 mod 3`), and those give `M/(q ln q)` around `0.74`:
   that is the half of the prime powers for which this method alone proves `S1` with a real constant.
+  Sharpened: `3 | v` is **exactly** `q ≡ 1 (mod 3)` (checked, no exceptions), the 56 cases are exactly the
+  `q ≡ 1 (mod 3)` prime powers, and *within that class the bound is uniform*:
+  `M(q)/(q ln q) ∈ [0.428, 1.035]`, mean `0.741`, median `0.739`, with **55 of 56 above `0.5`**. The single
+  case below `0.5` is `q = 16` (`M = 19`). So on this class, up to `q = 500`:
+  $$M(q) \;\ge\; 0.428\, q\ln q \quad\text{for every } q \equiv 1 \pmod 3 .$$
+  That is the concrete uniform statement the target in `STATE.md` §24 addendum asks for, on the one class
+  where the smallest prime factor is fixed; all 16 prime-`v` cases lie outside it (`q ≢ 1 mod 3`).
 
 ## 3. The prime `v` — these need a separate argument
 

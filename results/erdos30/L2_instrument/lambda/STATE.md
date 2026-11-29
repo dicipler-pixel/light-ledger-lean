@@ -1142,3 +1142,14 @@ along composite `v` as well as being `v` itself when `v` is prime. The correct t
 That also fixes the standing picture: the projection route proves `S1` at **73 of 114** `q ≤ 500` with a
 constant above `0.25`, at **2** with a constant above `1` (`q = 277, 409`), and at **none** of the 16 prime-`v`
 cases. It is a real theorem with a real and now exactly quantified domain.
+
+**Sharpened, and this is the useful half of the extension.** `3 | v ⟺ q ≡ 1 (mod 3)` (checked on all 114, no
+exceptions), the 56 cases with `p_min = 3` are exactly the 56 prime powers `q ≡ 1 (mod 3)` below 500, and on
+that class the projection bound is **uniform**:
+
+$$M(q) \ge 0.428\, q\ln q \qquad (q \equiv 1 \bmod 3,\ q \le 500),$$
+
+with mean `0.741`, median `0.739`, 55 of 56 above `0.5`, and the single case below `0.5` at `q = 16`
+(`M = 19`). All 16 prime-`v` cases lie outside the class (`q ≢ 1 mod 3`), so the two obstructions are disjoint:
+on the `p_min = 3` half the method is already uniform with a real constant, and the residue classes
+`q ≡ 0, 2 (mod 3)` are where a different argument is owed.
