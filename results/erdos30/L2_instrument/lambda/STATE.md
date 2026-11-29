@@ -1113,3 +1113,32 @@ union obstruction. m4: `H₃ = (q−1)²` and `λ₃ = k−2` as theorems for ev
 for 57 sets, the overlap table. m7: all 660,960 units at `q = 1009` giving `Γ_min = 4723` (`0.6767`) — the
 dip-and-recovery that corrected §21 — and the exact diagonal identity. m5: the theorem above. m3: the two
 gates. m2 and m6 abandoned their directions with their findings on the board.
+
+### §24 addendum: the projection bound for every `q ≤ 500`, and the target it really sets
+
+Full table and analysis: [PROJECTION_TABLE.md](PROJECTION_TABLE.md). 114 prime powers `q ≤ 500`; **98 composite
+`v` computed exactly, 16 with `v` prime where the method is empty** (no proper divisor exists). Computed by
+enumerating every proper divisor and every multiplier — nothing sampled — with `D` rebuilt from scratch for
+`q > 256` and via a two-layer `GF(p^m) → GF(q³)` construction for `q = 289, 343, 361` (validated by recovering
+`M(19) = 28` exactly from the general construction).
+
+**Two exact structural facts.** The binding divisor is **`d* = v/p_min(v)` in 98 of 98 composite cases**, and
+the value obeys the Gumbel law `M(q) ≈ (d*/k)(ln k + ln φ(d*))` with Pearson `r = 0.993` and median
+`M/pred = 0.814`. Since `d*/k ≈ q/p_min` and `ln k + ln φ(d*) ≈ 2 ln q`:
+
+$$M(q) \;\approx\; \frac{2}{p_{\min}(v)}\, q\ln q ,$$
+
+and the measured medians track `2/p_min` from `p_min = 3` to `373` (`0.741` vs `0.667`, `0.301` vs `0.286`,
+`0.151` vs `0.154`, `0.109` vs `0.105`, `0.047` vs `0.054`, `0.005` vs `0.005`).
+
+**This corrects the target I set in §24.** I wrote "prove the projection bound uniformly over `q` with `v`
+composite". That is impossible: the constant the method can give is `2/p_min(v)`, and `p_min` is unbounded
+along composite `v` as well as being `v` itself when `v` is prime. The correct target is
+
+> prove `M(q) ≥ c q ln q` uniformly over the `q` with `p_min(v) ≤ P` for some fixed `P` (the case `p_min = 3`,
+> i.e. `q ≡ 1 mod 3`, is **56 of the 114** primes powers below 500 and gives `≈ 0.74`), with a separate
+> argument for large `p_min` — in particular for prime `v`, where this method is empty and always will be.
+
+That also fixes the standing picture: the projection route proves `S1` at **73 of 114** `q ≤ 500` with a
+constant above `0.25`, at **2** with a constant above `1` (`q = 277, 409`), and at **none** of the 16 prime-`v`
+cases. It is a real theorem with a real and now exactly quantified domain.
