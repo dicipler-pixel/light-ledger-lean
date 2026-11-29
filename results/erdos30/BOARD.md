@@ -182,13 +182,16 @@ honest statement is `m⁎ = O(r/q)`, measured `m⁎/t ∈ [1, 1.63]`. At the win
 `r = c q log q`, that is **degree `O(log q)`, not `O(q)`** — a certificate there needs degree ~20–40,
 not 40,000.
 
-**And the Stein half has a clean reduction.** On the saved table `B* = 1 − Var(W_r)/λ_r` **exactly** on
-259 of 269 rows with `λ_r > 0` (and `>` it on the other 10, never `<`). So the Stein bound reads
-`Pr(Γ ≥ r) ≥ (1−e^{−λ})·Var(W_r)/λ_r`, and "make the Stein bound uniform in `q`" is **exactly** the
-question "is `Var(W_r)/λ_r` bounded below uniformly". Measured `Var/λ` at `r ≈ 0.5 k log k` does not
-decay with `q` (0.215–0.280 over `q = 41…81`), so nothing measured contradicts a uniform floor. The catch,
-on the record: negative dependence caps `Var/λ ≤ 1` and the target needs `Var/λ ≥ δ`, and the cheap
-Cauchy–Schwarz floor `Var/λ ≥ λ(1−p)/p` is useless precisely where `p → 1`. Details and the full table:
+**And the Stein half is settled — against the Stein bound.** The cross-review was set and it came back
+with a better instrument. `B*` is exactly `1 − Var(W_r)/λ_r` on 259 of 269 live rows, but the Stein bound
+is **dominated on 269 of 269 rows** by the two-line Paley–Zygmund inequality
+`Pr(W>0) ≥ λ²/(λ²+VarW)` (mean bound `0.5571` vs Stein's `0.1362`, true mean `0.5867`; 94 rows above 0.9
+vs 0 for Stein). Worse for the Stein route: **no fixed number of moments can bound `B*` at all** — an
+explicit one-parameter law with `(mean, EW², EW³) = (14/5, 54/5, 224/5)` fixed has `B*` running
+`4/5 → 52/105 → 59/56`, crossing 1. So "make the Stein bound uniform" is not open, it is unreachable, and
+the lane is retired. What replaces it is exact: `Pr(Γ≥r) ≥ ε` follows from **(I)** `λ_r ≥ λ_0` and
+**(II)** `Var(W_r) ≤ λ_r²(1/ε−1)`, both uniform in `q`. **(I) is the one input the record does not have** —
+the ladder only gives `λ_r ≥ Pr(N=0)`, short by a factor `v/k ≈ q` at `r = c q log k`. Details:
 [`L2_instrument/stein/UNIFORM.md`](L2_instrument/stein/UNIFORM.md).
 
 **What that changes.** The degree is not the obstruction. The missing quantity is the `F_j` for
