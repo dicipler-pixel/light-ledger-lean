@@ -102,6 +102,19 @@ inequalities `Σ r(r−1) ≤ b(b−1)`, `Σ c(c−1) ≤ a(a−1)` make that qu
 at the bound). So **near-dense product-and-prune lifting is impossible**, and if the log law is wrong and the
 truth is a power, the counterexample will not come from products of known constructions.
 
+## What is missing for a proof, named (28 Nov)
+
+The mechanism is not the difficulty; the **tail under dependence** is. An exact scan of all 938,886 Singer unit
+images over the 70 prime powers `q ≤ 256` gives `E N = kr/v` and `Var N = q·r(v−r)/v²` (624 exact checks), and
+those moments **cannot** produce the `k^{−c}` empty tail a proof would need. The off-diagonal multiplier
+dependence blocks the second-moment extreme argument outright. So:
+
+> the maximum-gap problem for these families is an extreme-tail problem for a **dependent** family of
+> multipliers, and dependence is exactly what a second-moment calculation throws away.
+
+That is the sharpest statement of what stands between the numerical law and a theorem, and it is the right
+target for the next worker: a tail estimate for the maximum gap over the multiplier group, not another fit.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
