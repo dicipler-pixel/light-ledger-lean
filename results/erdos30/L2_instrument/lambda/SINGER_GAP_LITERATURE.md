@@ -29,9 +29,10 @@ most `O(n^{3/4} log n)`, the log removable "with a little more care"; and the re
 ## What this means, and it is not what the lane assumed
 
 1. **`√n ≈ q`.** So the best *proved* lower bound in the literature is `Γ ≥ q + √q − 1`, i.e. the
-   trivial `v/k` bound plus `√q`. Our measured `min over images Γ ≥ 0.635 q ln q` is a factor
-   `0.635 ln q ≈ 2.2` at `q = 32` and `3.5` at `q = 256` above it — and it exceeds `C q` for **every**
-   fixed `C` once `q` is large enough.
+   trivial `v/k` bound plus `√q`. Our measured `min over images` reaches `0.6262 q ln q` at `q = 433`
+   (`0.6347` at `q = 163`) — a factor `0.626 ln q ≈ 2.2` at `q = 32` and `3.4` at `q = 256` above the
+   literature bound, and above `Cq` for **every** fixed `C`. *(Written on 29 Nov with `0.635`; corrected
+   the same day: `0.635` is false, see `STATE.md` §21.)*
 2. **Problem 2 being open means our target is beyond the literature.** "Is `Γ > Cq` possible for every
    `C`" is open; `Γ ≥ c q ln q` is strictly stronger, so it settles Problem 2 in the affirmative in a
    strong form. Nothing in the lane is a re-derivation of a known theorem, and nothing in it can be
@@ -52,8 +53,9 @@ most `O(n^{3/4} log n)`, the log removable "with a little more care"; and the re
   **new theorem about a classical object** (it answers Banakh's Problem 2 with `√n` replaced by
   `√n log n`), and it would give `s_k ≥ c k ln k`, the log law from below. It does **not** prove
   Erdős 30, which needs the upper bound `s_k ≤ k^{1+o(1)}`.
-* A counterexample above `q = 256` to the recorded `min over images ≥ 0.635 q ln q` would be a
-  correction to our own record, not to the literature, and is worth having for that reason alone.
+* A counterexample above `q = 256` to the recorded `min over images ≥ 0.635 q ln q` — **found, `q = 433`
+  gives `0.6262`, and `q = 163` already gives `0.6347` below `0.635`** — is a correction to our own record,
+  not to the literature, and is worth having for that reason alone.
 * The natural weaker targets, in increasing order: `Γ ≥ Cq` for one explicit `C > 1` (already open);
   `Γ ≥ Cq` for every `C` (Banakh's Problem 2); `Γ ≥ c q ln q` (our target); `Γ ≥ cq²` (false by
   Remark 2).

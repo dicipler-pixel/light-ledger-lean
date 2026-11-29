@@ -91,9 +91,13 @@ In `c_eff := -ln p_r / ln q` the excess `c_eff - c` is at most `0.012`, `0.041`,
 `c = 0.5`. It leaves the band only beyond `R1` (up to `3.46` just under `Gamma_max`), where the model has
 no gap ceiling and the Singer set does — the expected failure, not a contradiction.
 
-**L5 — every image carries a log-scale gap.** `Gamma_min(q) := min` over the `M` distinct images of the
-largest gap: `Gamma_min/(q ln q) in [0.635, 0.992]` over `16 <= q <= 256` (`0.635` at `q = 163`; the
-small-`q` values are larger, up to `2.885` at `q = 2`). `Gamma_max/(q ln q) in [1.623, 2.808]`. The proved
+**L5 — every image carries a log-scale gap, and the constant is 0.626, not 0.635.** `Gamma_min(q) := min`
+over the `M` distinct images of the largest gap: `Gamma_min/(q ln q)` over `16 <= q <= 256` runs from
+`0.6347` at `q = 163` up to `2.885` at `q = 2`, and above `256` it keeps falling — `0.6315` at `q = 431`,
+`0.6262` at `q = 433`, global minimum `0.6261818` over 188 prime powers `q <= 2003` (swarm `smx22zblu` m8,
+reproduced by me at `q = 163, 431, 433` with an independent construction). So the interval quoted here was
+wrong at the bottom end: it is `[0.6262, 0.992]`, not `[0.635, 0.992]`, and the ratio is *decreasing*, so
+no positive constant is known to be a floor. `Gamma_max/(q ln q) in [1.623, 2.808]`. The proved
 Fejer cap `R_q` satisfies `R_q / Gamma_max in [1.264, 2.344]` over `16 <= q <= 256`, and is never violated
 anywhere (`1.00` at `q = 3`) — within a factor 2.34 of the truth.
 
@@ -117,17 +121,20 @@ at `c <= 1/2` with constant `0.44` (using `R_q < 2q^{3/2}+2` in the limit, `0.56
 cap to `o(q^{3/2}/log q)` extends the composition to `c <= 1`; nothing else needs improving there.
 
 **V3 (the sharpest true statement the data supports, and a per-image target).** Every one of the `M`
-distinct unit images has a gap `>= 0.635 q ln q`, hence `lam_r >= 1` and `Pr(Gamma >= r) = 1` for
-`r <= 0.635 q ln q` (`frac(U: Gamma(u) >= r) = 1.000` at `c = 0.5`, every `q`). So
+distinct unit images has a gap `>= 0.626 q ln q`, hence `lam_r >= 1` and `Pr(Gamma >= r) = 1` for
+`r <= 0.626 q ln q` (`frac(U: Gamma(u) >= r) = 1.000` at `c = 0.5`, every `q`). So
 
-> `(I)` at `c <= 0.635` follows from `Gamma(uD) >= c q log q` **for a single image**,
+> `(I)` at `c <= 0.626` follows from `Gamma(uD) >= c q log q` **for a single image**,
 
-which is a cleaner target than vacancy-plus-cap: no averaging over `u`, no telescoping, no `R_q`. It is also
+which is a cleaner target than vacancy-plus-cap: no averaging over `u`, no telescoping, no `R_q`. *(The
+constant was `0.635` in this file until 29 Nov; the sweep over `q <= 256` already gives `0.6347` at
+`q = 163`, and `q = 433` gives `0.6262`, so `0.635` was never a floor and `0.626` is a range statement,
+not a limit — see `STATE.md` §21 and `SINGER_GAP_LITERATURE.md`.)* It is also
 a target the accepted no-gos do not touch (they rule out deriving it from gap-sum, distinctness, Lipschitz
 and the one-image telescoping chain — the `{1,2,4,...,2k-2}` ensemble has `Gamma = 2k-2 = O(q)`, so it
 violates this very statement, as it must). Rigorously all that is available is `Gamma >= q+1`
-(every image: `sum_i g_i = v`, `k` gaps, so `max g >= v/k = q + 1/(q+1)`); the measured `0.635 q ln q`
-is a factor `0.635 ln q ~ 3.5` above it at `q = 256`.
+(every image: `sum_i g_i = v`, `k` gaps, so `max g >= v/k = q + 1/(q+1)`); the measured `0.626 q ln q`
+is a factor `0.626 ln q ~ 3.4` above it at `q = 256`.
 
 **V4 (why no second-order signal exists — a proof).** By §1, `F_1` and `F_2` of the Singer window count
 equal the hypergeometric model's *exactly*, at every `r`. So any argument that uses only the first two
@@ -137,7 +144,7 @@ structure, and it is consistent with (though it does not prove) the exactness of
 
 ## 5. Plain sentence
 
-Every Singer line I can certify has a gap of at least `0.635 q log q` (about two thirds of it), and the chance a random arc of
+Every Singer line I can certify has a gap of at least `0.626 q log q` (about two thirds of it, and the constant is a range statement, not a limit — it falls from `0.6347` at `q = 163` to `0.6262` at `q = 433`), and the chance a random arc of
 length `q log q / 2` hits it is within 5% of what a random set gives — so the thing the lane needs is true
 with room to spare; what is missing is a proof, and the only other loss is a cap on the largest gap that is
 loose by a factor that grows like `sqrt(q)/log(q)`.

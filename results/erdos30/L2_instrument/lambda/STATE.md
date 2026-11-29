@@ -435,11 +435,18 @@ so the vacancy bound `p_r ≥ A q^{−c}` is true with **`A = 0.894` at `c = 0.5
 from the joint certificate. Also: `max{r : λ_r ≥ 1} = q ln q` to within 6% for every `q ≥ 11`, and
 `p_r/p_model ∈ [0.87, 1.36]`.
 
-**The strongest finite statement in the project so far.** The **minimum over distinct images** of `Γ(uD)` is
-at least `0.635 q ln q` — verified by me on nine values of `q` (`44 ≥ 28.2` at `q=16`, `185 ≥ 169.0` at
-`q=64`, `990 ≥ 901.4` at `q=256`). Since *every* image has a gap that large, `W_r(u) ≥ 1` for every `u` and
-hence `λ_r ≥ 1` **with no averaging and no Fejér cap**, at `c ≤ 0.635`. It is a finite verification, not a
-theorem, but it is the first statement in the lane that gives `λ_r ≥ 1` outright.
+**The strongest finite statement in the project so far — with its constant corrected (see §21).** The
+**minimum over distinct images** of `Γ(uD)` is at least `0.626 q ln q` on the computed range, and no
+larger constant is available: `0.635` is **false**. Verified first on nine values of `q` (`44 ≥ 28.2` at
+`q=16`, `185 ≥ 169.0` at `q=64`, `990 ≥ 901.4` at `q=256`), then refuted: the full sweep over `q ≤ 256`
+gives `0.6347` at `q = 163` (already below `0.635`), and whole images above `q = 256` give `0.6315` at
+`q = 431` and `0.6262` at `q = 433`, global minimum `0.6261818` over 188 prime powers `q ≤ 2003` and
+15.6 M images. Since *every* image has a gap that large, `W_r(u) ≥ 1` for every `u` and hence `λ_r ≥ 1`
+**with no averaging and no Fejér cap**, at `c ≤ 0.626`. It is a finite verification, not a theorem — and
+it is a verification of a *decreasing* ratio, so even `0.626` is a statement about a range, not a limit.
+
+*(Wording to keep straight: the implication needs EVERY image. For a single image `W_r > 0` gives only
+`λ_r ≥ 1/φ(v)`, which tends to 0.)*
 
 *(Wording to keep straight: the implication needs EVERY image. For a single image `W_r > 0` gives only
 `λ_r ≥ 1/φ(v)`, which tends to 0.)*
@@ -812,3 +819,49 @@ m7's rejected report came back corrected and is accepted; three things from it a
 **`smx1zkk9q`:** 8 accepted, ended solved, the second positive-`D` order at `q = 419` included — with
 the caveat, which its own report states, that both positive cells sit at `r/(q ln q) = 1.78` and
 `1.69`, beyond the prize window.
+
+## 21. The 0.635 floor is false: the constant is 0.6262 and it is still falling (`smx22zblu` m8, verified)
+
+**What was claimed.** §14 above: "the minimum over distinct images of `Γ(uD)` is at least `0.635 q ln q`,
+verified on nine values of `q`", hence `λ_r ≥ 1` with no averaging at `c ≤ 0.635`. That claim propagated to
+`results.md` (L5, V3, §5), `ACCEPTED_3.md`, `BOARD.md` and `SINGER_GAP_LITERATURE.md`.
+
+**It is false, and it was already false inside the record's own range.** The nine `q` quoted in §14 were
+not the extremum. The full sweep over `q ≤ 256` (m7's accepted table) gives `Γ_min/(q ln q) = 0.6347` at
+`q = 163` — below `0.635` — and above `256` it keeps falling.
+
+**Verified counterexamples, from a from-scratch construction of my own.** I built the Singer set as
+`D = {i : Tr_{F_q^3/F_q}(θ^i) = 0}` with `θ` primitive of order `q³−1`, certifying `|D| = q+1` and that the
+`k(k−1)` ordered differences are exactly `{1,…,v−1}`, then enumerated **every** distinct image and took the
+minimum largest gap. The irreducible cubics and primitive elements differ from m8's, and the values agree to
+the digit — as they must, since every hyperplane gives a translate of `D` and the gap multiset is
+translation-invariant:
+
+| `q` | `v` | `k` | `M = φ(v)/|Stab|` | `Γ_min` | `Γ_min/(q ln q)` |
+|---|---|---|---|---|---|
+| 163 | 26733 | 164 | 4752 (=14256/3) | 527 | **0.634725** |
+| 431 | 186193 | 432 | 52272 (=156816/3) | 1651 | **0.631480** |
+| 433 | 187923 | 434 | 40608 (=121824/3) | 1646 | **0.626182** |
+
+m8's global minimum over 188 prime powers `q ≤ 2003` (15,559,316 images) is `0.6261818`, at `q = 433`, and
+it reports the ratio tracking the exact random-composition benchmark at `obs/model = 1.046…1.076` and
+falling. So there is **no known positive floor** for the per-image statement, and `0.635` is not merely
+slightly wrong: it is the wrong kind of statement.
+
+**What survives.** `S1` — *some* image has a gap `≥ c q ln q` — is untouched: `Γ_max/(q ln q)` is
+`1.79…2.81` and `E_u Γ/(q ln q)` tracks `1 + γ/ln q` (Gumbel). And `λ_r ≥ 1` with no averaging survives
+at `c ≤ 0.626` **on the computed range only**. The correct statement of the strong form is the benchmark
+comparison, not a constant.
+
+**And `S2` is much sharper than the chain knew.** m8 reports `λ_r = √k` at `r = ⌊½q ln q⌋` to within 1.5 %
+up to `q = 2003`. I checked it at two cells: `λ = 15299/1188 = 12.8779` against `√164 = 12.806` at
+`q = 163` (ratio 1.0056), and `λ = 211163/10152 = 20.8001` against `√434 = 20.833` at `q = 433`
+(ratio 0.9984); at `c = 1`, `λ = 743/792 = 0.9381` and `4865/5076 = 0.9584`, inside its
+`[0.8804, 0.9841]`. So the truth at `c = ½` is `λ ≈ q^{1/2} ≈ 21` at `q = 433`, while the whole
+ladder-plus-Fejér chain delivers `0.22 q^{1/2−c} = 0.22`. **The chain is two orders of magnitude below the
+truth at the one `c` where it is supposed to match it** — which is the argument for aiming the swarm at
+`Γ` directly rather than at the certificate.
+
+*Corrections propagated to five files on 29 Nov: §14 here, `results.md` L5 / V3 / §5, `ACCEPTED_3.md`,
+`BOARD.md`, `SINGER_GAP_LITERATURE.md`. The nine-`q` sentence in §14 is kept as the historical claim with
+the correction attached, not deleted.*

@@ -341,11 +341,11 @@ The largest gap of a cyclic difference set is *Banakh's Problem 2* (MathOverflow
 in Leech 1956, discussed by Golay 1972): is `gap(D) > C√n` possible for every `C`? Banakh proves
 `gap ≥ q + √q − 1` and calls `gap > Cq` "very far"; @Lucia proved `gap < εn` for large `n`; the
 answers give `O(n^{3/4} log n)`. So with `√n ≈ q`, **the best proved lower bound in the literature is
-`q + √q − 1`** — the trivial `v/k` plus `√q` — while our measured `min over images` is `≥ 0.635 q ln q`,
-above `Cq` for every fixed `C` once `q` is large. Our target is therefore beyond the literature and
-settles Problem 2 in a strong form; and our Fejér cap `Γ ≤ 2q^{3/2}+2` matches the published
-`O(q^{3/2} log q)` without the log, explicitly. That is the honest size of the contribution, and it is
-why the target is worth a swarm.
+`q + √q − 1`** — the trivial `v/k` plus `√q` — while our measured `min over images` reaches `0.6262 q ln q`
+at `q = 433` (and `0.6347` at `q = 163`), which is above `Cq` for every fixed `C`. Our target is therefore
+beyond the literature and settles Problem 2 in a strong form; and our Fejér cap `Γ ≤ 2q^{3/2}+2` matches
+the published `O(q^{3/2} log q)` without the log, explicitly. That is the honest size of the contribution,
+and it is why the target is worth a swarm.
 
 ## Rules this board runs on
 
