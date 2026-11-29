@@ -47,6 +47,15 @@ one gets `t·C_{L+t} ≤ B` and `k(k−1) ≤ L+t−1+B/t`, order-sensitive, exa
 matters** — the first proof in this project that a member's own instrument cannot reach the prize. The
 intersection count is the wrong accumulator.
 
+**Third exercised case — near-perfect on small cases, still short:** the gap-word instruments match exact `h` at
+63/107 sites (drop-B) and 79/107 (endpoint-Bmin, one high at 28), and they pass the first two filters — `B₂ = 11`
+for `R` against `9` for `S` separates the homometric pair where the difference set cannot. But they give only
+`k² − N = O(N^{3/4})`. **A bound right on 79 of 107 small cases and still asymptotically short** is the clearest
+warning in this project that small-case agreement is not strength.
+
+**Durable asset:** an exhaustive line-only oracle now reproduces `G(2..13)` and every `h(1..107)` exactly, cross-checked
+by a second independently written solver. Any future candidate inequality can be tested against exact truth.
+
 Open directions: the gap sequence as the object; an exact formula for the cut loss `C_N`, `Z_N` as a function of
 cut position; a lower bound on the unused-difference mass not implied by `k(k−1)/2 ≤ N−1`; and a complete small
 table of `h(N)` used as an oracle for tightness. Since the collisions are made by the cut, an
