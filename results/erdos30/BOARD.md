@@ -36,6 +36,11 @@ pair** `R = {0,2,7,18,22,31}` and `S = {0,2,15,20,24,31}`, which share a differe
 *order* of their gaps — an instrument blind to them is blind to the prize; (3) it must **actually bound `k`**,
 with the inequality stated and checked against Singer, Bose–Chowla, Ruzsa, Erdős–Turán and the pair above.
 
+**Filter exercised, first case:** an interval-side, order-sensitive instrument — ordered pair-sum profiles
+`C_t = (a_i + a_{i+t})` over `I_t = [a_t, L + a_{k−1−t}]` — passes filters 1 and 2 (it separates `R` from `S`) and
+yields only `k(k+1) ≤ 4N−2`, **weaker than difference counting**; `B_{k−1} = L` makes `max_t B_t` tautological.
+So interval-side does not mean stronger. The third filter did its job.
+
 Open directions: the gap sequence as the object; an exact formula for the cut loss `C_N`, `Z_N` as a function of
 cut position; a lower bound on the unused-difference mass not implied by `k(k−1)/2 ≤ N−1`; and a complete small
 table of `h(N)` used as an oracle for tightness. Since the collisions are made by the cut, an
