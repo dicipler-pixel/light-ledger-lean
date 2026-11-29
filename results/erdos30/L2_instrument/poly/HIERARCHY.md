@@ -83,6 +83,18 @@ that is still **degree `O(log q)`**, not `O(q)`. The exact surface is being comp
 (`exact_primal.py --mmax 24 --out exact_primal.json`, run as job `jmx1flha3`); the law is quoted as
 measured, with the exception above stated, until that finishes.
 
+**THE SURFACE, COMPLETE TO `q = 256`.** 446 rows, 437 decided on both sides in exact rationals, all 56
+prime powers from 3 to 256. **`m* = 2t − 1` is exact for `t ≤ 5` — 180 rows out of 180** — and the
+deviation is a function of `t`, not of `q`: the exact fraction stays at 100% through `t = 5` and collapses
+to 6/20 at `t = 12` as `r` approaches the largest gap. Over all decided cells
+`m* − (2t−1) ∈ {−4:5, −3:1, −2:28, −1:6, 0:388, +1:3, +2:6}`, in both directions, with three even values.
+Since the target thresholds have `t ≈ c log q ≤ 6` at these `q`, the law is exact precisely in the regime
+the prize needs. Full table, method and validation: [`SURFACE.md`](SURFACE.md), `surface_combined.json`.
+
+The two paragraphs that follow are the earlier partial surfaces at `q ≤ 128`; they are superseded by the
+table above but kept because they record the five-cell replay and the two counterexamples that killed the
+naive form of the law.
+
 **The surface, wide (m4, d1, 381 rows, `q ≤ 128`, `t ≤ 10`).** An independent exact table — same primal
 form, its own moments module — covering all 44 prime powers to 128. On the five cells I recomputed from
 scratch it agrees exactly: `m*(64,8) = 13`, `(49,7) = 15`, `(19,5) = 11`, `(25,6) = 11`, `(64,5) = 9`.

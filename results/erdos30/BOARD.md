@@ -210,6 +210,14 @@ and moments (all unit images share one spectrum; a zero-free moment-space constr
 imply even one empty interval); second-moment extremes (blocked by dependence). **Exact so far:** the pairwise
 dependence, with a favourable sign; the `K = ⟨p,−1⟩` coset reduction (`s = 6m`).
 
+## L2: the m* surface, complete to `q = 256`
+
+446 rows, 437 decided on both sides in exact rationals, all 56 prime powers 3…256. **`m* = 2t−1` exactly
+for `t ≤ 5` (180/180)**; the deviation is a function of `t`, not `q`, staying at zero through `t = 5` and
+collapsing to 6/20 at `t = 12`. Overall `m* − (2t−1) ∈ {−4:5, −3:1, −2:28, −1:6, 0:388, +1:3, +2:6}` — both
+signs, three even values, no parity. Since the target thresholds have `t ≈ c log q`, the law is exact in
+the regime the prize needs. [`L2_instrument/poly/SURFACE.md`](L2_instrument/poly/SURFACE.md).
+
 ## L2 closed for the session: the degree question is answered, and the wall has moved
 
 Swarm `smx1f7u04` (8 members, `deepseek-v4.1-flash`, 150 min) ended solved with **8 accepted** lanes.
