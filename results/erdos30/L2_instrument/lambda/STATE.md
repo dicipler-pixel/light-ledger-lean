@@ -1057,3 +1057,59 @@ they are θ-indexed; the lemmas are unaffected, the table is not canonical.
 (§20), the `X_REFERENCE` `T` column (§20 addendum), and now `L(q)`. The rule that would have caught all
 three: any quantity defined from a chosen `D`, a chosen translate, or a chosen window is a function of
 that choice, and the record must say which.*
+
+## 24. The projection theorem: the project's best *rigorous* lower bound, and it reaches `c > 1` at one `q`
+
+`smx22zblu` closed solved with 6 of 8 directions accepted. The durable result is m5's, in its corrected
+(canonical) form, and it is the first rigorous object in this lane that beats the trivial bounds by a real
+factor.
+
+**Theorem.** Let `D` be a cyclic `(v,k,1)` difference set with `v = q²+q+1`, `k = q+1`, and let
+`π_d : ℤ_v → ℤ_d` be reduction mod `d`, `cyc_d(S)` the largest gap of `S` round `ℤ_d`. Then for every proper
+divisor `d | v`
+
+$$\Gamma(R) \;\ge\; \mathrm{cyc}_d(\pi_d(R)) \quad\text{for every } R \subset \mathbb{Z}_v,
+\qquad\text{hence}\qquad \max_u \Gamma(uD) \;\ge\; M(q) := \max_{d \mid v,\, u_0 \in (\mathbb{Z}/d)^*}
+\mathrm{cyc}_d\big(u_0\,\pi_d(D)\big).$$
+
+*Proof.* `Γ(R+t) = Γ(R)`, so translate so that the void cyclic interval of `π_d(R)` becomes `[0,g)` inside
+`[0,d)`; there `π_d` is the identity, so `[0,g)` is void for `R` itself, giving `Γ(R) ≥ g`. Then
+`π_d(uD) = (u mod d)·π_d(D)` and `u mod d` runs over `(ℤ/d)^*`, so the max over `u₀` is the max over
+distinct images. ∎ (Also `Σ_a n_a² = k + v/d − 1` for `n_a = #{x ∈ D : x ≡ a mod d}`, exact, from `λ = 1`.)
+
+**Verified exactly by me** from my own constructions (`q = 277` built from scratch): `M(151) = 722` at
+`d* = v/3` (`5.80k`... `4.75k`), `M(199) = 799` at `d* = v/3` (`4.00k`), `M(277) = 1612` at `d* = v/3`
+(`5.80k`), i.e. `M/(q ln q) = 0.953, 0.759, 1.035`.
+
+$$\textbf{At } q = 277:\quad M(277) = 1612 \;>\; 277\ln 277 = 1557.5,$$
+
+so `max_u Γ(uD) > q ln q` **is proved** for that `q` — the only rigorous `c ≥ 1` the project has at any `q`,
+and hence a proved saving `s_k ≥ k ln k` at `q = 277`.
+
+**What limits it, stated correctly.** m5 called the route "still linear (`cyc_d ≤ d`)"; that is the wrong cap
+to reason from. `cyc_d ≤ d ≈ q²/3` is far above `q ln q`, and heuristically, for `d ~ q²/3` and `k = q`
+points, the best of `~d` multipliers gives `(d/k)(ln k + ln d) ~ q ln q` — the log scale, not linear. The
+real limitation is structural: **the method is empty when `v` is prime** (no proper divisor; 13 of the 94
+primes in m5's table) and weak when `v` has no large divisor (its smallest value is `0.005 q ln q` at
+`q = 461`). So it cannot be uniform in `q` *as stated*, and the honest target it sets is:
+
+> prove `cyc_d(u₀ π_d(D)) ≥ c q ln q` for some proper `d | v` and some `u₀`, uniformly over `q` with `v`
+> composite — and find a separate argument for `v` prime.
+
+That is a better-posed target than anything else in this file, and it is the one place where the ensemble is
+two-dimensional (`u₀` as well as the gaps), which is why a counting argument has somewhere to stand.
+
+**Two gates closed, both against footholds in the swarm brief.** (i) *Union bound*: only unit marks can serve
+(279 of 434 at `q = 433`), the union's reach is `O(q)`, and the Frobenius stabiliser gives `(1+2/q)` — additive,
+not multiplicative (§21 addendum). (ii) *Frobenius/stabiliser*: m3 enumerated the `p`-invariant class for
+`q = 9, 11, 13, 16, 25, 27, 32` and found it **equals** the Singer class — every such set is a translate of a
+multiplier image — so `pD = D` plus `|Stab| = 3m` has zero leverage. And (iii) *non-Singer escape*: for
+`q ≤ 11` there is exactly one cyclic `(v,k,1)` set up to translation and multiplier (m3's counts `12` and `36`
+are exactly `M(q)`), so the §3 ghost is not realisable in the enumerable range.
+
+**The swarm's ledger, for the record.** m8: `0.635` false, 188 prime powers `≤ 2003`, 15.6 M images, and the
+union obstruction. m4: `H₃ = (q−1)²` and `λ₃ = k−2` as theorems for every planar difference set, plus the
+`Θ(c ln q)` order barrier. m1: independent confirmation, `C_r` past `q = 256` (`1.86` at `c = 1`), `|Stab| = 3m`
+for 57 sets, the overlap table. m7: all 660,960 units at `q = 1009` giving `Γ_min = 4723` (`0.6767`) — the
+dip-and-recovery that corrected §21 — and the exact diagonal identity. m5: the theorem above. m3: the two
+gates. m2 and m6 abandoned their directions with their findings on the board.
