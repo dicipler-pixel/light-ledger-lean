@@ -113,6 +113,14 @@ saturates at `m_c ≤ 1 + max{N_a}` — from that degree on the value *equals* `
 That is the precise answer to "push the degree until the LP stops certifying": it does not stop, it
 terminates, and the termination degree is a property of the law of `N`, not of the LP.
 
+**My own all-degree surface, `q ≤ 128` (137 rows, exact primal, every degree 1..24).** 129 decided,
+deviations `{−2: 4, −1: 1, 0: 123, +2: 1}`. The exceptions are `(49,7) = 15`, `(64,6) = 10`,
+`(64,7) = 11`, `(64,8) = 13`, `(101,8) = 13`, `(101,9) = 15`. Two things this shows that the odd-only
+sweeps could not: the deviations are **negative at large `t`** — where `Pr(N=0)` is already tiny, fewer
+moments are needed than `2t−1` — and there is at least one **even** value `(64,6) = 10`. The saturation
+column is also visible throughout: at `q = 101`, `t = 8` the value equals `Pr(N=0)` from degree 13 on, and
+at `t = 9` the ladder climbs to 15 without saturating inside the degree cap.
+
 **Which numbers are authoritative.** The `91` rows above come from `degree_ladder.py`, which solves the
 max-mass form in floating point and then *verifies the witness exactly*; that verification catches an
 infeasible witness but not a suboptimal one, and a suboptimal witness can only make the certificate value
