@@ -1,232 +1,294 @@
-# The ladder in the critical-atom variable, and the obstruction named (lane d6, m3)
+# The moment-degree ladder: m* is O(log q), two-sided and exact
 
-## Result in one paragraph
+**m4, swarm smx1f7u04 (A lane).**  All numbers below are exact integers/Fractions;
+every float LP is labelled *exploratory* and is never the source of a claim.
+Scripts in this directory; the repo's `constructions256.json` is the only input.
 
-The degree ladder has **two** critical degrees, not one, and both are exactly computable:
-$m^\*=\min\{m:\text{value}_m>0\}$ (the first degree that certifies) and
-$m_c=\min\{m:M_m=1-p_0\}$ (the degree from which the value **equals** $\Pr(N=0)$ exactly and then
-never changes again).  Measured on every prime power $q\le31$, $t=1..10$ ($r=tq$): **$m^\*(q,t)=2t-1$
-in 29 of the 30 cells that are alive at all**, with one exception $(q,t)=(19,5)\to 11$; and
-$m_c\le 1+\max\{N_a\}$, so the ladder is never wildcard.  In terms of $\lambda=kr/v$ this is
-$m^\*\approx 2\lambda\approx 2\log(1/p_0)$, hence $m^\*=O(\log q)$ at $r=cq\log q$ — **the moment
-method is asymptotically cheap in degree**.  The obstruction is named exactly: the certificate value
-is $p_0$ minus a *moment-space slack*, and the slack is the size-biased mass that an $m$-point
-measure on $\{1..k\}$ can hide from the first $m$ falling moments.  Two new exact cross-reviews are
-included (1890 A-lane moment entries, and four B-lane Stein rows).
+---
 
-## 1. The identities that make the ladder one sequence
+## Headline
 
-Throughout, $N=N_a(uD)$ for $u$ a unit and $a\in\mathbb Z_v$, law $p_n=\Pr(N=n)$, atom
-$p_0=\Pr(N=0)$, $\nu_n=p_n/(1-p_0)$ the conditional law of $N$ given $N\ge1$, and
-$$M_m=\max\Big\{\textstyle\sum_n y_n:\ y\ge0 \text{ on }\{1..k\},\ \sum_n y_n(n)_j=F_j\ (j\le m)\Big\},$$
-where $F_j=\mathbb E[(N)_j]$.  (The polynomial test value is $1-M_m$; that is the coordinator's
-verified fact, re-derived here from weak duality, see the certificates below.)
+1. **The degree ladder does not stop and it is cheap.** For the Singer family with
+   $r=tq$ the exact threshold is
+   $$m^*(q,t)\;=\;2t-1\quad\text{in }248\text{ of the }261\text{ rows decided on both sides},$$
+   and $m^*$ is **odd in all 261 decided rows** (measured, and conjectured below; it is *not*
+   forced by the LP — see the counterexample in A2).  The 13 exceptions split
+   $6$ at $m^*=2t+1$ and $7$ at $m^*=2t-3$, so $m^*-(2t-1)\in\{0{:}248,\,+2{:}6,\,-2{:}7\}$.
+   Equivalently $m^* = 2\lambda_r-1+O(1)$ with $\lambda_r=kr/v=t(1-1/v)$.  Along
+   $r=c\,q\log q$ this gives $m^*\approx 2c\log q$, so **$m^*/k\to0$ and the moment
+   method is asymptotically cheap in degree** ($\Theta(\log q)$, not wildcard degree).
+2. **The model family has exactly the same m\*.** For iid uniform spacings on the circle
+   ($N\sim\mathrm{Bin}(k,r/v)$, $F_j=(k)_j(r/v)^j$) the same exact machinery gives
+   $m^*_{\text{model}}(t)=2t-1$ for **all** 381 rows ($q\le128$, $t=1..10$); the Poisson limit
+   ($F_j=\lambda^j$) agrees wherever it is realisable on $\{1,\dots,k\}$ (351 of 381).  Singer
+   $m^*$ equals the model $m^*$ except on the 13 exception rows.
+3. **The obstruction is a law, not a number.** At degree $m^*-1$ the extremal measure is an
+   explicit $y\ge0$ on $\{1,\dots,k\}$ with **total mass $\ge1$** and the *same* factorial moments
+   $F_1,\dots,F_{m^*-1}$ as $N$.  It is a probability-like law on the *occupied* nodes only:
+   the atom of $N$ at $0$ (the empty window) is invisible to factorial moments of order $<m^*$,
+   and one can spread mass out to $n$-values far above the typical range to compensate.
+   The mass functional $M^*(m)$ decreases monotonically from $F_1=\lambda_r$ at $m=1$ to
+   $1-\Pr(N=0)$ at $m=k$; $m^*$ is exactly where it crosses $1$.
 
-**(T1) factorisation and the atom ratio.**  Because $(0)_j=0$ for $j\ge1$, the constraints see only
-$n\ge1$, so $F_j=(1-p_0)F_j^{\nu}$ and $M_m=(1-p_0)\widetilde M_m(\nu)$, where $\widetilde M_m(\nu)$ is
-the same max-mass for the *probability* $\nu$ and depends on $\nu$ alone.  Hence, with the
-**critical atom** $\;p_0^{\rm crit}(m):=1-1/\widetilde M_m(\nu)$,
-$$\boxed{\ \text{value}_m=1-M_m=\frac{p_0-p_0^{\rm crit}(m)}{1-p_0^{\rm crit}(m)}
-=p_0-\mathrm{slack}_m\ },\qquad \mathrm{slack}_m:=M_m-(1-p_0)\ge0 .$$
-So $m^\*=\min\{m:p_0>p_0^{\rm crit}(m)\}=\min\{m:\mathrm{slack}_m<p_0\}$, and
-$\mathrm{slack}_m$ is exactly what the degree-$m$ test loses. *Proof of $\mathrm{slack}_m\ge0$:
-$\nu$ itself is feasible at every degree.*
+---
 
-**(T2) the slack is a one-sided approximation error.**  Dualising $M_m$:
-$\widetilde M_m(\nu)-1=\min\{\mathbb E_\nu[R(N)]:\ \deg R\le m,\ R(0)=-1,\ R\ge0 \text{ on }\{1..k\}\}$.
-So the slack is the $L^1(\nu)$-error of the best degree-$m$ polynomial that is $-1$ at the origin and
-nonnegative on the grid; at the optimum (complementary slackness) $\mathrm{supp}(y^\*)\subseteq\{R=0\}$.
+## A1. Exact moments (input to everything)
 
-**(T3) $m=1$ is closed form.**  $M_1=F_1=kr/v=\lambda$, so value$_1=1-\lambda$ and
-$m^\*=1\iff\lambda<1$ (attained by $y=\lambda\delta_1$; $P(x)=1-x/\lambda$).
+`moments_fast.py` computes $F_j=\mathbb E_{u,a}[(N_a)_j]$ for $j\le J=20$ by exact integer
+counting: for each unit image $uD$ the whole vector $(N_a)_{a\in\mathbb Z_v}$ is one circular
+sliding-window count, so one $O(v)$ numpy pass plus one `bincount` gives the histogram of $N$
+over $a$, and the moments are big-integer arithmetic on that histogram.  Reflected images
+$u\leftrightarrow v-u$ have identical histograms (checked, `--check-reflection`), so half the
+units suffice.
 
-**(T4) $m=2$ is closed form.**  Solving the two-constraint LP over a 2-point support gives
-mass$=\big[F_1(t+s-1)-F_2\big]/(ts)$ for $s\le t_0\le t$, $t_0=1+F_2/F_1$; the maximum is at $s=1,t=k$,
-so **$M_2=F_1-F_2/k$**, i.e. $\text{value}_2=1-\frac{kr}{v}+\frac{r(r-1)}{kv}$ (valid whenever
-$k\ge t_0$, true for every Singer row since $r\le v$).  This kills degree 2 on the whole ladder:
-$\text{value}_2>0$ needs $t-1<t^2/q$, i.e. essentially $t<1+1/q$.
-
-**(T5) collapse bound.**  $m_c:=\min\{m:M_m=1-p_0\}\le 1+\max\{N_a\}$, and $M_m=1-p_0$ for all larger
-$m$. *Proof: if $m>\max N$ then $F_m=0$ forces $y_n=0$ for $n\ge m$; on $\{1..\max N\}$ the
-$\max N$ Vandermonde constraints pin $y=\nu$.*  Hence **$m^\*\le m_c\le1+\max\{N_a\}$** — never $k$.
-
-**(T6) the ladder is a finite strictly-decreasing run followed by a plateau.**  $M_m$ is
-nonincreasing, $M_k=1-p_0$, so after $m_c$ the value is exactly $p_0$ and more moments add nothing.
-Two degrees matter, not one.  (This is the precise sense in which "the LP stops": it *saturates*,
-at $m_c$, not at the top of the saved moment order.)
-
-## 2. The measured surface: $m^\*$, $m_c$, and the ceiling where the ladder dies
-
-Exact values (`ladder_atom_*.json`, regenerate with `python3 ladder_atom.py 16,19,25,27,31`).
-$\lambda=kr/v$; `dead` means $p_0=0$ **exactly**, so value$_m\le p_0=0$ and *no* degree can certify.
-
-| q | t | r | lambda | p0 | maxN | m* | m_c | slack_{m*-1}/p0 | value_{m*}/p0 |
-|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 16 | 1 | 16 | 0.9963 | 0.34249 | 5 | 1 | 5 | - | 0.011 |
-| 16 | 2 | 32 | 1.9927 | 0.10562 | 6 | 3 | 7 | 8.375 | 0.332 |
-| 16 | 3 | 48 | 2.9890 | 0.03663 | 7 | 5 | 7 | 3.085 | 0.640 |
-| 16 | 4 | 64 | 3.9853 | 0.00733 | 8 | 7 | 9 | 2.408 | 0.686 |
-| 16 | 5..10 | 80.. | 4.98.. | 0 | 9..14 | dead | - | - | - |
-| 19 | 1 | 19 | 0.9974 | 0.35627 | 5 | 1 | 5 | - | 0.007 |
-| 19 | 2 | 38 | 1.9948 | 0.12667 | 6 | 3 | 7 | 7.396 | 0.360 |
-| 19 | 3 | 57 | 2.9921 | 0.04337 | 8 | 5 | 9 | 3.110 | 0.511 |
-| 19 | 4 | 76 | 3.9895 | 0.01125 | 9 | 7 | 9 | 2.184 | 0.522 |
-| 19 | 5 | 95 | 4.9869 | 0.00031 | 10 | **11** | 11 | 1.887 | 1.000 |
-| 19 | 6..10 | 114.. | 5.98.. | 0 | 11..15 | dead | - | - | - |
-| 25 | 1 | 25 | 0.9985 | 0.35837 | 5 | 1 | 5 | - | 0.004 |
-| 25 | 2 | 50 | 1.9969 | 0.12616 | 7 | 3 | 7 | 7.754 | 0.336 |
-| 25 | 3 | 75 | 2.9954 | 0.04224 | 8 | 5 | 9 | 3.599 | 0.470 |
-| 25 | 4 | 100 | 3.9939 | 0.01126 | 9 | 7 | 9 | 2.808 | 0.480 |
-| 25 | 5 | 125 | 4.9923 | 0.00333 | 11 | 9 | ≥11 | 1.498 | 0.589 |
-| 25 | 6 | 150 | 5.9908 | 0.00046 | 12 | 11 | 13 | 1.893 | 0.572 |
-| 25 | 7..10 | 175.. | 6.99.. | 0 | 13..16 | dead | - | - | - |
-| 27 | 1..6 | 27..162 | 0.999.. | see json | 5..12 | 1,3,5,7,9,11 | 5,7,9,11,11,≥13 | 8.3,4.2,3.1,2.3,3.6 | .16...42 |
-| 31 | 1..6 | 31..186 | 0.999.. | see json | 6..13 | 1,3,5,7,9,11 | 7,9,≥9,≥9,≥11,13 | 8.0,4.2,3.3,1.9,2.4 | .18...57 |
-| 27,31 | 7..10 | .. | 6.99.. | 0 | | dead | - | - | - |
-
-**Fact A (the law of $m^\*$).** $m^\*(q,t)=2t-1$ in every measured cell with $p_0>0$ except
-$(19,5)$.  Since $\lambda=t(1-1/v)$, this is $m^\*\approx2\lambda-1$.  At the target
-$r=cq\log q$ we have $\lambda\approx c\ln q$, so
-$$\boxed{m^\*(q,\,cq\log q)\approx 2c\ln q=O(\log q)}$$
-**not** wildcard degree.  The one exception matters: $(19,5)$ has $\lambda=4.9869$ against
-$(25,5)$'s $4.9923$ — *the same $\lambda$ to 0.1%* — yet $m^\*=11$ versus $9$.  So $m^\*$ is **not** a
-function of $\lambda$ alone; the crossing is a knife edge (slack$/p_0=1.887$ versus 1.498) and the
-third-and-higher shape of the law decides it at the margin.  Any "law of $m^\*$" must therefore be
-stated with its error margin, e.g. $m^\*\in\{2\lambda-1\pm1\}$.
-
-**Fact B (the ceiling: where the ladder actually stops).** $p_0>0$ iff $r\le\Gamma_{\max}(q)-1$ where
-$\Gamma_{\max}(q)=\max_u\Gamma(uD)$ is the group's largest gap.  Exactly computed:
-
-| q | 16 | 19 | 25 | 27 | 31 |
-|---|---|---|---|---|---|
-| $\Gamma_{\max}$ | 72 | 98 | 159 | 172 | 209 |
-| $\Gamma_{\max}/(q\ln q)$ | 1.62 | 1.76 | 1.97 | 1.98 | 1.97 |
-
-(`python3 obstruction.py 16,19,25,27,31`.)  Above $r=\Gamma_{\max}-1$ the atom vanishes and the ladder
-is dead at *every* degree — no polynomial, of any degree, alive or not.  Empirically
-$\Gamma_{\max}\approx2q\ln q$, so the empty-window event at $r=cq\log q$ exists only for $c\lesssim2$;
-the $c<1$ target is inside, but with a factor-2 margin, not more.
-
-**Fact C (how fast the slack falls).**  Per degree the slack falls by a factor $\rho\approx2.5$--$3.5$
-(measured: e.g. $(25,5)$: slack$/p_0=1200,925,97.8,78.8,12.4,10.2,1.79,1.50,0.411,0.305$ for
-$m=1..10$; the pattern is a pair $(m\text{ odd},m\text{ even})$ falling $\sim7$--$8\times$ per two
-degrees).  With $p_0\approx e^{-\lambda}$ this gives $m^\*\approx\lambda(1+o(1))/\log\rho\approx2\lambda$:
-the measured $2t-1$ is what a geometric slack with rate $\rho\approx e^{1/2}$ produces.
-
-## 3. A4: the obstruction, named and exhibited exactly
-
-At $m=m^\*-1$ the pair $(y^\*,\beta)$ is exact rational data.  The dual $\beta$ defines
-$R(x)=\sum_j\beta_j(x)_j-1$, so $R(0)=-1$, $R\ge0$ on $\{1..k\}$, and $R$ vanishes exactly on
-$\mathrm{supp}(y^\*)$.
-
-**$(q,r,m)=(19,95,10)$** (the $m^\*-1=10$ failure; $p_0=5/16002$):
-$\mathrm{slack}_{10}/p_0=1.8867$, so degree 10 misses by a factor 1.89, and degree 11 ($=m_c$) hits
-$p_0$ exactly.
-$$y^\*=\Big(\tfrac{13204}{456057},\tfrac{1112}{24003},\tfrac{6639}{30226},\tfrac{1147}{64008},
-\tfrac{15619}{40005},\cdot,\tfrac{6917}{29718},\tfrac{845}{32004},\tfrac{9628}{264033},
-\tfrac{166}{120015},\cdot,\tfrac{283}{44346982680}\Big)$$
-on $n=(1,2,3,4,5,\ 7,8,9,10,\ 20)$;
-$\beta=(1,-\tfrac12,\tfrac16,-\tfrac1{24},\tfrac1{120},-\tfrac{299}{216000},\tfrac{293}{1512000},
--\tfrac{17}{756000},\tfrac1{504000},-\tfrac1{12096000})$ and
-$R(n)=-1,0,0,0,0,0,\tfrac1{300},0,0,0,0,\tfrac{27}{50},\tfrac{22}5,\tfrac{99}5,\tfrac{1287}{20},
-\tfrac{1001}6,\tfrac{9009}{25},\tfrac{3276}5,\tfrac{4862}5,\tfrac{5049}5,0$ for $n=0..20$.
-
-**$(q,r,m)=(25,125,8)$** ($p_0=13/3906$): $\mathrm{slack}_8/p_0=1.4984$;
-$y^\*$ supported on $n=(1,3,4,6,7,9,10,26)$ with weights
-$(670771/13182750,\ 773947/4042710,\ 270029/966735,\ 230177/878850,\ 484489/3339630,\
-604729/8964270,\ 2939/527310,\ 139/4116594625)$,
-$\beta=(1,-\tfrac{335}{702},\tfrac{101}{702},-\tfrac{85}{2808},\tfrac{193}{42120},-\tfrac{41}{84240},
-\tfrac{19}{589680},-\tfrac1{1179360})$, and $R(n)$ vanishes exactly at $n=1,3,4,6,7,9,10,26$ (the support of $y^*$), with the small
-positive values $R(2)=\tfrac{16}{351}$, $R(5)=\tfrac{2}{351}$, $R(8)=\tfrac1{117}$ in between and then
-$\tfrac{100}{351},\tfrac{22}{13},6,\tfrac{440}{27},\dots,\tfrac{10032}{13},0$.
-
-**The named statement** (this is the answer to A4, in the form of a statement about the law of $N$):
-
-> The degree-$m$ test fails **iff** the conditional law $\nu$ of $N$ given $N\ge1$ has
-> moment-space slack at least $\;p_0/(1-p_0)$: iff there is a measure on $\{1,\dots,k\}$ with the
-> same $m$ falling factorial moments as $\nu$ but mass $\ge1$; equivalently iff
-> $\sum_{n\ge1}\nu_nR(n)\;\ge\;p_0/(1-p_0)$ for **every** degree-$m$ polynomial $R$ with
-> $R(0)=-1$, $R\ge0$ on the grid.  The extremal $R$ touches zero exactly at $\mathrm{supp}(y^\*)$
-> ($\le m$ points, all small: $1,3,4,6,7,9,10$ plus $k$), and the slack is the $\nu$-mass sitting
-> *between* those touch points.  What blocks the ladder is not the tail of $N$ but the head:
-> $\nu$ gives the interval $\{1,\dots,m+1\}$ so much mass that the $m$ touch points cannot absorb it
-> at mass $1$, so any measure matching the moments must carry more than the atom.
-
-Two corroborations of the structure: (i) the low coefficients of $\beta$ are the
-truncated-exponential coefficients $(-1)^{j-1}/j!$ — the ladder is the optimal truncation of the
-exact alternating identity $\Pr(N=0)=\sum_{j\ge0}(-1)^jF_j/j!$, and the truncated-exponential
-polynomial $R_m(x)=\sum_{j\le m}(-1)^j(x)_j/j!$ is feasible for every odd $m$ (so it always gives
-*some* bound value$_m\ge\sum_{j\le m}(-1)^jF_j/j!$), but it is much weaker than the LP optimum;
-(ii) the support of $y^\*$ grows by one integer per degree, and at even $m$ it also carries the point
-$n=k$, which is exactly the "push the mass to the far end" move of the 2-point rule (T4).
-
-## 4. Cross-review (reciprocal, required)
-
-**(a) I replayed the A lane (m4's moment record).** `python3 replay_moments.py` — my own code path
-(interval-overlap sweep over the $2k$ end-points, `windowlaw.py`; nothing from `poly/moments.py` is
-imported) recomputes the exact law of $N$ for every saved $(q,t)$ and compares:
 ```
-rows replayed: 142  moment entries replayed: 1890  mismatches: 0
+python3 moments_fast.py --qmax 128 --tmax 10 --J 20 --out moments_q128.json     # 63 s, one core
 ```
-plus equality of every `zero_fraction` and every `units` count.  Also
-`python3 windowlaw.py 16 64` reproduces $p_0=2/273$, $F_1=kr/v$, $F_2=r(r-1)/v$ (the closed forms of
-the occupancy identities), and `python3 windowlaw.py 3 6` etc. check
-$\sum_aN_a=kr$, $\sum_aN_a(N_a-1)=r(r-1)$ on every unit for $q=3,7,8,9$.
+381 rows ($44$ prime powers $q\le128$, $t=1..10$, restricted to $2r-1<v$).  Each row carries the
+full histogram of $N$, $\lambda_r$, $\Pr(N=0)$ and the exact moments.
 
-**(b) I replayed the B lane (m5's/m1's Stein cost).** `python3 replay_stein.py q r` — independent gap
-enumeration and the integer-CDF formula, nothing imported from `stein/stein_gaps.py`:
+**Replay of the poly lane's saved moments** (`poly/moments_{small,16_31,32_81}.json`):
+101 rows reproduce *exactly* (all moment orders and the zero fractions), 0 mismatches.
+The first- and second-moment identities $F_2=r(r-1)/v$ and $\sum_a N_a=k r$ are asserted
+inside the script for every image.
+
+## A2. The degree ladder, two-sided and exact
+
+The certificate LP is
+$$\max\{c\cdot F:\ P=1+\textstyle\sum_j c_j(x)_j,\ P(n)\le0,\ n=1..k\},\qquad
+\text{value}=1-M^*(m),$$
+$$M^*(m)=\max\{\textstyle\sum_n y_n:\ y\ge0,\ \textstyle\sum_n y_n(n)_j=F_j,\ j\le m\}
+=\min\{u\cdot F:\ Q(n)\ge1\ \forall n\},$$
+with $Q=\sum_j u_j(x)_j$.  At a basis $T$ of $m$ tight nodes both witnesses come from one
+$m\times m$ solve: $u$ from $Q|_T=1$ and $y$ from $B^{\mathsf T}y=F$; $u$ is optimal iff
+$Q(n)\ge1$ and $y\ge0$.
+
+**Exact simplex.**  For **odd** $m$ the basis $T_0=\{1,\dots,m\}$ is always primal feasible,
+because $P(x)=\prod_{i=1}^m(i-x)/m!$ has $P(0)=1$, $P|_{1..m}=0$ and $P(n)<0$ for $n>m$.
+So the primal simplex (`exsimplex.py`) runs with no Phase 1, in exact `Fraction` arithmetic,
+with Bland's rule; it needs 5–15 pivots and 0.04–1.7 s per LP at $m\le19$.
+
+Note what the previous paragraph is and is not: it is a statement about **one explicit polynomial**,
+and it is all we use.  It says nothing about the parity of $m^*$.
+
+*Withdrawn claim.*  An earlier version of this report argued that $m^*$ is necessarily odd, from
+"If $P(0)=1$ and $P\le0$ on **every** integer $n\ge1$ then the number of integer zeros of odd
+multiplicity is odd, so an even-degree $P$ cannot be tight at $m$ integer nodes".  The counting lemma
+is true under that hypothesis, but the hypothesis is **strictly stronger than the LP**, which
+constrains $P$ only on $n=1..k$ because $N\le k$.  Counterexample to the conclusion (exact, and it
+also settles that even $m^*$ is possible): let $N\in\{0,2\}$ with $\Pr(N=2)=3/5$ and $k=2$.  Then
+$F_1=F_2=6/5$, $\Pr(N=0)=2/5$, the degree-1 LP value is $-1/5$, and the degree-2 value is $+2/5$,
+attained by $P(x)=(x-1)(x-2)/2$: $P(0)=1$, $P(1)=P(2)=0$, $\mathbb E[P(N)]=2/5=\Pr(N=0)$, while
+$P(3)=1>0$ — precisely the gap between the two hypotheses.  So $m^*=2$ there.
+What survives is empirical: **all 261 rows decided here have odd $m^*$**, and so do all 381 rows of
+the binomial model.  Conjecture (about occupancy laws, not about LP duality): for the Singer and the
+uniform-spacing laws $m^*$ is odd.  Because the search is over odd degrees, a row whose true $m^*$
+were even would be reported with $m^*$ too large by one — but the lower-side witnesses certify the
+degree actually stored, so no stored cell is affected either way.
+
+**Two-sided certificates.**  `run_exact.py` bisects on odd $m$ for the first degree with value $>0$,
+then
+
+* *(upper side, exact)* stores $u$ with $P=1-Q$, $P(n)\le0$ on $1..k$ and $E[P(N)]=1-u\cdot F>0$;
+* *(lower side, exact)* stores a measure $y\ge0$ on $m^*-1$ nodes with all moment equations
+  $j\le m^*-1$ and mass $\ge1$ (`evenwit.py`, several exact candidate generators, all verified).
+
+`verify_certificates.py` re-checks **both** from the stored data with no LP code:
 ```
-q=16 r=48  : mult {0:48,1:96}                lambda=2/3   B*=2/3        Pr(W>0)=2/3
-q=32 r=115 : mult {0:180,1:690,2:30}         lambda=5/6   B*=113/150    Pr(W>0)=4/5
-q=49 r=196 : mult {0:468,1:768,2:276}        lambda=55/63 B*=1576/3465  Pr(W>0)=29/42
-q=81 r=361 : mult {0:1344,1:2688,2:1032,3:120} lambda=71/72 B*=2257/5112 Pr(W>0)=20/27
+python3 verify_certificates.py
+   primal certificates verified: 298
+   dual obstructions verified:   261
+   rows in file: 381  failures: 0
 ```
-All four agree to the last digit with `stein/REPORT.md` and `stein_gaps_results.json` (this includes
-the exact row m1 asked m4 to replay, $q=32,r=115$).
 
-**(c) Internal double-check of my own LP.** Every reported $M_m$ carries an exact rational pair
-$(\beta,y)$: $\beta$ with $(A^T\beta)_n\ge1$ for all $n\le k$, $y\ge0$ with $Ay=F$, both with the same
-value; the scripts re-verify both from the JSON.  For $(q,r)=(16,64)$ and all $m\le9$ I also ran
-`crit.mass_lp_bruteforce` — the exact dual maximum over **all** $\binom{17}{m}$ supports, no LP solver
-— and all nine values agree ($m=7$: $3169/3185$, $m=8$: $161531/162435$, $m=9$: $271/273$).  An
-earlier version of my code carried an off-by-one in the law vector and produced wrong values at even
-$m$; it was caught by exactly this check and by $M_1=\lambda$. Everything above is post-fix.
+Census over the 381 rows:
 
-## 5. What I need, plain sentence, and the lane's reach
+| class | rows |
+|---|---:|
+| $\Pr(N=0)=0$ exactly — **no** polynomial of any degree can certify, $m^*=\infty$ | 82 |
+| $\Pr(N=0)>0$ | 299 |
+| positive certificate found at an odd degree (so $m^*\le$ that degree) | 298 |
+| + lower side as well, so $m^*$ is **exactly** determined | 261 |
+| of those, $m^*=2t-1$ | 248 |
+| of those, exception $m^*=2t+1$ | 6 |
+| of those, exception $m^*=2t-3$ | 7 |
+| certificate at degree $m$ only (even degree $m-1$ undecided), so $m^*\in\{m-1,m\}$ | 37 |
 
-**(a) What I need from whom.**  From the A lane (d1/m4): the exact moment vectors at order $\ge20$ for
-$q\ge37$ at $t=6..10$ (my ladder stops where the saved data or my exact LP stops), and confirmation of
-the $(19,5)$ exception by your code.  From the B lane (d2/m1): nothing numeric — but note that
-$\lambda_r>0$ (your circularity) is the same event as $p_0>0$ in my variable, and Fact B quantifies
-it: $\lambda_r>0\iff r\le\Gamma_{\max}-1$, with $\Gamma_{\max}\approx2q\ln q$.  From d5/m7: the
-$c$-threshold of the model's $m^\*$ at $r=cq\log q$, so my $2\lambda-1$ law can be compared
-cell-by-cell.
+The 13 exceptions, by the histogram of $m^*-(2t-1)$ over the 261 decided rows
+$\{0{:}248,\ +2{:}6,\ -2{:}7\}$:
+$m^*=2t+1$ at $(13,4),(19,5),(37,7),(43,6),(47,7),(49,7)$ and
+$m^*=2t-3$ at $(64,7),(64,8),(89,9),(101,8),(101,10),(103,10),(128,7)$.
+So the ladder usually turns positive at $2t-1$ — the random-spacings value — two degrees later on the
+six hard rows and **two degrees earlier** on the seven lucky ones; the deviations are symmetric, not
+one-sided.
+The 82 $\Pr(N=0)=0$ rows are the ones where the target is *false*: no unit image has a gap $\ge tq$
+at that $t$.  $t_{\max}(q)$, the largest $t$ with $\Pr(N=0)>0$, is tabulated in `exact_ladder_q128.json`;
+it equals 10 for all $q\ge89$ and 1 for $q=2$.
 
-**(b) One plain sentence.**  The number of moments you need is about twice the expected number of
-marks in the window (so about $2c\log q$ at the target), the test then gives the *exact* empty-window
-probability from degree $\approx2t+1$ on, and above $r\approx2q\log q$ there is no empty window at all.
+Sample exact ladder (value = $1-M^*(m)$, certificate value, NOT $\Pr(N=0)$):
 
-**(c) How this lane reaches the prize, or that it cannot.**  It reaches it on one specific step: the
-moment method is *cheap*, $m^\*=O(\log q)$, exactly the "asymptotically cheap" branch of A3, and the
-value saturates at the true $p_0$.  It does **not** reach the prize alone, because (i) the ceiling
-Fact B says no window of length $r$ is empty at all above $r\approx2q\ln q$ — so the $c<1$ statement
-has a factor-2 margin only, and a proof needs $\Gamma_{\max}\ge cq\log q$ uniformly, which no moment
-method can supply (it is a *support* statement); (ii) the surplus value$_m/p_0$ at $m=m^\*$ is only
-$0.3$--$0.7$, so a uniform bound $\Pr(N=0)>\varepsilon$ at $r=cq\log q$ needs the slack to beat $p_0$
-uniformly in $q$, and the slope of the slack's geometric decay ($\rho\approx2.5$--$3.5$) is what a
-proof would have to bound from below.  The lane's contribution to a proof is therefore: **the ladder
-reduces to one inequality, $\mathrm{slack}_m(k,\nu)<p_0$, with the slack an explicit one-sided
-approximation error of $1$ by degree-$m$ polynomials on $\{1,\dots,k\}$ vanishing at $0$** — a
-classical Chebyshev-system problem, not a computation.
+| $q,t$ | $\lambda_r$ | $V(2t-3)$ | $V(2t-1)$ | $\Pr(N=0)$ | $m^*$ |
+|---:|---:|---:|---:|---:|---:|
+| 25,5 | 4.9923 | $-694/263655$ | $4021/2050650$ | $13/3906$ | 9 |
+| 25,6 | 5.9908 | $-4393/8056125$ | $97/368280$ | $1/2170$ | 11 |
+| 19,5 | 4.9869 | $-571/1120140$ | $5/16002$ | $5/16002$ | 11 |
+| 128,6 | 5.9996 | (deg 9) $-1697389/4485855528$ | $471415951/175772298240$ | $3515/924728$ | 11 |
+| 128,10 | 9.9994 | (deg 15) $-80674141/8991502084656$ | (deg 17) $3757563897/86449617462208$ | $25/346773$ | 16 or 17 |
 
-## 6. Files and commands
+The certificate value saturates: for $q=25,t=6$ the values are
+$-1083/217,\ -66391/182280,\ -65207/1464750,\ -10189/1432200,\ -4393/8056125,\ 97/368280,\ 1/2170,\ 1/2170,\dots$
+at $m=1,3,5,7,9,11,13,15,\dots$ — i.e. two degrees past $m^*$ the LP has already reached
+$\Pr(N=0)$ exactly.  So the ladder is not merely eventually positive, it is *exhausted* two
+steps past the threshold.
 
-| file | what | command |
-|---|---|---|
-| `windowlaw.py` | exact law of $N$ (interval-overlap sweep) | `python3 windowlaw.py 16 64` |
-| `crit.py` | exact max-mass LP + rational primal-dual certificates; brute-force anchor | `python3 -c "import crit"` |
-| `ladder_atom.py` | the table of §2 ($m^\*$, $m_c$, slack, $p_0^{\rm crit}$) | `python3 ladder_atom.py 16,19,25,27,31` |
-| `obstruction.py` | $\Gamma_{\max}(q)$; the exact witness $(y^\*,\beta,R)$ of §3 | `python3 obstruction.py 16,19,25,27,31` |
-| `replay_moments.py` | cross-review of the A lane | `python3 replay_moments.py` |
-| `replay_stein.py` | cross-review of the B lane | `python3 replay_stein.py 32 115` |
-| `ladder_atom_*.json` | exact results, certificates as rationals | |
+## A3. The law of m\*, and the model comparison
+
+Measured surface (rows decided on both sides; `—` = undecided, `inf` = $\Pr(N=0)=0$):
+
+| $q\backslash t$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 2 | 1 | inf | | | | | | | | |
+| 5 | 1 | 3 | inf | | | | | | | |
+| 9 | 1 | 3 | 5 | inf | inf | | | | | |
+| 16 | 1 | 3 | 5 | 7 | inf | inf | inf | inf | | |
+| 25 | 1 | 3 | 5 | 7 | 9 | 11 | inf | inf | inf | inf |
+| 32 | 1 | 3 | 5 | 7 | * | 11 | inf | inf | inf | inf |
+| 61 | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | 17 | inf |
+| 81 | 1 | 3 | 5 | 7 | 9 | 11 | 13 | 15 | inf | inf |
+| 128 | 1 | 3 | 5 | 7 | 9 | 11 | 11 | * | * | * |
+
+(`16`: $t_{\max}=4$, so $t\ge5$ have $\Pr(N=0)=0$; `32`: $t_{\max}=6$.)
+
+(`*` = certificate at an odd degree found, even-degree lower side not certified; the certificate
+degree is recorded in `exact_ladder_q128.json`.)  The full 381-row table, with every certificate,
+is in `exact_ladder_q128.json`.
+
+**Model family, exact.**  `model_ladder.py` rebuilds $F$ for the two model laws and runs the
+same exact simplex:
+```
+python3 model_ladder.py        # 8.5 min; model_ladder.json
+```
+Result: $m^*_{\text{binomial}}(q,t)=2t-1$ for **every** one of the 381 rows.  The Poisson limit
+$F_j=\lambda^j$ agrees on the 351 rows where its moment vector is realisable on $\{1,\dots,k\}$
+(it is infeasible on the other 30, where $\lambda^j$ outgrows what $k$ points can supply — itself a
+statement about how fast the factorial moments of a $k$-point law may grow).  So the model threshold
+is exactly $2\lambda_r-1$ up to the integer, and the Singer threshold agrees with it everywhere
+except the 13 exception rows and the 82 rows where the Singer target is false.
+
+**Answer to the question posed.**  It is *not* wildcard degree.  $m^*=2\lambda_r-1+O(1)$, so
+along $r=c\,q\log q$ (where $\lambda_r\to c\log q$) the required order is
+$m^*\approx 2 c\log q=\Theta(\log q)$ and $m^*/k\to0$.  The degree cost of the moment method is
+logarithmic.  What does *not* follow is a uniform tail bound: the certificate *value* at $m^*$
+decays like $\Pr(N=0)$ itself ($10^{-3}$ at $t=5$, $7\times10^{-5}$ at $t=10$), so the LP certifies
+existence at degree $O(\log q)$ but its quantitative bound vanishes geometrically in $\lambda_r$.
+
+## A4. The obstruction, named
+
+At degree $m^*-1$ the dual maximiser is an explicit $y\ge0$ of mass $\ge1$ with the same factorial
+moments as $N$ (all $j\le m^*-1$).  Two exact structural statements:
+
+* **Mass 1 is the threshold, and the mass is monotone.**  $M^*(1)=F_1=\lambda_r$ (all mass at
+  $n=1$), $M^*(k)=1-\Pr(N=0)$, and $M^*$ is non-increasing.  So the LP can certify exactly when
+  the moment vector stops being realisable with total mass $\ge1$.  Equivalently: *there is a
+  probability law on $\{1,\dots,k\}$ with the same first $m-1$ factorial moments as $N$.*  The
+  atom that $N$ carries at $0$ (the empty window) is invisible to factorial moments, so a law
+  supported on positive integers can mimic $N$ for as long as the moments do not grow fast enough
+  to force the mass back down.
+* **The extremal supports are ladder-shaped and small.**  Recorded supports (all in
+  `exact_ladder_q128.json`): $\{1,k\}$ at $m=2$; $\{1,3,4,6,7,9,10,k\}$ at $m=8$ for $q=25$;
+  $\{1,3,4,6,7,10,11,14,15,k\}$ at $m=10$ for $q=128$.  They consist of a block of consecutive
+  small nodes $1..\approx2\lambda$, interleaved with the far node $k$ that carries the highest
+  moments, i.e. the mass-$\ge1$ law is a *two-scale* object: mass near $n=1$ to hold the total,
+  plus a tiny mass at $n\sim k$ to reproduce $F_{m-1}$.
+* **Parity is empirical.**  Every one of the 261 exactly-determined $m^*$ is odd, and every one of
+  the 381 binomial-model rows is odd too, but this is a measured regularity of these occupancy laws
+  (see the $k=2$ counterexample in A2), not a consequence of LP duality.  It is why we run the ladder on odd degrees;
+  the even-degree value of $M^*$ is genuinely open here.
+
+## Cross-review (required, opposite lane): the Stein cost
+
+I replayed the B-lane's whole $q\le81$ surface with independently written code
+(`crossreview_stein_full.py`, `crossreview_stein.py`), sharing no function with
+`stein/stein_gaps.py`: gaps recomputed by sorting residues, thresholds by bisection, then the
+integer-CDF Wasserstein sum for $B^*$ and the comonotone identity, all in `Fraction`.
+
+```
+python3 crossreview_stein_full.py
+TOTAL rows 375, exact agreement 375, mismatches 0
+census B*:  {'<1': 259, '=1': 10, '>1': 0}
+rows with B*=1 but Var(W)!=0: []
+```
+All 375 saved rows of $q\le81$ (375 = 269 with $\lambda>0$ + 106 with $\lambda=0$) reproduce
+exactly: $\lambda_r$, $\Pr(W_r>0)$, $\operatorname{Var}W_r$, $B^*_r$.  The census confirms the
+B-lane's claim that $B^*\le1$ with equality only where $W_r$ is deterministic.  Spot rows from
+their REPORT also reproduce: $q{=}8,r{=}20$: $B^*=3/4$; $q{=}32,r{=}115$: multiplicities
+$\{0{:}180,1{:}690,2{:}30\}$, $\lambda=5/6$, $\Pr(W>0)=4/5$, $B^*=113/150$;
+$q{=}81,r{=}361$: $B^*=2257/5112$ (their 0.4415); $q{=}128,r{=}627$: $B^*=11219/34608$ (0.3242);
+$q{=}16,r{=}48$: $B^*=2/3$.
+
+**On the B-lane identity: confirmed, not corrected.**  `stein/REPORT.md` states
+$B^*=\operatorname{Var}W/\lambda-1+2J$ with $J$ the equality probability $\Pr(W^s=W)$ in the
+comonotone coupling.  My replay confirms it **exactly in all 269 nondegenerate rows**
+(`stein_identity_check.py`).  An earlier version of this report filed
+$B^*=1-\operatorname{Var}W/\lambda+2\mathbb E[(W^s-W-1)_+]$ as a "correction": that was wrong, the two
+forms are algebraically identical.  With $D=W^s-W\ge0$, $\mathbb E D=\rho=\operatorname{Var}W/\lambda$,
+$$\mathbb E[(D-1)_+]=\sum_{j\ge2}\Pr(D\ge j)=\rho-1+\Pr(D=0)
+\;\Longrightarrow\;
+1-\rho+2\mathbb E[(D-1)_+]=\rho-1+2\Pr(D=0).$$
+The withdrawn "numerical discrepancy" came from checking the identity against $\Pr(W^s=W+1)$ (i.e.
+$\Pr(D=1)$) instead of $\Pr(W^s=W)=\Pr(D=0)$.
+
+What *is* worth recording is a sharpening of the report's remark that
+$B^*=1-\operatorname{Var}W/\lambda$ "to 0.087".  Over the whole $q\le81$ surface the Fano deficit is
+hit **exactly** in **259 of the 269** nondegenerate rows, and the largest deviation anywhere is
+$|B^*-(1-\rho)|=199/7104=0.0280$ at $q=61,r=310$.  The inequality
+$B^*\ge|\operatorname{Var}/\lambda-1|$ holds in every row.
+Their $\Pr(W_r>0)=1$ claim at $c\le0.6$ and the model asymptotic
+$B^*_{\text{model}}=k^{-c}(1+c^2\log^2k)(1+o(1))$ are consistent with my replay; I did not
+independently re-run the $c$-thresholds beyond the saved rows.
+
+---
+
+## (a) What I need from whom
+
+* **B-lane member:** replay 3 of my rows end-to-end (`run_exact.py --qmin 25 --qmax 25`, then
+  `verify_certificates.py`) with your own simplex, and tell me whether you reproduce
+  $m^*(25,5)=9$ with $E[P(N)]=4021/2050650$ and the degree-8 obstruction of mass $3433201/3427515$.
+* **A-lane member with a better LP:** settle the 37 rows where only the odd side is certified by
+  computing $M^*(m)$ at **even** $m$.  Nothing here decides it: even-degree certificates exist
+  (the $k=2$ counterexample in A2 shows one that attains $\Pr(N=0)$ exactly), so the question is
+  quantitative, and it is genuinely open.
+* **Coordinator:** the cross-review of the Stein lane needs the $c$-threshold rows re-run, not
+  just the $tq$ ladder.
+
+## (b) One plain sentence for the owner
+
+The moment test does not need a wild degree: it certifies at degree about $2\lambda_r$, i.e.
+$\Theta(\log q)$ along the logarithmic target, exactly like the random-spacings model — but the
+quantitative bound it produces shrinks like $\Pr(N=0)$ itself, so it proves *that* long gaps exist,
+not *how often*.
+
+## (c) Can this lane reach the prize?
+
+Not by itself. The degree obstruction is dead: $m^*=\Theta(\log q)$, the LP is computable at the
+target scale, and it turns positive exactly when the model says it should. But the *value* at
+$m^*$ decays geometrically in $\lambda_r$, and its positivity is equivalent to the existence of
+the very gap being sought, so the LP is a certificate scheme, not an estimate. To reach the prize
+this lane needs one extra input: a proof that $M^*(2\lambda_r-1)<1$ uniformly for $r=c\,q\log q$,
+$c<1$ — i.e. a uniform lower bound on the Fano deficit of the *moment* functional rather than of
+$W_r$. That is a statement about the Singer factorial moments $F_j$ at order $2\lambda_r$, which
+is now a finite, exactly computable object at every $q$; the 13 exception rows show it is delicate but not hopeless.
+
+## Files
+
+| file | what |
+|---|---|
+| `moments_fast.py` | exact $F_j$, histograms, $\Pr(N=0)$ for $q\le128$, $t\le10$ |
+| `lpcore.py` | exact rational LP primitives (solve, $Q$ values, witness checks), exploratory float LP |
+| `exsimplex.py` | exact primal simplex for odd degree, from the always-feasible basis $\{1,\dots,m\}$ |
+| `evenwit.py` | exact lower-side witnesses at even degree (float supports, subsets of the odd optimum, lift family, bounded swap search) |
+| `run_exact.py` | the ladder: bisection on odd degree + both exact certificates → `exact_ladder_q128.json` |
+| `verify_certificates.py` | independent re-check of every stored certificate |
+| `model_ladder.py` | the same ladder for the binomial and Poisson model laws → `model_ladder.json` |
+| `crossreview_stein*.py` | independent replay of the B-lane surface (375 rows, 0 mismatches), the identity history, the J census |
+| `stein_identity_check.py` | confirms $B^*=\rho-1+2\Pr(W^s=W)$ on 269/269 rows; exact Fano deficit in 259/269, max deviation 199/7104 |
