@@ -549,6 +549,19 @@ the double limit `t = c log q`, which is the prize's regime.
 efficiency is `1.000`. The open question at `2t+1` is whether it decays to zero or to a positive floor below
 `0.43`.
 
+**And the `t = 100` value is certified twice, independently, and rational.** A second worker rebuilt the whole
+certificate from scratch — 201 factorial equations, 201 strictly positive dual weights, exact mass/value
+duality, analytic feasibility at every positive integer, and a rational exponential-tail argument — giving
+`eff_Poisson(201) < 43/100` in exact arithmetic, with the same value `.4205980109277173`. The fixed-`t`
+transfer was proved a second time by a different method (perturbing the strict dual masses), and
+`eff(39) < eff(40)` was confirmed, so both non-monotonicity points (`9→10` and `39→40`) now have two
+independent confirmations each. I verified the values up to `t = 20` myself; the `t = 100` value is accepted
+on two independent exact implementations plus a third replay of the intermediate range.
+
+**The four questions left on link 1, in order:** does `eff(2t+1)` tend to zero or to a positive floor below
+`0.43`; does degree `3t` keep its efficiency as `t` grows; and — the only one the prize touches — the double
+limit `t = c log q`, which neither result addresses.
+
 **But one extra `t` of degree removes the link entirely.** At degree `3t`:
 
 | `t` | `eff_poisson(3t)` |
