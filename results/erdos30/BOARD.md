@@ -53,6 +53,12 @@ for `R` against `9` for `S` separates the homometric pair where the difference s
 `k² − N = O(N^{3/4})`. **A bound right on 79 of 107 small cases and still asymptotically short** is the clearest
 warning in this project that small-case agreement is not strength.
 
+**Fourth exercised case — first to beat counting on a set:** the ordered-layer autocorrelation bound (`ρ(d) ≥ k−1−r`
+from extending the unique pair representing `d = a_j − a_i`, `j−i = r`) gives `R` bound `8`, `S` bound `7`, where
+diameter counting gives `8` for both. So it is **strictly stronger than counting on `S`** and separates the pair by
+producing a better bound, not merely a different number. It is not asymptotic: on large near-optimal sets it is much
+weaker than counting, because the layer count grows with `k` while `k` is what we want to bound.
+
 **Durable asset:** an exhaustive line-only oracle now reproduces `G(2..13)` and every `h(1..107)` exactly, cross-checked
 by a second independently written solver. Any future candidate inequality can be tested against exact truth.
 
