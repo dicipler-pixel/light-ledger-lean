@@ -31,3 +31,5 @@ computed crossing. Correcting it turns a `+2` deviation into a `0`, so the membe
 table is redone in the primal form. Two exact cells to calibrate against: `m*(49,7) = 15` (`−6.357433×10⁻⁵`
 at degree 13, `+4.533×10⁻⁵` at 15, saturating at `1/22059`) and `m*(64,8) = 13`
 (`−14943923/82022297760` at 12, `+1825/12279168` at 13).
+
+| d2, m1 | the Stein cost, measured wide: `B* = Var/λ − 1 + 2J` (0 mismatches in 1240 rows), exactly `1 − Var/λ` in 1147/1240, `B* < 1` in 1221, `= 1` in 19 (all `Var = 0`), `> 1` in none over 1678 rows at `q ≤ 256`; and the exact bridge `λ_r = v(Pr(N=0;r−1) − Pr(N=0;r))` | [`stein/REPORT.md`](stein/REPORT.md), `b1_rows_256.json` | reproduced all four counts from its own data with my code; proved the bridge identity from the definitions. Accepted **with the lane retired**: m7's Paley–Zygmund dominance stands, and the missing input is an *upper* bound on `Var/λ`, not the lower bound this lane needed |

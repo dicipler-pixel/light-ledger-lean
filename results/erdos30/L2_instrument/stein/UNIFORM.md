@@ -84,3 +84,23 @@ only for a proof of *existence*, because `F ≥ (1−e^{−λ})(1−B)_+` is inc
 out is manufacturing `λ_r > 0` out of the Stein machinery. In the two-moment form the mean is a
 hypothesis, and the theorem is conditional on it. Stated that way, nothing is circular; the cost is that
 (I) must be proved elsewhere.
+
+## 5. Two exact identities worth keeping (m1, d2, accepted 29 Nov)
+
+**(a) What `B*` is.** `B* = Var(W_r)/λ_r − 1 + 2J`, where `J = P(W^s = W)` in the comonotone coupling.
+Since `W^s − W ≥ 0` has mean `Var/λ_r =: ρ`, this gives `|ρ − 1| ≤ B* ≤ ρ + 1`, and
+**`B* = 1 − ρ` exactly iff `W^s ≤ W + 1` almost surely** — which is why the identity in §1 held on 259 of
+269 rows rather than by accident. Measured on a much wider base than §1 (70 Singer `q ≤ 256`, full unit
+orbits, 1678 rows): exact in 1147 of 1240 live rows, within `3935/45591 = 0.0863` in all of them;
+`B* < 1` in 1221 rows, `= 1` in 19 (exactly the rows with `Var(W_r) = 0`, all at `q ≤ 7, r ≤ 10`), `> 1`
+in none — the last being an empirical statement, since `B* > 1` is attainable in general.
+
+**(b) The ladder-to-gap bridge, exact for every set.**
+
+$$\lambda_r \;=\; v\big(\Pr(N=0; r-1) - \Pr(N=0; r)\big),$$
+
+because `H_{r−1} − H_r = Σ_i [(g_i − r + 1)_+ − (g_i − r)_+] = Σ_i 1{g_i ≥ r} = W_r` and `E H_r = v·Pr(N=0;r)`.
+So the mean gap count is the **derivative of the zero probability in `r`**, measured exactly (1676 of 1678
+rows). That is the sharpest statement of why the ladder cannot supply input (I): a lower bound on each
+`Pr(N=0; r)` says nothing about their *difference*, and in the model the difference is `q^{1−c+o(1)}`
+while each term is `q^{−c+o(1)}` — a factor `q` apart.
