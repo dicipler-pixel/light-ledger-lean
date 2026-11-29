@@ -166,6 +166,28 @@ sum catches defects the gaps separately miss) is the lead worth carrying.
 order where the LP stops certifying. Either one, done uniformly, is a genuine gap theorem — and the gap theorem
 is what the saving law needs.
 
+## L2 live, 29 Nov: the degree ceiling was the table's, not the method's
+
+**Answer to "push the polynomial degree until the LP stops certifying": it does not stop at a fixed
+degree.** The certificate has an exact dual — *value* `= 1 −` (largest mass of a nonnegative measure on
+`{1..k}` matching the first `m` falling moments) — so the ladder can always be resumed, and the honest
+measure of cost is the minimal certifying degree `m⁎`.
+
+**Measured, exactly, on every saved row: `m⁎ = ⌈2E N⌉ − 1 = 2r/q − 1`, independent of `q`.**
+91 decidable rows (`q = 3…81`, `t = 1…5`), **zero mismatches**; 5 rows undecided only because the saved
+moment order stops at 10 or 6; 5 rows with `Pr(N=0) = 0` behave correctly. Both sides of every crossing
+are exact rational certificates (at `q=25,r=125`: degree 8 gives `−5686/3427515`, degree 9 gives
+`+4021/2050650`). At the window the prize needs, `r = c q log q`, this is **degree `2c log q − 1`,
+logarithmic** — a certificate there needs degree ~20–30, not `k`.
+
+**What that changes.** The degree is not the obstruction. The missing quantity is now: the `F_j` for
+`j ≤ 2c log q` in closed form, or one-sided bounds strong enough to keep the dual's maximum mass below 1.
+That is a sharper target than "push the degree", and it is the one the lane should be judged on.
+Evidence, proof of the duality, and the exact certificates: [`L2_instrument/poly/HIERARCHY.md`](L2_instrument/poly/HIERARCHY.md),
+`L2_instrument/poly/degree_ladder.py`, `ladder_all.json`. **Not proved:** the law itself (91 exact points,
+no exception), and a uniform-in-`q` bound (open). Swarm `smx1f7u04` is on both halves, with reciprocal
+cross-reviews: the moment-ladder members replay the Stein work and the Stein members replay the ladder.
+
 **Closed on this lane, each with its own proof:** CRT/covering (`Γ*_v ≥ 1 + Σ(Γ_i−1) ≤ k` for Singer); spectra
 and moments (all unit images share one spectrum; a zero-free moment-space construction shows the moments cannot
 imply even one empty interval); second-moment extremes (blocked by dependence). **Exact so far:** the pairwise

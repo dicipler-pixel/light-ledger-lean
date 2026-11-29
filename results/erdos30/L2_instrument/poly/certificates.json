@@ -1,0 +1,74 @@
+[
+  {
+    "q": 25,
+    "r": 75,
+    "t": 3,
+    "roots": [
+      1,
+      3,
+      4,
+      6,
+      7
+    ],
+    "polynomial": "-x**5/504 + x**4/24 - 55*x**3/168 + 85*x**2/72 - 53*x/28 + 1",
+    "lower_bound": "452/22785",
+    "lower_bound_decimal": 0.019837612464340574,
+    "empty_fraction": "55/1302",
+    "consequence": "some unit image has an empty 75-window, equivalently Gamma >= 76"
+  },
+  {
+    "q": 31,
+    "r": 93,
+    "t": 3,
+    "roots": [
+      1,
+      3,
+      4,
+      6,
+      7
+    ],
+    "polynomial": "-x**5/504 + x**4/24 - 55*x**3/168 + 85*x**2/72 - 53*x/28 + 1",
+    "lower_bound": "553/36410",
+    "lower_bound_decimal": 0.015188135127712167,
+    "empty_fraction": "443/10923",
+    "consequence": "some unit image has an empty 93-window, equivalently Gamma >= 94"
+  },
+  {
+    "q": 25,
+    "r": 100,
+    "t": 4,
+    "roots": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "polynomial": "-x**7/25920 + x**6/720 - 133*x**5/6480 + 77*x**4/480 - 18403*x**3/25920 + 2527*x**2/1440 - 787*x/360 + 1",
+    "lower_bound": "4751/878850",
+    "lower_bound_decimal": 0.005405928201627126,
+    "empty_fraction": "22/1953",
+    "consequence": "some unit image has an empty 100-window, equivalently Gamma >= 101"
+  },
+  {
+    "q": 31,
+    "r": 124,
+    "t": 4,
+    "roots": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9
+    ],
+    "polynomial": "-x**7/25920 + x**6/720 - 133*x**5/6480 + 77*x**4/480 - 18403*x**3/25920 + 2527*x**2/1440 - 787*x/360 + 1",
+    "lower_bound": "10712/2457675",
+    "lower_bound_decimal": 0.0043585909446936634,
+    "empty_fraction": "1217/109230",
+    "consequence": "some unit image has an empty 124-window, equivalently Gamma >= 125"
+  }
+]
