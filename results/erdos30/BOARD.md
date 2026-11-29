@@ -210,6 +210,52 @@ and moments (all unit images share one spectrum; a zero-free moment-space constr
 imply even one empty interval); second-moment extremes (blocked by dependence). **Exact so far:** the pairwise
 dependence, with a favourable sign; the `K = ⟨p,−1⟩` coset reduction (`s = 6m`).
 
+## L2 closed for the session: the degree question is answered, and the wall has moved
+
+Swarm `smx1f7u04` (8 members, `deepseek-v4.1-flash`, 150 min) ended solved with **8 accepted** lanes.
+What the lane now knows, each item exact and replayed by me independently of the member that found it:
+
+**(a) The degree question is answered.** The polynomial test has an exact dual — *certificate value*
+`= 1 −` (largest mass of a nonnegative measure on `{1..k}` matching the first `m` falling moments) — so the
+ladder never "stops", it **terminates**: writing the law of `N` as `(1−p₀)ν + p₀δ₀`, the value is
+`p₀ − slack_m`, `m*` is where the zero atom beats the moment-space slack, and past `m_c ≤ 1 + max{N_a}` the
+value equals `Pr(N=0)` exactly. Measured over **737 determined cells** (`q ≤ 81`, four laws):
+`m* − (2t−1) ∈ {−2:3, −1:6, 0:649, +1:70, +2:9}`, never more than 2, in both directions, and **not a
+function of `λ = E N` alone** (`m*(19,5) = 11` where `⌈2λ⌉−1` predicts 9). At `r = c q log q` this is
+**degree `2c log q + O(1)`** — the method is degree-cheap, never wildcard, `m*/k → 0`.
+
+**(b) It reaches much further than the record said.** Exact rational certificates of a gap `≥ r = 2.1 q log q`
+at `q = 41, 53, 59, 61, 64`, the largest `r = 559 = 8.73q` at degree 17 — against `4q` before. I checked
+each against `Γ_max` computed by enumerating every unit (`326, 490, 522, 568, 568`), and the list is
+credible because it stops at 64: at `q = 81`, `Γ_max = 712 < 2.1·81·log 81`. Of 115 rows, **2** stop for
+degree; the rest stop because `Pr(N=0) = 0`, i.e. the target is false. **The ceiling is the real gap size,
+not the method.**
+
+**(c) The Stein lane is retired, with a proof it cannot be repaired by moments.** `B* = Var/λ − 1 + 2J`
+exactly (measurable wide: `B* = 1 − Var/λ` in 1147 of 1240 rows), but Paley–Zygmund
+`Pr(W>0) ≥ λ²/(λ²+Var W)` **dominates it on every row ever computed** (means 0.557 against 0.136, true
+0.587), and an explicit law with `(mean, EW², EW³) = (14/5, 54/5, 224/5)` fixed has `B*` crossing 1 — so no
+fixed-order moment argument can bound `B*`.
+
+**(d) What the fraction statement needs, exactly.** `Pr(Γ≥r) ≥ ε` follows from **(I)** `λ_r ≥ λ_0` and
+**(II)** `Var(W_r) ≤ λ_r²(1/ε−1)`, both uniform in `q`. **(I) is the one missing quantity**, and it is a
+one-gap statement: the ladder bounds `Pr(N=0)` below but not its derivative, and the exact bridge
+`λ_r = v(Pr(N=0;r−1) − Pr(N=0;r))` shows why — at `r = c q log q` the difference is `q^{1−c+o(1)}` against
+`q^{−c+o(1)}` for each term, a factor `q` short.
+
+**(e) Three clearing negatives, each proved.** The multiplicative side is at the random level and its
+scaled-interval covering is vacuous at second order (`r ≤ v`). The input data is certified (70/70 perfect
+difference sets) but the multiplier stabiliser is `⟨p⟩` of order `3m`, so there are `φ(v)/(3m)` distinct
+images — which corrects every trial-count argument in the project, including the "best of 4096 multipliers"
+Gumbel shift. And the right null model is the **hypergeometric** (uniform `k`-subset), not the binomial:
+`k(k−1) = v−1` forces `F_1 = kr/v` and `F_2 = r(r−1)/v` exactly, and that model's `m*` is exactly `2t−1`
+on all 211 cells, while the binomial drifts.
+
+**The next move this leaves.** (I) is now the whole problem on this lane: prove `λ_r ≥ λ_0` for
+`r = c q log q`, `c < 1`. Everything else is machinery. Evidence: [`L2_instrument/`](L2_instrument/),
+[`ACCEPTED.md`](L2_instrument/ACCEPTED.md), [`poly/HIERARCHY.md`](L2_instrument/poly/HIERARCHY.md),
+[`stein/UNIFORM.md`](L2_instrument/stein/UNIFORM.md).
+
 ## Closed: L1 — the analytic bound, at its own ceiling
 
 `F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I
