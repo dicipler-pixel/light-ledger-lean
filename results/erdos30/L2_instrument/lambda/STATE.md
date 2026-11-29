@@ -962,3 +962,44 @@ window, which is the quantitative form of m8's `O(q)` ceiling. What a proof owes
 
 *(Finite verification worth recording: at `q = 128, c = 1` the single window `[0,621)` already has
 `GOOD = 1554` good units, so (S1) at `c = 1` is verified exactly for `q ≤ 128` from that window alone.)*
+
+## 23. The whole lane is one variance inequality with an absolute constant — stated with its constants
+
+Everything in §§5–22 is a route to `(I)`: `λ_r ≥ λ_0 > 0` at `r = c q ln q`. Reduce them to what each
+actually needs, and only one of them is not carrying a second unproved input.
+
+| route | what it needs | what it avoids | what it delivers at `r = c q ln q` |
+|---|---|---|---|
+| Fejér cap + telescoping (§5) | vacancy bound `p_r ≥ β q^{−c}` **and** `Γ ≤ 2q^{3/2}+2` | — | `λ_r > (β/3) q^{1/2−c}` |
+| ladder / LP certificate (§§8, 15, 18) | `value_Singer(3t) ≥ 0.83 value_model(3t)` | — | same order, constant `0.22` |
+| **concentration (§6)** | **`Var(H_{r−1}) ≤ C A²`** | Fejér cap, vacancy bound, LP comparison, stabiliser | `λ_r ≥ 1/(1+C)` |
+| joint certificate (§13) | its `b = 0` constraint with `q_0` (see the note in §20) | — | `≈98 %` of `λ_r` at `(25,2)` only |
+
+So the concentration route is the only one whose *entire* unproved input is a single inequality with an
+absolute constant, and the measurements now pin that constant on a wide range:
+
+| `c` | measured `max C` | where | `1/(1+C)` |
+|---|---|---|---|
+| 0.25 | 0.0032 | (256, L=355), my own computation | **0.9968** |
+| 0.5 | 0.066 at `q = 256`; **0.094** over all cells | (256, L=710) mine; §6 sweep | **0.914** |
+| 1.0 | **2.1204** at (256, L=1420) | my own computation | **0.320** |
+
+(`smx22zblu` m1, on 57 sets including nine above `q = 256` and four with `m ≥ 2`: `C ∈ [1.6377, 1.8503]`
+at `c = 1` for `q ≥ 257` and `[0.0333, 0.0380]` at `c = 0.5` — no growth in `q`. Its 57 sets do not
+include `q = 256`, which is why its maximum is `1.85` and the all-cells maximum is `2.13`.)
+
+**Therefore the sharpest statement of the target the project can make is:**
+
+> Prove `Var(H_{q ln q − 1}) ≤ 2.13 A²` for every prime power `q`. Then `Pr(Γ ≥ q ln q) ≥ 0.319` for every
+> `q`, hence `max_u Γ(uD) ≥ q ln q`, hence `s_k ≥ k ln k` — the log law with constant 1 — for the Singer
+> family. Nothing else is needed: no Fejér cap, no vacancy bound, no LP comparison, no stabiliser.
+
+and the cheaper version, if a smaller `c` will do: `Var(H_{½q ln q − 1}) ≤ 0.094 A²` gives
+`Pr(Γ ≥ ½q ln q) ≥ 0.914`, hence `s_k ≥ ½ k ln k`.
+
+**Two cautions, both of which have burned this lane before.** (i) `C` is *measured*, and a measured
+constant is not a bound: what is needed is a proof that it does not drift, and the previous round's
+`0.635` is the standing reminder of what happens to a constant that is only measured (§21). (ii) The
+`c = 1` constant `2.13` looks worse than the `c = 0.5` constant `0.094` by a factor 23, but the quantity
+that matters is not `C`, it is the pair `(c, 1/(1+C))`: `c = 1` with `0.32` delivers twice the saving of
+`c = ½` with `0.91`. If a swarm is aimed at this, it should be aimed at the `c = 1` inequality.
