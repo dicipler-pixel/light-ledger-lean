@@ -93,11 +93,13 @@ no gap ceiling and the Singer set does — the expected failure, not a contradic
 
 **L5 — every image carries a log-scale gap, and the constant is 0.626, not 0.635.** `Gamma_min(q) := min`
 over the `M` distinct images of the largest gap: `Gamma_min/(q ln q)` over `16 <= q <= 256` runs from
-`0.6347` at `q = 163` up to `2.885` at `q = 2`, and above `256` it keeps falling — `0.6315` at `q = 431`,
+`0.6347` at `q = 163` up to `2.885` at `q = 2`, and above `256` it dips — `0.6315` at `q = 431`,
 `0.6262` at `q = 433`, global minimum `0.6261818` over 188 prime powers `q <= 2003` (swarm `smx22zblu` m8,
 reproduced by me at `q = 163, 431, 433` with an independent construction). So the interval quoted here was
-wrong at the bottom end: it is `[0.6262, 0.992]`, not `[0.635, 0.992]`, and the ratio is *decreasing*, so
-no positive constant is known to be a floor. `Gamma_max/(q ln q) in [1.623, 2.808]`. The proved
+wrong at the bottom end: it is `[0.6262, 0.992]`, not `[0.635, 0.992]`. The ratio **dips, it does not
+decay**: `0.6347` at `q = 163`, `0.6262` at `q = 433`, then back up to `0.6767` at `q = 1009` (all units,
+verified twice) and `≥ 0.7038` on samples to `q = 8192`, so a floor near `0.62` is what the data support.
+`Gamma_max/(q ln q) in [1.623, 2.808]`. The proved
 Fejer cap `R_q` satisfies `R_q / Gamma_max in [1.264, 2.344]` over `16 <= q <= 256`, and is never violated
 anywhere (`1.00` at `q = 3`) — within a factor 2.34 of the truth.
 

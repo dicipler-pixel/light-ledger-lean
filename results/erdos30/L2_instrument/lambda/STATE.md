@@ -844,9 +844,8 @@ translation-invariant:
 | 433 | 187923 | 434 | 40608 (=121824/3) | 1646 | **0.626182** |
 
 m8's global minimum over 188 prime powers `q ≤ 2003` (15,559,316 images) is `0.6261818`, at `q = 433`, and
-it reports the ratio tracking the exact random-composition benchmark at `obs/model = 1.046…1.076` and
-falling. So there is **no known positive floor** for the per-image statement, and `0.635` is not merely
-slightly wrong: it is the wrong kind of statement.
+it reports the Singer-to-benchmark ratio `obs/model = 1.046…1.076` and falling. **The shape is a dip, not a
+decay** — see the correction below.
 
 **What survives.** `S1` — *some* image has a gap `≥ c q ln q` — is untouched: `Γ_max/(q ln q)` is
 `1.79…2.81` and `E_u Γ/(q ln q)` tracks `1 + γ/ln q` (Gumbel). And `λ_r ≥ 1` with no averaging survives
@@ -862,9 +861,21 @@ ladder-plus-Fejér chain delivers `0.22 q^{1/2−c} = 0.22`. **The chain is two 
 truth at the one `c` where it is supposed to match it** — which is the argument for aiming the swarm at
 `Γ` directly rather than at the certificate.
 
-*Corrections propagated to five files on 29 Nov: §14 here, `results.md` L5 / V3 / §5, `ACCEPTED_3.md`,
-`BOARD.md`, `SINGER_GAP_LITERATURE.md`. The nine-`q` sentence in §14 is kept as the historical claim with
-the correction attached, not deleted.*
+**A correction to the paragraph above (same day, `smx22zblu` m7, verified by me).** I wrote that the ratio is
+*decreasing* and that there is no positive floor. That is wrong: the ratio **dips and then recovers**.
+m7 enumerated all 660,960 units at `q = 1009` and got `Γ_min = 4723`, i.e. `0.676748` — and I reproduced it
+from my own construction of `D` (`v = 1019091 = 3·37·9181`, `k = 1010`, certified, all units):
+`Γ_min = 4723` at `u = 71380`, ratio `0.676748`, and `mean/(q ln q) = 1.0859` against `1 + γ/ln q = 1.0835`.
+Sampled to `q = 8192`, m7 gets `min ≥ 0.7038 q ln q`. So:
+
+* **`0.635` is still false** — `0.6347` at `q = 163` and `0.6262` at `q = 433` both stand;
+* the infimum on the computed range is `0.6262`, **at `q = 433`**, and the ratio *rises* above it;
+* so a positive floor near `0.62` is not excluded at all — it is what the data now suggest. What is false is
+  the *specific* constant `0.635` and the reading that the quantity is drifting to nothing.
+
+The honest one-liner: the per-image statement "every image has a gap `≥ c q ln q`" is *refuted* for
+`c = 0.635` and *supported* for `c ≤ 0.626` on everything computed, with a dip near `q ≈ 430` that nothing
+in the record explains. Whether the infimum is attained or drifts is open.
 
 ### §21 addendum: the union foothold I proposed in `smx22zblu`'s brief is closed, and here is by how much
 
@@ -1017,3 +1028,32 @@ i.e. the same far-band statement with the computable terms moved to the right. S
 it makes the problem easier; it is that it states the one unproved thing with no second unproved input
 attached — and it makes explicit that the far band cannot be avoided, only bounded. Anyone who reads §23 as
 "we no longer need the far band" has read it wrong.
+
+### §23 addendum: the projection route is real but linear, and needs stating per image (`smx22zblu` m5)
+
+**The two lemmas hold.** For `d | v` let `n_a = #{x ∈ D : x ≡ a mod d}`. Then `Σ_a n_a² = k + v/d − 1`
+exactly: the sum counts pairs at a difference divisible by `d`, the nonzero multiples of `d` number
+`v/d − 1`, and each nonzero residue is realised once by `λ = 1` — so `π_d(D)` is a relative difference set
+with its second moment pinned. And a void interval of `π_d(D)` inside `[0,d)` **is** a void interval of `D`,
+since `π_d` is the identity there; hence `Γ(E) ≥ L_d(E)`. Verified: Lemma A holds for every proper divisor
+at `q = 151, 163, 181, 193, 199`.
+
+**It beats the trivial bounds, and it stays linear.** Largest cyclic gap of `π_{v/3}(D)` for the
+`constructions256.json` set: `270` at `q = 151`, `340` at `163`, `328` at `181`, `355` at `193`, `493` at
+`199` — against trivial `v/k = q` and `1.5k` (`228, 246, 273, 291, 300`), so it exceeds *both* at all five.
+Maximised over all images it is `722` at `q = 151` and `799` at `q = 199`; but divided by `q ln q` that is
+`0.95` at `151` falling to `0.60` at `199`, so the growth is linear in `q`, not `q ln q`. The route cannot
+reach the log scale without the same statement one level down.
+
+**The quantity must be indexed by the image, and that is the third time this has bitten the lane.**
+`π_d` does not commute with multiplication, so `L_d(uD)` depends on `u`; and translating `E` moves the
+non-wrapping interval inside `[0,d)`. Only the **cyclic** version is translation-invariant, and since
+`Γ(E+t) = Γ(E)` one is entitled to translate freely — so the canonical bound is the largest **cyclic** gap
+of `π_d(E)`, and the canonical table is `max over images E and proper divisors d | v`. m5's published
+`L(q)` values (`341` at `q = 151`, `312` at `q = 199`) are none of `L(D)`, `max_E L(E)` or the mean, i.e.
+they are θ-indexed; the lemmas are unaffected, the table is not canonical.
+
+*The count of times this lane has confused a generator-indexed quantity with a canonical one: `D` itself
+(§20), the `X_REFERENCE` `T` column (§20 addendum), and now `L(q)`. The rule that would have caught all
+three: any quantity defined from a chosen `D`, a chosen translate, or a chosen window is a function of
+that choice, and the record must say which.*
