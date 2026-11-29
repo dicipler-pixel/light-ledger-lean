@@ -51,6 +51,20 @@ residuals sit at `k = 31,399–31,403` where `s` jumps `209,164 → 360,232` in 
 `k = 32,755–32,758` where `s` is ~29× the model's prediction — artefacts of how the table was assembled, not
 mathematics. The fit survives them; the reader should know they are there.
 
+## The structural bounds are too loose to decide (28 Nov)
+
+For every **planar cyclic difference set** — hence every Singer affine cut — `Γ ≥ ⌊3(k−1)/2⌋ + 1` and
+`Γ² − 1 ≤ 4qv²/k²`, so with `s = k − 1 + Γ`:
+
+$$k + \lfloor 3q/2\rfloor \;\le\; s_k \;=\; O(k^{1.5}).$$
+
+That range **cannot separate log growth from a fixed power** — it contains both. So the structural route does
+not decide the law, and the empirical fit remains the only evidence. A separate exact computation built a
+**1,000,002-mark** Ruzsa ruler from the CRT conditions (`Γ = 21,166,253`, `L = 999,983,833,753`,
+`s = 20,166,251`, which I checked equals `k² − L` exactly, with a primitive-root legality proof) — and its
+`s/k = 20.2` is markedly *worse* than the multiplier-searched Singer sets at `k = 40,000` (`39.8`), so the
+Ruzsa family is the weaker one at scale, as it was at `p ≤ 499`.
+
 ## One construction-side route closed (28 Nov)
 
 **Products do not amplify.** A nontrivial Cartesian product of modular Sidon sets repeats directed differences
