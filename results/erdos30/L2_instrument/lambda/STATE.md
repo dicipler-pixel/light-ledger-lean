@@ -241,8 +241,26 @@ $$\underbrace{p_r \ge \text{value}_\text{Singer}(2t+1)}_{\text{ladder}}
 
 with `c₁ = 0.69`, `c₂ = 0.12`, `c₃ = 0.79` measured; and then m4's Fejér route gives
 
-$$\lambda_r \;>\; \tfrac13 c_1c_2c_3\, q^{1/2-c} \;=\; 0.019\,q^{1/2-c},
-\qquad\text{i.e. } (I)\ \text{at}\ c\le\tfrac12\ \text{with}\ \lambda_0 = 0.019.$$
+$$\lambda_r \;>\; \tfrac13 c_1c_2c_3\, q^{1/2-c},
+\qquad\text{i.e. } (I)\ \text{at}\ c\le\tfrac12\ \text{with a constant } \lambda_0 = \tfrac13 c_1c_2c_3.$$
+
+**CONSTANTS CORRECTED (m6, d5, accepted).** I first published `c₂ = 0.12`, `c₁ = 0.69`, `λ_0 = 0.019`. Both
+constants were measured in the wrong regime. My cells had `t = 4…8` at `q ≤ 256`, and at small `q` with large
+`t` that puts `r` next to the *largest* gap (`r/Γ` up to `0.96`), whereas the prize's window `r = c q log q`
+sits at `r/Γ ≈ c/2`. Recomputed at fixed `c` with `m = 2t+1`, `t = round(c log q)`:
+
+| `c` | `value_Singer/value_model` | `r/Γ_max` |
+|---|---|---|
+| 0.5 | **0.8626 – 1.1112** | 0.18 – 0.31 |
+| 0.75 | **0.8824 – 1.2344** | 0.28 – 0.44 |
+| 1.0 | **0.9673 – 1.5776** | 0.40 – 0.67 |
+
+So in the regime that matters `c₂ ≥ 0.86`, and the `0.12` came from the `r/Γ ≥ 0.9` corner. And `c₁` is not
+`0.699` but about `0.6`: `eff_model(2t+1)` falls from `0.788` to `0.684` as `t` runs 4 to 10 at `q = 256`,
+with the Poisson limit reaching `0.608` at `t = 16`. **The corrected chain constant is `λ_0 ≈ 0.14`, not
+`0.019`** — seven times better, and the burden has moved: the model side now carries it (`0.6` and *falling*,
+so a uniform version needs the rate of decrease), while the Singer-to-model comparison is essentially free
+(`0.86` and up).
 
 **What is and is not proved.** Nothing in the chain is proved yet, but both unproved links are now
 statements about **explicit rational LP values** whose moments are closed-form — no gap distribution, no
@@ -463,3 +481,17 @@ only shows up out of sample. And the `m_c` question is the truncation subtlety f
 one — I verified at `(25,5)` (`maxN = 11`, `|supp| = 12`, parity inactive) that both give 11, with
 `value(10) = 61661/26658450 ≠ p_r` and `value(11) = 13/3906 = p_r`. Both formulas are right; the
 convention must be stated.
+
+## 17. The remaining link, named (m6, d5, accepted)
+
+The cross-review harness replayed the whole ledger from scratch (70/70 sets, `p_558`, `p_559`,
+`λ_559 = 1/72`, eight `m*` values against the archive's exact rationals, `C = Var(H)/A² ∈ [0.617, 3.343]`,
+`eff_model(2t+1) ∈ [0.6993, 0.8163]`, and d6's and d7's numbers digit for digit). With the two constant
+corrections in §10, the composition now has one hard link left:
+
+> **`eff_model(2t+1) ≥ 0.6` for the hypergeometric moment sequence**, uniformly, with the rate at which it
+> decreases in `t` made explicit.
+
+That statement contains **no difference-set content at all** — it is about `F_j = (k)_j(r)_j/(v)_j` and an
+explicit rational LP. The Singer-to-model comparison is `≥ 0.86` and rising, so it is not where the
+difficulty is. That asymmetry is the clearest division of labour this lane has produced.
