@@ -51,6 +51,20 @@ residuals sit at `k = 31,399–31,403` where `s` jumps `209,164 → 360,232` in 
 `k = 32,755–32,758` where `s` is ~29× the model's prediction — artefacts of how the table was assembled, not
 mathematics. The fit survives them; the reader should know they are there.
 
+## The mechanism: the largest gap is the maximum of random spacings (28 Nov)
+
+The multiplier search on the Ruzsa family behaves like random spacing, and the statistics say so exactly. Over
+4096 candidates at `k = 1,000,002`: mean `Γ/p = 14.39601` against the harmonic number `H_k = 14.39273` (0.02%
+above it), spread `1.26244` against the Gumbel scale `π/√6 = 1.28255`, Kolmogorov–Smirnov `0.01088`. So the
+saving is `s ≈ c·k log k` **mechanically**: the gap is the maximum of `k` near-uniform spacings, its mean is
+`H_k`, its fluctuations are Gumbel, and the best witness over 4096 candidates sits in the upper tail
+(`Γ/(v/k) = 21.17` against `H_k = 14.39`, roughly `H_k + ln 4096`).
+
+**The family constant differs and that is not a discrepancy.** The published envelope at `k = 40,000` has
+`s/k = 39.8` against `log k = 10.6` (≈ `3.75 log k`); the Ruzsa family at `k = 10⁶` gives `s/k = 20.2` against
+`log k = 13.8` (≈ `1.5 log k`). Both are `c·k log k` with different `c` — the log law is about the **exponent**,
+not the constant, and no family examined has polynomial saving.
+
 ## The range extended, and what it does and does not say (28 Nov)
 
 **Witnessed range.** A fresh exact Singer construction at `q = 65,521` gives a **65,522-mark** ruler with
