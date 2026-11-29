@@ -16,3 +16,18 @@ that a uniform `B* ≤ 1−δ` together with `λ_r → ∞` makes the good-multi
 `≥ δ`, not 1 — tending to 1 needs `Var(W_r)/λ_r → 0`. More importantly, `λ_r ≥ λ_0` is **not in the
 record**: the ladder's only surrogate is `λ_r ≥ Pr(N=0) ≥ value(m)`, and at `r = c q log q` that is short
 by a factor `v/k ≈ q`. So (I) is the single missing quantity, not the coupling cost.
+
+## Rejected, and why (kept on the record)
+
+**d7, m6 — family robustness, rejected once.** The lane is the right test: run the same instruments on the
+Bose–Chowla half of `constructions256.json` (not perfect, so `F₂ ≠ r(r−1)/v`) and on the binomial model,
+to see whether any headline number is a Singer artefact. Its conclusion survived; its table did not.
+`stageB_81.json` reports `m*(25,6) = 13`; the exact value is **11** — the primal LP at degree 11 has
+optimum `c·F = 97/368280`, witness rechecked against all 26 constraints, while degree 12 gives
+`89/253890` and degree 13 gives `1/2170 = Pr(N=0)` exactly. The cause is visible in its own
+`stageC_81.json`: the max-mass LP returned `None` from `m = 11` on, and 13 was a fallback rather than a
+computed crossing. Correcting it turns a `+2` deviation into a `0`, so the member's law `m* = 2t−1` is
+*stronger* than claimed — but the deviation histogram `{0:185,+1:37,+2:7,−1:1}` cannot be quoted until the
+table is redone in the primal form. Two exact cells to calibrate against: `m*(49,7) = 15` (`−6.357433×10⁻⁵`
+at degree 13, `+4.533×10⁻⁵` at 15, saturating at `1/22059`) and `m*(64,8) = 13`
+(`−14943923/82022297760` at 12, `+1825/12279168` at 13).

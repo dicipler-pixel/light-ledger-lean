@@ -82,6 +82,17 @@ that is still **degree `O(log q)`**, not `O(q)`. The exact surface is being comp
 (`exact_primal.py --mmax 24 --out exact_primal.json`, run as job `jmx1flha3`); the law is quoted as
 measured, with the exception above stated, until that finishes.
 
+**Which numbers are authoritative.** The `91` rows above come from `degree_ladder.py`, which solves the
+max-mass form in floating point and then *verifies the witness exactly*; that verification catches an
+infeasible witness but not a suboptimal one, and a suboptimal witness can only make the certificate value
+too small, i.e. `m⁎` too large. The authoritative table is `exact_primal.py`, which solves
+`max c·F s.t. Σ_j c_j (n)_j ≤ −1` in exact rationals in the primal form (`m` variables, `k` constraints —
+well conditioned where the `k`-variable max-mass form fails outright). It has been run over the whole grid
+and is the source for the deviations quoted below; where the two disagree, the primal wins. The same
+distinction caught a member's table: a max-mass LP that returned `None` at high degree was backed up by a
+rescaled float value, putting `m⁎(25,6)` at 13 instead of **11** (exact witness `c·F = 97/368280`, all 26
+constraints rechecked; see `ACCEPTED.md`).
+
 ## 3b. Where the `2t − 1` comes from: the Poisson model costs exactly `2λ` degrees
 
 Replace the Singer moments by the **model** `F_j = λ^j` — the falling-factorial moments of a Poisson
