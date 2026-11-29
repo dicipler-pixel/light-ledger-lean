@@ -128,7 +128,14 @@ So the whole conjecture is the statement that the *optimal* saving is `k^{1+o(1)
 
 The data cannot yet separate the two, and the separation is the whole question.
 
-**What to do.**
+**Running now:** a six-member swarm on the law past `k = 40,178` — extend the construction search, solve the
+maximal-gap problem for the Singer family, look for any family with polynomial saving (which would refute the
+prize), and fit the two laws properly on the 40,079 orders in hand. Cross-reviews required. Heuristic to test:
+for a random multiplier the largest circular gap of `k` points in `≈ k²` slots is `≈ k log k` (Gumbel), so the
+**log law is the predicted one**; `s/(k log k)` currently runs `2.54, 3.07, 3.27, 3.76` at `k = 100, 10³, 10⁴, 4·10⁴`
+and has not stabilised either.
+
+**What to do.****What to do.**
 1. **Push `k`.** The same construction machinery (Singer/Bose–Chowla/Ruzsa with multiplier search) can be run past 40,178 marks; a decade of `k` would settle which law holds empirically.
 2. **Find a theoretical reason for one law.** If the saving is `c·k(log k)^a`, say why; if it is `k^{1+δ}`, the prize falls and the answer to Erdős 30 is *no*.
 3. **Either way, record it.** A proof that `s_k ≥ k^{1+δ}` along a sequence is a disproof of the conjecture and would be the single largest result available to this project, and it needs no upper-bound theory at all — only better constructions than Singer's.
