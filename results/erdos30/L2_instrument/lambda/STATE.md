@@ -898,3 +898,39 @@ available and only `~0.64 k² ~ q²` ratio hits, this is a near-equidistribution
 short intervals — not something the `(v,k,1)` axioms control (§3's no-go) and not something the stabiliser
 supplies. That is a cleaner description of the remaining hard core than the brief had, and it is the shape
 any future direction has to attack.
+
+## 22. Three exact identities that are now theorems, not observations (`smx22zblu` m4, verified)
+
+**A planar difference set is 3-term-AP-free, and this is one line.** If `a, a+w, a+2w ∈ D` with `w ≠ 0`
+then `(a+w) − a = w` and `(a+2w) − (a+w) = w`, the same nonzero residue realised by two distinct ordered
+pairs, contra `λ = 1`. Nothing about Singer, finite fields or primitivity is used — it holds for every
+`(v,k,1)` set and every image, since multiplying by a unit preserves differences.
+
+m4 proved the same statement by a finite-field argument (`1, y, y²` inside a 2-dimensional `F_q`-space
+forces `y ∈ F_q`, as `[\mathbb{F}_{q³}:\mathbb{F}_q] = 3` is prime). That proof is correct and it is a
+*third* independent route to a special case of m4's own Lemma A from the `d7` round ("a repeated gap gives
+two different ordered pairs with the same difference"). It was submitted as "new here"; **it is not new,
+and the record should not say so.** What follows from it *is* new to the record:
+
+**Theorem.** For every `(v,k,1)` cyclic difference set with `v = q²+q+1`, `k = q+1`, and every unit image:
+
+$$H_3 \;=\; \sum_i (g_i - 3)_+ \;=\; (q-1)^2 , \qquad \lambda_3 \;=\; k - 2 .$$
+
+*Proof.* `H_3 = Σ_i (g_i − 3)_+ = (v − 3k) + Σ_{g_i<3}(3 − g_i) = (v − 3k) + 2n₁ + n₂`, where
+`n_j = #{i : g_i = j}`. Difference `j` is realised by exactly one ordered pair (`λ = 1`), so `n₁, n₂ ∈ {0,1}`;
+`n₁ = 1` because a pair at distance 1 is necessarily consecutive; `n₂ = 1` because the unique pair at
+distance 2 is consecutive **unless** a mark lies between, which is a 3-term AP and is excluded. So
+`2n₁ + n₂ = 3` and `H_3 = q² − 2q − 2 + 3 = (q−1)²`. Then `W_3(u) = k − n₁ − n₂ = k − 2` for every image,
+so `λ_3 = k − 2`. ∎
+
+**Verified** in every image of all 70 certified prime powers — 273,728 distinct images — and at `q = 433`
+from my own construction (`H_3 = 186624 = 432²`, `n₁ = n₂ = 1`, differences 1 and 2 realised by
+`(62641, 62642)` and `(18907, 18909)`, both consecutive). So §5's "`λ_3 = k − 2` holds exactly", which was
+recorded as a numerical coincidence on 14 values of `q`, is now a theorem for every `q` — and `H_3` is an
+exact vacancy count, which the ladder could previously only bound.
+
+**What it does not give.** `H_3` is the cheapest member of the family `H_r`; the identities above are the
+`r = 3` end of the ladder and nothing here says anything about `H_r` at `r = cq ln q`. m4's order-count is
+the reason: Bonferroni over the `r`-window needs order `Θ(c ln q)` at the prize scale, and the exact
+diagonal treatment alone reaches only `r ≲ 1.7q`. The inclusion–exclusion route therefore dies at
+`r ≍ q`, one factor `ln q` short, which is the same shortfall as everywhere else in this lane.
