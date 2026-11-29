@@ -530,6 +530,25 @@ Poisson limit (fixed `t`, `q → ∞`, where `F_j → t^j` and `p_hyp → e^{−
 It crosses `0.6` near `t = 17` and keeps falling (≈ `0.821 − 0.109 log t` over this range). My earlier
 `c₁ = 0.6` was therefore a value at `t ≈ 10…16`, not a uniform constant.
 
+**EXTENDED TO `t = 100`, AND THE TARGET IS REFUTED (m2, d6, accepted).** With exact lattice-kernel
+polynomials plus exact representing measures — which certify the global LP optimum without running a simplex
+— the sweep runs over every `t = 1…100` with no undetermined cells:
+
+| `t` | 20 | 38 | 39 | 100 |
+|---|---|---|---|---|
+| `eff(2t+1)` | .5686 | **.49951** | **.49876** | **.42060** |
+
+So `eff(2t+1) ≥ 0.6` is **false** for every large `q` at `t ≥ 38`, and no uniform constant above `0.43`
+survives to `t = 100`. The sequence is **not monotone**: I verified a rebound at `9 → 10` myself
+(`eff(9) = 0.663142 < eff(10) = 0.664768`), so no monotonicity proof is available either. And the transfer
+is proved: `eff_hyp(q,t) = eff_Poisson(t) + O_t(1/q)` with strict dual certificates, so the refutations hold
+for all large `q` **at fixed `t`** — with the constant allowed to depend on `t`, so nothing is claimed about
+the double limit `t = c log q`, which is the prize's regime.
+
+**None of this is a statement about the model, only about stopping at `2t+1`** — at degree `3t` the
+efficiency is `1.000`. The open question at `2t+1` is whether it decays to zero or to a positive floor below
+`0.43`.
+
 **But one extra `t` of degree removes the link entirely.** At degree `3t`:
 
 | `t` | `eff_poisson(3t)` |
