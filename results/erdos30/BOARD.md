@@ -140,6 +140,21 @@ and has not stabilised either.
 2. **Find a theoretical reason for one law.** If the saving is `c·k(log k)^a`, say why; if it is `k^{1+δ}`, the prize falls and the answer to Erdős 30 is *no*.
 3. **Either way, record it.** A proof that `s_k ≥ k^{1+δ}` along a sequence is a disproof of the conjecture and would be the single largest result available to this project, and it needs no upper-bound theory at all — only better constructions than Singer's.
 
+## Live: the dependent-multiplier tail estimate
+
+The saving IS the largest circular gap: for a Singer set `v = k²−k+1`, cutting at the largest gap gives
+`s = Γ − k + 1`. The mechanism is identified (mean `Γ/(v/k)` matches `H_k` to 0.02%, spread matches `π/√6`,
+KS 0.01088 over 4096 candidate multipliers at `k = 10⁶`) — and the **obstacle is dependence**: the multipliers
+are not independent, first and second moments cannot give the `k^{−c}` empty tail, and the second-moment
+extreme argument is blocked outright. A six-member swarm is on it now: prove the tail for the Singer multiplier
+group, characterise the dependence, attack the covering/packing form directly, or push a class where the upper
+side is in reach. Cross-reviews required.
+
+**Atlas leads, kept faithful and separate:** [`ATLAS_LEADS.md`](ATLAS_LEADS.md) — the two-lamp landing clock
+separates rulers that share all 36 rank-gap tags but improved no exclusion on the eight frozen 15-mark cases;
+the composition finding (four measured gaps generate all six published gap conditions, and grouping by their
+sum catches defects the gaps separately miss) is the lead worth carrying.
+
 ## Closed: L1 — the analytic bound, at its own ceiling
 
 `F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I
