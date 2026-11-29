@@ -429,3 +429,37 @@ cells and consistent with 37/37 and 38/38 saturation matches.
 
 **And the sentence that replaces my wrong one:** *the ladder already carries ≥ 95% of the true empty-window
 probability by degree `2t+3`, so what is missing is a tail bound, not a better certificate.*
+
+## 16. The right benchmark, and the first data past `q = 256` (m8, d4, accepted)
+
+**The benchmark.** Since `k(k−1) = v−1` forces `F_1` and `F_2` to match the uniform `k`-subset exactly,
+
+$$p_\text{hyp} = \binom{v-r}{k}\Big/\binom{v}{k}$$
+
+is the **exact** vacancy probability of the random model — not the exponential approximation I had been
+using. It is the canonical reference and the only meaningful constant in the problem.
+
+**Measured over all 70 sets** (`r = round(c q ln q)`), `p_r/p_hyp`:
+
+| `c` | min | median | max |
+|---|---|---|---|
+| 0.5 | 0.9756 | 1.0038 | 1.0471 |
+| 0.75 | 0.9304 | 0.9968 | 1.1216 |
+| 1.0 | 0.8578 | 0.9783 | 1.4475 |
+
+So the Singer vacancy is within a factor 1.45 of the random one everywhere and within 5% typically, and
+`p_r ≥ 0.799 q^{−c}` overall (`≥ 0.955 q^{−c}` for `q ≥ 100`), `λ_r ≥ 0.764` everywhere. **A2's residual
+content is a constant against an explicit benchmark, not an exponent** — that framing is the right one.
+
+**Out of sample, and this is the first evidence not drawn from the 70-set file.** Three new Singer sets
+(`q = 257, 263, 269`) built and certified here. I rebuilt `q = 263` myself, certified all **69432**
+nonzero differences distinct, enumerated the 54432 distinct images, and reproduced `p_r =
+2165617/629896176 = 0.003438` against `p_hyp = 0.003550` — **ratio 0.9683**, the reported value to the
+digit. No degradation past `q = 256`.
+
+**Two corrections taken.** `(LD)` needs `C = 5`, not 4.25: `maxN/t` reaches `4.31` at `(263, 4.18)`, which
+only shows up out of sample. And the `m_c` question is the truncation subtlety for the third time:
+`m_c = |supp| − 1` in the **support-restricted** LP, `m_c = maxN + [maxN even]` in the **unrestricted**
+one — I verified at `(25,5)` (`maxN = 11`, `|supp| = 12`, parity inactive) that both give 11, with
+`value(10) = 61661/26658450 ≠ p_r` and `value(11) = 13/3906 = p_r`. Both formulas are right; the
+convention must be stated.
