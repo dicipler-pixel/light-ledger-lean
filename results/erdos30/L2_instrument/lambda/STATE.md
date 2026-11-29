@@ -171,10 +171,10 @@ $$\lambda_r \;\ge\; \frac{v\,V}{R_q-r}\qquad (V \le p_r,\ p_{R_q}=0).$$
 I reproduced the first row completely (`Γ_max = 568`, `p_558 = 5/149796`, `p_559 = 1/33288`,
 `λ_559 = 1/72` exactly) and confirmed the bound sits just below the truth.
 
-**The diagnostic is the valuable part.** At `q = 64` the certificate contributes `V/p_r = 0.596` and the
-telescoping contributes `0.911`, so the summation is *not* the lossy step — the loss is in the certificate
-being about 60% of the vacancy probability. That is the first measurement separating the two, and it says
-improving the ladder, not the summation, is what matters.
+**WITHDRAWN (corrected in §15).** I first wrote here that the certificate contributes `V/p_r = 0.596` against
+`0.911` for the telescoping, and concluded the ladder was the lossy step. **Both numbers were wrong**: at
+`(64,559)` the certificate is `V/p_559 = 0.9109` and the telescoping is *exact* (`v p_559/(R−r) = 1/72 =
+λ_559`). See §15 for the correct statement, which is about the degree, not about the certificate.
 
 **Scoping, which must travel with the numbers.** The amplification is strong at `r = 559` only because
 `R − r = 9`. At the target threshold `r = c q log q` the factor is `v/(R−r) ~ q^{1/2}`, i.e. exactly
@@ -404,3 +404,28 @@ theorem, but it is the first statement in the lane that gives `λ_r ≥ 1` outri
 
 *(Wording to keep straight: the implication needs EVERY image. For a single image `W_r > 0` gives only
 `λ_r ≥ 1/φ(v)`, which tends to 0.)*
+
+## 15. Correction: the loss is the degree, not the certificate (m2, d1, accepted)
+
+**My §8 diagnostic was wrong.** At `(64,559)` the degree-17 certificate is `V/p_559 = 0.9109` — not `0.596`
+— and `v p_559/(R_q−r) = 1/72 = λ_559` **exactly**, so the telescoping loses nothing at that cell. Both
+factors are near-perfect there and the composition is essentially exact.
+
+**The correct statement is degree-dependent.** `eff(m*)` has median **0.389** over 349 exact cells
+(`t = 4..12`, `q ≤ 256`, none undetermined), and `value(2t+3) ≥ 0.9555 p_r` — so the ladder loses 60% only
+if you insist on the minimal degree, and 4% two to three degrees higher. Bounded cost: `m(eff ≥ 1/2) − m* ∈
+{0:73, 1:41, 2:234}`, **bounded at 2 and flat in `t` and `q`**; `m(3/4) − m* ≤ 4`, `m(9/10) − m* ≤ 6`.
+
+**The mechanism, exact.** `slack(m) = p_0 − value(m) = Σ_{n≥1} p_n|P_m(n)|` — the loss is exactly the mass
+sitting where the optimal polynomial's zeros are *not*. At `(256,2048)` degree 13 the polynomial is `−4.487`
+at `n = 24` where `p_24 = 3×10⁻⁸`, i.e. it spends its negativity where there is no mass; at degree 15 the
+efficiency moves `0.088 → 0.683` once it relocates.
+
+**A sharper theorem.** `m_c = N_max + [N_max even]` **exactly** (not merely `≤ √(2r)+2`), verified on 22
+cells and consistent with 37/37 and 38/38 saturation matches.
+
+**Three cells my surface was missing**, all confirmed from scratch: `(11,4) = 8`, `(13,4) = 9`,
+`(32,5) = 8` — deviations `+1, +2, −1` against `2t−1`, in `q` values (11, 13) that had no row at all.
+
+**And the sentence that replaces my wrong one:** *the ladder already carries ≥ 95% of the true empty-window
+probability by degree `2t+3`, so what is missing is a tail bound, not a better certificate.*
