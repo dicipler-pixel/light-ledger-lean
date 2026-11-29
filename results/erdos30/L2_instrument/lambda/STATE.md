@@ -934,3 +934,31 @@ exact vacancy count, which the ladder could previously only bound.
 the reason: Bonferroni over the `r`-window needs order `Θ(c ln q)` at the prize scale, and the exact
 diagonal treatment alone reaches only `r ≲ 1.7q`. The inclusion–exclusion route therefore dies at
 `r ≍ q`, one factor `ln q` short, which is the same shortfall as everywhere else in this lane.
+
+### §22 addendum: the concentration constant past `q = 256`, and the overlap table (`smx22zblu` m1)
+
+Two measurements worth carrying, both from an independently built instrument (order-3 recurrence from
+Newton's identities instead of discrete logs; 57 certified sets, the 46 primes in `[257,521]` plus twelve
+prime powers with `m ≥ 2`).
+
+**The concentration constant does not grow.** `C_r = Var(V_r)/A_r²` over distinct images, at
+`r = round(c q ln q)`, on `q ≥ 257`: `C ∈ [1.6377, 1.8503]` at `c = 1` and `[0.0333, 0.0380]` at `c = 0.5`,
+with the `m ≥ 2` rows (`q = 289, 343, 361, 529`) sitting inside the prime band. So §6's reduction holds
+with `C = 1.86` at `c = 1` — not the `3.343` the earlier table topped out at — on nine sets beyond its
+range. It is still a measured constant, not a bound.
+
+**The multiplicity trap is settled by computation.** `|Stab(D)| = 3m` for all 57 sets including `m ≥ 2`
+(`18` at `q = 64`, `24` at `q = 256`), `M·|Stab| = φ(v)` in every row. That is what makes "average over
+units = average over distinct images" legitimate everywhere in this lane, and it is now verified beyond the
+26 prime powers it rested on.
+
+**The overlap, in exact numbers.** For the single window `[0,r)`: `GOOD(r) = φ(v) − |D^*·(B^*)^{-1}|` where
+`D^* = D ∩ ℤ_v^*` and `B^* = {1 ≤ j ≤ r−1 : (j,v) = 1}`, and `GOOD(r) ≥ 1` already gives (S1) at `r` from
+that one window. The required overlap `(pairs − φ(v))/pairs` runs `0.117` at `(q,c) = (49,1)`, `0.566` at
+`(64,1)`, `0.953` at `(128,1)`, `0.995` at `(125,1)` — the union bound has essentially no slack left at the
+window, which is the quantitative form of m8's `O(q)` ceiling. What a proof owes is an **upper** bound on
+`|D^*·(B^*)^{-1}|`, equivalently a lower bound on the multiplicative autocorrelation
+`Σ_{b ≠ b' ≤ r−1} #{d ∈ D^* : d b'/b ∈ D}` — the small-denominator ratio-set statement again.
+
+*(Finite verification worth recording: at `q = 128, c = 1` the single window `[0,621)` already has
+`GOOD = 1554` good units, so (S1) at `c = 1` is verified exactly for `q ≤ 128` from that window alone.)*
