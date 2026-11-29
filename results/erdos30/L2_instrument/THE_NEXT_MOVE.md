@@ -126,6 +126,21 @@ At `q = 29` (`v = 871 = 13·67`) the CRT bound is `15`, while the actual multipl
 **So the large gaps are not a CRT alignment phenomenon** — they are genuine fluctuation, consistent with the
 Gumbel picture and inconsistent with any structure-decomposition explanation.
 
+## The dependence, exact at pairwise order (29 Nov)
+
+For Singer `D` with `q = p^m`: Frobenius gives `pD = D` and reflection gives `Γ(−u) = Γ(u)`, so `K = ⟨p,−1⟩`
+has order `s = 6m` and the gap search collapses to `M/s` cosets. For any `K`-invariant `f`:
+
+$$\sum_t C_f(t) = 0,\qquad C_f = \operatorname{Var}(f)\ \text{on } K,\qquad
+\text{mean } C_f \text{ off } K = -\frac{s\,\operatorname{Var}(f)}{M-s},$$
+
+so a random off-`K` pair is bad with probability `β² − sβ(1−β)/(M−s)` — **below** the independent value `β²`.
+The pairwise correction therefore points in the **favourable** direction: no persistent positive dependence,
+which is what the Gumbel picture needs and what a crude second-moment argument could not have told us.
+63,312 images over 30 Singer sets, reduced to 10,519 `K`-cosets; nearby-unit correlations show no persistent
+positive dependence either. **Fixed ratios and higher-order coset dependence remain open** — that is the next
+rung of the tail estimate, and it is now the only one left standing between the structure and the law.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
