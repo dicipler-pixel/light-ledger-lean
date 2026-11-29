@@ -51,6 +51,20 @@ residuals sit at `k = 31,399–31,403` where `s` jumps `209,164 → 360,232` in 
 `k = 32,755–32,758` where `s` is ~29× the model's prediction — artefacts of how the table was assembled, not
 mathematics. The fit survives them; the reader should know they are there.
 
+## The range extended, and what it does and does not say (28 Nov)
+
+**Witnessed range.** A fresh exact Singer construction at `q = 65,521` gives a **65,522-mark** ruler with
+`L = 4,291,420,410`, `s = 1,712,074` (checked: `k² = L + s` exactly), all 4,293,066,962 nonzero ordered modular
+differences verified — but after a **200,000-sample** multiplier search, not an exhaustive one. Its `s/k = 26.1`,
+against `39.8` for the published sets at `k = 40,000`: **it extends the witnessed range and does not advance the
+envelope.** Both fitted laws predict 38–40 there, so the construction is below what the envelope would give.
+
+**Published selected records through `k = 2,097,125`** (cube20 page 2, unwitnessed). On the 17 usable rows — three
+excluded as internally inconsistent — the log law still wins: SSE `0.0754` against `0.1177`, `ΔAIC 7.56`,
+leave-one-generating-`q`-out `0.0978` against `0.1718`. Weaker than the 3,532 margin on the full table, same
+direction, at four times the largest `k` fitted before. **This is the strongest empirical support the log law has,
+and it is evidence, not proof.**
+
 ## The structural bounds are too loose to decide (28 Nov)
 
 For every **planar cyclic difference set** — hence every Singer affine cut — `Γ ≥ ⌊3(k−1)/2⌋ + 1` and
