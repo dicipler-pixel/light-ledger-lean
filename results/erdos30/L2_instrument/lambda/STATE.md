@@ -96,3 +96,34 @@ and the remaining object is an explicit rational LP value rather than a gap dist
 **not** uniformly bounded — `0.0001` at `t = 1`, `0.03` at `t = 10`, `0.003` at `t = 12`, i.e. it collapses
 as `r` approaches the largest gap — so the composition lives in the window where the target actually sits,
 and any statement of it must say so.
+
+## 6. The best reduction: concentration of the empty-window count (m1, d4, accepted)
+
+Let `Y = H_{r−1} = Σ_i (g_i − r + 1)_+ = Σ_{s≥r} W_s`, so `Y > 0 ⟺ Γ ≥ r`, and `A := E Y = v P₀(r−1)`.
+Then
+
+$$\operatorname{Var}(Y) \le C A^2 \;\Longrightarrow\; \Pr(\Gamma\ge r) \ge \frac{1}{1+C}
+\ \text{ and }\ \lambda_r \ge \frac{1}{1+C},$$
+
+the second by Markov (`F ≤ λ_r`). The strict form `Var(Y) < C'A²` forces `A > 0` by itself.
+
+**Why this is the best of the three reductions:** `A > 0` is *free* — it is exactly what the moment ladder
+certifies at any degree — so the only missing input is a relative-variance bound on the empty-window count.
+The others need a positivity hypothesis (m6) or a vacancy bound (m4).
+
+**And it is true where it matters, measured exactly** (`Y`'s moments are exact over the distinct images,
+since `H_{r−1}(u)` is the number of empty `(r−1)`-windows of `uD`):
+
+| `c` | `A` | `C = Var(Y)/A²` over `q = 25…256` |
+|---|---|---|
+| 0.5 | 85.7 → 3134 | **0.0154 → 0.0940** |
+| 1.0 | 28.9 → 324 | **0.617 → 3.343** |
+
+So `Pr(Γ ≥ r) ≥ 1/(1+C) ≥ 0.23` and `λ_r ≥ 0.23` uniformly on that range, with no separate positivity input.
+
+**Caveat to keep.** A Poisson-like regime would give `Var ≈ A` and hence `C ≈ 1/A → 0`, which is stronger
+than needed; the measured `C` of 1–3 at `c = 1` is consistent both with genuine concentration and with
+near-independence, and the data cannot yet distinguish them. Also the converted form
+`Σ_{a,b}(Q(a,b) − p(a)p(b)) ≤ C v² P₀²` must keep `p(a) = Pr_u(uD misses the window at a)` **dependent on
+`a`**: it is invariant in `a` only after averaging over `u`, and treating it as constant replaces `C` by a
+factor of the number of window classes.
