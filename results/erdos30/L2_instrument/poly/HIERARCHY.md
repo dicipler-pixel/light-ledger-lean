@@ -83,6 +83,21 @@ that is still **degree `O(log q)`**, not `O(q)`. The exact surface is being comp
 (`exact_primal.py --mmax 24 --out exact_primal.json`, run as job `jmx1flha3`); the law is quoted as
 measured, with the exception above stated, until that finishes.
 
+**The surface, wide (m4, d1, 381 rows, `q ≤ 128`, `t ≤ 10`).** An independent exact table — same primal
+form, its own moments module — covering all 44 prime powers to 128. On the five cells I recomputed from
+scratch it agrees exactly: `m*(64,8) = 13`, `(49,7) = 15`, `(19,5) = 11`, `(25,6) = 11`, `(64,5) = 9`.
+261 rows decided on both sides; the deviation histogram is
+
+$$m^\star-(2t-1)\in\{-2:\ 7,\ 0:\ 248,\ +2:\ 6\},$$
+
+so the scatter is `±2`, symmetric, and `2t−1` holds in 95% of decided rows. 82 further rows have
+`Pr(N=0) = 0` exactly (no certificate at any degree), and 37 have only one side determined.
+**All 261 decided values are odd** — a genuine regularity of these occupancy laws, but *not* a theorem:
+`m*` can be even. Counterexample, exact: the law `N ∈ {0,2}` with `P(N=2) = 3/5` (so `k = 2`,
+`F₁ = F₂ = 6/5`, `Pr(N=0) = 2/5`) has degree-1 value `−1/5` and degree-2 value `+2/5`, so `m* = 2`; the
+witness is `P(x) = (x−1)(x−2)/2`, feasible because the LP constrains `P(n) ≤ 0` only on `n = 1..k` and not
+on all of `ℕ`. Oddness is therefore a conjecture about occupancy laws, not a parity lemma.
+
 **Why it terminates rather than stops (m3, d6).** Factoring the law of `N` as `(1−p₀)ν + p₀δ₀`, the
 moment vector only ever sees `(1−p₀)ν`, so the maximum mass factorises as `M_m = (1−p₀)M̃_m(ν)` and the
 certificate value is
