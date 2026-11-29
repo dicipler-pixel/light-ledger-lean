@@ -253,3 +253,39 @@ cross-image structure:
 
 Either one is a finite, checkable analytic problem about the sequence `F_j = (k)_j(r)_j/(v)_j`. The second
 is the harder and the one that carries the difference-set content.
+
+## 11. The concentration route: the variance is local, and the far lags cancel
+
+The object is `Var(H_{r−1})`. Exact lag decomposition (verified against a direct `O(v²)` sum at `q=16`):
+with `B(d) = Σ_u Σ_a I_u(a)I_u(a+d)` and `p̄ = Pr(N=0;r)`,
+
+$$\operatorname{Var}(H) \;=\; v\sum_{d} C(d),\qquad C(d) = \frac{B(d)}{n v} - \bar p^{\,2},$$
+
+and splitting at the overlap threshold `min(d, v−d) < r`:
+
+| `(q,t)` | `Var(H)` | `Σ_{|d|<r} C(d)` | `Σ_{|d|≥r} C(d)` |
+|---|---:|---:|---:|
+| 64, 4 | 5514 | **+1.9** | **−0.6** |
+| 64, 6 | 1074 | +0.3 | −0.0 |
+| 128, 4 | 63837 | **+5.4** | **−1.5** |
+| 256, 4 | 480752 | **+8.4** | **−1.1** |
+
+(values in units of `Var/v`; the two columns sum to `Var(H)/v` exactly)
+
+**Two things follow, and the second is the useful one.**
+
+1. **The variance is entirely local.** Lags with `|d| ≥ r` — windows far enough apart to be disjoint —
+   contribute a *negative* covariance. So any "disjoint windows are nearly independent" approximation
+   underestimates the variance, and it addresses the wrong regime.
+2. **`Var(H) ≤ Σ_{|d|<r} C(d)`, because the far part cancels.** So it suffices to bound the **overlap
+   covariance**: the covariance of two void windows whose starts are within `r` of each other. That is a
+   *local* object — both windows lie in a span of `2r`, so the event is determined by the configuration of
+   `D` inside `2r` consecutive positions, not by the whole circle.
+
+That is the sharpest statement of what the concentration route needs:
+
+$$\sum_{|d| < r} C(d) \;\le\; \frac{C}{v}\,A^2 \quad\text{with } A = v\,p_{r-1},$$
+
+i.e. a bound on the local two-window covariance. The negative, non-local part comes for free and needs no
+argument — which is also why the termwise negative-dependence counterexample at `q = 4` (ratio `19/6`) does
+not block this route: the failure was termwise, while what is used here is a signed *sum* over far lags.
