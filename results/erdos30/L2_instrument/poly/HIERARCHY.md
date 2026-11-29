@@ -70,7 +70,8 @@ rational simplex, both primal and dual agreeing to the last digit) gives
 | exact certificate value | `−14943923/82022297760` | `+1825/12279168` |
 
 so **`m⁎(64,512) = 13`, not `15`.** The deviations go **both ways**: at `(q,t) = (49,7)` the exact value
-is `m⁎ = 15` against `2t − 1 = 13`, i.e. two degrees *more* than the law predicts. (Both from
+is `m⁎ = 15` against `2t − 1 = 13`, and at `(19,5)` it is `m⁎ = 11` against 9 — two degrees *more* than the
+law predicts in both cases. (Both from
 `exact_primal.log`, exact rational simplex; the surface is still running.) So the law `m⁎ = 2t − 1` is
 **not universal** in either direction; it holds on every row with `t ≤ 6` and misses by 2 in both
 directions at `t = 7, 8`. What survives, and is what the lane actually needs:
@@ -81,6 +82,17 @@ measured `m⁎/t ≈ 1` for `t ≤ 6` and `1.63` at `(64,8)`. At the window the 
 that is still **degree `O(log q)`**, not `O(q)`. The exact surface is being computed
 (`exact_primal.py --mmax 24 --out exact_primal.json`, run as job `jmx1flha3`); the law is quoted as
 measured, with the exception above stated, until that finishes.
+
+**Why it terminates rather than stops (m3, d6).** Factoring the law of `N` as `(1−p₀)ν + p₀δ₀`, the
+moment vector only ever sees `(1−p₀)ν`, so the maximum mass factorises as `M_m = (1−p₀)M̃_m(ν)` and the
+certificate value is
+
+$$\text{value}_m \;=\; p_0 - \text{slack}_m,\qquad p_0^{\rm crit}(m) = 1 - 1/\widetilde M_m(\nu),$$
+
+so **`m⁎` is exactly the degree at which the zero atom beats the moment-space slack**, and the ladder
+saturates at `m_c ≤ 1 + max{N_a}` — from that degree on the value *equals* `Pr(N=0)` and never changes.
+That is the precise answer to "push the degree until the LP stops certifying": it does not stop, it
+terminates, and the termination degree is a property of the law of `N`, not of the LP.
 
 **Which numbers are authoritative.** The `91` rows above come from `degree_ladder.py`, which solves the
 max-mass form in floating point and then *verifies the witness exactly*; that verification catches an
