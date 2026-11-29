@@ -205,3 +205,51 @@ triple returns — the triple *is* determined by the pairwise returns there. So 
 not "no termwise pairwise-return formula exists", which is false at `v = 31` in the certified representation.
 Any multi-ratio argument must name its `D` and carry an explicit translation; that is exactly the kind of
 silent assumption that would break a written proof.
+
+## 10. The efficiency is the crux, and the model makes it non-circular
+
+The telescoping diagnostic said the certificate is the lossy step (`V/p_r = 0.596` against `0.911` for the
+summation). Measuring the efficiency `eff(m) = value(m)/p_r` against `m` explains it and, more importantly,
+shows how to use it without circularity.
+
+**The efficiency jumps to ≈1 after two extra degrees.** For every cell with `t = 4` (`q = 16…81`):
+
+| `eff(m*)` | `eff(m*+1)` | `eff(m*+2)` | `eff(m*+3)` |
+|---|---|---|---|
+| 0.29–0.69 | 0.33–0.76 | **0.86–1.00** | 0.87–0.97 |
+
+so `m(eff ≥ 0.9) = m*+2 = 2t+1` and the saturation degree is `m_c = m*+2…+6`. **Two degrees above the
+crossing, the ladder knows essentially the whole vacancy probability.**
+
+**But `value ≤ p_r` always, so "eff is large" cannot by itself bound `p_r`.** The non-circular version
+compares against the **model**, whose moments are explicit: for a uniform `k`-subset, `F_j = (k)_j(r)_j/(v)_j`
+and `p_model = C(v−r,k)/C(v,k)`. Both LP values are then computable exactly with no image enumeration.
+
+| quantity | measured, `t = 4…8`, `q = 49…256` |
+|---|---|
+| `eff_model(2t−1)` | 0.18–0.24 |
+| **`eff_model(2t+1)`** | **0.699 – 0.816** |
+| **`value_Singer(2t+1)/value_model(2t+1)`** | **0.12 – 4.31** over 171 cells (minima at small `q`, no decay in `q`) |
+| `p_model / q^{−c}` | 0.79 – 0.92 |
+
+**So the chain is**
+
+$$\underbrace{p_r \ge \text{value}_\text{Singer}(2t+1)}_{\text{ladder}}
+\;\ge\; c_2\,\underbrace{\text{value}_\text{model}(2t+1)}_{\text{explicit}}
+\;\ge\; c_2\,c_1\,p_\text{model}(r)
+\;\ge\; c_2 c_1 c_3\, q^{-c},$$
+
+with `c₁ = 0.69`, `c₂ = 0.12`, `c₃ = 0.79` measured; and then m4's Fejér route gives
+
+$$\lambda_r \;>\; \tfrac13 c_1c_2c_3\, q^{1/2-c} \;=\; 0.019\,q^{1/2-c},
+\qquad\text{i.e. } (I)\ \text{at}\ c\le\tfrac12\ \text{with}\ \lambda_0 = 0.019.$$
+
+**What is and is not proved.** Nothing in the chain is proved yet, but both unproved links are now
+statements about **explicit rational LP values** whose moments are closed-form — no gap distribution, no
+cross-image structure:
+
+1. `eff_model(2t+1) ≥ 0.69` for the hypergeometric moment sequence;
+2. `value_Singer(2t+1) ≥ 0.12 · value_model(2t+1)`, a comparison of two LP values at the same degree.
+
+Either one is a finite, checkable analytic problem about the sequence `F_j = (k)_j(r)_j/(v)_j`. The second
+is the harder and the one that carries the difference-set content.
