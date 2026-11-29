@@ -365,3 +365,42 @@ following-slot version is false because the `a`-average is not reflection-invari
 `c = 1/2` and diverges below it. (At `(64,4)` it would need `eff ≥ 1.10`, which is impossible.) So **target A
 is confined to `c ≤ 1/2` by the route itself, not by the certificate.** The joint certificate is the way past
 that confinement, because it bounds `λ_r` directly rather than through `p_r`.
+
+## 14. The fast instrument, and the constants the vacancy bound actually has (m3, d6, accepted)
+
+**An instrument worth having.** Hash the gap histogram `T[s] = #{gaps of size s}` over the
+`M = φ(v)/(3m)` distinct images. Then for **every** `r` at once,
+
+$$\lambda_r = \frac{1}{M}\sum_{s\ge r}T[s],\qquad
+p_r = \frac{1}{vM}\sum_s (s-r)_+\,T[s],$$
+
+exactly, in one pass — 21 s for all 70 prime powers to 256. This replaces the moment pipeline whenever
+`p_r` or `λ_r` is wanted at many thresholds. Spot-checked against my own values at `q = 64`:
+`p_558 = 5/149796`, `p_559 = 1/33288`, `λ_559 = 1/72`, `Γ_max = 568`, all exact.
+
+**A crisp two-moment fact.** `Σ_a N_a² = kr + r(r−1)` is immediate, and with `k(k−1) = v−1` it gives
+`F_2 = r(r−1)/v = (k)_2(r)_2/(v)_2` — the window count has **exactly the hypergeometric model's first two
+falling moments**. So no second-order argument can prove the vacancy bound. That is the same boundary m2
+reached from the other side with an explicit mixture matching `S_2`; two independent proofs.
+
+**The constants, measured** (`q = 16…256`, `r = round(c q ln q)`):
+
+| quantity | `c = 0.5` | `c = 1` |
+|---|---|---|
+| `p_r·q^c` | **0.894 – 0.992** | 0.688 – 1.183 |
+| `λ_r` | 4.67 – 15.94 | 0.764 – 1.233 |
+
+so the vacancy bound `p_r ≥ A q^{−c}` is true with **`A = 0.894` at `c = 0.5`**. With the exact `p_r` and
+`R_q < 2q^{3/2}+2` the telescoping then gives `λ_r ≥ 0.563` at `c = 0.5` but only `0.037` at `c = 1`: **for
+`c > 1/2` the whole loss is the Fejér cap, not the vacancy.** m1 reached the same verdict independently
+from the joint certificate. Also: `max{r : λ_r ≥ 1} = q ln q` to within 6% for every `q ≥ 11`, and
+`p_r/p_model ∈ [0.87, 1.36]`.
+
+**The strongest finite statement in the project so far.** The **minimum over distinct images** of `Γ(uD)` is
+at least `0.635 q ln q` — verified by me on nine values of `q` (`44 ≥ 28.2` at `q=16`, `185 ≥ 169.0` at
+`q=64`, `990 ≥ 901.4` at `q=256`). Since *every* image has a gap that large, `W_r(u) ≥ 1` for every `u` and
+hence `λ_r ≥ 1` **with no averaging and no Fejér cap**, at `c ≤ 0.635`. It is a finite verification, not a
+theorem, but it is the first statement in the lane that gives `λ_r ≥ 1` outright.
+
+*(Wording to keep straight: the implication needs EVERY image. For a single image `W_r > 0` gives only
+`λ_r ≥ 1/φ(v)`, which tends to 0.)*
