@@ -516,3 +516,50 @@ corrections in §10, the composition now has one hard link left:
 That statement contains **no difference-set content at all** — it is about `F_j = (k)_j(r)_j/(v)_j` and an
 explicit rational LP. The Singer-to-model comparison is `≥ 0.86` and rising, so it is not where the
 difficulty is. That asymmetry is the clearest division of labour this lane has produced.
+
+## 18. Link 1 resolved: the constant is not 0.6, it is 1 — at degree `3t`
+
+**The question as posed has a negative answer.** `eff_model(2t+1)` does *not* stay above `0.6`. In the
+Poisson limit (fixed `t`, `q → ∞`, where `F_j → t^j` and `p_hyp → e^{−t}`) I computed the LP exactly for
+`t = 2…20`:
+
+| `t` | 2 | 3 | 4 | 5 | 6 | 8 | 10 | 12 | 14 | 15 | 16 | 18 | 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `eff` | .821 | .803 | .771 | .751 | .732 | .671 | .665 | .648 | .617 | .608 | .608 | .595 | **.569** |
+
+It crosses `0.6` near `t = 17` and keeps falling (≈ `0.821 − 0.109 log t` over this range). My earlier
+`c₁ = 0.6` was therefore a value at `t ≈ 10…16`, not a uniform constant.
+
+**But one extra `t` of degree removes the link entirely.** At degree `3t`:
+
+| `t` | `eff_poisson(3t)` |
+|---|---|
+| 6 | **0.9989** |
+| 10 | **0.9999** |
+| 14 | **1.0000** |
+
+and on the real sets, at the same degree, `eff_Singer(3t) ∈ [0.958, 1.000]` and
+`value_Singer(3t)/value_model(3t) ∈ [0.830, 1.411]` over ten cells (`q = 25…256`, `t = 4…8`).
+
+**Why `3t`, structurally.** `m_c = maxN + [maxN even]` (the accepted saturation theorem, §15) and `maxN` is
+about `2t…3t` in these cells — so degree `3t` is *at or past saturation*, where both ladders equal `p_r`
+exactly. The efficiency question was an artefact of stopping at `m*`.
+
+**So the chain is now**
+
+$$p_r \;\ge\; \text{value}_S(3t) \;\ge\; 0.83\,\text{value}_M(3t) \;\ge\; 0.83\,p_\text{hyp}
+\;\ge\; 0.83 \times 0.79\, q^{-c},$$
+
+with **no `c₁` at all** (it is 1), and the Fejér route gives
+
+$$\lambda_r > \tfrac13 (0.83)(0.79)\, q^{1/2-c} = 0.22\, q^{1/2-c},
+\qquad \text{i.e. } (I)\ \text{at}\ c\le\tfrac12\ \text{with}\ \lambda_0 \approx 0.22.$$
+
+The remaining unproved statement is now `value_Singer(3t) ≥ c₂ value_model(3t)` with `c₂ ≈ 0.83`, plus the
+model side's saturation `eff_model(3t) ≥ 0.999` — both about explicit rational LP values, and neither with a
+decaying constant.
+
+*(Negative results worth keeping from this: `eff_poisson(2t+1)` crosses 0.6 at `t ≈ 17`; the product
+polynomial `Π_{j≤m}(1−x/j)` is a **bad** choice at `m = 2t+1` because `|P(m+1)| = 1` exactly, so it only
+works once `m ≥ maxN`. I made that error once and it produced a spurious "eff ≈ 1" that the exact
+computation refuted.)*
