@@ -141,6 +141,23 @@ which is what the Gumbel picture needs and what a crude second-moment argument c
 positive dependence either. **Fixed ratios and higher-order coset dependence remain open** — that is the next
 rung of the tail estimate, and it is now the only one left standing between the structure and the law.
 
+## Spectral and moment routes: no-gos, both quantitative (29 Nov)
+
+Every nonzero Fourier coefficient of **every unit image** has squared magnitude exactly `q`. So all unit images
+have identical spectra, identical global second-order statistics, and no power-spectrum method can separate
+them. Quantitatively, a uniform Erdős–Turán argument gives `|N − kr/v| ≤ √q(2 + log r)`, hence only
+`Γ = O(q^{3/2} log q)` — already weaker than the structural bound, and **vacuous at the scale `r = Θ(q log q)`**
+that matters.
+
+Stronger, and the sharpest statement of insufficiency here: there is an **exact zero-free moment-space
+construction** — a set with the stated mean and variance containing not one empty interval of the required
+length. So the moments **provably cannot** imply even a single empty interval. «Second moments are
+insufficient» is now a theorem, not an observation.
+
+**What is left as a lever: higher-order phase information, or explicit covering.** Together with the exact
+pairwise dependence (favourable sign), the lane's position is precise — pairwise known, moments and spectra
+provably insufficient, higher order the only lever.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
