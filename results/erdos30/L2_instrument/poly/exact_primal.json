@@ -7152,5 +7152,158 @@
     "witness": null
    }
   ]
+ },
+ {
+  "q": 61,
+  "t": 1,
+  "k": 62,
+  "r": 61,
+  "true_zero_fraction": "526177/1452672",
+  "m_star": 1,
+  "saturates_at": null,
+  "ladder": [
+   {
+    "m": 1,
+    "value": "1/3783",
+    "certifies": true,
+    "witness": {
+     "c1": "-1"
+    }
+   },
+   {
+    "m": 2,
+    "value": "1861/117273",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 3,
+    "value": "162457/484224",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 4,
+    "value": "1688535/5003648",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 5,
+    "value": "29213/80704",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 6,
+    "value": "2716981/7505472",
+    "certifies": true,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 61,
+  "t": 2,
+  "k": 62,
+  "r": 122,
+  "true_zero_fraction": "31121/242112",
+  "m_star": 3,
+  "saturates_at": null,
+  "ladder": [
+   {
+    "m": 1,
+    "value": "-3781/3783",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 2,
+    "value": "-36610/39091",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 3,
+    "value": "6457/484224",
+    "certifies": true,
+    "witness": {
+     "c1": "-1",
+     "c2": "5/12",
+     "c3": "-1/12"
+    }
+   },
+   {
+    "m": 4,
+    "value": "53889/2501824",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 5,
+    "value": "638137/5447520",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 6,
+    "value": "39911551/337746240",
+    "certifies": true,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 61,
+  "t": 3,
+  "k": 62,
+  "r": 183,
+  "true_zero_fraction": "64037/1452672",
+  "m_star": 5,
+  "saturates_at": null,
+  "ladder": [
+   {
+    "m": 1,
+    "value": "-2521/1261",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 2,
+    "value": "-72600/39091",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 3,
+    "value": "-55609/322816",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 4,
+    "value": "-23376089/150109440",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 5,
+    "value": "54239/3813264",
+    "certifies": true,
+    "witness": {
+     "c1": "-1",
+     "c2": "29/63",
+     "c3": "-8/63",
+     "c4": "11/504",
+     "c5": "-1/504"
+    }
+   },
+   {
+    "m": 6,
+    "value": "5137399/315229824",
+    "certifies": true,
+    "witness": null
+   }
+  ]
  }
 ]
