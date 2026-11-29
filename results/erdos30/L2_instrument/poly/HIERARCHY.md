@@ -92,11 +92,15 @@ $$m^\star-(2t-1)\in\{-2:\ 7,\ 0:\ 248,\ +2:\ 6\},$$
 
 so the scatter is `±2`, symmetric, and `2t−1` holds in 95% of decided rows. 82 further rows have
 `Pr(N=0) = 0` exactly (no certificate at any degree), and 37 have only one side determined.
-**All 261 decided values are odd** — a genuine regularity of these occupancy laws, but *not* a theorem:
-`m*` can be even. Counterexample, exact: the law `N ∈ {0,2}` with `P(N=2) = 3/5` (so `k = 2`,
-`F₁ = F₂ = 6/5`, `Pr(N=0) = 2/5`) has degree-1 value `−1/5` and degree-2 value `+2/5`, so `m* = 2`; the
-witness is `P(x) = (x−1)(x−2)/2`, feasible because the LP constrains `P(n) ≤ 0` only on `n = 1..k` and not
-on all of `ℕ`. Oddness is therefore a conjecture about occupancy laws, not a parity lemma.
+**`m*` is not always odd, and the "all 261 odd" observation is an artefact.** m4's sweep evaluated only
+odd degrees (its own field is `values_at_odd_m`), so its oddness is self-fulfilling. Running every degree,
+my exact surface decides one cell its table leaves open and gets an **even** value:
+`m*(64,6) = 10`, with value `−50803/315470376` at degree 9 and `+122423/1367038296` at degree 10. So the
+Singer occupancy laws themselves have even `m*`, and no parity conjecture survives. (Cross-check: on the
+102 cells both tables decide, they agree on all 102, with no disagreement — the tables differ only in
+coverage, not in values.) A second, smaller counterexample shows `m*` can even be *smaller* than the LP's
+constraint structure suggests: `N ∈ {0,2}` with `P(N=2) = 3/5` gives `m* = 2` via `P(x) = (x−1)(x−2)/2`,
+feasible because the LP constrains `P(n) ≤ 0` only on `n = 1..k`, not on all of `ℕ`.
 
 **Why it terminates rather than stops (m3, d6).** Factoring the law of `N` as `(1−p₀)ν + p₀δ₀`, the
 moment vector only ever sees `(1−p₀)ν`, so the maximum mass factorises as `M_m = (1−p₀)M̃_m(ν)` and the

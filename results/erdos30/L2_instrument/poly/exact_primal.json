@@ -9437,5 +9437,144 @@
     "witness": null
    }
   ]
+ },
+ {
+  "q": 81,
+  "t": 4,
+  "k": 82,
+  "r": 324,
+  "true_zero_fraction": "24449/1434888",
+  "m_star": 7,
+  "saturates_at": 13,
+  "ladder": [
+   {
+    "m": 1,
+    "value": "-19925/6643",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 2,
+    "value": "-764599/272363",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 3,
+    "value": "-2118821/7174440",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 4,
+    "value": "-20174449/73538010",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 5,
+    "value": "-6176549/172186560",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 6,
+    "value": "-519761/15515712",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "value": "1987451/271193832",
+    "certifies": true,
+    "witness": {
+     "c1": "-1",
+     "c2": "77/162",
+     "c3": "-23/162",
+     "c4": "19/648",
+     "c5": "-97/22680",
+     "c6": "19/45360",
+     "c7": "-1/45360"
+    }
+   },
+   {
+    "m": 8,
+    "value": "948335/122186232",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "value": "204593/13153140",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "value": "32247511/2059064280",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "value": "12060761/710269560",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "value": "70665311/4160150280",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "value": "24449/1434888",
+    "certifies": true,
+    "witness": null
+   }
+  ]
  }
 ]
