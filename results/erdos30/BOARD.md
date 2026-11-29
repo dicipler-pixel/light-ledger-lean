@@ -106,6 +106,33 @@ exactly, built twice by independent members, with which any future candidate can
 instead of argued about. And the calibration warning stands: a bound right on 79 of 107 small cases is still
 asymptotically short.
 
+## THE NEXT MOVE: decide the law of the saving `s_k = k² − G(k)`
+
+**Why this is the move.** With `h(N) = max{k : G(k) ≤ N−1}` and `G(k) = k² − s_k`:
+
+* an explicit ruler of `k` marks with saving `s` gives `h(G(k)) ≥ k`, hence `h − √N ≳ s/(2k)` — so **a construction with `s_k ≥ k^{1+δ}` for some `δ > 0` refutes the prize**;
+* conversely the prize `h(N) ≤ √N + N^ε` (every `ε`) is **exactly** `s_k = O_ε(k^{1+2ε})`, i.e. `s_k = k^{1+o(1)}`.
+
+So the whole conjecture is the statement that the *optimal* saving is `k^{1+o(1)}`. This is the one place where a **computation can decide the negative**: the constructions are explicit, their savings are computable from published data, and nobody in this project has looked.
+
+**What the published data says** (Rokicki–Dogon metadata, all 40,174 orders `k = 5…40,178`, fetched and parsed here):
+
+| `k` | 100 | 1,000 | 10,000 | 20,000 | 30,000 | 40,000 |
+|---|---|---|---|---|---|---|
+| `s_k/k` | 11.69 | 21.21 | 30.10 | 33.80 | 34.57 | **39.83** |
+
+`s_k/k` is **still growing** at `k = 40,000`. Two fits to the same 40,079 orders:
+
+* `s_k = c·k(log k)^a` with `a = 1.25` — then `s_k = k^{1+o(1)}` and the prize is **consistent** with these constructions;
+* `s_k = c·k^{1+δ}` with `δ = 0.144` — then `h − √N ≳ N^{0.072}`, and the prize is **FALSE**.
+
+The data cannot yet separate the two, and the separation is the whole question.
+
+**What to do.**
+1. **Push `k`.** The same construction machinery (Singer/Bose–Chowla/Ruzsa with multiplier search) can be run past 40,178 marks; a decade of `k` would settle which law holds empirically.
+2. **Find a theoretical reason for one law.** If the saving is `c·k(log k)^a`, say why; if it is `k^{1+δ}`, the prize falls and the answer to Erdős 30 is *no*.
+3. **Either way, record it.** A proof that `s_k ≥ k^{1+δ}` along a sequence is a disproof of the conjecture and would be the single largest result available to this project, and it needs no upper-bound theory at all — only better constructions than Singer's.
+
 ## Closed: L1 — the analytic bound, at its own ceiling
 
 `F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I
