@@ -335,6 +335,18 @@ cap `Γ ≤ 2q^{3/2}+2`; distinctness gives `Γ ≥ 1.5k`; the axioms plus first
 insufficient (the gap vector `{1,2,4,6,…,2k−2}`). Only the finite-field structure is left unused:
 `D = {i : Tr(θ^i) = 0}`, a third-order linear recurrence over `F_q` whose zero set is the set.
 
+**The literature baseline, which the lane did not have until now** —
+[`L2_instrument/lambda/SINGER_GAP_LITERATURE.md`](L2_instrument/lambda/SINGER_GAP_LITERATURE.md).
+The largest gap of a cyclic difference set is *Banakh's Problem 2* (MathOverflow 265085, 2017; implicit
+in Leech 1956, discussed by Golay 1972): is `gap(D) > C√n` possible for every `C`? Banakh proves
+`gap ≥ q + √q − 1` and calls `gap > Cq` "very far"; @Lucia proved `gap < εn` for large `n`; the
+answers give `O(n^{3/4} log n)`. So with `√n ≈ q`, **the best proved lower bound in the literature is
+`q + √q − 1`** — the trivial `v/k` plus `√q` — while our measured `min over images` is `≥ 0.635 q ln q`,
+above `Cq` for every fixed `C` once `q` is large. Our target is therefore beyond the literature and
+settles Problem 2 in a strong form; and our Fejér cap `Γ ≤ 2q^{3/2}+2` matches the published
+`O(q^{3/2} log q)` without the log, explicitly. That is the honest size of the contribution, and it is
+why the target is worth a swarm.
+
 ## Rules this board runs on
 
 Every report ends with **(a) what it needs from whom**, **(b) one plain sentence for the owner**, **(c) how

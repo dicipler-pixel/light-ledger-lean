@@ -769,3 +769,18 @@ So: **this lane cannot prove Erdős 30, and no report should be worded as if it 
 it can produce is a theorem about a classical object — that a Singer ruler has a gap of length
 `≥ c q ln q`, hence saving `≥ c k ln k` — which is the log law from below and is the reason the
 constructions do not refute the prize.
+
+**A hypothesis that must be checked before the joint certificate is reused.** §13's certificate is
+stated as: for `A = 1{a ∈ uD}` and `B = #{uD ∩ [a−r+1, a−1]}`, and any `P₀, R` with
+`P₀(B) ≤ 0`, `P₀(B)+R(B) ≤ 0` and `P₀(0)+R(0) = 1`,
+`λ_r ≥ v(E[P₀(B)] + E[A·R(B)])`. **That does not follow from those hypotheses.** Writing
+`p_b = Pr(B=b)` and `q_b = Pr(A=1 | B=b)`, the right-hand side is `Σ_b p_b(P₀(b) + q_b R(b))`; the
+`b ≥ 1` terms are `≤ 0` as claimed, but the `b = 0` term is `p₀(P₀(0) + q₀R(0))` and
+`P₀(0)+R(0)=1` only gives it `≤ p₀`, not `≤ p₀q₀ = λ_r/v`, unless `q₀ = 1`. Here
+`q₀ = Pr(A=1 | B=0) = (λ_r/v)/Pr(B=0)`, which is small (both are vacancy probabilities), so the
+hypothesis fails badly. The correct hypothesis replacing `P₀(0)+R(0)=1` is
+`P₀(0) ≤ q₀(1 − R(0))`, which depends on the ensemble.
+The *numbers* in §13 (3.4667 against the true `λ₅₀ = 53/15 = 3.5333` at `(25,2)`, 98.1 %) are below
+the truth, so the reported bound is presumably valid for whatever polynomial pair was used — but the
+derivation as recorded does not establish it. **Re-derive before using this instrument, and state the
+`b = 0` constraint with `q₀` in it.**
