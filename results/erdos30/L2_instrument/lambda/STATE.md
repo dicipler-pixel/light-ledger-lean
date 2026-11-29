@@ -155,3 +155,30 @@ vacancy bound — the cancellation is between patterns.
 
 **The honest one-line state of (I):** `c ≤ 1/2` follows from a vacancy bound that is itself unproved, and
 `c ≤ 1` follows from a concentration bound whose constant is measured at `≤ 3.4`; neither is a theorem.
+
+## 8. The composition executed: the first unconditional numerical bound, and where the loss is
+
+m7 (d7) plugged the ladder's archived certificate `V ≤ p_r` into the telescoping inequality and evaluated it
+exactly, at a third independent derivation of the Fejér cap:
+
+$$\lambda_r \;\ge\; \frac{v\,V}{R_q-r}\qquad (V \le p_r,\ p_{R_q}=0).$$
+
+| `(q,r)` | `R = Γ_max` | `V ≤ p_r` | proved `λ_r ≥` | true `λ_r` | ratio |
+|---|---:|---|---:|---:|---:|
+| `(64,559)` | 568 | `179365/6554773368` | `179365/14177592 = 0.012651` | `1/72 = 0.013889` | **0.911** |
+| `(128,1152)` | 1438 | `3860935891/324582124636224` | `3860935891/5621660972928 = 0.000687` | `1/21` | 0.014 |
+
+I reproduced the first row completely (`Γ_max = 568`, `p_558 = 5/149796`, `p_559 = 1/33288`,
+`λ_559 = 1/72` exactly) and confirmed the bound sits just below the truth.
+
+**The diagnostic is the valuable part.** At `q = 64` the certificate contributes `V/p_r = 0.596` and the
+telescoping contributes `0.911`, so the summation is *not* the lossy step — the loss is in the certificate
+being about 60% of the vacancy probability. That is the first measurement separating the two, and it says
+improving the ladder, not the summation, is what matters.
+
+**Scoping, which must travel with the numbers.** The amplification is strong at `r = 559` only because
+`R − r = 9`. At the target threshold `r = c q log q` the factor is `v/(R−r) ~ q^{1/2}`, i.e. exactly
+m4's Theorem A, so this gives no unconditional `(I)` at the target. And the `O(q^{3/2})` cutoff cannot
+amplify a `q^{−c}` vacancy for `c > 1/2`; the standing target there is the local-decay alternative
+`p_{r+L} ≤ (1−θ)p_r` with `L ≤ Bq`, which gives `λ ≥ (Aθ/B)q^{1−c}` and is strictly weaker than a
+`Γ_max = O(q log q)` estimate.
