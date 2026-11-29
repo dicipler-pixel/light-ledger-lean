@@ -69,8 +69,11 @@ rational simplex, both primal and dual agreeing to the last digit) gives
 |---|---|---|
 | exact certificate value | `−14943923/82022297760` | `+1825/12279168` |
 
-so **`m⁎(64,512) = 13`, not `15`.** The law `m⁎ = 2t − 1` is therefore **not universal**; it holds
-on every row with `t ≤ 6` and fails by 2 at `t = 8`. What survives, and is what the lane actually needs:
+so **`m⁎(64,512) = 13`, not `15`.** The deviations go **both ways**: at `(q,t) = (49,7)` the exact value
+is `m⁎ = 15` against `2t − 1 = 13`, i.e. two degrees *more* than the law predicts. (Both from
+`exact_primal.log`, exact rational simplex; the surface is still running.) So the law `m⁎ = 2t − 1` is
+**not universal** in either direction; it holds on every row with `t ≤ 6` and misses by 2 in both
+directions at `t = 7, 8`. What survives, and is what the lane actually needs:
 
 $$m^\*(q,t) \;\le\; \text{(a quantity growing linearly in } t = r/q), \qquad\text{not in } k = q+1,$$
 

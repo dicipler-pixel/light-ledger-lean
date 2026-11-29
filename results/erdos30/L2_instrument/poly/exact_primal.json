@@ -7305,5 +7305,138 @@
     "witness": null
    }
   ]
+ },
+ {
+  "q": 64,
+  "t": 1,
+  "k": 65,
+  "r": 64,
+  "true_zero_fraction": "1507/4161",
+  "m_star": 1,
+  "saturates_at": 7,
+  "ladder": [
+   {
+    "m": 1,
+    "value": "1/4161",
+    "certifies": true,
+    "witness": {
+     "c1": "-1"
+    }
+   },
+   {
+    "m": 2,
+    "value": "4097/270465",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 3,
+    "value": "100087/299592",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 4,
+    "value": "344473/1024920",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 5,
+    "value": "108347/299592",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 6,
+    "value": "370711/1024920",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "value": "1507/4161",
+    "certifies": true,
+    "witness": null
+   }
+  ]
  }
 ]

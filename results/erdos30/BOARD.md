@@ -176,9 +176,10 @@ measure of cost is the minimal certifying degree `m⁎`. Sixteen exact two-sided
 
 **Measured: `m⁎` grows linearly in `t = r/q`, not in `k`.** On all 91 decidable saved rows
 (`q = 3…81`, `t = 1…5`) `m⁎ = 2t − 1`, and the agreement continues to `t = 6` with moments computed to
-order 20. **It is not universal: at `(q,r) = (64,512)`, `t = 8`, the exact value is `m⁎ = 13`, not 15**
-(degree 12 fails with value `−14943923/82022297760`, degree 13 works with `+1825/12279168`). So the
-honest statement is `m⁎ = O(r/q)`, measured `m⁎/t ∈ [1, 1.63]`. At the window the prize needs,
+order 20. **It is not universal in either direction:** at `(q,r) = (64,512)`, `t = 8`, the exact value is
+`m⁎ = 13`, two *below* `2t−1 = 15` (degree 12 fails with `−14943923/82022297760`, degree 13 works with
+`+1825/12279168`); at `(q,t) = (49,7)` it is `m⁎ = 15`, two *above* 13. So the honest statement is
+`m⁎ = Θ(r/q)` with deviations of `±2`, measured `m⁎/t ∈ [0.93, 1.63]`. At the window the prize needs,
 `r = c q log q`, that is **degree `O(log q)`, not `O(q)`** — a certificate there needs degree ~20–40,
 not 40,000.
 
