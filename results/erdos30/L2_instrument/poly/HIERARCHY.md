@@ -79,6 +79,42 @@ that is still **degree `O(log q)`**, not `O(q)`. The exact surface is being comp
 (`exact_primal.py --mmax 24 --out exact_primal.json`, run as job `jmx1flha3`); the law is quoted as
 measured, with the exception above stated, until that finishes.
 
+## 3b. Where the `2t − 1` comes from: the Poisson model costs exactly `2λ` degrees
+
+Replace the Singer moments by the **model** `F_j = λ^j` — the falling-factorial moments of a Poisson
+law, i.e. the moments of a genuinely independent uniform occupancy. Then the ladder is exactly
+solvable, and its answer does not depend on the support bound at all (`exact_primal.py` machinery,
+sympy rational simplex, values exact):
+
+| `λ` | `2λ` | model `m⁎` | support sizes tried |
+|---:|---:|---:|---|
+| 4 | 8 | **7** | 65 |
+| 6 | 12 | **11** | 65 |
+| 8 | 16 | **15** | 33, 65, 83 |
+| 2.5 | 5 | **5** | 65 |
+| 7.5 | 15 | **15** | 65 |
+| 8.5 | 17 | **17** | 65 |
+
+So **`m⁎_model = 2λ − O(1)`**, exactly `2λ − 1` at the integer `λ` tested and exactly `⌈2λ⌉` at the
+half-integer ones — I do not have the exact `±1` rule and do not claim one. The point that matters is
+that the model's cost is proportional to `λ = E N`, with proportionality 2, and **not** to `k`: the same
+`m⁎ = 15` at `λ = 8` for `k = 33, 65` and `83`.
+
+That makes the empirical law readable: `m⁎ = 2t − 1` on the Singer rows with `t ≤ 6` is the *model*
+answer, and the Singer occupancy is a slightly sub-Poisson version of it. The Poisson ratios
+
+$$R_j = \frac{F_j}{\lambda^j}, \qquad \lambda = \frac{kr}{v},$$
+
+are `≤ 1` on every row computed and climb towards 1 as `q` grows — at `λ ≈ 9`:
+`1.000, 0.989, 0.967, 0.930, 0.876, 0.802, 0.710, 0.601, 0.483, …` for `q = 101`, against
+`1.000, 0.991, 0.972, 0.941, 0.898, 0.843, 0.776, 0.698, 0.611, …` for `q = 128` — but they decay with
+`j`, and the decay is what pulls the Singer `m⁎` *below* the model's `2λ − 1` once `t` is large enough:
+at `(64,512)`, `λ = 7.998`, the model wants 15 and the Singer delivers 13, where `R_9 = 0.343`.
+
+**So the missing quantity has a name and a shape:** a bound on the Poisson ratios `R_j` for
+`j ≤ m⁎(q,r) = O(r/q)`, uniform in `q`. `R_j ≤ 1` is measured on every row; what is not known is how
+fast `R_j` may decay at `j ≈ 2λ`, which is exactly what decides whether the degree cost is `2λ` or less.
+
 ## 4. The law is not generic to Poisson-like laws
 
 A first guess is that `m⁎ ≈ 2 E N` is just what a Poisson-ish occupancy costs. A crude check says no:
