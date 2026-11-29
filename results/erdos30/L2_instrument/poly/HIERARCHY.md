@@ -1,8 +1,9 @@
 # The moment hierarchy, solved: what the polynomial degree actually costs
 
-**Status of this note.** The duality in §1 is proved. The law in §3 is measured, exactly, on every
-row of the saved moment table — 91 decidable rows, zero mismatches — and is not proved. §5 says what
-would make it a theorem. Written 29 Nov, while swarm `smx1f7u04` runs on the consequences.
+**Status of this note.** §1 (the duality) is *proved*. §3 is *measured*: it reports a clean law that
+holds on 91 exact rows and **a precise counterexample to that law two steps further out** — the law as
+first stated was wrong and §3/§5 keep the correction. §5 lists what is open. Written 29 Nov while swarm
+`smx1f7u04` runs on the consequences; the full `m⁎` surface is job `jmx1flha3`.
 
 ## 1. The certificate has an exact dual, and it is a mass problem
 
@@ -52,27 +53,31 @@ At `(q,r) = (25,50)` the value reaches the true zero fraction exactly at degree 
 of distinct values of `N` minus one — the predicted saturation point. So the certificate is *complete*:
 it loses nothing but the degree.
 
-## 3. The measured law: the degree costs `2r/q − 1`, and nothing else
+## 3. The measured law — and where it breaks
 
-Run `python3 degree_ladder.py --out ladder_all.json` (≈3 s over 101 saved rows, `q` from 3 to 81,
-`t = 1..5`). Then compare `m⁎` with `2t − 1` where `r = tq`:
+Run `python3 degree_ladder.py --out ladder_all.json` over the saved rows (`q` from 3 to 81, `t = 1..5`,
+floating-point LP plus exact witness verification). Then compare `m⁎` with `2t − 1` where `r = tq`:
+**91 rows decided, all 91 with `m⁎ = 2t − 1`**, plus 5 rows undecided only because the saved moment
+order stops at 10 or 6, and 5 rows with `Pr(N=0) = 0` where the value correctly never turns positive.
+Extended with moments computed to order 20 by `high_moments.py`, the agreement continues through `t = 6`
+(`q = 25`, exact: `m⁎ = 11`).
 
-* **91 rows decided, all 91 with `m⁎ = 2t − 1`.** No mismatch anywhere.
-* 5 rows undecided because the required degree exceeds the saved moment order (all at `t ≥ 5`, where
-  the table stops at order 10 or 6).
-* 5 rows with `Pr(N=0) = 0` (the window is longer than the largest gap of the set), where the value
-  correctly never turns positive — e.g. `q = 16, r = 80`: mass `= 1` exactly at `m = 9`.
+**Then it breaks.** At `(q, r) = (64, 512)`, i.e. `t = 8`, the exact ladder (`exact_primal.py`, sympy's
+rational simplex, both primal and dual agreeing to the last digit) gives
 
-Since `E N = kr/v = t − t/v`, `2t − 1 = ⌈2 E N⌉ − 1` for every `t ≥ 1`, so equivalently
+| `m` | 12 | 13 |
+|---|---|---|
+| exact certificate value | `−14943923/82022297760` | `+1825/12279168` |
 
-$$m^\*(q,r) \;=\; \big\lceil 2\,E N\big\rceil - 1 \;=\; 2\,\frac{r}{q} - 1 ,$$
+so **`m⁎(64,512) = 13`, not `15`.** The law `m⁎ = 2t − 1` is therefore **not universal**; it holds
+on every row with `t ≤ 6` and fails by 2 at `t = 8`. What survives, and is what the lane actually needs:
 
-**independent of `q`** across two orders of magnitude of `v`. At the window the prize actually needs,
-`r = c q log q`, this reads `m⁎ = 2c log q − 1`.
+$$m^\*(q,t) \;\le\; \text{(a quantity growing linearly in } t = r/q), \qquad\text{not in } k = q+1,$$
 
-**So the previous lane's "the LP stops certifying at degree ten" was the moment table's ceiling, not the
-method's.** The degree cost is logarithmic in `k`, not linear: at `k = 40,000` a certificate for a
-window `r = c q log q` would need degree `≈ 2c·10.6`, i.e. about 20 to 30, not 40,000.
+measured `m⁎/t ≈ 1` for `t ≤ 6` and `1.63` at `(64,8)`. At the window the prize needs, `r = c q log q`,
+that is still **degree `O(log q)`**, not `O(q)`. The exact surface is being computed
+(`exact_primal.py --mmax 24 --out exact_primal.json`, run as job `jmx1flha3`); the law is quoted as
+measured, with the exception above stated, until that finishes.
 
 ## 4. The law is not generic to Poisson-like laws
 
@@ -86,11 +91,15 @@ occupancy, not of the mean alone — not a result.
 
 ## 5. What is open, exactly
 
-1. **Prove the law.** `m⁎ = 2r/q − 1` for every Singer `q` and every `r` with `Pr(N=0) > 0`. The
-   statement is now a pure linear-programming statement about one explicit family of moment vectors,
-   and the evidence is 91 exact points with no exception. A proof would presumably identify the
-   extremal measure: at the critical degree it must place mass exactly on the point where the falling
-   moments stop being distinguishable.
+1. **Explain the growth of `m⁎`, which is now known *not* to be `2t − 1` in general** (the exception at
+   `(64,512)` is in §3). The right question is the shape of the surface `m⁎(q,t)`: is `m⁎ = t + Θ(√t)`,
+   `2t − 1 − Θ(t/q)`, or something else? `exact_primal.py` over the full grid answers it computationally;
+   a proof would then identify the extremal measure at the critical degree, which must place its mass
+   exactly where the falling moments stop distinguishing points.
+0. **A correction, kept on the record.** I first wrote this section claiming `m⁎ = 2t − 1` unconditionally
+   on the strength of the 91 rows with `t ≤ 5`. Extending the moment table to order 20 killed that at
+   `t = 8`. The law holds where it was checked first and fails two steps beyond, which is exactly why the
+   sentence "91 exact points, no exception" was the wrong thing to publish.
 2. **A uniform-in-`q` certificate at the target window.** The dual says the only thing needed is
    `max mass < 1` at degree `m = ⌈2c log q⌉ − 1`. That needs the `F_j` for `j ≤ 2c log q` in closed form,
    or at least one-sided bounds good enough to keep the maximum mass below 1. **This, not the degree,

@@ -17609,5 +17609,8855 @@
     "witness": null
    }
   ]
+ },
+ {
+  "q": 25,
+  "t": 1,
+  "r": 25,
+  "k": 26,
+  "true_zero_fraction": "2333/6510",
+  "m_star": 1,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "650/651",
+    "certificate_value": "1/651",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "650/651"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "8150/8463",
+    "certificate_value": "313/8463",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "626/651"
+     ],
+     [
+      26,
+      "4/2821"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "6401/9765",
+    "certificate_value": "3364/9765",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "467/1085"
+     ],
+     [
+      2,
+      "349/3255"
+     ],
+     [
+      3,
+      "1151/9765"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "3949/6045",
+    "certificate_value": "2096/6045",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "34457/81375"
+     ],
+     [
+      2,
+      "1118/9765"
+     ],
+     [
+      3,
+      "1727/14973"
+     ],
+     [
+      26,
+      "71/72993375"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "4177/6510",
+    "certificate_value": "2333/6510",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "163/434"
+     ],
+     [
+      2,
+      "262/1395"
+     ],
+     [
+      3,
+      "72/1085"
+     ],
+     [
+      4,
+      "73/6510"
+     ],
+     [
+      5,
+      "13/19530"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 25,
+  "t": 2,
+  "r": 50,
+  "k": 26,
+  "true_zero_fraction": "176/1395",
+  "m_star": 3,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "1300/651",
+    "certificate_value": "-649/651",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1300/651"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "5225/2821",
+    "certificate_value": "-2404/2821",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1202/651"
+     ],
+     [
+      26,
+      "7/1209"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "7481/7812",
+    "certificate_value": "331/7812",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2131/3906"
+     ],
+     [
+      3,
+      "769/3906"
+     ],
+     [
+      4,
+      "1681/7812"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "240173/253890",
+    "certificate_value": "13717/253890",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "254537/488250"
+     ],
+     [
+      3,
+      "100273/449190"
+     ],
+     [
+      4,
+      "21634/107415"
+     ],
+     [
+      26,
+      "1973/178428250"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "257807/292950",
+    "certificate_value": "35143/292950",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "3351/10850"
+     ],
+     [
+      2,
+      "223/1302"
+     ],
+     [
+      3,
+      "19169/58590"
+     ],
+     [
+      5,
+      "393/5425"
+     ],
+     [
+      6,
+      "44/146475"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "37187/42315",
+    "certificate_value": "5128/42315",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "4223/13950"
+     ],
+     [
+      2,
+      "7159/39060"
+     ],
+     [
+      3,
+      "15769/49910"
+     ],
+     [
+      4,
+      "967/214830"
+     ],
+     [
+      5,
+      "4946/68355"
+     ],
+     [
+      26,
+      "43/1498797300"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "1219/1395",
+    "certificate_value": "176/1395",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1769/6510"
+     ],
+     [
+      2,
+      "515/1953"
+     ],
+     [
+      3,
+      "571/2790"
+     ],
+     [
+      4,
+      "1777/19530"
+     ],
+     [
+      5,
+      "359/9765"
+     ],
+     [
+      6,
+      "23/3906"
+     ],
+     [
+      7,
+      "1/9765"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 25,
+  "t": 3,
+  "r": 75,
+  "k": 26,
+  "true_zero_fraction": "55/1302",
+  "m_star": 5,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "650/217",
+    "certificate_value": "-433/217",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "650/217"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "1075/403",
+    "certificate_value": "-672/403",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "576/217"
+     ],
+     [
+      26,
+      "37/2821"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "12351/10850",
+    "certificate_value": "-1501/10850",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "284/465"
+     ],
+     [
+      4,
+      "1649/6510"
+     ],
+     [
+      5,
+      "48/175"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "469613/423150",
+    "certificate_value": "-46463/423150",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "137024/244125"
+     ],
+     [
+      4,
+      "9499/30690"
+     ],
+     [
+      5,
+      "81668/341775"
+     ],
+     [
+      26,
+      "12076/244369125"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "22333/22785",
+    "certificate_value": "452/22785",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1073/4185"
+     ],
+     [
+      3,
+      "1109/2790"
+     ],
+     [
+      4,
+      "6278/29295"
+     ],
+     [
+      6,
+      "923/9765"
+     ],
+     [
+      7,
+      "7159/410130"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "5212397/5331690",
+    "certificate_value": "119293/5331690",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "36473/146475"
+     ],
+     [
+      3,
+      "562697/1347570"
+     ],
+     [
+      4,
+      "124591/644490"
+     ],
+     [
+      6,
+      "6079/58590"
+     ],
+     [
+      7,
+      "108971/7792470"
+     ],
+     [
+      26,
+      "541/2034082050"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "174847/182280",
+    "certificate_value": "7433/182280",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "703/4557"
+     ],
+     [
+      2,
+      "1706/9765"
+     ],
+     [
+      3,
+      "697/2170"
+     ],
+     [
+      4,
+      "467/5580"
+     ],
+     [
+      5,
+      "628/3255"
+     ],
+     [
+      7,
+      "4199/136710"
+     ],
+     [
+      8,
+      "187/109368"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "227221/236964",
+    "certificate_value": "9743/236964",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "17308/113925"
+     ],
+     [
+      2,
+      "1013/5580"
+     ],
+     [
+      3,
+      "15497/49910"
+     ],
+     [
+      4,
+      "9991/107415"
+     ],
+     [
+      5,
+      "4307/22785"
+     ],
+     [
+      7,
+      "81383/2597490"
+     ],
+     [
+      8,
+      "47/30380"
+     ],
+     [
+      26,
+      "89/85431446100"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 25,
+  "t": 4,
+  "r": 100,
+  "k": 26,
+  "true_zero_fraction": "22/1953",
+  "m_star": 7,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "2600/651",
+    "certificate_value": "-1949/651",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2600/651"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "28850/8463",
+    "certificate_value": "-20387/8463",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2204/651"
+     ],
+     [
+      26,
+      "66/2821"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "17429/13950",
+    "certificate_value": "-3479/13950",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "5929/9300"
+     ],
+     [
+      5,
+      "20497/65100"
+     ],
+     [
+      6,
+      "29003/97650"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "764227/634725",
+    "certificate_value": "-129502/634725",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "5951/10500"
+     ],
+     [
+      5,
+      "60623/151900"
+     ],
+     [
+      6,
+      "46489/195300"
+     ],
+     [
+      26,
+      "3839/29620500"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "374587/364560",
+    "certificate_value": "-10027/364560",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "88331/410130"
+     ],
+     [
+      3,
+      "67/3255"
+     ],
+     [
+      4,
+      "144059/234360"
+     ],
+     [
+      7,
+      "64343/410130"
+     ],
+     [
+      8,
+      "2427/121520"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "3626837/3554460",
+    "certificate_value": "-72377/3554460",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "19097/97650"
+     ],
+     [
+      3,
+      "257/3906"
+     ],
+     [
+      4,
+      "8828/15345"
+     ],
+     [
+      7,
+      "73559/432915"
+     ],
+     [
+      8,
+      "323/23436"
+     ],
+     [
+      26,
+      "883/795945150"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "874099/878850",
+    "certificate_value": "4751/878850",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "42233/390600"
+     ],
+     [
+      3,
+      "18097/41850"
+     ],
+     [
+      4,
+      "143/48825"
+     ],
+     [
+      5,
+      "6751/27900"
+     ],
+     [
+      6,
+      "45239/292950"
+     ],
+     [
+      8,
+      "2546/48825"
+     ],
+     [
+      9,
+      "9049/3515400"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "13621021/13710060",
+    "certificate_value": "89039/13710060",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "463291/4557000"
+     ],
+     [
+      2,
+      "71471/4921560"
+     ],
+     [
+      3,
+      "1696027/4042710"
+     ],
+     [
+      5,
+      "631577/2460780"
+     ],
+     [
+      6,
+      "254623/1757700"
+     ],
+     [
+      8,
+      "401137/7382340"
+     ],
+     [
+      9,
+      "485539/250999560"
+     ],
+     [
+      26,
+      "15667/1876221711000"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "1931/1953",
+    "certificate_value": "22/1953",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "181/2790"
+     ],
+     [
+      2,
+      "1319/9765"
+     ],
+     [
+      3,
+      "287/1395"
+     ],
+     [
+      4,
+      "2053/9765"
+     ],
+     [
+      5,
+      "467/2790"
+     ],
+     [
+      6,
+      "251/2170"
+     ],
+     [
+      7,
+      "71/1302"
+     ],
+     [
+      8,
+      "9/310"
+     ],
+     [
+      9,
+      "121/19530"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 25,
+  "t": 5,
+  "r": 125,
+  "k": 26,
+  "true_zero_fraction": "13/3906",
+  "m_star": 9,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "3250/651",
+    "certificate_value": "-2599/651",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3250/651"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "11500/2821",
+    "certificate_value": "-8679/2821",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2630/651"
+     ],
+     [
+      26,
+      "10/273"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "90379/68355",
+    "certificate_value": "-22024/68355",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "10543/16275"
+     ],
+     [
+      6,
+      "18371/48825"
+     ],
+     [
+      7,
+      "6793/22785"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "223745/177723",
+    "certificate_value": "-46022/177723",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "10767/19375"
+     ],
+     [
+      6,
+      "119956/244125"
+     ],
+     [
+      7,
+      "1607/7595"
+     ],
+     [
+      26,
+      "493/1763125"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "50678/48825",
+    "certificate_value": "-1853/48825",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "8395/54684"
+     ],
+     [
+      4,
+      "24121/97650"
+     ],
+     [
+      5,
+      "673/1575"
+     ],
+     [
+      8,
+      "24173/136710"
+     ],
+     [
+      9,
+      "929/27900"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "2616979/2538900",
+    "certificate_value": "-78079/2538900",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "939713/6835500"
+     ],
+     [
+      4,
+      "160081/537075"
+     ],
+     [
+      5,
+      "2028/5425"
+     ],
+     [
+      8,
+      "32663/164052"
+     ],
+     [
+      9,
+      "341/15300"
+     ],
+     [
+      26,
+      "746/254343375"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "264349/263655",
+    "certificate_value": "-694/263655",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "28699/527310"
+     ],
+     [
+      3,
+      "30749/175770"
+     ],
+     [
+      4,
+      "26671/87885"
+     ],
+     [
+      6,
+      "8273/35154"
+     ],
+     [
+      7,
+      "29011/175770"
+     ],
+     [
+      9,
+      "6565/105462"
+     ],
+     [
+      10,
+      "539/75330"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "3433201/3427515",
+    "certificate_value": "-5686/3427515",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "670771/13182750"
+     ],
+     [
+      3,
+      "773947/4042710"
+     ],
+     [
+      4,
+      "270029/966735"
+     ],
+     [
+      6,
+      "230177/878850"
+     ],
+     [
+      7,
+      "484489/3339630"
+     ],
+     [
+      9,
+      "604729/8964270"
+     ],
+     [
+      10,
+      "2939/527310"
+     ],
+     [
+      26,
+      "139/4116594625"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "2046629/2050650",
+    "certificate_value": "4021/2050650",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "13567/410130"
+     ],
+     [
+      2,
+      "211/15190"
+     ],
+     [
+      3,
+      "12809/45570"
+     ],
+     [
+      5,
+      "16894/48825"
+     ],
+     [
+      6,
+      "53/558"
+     ],
+     [
+      7,
+      "3863/45570"
+     ],
+     [
+      8,
+      "3247/27342"
+     ],
+     [
+      9,
+      "4033/410130"
+     ],
+     [
+      10,
+      "16028/1025325"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": "3893/3906",
+    "certificate_value": "13/3906",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "397/19530"
+     ],
+     [
+      2,
+      "431/6510"
+     ],
+     [
+      3,
+      "619/3906"
+     ],
+     [
+      4,
+      "1724/9765"
+     ],
+     [
+      5,
+      "272/1395"
+     ],
+     [
+      6,
+      "2927/19530"
+     ],
+     [
+      7,
+      "2231/19530"
+     ],
+     [
+      8,
+      "1361/19530"
+     ],
+     [
+      9,
+      "7/186"
+     ],
+     [
+      10,
+      "76/9765"
+     ],
+     [
+      11,
+      "1/1085"
+     ]
+    ]
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 25,
+  "t": 6,
+  "r": 150,
+  "k": 26,
+  "true_zero_fraction": "1/2170",
+  "m_star": 11,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "1300/217",
+    "certificate_value": "-1083/217",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1300/217"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "425/91",
+    "certificate_value": "-334/91",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1002/217"
+     ],
+     [
+      26,
+      "149/2821"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "248671/182280",
+    "certificate_value": "-66391/182280",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "87421/136710"
+     ],
+     [
+      7,
+      "61079/136710"
+     ],
+     [
+      8,
+      "50671/182280"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "304483/236964",
+    "certificate_value": "-67519/236964",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1809739/3417750"
+     ],
+     [
+      7,
+      "1536287/2597490"
+     ],
+     [
+      8,
+      "14897/91140"
+     ],
+     [
+      26,
+      "6959/13399750"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "1529957/1464750",
+    "certificate_value": "-65207/1464750",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "295817/2343600"
+     ],
+     [
+      5,
+      "271189/651000"
+     ],
+     [
+      6,
+      "1793/6975"
+     ],
+     [
+      9,
+      "13879/66960"
+     ],
+     [
+      10,
+      "54763/1464750"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "9871637/9520875",
+    "certificate_value": "-350762/9520875",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "6518423/58590000"
+     ],
+     [
+      5,
+      "104317/217000"
+     ],
+     [
+      6,
+      "50839/279000"
+     ],
+     [
+      9,
+      "55541/227664"
+     ],
+     [
+      10,
+      "437707/23436000"
+     ],
+     [
+      26,
+      "2983/411060000"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "1442389/1432200",
+    "certificate_value": "-10189/1432200",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3281/87885"
+     ],
+     [
+      4,
+      "41479/117180"
+     ],
+     [
+      5,
+      "7211/97650"
+     ],
+     [
+      7,
+      "10574/29295"
+     ],
+     [
+      8,
+      "1367/15624"
+     ],
+     [
+      10,
+      "76423/878850"
+     ],
+     [
+      11,
+      "1409/214830"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "9366821/9309300",
+    "certificate_value": "-57521/9309300",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "15244/439425"
+     ],
+     [
+      4,
+      "242647/644490"
+     ],
+     [
+      5,
+      "3341/97650"
+     ],
+     [
+      7,
+      "229931/556605"
+     ],
+     [
+      8,
+      "361/7812"
+     ],
+     [
+      10,
+      "346327/3515400"
+     ],
+     [
+      11,
+      "127/42966"
+     ],
+     [
+      26,
+      "43/353753400"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "8060518/8056125",
+    "certificate_value": "-4393/8056125",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "17083/1464750"
+     ],
+     [
+      3,
+      "677/4650"
+     ],
+     [
+      4,
+      "4976/48825"
+     ],
+     [
+      5,
+      "57419/488250"
+     ],
+     [
+      6,
+      "21739/69750"
+     ],
+     [
+      8,
+      "20023/97650"
+     ],
+     [
+      9,
+      "2117/41850"
+     ],
+     [
+      10,
+      "29422/732375"
+     ],
+     [
+      11,
+      "43763/2685375"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": "368183/368280",
+    "certificate_value": "97/368280",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "118/21483"
+     ],
+     [
+      2,
+      "673/39060"
+     ],
+     [
+      3,
+      "3947/29295"
+     ],
+     [
+      4,
+      "73/1736"
+     ],
+     [
+      5,
+      "6161/19530"
+     ],
+     [
+      7,
+      "593/1953"
+     ],
+     [
+      8,
+      "1013/78120"
+     ],
+     [
+      9,
+      "3746/29295"
+     ],
+     [
+      10,
+      "173/7812"
+     ],
+     [
+      11,
+      "433/23870"
+     ],
+     [
+      12,
+      "19/2577960"
+     ]
+    ]
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 16,
+  "t": 1,
+  "r": 16,
+  "k": 17,
+  "true_zero_fraction": "187/546",
+  "m_star": 1,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "272/273",
+    "certificate_value": "1/273",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "272/273"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "4384/4641",
+    "certificate_value": "257/4641",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "257/273"
+     ],
+     [
+      17,
+      "5/1547"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "551/819",
+    "certificate_value": "268/819",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "127/273"
+     ],
+     [
+      2,
+      "25/273"
+     ],
+     [
+      3,
+      "95/819"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "1035/1547",
+    "certificate_value": "512/1547",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "165/364"
+     ],
+     [
+      2,
+      "61/585"
+     ],
+     [
+      3,
+      "71/637"
+     ],
+     [
+      17,
+      "1/149940"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "359/546",
+    "certificate_value": "187/546",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "17/42"
+     ],
+     [
+      2,
+      "148/819"
+     ],
+     [
+      3,
+      "16/273"
+     ],
+     [
+      4,
+      "1/78"
+     ],
+     [
+      5,
+      "1/1638"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 16,
+  "t": 2,
+  "r": 32,
+  "k": 17,
+  "true_zero_fraction": "173/1638",
+  "m_star": 3,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "544/273",
+    "certificate_value": "-271/273",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "544/273"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "2752/1547",
+    "certificate_value": "-1205/1547",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "482/273"
+     ],
+     [
+      17,
+      "62/4641"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "3161/3276",
+    "certificate_value": "115/3276",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "127/234"
+     ],
+     [
+      3,
+      "391/1638"
+     ],
+     [
+      4,
+      "601/3276"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "3119/3276",
+    "certificate_value": "157/3276",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "965/1872"
+     ],
+     [
+      3,
+      "17/63"
+     ],
+     [
+      4,
+      "7099/42588"
+     ],
+     [
+      17,
+      "1/18928"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "733/819",
+    "certificate_value": "86/819",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "55/182"
+     ],
+     [
+      2,
+      "431/1638"
+     ],
+     [
+      3,
+      "317/1638"
+     ],
+     [
+      4,
+      "53/546"
+     ],
+     [
+      5,
+      "32/819"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "12458/13923",
+    "certificate_value": "1465/13923",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1315/4368"
+     ],
+     [
+      2,
+      "145/546"
+     ],
+     [
+      3,
+      "2189/11466"
+     ],
+     [
+      4,
+      "233/2366"
+     ],
+     [
+      5,
+      "127/3276"
+     ],
+     [
+      17,
+      "1/20271888"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 16,
+  "t": 3,
+  "r": 48,
+  "k": 17,
+  "true_zero_fraction": "10/273",
+  "m_star": 5,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "272/91",
+    "certificate_value": "-181/91",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "272/91"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "3872/1547",
+    "certificate_value": "-2325/1547",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "225/91"
+     ],
+     [
+      17,
+      "47/1547"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "501/455",
+    "certificate_value": "-46/455",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "145/273"
+     ],
+     [
+      4,
+      "107/273"
+     ],
+     [
+      5,
+      "81/455"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "24977/23205",
+    "certificate_value": "-1772/23205",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3193/6552"
+     ],
+     [
+      4,
+      "4747/10647"
+     ],
+     [
+      5,
+      "1171/8190"
+     ],
+     [
+      17,
+      "41/206856"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "1333/1365",
+    "certificate_value": "32/1365",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "601/2730"
+     ],
+     [
+      2,
+      "61/1638"
+     ],
+     [
+      3,
+      "55/117"
+     ],
+     [
+      5,
+      "1723/8190"
+     ],
+     [
+      6,
+      "317/8190"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "67747/69615",
+    "certificate_value": "1868/69615",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2227/10920"
+     ],
+     [
+      2,
+      "541/8190"
+     ],
+     [
+      3,
+      "859/1911"
+     ],
+     [
+      5,
+      "99/455"
+     ],
+     [
+      6,
+      "3251/90090"
+     ],
+     [
+      17,
+      "59/42882840"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "263/273",
+    "certificate_value": "10/273",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "233/1638"
+     ],
+     [
+      2,
+      "373/1638"
+     ],
+     [
+      3,
+      "184/819"
+     ],
+     [
+      4,
+      "142/819"
+     ],
+     [
+      5,
+      "35/234"
+     ],
+     [
+      6,
+      "73/1638"
+     ],
+     [
+      7,
+      "1/819"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 16,
+  "t": 4,
+  "r": 64,
+  "k": 17,
+  "true_zero_fraction": "2/273",
+  "m_star": 7,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "1088/273",
+    "certificate_value": "-815/273",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1088/273"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "14464/4641",
+    "certificate_value": "-9823/4641",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "836/273"
+     ],
+     [
+      17,
+      "12/221"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "4903/4095",
+    "certificate_value": "-808/4095",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "493/910"
+     ],
+     [
+      5,
+      "191/390"
+     ],
+     [
+      6,
+      "97/585"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "80273/69615",
+    "certificate_value": "-10658/69615",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3431/7280"
+     ],
+     [
+      5,
+      "3187/5460"
+     ],
+     [
+      6,
+      "4391/45045"
+     ],
+     [
+      17,
+      "171/272272"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "34967/34398",
+    "certificate_value": "-569/34398",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "422/2457"
+     ],
+     [
+      3,
+      "799/4914"
+     ],
+     [
+      4,
+      "2077/4914"
+     ],
+     [
+      6,
+      "446/2457"
+     ],
+     [
+      7,
+      "2683/34398"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "196933/194922",
+    "certificate_value": "-2011/194922",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "251/1638"
+     ],
+     [
+      3,
+      "353/1638"
+     ],
+     [
+      4,
+      "599/1638"
+     ],
+     [
+      6,
+      "626/3003"
+     ],
+     [
+      7,
+      "773/11466"
+     ],
+     [
+      17,
+      "1/102102"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "3169/3185",
+    "certificate_value": "16/3185",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "549/6370"
+     ],
+     [
+      2,
+      "9/130"
+     ],
+     [
+      3,
+      "106/315"
+     ],
+     [
+      5,
+      "967/2730"
+     ],
+     [
+      6,
+      "577/8190"
+     ],
+     [
+      7,
+      "222/3185"
+     ],
+     [
+      8,
+      "83/9555"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "161531/162435",
+    "certificate_value": "904/162435",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "527/6370"
+     ],
+     [
+      2,
+      "3187/40950"
+     ],
+     [
+      3,
+      "9382/28665"
+     ],
+     [
+      5,
+      "427/1170"
+     ],
+     [
+      6,
+      "37/630"
+     ],
+     [
+      7,
+      "1198/15925"
+     ],
+     [
+      8,
+      "659/85995"
+     ],
+     [
+      17,
+      "1/7309575"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 31,
+  "t": 1,
+  "r": 31,
+  "k": 32,
+  "true_zero_fraction": "6526/18205",
+  "m_star": 1,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "992/993",
+    "certificate_value": "1/993",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "992/993"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "15407/15888",
+    "certificate_value": "481/15888",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "962/993"
+     ],
+     [
+      32,
+      "5/5296"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "36094/54615",
+    "certificate_value": "18521/54615",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "24737/54615"
+     ],
+     [
+      2,
+      "1416/18205"
+     ],
+     [
+      3,
+      "7109/54615"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "11983/18205",
+    "certificate_value": "6222/18205",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "752927/1693065"
+     ],
+     [
+      2,
+      "4712/54615"
+     ],
+     [
+      3,
+      "6949/54615"
+     ],
+     [
+      32,
+      "1/1693065"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "70079/109230",
+    "certificate_value": "39151/109230",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "41249/109230"
+     ],
+     [
+      2,
+      "923/4965"
+     ],
+     [
+      3,
+      "3524/54615"
+     ],
+     [
+      4,
+      "23/1986"
+     ],
+     [
+      5,
+      "211/109230"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 31,
+  "t": 2,
+  "r": 62,
+  "k": 32,
+  "true_zero_fraction": "13631/109230",
+  "m_star": 3,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "1984/993",
+    "certificate_value": "-991/993",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1984/993"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "9951/5296",
+    "certificate_value": "-4655/5296",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1862/993"
+     ],
+     [
+      32,
+      "61/15888"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "640511/655380",
+    "certificate_value": "14869/655380",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "193801/327690"
+     ],
+     [
+      3,
+      "44899/327690"
+     ],
+     [
+      4,
+      "163111/655380"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "1123593/1165120",
+    "certificate_value": "41527/1165120",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1912051/3386130"
+     ],
+     [
+      3,
+      "174861/1055890"
+     ],
+     [
+      4,
+      "47727/203896"
+     ],
+     [
+      32,
+      "12349/1999663680"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "289613/327690",
+    "certificate_value": "38077/327690",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "34939/109230"
+     ],
+     [
+      2,
+      "8867/54615"
+     ],
+     [
+      3,
+      "109081/327690"
+     ],
+     [
+      5,
+      "3137/54615"
+     ],
+     [
+      6,
+      "3691/327690"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "2313353/2621520",
+    "certificate_value": "308167/2621520",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1061803/3386130"
+     ],
+     [
+      2,
+      "56753/327690"
+     ],
+     [
+      3,
+      "3092329/9503010"
+     ],
+     [
+      5,
+      "17650/294921"
+     ],
+     [
+      6,
+      "22216/2129985"
+     ],
+     [
+      32,
+      "3551/275739338160"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "31871/36410",
+    "certificate_value": "4539/36410",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2965/10923"
+     ],
+     [
+      2,
+      "3005/10923"
+     ],
+     [
+      3,
+      "10876/54615"
+     ],
+     [
+      4,
+      "79/993"
+     ],
+     [
+      5,
+      "1537/36410"
+     ],
+     [
+      6,
+      "601/109230"
+     ],
+     [
+      7,
+      "259/109230"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 31,
+  "t": 3,
+  "r": 93,
+  "k": 32,
+  "true_zero_fraction": "443/10923",
+  "m_star": 5,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "992/331",
+    "certificate_value": "-661/331",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "992/331"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "7223/2648",
+    "certificate_value": "-4575/2648",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "900/331"
+     ],
+     [
+      32,
+      "23/2648"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "21092/18205",
+    "certificate_value": "-2887/18205",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "7111/10923"
+     ],
+     [
+      4,
+      "2096/10923"
+     ],
+     [
+      5,
+      "5747/18205"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "3296471/2912800",
+    "certificate_value": "-383671/2912800",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1023956/1693065"
+     ],
+     [
+      4,
+      "371689/1529220"
+     ],
+     [
+      5,
+      "232532/819225"
+     ],
+     [
+      32,
+      "26083/1137739680"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "35857/36410",
+    "certificate_value": "553/36410",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "43744/163845"
+     ],
+     [
+      3,
+      "21562/54615"
+     ],
+     [
+      4,
+      "69227/327690"
+     ],
+     [
+      6,
+      "4469/54615"
+     ],
+     [
+      7,
+      "446/14895"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "1638523/1668240",
+    "certificate_value": "29717/1668240",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1317524/5079195"
+     ],
+     [
+      3,
+      "1972244/4751505"
+     ],
+     [
+      4,
+      "19837/104265"
+     ],
+     [
+      6,
+      "193561/2129985"
+     ],
+     [
+      7,
+      "30488/1146915"
+     ],
+     [
+      32,
+      "1927/23829325520"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "26743/27804",
+    "certificate_value": "1061/27804",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "61069/382305"
+     ],
+     [
+      2,
+      "9083/54615"
+     ],
+     [
+      3,
+      "19807/54615"
+     ],
+     [
+      4,
+      "1247/54615"
+     ],
+     [
+      5,
+      "11797/54615"
+     ],
+     [
+      7,
+      "3701/127435"
+     ],
+     [
+      8,
+      "535/101948"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": "10480/10923",
+    "certificate_value": "443/10923",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1399/9930"
+     ],
+     [
+      2,
+      "12608/54615"
+     ],
+     [
+      3,
+      "12967/54615"
+     ],
+     [
+      4,
+      "18859/109230"
+     ],
+     [
+      5,
+      "5692/54615"
+     ],
+     [
+      6,
+      "179/3641"
+     ],
+     [
+      7,
+      "343/18205"
+     ],
+     [
+      8,
+      "37/7282"
+     ],
+     [
+      9,
+      "7/21846"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 31,
+  "t": 4,
+  "r": 124,
+  "k": 32,
+  "true_zero_fraction": "1217/109230",
+  "m_star": 7,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "3968/993",
+    "certificate_value": "-2975/993",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3968/993"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "27931/7944",
+    "certificate_value": "-19987/7944",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3476/993"
+     ],
+     [
+      32,
+      "41/2648"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "23018/18205",
+    "certificate_value": "-4813/18205",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "36404/54615"
+     ],
+     [
+      5,
+      "4688/18205"
+     ],
+     [
+      6,
+      "18586/54615"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "1782251/1456400",
+    "certificate_value": "-325851/1456400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "5109919/8465325"
+     ],
+     [
+      5,
+      "24559/74475"
+     ],
+     [
+      6,
+      "79271/273075"
+     ],
+     [
+      32,
+      "4553/81267120"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "1052313/1019480",
+    "certificate_value": "-32833/1019480",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "24056/104265"
+     ],
+     [
+      3,
+      "7/54615"
+     ],
+     [
+      4,
+      "411067/655380"
+     ],
+     [
+      7,
+      "157261/1146915"
+     ],
+     [
+      8,
+      "37743/1019480"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "7166287/6990720",
+    "certificate_value": "-175567/6990720",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "7562/35805"
+     ],
+     [
+      3,
+      "23202/527945"
+     ],
+     [
+      4,
+      "1802641/3058440"
+     ],
+     [
+      7,
+      "40748/273075"
+     ],
+     [
+      8,
+      "383513/12233760"
+     ],
+     [
+      32,
+      "69403/219963004800"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "2446963/2457675",
+    "certificate_value": "10712/2457675",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "123821/1092300"
+     ],
+     [
+      3,
+      "349528/819225"
+     ],
+     [
+      4,
+      "1649/49650"
+     ],
+     [
+      5,
+      "98489/546150"
+     ],
+     [
+      6,
+      "154853/819225"
+     ],
+     [
+      8,
+      "23773/546150"
+     ],
+     [
+      9,
+      "283/29700"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "23471809/23593680",
+    "certificate_value": "121871/23593680",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "67483/615660"
+     ],
+     [
+      2,
+      "1811/491535"
+     ],
+     [
+      3,
+      "6234236/14254515"
+     ],
+     [
+      5,
+      "1925611/8847630"
+     ],
+     [
+      6,
+      "99418/580905"
+     ],
+     [
+      8,
+      "9193/196614"
+     ],
+     [
+      9,
+      "1172999/135663660"
+     ],
+     [
+      32,
+      "33547/19026014333040"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "5674091/5734575",
+    "certificate_value": "60484/5734575",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "162797/2293830"
+     ],
+     [
+      2,
+      "89323/764610"
+     ],
+     [
+      3,
+      "105269/382305"
+     ],
+     [
+      4,
+      "1795/21846"
+     ],
+     [
+      5,
+      "82772/273075"
+     ],
+     [
+      7,
+      "46133/382305"
+     ],
+     [
+      8,
+      "1877/254870"
+     ],
+     [
+      9,
+      "28607/2293830"
+     ],
+     [
+      10,
+      "5993/11469150"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 31,
+  "t": 5,
+  "r": 155,
+  "k": 32,
+  "true_zero_fraction": "58/18205",
+  "m_star": 9,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "4960/993",
+    "certificate_value": "-3967/993",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4960/993"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "22475/5296",
+    "certificate_value": "-17179/5296",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4190/993"
+     ],
+     [
+      32,
+      "385/15888"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "3061997/2293830",
+    "certificate_value": "-768167/2293830",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1101247/1638450"
+     ],
+     [
+      6,
+      "518503/1638450"
+     ],
+     [
+      7,
+      "794347/2293830"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "2608603/2038960",
+    "certificate_value": "-569643/2038960",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "10021487/16930650"
+     ],
+     [
+      6,
+      "88663/215150"
+     ],
+     [
+      7,
+      "1753831/6371750"
+     ],
+     [
+      32,
+      "1018549/8803938000"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "13660949/13107600",
+    "certificate_value": "-553349/13107600",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "146653/873840"
+     ],
+     [
+      4,
+      "471769/2184600"
+     ],
+     [
+      5,
+      "330183/728200"
+     ],
+     [
+      8,
+      "130129/873840"
+     ],
+     [
+      9,
+      "735311/13107600"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "21709001/20972160",
+    "certificate_value": "-736841/20972160",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "28853353/189623280"
+     ],
+     [
+      4,
+      "404497/1529220"
+     ],
+     [
+      5,
+      "316993/786456"
+     ],
+     [
+      8,
+      "413867/2446752"
+     ],
+     [
+      9,
+      "2788361/60294960"
+     ],
+     [
+      32,
+      "247529/314016151680"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "62191643/61933410",
+    "certificate_value": "-258233/61933410",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "25562/402165"
+     ],
+     [
+      3,
+      "327101/2064447"
+     ],
+     [
+      4,
+      "484529/1474605"
+     ],
+     [
+      6,
+      "265049/1474605"
+     ],
+     [
+      7,
+      "4330901/20644470"
+     ],
+     [
+      9,
+      "404777/8847630"
+     ],
+     [
+      10,
+      "1133647/61933410"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "82823033/82577880",
+    "certificate_value": "-245153/82577880",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "246112/4155705"
+     ],
+     [
+      3,
+      "3558607/19956321"
+     ],
+     [
+      4,
+      "206282/688149"
+     ],
+     [
+      6,
+      "1346861/6389955"
+     ],
+     [
+      7,
+      "6424907/34407450"
+     ],
+     [
+      9,
+      "3499921/67831830"
+     ],
+     [
+      10,
+      "6215/375354"
+     ],
+     [
+      32,
+      "27043/4110558652200"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "5000119/5006375",
+    "certificate_value": "6256/5006375",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "330469/8192250"
+     ],
+     [
+      2,
+      "5132/819225"
+     ],
+     [
+      3,
+      "161723/546150"
+     ],
+     [
+      5,
+      "12083/41375"
+     ],
+     [
+      6,
+      "241897/1365375"
+     ],
+     [
+      7,
+      "829/182050"
+     ],
+     [
+      8,
+      "2699/16550"
+     ],
+     [
+      10,
+      "12733/744750"
+     ],
+     [
+      11,
+      "189089/90114750"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 31,
+  "t": 6,
+  "r": 186,
+  "k": 32,
+  "true_zero_fraction": "2/3641",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "1984/331",
+    "certificate_value": "-1653/331",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1984/331"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "26009/5296",
+    "certificate_value": "-20713/5296",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1614/331"
+     ],
+     [
+      32,
+      "185/5296"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "352171/254870",
+    "certificate_value": "-97301/254870",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "12187/18205"
+     ],
+     [
+      7,
+      "47681/127435"
+     ],
+     [
+      8,
+      "12313/36410"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "1336427/1019480",
+    "certificate_value": "-316947/1019480",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1355525/2370291"
+     ],
+     [
+      7,
+      "4732187/9557625"
+     ],
+     [
+      8,
+      "93158/382305"
+     ],
+     [
+      32,
+      "72257/338613000"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "12876437/12288375",
+    "certificate_value": "-588062/12288375",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "25029/182050"
+     ],
+     [
+      5,
+      "345479/910250"
+     ],
+     [
+      6,
+      "44419/148950"
+     ],
+     [
+      9,
+      "77006/491535"
+     ],
+     [
+      10,
+      "69133/910250"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "1515061/1456400",
+    "certificate_value": "-58661/1456400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "499057/4063356"
+     ],
+     [
+      5,
+      "1081769/2457675"
+     ],
+     [
+      6,
+      "54024/236665"
+     ],
+     [
+      9,
+      "317567/1674860"
+     ],
+     [
+      10,
+      "535441/9011475"
+     ],
+     [
+      32,
+      "1489757/801862673040"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "56512073/56071400",
+    "certificate_value": "-440673/56071400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3371/76461"
+     ],
+     [
+      4,
+      "503189/1529220"
+     ],
+     [
+      5,
+      "10971/91025"
+     ],
+     [
+      7,
+      "209603/764610"
+     ],
+     [
+      8,
+      "96295/611688"
+     ],
+     [
+      10,
+      "15376/273075"
+     ],
+     [
+      11,
+      "221471/8410710"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "903254237/897142400",
+    "certificate_value": "-6111837/897142400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4389568/106663095"
+     ],
+     [
+      4,
+      "3242689/9175320"
+     ],
+     [
+      5,
+      "52334/670275"
+     ],
+     [
+      7,
+      "3769999/11469150"
+     ],
+     [
+      8,
+      "842563/7340256"
+     ],
+     [
+      10,
+      "1835201/27034425"
+     ],
+     [
+      11,
+      "574991/25232130"
+     ],
+     [
+      32,
+      "44711/2252724566400"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "259789823/259530480",
+    "certificate_value": "-259343/259530480",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "37039/2002550"
+     ],
+     [
+      3,
+      "140975/1179684"
+     ],
+     [
+      4,
+      "159821/873840"
+     ],
+     [
+      6,
+      "940727/2457675"
+     ],
+     [
+      7,
+      "131/4965"
+     ],
+     [
+      8,
+      "16823/174768"
+     ],
+     [
+      9,
+      "427943/2949210"
+     ],
+     [
+      11,
+      "324389/12015300"
+     ],
+     [
+      12,
+      "671887/259530480"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 1,
+  "r": 49,
+  "k": 50,
+  "true_zero_fraction": "6238/17157",
+  "m_star": 1,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "2450/2451",
+    "certificate_value": "1/2451",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2450/2451"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "60074/61275",
+    "certificate_value": "1201/61275",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2402/2451"
+     ],
+     [
+      50,
+      "8/20425"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "9715/14706",
+    "certificate_value": "4991/14706",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2267/4902"
+     ],
+     [
+      2,
+      "281/4902"
+     ],
+     [
+      3,
+      "109/774"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "1694519/2573550",
+    "certificate_value": "879031/2573550",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "766369/1681386"
+     ],
+     [
+      2,
+      "26407/411768"
+     ],
+     [
+      3,
+      "670147/4838274"
+     ],
+     [
+      50,
+      "2803/23707542600"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "196589/308826",
+    "certificate_value": "112237/308826",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "8150/22059"
+     ],
+     [
+      2,
+      "58327/308826"
+     ],
+     [
+      3,
+      "19685/308826"
+     ],
+     [
+      4,
+      "1747/154413"
+     ],
+     [
+      5,
+      "983/308826"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 2,
+  "r": 98,
+  "k": 50,
+  "true_zero_fraction": "4415/34314",
+  "m_star": 3,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "4900/2451",
+    "certificate_value": "-2449/2451",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4900/2451"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "39249/20425",
+    "certificate_value": "-18824/20425",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4706/2451"
+     ],
+     [
+      50,
+      "97/61275"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "4823/4902",
+    "certificate_value": "79/4902",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "238/387"
+     ],
+     [
+      3,
+      "224/2451"
+     ],
+     [
+      4,
+      "4081/14706"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "3761017/3860325",
+    "certificate_value": "99308/3860325",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "4504756/7566237"
+     ],
+     [
+      3,
+      "811646/7257411"
+     ],
+     [
+      4,
+      "948466/3551499"
+     ],
+     [
+      50,
+      "74191/68159184975"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "97156/110295",
+    "certificate_value": "13139/110295",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "166423/514710"
+     ],
+     [
+      2,
+      "47359/308826"
+     ],
+     [
+      3,
+      "2717/8127"
+     ],
+     [
+      5,
+      "81889/1544130"
+     ],
+     [
+      6,
+      "963/57190"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": "19223/22059",
+    "certificate_value": "2836/22059",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "83275/308826"
+     ],
+     [
+      2,
+      "85621/308826"
+     ],
+     [
+      3,
+      "29300/154413"
+     ],
+     [
+      4,
+      "1823/22059"
+     ],
+     [
+      5,
+      "12539/308826"
+     ],
+     [
+      6,
+      "295/34314"
+     ],
+     [
+      7,
+      "65/22059"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 3,
+  "r": 147,
+  "k": 50,
+  "true_zero_fraction": "13835/308826",
+  "m_star": 5,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "2450/817",
+    "certificate_value": "-1633/817",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2450/817"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "57673/20425",
+    "certificate_value": "-37248/20425",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2304/817"
+     ],
+     [
+      50,
+      "73/20425"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "1204571/1029420",
+    "certificate_value": "-175151/1029420",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "420473/617652"
+     ],
+     [
+      4,
+      "79621/617652"
+     ],
+     [
+      5,
+      "371081/1029420"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "29600173/25735500",
+    "certificate_value": "-3864673/25735500",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "724999/1120924"
+     ],
+     [
+      4,
+      "111685/676476"
+     ],
+     [
+      5,
+      "15670441/46323900"
+     ],
+     [
+      50,
+      "13529/3434673375"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "1064246/1080891",
+    "certificate_value": "16645/1080891",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "4121/14706"
+     ],
+     [
+      3,
+      "53474/154413"
+     ],
+     [
+      4,
+      "80393/308826"
+     ],
+     [
+      6,
+      "75/1634"
+     ],
+     [
+      7,
+      "112093/2161782"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "10616119/10808910",
+    "certificate_value": "192791/10808910",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "590735/2161782"
+     ],
+     [
+      3,
+      "293887/806379"
+     ],
+     [
+      4,
+      "1051/4347"
+     ],
+     [
+      6,
+      "13019/242649"
+     ],
+     [
+      7,
+      "1518863/30985542"
+     ],
+     [
+      50,
+      "3763/614081799870"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "15997465/16676604",
+    "certificate_value": "679139/16676604",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "62068/360297"
+     ],
+     [
+      2,
+      "427702/3242673"
+     ],
+     [
+      3,
+      "1122407/2779434"
+     ],
+     [
+      5,
+      "174557/926478"
+     ],
+     [
+      6,
+      "130363/2779434"
+     ],
+     [
+      8,
+      "207145/12970692"
+     ],
+     [
+      9,
+      "31/29184057"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": "1561/1634",
+    "certificate_value": "73/1634",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "44185/308826"
+     ],
+     [
+      2,
+      "34465/154413"
+     ],
+     [
+      3,
+      "77279/308826"
+     ],
+     [
+      4,
+      "14537/102942"
+     ],
+     [
+      5,
+      "42113/308826"
+     ],
+     [
+      6,
+      "6841/308826"
+     ],
+     [
+      7,
+      "796/22059"
+     ],
+     [
+      8,
+      "179/308826"
+     ],
+     [
+      9,
+      "83/34314"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 4,
+  "r": 196,
+  "k": 50,
+  "true_zero_fraction": "740/51471",
+  "m_star": 7,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "9800/2451",
+    "certificate_value": "-7349/2451",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "9800/2451"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "45178/12255",
+    "certificate_value": "-32923/12255",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "9020/2451"
+     ],
+     [
+      50,
+      "26/4085"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "36878/28595",
+    "certificate_value": "-8283/28595",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "61336/85785"
+     ],
+     [
+      5,
+      "4708/28595"
+     ],
+     [
+      6,
+      "818/1995"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "24277534/19301625",
+    "certificate_value": "-4975909/19301625",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "8401276/12610395"
+     ],
+     [
+      5,
+      "2521856/11580975"
+     ],
+     [
+      6,
+      "453524/1213245"
+     ],
+     [
+      50,
+      "307558/31210727625"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "2985443/2882376",
+    "certificate_value": "-103067/2882376",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "19925/80066"
+     ],
+     [
+      4,
+      "329263/617652"
+     ],
+     [
+      5,
+      "39625/308826"
+     ],
+     [
+      7,
+      "30713/1080891"
+     ],
+     [
+      8,
+      "839543/8647128"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "74335343/72059400",
+    "certificate_value": "-2275943/72059400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "25358335/105927318"
+     ],
+     [
+      4,
+      "42721/75164"
+     ],
+     [
+      5,
+      "393887/4632390"
+     ],
+     [
+      7,
+      "2323099/46478313"
+     ],
+     [
+      8,
+      "5375581/60529896"
+     ],
+     [
+      50,
+      "5276/206767337175"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "921229/926478",
+    "certificate_value": "5249/926478",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1028117/8338302"
+     ],
+     [
+      3,
+      "331993/926478"
+     ],
+     [
+      4,
+      "548113/2779434"
+     ],
+     [
+      6,
+      "120086/463239"
+     ],
+     [
+      7,
+      "10481/397062"
+     ],
+     [
+      9,
+      "25541/926478"
+     ],
+     [
+      10,
+      "9575/4169151"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": "19552543/19816335",
+    "certificate_value": "263792/19816335",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "250532/3242673"
+     ],
+     [
+      2,
+      "1060/10773"
+     ],
+     [
+      3,
+      "24905/80066"
+     ],
+     [
+      4,
+      "75113/2161782"
+     ],
+     [
+      5,
+      "85373/257355"
+     ],
+     [
+      7,
+      "64667/720594"
+     ],
+     [
+      8,
+      "78107/2161782"
+     ],
+     [
+      10,
+      "123623/16213365"
+     ],
+     [
+      11,
+      "73/35669403"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 5,
+  "r": 245,
+  "k": 50,
+  "true_zero_fraction": "208/51471",
+  "m_star": 9,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "12250/2451",
+    "certificate_value": "-9799/2451",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "12250/2451"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "18424/4085",
+    "certificate_value": "-14339/4085",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "11030/2451"
+     ],
+     [
+      50,
+      "122/12255"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "1479250/1080891",
+    "certificate_value": "-398359/1080891",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "112688/154413"
+     ],
+     [
+      6,
+      "31372/154413"
+     ],
+     [
+      7,
+      "470830/1080891"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "7158766/5404455",
+    "certificate_value": "-1754311/5404455",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1682248/2522079"
+     ],
+     [
+      6,
+      "66262/242649"
+     ],
+     [
+      7,
+      "1985650/5164257"
+     ],
+     [
+      50,
+      "118742/5964716835"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "1957393/1852956",
+    "certificate_value": "-104437/1852956",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "150995/720594"
+     ],
+     [
+      4,
+      "2035/34314"
+     ],
+     [
+      5,
+      "32428/51471"
+     ],
+     [
+      8,
+      "23545/1441188"
+     ],
+     [
+      9,
+      "130775/926478"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "365149/348300",
+    "certificate_value": "-16849/348300",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "6782075/35309106"
+     ],
+     [
+      4,
+      "87917/789222"
+     ],
+     [
+      5,
+      "3452/5985"
+     ],
+     [
+      8,
+      "370375/10088316"
+     ],
+     [
+      9,
+      "4991767/37985598"
+     ],
+     [
+      50,
+      "9136/138735362325"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "11965256/11889801",
+    "certificate_value": "-75455/11889801",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "569236/6948585"
+     ],
+     [
+      3,
+      "401335/4323564"
+     ],
+     [
+      4,
+      "1360900/3242673"
+     ],
+     [
+      6,
+      "5753/85785"
+     ],
+     [
+      7,
+      "1940095/6485346"
+     ],
+     [
+      10,
+      "392299/9728019"
+     ],
+     [
+      11,
+      "426059/79265340"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": "6425563/6436584",
+    "certificate_value": "11021/6436584",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "281737/5661810"
+     ],
+     [
+      3,
+      "408313/1389717"
+     ],
+     [
+      4,
+      "709/58824"
+     ],
+     [
+      5,
+      "39556/154413"
+     ],
+     [
+      6,
+      "502202/2316195"
+     ],
+     [
+      8,
+      "145079/1235304"
+     ],
+     [
+      9,
+      "107831/2779434"
+     ],
+     [
+      11,
+      "15919/1213245"
+     ],
+     [
+      12,
+      "37985/122295096"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 6,
+  "r": 294,
+  "k": 50,
+  "true_zero_fraction": "85/102942",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "4900/817",
+    "certificate_value": "-4083/817",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4900/817"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "108143/20425",
+    "certificate_value": "-87718/20425",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4314/817"
+     ],
+     [
+      50,
+      "293/20425"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "511702/360297",
+    "certificate_value": "-151405/360297",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "790399/1080891"
+     ],
+     [
+      7,
+      "265355/1080891"
+     ],
+     [
+      8,
+      "159784/360297"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "9836641/7205940",
+    "certificate_value": "-2630701/7205940",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1287243/1961617"
+     ],
+     [
+      7,
+      "5128085/15492771"
+     ],
+     [
+      8,
+      "265927/703836"
+     ],
+     [
+      50,
+      "397399/11387186685"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "12264059/11580975",
+    "certificate_value": "-683084/11580975",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3092563/18529560"
+     ],
+     [
+      5,
+      "138667/571900"
+     ],
+     [
+      6,
+      "34511/73530"
+     ],
+     [
+      9,
+      "1747/3705912"
+     ],
+     [
+      10,
+      "594931/3308850"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "304360649/289524375",
+    "certificate_value": "-14836274/289524375",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "19727233/129706920"
+     ],
+     [
+      5,
+      "7733899/25735500"
+     ],
+     [
+      6,
+      "954/2365"
+     ],
+     [
+      9,
+      "4553279/151942392"
+     ],
+     [
+      10,
+      "5469133/33088500"
+     ],
+     [
+      50,
+      "53353/406234867500"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "192089371/190236816",
+    "certificate_value": "-1852555/190236816",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "224363/3963267"
+     ],
+     [
+      4,
+      "4608085/17294256"
+     ],
+     [
+      5,
+      "248270/1080891"
+     ],
+     [
+      7,
+      "123359/1080891"
+     ],
+     [
+      8,
+      "4910057/17294256"
+     ],
+     [
+      11,
+      "604690/11889801"
+     ],
+     [
+      12,
+      "1538641/190236816"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": "5168287/5161806",
+    "certificate_value": "-6481/5161806",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2475853/91721322"
+     ],
+     [
+      3,
+      "143741/1389717"
+     ],
+     [
+      4,
+      "252331/1191186"
+     ],
+     [
+      6,
+      "135680/463239"
+     ],
+     [
+      7,
+      "240362/1389717"
+     ],
+     [
+      9,
+      "17719/146286"
+     ],
+     [
+      10,
+      "231131/4169151"
+     ],
+     [
+      12,
+      "232748/15286887"
+     ],
+     [
+      13,
+      "73582/54198963"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 49,
+  "t": 7,
+  "r": 343,
+  "k": 50,
+  "true_zero_fraction": "1/22059",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "17150/2451",
+    "certificate_value": "-14699/2451",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "17150/2451"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "370097/61275",
+    "certificate_value": "-308822/61275",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "14756/2451"
+     ],
+     [
+      50,
+      "21/1075"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "17923/12312",
+    "certificate_value": "-5611/12312",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "299407/411768"
+     ],
+     [
+      8,
+      "118367/411768"
+     ],
+     [
+      9,
+      "233551/529416"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "128731909/92647800",
+    "certificate_value": "-36084109/92647800",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "90419269/141236424"
+     ],
+     [
+      8,
+      "7846205/20176632"
+     ],
+     [
+      9,
+      "54751805/151942392"
+     ],
+     [
+      50,
+      "113679/2010657425"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "8398177/7926534",
+    "certificate_value": "-471643/7926534",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "17695/125818"
+     ],
+     [
+      6,
+      "89843/220590"
+     ],
+     [
+      7,
+      "548428/1801485"
+     ],
+     [
+      11,
+      "1154873/5661810"
+     ],
+     [
+      12,
+      "1417/446985"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "625437199/594490050",
+    "certificate_value": "-30947149/594490050",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "20703623/162133650"
+     ],
+     [
+      6,
+      "7248433/15441300"
+     ],
+     [
+      7,
+      "10699763/46478313"
+     ],
+     [
+      10,
+      "567167/18529560"
+     ],
+     [
+      11,
+      "3401963/17524650"
+     ],
+     [
+      50,
+      "10163/40281204600"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "194752931/192707424",
+    "certificate_value": "-2045507/192707424",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2273477/54353376"
+     ],
+     [
+      4,
+      "229679/14823648"
+     ],
+     [
+      5,
+      "692051/1647072"
+     ],
+     [
+      8,
+      "43735/183008"
+     ],
+     [
+      9,
+      "3259883/14823648"
+     ],
+     [
+      12,
+      "3454993/54353376"
+     ],
+     [
+      13,
+      "2055673/192707424"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": "1620684203/1605895200",
+    "certificate_value": "-14789003/1605895200",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "33909331/887771808"
+     ],
+     [
+      4,
+      "4017761/113647968"
+     ],
+     [
+      5,
+      "29207819/74118240"
+     ],
+     [
+      8,
+      "9233153/34588512"
+     ],
+     [
+      9,
+      "40037957/202589856"
+     ],
+     [
+      12,
+      "70481057/1032714144"
+     ],
+     [
+      13,
+      "1096817/125090784"
+     ],
+     [
+      50,
+      "483619/376190844612975"
+     ]
+    ]
+   },
+   {
+    "m": 9,
+    "maxmass": "3615511717/3606572970",
+    "certificate_value": "-8938747/3606572970",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "41810597/2276356446"
+     ],
+     [
+      4,
+      "39859783/175104342"
+     ],
+     [
+      5,
+      "897451/20845755"
+     ],
+     [
+      7,
+      "92804267/204288399"
+     ],
+     [
+      8,
+      "247889/19456038"
+     ],
+     [
+      10,
+      "23847347/125074530"
+     ],
+     [
+      11,
+      "152345/4977126"
+     ],
+     [
+      13,
+      "3913501/162596889"
+     ],
+     [
+      14,
+      "2815615/2655749187"
+     ]
+    ]
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 1,
+  "r": 64,
+  "k": 65,
+  "true_zero_fraction": "1507/4161",
+  "m_star": 1,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "4160/4161",
+    "certificate_value": "1/4161",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "4160/4161"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "266368/270465",
+    "certificate_value": "4097/270465",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "4097/4161"
+     ],
+     [
+      65,
+      "21/90155"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "199505/299592",
+    "certificate_value": "100087/299592",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "48209/99864"
+     ],
+     [
+      2,
+      "3247/99864"
+     ],
+     [
+      3,
+      "45137/299592"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "680447/1024920",
+    "certificate_value": "344473/1024920",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "253837/532608"
+     ],
+     [
+      2,
+      "3341/86184"
+     ],
+     [
+      3,
+      "1379581/9287352"
+     ],
+     [
+      65,
+      "9833/202835767680"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "191245/299592",
+    "certificate_value": "108347/299592",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "4715/12483"
+     ],
+     [
+      2,
+      "53009/299592"
+     ],
+     [
+      3,
+      "295/4104"
+     ],
+     [
+      4,
+      "82/12483"
+     ],
+     [
+      5,
+      "1573/299592"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": "2654/4161",
+    "certificate_value": "1507/4161",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "28055/74898"
+     ],
+     [
+      2,
+      "6919/37449"
+     ],
+     [
+      3,
+      "18425/299592"
+     ],
+     [
+      4,
+      "4283/299592"
+     ],
+     [
+      5,
+      "661/299592"
+     ],
+     [
+      6,
+      "145/299592"
+     ],
+     [
+      7,
+      "1/149796"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 2,
+  "r": 128,
+  "k": 65,
+  "true_zero_fraction": "37919/299592",
+  "m_star": 3,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "8320/4161",
+    "certificate_value": "-4159/4161",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "8320/4161"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "174848/90155",
+    "certificate_value": "-84693/90155",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "8066/4161"
+     ],
+     [
+      65,
+      "254/270465"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "49513/49932",
+    "certificate_value": "419/49932",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "1761/2774"
+     ],
+     [
+      3,
+      "1559/24966"
+     ],
+     [
+      4,
+      "1633/5548"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "159589/162279",
+    "certificate_value": "2690/162279",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "329257/532608"
+     ],
+     [
+      3,
+      "123223/1547892"
+     ],
+     [
+      4,
+      "72496/253821"
+     ],
+     [
+      65,
+      "1771/4364367488"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "55351/62415",
+    "certificate_value": "7064/62415",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "19547/55480"
+     ],
+     [
+      2,
+      "148/1387"
+     ],
+     [
+      3,
+      "6073/16644"
+     ],
+     [
+      5,
+      "2127/55480"
+     ],
+     [
+      6,
+      "1534/62415"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "maxmass": "38787/44384",
+    "certificate_value": "5597/44384",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "28121/99864"
+     ],
+     [
+      2,
+      "38929/149796"
+     ],
+     [
+      3,
+      "3451/16644"
+     ],
+     [
+      4,
+      "4051/66576"
+     ],
+     [
+      5,
+      "17543/299592"
+     ],
+     [
+      7,
+      "68/12483"
+     ],
+     [
+      8,
+      "275/1198368"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 3,
+  "r": 192,
+  "k": 65,
+  "true_zero_fraction": "3193/74898",
+  "m_star": 5,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "4160/1387",
+    "certificate_value": "-2773/1387",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4160/1387"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "258176/90155",
+    "certificate_value": "-168021/90155",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3969/1387"
+     ],
+     [
+      65,
+      "191/90155"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "235573/199728",
+    "certificate_value": "-35845/199728",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "419849/599184"
+     ],
+     [
+      4,
+      "57079/599184"
+     ],
+     [
+      5,
+      "76597/199728"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "3973367/3416400",
+    "certificate_value": "-556967/3416400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2150257/3195648"
+     ],
+     [
+      4,
+      "1516357/12183408"
+     ],
+     [
+      5,
+      "2738981/7489800"
+     ],
+     [
+      65,
+      "266813/190061164800"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "259334/262143",
+    "certificate_value": "2809/262143",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "9835/33288"
+     ],
+     [
+      3,
+      "93733/299592"
+     ],
+     [
+      4,
+      "87575/299592"
+     ],
+     [
+      6,
+      "2455/99864"
+     ],
+     [
+      7,
+      "33589/524286"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "177035/179361",
+    "certificate_value": "2326/179361",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "12829/44384"
+     ],
+     [
+      3,
+      "3059263/9287352"
+     ],
+     [
+      4,
+      "5034995/18275112"
+     ],
+     [
+      6,
+      "185789/5891976"
+     ],
+     [
+      7,
+      "467848/7602147"
+     ],
+     [
+      65,
+      "2559/1866858192992"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "15559315/16177968",
+    "certificate_value": "618653/16177968",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "127139/699048"
+     ],
+     [
+      2,
+      "395299/3145716"
+     ],
+     [
+      3,
+      "1088777/2696328"
+     ],
+     [
+      5,
+      "40823/224694"
+     ],
+     [
+      6,
+      "141331/2696328"
+     ],
+     [
+      8,
+      "190555/12582864"
+     ],
+     [
+      9,
+      "8350/7077861"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 4,
+  "r": 256,
+  "k": 65,
+  "true_zero_fraction": "4283/299592",
+  "m_star": 7,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "16640/4161",
+    "certificate_value": "-12479/4161",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "16640/4161"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "203264/54093",
+    "certificate_value": "-149171/54093",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "15620/4161"
+     ],
+     [
+      65,
+      "68/18031"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "27059/20805",
+    "certificate_value": "-6254/20805",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "30617/41610"
+     ],
+     [
+      5,
+      "1741/13870"
+     ],
+     [
+      6,
+      "481/1095"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "125639/98550",
+    "certificate_value": "-27089/98550",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "11130731/15978240"
+     ],
+     [
+      5,
+      "2506477/14979600"
+     ],
+     [
+      6,
+      "9079421/22094910"
+     ],
+     [
+      65,
+      "48169/14140742400"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "2907439/2796192",
+    "certificate_value": "-111247/2796192",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "67957/262143"
+     ],
+     [
+      4,
+      "102481/199728"
+     ],
+     [
+      5,
+      "11045/74898"
+     ],
+     [
+      7,
+      "5125/524286"
+     ],
+     [
+      8,
+      "924451/8388576"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "188301641/181752480",
+    "certificate_value": "-6549161/181752480",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "16828747/67108608"
+     ],
+     [
+      4,
+      "2210057/4061136"
+     ],
+     [
+      5,
+      "328151/2995920"
+     ],
+     [
+      7,
+      "865495/30408588"
+     ],
+     [
+      8,
+      "16428079/159382944"
+     ],
+     [
+      65,
+      "37883/6981580120320"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "87023/87381",
+    "certificate_value": "358/87381",
+    "certifies": true,
+    "witness": [
+     [
+      1,
+      "2075861/16177968"
+     ],
+     [
+      3,
+      "2212187/6291432"
+     ],
+     [
+      4,
+      "287605/1348164"
+     ],
+     [
+      6,
+      "187127/898776"
+     ],
+     [
+      7,
+      "1359415/18874296"
+     ],
+     [
+      9,
+      "26899/1797552"
+     ],
+     [
+      10,
+      "421733/56622888"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 5,
+  "r": 320,
+  "k": 65,
+  "true_zero_fraction": "889/149796",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "20800/4161",
+    "certificate_value": "-16639/4161",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "20800/4161"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "83328/18031",
+    "certificate_value": "-65297/18031",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "19205/4161"
+     ],
+     [
+      65,
+      "319/54093"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "2902349/2097144",
+    "certificate_value": "-805205/2097144",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1132109/1497960"
+     ],
+     [
+      6,
+      "231091/1497960"
+     ],
+     [
+      7,
+      "993869/2097144"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "61244863/45438120",
+    "certificate_value": "-15806743/45438120",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "844211/1198368"
+     ],
+     [
+      6,
+      "412277/1963992"
+     ],
+     [
+      7,
+      "26363153/60817176"
+     ],
+     [
+      65,
+      "307381/44425499040"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "23816017/22469400",
+    "certificate_value": "-1346617/22469400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "4718639/21570624"
+     ],
+     [
+      4,
+      "98263/2246940"
+     ],
+     [
+      5,
+      "6434149/9986400"
+     ],
+     [
+      9,
+      "5316757/35951040"
+     ],
+     [
+      10,
+      "354989/67408200"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "769862087/730255500",
+    "certificate_value": "-39606587/730255500",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "47559839/230086656"
+     ],
+     [
+      4,
+      "2256113/30458520"
+     ],
+     [
+      5,
+      "184707539/299592000"
+     ],
+     [
+      9,
+      "22455161/143804160"
+     ],
+     [
+      10,
+      "963511/1235817000"
+     ],
+     [
+      65,
+      "1188133/83626912512000"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "46451465/46137168",
+    "certificate_value": "-314297/46137168",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1623389/18874296"
+     ],
+     [
+      3,
+      "82943/1198368"
+     ],
+     [
+      4,
+      "735373/1572858"
+     ],
+     [
+      7,
+      "4188145/12582864"
+     ],
+     [
+      8,
+      "40721/4194288"
+     ],
+     [
+      10,
+      "78307/2696328"
+     ],
+     [
+      11,
+      "1149103/92274336"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 6,
+  "r": 384,
+  "k": 65,
+  "true_zero_fraction": "185/74898",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "8320/1387",
+    "certificate_value": "-6933/1387",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "8320/1387"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "491776/90155",
+    "certificate_value": "-401621/90155",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "7554/1387"
+     ],
+     [
+      65,
+      "766/90155"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "288313/199728",
+    "certificate_value": "-88585/199728",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "803983/1048572"
+     ],
+     [
+      7,
+      "27335/149796"
+     ],
+     [
+      8,
+      "36373/73584"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "25385071/18175248",
+    "certificate_value": "-7209823/18175248",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "11799463/16777152"
+     ],
+     [
+      7,
+      "7677535/30408588"
+     ],
+     [
+      8,
+      "11711633/26563824"
+     ],
+     [
+      65,
+      "70951/5722606656"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "1622751/1525700",
+    "certificate_value": "-97051/1525700",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "3983263/22469400"
+     ],
+     [
+      5,
+      "532001/2496600"
+     ],
+     [
+      6,
+      "625643/1248300"
+     ],
+     [
+      10,
+      "808277/5617350"
+     ],
+     [
+      11,
+      "10741/381425"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "944024833/892534500",
+    "certificate_value": "-51490333/892534500",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "119537663/719020800"
+     ],
+     [
+      5,
+      "18602281/74898000"
+     ],
+     [
+      6,
+      "1903927/4091650"
+     ],
+     [
+      10,
+      "96837223/617908500"
+     ],
+     [
+      11,
+      "7798001/370745100"
+     ],
+     [
+      65,
+      "2642251/90995677344000"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "19983503/19773072",
+    "certificate_value": "-210431/19773072",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2810935/46137168"
+     ],
+     [
+      4,
+      "1922579/8388576"
+     ],
+     [
+      5,
+      "322051/1048572"
+     ],
+     [
+      8,
+      "752933/2097144"
+     ],
+     [
+      9,
+      "11227/1797552"
+     ],
+     [
+      11,
+      "59597/2883573"
+     ],
+     [
+      12,
+      "2533145/92274336"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 7,
+  "r": 448,
+  "k": 65,
+  "true_zero_fraction": "89/99864",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "29120/4161",
+    "certificate_value": "-24959/4161",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "29120/4161"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "1692544/270465",
+    "certificate_value": "-1422079/270465",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "25991/4161"
+     ],
+     [
+      65,
+      "1043/90155"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "5344613/3595104",
+    "certificate_value": "-1749509/3595104",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2156645/2796192"
+     ],
+     [
+      8,
+      "590491/2796192"
+     ],
+     [
+      9,
+      "95399/189216"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "334011293/233681760",
+    "certificate_value": "-100329533/233681760",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "5193197/7456512"
+     ],
+     [
+      8,
+      "47046539/159382944"
+     ],
+     [
+      9,
+      "5507249/12582864"
+     ],
+     [
+      65,
+      "1673569/82879130880"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "36059/33858",
+    "certificate_value": "-2201/33858",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "12459551/82387800"
+     ],
+     [
+      6,
+      "8285219/22469400"
+     ],
+     [
+      7,
+      "27781/78840"
+     ],
+     [
+      11,
+      "988433/6865650"
+     ],
+     [
+      12,
+      "2407523/49432680"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "113401819/107104140",
+    "certificate_value": "-6297679/107104140",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "650497/4625280"
+     ],
+     [
+      6,
+      "36311507/88379640"
+     ],
+     [
+      7,
+      "2218813/7240140"
+     ],
+     [
+      11,
+      "24142387/148298040"
+     ],
+     [
+      12,
+      "11075153/291103560"
+     ],
+     [
+      65,
+      "13961171/254291556504960"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "47308739/46736352",
+    "certificate_value": "-572387/46736352",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "5751313/123032448"
+     ],
+     [
+      5,
+      "13800131/33554304"
+     ],
+     [
+      6,
+      "53159/699048"
+     ],
+     [
+      8,
+      "662629/8388576"
+     ],
+     [
+      9,
+      "4915763/14380416"
+     ],
+     [
+      12,
+      "696527/46137168"
+     ],
+     [
+      13,
+      "6143587/145401984"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
+ },
+ {
+  "q": 64,
+  "t": 8,
+  "r": 512,
+  "k": 65,
+  "true_zero_fraction": "43/149796",
+  "m_star": null,
+  "ladder": [
+   {
+    "m": 1,
+    "maxmass": "33280/4161",
+    "certificate_value": "-29119/4161",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "33280/4161"
+     ]
+    ]
+   },
+   {
+    "m": 2,
+    "maxmass": "633856/90155",
+    "certificate_value": "-543701/90155",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "29192/4161"
+     ],
+     [
+      65,
+      "56/3705"
+     ]
+    ]
+   },
+   {
+    "m": 3,
+    "maxmass": "1360363/898776",
+    "certificate_value": "-461587/898776",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "2752919/3595104"
+     ],
+     [
+      9,
+      "884329/3595104"
+     ],
+     [
+      10,
+      "451051/898776"
+     ]
+    ]
+   },
+   {
+    "m": 4,
+    "maxmass": "422659373/292102200",
+    "certificate_value": "-130557173/292102200",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "8707123/12782592"
+     ],
+     [
+      9,
+      "34490513/100662912"
+     ],
+     [
+      10,
+      "3873349/9154200"
+     ],
+     [
+      65,
+      "9729301/319884364800"
+     ]
+    ]
+   },
+   {
+    "m": 5,
+    "maxmass": "232210003/218102976",
+    "certificate_value": "-14107027/218102976",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "278945/2097144"
+     ],
+     [
+      7,
+      "1080047/2097144"
+     ],
+     [
+      8,
+      "1120067/5592384"
+     ],
+     [
+      12,
+      "185933/1198368"
+     ],
+     [
+      13,
+      "59609/973674"
+     ]
+    ]
+   },
+   {
+    "m": 6,
+    "maxmass": "428621155/405048384",
+    "certificate_value": "-23572771/405048384",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "20117665/164043264"
+     ],
+     [
+      7,
+      "14363/25404"
+     ],
+     [
+      8,
+      "15153955/106255296"
+     ],
+     [
+      12,
+      "126780893/698648544"
+     ],
+     [
+      13,
+      "3111671/67508064"
+     ],
+     [
+      65,
+      "3063659/31543007887872"
+     ]
+    ]
+   },
+   {
+    "m": 7,
+    "maxmass": "2067343991/2044715400",
+    "certificate_value": "-22628591/2044715400",
+    "certifies": false,
+    "witness": [
+     [
+      1,
+      "1669933/49196160"
+     ],
+     [
+      5,
+      "10775819/119836800"
+     ],
+     [
+      6,
+      "5174377/13980960"
+     ],
+     [
+      9,
+      "9084901/71902080"
+     ],
+     [
+      10,
+      "14676323/44938800"
+     ],
+     [
+      13,
+      "3222455/436205952"
+     ],
+     [
+      14,
+      "30958007/545257440"
+     ]
+    ]
+   },
+   {
+    "m": 8,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 14,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "maxmass": null,
+    "certificate_value": null,
+    "certifies": null,
+    "witness": null
+   }
+  ]
  }
 ]

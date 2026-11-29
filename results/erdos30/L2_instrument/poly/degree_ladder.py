@@ -36,6 +36,8 @@ def load_rows():
     rows = []
     for fn in ('moments_small.json', 'moments_16_31.json', 'moments_32_81.json'):
         rows += json.loads((HERE / fn).read_text())['rows']
+    for fn in sorted(HERE.glob('moments_hi*.json')):
+        rows += json.loads(fn.read_text())['rows']
     return rows
 
 

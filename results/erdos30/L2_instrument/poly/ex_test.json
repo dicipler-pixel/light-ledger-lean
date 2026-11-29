@@ -1,0 +1,147 @@
+[
+ {
+  "q": 64,
+  "t": 8,
+  "k": 65,
+  "r": 512,
+  "true_zero_fraction": "43/149796",
+  "m_star": 13,
+  "saturates_at": null,
+  "ladder": [
+   {
+    "m": 1,
+    "value": "-29119/4161",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 2,
+    "value": "-543701/90155",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 3,
+    "value": "-461587/898776",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 4,
+    "value": "-130557173/292102200",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 5,
+    "value": "-14107027/218102976",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 6,
+    "value": "-23572771/405048384",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 7,
+    "value": "-22628591/2044715400",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 8,
+    "value": "-1283959693/132906501000",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 9,
+    "value": "-159827/74149020",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 10,
+    "value": "-1719493/920719800",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 11,
+    "value": "-12887/51858144",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 12,
+    "value": "-14943923/82022297760",
+    "certifies": false,
+    "witness": null
+   },
+   {
+    "m": 13,
+    "value": "1825/12279168",
+    "certifies": true,
+    "witness": {
+     "c1": "-1",
+     "c10": "2701/28229160960",
+     "c11": "-53/9409720320",
+     "c12": "41/169374965760",
+     "c13": "-1/169374965760",
+     "c2": "6967/14144",
+     "c3": "-6757/42432",
+     "c4": "3221/84864",
+     "c5": "-3011/424320",
+     "c6": "5497/5091840",
+     "c7": "-1373/10053120",
+     "c8": "11383/784143360",
+     "c9": "-9143/7057290240"
+    }
+   },
+   {
+    "m": 14,
+    "value": "1329505/8416005312",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 15,
+    "value": "47493/184859360",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 16,
+    "value": "28206929/108142725600",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 17,
+    "value": "43/149796",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 18,
+    "value": "43/149796",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 19,
+    "value": "43/149796",
+    "certifies": true,
+    "witness": null
+   },
+   {
+    "m": 20,
+    "value": "43/149796",
+    "certifies": true,
+    "witness": null
+   }
+  ]
+ }
+]

@@ -171,22 +171,23 @@ is what the saving law needs.
 **Answer to "push the polynomial degree until the LP stops certifying": it does not stop at a fixed
 degree.** The certificate has an exact dual — *value* `= 1 −` (largest mass of a nonnegative measure on
 `{1..k}` matching the first `m` falling moments) — so the ladder can always be resumed, and the honest
-measure of cost is the minimal certifying degree `m⁎`.
+measure of cost is the minimal certifying degree `m⁎`. Sixteen exact two-sided certificates are on disk
+(`degree_ladder.py`, `exact_primal.py`).
 
-**Measured, exactly, on every saved row: `m⁎ = ⌈2E N⌉ − 1 = 2r/q − 1`, independent of `q`.**
-91 decidable rows (`q = 3…81`, `t = 1…5`), **zero mismatches**; 5 rows undecided only because the saved
-moment order stops at 10 or 6; 5 rows with `Pr(N=0) = 0` behave correctly. Both sides of every crossing
-are exact rational certificates (at `q=25,r=125`: degree 8 gives `−5686/3427515`, degree 9 gives
-`+4021/2050650`). At the window the prize needs, `r = c q log q`, this is **degree `2c log q − 1`,
-logarithmic** — a certificate there needs degree ~20–30, not `k`.
+**Measured: `m⁎` grows linearly in `t = r/q`, not in `k`.** On all 91 decidable saved rows
+(`q = 3…81`, `t = 1…5`) `m⁎ = 2t − 1`, and the agreement continues to `t = 6` with moments computed to
+order 20. **It is not universal: at `(q,r) = (64,512)`, `t = 8`, the exact value is `m⁎ = 13`, not 15**
+(degree 12 fails with value `−14943923/82022297760`, degree 13 works with `+1825/12279168`). So the
+honest statement is `m⁎ = O(r/q)`, measured `m⁎/t ∈ [1, 1.63]`. At the window the prize needs,
+`r = c q log q`, that is **degree `O(log q)`, not `O(q)`** — a certificate there needs degree ~20–40,
+not 40,000.
 
-**What that changes.** The degree is not the obstruction. The missing quantity is now: the `F_j` for
-`j ≤ 2c log q` in closed form, or one-sided bounds strong enough to keep the dual's maximum mass below 1.
-That is a sharper target than "push the degree", and it is the one the lane should be judged on.
-Evidence, proof of the duality, and the exact certificates: [`L2_instrument/poly/HIERARCHY.md`](L2_instrument/poly/HIERARCHY.md),
-`L2_instrument/poly/degree_ladder.py`, `ladder_all.json`. **Not proved:** the law itself (91 exact points,
-no exception), and a uniform-in-`q` bound (open). Swarm `smx1f7u04` is on both halves, with reciprocal
-cross-reviews: the moment-ladder members replay the Stein work and the Stein members replay the ladder.
+**What that changes.** The degree is not the obstruction. The missing quantity is the `F_j` for
+`j = O(log q)` in closed form, or bounds strong enough to keep the dual's maximum mass below 1. Evidence,
+proof of the duality, and the exact certificates: [`L2_instrument/poly/HIERARCHY.md`](L2_instrument/poly/HIERARCHY.md),
+`degree_ladder.py`, `exact_primal.py`. **Not proved:** the growth law itself; the full `m⁎` surface is
+being computed as job `jmx1flha3`. Swarm `smx1f7u04` is on both halves, with reciprocal cross-reviews:
+the moment-ladder members replay the Stein work and the Stein members replay the ladder.
 
 **Closed on this lane, each with its own proof:** CRT/covering (`Γ*_v ≥ 1 + Σ(Γ_i−1) ≤ k` for Singer); spectra
 and moments (all unit images share one spectrum; a zero-free moment-space construction shows the moments cannot
