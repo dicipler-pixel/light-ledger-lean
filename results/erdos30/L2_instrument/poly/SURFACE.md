@@ -1,3 +1,10 @@
+> **CORRECTION (see `../lambda/STATE.md` §12).** These values use the constraint set `n = 1..k`. Since
+> `N ≤ maxN ≤ √(2r)`, the constraints at `n > maxN` are vacuous for the objective but restrict the
+> polynomial, so they can only shrink the value. **The table below is therefore an upper bound on the sharp
+> `m*`.** Truncating to `n ≤ maxN` lowers `m*` by one in about a fifth of cells (verified: `(25,5) → 8`,
+> `(49,7) → 14`; unchanged at `(25,4)`, `(31,4)`, `(64,5)`, `(64,6)`, `(128,9)`, `(101,9)`, `(16,4)`).
+> The sharp surface is a job, not a correction of a few cells.
+
 # The all-degree m* surface, q ≤ 256
 
 Every value below is decided on **both sides** in exact rational arithmetic: a degree-`m*` polynomial

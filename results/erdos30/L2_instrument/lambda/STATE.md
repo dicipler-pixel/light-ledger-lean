@@ -289,3 +289,37 @@ $$\sum_{|d| < r} C(d) \;\le\; \frac{C}{v}\,A^2 \quad\text{with } A = v\,p_{r-1},
 i.e. a bound on the local two-window covariance. The negative, non-local part comes for free and needs no
 argument — which is also why the termwise negative-dependence counterexample at `q = 4` (ratio `19/6`) does
 not block this route: the failure was termwise, while what is used here is a signed *sum* over far lags.
+
+## 12. A correction to the surface, and a theorem about saturation (m7, d7, accepted)
+
+**The LP I was solving is not the sharp one.** `N ≤ maxN`, so the constraints `P(n) ≤ 0` for
+`n > maxN` are vacuous *for the objective* but not for the feasible set — dropping them can only raise the
+value. Verified exactly at `(q,t) = (25,5)`, degree 8: with `n = 1..k` the value is `−5686/3427515`
+(what my surface reports), with `n = 1..maxN = 11` it is `+1919/5524200 > 0`. So **`m*(25,5) = 8`, not 9**.
+Across nine cells checked, truncation leaves `m*` unchanged in seven and drops it by one at `(25,5) → 8`
+and `(49,7) → 14`.
+
+> **Therefore the published `m* = 2t − 1` for `t ≤ 5`, 180 of 180, is an upper bound attached to the
+> `n ≤ k` LP, and the sharp surface is strictly smaller in roughly a fifth of cells.** The sharp table has
+> to be recomputed before that sentence is used again.
+
+**And a theorem about saturation.** Two proved facts: (a) if a window of length `L` holds `j` points then
+all `C(j,2)` pairwise circular distances are distinct integers in `1..L−1`, so `j ≤ √(2L)` and hence
+`maxN ≤ √(2r)`; (b) the polynomial
+
+$$P(x) = \prod_{j=1}^{M'}\Big(1-\frac{x}{j}\Big),\qquad M' = \text{the odd number } \max N \text{ or } \max N + 1,$$
+
+has `P(0) = 1`, vanishes at every `n = 1..M'`, and for `n > M'` every factor is negative so
+`P(n)` has sign `(−1)^{M'} = −1`. Hence `P` is feasible, `E[P(N)] = p_r` **exactly**, and
+
+$$m_c \;\le\; \sqrt{2r}+2 \qquad\text{for every } (v,k,1)\text{ difference set, every image, every } r.$$
+
+That replaces the earlier `m_c ≤ 1 + max{N_a}` observation with a theorem, and it explains the measured
+efficiency: `eff = 1` at `m_c`, so the ladder's efficiency is exactly 1 from degree `√(2r)+2` on.
+Measured: `maxN ≤ 4.25t` and `m_c ≤ 5t` over 350 cells, with `m_c = maxN + [maxN even]` matching the
+surface's saturation column in 38 of 38 cases.
+
+**The limit, stated by the author and correct:** `eff = 1` at saturation does **not** bound `p_r` below,
+because saturation is an identity *at* `p_r`, not an estimate of it. The remaining input on this route is
+`(LD)`: `max_I #(uD ∩ I_{tq}) ≤ Ct`, which would give `m_c = O(t)` uniformly — the degree-cheap half, not
+`(I)`.
