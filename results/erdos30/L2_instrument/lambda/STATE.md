@@ -1003,3 +1003,17 @@ constant is not a bound: what is needed is a proof that it does not drift, and t
 `c = 1` constant `2.13` looks worse than the `c = 0.5` constant `0.094` by a factor 23, but the quantity
 that matters is not `C`, it is the pair `(c, 1/(1+C))`: `c = 1` with `0.32` delivers twice the saving of
 `c = ½` with `0.91`. If a swarm is aimed at this, it should be aimed at the `c = 1` inequality.
+
+**And a correction to the framing just given, before someone builds on it.** The concentration inequality is
+not a route *around* the far band — it **is** the far band. Expanding
+`Var(H) = Σ_{a,b} Cov(1_a, 1_b)` splits into the near band `|a−b| < r`, which is computable from the
+single-window probabilities `p_s` (the overlap of two windows at distance `d < r` is an interval of length
+`r + d`, so those terms are `p_{r+d} − p²`), and the far band `|d| ≥ r`, which is exactly `A²D`. Through
+the accepted decomposition (§2) `C = C₁ − P + D`, so
+
+$$C \le 2.13 \iff D \le 2.13 - C_1 + P ,$$
+
+i.e. the same far-band statement with the computable terms moved to the right. So §23's merit is *not* that
+it makes the problem easier; it is that it states the one unproved thing with no second unproved input
+attached — and it makes explicit that the far band cannot be avoided, only bounded. Anyone who reads §23 as
+"we no longer need the far band" has read it wrong.
