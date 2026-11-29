@@ -51,6 +51,15 @@ residuals sit at `k = 31,399–31,403` where `s` jumps `209,164 → 360,232` in 
 `k = 32,755–32,758` where `s` is ~29× the model's prediction — artefacts of how the table was assembled, not
 mathematics. The fit survives them; the reader should know they are there.
 
+## One construction-side route closed (28 Nov)
+
+**Products do not amplify.** A nontrivial Cartesian product of modular Sidon sets repeats directed differences
+as soon as a factor has two elements in a row — the differences `(d, 0)` recur — and the row/column count
+inequalities `Σ r(r−1) ≤ b(b−1)`, `Σ c(c−1) ≤ a(a−1)` make that quantitative: a balanced product retains only
+`O(t^{3/2})` of `t²` points. Exhaustive checks agree (`BC(2)×BC(3)` maximum `4`, `BC(3)×BC(4)` maximum `7`, both
+at the bound). So **near-dense product-and-prune lifting is impossible**, and if the log law is wrong and the
+truth is a power, the counterexample will not come from products of known constructions.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
