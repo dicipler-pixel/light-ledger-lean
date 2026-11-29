@@ -127,3 +127,31 @@ near-independence, and the data cannot yet distinguish them. Also the converted 
 `Σ_{a,b}(Q(a,b) − p(a)p(b)) ≤ C v² P₀²` must keep `p(a) = Pr_u(uD misses the window at a)` **dependent on
 `a`**: it is invariant in `a` only after averaging over `u`, and treating it as constant replaces `C` by a
 factor of the number of window classes.
+
+## 7. The no-go hierarchy, and the one statement two members converged on
+
+Three ensembles now exist, each satisfying more of the local structure than the last, each with `λ_r = 0` at
+the target scale:
+
+| source | satisfies | fails |
+|---|---|---|
+| m6 (d8) | gap sum, distinctness, `0 ≤ λ_r − λ_{r+1} ≤ 1`, telescoping `Σλ_r = v` | `λ_r = 0` for `r ≥ 2k−1` |
+| m2 (d2) | **plus the random-subset second moment of the gap lengths exactly**, via a rational mixture `(7/15)·63 + (8/15)·57 = 299/5` at `t = 1` | `λ_r = 0` for `r ≥ 3k−5` |
+| — | — | so **third-order or cross-image input is necessary** |
+
+m2's two identities, which make that concrete: `E S2 = v(1 + 2Σ_{s≥1} p_s)` and
+`Σ_r r λ_r = (v + E S2)/2`, with `S2 = Σ_i g_i² = Σ_r (2r−1)W_r`; and the distinct-gap floor
+`S2 ≥ v²/k + k(k²−1)/12`. Verified for every `t = 1..60`, and the `t = 1` mixture checked by hand.
+
+**And two members converged on one missing statement from opposite directions.** m4 (via the Fejér gap cap
+and telescoping) and m5 (independently, via `λ_r ≥ v(p_r − p_{r+L})/L`) both reduce `(I)` at `c ≤ 1/2` to
+
+$$p_{r} \ge A\,q^{-c}\quad (r = c q\log q,\ c \le 1/2),$$
+
+giving `λ_r > (A/3) q^{1/2−c}` — a constant at `c = 1/2`, divergence below it. Neither proves it, and both
+say so. m5 adds a genuine obstruction to one shortcut: at `q = 4` the pair-pattern sum exceeds the
+independent model by `19/6`, so no termwise Bonferroni or negative-association comparison can supply the
+vacancy bound — the cancellation is between patterns.
+
+**The honest one-line state of (I):** `c ≤ 1/2` follows from a vacancy bound that is itself unproved, and
+`c ≤ 1` follows from a concentration bound whose constant is measured at `≤ 3.4`; neither is a theorem.
