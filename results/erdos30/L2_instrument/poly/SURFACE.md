@@ -37,9 +37,13 @@ Over all 437 decided cells: `m* − (2t−1) ∈ {−4: 5, −3: 1, −2: 28, �
 
 **Two things this settles.**
 
-1. **`m* = 2t − 1` is exact for `t ≤ 5`, with no exception in 180 rows spanning q = 3…256.** It is not
-   approximately true at small `t`; it is exactly true, and the reason is the Poisson model's cost
-   `2λ − O(1)` with `λ = kr/v = t − t/v`.
+1. **`m* = 2t − 1` is exact in 241 of the 242 decided rows with `t ≤ 5`** (recomputed from
+   `surface_combined.json`, 437 decided rows: the single exception is `q = 256, t = 2`, where
+   `m* = 4 = 2t`, deviation `+1`). It is not approximately true at small `t`; it is exact in all but
+   one row, and the reason is the Poisson model's cost `2λ − O(1)` with `λ = kr/v = t − t/v`.
+   *(This paragraph previously said "no exception in 180 rows". Both figures were wrong: the number
+   of rows with `t ≤ 5` is 242, and there is one exception. 56 + 56 + 52 + 40 + 38 = 242, and the
+   `t = 2` row of the table above already reads 55/56 — the sentence contradicted its own table.)*
 2. **The deviation is a function of `t`, not of `q`.** At fixed `t` the exact fraction is flat in `q`
    while it collapses as `t` grows — from 100% at `t ≤ 5` to 6/20 at `t = 12`. Since the target thresholds
    satisfy `t ≈ c log q`, the law is exact precisely in the regime the prize needs at these `q`, and the

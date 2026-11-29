@@ -661,3 +661,111 @@ parity collapse: at half-integer `t` the degree `2t+1` is even and costs one deg
 false at `t = 100`; the floor question open; and the asked-for question dissolves at degree `3t` where the
 efficiency is `1.000`. Note that a prize window has `t = c log q`, so whether `t` lands on an integer or a
 half-integer is irrelevant asymptotically — the parity collapse is small-`q` bookkeeping, not structure.
+
+## 20. The X swarm, judged: what is verified, the one sentence that must not be repeated, and the
+## prize-facing status of this whole lane
+
+Swarm `smx21cn3l` closed with 7 accepted reports (d1, d8, d7, d3, d4, plus d5 and d2 from the round
+before) and one rejection (d6, returned for repair). `smx1zkk9q` closed solved with 8 accepted.
+
+**A fourth independent implementation (mine) reproduces the lane exactly.** Written from the
+definitions with a different algorithm — vacancy runs accumulated into one difference array and
+prefix-summed once, no gap loop — it returns, to the fraction:
+
+| `(q, L)` | `A` | `X/A²` | `Π_far/A²` | `D` |
+|---|---|---|---|---|
+| (4, 1) | 16 | 77/128 | 483/512 | **−3/512** |
+| (7, 13) | 37/6 | 72/1369 | 661/1369 | **−589/1369** |
+| (7, 14) | 5 | — | 803/72 (as `Π_far`) | **−151/360** |
+| (13, 5) | 2451/20 | — | — | **−66194/6007401** |
+| (25, 19) | 898/3 | 0.84515 | 0.94131 | **−860767/32256160** |
+| (25, 39) | 129.4 | 0.67594 | 0.87237 | **−479553/3348872** |
+| (167, 1335) | 4031/668 | 1.484447 | 0.897277 | **+935007523/1592398178** |
+| (256, 355) | 651699/40 | 3716098746560/3822404279409 | 136101398624185/137606554058724 | **−1270697202265/137606554058724** |
+
+1440 distinct images of multiplicity 24 at `q = 256`. So `D < 0` in the prize window is now a
+four-implementation fact on the tightest cell and a two-implementation fact on the sweep extremum.
+`C(167,1335) = 5031987525/113742727 = 44.24` — the out-of-window cell has a genuine variance blow-up.
+
+**The convention that must travel with every `D` number.** Two are in use and they differ by a whole
+window: `L = r − 1` (m2, §2 above) and `L = r` (m4, m5, m7, m8). Both give `D < 0` everywhere in the
+window. A table without its `L` is not comparable to any other table.
+
+**THE CORRECTION — `X/A²` does not tend to 1.** Exactly,
+`X/A² = 1 + C − C₁ − T/A²` with `C₁ = (1+2B)/A`, and `B ≈ q(1 − q^{−c})`, so **`C₁ ≈ 2q^{c−1}`**
+(0.0310 at `(256, 0.25)`, i.e. `2·256^{−0.75} = 0.03125`). Hence at fixed `c < 1`
+
+$$X/A^2 \;=\; 1 + C - O(q^{c-1}) \;\longrightarrow\; 1 + C_\infty ,$$
+
+**not 1** — the limit is 1 only if `C → 0`, which is the statement the lane is trying to prove, and
+`C` shows no visible decay (0.0032, 0.0661, 0.4633, 2.1204 at `q = 256` for `c = 0.25, 0.5, 0.75, 1`
+against 0.00083, 0.0147, 0.130, 0.638 at `q = 16` on m2's `L = r−1` curve). At `c = 1`, `C₁ → 2`
+and `X/A² → C_∞ − 1`.
+The sentences "`X/A² → 1`" in m2 §2, m4 §2, m5 §3 and m7 §4d are extrapolations that set `C = 0`
+silently; m2's own caveat ("if `C → c_∞ > 0` then `X/A² → 1 + c_∞`") is the correct reading and is
+the operative one. **No claim in this project may use "`X ≍ A²`" as proved.** m5's rate
+"`1 − X/A² = b(c) ln q/q`, `b` bounded" is also wrong in the exponent: the deficit is `≍ q^{c−1}`
+(`q^{c−1}` at `c = 1` is a constant), and its `b(c)` would have to grow like `q^c/ln q`.
+
+**The rigorous version is weak and must be quoted that way.** `C₁ = E[Σh²]/A² ≤ Γ_r/A` (since
+`Σh_i² ≤ Γ_r H`), and the proved Fejér cap (§5) gives `Γ ≤ 2q^{3/2}+2`, so `C₁ = O(q^{c−1/2})` and
+
+$$X/A^2 \;\ge\; 1 - O(q^{c-1/2}).$$
+
+That is a real inequality only for `c < 1/2`, and even there it needs a *lower* bound on `A = v p_r`
+— the vacancy bound, i.e. the lane's own unproved link. Bounding `X` above is not where this lane
+can be won.
+
+**m6's crack, reproduced on the invariant side.** At `(q, L) = (7, 14)`, translating the generator
+of the image family by `t = 0, 1, 3` leaves `A = 5`, `C = 11/75`, `X = 2/3`, `T = 0` unchanged and
+moves `Π_far` (`803/72 → 709/54 → 7135/540`) and `D` (`−151/360 → −673/1350 → −271/540`). So `D` is
+generator-indexed and `A`, `C` are not. Every `D < 0` statement in `STATE.md` and in §19 is at `t = 0`.
+The canonical form is the variance one: `C ≤ C₁ − P + c`, or `Var(H) ≤ (1+2B)A − PA² + cA²`.
+
+**The sharp form, from m5, and it is the best statement of the target.**
+`X ≤ A² ⟺ Var(H) ≤ E[Σh_i²]`, exactly. Measured `max Var(H)/E[Σh_i²] = 0.8718` at `(256, L=1420)`:
+the target holds in every window cell with ≥ 12.8 % room and nowhere more.
+
+**Two no-gos, both rigorous, both about *per-realisation* arguments.** m4's Theorem C: over all
+partitions of `v` into `k` distinct positive parts — the whole admissible class for a `(v,k,1)` set —
+the maximum of `X` exceeds the budget `(Π_far − T)/A²` by a factor 1.70 at `c = 0.25` and 5.6e3 at
+`c = 1`. Together with §3's gap-vector counterexample, this says no argument built on the
+difference-set axioms, gap distinctness and first-order data can work. m5's separation profile is flat
+to a few percent in the median (`mean(m)/(k/4) = 1.016`), so `X` is not carried by adjacent long gaps
+either: the object is global.
+
+**The measured-vs-proved distance, printed.** m7's `hiD` certificate (Cauchy–Schwarz over arcs +
+AM–GM on the `2L−1` near lags) has `hiD ≥ 0` in **all 67** cells at `c = 0.25` while `D < 0` in all of
+them; the loss `(2L−1)R2/A²` is 0.2393 at `(256, c=1)` against 0.0444 at the prime `q = 251`. That
+single term is the whole distance between "proved" and "measured" in this lane.
+
+**The uniform benchmark is exact and is the only meaningful constant.**
+`X_model = k(k−1) C(v−2L+1, k+1)/C(v−1, k−1) = (k−1)v C(v−2L+1,k+1)/C(v,k)` (m5 and m8 independently;
+I checked it by hand at `(v,k,L) = (7,3,1)`: brute force gives `X = 6`, the formula gives `6`),
+`T_model = 2X_model/(k−1)`, `Π_far,model = A²(1 − (2L−1)/v)`, `D_model = ((k+1)/2)T/A² − 1 + (2L−1)/v`.
+`p_hyp = C(v−r,k)/C(v,k)` is the exact vacancy of that model and the measured Singer ratio is
+`p_r/p_hyp ∈ [0.9756, 1.0471]` at `c = 0.5`.
+
+**And the surface arithmetic that was wrong.** `SURFACE.md` claimed "`m* = 2t−1` exact for `t ≤ 5`,
+no exception in 180 rows". Recomputed from `surface_combined.json`: 242 decided rows with `t ≤ 5`,
+**241 exact, one exception** (`q = 256, t = 2` → `m* = 4`), and the `t = 2` row of its own table
+already read 55/56. Corrected in place.
+
+### The prize-facing status of this lane, stated once
+
+With `h(N) = max{k : G(k) ≤ N−1}` and `G(k) = k² − s_k`, cutting `Z_v` at a gap of length `Γ` leaves
+`k` marks in an interval of length `v − Γ`, so `s_k ≥ Γ + k − 2`. Therefore:
+
+* `Γ ≥ c q ln q` gives `s_k ≥ c k ln k` — a **lower** bound on the saving, which is the
+  prize-*consistent* side (`k ln k = k^{1+o(1)}`);
+* only `s_k ≥ k^{1+δ}` would **refute** Erdős 30;
+* the conjecture itself needs the **upper** bound `s_k ≤ k^{1+o(1)}`, i.e. `G(k) ≥ k² − k^{1+o(1)}`,
+  and nothing in this lane is an upper bound on `k`. The known upper bound is `s_k = O(k^{3/2})`
+  (Erdős–Turán/Lindström `k ≤ √L + L^{1/4} + 1`, CHO25's 0.98183 improving the constant), and every
+  instrument the project has tried lands on that `L^{1/4}` ceiling (BOARD.md, "interval-side is
+  necessary and not sufficient").
+
+So: **this lane cannot prove Erdős 30, and no report should be worded as if it approaches that.** What
+it can produce is a theorem about a classical object — that a Singer ruler has a gap of length
+`≥ c q ln q`, hence saving `≥ c k ln k` — which is the log law from below and is the reason the
+constructions do not refute the prize.

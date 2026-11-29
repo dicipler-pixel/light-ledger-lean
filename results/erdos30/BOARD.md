@@ -292,6 +292,49 @@ this family is over. Evidence in [`L1_analytic/`](L1_analytic/README.md).
 | constructions (Singer, Bose–Chowla, Ruzsa) | they are the known lower bound |
 | sixteen-matrix tree bound | a different conjecture; separate board |
 
+## Judged 29 Nov (`smx21cn3l`, `smx1zkk9q` closed): where the prize actually is, and the lane's one bridge
+
+**Four independent implementations now agree on the far band.** The tightest prize-window cell,
+`(q, L) = (256, 355)`, gives `A = 651699/40`, `X/A² = 3716098746560/3822404279409`,
+`Π_far/A² = 136101398624185/137606554058724`, `D = −1270697202265/137606554058724` in m4's, m5's,
+m7's and my own code (1440 distinct images, multiplicity 24); the sweep extremum `D = −3/512` at
+`(4,1)` in three. `D < 0` in every prize-window cell computed — all 279 cells of the four c-curves over the 70 prime
+powers, m7's five fine r-grids, m1's 28 out-of-sample cells at q = 257…283, and 600/600 in the earlier
+sweep — with the tightest cells now computed by five independent implementations. `D > 0` is confirmed
+at two orders beyond the window, `q = 167` and `q = 419`
+(`D ≥ 1991447/477481` and `D ≥ 92971847/968890129`), so **no universal `D ≤ c` with `c < 4.2957`
+holds** and none of that touches `c ≤ 1`.
+
+**But the lane is not prize-facing, and that is now written down.** With `s_k = k² − G(k)`, cutting
+`Z_v` at a gap of length `Γ` gives `s_k ≥ Γ + k − 2`. Everything this lane can prove is a **lower**
+bound on the saving — the prize-consistent side. Erdős 30 needs the **upper** bound
+`s_k ≤ k^{1+o(1)}`, and the best known is `O(k^{3/2})` (Erdős–Turán/Lindström, `k ≤ √L + L^{1/4} + 1`,
+constant down to 0.98183). So: the lane can produce a theorem about Singer rulers (a gap
+`≥ c q ln q`, hence saving `≥ c k ln k`), and it cannot produce the conjecture. Both halves are now on
+`L2_instrument/lambda/STATE.md` §20.
+
+**Three corrections that were propagating.**
+1. `X/A² → 1` is false as a derivation: `X/A² = 1 + C − C₁`, `C₁ ≈ 2q^{c−1}`, so the limit is `1 + C_∞`
+   (and at `c = 1`, `C_∞ − 1`). It is 1 only if `C → 0` — the thing being proved. m2's caveat,
+   not its headline, is the operative sentence.
+2. `D` is generator-indexed and `A`, `C` are not (m6's crack, reproduced: at `(7,14)`, three translates
+   of the generator give `D = −151/360, −673/1350, −271/540` with `A = 5`, `C = 11/75`, `X = 2/3`,
+   `T = 0` fixed). The canonical target is `Var(H) ≤ E[Σh_i²]`, equivalently `X ≤ A²` (m5), measured
+   `max Var/E[Σh²] = 0.8718`.
+3. `SURFACE.md`'s "no exception in 180 rows" was wrong twice: 242 rows with `t ≤ 5`, 241 exact, one
+   exception `(256, 2) → 4`. Fixed in place.
+
+**Two rigorous no-gos on the style of argument, so they are not retried.** Over all partitions of `v`
+into `k` distinct parts — the entire admissible class for a `(v,k,1)` set — the maximum of `X` exceeds
+the budget by 1.70 at `c = 0.25` and 5.6e3 at `c = 1`; and the separation profile is flat to a few
+percent, so `X` is not a double-gap object either. Per-realisation and few-mark arguments are both dead.
+
+**The one bridge still worth a swarm,** and the one running now (`smx22zblu`): some image of a Singer
+set has a gap `≥ c q ln q`, hence saving `≥ c k ln k`. Trivial bound `Γ ≥ q`; Fourier gives only the
+cap `Γ ≤ 2q^{3/2}+2`; distinctness gives `Γ ≥ 1.5k`; the axioms plus first-order data are proved
+insufficient (the gap vector `{1,2,4,6,…,2k−2}`). Only the finite-field structure is left unused:
+`D = {i : Tr(θ^i) = 0}`, a third-order linear recurrence over `F_q` whose zero set is the set.
+
 ## Rules this board runs on
 
 Every report ends with **(a) what it needs from whom**, **(b) one plain sentence for the owner**, **(c) how
