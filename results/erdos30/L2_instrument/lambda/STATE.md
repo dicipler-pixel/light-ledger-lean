@@ -784,3 +784,31 @@ The *numbers* in §13 (3.4667 against the true `λ₅₀ = 53/15 = 3.5333` at `(
 the truth, so the reported bound is presumably valid for whatever polynomial pair was used — but the
 derivation as recorded does not establish it. **Re-derive before using this instrument, and state the
 `b = 0` constraint with `q₀` in it.**
+
+### §20 addendum, after the d6 repair (29 Nov)
+
+m7's rejected report came back corrected and is accepted; three things from it are worth carrying.
+
+1. **The Fejér cap is now verified on all 70 orbits, not 14.** `Γ(uD) ≤ 2q^{3/2}+2` for every unit `u`,
+   every `q ≤ 256`; the largest ratio `Γ/(2q^{3/2}+2)` over the whole sweep is `0.6429`, at `q = 9`
+   (`36/56`). So §5's cap is a finite verification on the full family, and it is the explicit
+   counterpart of the published `O(n^{3/4} log n)` for this problem
+   ([SINGER_GAP_LITERATURE.md](SINGER_GAP_LITERATURE.md)).
+2. **`X` is genuinely *not* bounded below by a constant times `A²` — the exact witness.** At
+   `(q, L) = (32, 111)` (`qlnq = 110.9`, so `c = 1.001`): `A = 1111/30`, `C = 780209/1234321`,
+   `X/A² = 7740/112211 = 0.068977`, `Π_far/A² = 1380315/2468642 = 0.559139`,
+   `D = −1210035/2468642 = −0.490162`, over 60 distinct images of multiplicity 15. Computed by me,
+   matching m7's `0.0690`. This is the cell that makes "`X ≍ A²`" false as a two-sided statement:
+   the correct exact range is `0 ≤ X/A² ≤ 1 + C`.
+3. **`X_REFERENCE.md`'s `T/A²` column was wrong** (7 of 8 rows, contradicting the file's own formula:
+   it read 0.3099/0.1352/0.1093/0.0812/0/2.6982/0.8102/0.8439, correct values
+   0.0519/0.0310/0.0232/0.0102/0/0.0075/0.0084/0.0166, exact forms in the file). Its `X/A²`,
+   `images` and `multi-arc` columns are all correct — verified exactly. Fixed in place with a note;
+   no other file quoted those numbers or cited that file, so nothing propagated. The pin that
+   identified the bug: at `(1.0, 25, 80)`, `2r = 160 > Γ(25) = 159`, so `T = 0` and both versions
+   agree — a column that is right only where it is zero.
+
+**Where `smx21cn3l` ended:** 8 accepted (d1, d2, d3, d4, d5, d7, d8, and d6 after repair), 0 open.
+**`smx1zkk9q`:** 8 accepted, ended solved, the second positive-`D` order at `q = 419` included — with
+the caveat, which its own report states, that both positive cells sit at `r/(q ln q) = 1.78` and
+`1.69`, beyond the prize window.
