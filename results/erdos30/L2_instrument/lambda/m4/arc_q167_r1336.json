@@ -1,0 +1,17 @@
+{
+  "q": 167,
+  "r": 1336,
+  "L": 1335,
+  "images": 9352,
+  "far_ordered_pair_sum": 505524,
+  "same_arc_pair_sum": 0,
+  "cross_arc_pair_sum": 505524,
+  "twice_tail_vacancy_sum": 0,
+  "same_arc_equals_tail": true,
+  "farQ": "126381/2338",
+  "tailQ": "0",
+  "crossQ": "126381/2338",
+  "farP": "1428822701/43729952",
+  "D": "935007523/1592398178",
+  "D_decimal": 0.5871694252842834
+}

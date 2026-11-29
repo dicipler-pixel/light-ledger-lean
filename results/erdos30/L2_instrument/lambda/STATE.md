@@ -563,3 +563,44 @@ decaying constant.
 polynomial `Π_{j≤m}(1−x/j)` is a **bad** choice at `m = 2t+1` because `|P(m+1)| = 1` exactly, so it only
 works once `m ≥ maxN`. I made that error once and it produced a spurious "eff ≈ 1" that the exact
 computation refuted.)*
+
+## 19. Link 2: `D ≤ 0` is false as stated; it survives only in the prize window
+
+Four reports this round (d7, d2, d9, d5), all on the far band, all mutually cross-replayed. The headline is a
+**refutation of the unconditional sign**.
+
+**`D > 0` on a contiguous range of `r` at `q = 167`.** Over `r = 1282…1636`, `D > 0` throughout, with
+maximum
+
+$$D(167, 1525) = \frac{410222401}{95496200} = 4.295693451676612,$$
+
+and `D < 0` again from `r = 1637`. So every unrestricted bound `D ≤ c` with `c < 4.29569` is false — including
+`c = 0` and `c = 0.5`. **My "`D < 0` in 484 of 485 cells" was an artefact of sweeping at `r = tq`**, which
+samples only the *edge* of this interval; the exceptions are a contiguous range in `r`, not isolated cells.
+Those cells sit at `r/(q log q) ∈ [1.50, 1.92]`, i.e. **beyond the prize window** `c ≤ 1`, so the
+prize-window statement is untouched and remains open.
+
+**Three structural results, one mechanism.**
+
+1. **Exact gap decomposition** (d7, d2). For a vacancy arc of excess `h = (g−L)_+`: same-arc ordered far pairs
+   number `(h−L)(h−L+1)`, all distinct-arc pairs are far, and the total is `H² − Σh²`. Hence
+   `D = [E S + E(H² − S₂) − F_cross]/A²` — an identity, not an estimate.
+2. **Cross-image domination** (d2). With `E, E'` independent images, `A²D = E[J(E,E)] − E[J(E,E')]`, so
+   `D ≤ 0` says *a typical image has at most as many far void pairs as an independent pair of images* — a
+   diagonal-versus-product statement, which is where a genuine association argument could start.
+3. **The multi-arc reduction** (d9). `farQ = T + X` with `T = 2v Σ_{s≥2L} p_s` purely first order and
+   `X = E[H² − Σ h_i²]`, which **vanishes unless some image has more than one vacancy arc**. Then
+   `D ≤ c ⟺ X ≤ Π_far − T + c A²`. So the four-point content lives on multi-arc images — a much smaller class
+   than all images — and the `q = 167` positivity is exactly `X > 0` there, driven by two images with arcs
+   1744 and 1644 (closed form `farQ = (1745−r)(1645−r)/2338` for `r = 1336…1644`).
+
+**And a no-go on the aggregated route** (d5). Every reweighted ensemble of unit images with independent
+translations is pairwise balanced with the uniform `k`-subset's one- and two-point probabilities, so `A`, `B`
+and the whole local band are identical across such reweightings. A three-mass rational reweighting matches
+`A` and `EZ` (hence `A` and `B`) but has `F = 0`, giving `D_tr = −25388/28057` against the original
+`+0.579574477849`. **Pairwise balance plus `(A,B)` cannot determine the sign**; what is needed is input
+specific to the uniform measure on units, or higher-order large-gap co-occurrence.
+
+**Convention, which cost two attempts:** void windows have length `r−1` and the far band is
+`distance ≥ r−1`. With that, my own implementation reproduces `−589/1369` at `(7,14)` and
+`−648615/1499912` at `(25,75)` exactly.

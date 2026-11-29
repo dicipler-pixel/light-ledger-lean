@@ -1,0 +1,53 @@
+[
+  {
+    "q": 7,
+    "r": 14,
+    "L": 13,
+    "images": 12,
+    "far_ordered_pair_sum": 24,
+    "same_arc_pair_sum": 0,
+    "cross_arc_pair_sum": 24,
+    "twice_tail_vacancy_sum": 0,
+    "same_arc_equals_tail": true,
+    "farQ": "2",
+    "tailQ": "0",
+    "crossQ": "2",
+    "farP": "661/36",
+    "D": "-589/1369",
+    "D_decimal": -0.4302410518626735
+  },
+  {
+    "q": 25,
+    "r": 75,
+    "L": 74,
+    "images": 60,
+    "far_ordered_pair_sum": 16476,
+    "same_arc_pair_sum": 264,
+    "cross_arc_pair_sum": 16212,
+    "twice_tail_vacancy_sum": 264,
+    "same_arc_equals_tail": true,
+    "farQ": "1373/5",
+    "tailQ": "22/5",
+    "crossQ": "1351/5",
+    "farP": "76193/120",
+    "D": "-648615/1499912",
+    "D_decimal": -0.43243536954167977
+  },
+  {
+    "q": 167,
+    "r": 1336,
+    "L": 1335,
+    "images": 9352,
+    "far_ordered_pair_sum": 505524,
+    "same_arc_pair_sum": 0,
+    "cross_arc_pair_sum": 505524,
+    "twice_tail_vacancy_sum": 0,
+    "same_arc_equals_tail": true,
+    "farQ": "126381/2338",
+    "tailQ": "0",
+    "crossQ": "126381/2338",
+    "farP": "1428822701/43729952",
+    "D": "935007523/1592398178",
+    "D_decimal": 0.5871694252842834
+  }
+]

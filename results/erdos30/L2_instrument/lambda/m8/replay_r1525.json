@@ -1,0 +1,26 @@
+{
+  "q": 167,
+  "v": 28057,
+  "L": 1524,
+  "images": 9352,
+  "unit_multiplicity": 3,
+  "H_sum": 13820,
+  "A": "3455/2338",
+  "maxH_over_A": "1124578/3455",
+  "nonempty_images": 86,
+  "same_gap_far_joint_sum": 0,
+  "distinct_gap_far_joint_sum": 105600,
+  "far_marginal_product_sum": 167126398,
+  "D": "410222401/95496200",
+  "same_gap_S_over_A2": "0",
+  "cross_residual_X_over_A2": "410222401/95496200",
+  "far_joint_over_A2": "2468928/477481",
+  "far_product_over_A2": "83563199/95496200",
+  "numbers_float": {
+    "D": 4.295693451676612,
+    "same_gap": 0.0,
+    "cross_residual": 4.295693451676612,
+    "far_joint": 5.170735589478953,
+    "far_product": 0.8750421378023419
+  }
+}
