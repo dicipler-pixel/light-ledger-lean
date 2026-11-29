@@ -182,6 +182,15 @@ honest statement is `m⁎ = O(r/q)`, measured `m⁎/t ∈ [1, 1.63]`. At the win
 `r = c q log q`, that is **degree `O(log q)`, not `O(q)`** — a certificate there needs degree ~20–40,
 not 40,000.
 
+**And the Stein half has a clean reduction.** On the saved table `B* = 1 − Var(W_r)/λ_r` **exactly** on
+259 of 269 rows with `λ_r > 0` (and `>` it on the other 10, never `<`). So the Stein bound reads
+`Pr(Γ ≥ r) ≥ (1−e^{−λ})·Var(W_r)/λ_r`, and "make the Stein bound uniform in `q`" is **exactly** the
+question "is `Var(W_r)/λ_r` bounded below uniformly". Measured `Var/λ` at `r ≈ 0.5 k log k` does not
+decay with `q` (0.215–0.280 over `q = 41…81`), so nothing measured contradicts a uniform floor. The catch,
+on the record: negative dependence caps `Var/λ ≤ 1` and the target needs `Var/λ ≥ δ`, and the cheap
+Cauchy–Schwarz floor `Var/λ ≥ λ(1−p)/p` is useless precisely where `p → 1`. Details and the full table:
+[`L2_instrument/stein/UNIFORM.md`](L2_instrument/stein/UNIFORM.md).
+
 **What that changes.** The degree is not the obstruction. The missing quantity is the `F_j` for
 `j = O(log q)` in closed form, or bounds strong enough to keep the dual's maximum mass below 1. Evidence,
 proof of the duality, and the exact certificates: [`L2_instrument/poly/HIERARCHY.md`](L2_instrument/poly/HIERARCHY.md),
