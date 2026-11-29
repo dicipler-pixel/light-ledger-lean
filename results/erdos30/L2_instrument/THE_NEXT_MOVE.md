@@ -115,6 +115,17 @@ dependence blocks the second-moment extreme argument outright. So:
 That is the sharpest statement of what stands between the numerical law and a theorem, and it is the right
 target for the next worker: a tail estimate for the maximum gap over the multiplier group, not another fit.
 
+## The CRT/covering route closed, with its limitation proved (29 Nov)
+
+If pairwise coprime `b_i` have product dividing `v`, aligning independent support gaps by CRT gives
+`Γ*_v(D) ≥ 1 + Σ(Γ_i − 1)` with total empty length `≤ ∏b_i − 1 ≤ v − 1`. For Singer `v = k²−k+1` the
+density-only application is at most `k`, so this cannot reach `k log k` without nonuniform projection input.
+At `q = 29` (`v = 871 = 13·67`) the CRT bound is `15`, while the actual multiplier image has gap **141** with all
+870 differences present.
+
+**So the large gaps are not a CRT alignment phenomenon** — they are genuine fluctuation, consistent with the
+Gumbel picture and inconsistent with any structure-decomposition explanation.
+
 ## Why it is the honest move
 
 1. It is **one-sided and decisive**: it can refute the conjecture outright, and it needs no analytic theory.
