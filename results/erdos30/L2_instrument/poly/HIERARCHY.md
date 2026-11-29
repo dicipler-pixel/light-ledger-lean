@@ -113,13 +113,23 @@ saturates at `m_c ≤ 1 + max{N_a}` — from that degree on the value *equals* `
 That is the precise answer to "push the degree until the LP stops certifying": it does not stop, it
 terminates, and the termination degree is a property of the law of `N`, not of the LP.
 
-**My own all-degree surface, `q ≤ 128` (137 rows, exact primal, every degree 1..24).** 129 decided,
-deviations `{−2: 4, −1: 1, 0: 123, +2: 1}`. The exceptions are `(49,7) = 15`, `(64,6) = 10`,
-`(64,7) = 11`, `(64,8) = 13`, `(101,8) = 13`, `(101,9) = 15`. Two things this shows that the odd-only
-sweeps could not: the deviations are **negative at large `t`** — where `Pr(N=0)` is already tiny, fewer
-moments are needed than `2t−1` — and there is at least one **even** value `(64,6) = 10`. The saturation
-column is also visible throughout: at `q = 101`, `t = 8` the value equals `Pr(N=0)` from degree 13 on, and
-at `t = 9` the ladder climbs to 15 without saturating inside the degree cap.
+**My own all-degree surface, `q ≤ 128` (142 rows, exact primal, every degree `1..24`).** 134 decided, and
+the deviation from `2t−1` is
+
+$$\{-3:\ 1,\ -2:\ 6,\ -1:\ 1,\ 0:\ 125,\ +2:\ 1\}$$
+
+with the nine exceptions `(49,7)=15`, `(64,6)=10`, `(64,7)=11`, `(64,8)=13`, `(101,8)=13`, `(101,9)=15`,
+`(128,7)=11`, `(128,8)=13`, `(128,9)=14`. Three things this shows that an odd-only sweep cannot:
+
+* **two values are even** — `(64,6) = 10` and `(128,9) = 14`;
+* **the deviation reaches `−3`** at `(128,9)`, where degree 13 gives `−1992299/359448643008` and degree 14
+  gives `+3860935891/324582124636224` (both exact) — so the observed range is `[−3, +2]`, not `±2`;
+* **it is not a function of how close `r` is to the ceiling**: `r/Γ_max = 0.96` at `(49,7)` gives `+2`,
+  while `0.80` at `(128,9)` gives `−3`.
+
+So the defensible statement is `m* = 2λ − 1 + O(1)` with scatter in `[−3, +2]`, which is all the
+`Θ(r/q)` conclusion needs. (This is the third correction to the same sentence: `2t−1` exactly, then `±2`,
+now `[−3,+2]`. Each tightening came from running more degrees, not from re-reading.)
 
 **Which numbers are authoritative.** The `91` rows above come from `degree_ladder.py`, which solves the
 max-mass form in floating point and then *verifies the witness exactly*; that verification catches an

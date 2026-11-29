@@ -219,9 +219,10 @@ What the lane now knows, each item exact and replayed by me independently of the
 `= 1 −` (largest mass of a nonnegative measure on `{1..k}` matching the first `m` falling moments) — so the
 ladder never "stops", it **terminates**: writing the law of `N` as `(1−p₀)ν + p₀δ₀`, the value is
 `p₀ − slack_m`, `m*` is where the zero atom beats the moment-space slack, and past `m_c ≤ 1 + max{N_a}` the
-value equals `Pr(N=0)` exactly. Measured over **737 determined cells** (`q ≤ 81`, four laws):
-`m* − (2t−1) ∈ {−2:3, −1:6, 0:649, +1:70, +2:9}`, never more than 2, in both directions, and **not a
-function of `λ = E N` alone** (`m*(19,5) = 11` where `⌈2λ⌉−1` predicts 9). At `r = c q log q` this is
+value equals `Pr(N=0)` exactly. Measured over **737 determined cells** (`q ≤ 81`, four laws) `m* − (2t−1) ∈ {−2:3, −1:6, 0:649, +1:70, +2:9}`,
+and over my own all-degree surface (`q ≤ 128`, 134 decided) `∈ {−3:1, −2:6, −1:1, 0:125, +2:1}` — so the
+observed range is **`[−3, +2]`**, in both directions, and `m*` is **not** a function of `λ = E N` alone
+(`m*(19,5) = 11` where `⌈2λ⌉−1` predicts 9), nor always odd (`m*(64,6) = 10`, `m*(128,9) = 14`). At `r = c q log q` this is
 **degree `2c log q + O(1)`** — the method is degree-cheap, never wildcard, `m*/k → 0`.
 
 **(b) It reaches much further than the record said.** Exact rational certificates of a gap `≥ r = 2.1 q log q`
