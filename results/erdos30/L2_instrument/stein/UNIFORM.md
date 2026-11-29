@@ -104,3 +104,6 @@ So the mean gap count is the **derivative of the zero probability in `r`**, meas
 rows). That is the sharpest statement of why the ladder cannot supply input (I): a lower bound on each
 `Pr(N=0; r)` says nothing about their *difference*, and in the model the difference is `q^{1−c+o(1)}`
 while each term is `q^{−c+o(1)}` — a factor `q` apart.
+
+**Data.** The 1678-row measurement is archived here as `b1_rows_256_min.csv.gz` (the columns that matter:
+`q, v, k, r, lambda, Var_W, B_star, J, P_W_zero, P_W_positive`), reduced from the 15 MB working file.
