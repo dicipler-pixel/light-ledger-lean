@@ -187,3 +187,35 @@ would supply it is the single inequality `T_d(r) ≥ φ(d)d(1−k/d)^r` with `(1
 certified for all 98 composite `q ≤ 500` (`M ≥ ⌈(d*/k)ln k⌉` there) and which remains unproved. The best
 *safe* empirical constant for a future proof to aim at is `c = 0.6` (tail minimum `0.607` past `q = 100`;
 drift-free predictor mean `0.84`).
+
+## The order-2 wall, now exact: every dilate has the same coverage second moment
+
+m7's identity, verified here cell by cell: with `P = π_d(D)` as a multiset, `C_u(a) = #(uP ∩ [a,a+r))`,
+`λ = v/d` and `c_d = #{(x,y) ∈ D² : x ≠ y, x ≡ y (mod d)} = n−1`,
+
+$$\sum_a C_u(a) \;=\; k\,r, \qquad
+\sum_a C_u(a)^2 \;=\; (k + c_d)\,r + \lambda\, r(r-1) \qquad\text{for EVERY unit } u.$$
+
+I checked it at `q = 7, 13, 16, 19, 25`, for `r = 1, 2, 3, 5, d/4, d/2` and six units each: exact in every
+cell, with `c_d = 2`, `λ = 3`. The `c_d` term is necessary — without it the identity fails, and with it the
+formula is consistent at `r = d` where it must give `d·k²`.
+
+**This is the strongest form of the level-2 barrier.** It is not merely that the difference correlation is
+`u`-invariant (m1's Lemma 1): *every coverage second moment of every dilate is identical*. So no functional of
+`{C_u(a)}` at second order can distinguish the multipliers at all, and a zero-free coverage `C ≥ 1` is
+consistent with both moments at every `r`. Four independent confirmations of this wall now exist — m7 here,
+m1 (Lemma 1 + Thm 4, LP duality), m3 (moment count), m5 (the `3/2` bound with an explicit extremiser).
+
+**What the level-3 information would have to be, stated exactly:** the 3-point structure of `P` at
+multiplicative ratios — for the dual route, the overlaps of the sets `S_p(t) = {u : up = t}` at ratios
+`(a+i)/(a+i′)`. That is precisely what `λ = 1` does not determine.
+
+**Calibration of the first-moment target.** With `r* = max{r : Σ_u W_r(uP) ≥ 1}` (m7, 15 values of `q`):
+`r* ≥ M−1` and `r*/((d*/k)ln k) ∈ [0.89, 2.03]`. So proving `Σ_u W_r ≥ 1` at `r = (d*/k)ln k` would settle
+`c = 1`, and the orbit average is not at a tight scale. That is the cleanest statement of what a successful
+first-moment proof buys.
+
+**One route left unverified and worth one more attempt.** The multiplicative-covering dual: `M(q) ≥ r` iff `r`
+consecutive integer translates of `P^{-1}` fail to cover `(ℤ/d)^*`. The union bound gives only `r < φ(d)/k`,
+weaker than `d/k`, so this lives or dies on overlap control — but it is the only lane in the run that attacks
+the problem multiplicatively rather than additively.
