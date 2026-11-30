@@ -1,0 +1,575 @@
+              Electron Screening in Metal Deuterides:
+           Measurement Systematics, Evolving Target State,
+             and an Experimental Arbitration Protocol
+                                           SCREEN-PROG-03
+
+                                             14 August 2026
+
+
+1 Contribution
+
+Electron screening energies for deuteron–deuteron fusion in metallic hosts are reported across a wide
+range on overlapping materials, and the dependence of the value on material state rather than on element
+has already been established experimentally: two nominally identical hydrogen-loaded palladium foils,
+measured across three reactions, gave no enhancement in one case and an order-of-magnitude enhancement
+in the other, with the authors concluding that the screening potential tracks the host crystal structure and
+the location of the target nuclei. That observation is prior work and is not claimed here.
+This paper contributes four things downstream of it.
+
+   1. A measurement formalism. The quantity returned by fitting a screening curve is defined as a yield-
+      space average over the acquisition history, distinguishing the instantaneous, campaign-averaged, and
+      fitted screening energies, which are unequal in general.
+   2. A quantified fitting bias. Where the target state evolves during acquisition, a constant-Ue fit returns
+      a value above the endpoint of the true evolution, by 28–42% across plausible evolution laws.
+   3. A structural non-identifiability result. The parameters of an evolving-state model are degenerate
+      at ρ ≈ −0.98 under every precision profile tested, including uniform 2% across the whole curve. No
+      achievable counting precision separates them. Target-state evolution therefore cannot be recovered
+      by reanalysis of spanning yield curves.
+   4. A protocol that can. A two-energy interleaved ratio measured against controlled accumulated
+      fluence resolves Ue to approximately 7 eV per step under a stated error budget, discriminating the
+      competing interpretations at high significance, and is executable on existing apparatus in a single
+      session.
+
+The work reports no new nuclear measurement and proposes no energy source.
+
+
+2 Scope
+
+In scope: the screening measurement class in metal deuterides; the low-energy yield plateau and its
+thermal-spike interpretation; the acquisition systematics of both.
+Out of scope: company-reported excess heat, witnessed demonstrations and commercial readiness claims.
+Nothing here depends on any of them.
+Commensurability. Screening energies obtained from different reactions, detection channels, beam sources
+and target preparations are not directly comparable, and are labelled by method throughout. Where a spread
+is quoted it is a spread across methods, not a measurement disagreement, except where explicitly identified
+as such.
+
+
+
+
+                                                       1
+3 The 1989 Electrolysis Literature as Systematics Precedent
+
+The electrochemical excess-heat claim is included only as a precedent for coupled measurement systematics.
+It is not evidence for the effect addressed here and the present work does not depend on it.
+The claim failed on nuclear signature rather than on calorimetry. The two DD branches are near-equal, so a
+claimed thermal power converts directly into a required neutron rate: at a mean 3.65 MeV per reaction, one
+watt is 1.71 × 1012 reactions and 8.6 × 1011 neutrons per second, against a generous reading of reported
+emission near 4 × 104 s−1 — a deficit of 106.3 to 108.3 over the claimed power range. Independently of any
+calorimetry, the near-equal branching fixes the tritium-to-neutron ratio close to unity, so cells reporting
+tritium without matching neutrons are internally inconsistent.
+The instructive part is the coupling. Platinum electrodeposited onto the palladium cathode during electroly-
+sis is simultaneously a loading modulator, since platinum catalyses hydrogen recombination and surface
+recombination sets the deuterium fugacity that sets the loading ratio, and a calorimetric artefact generator,
+since the same catalytic surface promotes the internal recombination that dominates spurious heat in an
+open cell. One uncontrolled variable feeding both the material state and the measurement, progressively
+over a run. Reported excess power was a few percent to a few tens of percent of input, and unaccounted
+recombination produces errors of the same magnitude.
+The lesson carried forward is that in hydrogen-loaded metal experiments, surface chemistry, material state
+and measurement systematics are routinely coupled through a single uncontrolled variable, and that a
+coherent, reproducible-looking signal can result. Section 6 identifies the same structure in the accelerator
+measurements.
+The 2004 Department of Energy review was close to unanimous that agencies should support well-designed
+proposals on whether DD fusion occurs at electron-volt energies. That question, and not the electrochemical
+one, is the subject of this paper.
+
+
+4 The Measurement Record
+
+4.1 The screening dependence
+
+Reactions at very low energy in metallic environments are enhanced by the surrounding electrons reducing
+the Coulomb barrier, which for DD is about 350 keV. Screening enters the s-wave penetration factor
+additively:                                  r          
+                                                   EG 
+                         P(E + Ue ) ∝ exp−               ,   EG = 986 keV.
+                                            
+                                                                                                      (1)
+                                                 E + Ue
+                                              
+
+Ue therefore sits inside an exponential of an inverse square root, which governs both the leverage of Section
+5 and the degeneracy of Section 6.
+
+
+
+
+                                                     2
+4.2 Reported values
+
+        Host                 Ue (eV)                  Preparation / channel                       Group
+        D2 gas (reference)   ∼27                      gas target                                  various
+        ZrD2                 100                      Ar-sputtered pre-run, DD(p)                 Szczecin
+        ZrD2                 340 ± 30                 long-term implanted, DD(p)                  Szczecin
+        ZrD2                 up to 500                small O implantation dose, DD(p)            Szczecin
+        ZrD2                 < 30 (bd.)               magnetron-sputtered, pulsed plasma, DD(n)   Tomsk/Dubna
+        D2 O                 < 25 (bd.)               frozen film, pulsed plasma, DD(n)           Tomsk/Dubna
+        PdD0.05              400 ± 40                 implanted, DD(p)                            Szczecin
+        TiD1.93              25 ± 10                  implanted, DD(p)                            Szczecin
+        Al; Zr; Ta           190; 297; 322            implanted, DD                               implanted series
+        Pd; Au/Pd/PdO        250; 601                 deuterated; multilayer                      earlier series
+        Ti; Au               36; 23                   deuterated                                  earlier series
+        Pd foil A; B         none; ∼10× th.           H-loaded foils, Li and F reactions          Jožef Stefan
+        In; Sn; Pb; Bi       380; 570; 670; 490       molecular beam                              Tsinghua
+        Pd                   ∼1000                    glow-discharge plasma                       discharge series
+
+
+4.3 What the record establishes
+
+The state, not the element, sets the value. The two-palladium-foil result establishes this directly and is
+the founding observation for everything that follows.
+One direct conflict on a single material. ZrD2 at 340 ± 30 eV from a continuous electrostatic accelerator
+with implanted targets and proton detection, against an upper bound below 30 eV from a pulsed plasma
+accelerator with magnetron-sputtered targets and neutron detection. Elevenfold, unresolved.
+The remainder is a cross-method spread and should not be read as disagreement. The Tomsk figure is
+a χ2 upper bound rather than a fit; the discharge value carries its authors’ own reservations about broad ion
+energy distributions and mixed species.
+
+
+4.4 Internal critique
+
+A systematic scrutiny of this measurement class from within the same collaboration lineage found the
+measurements unusually error-prone, with collateral effects originating principally in target surface con-
+tamination from residual vacuum gases and in inhomogeneities and instabilities in the deuteron density
+distribution, and attributed much of the observed yield behaviour across the literature to deuteron density
+dynamics simulating screening-energy values. The Debye–Hückel model was experimentally excluded.
+
+
+5 Quantitative Structure
+
+5.1 Screening leverage
+                                                  √
+                                  Ue (eV)             EG /Ue       Rate ratio vs. 100 eV
+                                       100             99.30                           1
+                                       200             70.21                      1012.6
+                                       340             53.85                      1019.7
+                                       400             49.65                      1021.6
+
+The prefactor moves oppositely by a factor 1.84 across this range, negligible against twenty orders of
+magnitude. Any mechanism not acting on Ue acts on a prefactor.
+
+
+
+
+                                                               3
+5.2 Thermal mobilisation
+
+Where a beam-induced thermal spike mobilises deuterons, the participating density follows N = N0 exp(−EA /kT ).
+With EA = 413 meV for ZrD2 , heating from ambient to an averaged track temperature near 1080 K buys
+105 in N. Trapping mechanisms act with the wrong sign on this term: a deeper well raises EA and reduces
+the participating population.
+
+
+5.3 Bounds on geometric concentration
+
+Antenna and zone-plate mechanisms require feature size matched to wavelength and coherence across the
+structure. In a metal the only fields at nanometre wavelengths are phonons and conduction electrons at the
+Fermi surface. A phonon in these deuterides carries ∼100 meV, so the 340 eV scale requires some 3400
+phonons in phase at one site and the bare barrier a few million, while phonon coherence lasts picoseconds
+and is damped principally by electron–phonon coupling. The conduction electrons providing the screening
+are those destroying the coherence a focusing mechanism needs.
+
+
+5.4 Two open issues in the published thermal-spike treatment
+
+The order of the density dependence. The rate expression is stated with N 2 , where N is the mobile
+deuteron density; the cross-host comparison validating it uses one power of the mobile fraction and one
+power of the total density. At 1080 K the Pd/Zr mobile-fraction ratio is 16.88 and the screening ratio
+including prefactor is 61.7, whose product is 1041 against a published relative plateau of 1000; dividing by
+the 37-fold lower Pd deuteron density gives 28.1 against an observed 26.5. Under the quadratic reading the
+same comparison gives 12.8. The close agreement is contingent on the linear treatment. The physically
+natural reading — a mobile deuteron colliding with stationary lattice deuterons — is linear, in which case
+the comparison is correct and the exponent as written is a labelling matter. The distinction affects every
+rate estimate derived from the expression and should be resolved before the expression is reused.
+The titanium point. With the measured 25 eV the predicted Ti plateau relative to Zr is 2.9 × 10−64 .
+Agreement is recovered by postulating conversion of the oxygen-rich insulating surface to a metallic-like
+phase within the track, requiring approximately 370 eV, which gives 0.51 against an observed 0.6. That is a
+fifteen-fold screening jump introduced as a free parameter. The titanium datum is model-dependent and
+should not be counted as independent confirmation.
+Loading. Palladium carries D/M ≈ 0.05 and produces the highest plateau of the three hosts by three orders
+of magnitude. The plateau is governed by mobility and screening, not loading ratio.
+
+
+6 Measurement of an Evolving State
+
+6.1 The problem
+
+The screening energy depends on the defect population, and the beam creates defects while it measures. The
+same laboratory reports 100 eV on targets sputtered immediately before measurement and 340 eV during
+long campaigns producing large vacancy populations; surface micrographs show visible modification after
+irradiation; and the thermal-spike mechanism is itself a description of the beam damaging its own target.
+The measurement alters the quantity being measured, monotonically, over the course of a run.
+
+
+6.2 Formalism
+
+Let Ueinst (Φ) be the screening energy associated with the target’s instantaneous physical state. The mea-
+surement does not observe it. During acquisition of point i, spanning fluence ∆Φi , the measured yield
+
+
+
+                                                     4
+       initial state S 0
+                                    beam fluence Φ            evolving state S (Φ)            Ueinst (Φ)
+     bulk O, surface O, defects
+
+                                                                                                      acquisition adds fluence
+
+
+     PAS / XRD / TDS              deuteron mobility EA                       Uefit        measured yield Yi
+       XPS / SIMS
+
+
+Figure 1: Causal architecture. The initial state and the accumulated fluence jointly determine the instantaneous screening
+energy; the measurement itself advances the fluence (dashed feedback), so no point on the Φ axis can be revisited. Solid-state
+characterisation constrains S 0 and S (Φ) independently of the nuclear measurement.
+
+
+is                                                 Z Φi +∆Φi                
+                                              Yi =          R Ei , Ueinst (Φ) dΦ,                                                (2)
+                                                         Φi
+
+so the value returned by fitting a constant model satisfies
+                                                               Z Φi +∆Φi 
+                                                        1                              
+                                        R Ei , Uefit ≃                  R Ei , Ueinst (Φ) dΦ.                                    (3)
+                                                         ∆Φi     Φi
+
+The averaging occurs in yield space, not in Ue space. Because R depends exponentially on Ue through
+Equation (1), Uefit is pulled toward the upper end of the range traversed. Hence
+                                                                      camp
+                                                     Ueinst , Ue              , Uefit                                            (4)
+
+in general, with the direction of the inequality fixed by the convexity of R rather than by any assumption
+about the evolution law.
+
+
+6.3 Magnitude of the fitting bias
+
+Synthetic yields were generated on eight centre-of-mass points from 6000 down to 1250 eV, with Ue
+evolving over the campaign, and fitted with a constant model.
+
+                            Evolution                                 True mean (eV)          Constant fit (eV)
+                            linear 300 → 400                                            350                       415
+                            linear 250 → 450                                            350                       482
+                            linear 200 → 500                                            350                       550
+                            saturating 200 → 500, Φ0 = 0.2                              427                       607
+                            saturating 200 → 500, Φ0 = 1.0                              308                       394
+                            constant 340                                                340                       340
+
+The fit returns a value above the endpoint of the drift, not its mean. Saturating evolution — the physically
+expected form, since defect populations settle when creation balances annealing — produces the largest
+bias, 28–42% depending on timescale, because most acquisition then occurs near the high end of the range.
+
+
+6.4 Identifiability
+
+A residual-based goodness-of-fit test does not diagnose this. A runs test on the residuals fired in 0 of 200
+noisy trials for every case above, including the largest drift. An explicit likelihood-ratio comparison against
+a two-parameter drift model does better, with power depending on counting precision:
+
+
+
+                                                                      5
+                            Precision profile       Power   sd(U0 )   sd(∆U)     corr
+                            realistic 0.02 → 0.30    76%        94      102    −0.979
+                            uniform 0.18             22%       207      175    −0.985
+                            uniform 0.05            100%        68       57    −0.990
+                            uniform 0.02            100%        27       23    −0.990
+                            flattened 0.05 → 0.10    93%        89       81    −0.986
+                            inverted 0.30 → 0.02     91%       109       79    −0.997
+
+
+True drift 200 → 500 eV throughout; standard deviations in eV.
+Two quantities behave differently. Detection responds to precision: at uniform 5% the constant model
+is rejected every time. Identification does not. The correlation between the starting value and the drift
+amplitude lies between −0.979 and −0.997 in every profile, including uniform 2% across the entire curve,
+which at the picobarn cross sections involved is beyond current practice. Even there the starting value
+carries ±27 eV.
+The degeneracy is structural rather than statistical: both parameters enter through the same exponential and
+a higher starting value trades almost exactly against a smaller drift. It follows that adding a free saturation
+timescale as a third parameter cannot improve matters, and that no achievable counting precision separates
+them.
+
+        Target-state evolution cannot be recovered from a spanning yield curve at any precision.
+   Fluence must be varied as a controlled independent variable, not inferred from energy dependence.
+
+
+6.5 Relation to the literature disagreement
+
+State evolution and fitting bias are distinct effects and must not be made to do one job. State evolution
+can in principle produce large physical differences between nominally identical targets, since different
+experiments generate different defect populations. Constant-Ue fitting introduces an additional distortion
+when that evolution occurs during acquisition. The simulations above quantify the latter at 28–42%. They
+do not demonstrate that it accounts for the elevenfold ZrD2 discrepancy, and it should not be presented as
+doing so.
+
+
+7 Protocol
+
+7.1 Single-energy fluence stepping is degenerate
+
+The yield scales linearly with the target deuteron density N0 and exponentially with Ue . At fixed E = 3 keV
+the sensitivity is ∂ ln R/∂Ue = 2.57 × 10−3 eV−1 , so a 10% change in N0 is indistinguishable from a 40 eV
+change in Ue . Since the beam implants deuterium while it creates defects, both change together. Stepping
+fluence at a single energy does not resolve the question.
+
+
+7.2 Two-energy interleaved ratio
+
+Measuring Y(E1 )/Y(E2 ) removes every energy-independent multiplicative factor: target deuteron density,
+beam charge integration, secondary-electron correction and detector solid angle all cancel. Only Ue affects
+the two energies differently. For E1 = 2 keV and E2 = 6 keV,
+
+                                       ∂    Y(E1 )
+                                         ln        = 3.40 × 10−3 eV−1 ,                                     (5)
+                                      ∂Ue Y(E2 )
+                √
+which after the 2 noise penalty costs roughly a factor 1.5 in statistical resolution relative to a single
+energy, in exchange for immunity to the systematics that do not average down.
+
+
+                                                        6
+7.3 Error budget per fluence step
+
+                   Term                            σ           Behaviour in the ratio
+                   counting statistics, E1         0.020       design variable, ∝ t−1/2
+                   counting statistics, E2         0.005       high yield, inexpensive
+                   beam charge integration         —           cancels
+                   secondary-electron correction   —           cancels at fixed bias
+                   target deuteron density N0      —           cancels, energy-independent
+                   detector solid angle            —           cancels, vacuum unbroken
+                   detector gain drift             0.004       residual after Th-alpha tracking
+                   dead time                       0.002       per-interval live-time correction
+                   beam spot reproducibility       0.006       does not cancel between energy settings
+                   background subtraction          0.005       per-interval estimate required
+                   stopping-power model            0.010       partial cancellation only
+                   quadrature total                0.024
+
+
+This yields σUe ≃ 7.1 eV per fluence step and approximately 2.9 eV on the trend across six steps. Two
+entries are estimates rather than measured values and set the floor once counting statistics are bought down:
+beam spot reproducibility between energy settings, and the stopping-power systematic, which does not
+fully cancel because the two energies sample different depths and different regions of dE/dx. Both require
+the performing facility’s own characterisation.
+
+7.4 Correlated drift and the interleaving requirement
+
+The quadrature total above applies only to genuinely independent terms. In a sequential irradiation Φ = Φ(t),
+so any monotonic instrumental drift shares its time signature with the signal and is confounded with state
+evolution. Such a term cannot be combined in quadrature and must be suppressed by design.
+Interleaving the two energies on a period short compared with the drift timescale converts a correlated
+systematic into a common-mode one, leaving a residual of order r τswap for a fractional drift rate r:
+
+                       Drift rate     5 min swap       30 min swap          uninterleaved, 6 h
+                       1%/h                0.2 eV               1.5 eV                   18 eV
+                       3%/h                0.7 eV               4.4 eV                   53 eV
+                       10%/h               2.4 eV              14.7 eV                  176 eV
+
+Uninterleaved, a 3%/h drift over a six-hour sequence forges a 53 eV signal, larger than the effect sought
+in the bias-relevant case. At five-minute swaps the same drift contributes 0.7 eV. Rapid interleaving is
+therefore a requirement of the protocol, not an optimisation.
+
+7.5 Performance ladder and discrimination
+
+                       Step-to-step precision              σUe      Assessment
+                       1%                            4.2 eV         aspirational
+                       2%                            8.3 eV         budget above
+                       3%                           12.5 eV         target specification
+                       5%                           20.8 eV         still decisive
+                       10%                          41.6 eV         marginal but informative
+
+Against the hypotheses, the 2.4% budget discriminates the disputed 100–340 eV span at 34σ and a bias-
+relevant 300 → 400 drift at 14σ. The design is not marginal. At 10% precision the disputed span is still
+resolved near 6σ, so the measurement is a single session rather than a campaign.
+
+                                                           7
+7.6 An inherent feature
+
+The measurement advances the fluence it is measuring, so no point on the Φ axis can be revisited and the
+axis must be bookkept as cumulative dose including the diagnostic itself. This is not a defect of the design;
+it is the reason the variable has gone unrecorded.
+
+
+8 An Independent Diagnostic
+
+A narrow 0+ threshold resonance in 4 He is reported at the deuteron–deuteron threshold, with proton
+and neutron channels strongly suppressed by its pure deuteron–deuteron structure and internal electron–
+positron pair creation dominating at the lowest energies. The coincidence of the resonance energy with
+the d + d → 4 He Q-value of 23.847 MeV is definitional; the content is the decay mode. The claim is one
+group’s and requires independent replication. Nothing in Sections 6 or 7 depends on it.
+If correct, it supplies a diagnostic that did not previously exist. One watt released through a 23.85 MeV
+channel is 2.6 × 1011 pair creations per second at energies up to 23 MeV, producing overwhelming
+bremsstrahlung and an unmistakable 511 keV annihilation line. The channel is aneutronic but not invisible.
+This makes any future excess-heat claim cheaply testable with an HPGe detector on the cell. Present
+alongside heat, the result is extraordinary; absent alongside claimed watts, the aneutronic interpretation
+is closed as well. It also sharpens the historical position: the electrochemical cells did not merely lack
+neutrons, they lacked the signature that would have to be present instead.
+
+
+9 From Measurement to Specification
+
+The protocol of Section 7 answers one question. Converting the field’s measurements into comparable
+quantities requires a specification culture, and the relevant precedent is welding metallurgy — not because
+welding resembles nuclear physics, but because it is the mature discipline for controlling chemically and
+mechanically evolving metal states.
+Its toolkit was built to exclude oxygen ingress, hydrogen content and defect populations. Inverted, the
+same instruments install and measure them. Oxide metallurgy engineers inclusion size and number density
+deliberately: for Ti-containing inclusions in weld metal treated with CaF2 –TiO2 flux, the critical nucleation
+size is approximately 0.28 µm, effective inclusions fall between 0.4 and 1.1 µm, and nucleation probability
+rises from under 10% at ≤0.4 µm to nearly 100% at 1.1 µm; delivery is through electrode coating, flux or
+solid wire, a controlled chemical route independent of the free surface. Thermal desorption spectroscopy
+quantifies a distinct binding energy and trap density for each defect population and resolves several in
+one sample, supplying directly the activation energy for deuteron motion in decorated regions that current
+rate estimates import from bulk literature. Atmosphere control delivers oxygen chemically into the bulk
+while the hot free surface never sees it. Severe plastic deformation and friction-stir processing set defect
+populations deliberately rather than accumulating them.
+Above all, welding converted operator-dependent variability into written procedure specifications, qual-
+ification records, quantitative diffusible-hydrogen limits, mandated thermal schedules and round-robin
+qualification. The screening field has no equivalent. “Aged target” and “sputtered target” are not specifica-
+tions, and integrated fluence per measurement point — the variable Section 6 identifies as decisive — is not
+reported by anyone.
+
+
+10 Full Arbitration Matrix
+
+Once Section 7 establishes whether Ue evolves with fluence, the following separates the remaining causes.
+
+
+
+
+                                                      8
+               Arm    Preparation                                             Bulk O         Surface O
+                1     Sputter-cleaned, inert transfer, measured immediately   none           none
+                2     Bulk O at low controlled dose, sputter-cleaned          low            none
+                3     Bulk O at high controlled dose, sputter-cleaned         high           none
+                4     Sputter-cleaned then controlled surface oxidation       none           yes
+                5     Bulk C, sputter-cleaned (negative control)              —              none
+                6     Conventional aged preparation                           uncontrolled   uncontrolled
+
+
+Implantation creates a depth profile by construction, so arms 2, 3 and 5 require either bulk-alloyed
+decoration or depth-resolved SIMS with variable beam energy sufficient to map Ue against depth. Every
+arm is measured by the Section 7 protocol at two or more fluence levels. Characterisation before and after:
+PAS and XRD for vacancy population, TDS for trap binding energies and densities, XPS or AES for oxide
+layer, SIMS for oxygen depth distribution. Proton peak position is recorded alongside yield throughout,
+since it distinguishes thermal from direct emission independently of any yield systematic.
+Every outcome is informative. Monotonic scaling with bulk oxygen dose with arm 4 flat indicates real
+bulk decoration; arms 1–3 near 100 eV with arms 4 and 6 elevated indicates a surface systematic; both
+elevated indicates two conflated effects; rising Ue with fluence within every arm confirms the evolving-state
+systematic independently of composition.
+
+
+10.1 Execution
+
+The protocol is deliberately modular and does not presuppose a single facility. The nuclear measurement
+requires a low-energy accelerator with stable interleaving between two energy settings. The characterisation
+suite is standard materials science available at many institutions. Samples transfer under controlled
+atmosphere between beam and characterisation stages. Section 7 alone — one target, two energies, several
+fluence steps — is executable in a single session on existing apparatus and settles the primary question
+without the full matrix.
+
+
+11 Assessment
+
+Delivered: a formalism distinguishing the instantaneous, campaign and fitted screening energies; a
+quantified fitting bias; a structural non-identifiability result establishing that reanalysis of published curves
+cannot settle the question; and a protocol with a stated error budget that can.
+Not delivered: any new nuclear measurement; any movement on the exponent of Section 5 beyond better
+control of a measured quantity; any path to usable power; any validation of the electrochemical claims; and
+any predictive theory, the governing analytical model being experimentally excluded and its replacement a
+simulation rather than a design rule.
+
+
+12 Open Problems
+
+      #    Question                                                      Status
+    Q1     Does Ue rise with integrated fluence during a run?            Section 7 answers directly
+    Q2     Is ZrD2 screening ∼340 eV or <30 eV?                          Direct conflict; unresolved
+    Q3     Is the rate linear or quadratic in deuteron density?          Stated quadratic, applied linear
+    Q4     What is EA inside a decorated-vacancy region?                 Never measured; TDS-accessible
+    Q5     Does the Ti metallic-phase postulate hold?                    Free parameter carrying one third of the data
+    Q6     What is the achievable beam-spot and stopping systematic?     Facility-specific; sets the budget floor
+    Q7     Does the 4 He resonance replicate elsewhere?                  No independent replication
+    Q8     Why does carbon reduce screening while oxygen raises it?      No first-principles account
+    Q9     Can neural-network VMC predict Ue for a decorated cluster?    Feasible, unattempted
+    Q10    Does 511 keV accompany any claimed excess heat?               Never looked for
+
+
+
+                                                           9
+13 References
+
+Screening and low-energy DD fusion
+
+   • Assenbaum, Langanke & Rolfs, Z. Phys. A 327, 461 (1987).
+   • Czerski et al., Europhys. Lett. 54, 449 (2001); 68, 363 (2004); 113, 22001 (2016).
+   • Raiola et al., Phys. Lett. B 547, 193 (2002).
+   • Kasagi et al., J. Phys. Soc. Jpn. 71, 2881 (2002).
+   • Huke, Czerski, Heide, Ruprecht, Targosz & Żebrowski,
+     Phys. Rev. C 78, 015803 (2008); arXiv:0805.4538.
+   • Huke, Czerski, Chun, Biller & Heide, arXiv:0803.1071.
+   • Cvetinović, Ðeord̄ić, Guardo, Kelemen, La Cognata, Lamia, Markelj, Mikac,
+     Pizzone, Schwarz-Selinger, Tišma, Vencelj, Vesić & Lipoglavšek,
+     “Electron screening in palladium,” Phys. Lett. B 838, 137684 (2023).
+   • Czerski, Phys. Rev. C 106, L011601 (2022); 109, L021601 (2024).
+   • Kowalska et al., Materials 16, 6255 (2023); 18(6), 1331 (2025).
+   • Czerski et al., “Observation of Thermal Deuteron-Deuteron Fusion in Ion
+     Tracks,” arXiv:2409.02112v2.
+   • Dubey et al., Phys. Rev. X 15, 041004 (2025).
+   • Karahadian et al., arXiv:2512.06212 (2025).
+   • Czerski et al., “Thermal deuteron-deuteron fusion in metallic targets,” arXiv:2605.27438 (2026).
+
+
+Russian program (JINR Dubna / Tomsk Polytechnic)
+
+   • Bystritsky et al., Bull. Russ. Acad. Sci. Phys. (2010).
+   • Bystritsky et al., Phys. At. Nucl. 75, 53 (2012); 75, 913 (2012).
+   • Bystritsky et al., Phys. Part. Nucl. Lett. 13 (2016).
+
+
+Institutional and other programs
+
+   • Berlinguette et al., Nature 570, 45 (2019).
+   • ARPA-E LENR Exploratory Topic, DE-FOA-0002784 (2022); selections 17 February 2023.
+   • Lawrence Berkeley National Laboratory / UC Davis, metal-hydride nuclear reactions below 500 eV.
+   • CleanHME (EU); Jožef Stefan Institute Nuclear Astrophysics Laboratory.
+   • X. Z. Li, Z. M. Dong, C. L. Liang et al., Tsinghua University.
+
+
+Systematics precedent
+
+   • Fleischmann & Pons, J. Electroanal. Chem. 261, 301 (1989).
+   • Fusion Technology 19(1) (1991); Fusion Science and Technology 24(3), 324 (1993).
+
+
+Welding and hydrogen metallurgy
+
+   • Oxide metallurgy and inclusion-nucleated acicular ferrite; EH36 with CaF2 –TiO2 flux.
+   • Thermal desorption spectroscopy for trap binding energies; Oriani and McNabb–Foster formulations.
+   • “Hydrogen Trapping and Embrittlement in Metals — A Review,” arXiv:2404.07736.
+
+
+Computational methods
+
+   • Neural-network wavefunctions for ab initio quantum chemistry, Nat. Rev. Chem. (2023).
+   • Scherbela, Gerard & Grohs, Nat. Commun. 15, 120 (2024).
+
+                                                   10
+    • Coupled electron-ion Monte Carlo for dense deuterium (Ceperley, Pierleoni and co-workers).
+
+
+14 Standing Caution
+
+Two failure modes have historically consumed work in this area. The first is over-reading a single group’s
+novel claim; the resonance of Section 8 is one collaboration’s result and nothing here depends on it. The
+second is under-reading the systematics: the electrochemical record demonstrates that surface chemistry
+can couple to both the material state and the measurement through one variable and produce a coherent,
+entirely spurious signal. Section 6 identifies a further route by which the measurement modifies its own
+subject, and Section 7 is designed so that a single characterisation suite constrains both possibilities at once.
+
+
+
+
+                                                      11
+

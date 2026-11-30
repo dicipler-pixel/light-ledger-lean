@@ -1,0 +1,1252 @@
+WALTER RUSSELL · THE UNIVERSAL ONE (1926) · THE GENERO-RADIATIVE CONCEPT (1930)
+
+
+
+
+What Russell Saw
+Walter Russell’s universe of paired motion,
+read against a century of physics
+
+Jeromie Beasley
+26 September 2026
+What Russell Saw                                                                      Jeromie Beasley
+
+
+Abstract. Walter Russell (1871–1963), a painter and sculptor, printed a complete cosmology in The
+Universal One (1926) and restated it in The Genero-Radiative Concept (1930). Physics of his day set
+both books aside. This paper reads them in full and sets every claim against what has since been
+measured and proved. It follows his thought from its single axiom to its charts.
+The axiom is one substance whose every change is a pair of opposed motions summing to a
+constant. It is the law of an oscillator, and his wheel-shaped “cosmic pendulum” chart is, exactly, an
+oscillator’s phase portrait. His rule that streams flowing the same way join and streams flowing
+against each other part is Ampère’s law of currents, and his image for it is the Faraday–Maxwell
+stress in a line of force.
+His planet laws are wrong for the solar system. Taken together, though, they describe one consistent
+world, the world of an inverse-cube force, in which every orbit spirals. That world exists: general
+relativity reaches it at six gravitational radii from any compact mass. Near black holes several of his
+sentences read like field notes.
+His errors come from three habits: grouping all attractions into one column, carrying the laws
+of a rigid wheel into free orbits, and replacing gravity’s pull with buoyancy. Each habit misuses
+something true. With the pull restored and measured numbers allowed to overrule symmetry, a
+large share of his universe survives. Seven of his original charts are reproduced beside corrected
+redrawings. Every number is recomputed by scripts shipped with the paper, and the mathematical
+steps are checked in Lean.
+
+
+1. Introduction
+Walter Russell came to physics from the studio. He had no formal training in the subject. What he
+had was a painter’s habit of looking at the form of a thing until its structure showed. In 1926 he
+printed The Universal One, a book of about 260 pages and some forty large charts, which sets out a
+universe made of one substance in two opposed motions. In 1930 he set out the same system more
+briefly as The Genero-Radiative Concept.
+The books were never taken up by physicists, and on most of their specific claims physicists were
+right. Russell’s sign law for electric charge is backwards. His planetary masses are wrong by a factor
+of more than a hundred. His periodic table bends three measured atomic weights to fit a symmetry.
+A reader who stops there, however, misses something unusual. The same books contain a string of
+correct generalizations about nature, several made before the measurements that confirmed them.
+They contain pictures that are, exactly, the right mathematical objects drawn by someone who did
+not have the mathematics. And they contain a worked-out world, wrong for our solar system, that
+turns out to be a real region of Einstein’s gravity.
+This paper is a reading of both books, done in the way one would read a scientific paper from a
+colleague. That means taking each claim at its word, checking it against what is now known, and
+asking in each case why it came out right or wrong. The goal is not to rescue Russell or to bury him.
+It is to see clearly what he saw.
+Method. Both books were read three times in full from photographs of the original printings. Every
+claim was entered in a ledger with its printed page and its exact words. Each was classed as a formal
+statement (true or false by mathematics), an empirical statement (decided by measurement), or a
+metaphysical one (no truth value). It was then marked as holding, holding in part, failing, or having
+no truth value. The ledger holds 104 entries from The Genero-Radiative Concept and 282 from The
+Universal One. The 199 “New Laws and Principles” at the end of The Universal One were transcribed
+and graded separately (Appendix C). Every number in this paper is computed by a script in the
+
+                                                  1
+What Russell Saw                                                                              Jeromie Beasley
+
+
+accompanying package or quoted from a named published measurement. The mathematical steps
+are checked in Lean (Appendix B). Quotations are verbatim, with the page printed in the book.
+Plan. Section 2 states Russell’s axiom and shows where it is the oscillator law. Section 3 collects
+his observational successes. Section 4 treats his rule of opposed and parallel flows. Sections 5 to
+7 follow his claim that every orbit is a spiral, from a scaling argument to the edge of a black hole
+and across the lifetime of a star. Section 8 reads his periodic table as an octave. Section 9 redraws
+seven of his charts. Section 10 names the three habits behind his errors. Section 11 repairs them
+and shows what his universe looks like once it runs. Section 12 closes. The appendices give the
+derivations, the Lean certificates, the ledger and the reproducibility record.
+
+
+2. One substance, two swings
+Russell’s first axiom is that there is one thing, and that every difference we see is that one thing in
+motion. Each motion comes as a pair of opposites, and the two always add to the same amount:
+  “the amount of energy expended in any two opposite swings of the cosmic pendulum is always quantita-
+  tively constant. The apparent variation is in the dimension of the two opposing swings” (The Universal
+  One, p. 15)
+This is the law of a harmonic oscillator, stated by someone who had watched pendulums rather
+than solved for them. A mass on a spring, or a pendulum swinging through small angles, carries
+one fixed energy in two stores:
+
+                                           E = 12 mv2 + 21 kx2 .
+
+At the ends of the swing the speed is zero and all of the energy sits in position. At the centre the
+displacement is zero and all of it is motion. Differentiating with respect to time,
+
+                                       dE     dv      
+                                          = v m    + kx = 0,
+                                       dt       dt
+because m dv/dt = −kx is the force law. Nothing is lost; the store changes hands. Russell called the
+centre of the swing a dead centre, the place where the force vanishes and the mass is carried across
+by its own momentum. He saw the same exchange in electricity:
+  “At one of these dead center positions electricity changes its costume . . . and comes back . . . with all the
+  attributes of magnetism. It is the same force exactly.” (The Genero-Radiative Concept, p. 14)
+In a circuit made of a coil and a capacitor that is literally what happens. The energy q2 /2C in the
+capacitor’s electric field flows through the current into the coil’s magnetic field, LI 2 /2, and back,
+twice each cycle, and on average the two stores hold equal shares. Russell named his two stores
+generation and radiation and built the universe from them.
+He also stated the second law of thermodynamics in the same picture. Work is drawn only from a
+difference, and every difference runs down toward balance:
+  “Whenever one equilibrium pressure is divided into two opposing pressures, each one of the two tries to
+  destroy the other in order that they may each return to the stability of an equilibrium.” (The Genero-
+  Radiative Concept, p. 11)
+His chart of the principle, The Cosmic Pendulum (Plate 1), draws the pendulum as a wheel. That
+choice is more exact than it looks. Plot a swinging mass with its position across the page and its
+momentum up the page, and its entire history is one closed curve, a circle when the axes are scaled:
+
+                                                      2
+What Russell Saw                                                                                      Jeromie Beasley
+
+
+
+
+                       x2      p2                                           2  p2
+                         2
+                           +        = 1             ⇐⇒                  1
+                                                                        2 kx + 2m     = 21 kA2 = E.
+                       A     (mωA)2
+The radius is the energy and does not change. Going round the circle is the trade between the two
+stores. Russell’s wheel, stripped of the musical tones and spectral colours he laid over it, is the
+phase portrait of an oscillator (Figure 1).
+
+                                               dead centre: all motion
+
+
+
+
+                             end of swing:            momentum p                    end of swing:
+                               all position                                         all position
+                                                                       position x
+
+
+
+
+                                               dead centre: all motion
+                                                     p2
+                                        E = 12 kx2 + 2m = radius2 , constant
+
+Figure 1. The cosmic pendulum as a phase circle. Across: position (the red store). Up: momentum (the blue
+store). The point travels round a circle of fixed radius;1 the sum of the two stores is the constant energy.
+
+
+
+3. What he saw before it was measured
+Russell’s best results are not calculations. They are generalizations from looking hard at nature,
+written down before the instruments that would confirm them existed, or before the theory that
+would explain them was accepted.
+The Sun makes its own light. “The modern concept that solar energy is due to contraction is a
+misconcept. The energy given off from the sun is energy that is being generated within the sun”
+(UO p. 32). Contraction can power the Sun for only about thirty million years. Eddington proposed
+a subatomic source in 1920; Bethe worked out the fusion cycles in 1939.
+Heavy elements are grown. “Radium was once hydrogen; gold was lithium; man was helium; the
+mountain was silicon” (UO p. 66). Every element heavier than lithium was built from lighter ones in
+stars and their explosions (Burbidge, Burbidge, Fowler and Hoyle, 1957). Much of the gold on Earth
+was forged when neutron stars collided, as the 2017 merger GW170817 showed. His particular
+lineages are poetry; the principle is right.
+The temperature cycle. “Cold generates. Generation contracts. Contraction integrates. Integration
+heats. Heat radiates. Radiation expands. Expansion disintegrates. Disintegration cools” (UO p. 32).
+This is the life of a star-forming cloud. A cold cloud collapses under its own weight once it exceeds
+the Jeans mass. It heats as it contracts, because a self-gravitating gas has negative heat capacity (the
+virial theorem). It shines, drives its gas back out with radiation and winds, and the expanding gas
+cools to begin again.
+Differential rotation. “the expanded magnetic bases of the equatorial belt of the sun moves faster
+than the contracted polar” (UO p. 104). The solar equator turns once in about 25 days and the poles
+in about 35 (Carrington, 1863). He also described spots drifting toward the equator through each
+
+                                                                   3
+What Russell Saw                                                                          Jeromie Beasley
+
+
+eleven-year cycle, with opposite whirl in the two hemispheres (Spörer’s law; Hale and collaborators,
+1919).
+Moons that keep one face. “The earth’s satellite, and in all probability two to four of Jupiter’s . . .
+keep their same faces” (UO p. 226). All four large moons of Jupiter are tidally locked, as Voyager
+confirmed in 1979. He named the cause as well: “Each acts as a brake upon the wheels of the other
+until they gradually meld in rigidity” (UO p. 191).
+The eight-degree band. “the area of plane expansion of the ecliptic for major masses within the
+system is approximately eight degrees on either side of the solar equatorial plane . . . Beyond this
+area only those very much smaller masses, such as asteroids and comets are permitted” (UO p. 238).
+Every planetary orbit tilts between 3.4◦ and 7.2◦ from the Sun’s equator; only small bodies stray far
+(Pallas 35◦ , Pluto 17◦ , the comets anywhere).
+Comet tails. Comets “leave vast trails of ionized material in their wake or push them ahead of them
+according to whether their direction is toward or away from the sun” (UO p. 244). A comet’s ion
+tail points away from the Sun, trailing on the way in and leading on the way out.
+The charged sunlit face. A planet’s “positive charge is always preponderant in that part which is
+nearest . . . the sun. Also is its negative discharge always dominant in the portion farthest” (UO
+p. 78). On an airless body this is so. Photoemission leaves the Moon’s day side several volts positive,
+while the night side charges to minus a hundred volts or more (Lunar Prospector; ARTEMIS).
+Uranus on its side. “Planets never cease turning in the same direction. They but change their
+positions in relation to us as observers. . . . We look almost directly at the south pole of Uranus”
+(UO p. 228). Uranus is tilted 97.8◦ . Its apparently backward spin is a normal spin seen from a
+tipped-over body.
+Contraction spins up. “Decrease of volume is exactly balanced by acceleration of revolution. Equal
+areas must be covered in contracted orbits as in expanded orbits of equal mass” (UO p. 146). This is
+conservation of angular momentum: Kepler’s equal areas, the spinning skater, the collapsing star
+that becomes a millisecond pulsar.
+The mutual centre. “One of these is the mutual gravitative center around which both masses swing”
+(GRC p. 20). Earth and Moon both orbit their common centre of mass, 4,670 km from the centre of
+the Earth and so inside it; his chart places it just inside the surface (Plate 6).
+The dip equator. “the compass needle loses its dip on the zero isoclinal line which roughly follows
+the geographic equator” (UO pp. 104–106). A freely hung needle lies level on the magnetic equator
+and tips the other way on crossing it.
+
+
+4. Streams that join, streams that part
+The idea Russell returns to more than any other is that two flows running the same way pull
+together, and two flows running against each other push apart. He explained a compass needle
+with water pipes:
+  “Just as the two separate streams of water would apparently repel each other if the pipes were so joined,
+  so would they appear to attract each other and flow as one stream if the pipes were joined so that their
+  streams were flowing in the same direction.” (The Universal One, p. 171)
+and gave the property of the line itself:
+  “Electricity . . . tends to shorten a line in the direction of its length.” (The Genero-Radiative Concept,
+  p. 8)
+
+
+                                                    4
+What Russell Saw                                                                         Jeromie Beasley
+
+
+This is the picture Faraday drew and Maxwell made exact. A line of magnetic force behaves like
+a stretched elastic cord that also swells sideways. It pulls along its own length and pushes on its
+neighbours. The stress tensor of a magnetic field B (in units with µ0 = 1) is
+
+                                         Tij = Bi Bj − 12 δij B2 .
+
+Take the field along x. Along the line, Txx = B2 − 12 B2 = + 12 B2 , a tension: the line pulls. Across it,
+Tyy = − 12 B2 , a pressure: the line pushes. One tensor gives both behaviours.
+Two long wires carrying currents I1 and I2 a distance d apart feel a force per unit length
+
+                                              F   µ0 I1 I2
+                                                =          ,
+                                              ℓ    2πd
+attractive when the currents run the same way and repulsive when they run opposite (Ampère,
+1820). For one ampere in each wire one metre apart it is exactly 2 × 10−7 newton per metre. From
+1948 to 2019 this number was the international definition of the ampere.
+The field lines of two currents can be drawn exactly. They are the level curves of the flux function
+
+                                         ψ = I1 ln r1 + I2 ln r2 ,
+
+where r1 and r2 are the distances to the two wires. With equal currents in the same direction,
+ψ = ln(r1 r2 ), so the lines are Cassini ovals. Close in, each wire has its own loops; farther out, the
+lines pass round both wires at once, and their tension draws the wires together. With the currents
+opposed, ψ = ln(r1 /r2 ), so the lines are circles of Apollonius, each around a single wire and packed
+tight in the gap. Their pressure drives the wires apart (Figure 2). Russell’s rule and his image are
+both right for currents.
+
+     currents parallel: pull                 one wire alone                  currents opposed: push
+
+
+
+
+          •          •                         •                                    •        ×
+
+
+
+
+Figure 2. Field lines (gold) and magnetic pressure B2 /2µ0 (blue shading) for two currents. Left: parallel
+currents; the outer lines wrap both wires and pull them together. Centre: one wire alone. Right: opposed
+                                                     1 apart. Red arrows: the force on each wire.
+currents; the lines crowd into the gap and push the wires
+
+The same stress carries a larger lesson that Russell reached for and did not finish. Anything that
+holds itself together must balance its pushes against its pulls. Summed over the whole of a stationary
+object, the outward pressure equals the inward tension exactly (von Laue, 1911; the virial theorem).
+A magnetic field on its own always nets outward, by exactly its field energy. So every self-held
+thing needs a partner that pulls:
+   • A star shines because its hot gas pushes out while its gravity pulls in, and the two lock at
+     2K + U = 0: twice the thermal energy balances the gravitational energy.
+
+
+
+                                                    5
+What Russell Saw                                                                        Jeromie Beasley
+
+
+   • A nucleus holds while the strong force pulls harder than the electric push of its protons. It
+     splits when the push wins, which is why the heaviest nuclei fission.
+Russell kept the pushes of his cosmos (radiation, expansion, pressure). For the pull, he reached for
+buoyancy. That choice runs through everything in Section 10.
+
+
+5. “All orbits are spiral”
+  “All orbits are spiral.” (The Universal One, p. 118)
+Russell gave laws for the planets. Orbital speed falls as the inverse of distance, v ∝ a−1 , and the
+period grows as the square of the distance, T ∝ a2 . Measured against the solar system these laws
+are wrong; Kepler’s laws are right (Section 11). But the two laws are not random. They describe one
+consistent world, and the way to see it is Newton’s own scaling argument.
+Mechanical similarity. Suppose the potential energy grows as a power of distance, U ∝ r n . Stretch
+every length by a factor λ and every time by a factor τ. Accelerations change by λ/τ 2 , and forces
+derived from U change by λn−1 . The stretched motion is still a solution when these agree:
+
+                      λ                                                   λ
+                         = λ n −1   =⇒     τ = λ 1−n/2 ,        speed ∝     = λ n/2 .
+                      τ2                                                  τ
+Newton’s gravity has n = −1. Periods then scale as a3/2 , which is Kepler’s third law, and speeds as
+a−1/2 . Russell’s speed law v ∝ a−1 requires n/2 = −1, so n = −2, and then τ ∝ λ2 , which is his
+period law. His two laws agree with each other exactly: they describe a world whose potential falls
+as 1/r2 and whose force falls as 1/r3 .
+What an orbit does in that world. Newton answered the question in the Principia (Book I, Proposi-
+tion 45). Write u = 1/r and measure the orbit by its angle φ. For a central force k/r p the orbit obeys
+Binet’s equation
+
+                                        d2 u      mk
+                                           2
+                                             + u = 2 u p −2 ,
+                                        dφ         L
+                                                                                         p −2
+where L is the angular momentum. A circle is the constant solution u0 = (mk/L2 ) u0 . Nudge it,
+u = u0 + δ. The slope of the right-hand side at the circle is exactly p − 2, so to first order
+
+                         δ′′ + δ = ( p − 2) δ =⇒ δ′′ + (3 − p) δ = 0.
+
+The wobble repeats every 2π/ 3 − p of angle, so the far point of the orbit returns after the apsidal
+                              p
+
+angle
+
+                                                       π
+                                            ψ = p           .
+                                                       3− p
+
+For Newton, p = 2 and ψ = π: half a turn, and the ellipse closes. For Russell, p = 3 and ψ is infinite:
+the far point never comes back. A nudged circle unwinds into a spiral, inward or outward. These
+are Cotes’s spirals (1722). Direct integration confirms it at p = 2 and 2.5 to four decimals. At p = 2.9
+the measured angle converges to it as the nudge shrinks: 10.01 for a 1% nudge and 9.937 for 0.2%,
+against the formula’s 9.935 (script check_mixer_v2).
+Where that world is. General relativity adds one term to the orbit equation. In units with G = c = 1,
+
+                                                   6
+What Russell Saw                                                                            Jeromie Beasley
+
+
+
+                                                       M
+                                           u′′ + u =      + 3Mu2 .
+                                                       L2
+Nudging a circle now gives δ′′ + (1 − 6Mu0 ) δ = 0. Comparing this with δ′′ + (3 − p) δ = 0 gives
+Einstein’s gravity an effective steepness
+
+                                                           6GM
+                                             peff = 2 +          .
+                                                            c2 r
+Far from the mass peff = 2 and Newton holds. At Mercury, peff − 2 = 1.6 × 10−7 , which turns
+Mercury’s far point by 43 seconds of arc per century, the anomaly Einstein explained in 1915. At
+r = 6GM/c2 , peff reaches Russell’s value 3 exactly (Figure 4). This is the innermost stable circular
+orbit. Inside it no circular orbit is stable, and every orbit spirals. For a mass equal to the Sun’s it lies
+8.9 km from the centre; for a neutron star of 1.4 solar masses, 12.4 km, close to the star’s own surface.
+Russell’s orbital laws describe the ground six gravitational radii from a collapsed star (Figure 3).
+
+       far out: r0 = 20 GM/c2 , p = 2.30                        near the edge: r0 = 7 GM/c2 , p = 2.86
+
+
+
+
+         Russell, 1/r3          Einstein          Newton
+
+Figure 3. The same start in three worlds. Einstein’s orbit (violet), Newton’s (dashed), and Russell’s inverse-
+cube law (red). Far out (left), Newton’s ellipse closes, Einstein’s turns slowly, and Russell’s escapes. Near
+the edge (right), Einstein’s orbit has almost become 1Russell’s. Dotted gold: 6GM/c2 . Black: the horizon,
+2GM/c2 .
+
+Russell had also written, on the same page, “They are all conic sections.” That is exactly right for
+inverse-square gravity. Every orbit is a slice through a cone, as his chart Explaining Eccentricity of
+Orbit (Plate 3) half-sees. His next sentence, “A parabolic or hyperbolic orbit is impossible in this
+universe”, excludes two of the conics. Both occur: the interstellar visitors ‘Oumuamua (e = 1.20)
+and Borisov (e = 3.36) passed through on hyperbolas.
+
+
+
+
+                                                       7
+What Russell Saw                                                                                                       Jeromie Beasley
+
+
+
+                      3.50
+                                   r = 6 GM/c2 : every orbit spirals
+                      3.25
+                                                                                        Russell, p = 3
+                      3.00
+
+
+
+        steepness p
+                      2.75
+
+                      2.50
+                                                   Einstein: p = 2 + 6GM/(c2 r )
+                      2.25
+                                                                                       Newton, p = 2
+                      2.00
+                                                                    Mercury: r = 3.9 × 107 , p − 2 = 1.6 × 10−7 (off the scale →)
+                      1.75
+                             101                      102                     103                                104
+                                       distance from the mass, r in units of GM/c2
+
+Figure 4. The steepness of gravity with distance. Newton: p = 2 everywhere. Russell: p = 3 everywhere.
+Einstein: p = 2 + 6GM/(c2 r ), which runs from Newton’s
+                                                    1   value far away to Russell’s value at 6GM/c2 .
+
+
+6. Beyond the horizon
+Russell wrote about the cosmos as though gravity were everywhere as strong as it is near a collapsed
+star. At the Sun’s distance most of his strong statements fail. Near a black hole several of them read
+like field notes. Each line below is his, set beside what general relativity says at the scale where the
+line becomes true, with the number computed for this paper (check_horizon_v1).
+
+Russell, The Universal One                 Near a compact mass                               Computed
+“All orbits are spiral.” (p. 118)          No circular orbit is stable                        peff = 3 at r = 6GM/c2
+                                           inside 6GM/c2 ; gas at the
+                                           inner edge of every black-hole
+                                           disk spirals in.
+“ ‘light rays’ do not proceed              At 3GM/c2 light travels in a                      released 10−4 GM/c2 outside:
+directly from the sun to a                 circle, the photon sphere. Light                  1.83 turns
+planet in straight lines. They             sent sideways just outside it
+follow the orbital lines . . .             winds round before escaping.
+exactly as does this planet.”
+(p. 84)
+“No mass can remain fixed in               Inside the ergosphere of a                        spin 0.9, r = 1.9 GM/c2 :
+position, not even that which              spinning hole nothing can                         slowest allowed turning
+has been apparently arrested in            stand still; every body and ray                   +0.030 c3 /GM
+its motion.” (p. 142)                      is swept round with the spin.
+“The vortex of any system is               Matter spiralling to the                          5.7% (no spin); 42.3% (maximal
+always luminous.” (p. 198)                 innermost stable orbit turns                      spin)
+                                           part of its rest mass into light
+                                           before it falls.
+“Time itself is an effect of               Clocks near a mass run slow;                      at 2.001 GM/c2 : clock rate
+gravitation” (p. 34)                       outgoing light near the horizon                   0.022
+                                           barely moves as seen from afar.
+
+
+
+                                                                8
+What Russell Saw                                                                      Jeromie Beasley
+
+
+
+Russell, The Universal One         Near a compact mass                Computed
+“That which is generated must      A horizon radiates at a            one solar mass: 6.2 × 10−8 K
+be radiated.” (p. 31)              temperature set by its mass
+                                   (Hawking, 1974).
+
+
+One line he turned around. “Its minimum of generative pressure is exerted from its equatorial
+plane and its maximum pressure from its pole” (p. 106). Real black holes feed through a disk in the
+equatorial plane and throw matter out in jets along the poles. He had the two flows and the two
+directions, and placed them the other way round.
+                                                                                           √
+                                                                                    2 r ) / 1 − 3GM/c2 r
+The formulas behind the table are standard: the accretion efficiency 1 − (1 − 2GM/c
+                                                                                √
+at r = 6GM/c2 ; the Kerr equatorial frame dragging; the clock rate 1 − 2GM/c2 r; and
+TH = h̄c3 /(8πGMk B ). The scripts evaluate each one directly.
+
+
+7. The slow spiral
+Far from black holes Russell’s spirals still happen, only slowly. He wrote that the planets are “Slowly
+expanding, they are drawing away from the sun, assisted by the sun in their recession” (UO p. 144).
+The Sun loses about 5.8 × 109 kilograms a second to light and wind. With less mass holding them,
+the orbits widen. With the angular momentum fixed and the mass changing slowly, a M stays
+constant, so
+
+               ȧ   Ṁ 5.76 × 109 kg s−1 × 3.156 × 107 s yr−1
+                  =− =                                        = 9.1 × 10−14 yr−1 .
+               a    M             1.989 × 1030 kg
+
+At one astronomical unit this is 1.37 cm a year. By the time the Sun has become a white dwarf of
+0.54 solar masses, every planetary orbit will have grown by a factor of 1.85.
+Other spirals run inward. A dust grain one micrometre across, dragged by sunlight (the Poynting–
+Robertson effect), falls into the Sun from 1 AU in 1,744 years; a grain a hundred micrometres across
+takes 170,000 years. The hot Jupiter WASP-12b is spiralling into its star, its period shortening by
+about 29 milliseconds a year, with engulfment in roughly three million years (Yee and colleagues,
+2020). The Hulse–Taylor binary pulsar loses energy to gravitational waves and will merge in about
+300 million years. Even the Earth, by gravitational waves alone, would spiral into the Sun, after
+1.1 × 1023 years.
+Russell also wrote that the electrons of the Rutherford atom “would radiate all of their energy and
+eventually fall into their nucleus. This is exactly what does eventually happen to every atom and
+to every solar system” (GRC p. 13). For the classical atom that fall takes a30 /(4re2 c) = 1.56 × 10−11
+seconds, which is why quantum theory was needed. For solar systems it is true, on the scales of
+Figure 5.
+
+
+
+
+                                                  9
+What Russell Saw                                                                                                                            Jeromie Beasley
+
+
+                                                             age of the universe
+       classical hydrogen atom (no quantum rule) (computed)
+
+
+                                                                     1 µm dust grain from 1 AU (computed)
+
+
+                                                                        100 µm grain from 1 AU (computed)
+
+
+                                                                          WASP-12b into its star (published)
+
+
+                                                                              Hulse–Taylor pulsars merge (published)
+
+
+                                                                                                       Earth into the Sun by gravitational waves (computed)
+
+
+      −10                                       0               10               20          30                        40
+                                                            time to spiral in, log10 seconds
+
+Figure 5. Every orbit spirals; the question is how long it takes. Red: computed for this paper. Blue: published
+measurements. The scale runs from 10−11 seconds to 11030 seconds.
+
+
+8. The elements as an octave
+Russell read the periodic table as a sequence of musical octaves. Each octave rises through four
+tones to a crest at carbon, falls through four more, and rests at the inert gas. He printed the pattern
+as a formula:
+  “4±3+2+1+0−1−2−3−4±” (The Universal One, p. 38)
+and gave the valence of each line: lithium one, beryllium two, boron three, carbon four both ways,
+then nitrogen three, oxygen two, fluorine one (UO p. 246). The sizes of his tones are the ordinary
+combining powers of the second-row elements, 1, 2, 3, 4, 3, 2, 1, 0 (Abegg, 1904; Figure 6).
+
+                                                                                             carbon ±4
+                                            4
+
+
+
+
+            charge of the tone / valence
+                                            2
+
+                                                                                                                                  rest 0
+                                            0
+
+
+                                           −2
+                                                    bars: combining power (Abegg 1904)
+                                                    curve: Russell’s octave, UO p.246
+                                           −4
+
+                                                      Li        Be            B          C           N           O            F            Ne
+
+Figure 6. Russell’s octave (red rising, blue falling) against the combining power of lithium to neon (gold
+bars). Point for point, the size of his tone is the valence.
+                                                         1
+
+Where chemistry really is symmetric about the middle of a period, the octave works:
+   • It gives the valences.
+
+
+                                                                                          10
+What Russell Saw                                                                      Jeromie Beasley
+
+
+   • It reproduces the hydride formulas LiH, BeH2 , BH3 , CH4 , NH3 , H2 O, HF.
+   • It tracks the rise and fall of atomic volume and melting point across a period.
+   • His numbering (octave = period + 3) places the start of the transition metals in his seventh
+     octave, which is the fourth period, where they begin.
+   • His empty slots called for undiscovered elements after neodymium, between tungsten and
+     osmium, and after polonium. Promethium (1945), rhenium (1925) and astatine (1940) filled
+     them.
+Where chemistry is not symmetric, the octave forces it to be. He gave each side of the ninth octave
+thirteen places, while nature fills fourteen (the lanthanides) and ten (a transition row). The forced
+symmetry left two empty places between lutetium and tantalum, where only hafnium exists, and
+one between platinum and gold, where there is none. To keep atomic mass rising smoothly, his
+table printed argon at 39.09 and nickel at 59, turning back two known mass inversions.
+The correct shape of the table is his octave with room added. Each new kind of electron shell holds
+2n2 electrons (2, 8, 18, 32), and the rows take them in the order 2, 8, 8, 18, 18, 32, 32 (the Madelung
+filling rule). His eight places are exactly right for the second and third rows; after that the rows
+grow (Plate 7).
+
+
+9. His charts, redrawn
+Russell was an illustrator before he was anything else, and the books carry him in their charts more
+than in their prose. The plates that follow reproduce seven of his best charts from the original
+printings. Beside each is the same idea drawn again with what is now known. Everything he drew
+correctly is kept, and each correction is shown rather than stated.
+
+
+
+
+                                                  11
+What Russell Saw                                                                                             Jeromie Beasley
+
+
+
+
+                                                                        dead centre: all motion
+
+
+
+
+                                                      end of swing:            momentum p                    end of swing:
+                                                        all position                                         all position
+                                                                                                position x
+
+
+
+
+                                                                        dead centre: all motion
+                                                                              p2
+                                                                 E = 12 kx2 + 2m = radius2 , constant
+
+
+
+                                                                                            1
+
+
+
+
+The Cosmic Pendulum. The Universal One, p. 11.
+
+Plate 1. The wheel is the phase portrait. Russell drew the pendulum as a wheel, and the wheel is right. With
+position across and momentum up, a swinging mass traces one circle whose radius is its energy. At the ends
+of the swing (left and right) all of it is in position; at the dead centre (top and bottom) all of it is in motion.
+What the correction removes is the tones and colours laid over the wheel. What it keeps is the circle and its
+constant radius.
+
+
+
+
+                                                       12
+What Russell Saw                                                                                         Jeromie Beasley
+
+
+
+
+                                                               outer turns: close together
+
+
+
+
+                                                                           plunge
+
+
+
+                                                                                    6GM/c2
+
+
+
+
+                                                                                             inner turns: far apart
+
+
+
+
+                                                                                        1
+
+
+
+
+All Direction Is Curved; All Motion Is Spiral. The Universal
+One, p. 99.
+
+Plate 2. A true inspiral opens as it closes. His spiral packs its turns tighter toward the centre. Two bodies
+losing energy to gravitational waves do spiral together, but the turns spread apart as they go in. With
+ȧ = −K/a3 and period P ∝ a3/2 , the step per turn is ∆a ∝ − a−3/2 , larger as a shrinks: the chirp heard by
+gravitational-wave detectors. Inside 6GM/c2 the spiral becomes a plunge (violet).
+
+
+
+
+                                                               13
+What Russell Saw                                                                                                                Jeromie Beasley
+
+
+
+
+                                                                                                         real orbits, true eccentricity, Sun at a focus
+                                                                    cutting the cone
+
+
+                                                                               circle, e = 0.00
+                                                                               ellipse, e = 0.71
+                                                                               parabola, e = 1.00                                            Sun at the focus
+
+                                                                               hyperbola, e = 1.08       Venus 0.007
+                                                                                                         Mars 0.093
+                                                                                                         Mercury 0.206
+                                                                                                         Halley’s comet 0.967
+
+
+
+
+                                                                                                     1
+
+
+
+
+Explaining Eccentricity of Orbit. The Universal One, p. 233.
+
+Plate 3. Orbits are slices of a cone. He reached for a cone to explain eccentric orbits, and the cone is right.
+Every orbit under an inverse-square force is a conic section. A cone of half-angle α cut at angle β to its axis
+gives eccentricity e = cos β/ cos α: circle, ellipse, parabola, hyperbola. The correction is the Sun’s place. It
+sits at a focus of the curve, not on the axis of a cone, and the eccentricity is set by the planet’s speed at a given
+distance: e2 = 1 + 2EL2 /(mk2 ).
+
+
+
+
+                                                               14
+What Russell Saw                                                                                                             Jeromie Beasley
+
+
+
+
+                                                                                1.0           core wall
+
+
+
+
+                                                      fraction of the maximum
+                                                                                0.8
+
+
+                                                                                0.6
+                                                                                                           wind speed
+
+                                                                                0.4
+                                                                                                     pressure drop
+                                                                                0.2
+                                                                                                                        v ∝ 1/r: inflow spins up
+
+
+                                                                                0.0
+                                                                                      0   1               2          3              4              5
+                                                                                              distance from the centre (core radii)
+
+
+                                                                                                            1
+
+
+
+
+The Tornado Principle. The Universal One, p. 139.
+
+Plate 4. Speed peaks at the wall; pressure falls at the heart. One panel is exactly right: “Orbit decreases.
+Revolution increases.” Air drawn inward keeps its angular momentum and spins faster, v ∝ 1/r. The rest is
+corrected. The wind is fastest at the edge of the core, not at a point. The pressure is lowest at the centre, held
+down by the spin (dp/dr = ρv2 /r), and the total deficit is ρv2max : 97 hPa at 90 m/s, close to the 100 hPa drop
+measured inside the Manchester, South Dakota tornado of 2003. The curves are the Rankine vortex.
+
+
+
+
+                                                                15
+What Russell Saw                                                                                                                      Jeromie Beasley
+
+
+
+                                                                            0.12
+
+                                                                                                           uniform body, f = 54 q                         Saturn
+                                                                            0.10
+
+                                                                            0.08
+
+
+                                                             flattening f
+                                                                                                                            Jupiter
+                                                                            0.06
+
+                                                                            0.04
+                                                                                             Uranus
+                                                                            0.02
+                                                                             Mars
+                                                                                            Neptune
+                                                                            0.00    Earth
+                                                                                0.00 0.02    0.04        0.06      0.08      0.10     0.12    0.14       0.16
+                                                                                                 spin parameter q = ω 2 R3 /GM
+
+
+
+
+                                                                                       Earth (0.00335)          Jupiter (0.06487)     Saturn (0.09796)
+
+
+
+
+                                                                                                                  1
+
+
+
+
+Evolution of Mass from Plane to Sphere. The Universal One,
+p. 209.
+
+Plate 5. Spin sets the shape. Two of his statements hold. Planets are born in flat disks and grow into spheres
+within the plane. The centrifugal effect acts preponderantly from the plane of the equator, so spinning bodies
+bulge there. The correction is that flatness is not a stage of life; it is set by spin now. Measured flattening f
+against the spin parameter q = ω 2 R3 /GM: a uniform body would lie on f = 54 q. The giant planets lie below
+it because they are denser at the centre. Mars lies slightly above, because its stiff crust holds a shape spin
+alone does not set.
+
+
+
+                                                                      bulge                               bulge
+
+
+
+
+                                                                                                    centre of mass,
+                                                                                                    4,670 km from centre                                 Moon
+
+
+
+
+                                                                   bulge exaggerated; the Moon is really 60 Earth radii away
+
+
+Earth and Moon. The Genero-Radiative Concept, p. 21.
+                                                                                                                  1
+Plate 6. The tide is a difference of pulls. His “mutual gravitative center” is right: Earth and Moon
+circle their centre of mass, 4,670 km from the Earth’s centre, inside the Earth. His claim that tides are not
+caused by the Moon’s pull is corrected precisely. The tide is the difference of the pull across the Earth:
+2GMMoon R/d3 = 1.1 × 10−6 m s−2 along the line and half as much inward across it. The Earth is stretched
+along the line, so there are two bulges and two tides a day.
+
+
+
+                                                                     16
+What Russell Saw                                                                                        Jeromie Beasley
+
+
+
+
+                                                                         his eight places
+                                                    row 1       2
+
+                                                    row 2                 8
+
+                                                    row 3                 8
+
+                                                    row 4                                         18
+
+                                                    row 5                                         18
+
+                                                    row 6                                                              32
+
+                                                    row 7                                                              32
+
+
+                                                            0       5         10     15        20       25       30         35
+                                                                                   places in the row
+                                                                        s-block             p-block    d-block        f-block
+
+
+
+
+                                                                                            1
+
+
+
+
+The Cosmic Clock. The Universal One, p. 39.
+
+Plate 7. The octaves grow. His clock gives every octave the same eight places. That is exactly true for the
+second and third rows of the table. After them each new kind of shell adds room: ten transition metals in the
+fourth row, which he caught as his “mid-tones” beginning in octave seven, and fourteen lanthanides in the
+sixth. Shell capacities 2n2 taken in the order 2, 8, 8, 18, 18, 32, 32 hold the 118 known elements.
+
+
+
+
+                                                     17
+What Russell Saw                                                                       Jeromie Beasley
+
+
+
+10. Where the thread crossed
+Russell’s errors are not scattered. Nearly all come from three habits, and each habit is the misuse of
+something true.
+The two columns. He kept every pair of opposites in two long parallel columns, generation against
+radiation:
+   • contraction against expansion;
+   • attraction against repulsion;
+   • electricity against magnetism;
+   • heat against cold;
+   • red against blue.
+He then treated any two items in the same column as the same thing. Gravity attracts, so electricity,
+sitting in the same column, must attract its like. That is how he came to write that “the commonly
+accepted law that like charges repel and opposite charges attract is an inconsistent and flagrant
+error” (GRC p. 4), and that magnetism is a repulsion. Gravity really does pull like toward like.
+Electricity and magnetism each push and pull. His water-pipe picture of Section 4 was right about
+flows; filing electricity beside gravity was not.
+The rigid wheel carried into the sky. For a rigid body he was exact. The Earth’s surface turns
+at about 1,000 miles an hour, 750 a thousand miles down, 500 at two thousand and 250 at three
+thousand (UO p. 216), falling in a straight line to the centre. He carried the laws of a solid wheel
+over to free orbits. That produced his planet laws, and those laws made him reject the masses he
+himself quoted: “Jupiter is, roughly, only double the mass of the earth, and Mercury’s mass actually
+exceeds that of the earth” (UO p. 192). Kepler’s law applied to each planet’s moons gives Jupiter
+317.9 Earth masses and Mercury 0.055, the textbook figures he printed and then overruled.
+Buoyancy in place of the pull. He held that every mass floats at the level matching its density, like
+a cork in water: “There is a true position for every potential” (UO p. 143). For a planet that keeps its
+angular momentum this is half right. The balance of gravity against the spin term makes a genuine
+valley in the energy, and a planet pushed from it oscillates about it (Section 11). With the angular
+momentum dropped, the picture fails: “The present theory that the moon would fall to the earth if
+it were not sustained by its motion is a mistaken one” (UO p. 144). Stopped in its path, the Moon
+would fall to the Earth in 4.85 days. This is the missing pull of Section 4.
+
+
+11. Russell, corrected
+Take the three habits and repair each one. Put the missing pull back into buoyancy, let his planets’
+own measured speeds decide the planet laws, and sort the signs of the forces force by force. What
+comes out is still recognizably his universe, and it runs.
+A true position for every potential. A planet of mass m at distance r with angular momentum L
+moves in the effective potential
+
+                                            k  L2
+                               Ueff (r ) = − +     ,          k = GMm.
+                                            r 2mr2
+Writing x = 1/r turns this into a parabola in x, and completing the square gives
+
+                                                 L2  1   1 2                L2
+                      Ueff (r ) − Ueff (rc ) =          −      ≥ 0,    rc =      .
+                                                 2m r     rc                  mk
+
+                                                     18
+What Russell Saw                                                                                                                                 Jeromie Beasley
+
+
+The lowest point rc is Russell’s “true position”. Keep the angular momentum and a displaced planet
+rocks back and forth about rc forever, as he said a displaced Moon would, “exactly as a ball of air
+forced under water would rise” (GRC p. 21). Take the angular momentum away and the valley
+vanishes: −k/r rises steadily with r, and the planet falls straight in (Figure 7). Both statements are
+certified in Lean (ueff_min, no_spin_no_valley).
+
+                        0.5                                                                                               80%: rocks about its true position
+
+
+                        0.0
+
+
+
+
+Ueff = −1/r + L2 /2r2
+                 −0.5
+                                                                    dots: the true position
+                 −1.0                                                                                                                         no spin: falls straight in
+
+
+                 −1.5
+                                                                                keeps 100% of its spin
+                                                                                keeps 80% of its spin
+                 −2.0                                                           keeps 50% of its spin
+                                                                                keeps 0% of its spin
+
+
+                              0.0   0.5                          1.0        1.5       2.0              2.5
+                                                            distance r (start at r = 1)
+
+Figure 7. Left: the effective potential for a planet that keeps all, 80%, 50% or none of the spin of a circular
+orbit at r = 1; dots mark the true position rc . Right: at1 80% the planet rocks about its true position; with no
+spin it falls straight in.
+
+The planet laws, decided by the planets. Figure 8 plots the orbital speeds of the eight planets
+against their distances, with both laws drawn through the√Earth. Russell’s law v ∝ 1/a falls too fast;
+by Neptune it predicts 0.99 km/s. Kepler’s law v ∝ 1/ a runs through every planet; it predicts
+5.43 km/s for Neptune, and Neptune moves at 5.43 km/s.
+
+                                                                     Mercury
+
+
+                                                                       Venus         Earth
+
+                                                                                     Mars
+
+
+
+
+                                     orbital speed (km/s)
+                                                                                                              Jupiter
+                                                              1
+                                                            10                                                  Saturn
+                                                                                                                                    Uranus
+
+                                                                                                                                 Neptune
+
+
+
+
+                                                                       Kepler: v ∝ a−1/2
+                                                            100        Russell: v ∝ a−1
+
+
+                                                                                 100                                     101
+                                                                                           distance from the Sun (AU)
+
+Figure 8. Orbital speed against distance for the eight planets (log scales). Gold: Kepler’s law. Red dashed:
+Russell’s law. Both pass through the Earth.           1
+
+
+
+                                                                                                  19
+What Russell Saw                                                                            Jeromie Beasley
+
+
+The same law weighs a planet from its moons, M = 4π 2 a3 /( GT 2 ). For Io, with a = 421,700 km and
+T = 1.769 days, this gives M = 1.90 × 1027 kg, which is 317.9 Earth masses.
+
+             Body        Russell (UO p. 192)                          Weighed by orbits
+             Sun         “vastly more than 332,000” Earths                       332,946
+             Jupiter     “roughly, only double”                          317.9 (from Io)
+             Mercury     “exceeds that of the earth”            0.055 (spacecraft orbits)
+
+
+The signs of the forces, sorted.
+
+What meets what          Like with like                Unlike                     Russell
+Mass and mass            pull                          —                          right: gravity gathers
+(gravity)                                                                         like to like
+Charge and charge        push                          pull                       reversed
+Current and current      parallel flows pull           opposed flows push         right: his water pipes,
+                                                                                  UO p. 171
+Pole and pole            push                          pull                       half right
+
+
+Sorted force by force, gravity keeps the rule he gave it. Currents keep the rule of his water pipes,
+and magnets obey it too when set end to end, because the lines of force run straight through both.
+Charges alone run the other way.
+The rest, already shown.
+   • One constant, two stores is the phase circle (Section 2, Plate 1).
+   • Parallel pulls, opposed pushes is Ampère’s law and the Maxwell stress (Section 4).
+   • Every orbit a spiral is exact inside 6GM/c2 and true everywhere else over the lifetime of a star
+     (Sections 5 to 7).
+   • Time from gravity is the slowing of clocks near mass (Section 6).
+   • The octave is valence as a wave, with rows that grow (Section 8, Plate 7).
+   • Cone, vortex and tide are redrawn in Plates 3, 4 and 6.
+
+
+12. What he saw
+Russell worked with a painter’s eye, and he saw the forms: the spiral, the paired flows, the two
+stores of one energy, the balance that every held thing must strike. What he lacked was the pull that
+answers every push, and the patience to let a measured number overrule a beautiful symmetry. Put
+the pull back and let the numbers stand, and a surprising share of his universe turns out to be ours.
+The wheel is a phase portrait. The cone holds every orbit. The streams obey Ampère. The spiral
+waits at six gravitational radii. For 1926, he was very close.
+
+
+Appendix A. Derivations
+A.1 Oscillator energy. With x = A cos ωt, p = m ẋ = −mωA sin ωt and k = mω 2 :
+
+                             2   p2
+                        1
+                        2 kx   +    = 12 mω 2 A2 (cos2 ωt + sin2 ωt) = 12 kA2 .
+                                 2m
+
+                                                  20
+What Russell Saw                                                                           Jeromie Beasley
+
+
+A.2 Mechanical similarity. If r(t) solves mr̈ = −∇U with U (λr) = λn U (r), then r′ (t) = λ r(t/τ )
+has acceleration (λ/τ 2 )r̈, while −∇U (r′ ) = −λn−1 ∇U (r). The two agree when τ = λ1−n/2 (Landau
+and Lifshitz, Mechanics, §10).
+A.3 Apsidal angle. Binet’s equation for a force F (r ) = k/r p is
+
+                                                m                  mk p−2
+                                   u′′ + u =           F (1/u) =      u .
+                                               L2 u2               L2
+Let g(u) = (mk/L2 )u p−2 and g(u0 ) = u0 . Then g′ (u0 ) = ( p − 2) g(u0 )/u0 = p − 2. Linearizing
+gives δ′′ + (1 − g′ (u0 ))δ = 0, that is, δ′′ + (3 − p)δ = 0.
+A.4 Effective steepness in general relativity. For the Schwarzschild geodesic, u′′ + u = M/L2 +
+3Mu2 (units G = c = 1). Here g(u) = M/L2 + 3Mu2 , g′ (u0 ) = 6Mu0 , and 1 − g′ (u0 ) = 1 − 6Mu0 =
+3 − peff . The circular orbit exists for r > 3M with L2 = Mr2 /(r − 3M), and is stable for r > 6M.
+A.5 Maxwell stress and Ampère’s force. Given in Section 4. The force on wire 2 is the integral of
+Tij n j over any surface enclosing it. It equals I2 ℓ ẑ × B1 , of magnitude µ0 I1 I2 ℓ/2πd, directed toward
+wire 1 when I1 I2 > 0.
+A.6 Field lines of two currents. For line currents along z, B = ∇ψ × ẑ (µ0 /2π ) with ψ = I1 ln r1 +
+I2 ln r2 . So B · ∇ψ = 0 and field lines are level sets of ψ. For I1 = I2 these are r1 r2 = const (Cassini
+ovals); for I1 = − I2 , r1 /r2 = const (Apollonius circles).
+A.7 Effective potential. With x = 1/r, Ueff = −kx + ( L2 /2m) x2 , a parabola with vertex x0 = mk/L2 .
+So Ueff − Umin = ( L2 /2m)( x − x0 )2 .
+                                                                                  q
+A.8 Radial fall. With L = 0 from rest at r0 , the fall time to the centre is (π/2) r03 /2GM. For the
+Moon, r0 = 3.844 × 108 m and GM⊕ = 3.986 × 1014 m3 s−2 give 4.85 days.
+                                                           √
+A.9 Mass-loss drift. Slow isotropic mass loss preserves L = GMa m for a circular orbit, so Ma is
+constant and ȧ/a = − Ṁ/M.
+A.10 Gravitational-wave inspiral. For a circular binary, ȧ = −K/a3 with K = (64/5) G3 m1 m2 (m1 +
+m2 )/c5 (Peters, 1964). The merger time is a4 /4K. The step per orbit is ȧ P ∝ a−3 a3/2 = a−3/2 .
+A.11 Conic sections. A plane at angle β to the axis of a right circular cone of half-angle α cuts a
+conic of eccentricity e = cos β/ cos α (Dandelin’s spheres). For an orbit, e2 = 1 + 2EL2 /(mk2 ).
+A.12 Rankine vortex. For v = Ωr (r < R) and v = ΩR2 /r (r > R), cyclostrophic balance
+dp/dr = ρv2 /r gives a pressure deficit ρΩ2 R2 /2 across the core and ρv2max /2 outside it. The total is
+ρv2max .
+A.13 Flattening. A self-gravitating uniform fluid spinning slowly takes the Maclaurin shape with
+f ≈ 54 q, q = ω 2 R3 /GM. Central condensation lowers f (the Darwin–Radau relation).
+A.14 Tidal field. Expanding the Moon’s pull about the Earth’s centre, the first term that varies
+across the Earth is ( GM/d3 )(2x, −y, −z) with x along the Earth–Moon line.
+
+
+Appendix B. Lean certificates
+The file lean/RussellRebuild.lean in the package states and proves the mathematical steps
+used above, against mathlib. The theorems are:
+   • pendulum_energy_constant
+   • similarity_time_exponent
+   • russell_speed_forces_inverse_cube
+
+                                                       21
+What Russell Saw                                                                    Jeromie Beasley
+
+
+   • period_exponents
+   • binet_slope_at_circle
+   • restoring_coefficients
+   • gr_effective_steepness
+   • isco_is_russell
+   • ueff_square, ueff_min
+   • no_spin_no_valley
+   • neutral_point, barycentre_balance
+   • earth_moon_barycentre_inside
+   • maxwell_stress_along_across
+   • ampere_sign, ampere_definition
+   • rankine_total_deficit, rankine_90
+   • tide_two_bulges
+   • mass_loss_drift, inspiral_step
+   • cone_ellipse_iff
+   • row_lengths, valence_palindrome
+All 25 theorems compile against mathlib (Lean 4.34.1, mathlib commit d13f23b7) with no
+sorry or added axioms. An axiom audit shows each depends only on Lean’s standard axioms
+propext, Classical.choice and Quot.sound; row_lengths uses only propext, and
+valence_palindrome uses none. The audit output ships in the package.
+The certificates cover the mathematics. The physics enters as stated hypotheses and measured
+numerals, which the Python scripts check against their sources.
+
+
+Appendix C. The ledger
+
+                                                                                       no
+                                                                                    truth
+Ledger                                               holds    in part      fails    value     total
+Genero-Radiative Concept, claims                        31         35        32        6       104
+The Universal One, claims                               94         78        97       10      282*
+The Universal One, “New Laws and Principles”            21         46        21      111       199
+
+
+* Three entries in The Universal One are cross-references with no separate grade.
+How Russell thought. The claims hang on a short chain:
+   1. The axiom: one substance, every motion a pair of opposites summing to a constant.
+   2. The pendulum template. It is right wherever nature really is two stores of one quantity.
+   3. The column engine. This produces most of his failures.
+   4. The octave template. It is right where chemistry is symmetric about the middle of a period.
+   5. Scale invariance. It is right within one force law and wrong across the atom and the solar
+      system, because Planck’s constant fixes the size of atoms.
+   6. The rigid-body transfer. His rotation numbers are exact; his astronomy numbers all fail.
+   7. Buoyancy in place of gravity. It is right in the effective-potential sense and wrong with the
+      angular momentum dropped.
+   8. Data handling. He quotes the right numbers and then overrules them with the model.
+What the rebuild keeps is 2, 4, the true half of 7, the insight in 5, and his observations. What it
+
+                                                22
+What Russell Saw                                                                      Jeromie Beasley
+
+
+discards is 3, 6 and the dropped angular momentum.
+Open item. On UO pp. 203–204 Russell prints three columns of iron wavelengths and assigns them
+to iron’s present, recent and remote history. Whether all three columns are ordinary lines of neutral
+iron has not yet been checked against a laboratory line list. No claim in this paper depends on it.
+
+
+Appendix D. Reproducibility and sources
+Package. Every figure and number in this paper is reproduced by the scripts in the accompanying
+package; running run_all.py regenerates the outputs.
+   • check_dance_v1.py: mechanical similarity, the fit of his quoted speeds, effective-potential
+     minima.
+   • check_mixer_v2.py: apsidal angles at p = 2, 2.5 and 2.9 (two nudge sizes), and a relativis-
+     tic 1/r4 term.
+   • check_scale_v1.py: relativistic Binet integration, solar mass loss, the classical atom,
+     Poynting–Robertson drag, the Moon.
+   • check_horizon_v1.py: photon-sphere winding, ISCO efficiency, Kerr ergosphere rates,
+     horizon clocks.
+   • check_charts_v1.py: Jupiter from Io, planetary flattening, the Rankine deficit, the
+     barycentre, the tidal field, the lunar fall.
+   • check_seed_stress_v1.py: the magnetic virial identity x · (J × B) d3 x = B2 /2 d3 x.
+                                                               R                   R
+   • make_figures_v1.py: every figure, in print and screen versions.
+The scripts written for the corrected charts and the stress check state their failure conditions in
+their headers, written before the run. One of those conditions failed, and the result is reported as it
+stands: Mars’s flattening, 0.00589, lies above the uniform-body value 54 q = 0.00574.
+Charts reproduced. From The Universal One:
+   • The Cosmic Pendulum (p. 11)
+   • The Cosmic Clock (p. 39)
+   • All Direction Is Curved (p. 99)
+   • The Tornado Principle (p. 139)
+   • Evolution of Mass from Plane to Sphere (p. 209)
+   • Explaining Eccentricity of Orbit (p. 233)
+From The Genero-Radiative Concept: the Earth and Moon chart (p. 21). All are photographed from the
+original printings. Both books were published in the United States in 1926 and 1930, and both are in
+the public domain there. They are reproduced here for criticism, review and scholarship.
+Measurements used.
+   • Planetary masses, radii, rotation periods, GM values, flattenings, inclinations, orbital speeds
+     and eccentricities: NASA planetary fact sheets.
+   • The Moon’s recession: lunar laser ranging.
+   • WASP-12b: Yee et al. (2020).
+   • PSR B1913+16: Weisberg and Huang (2016).
+   • The Manchester, South Dakota tornado pressure drop (2003).
+
+
+References
+   1. W. Russell, The Universal One (New York, 1926).
+
+
+                                                  23
+What Russell Saw                                                                     Jeromie Beasley
+
+
+  2. W. Russell, The Russell Genero-Radiative Concept, or The Cyclic Theory of Continuous Motion (New
+     York, 1930).
+  3. I. Newton, Philosophiæ Naturalis Principia Mathematica (London, 1687), Book I, Prop. 45.
+  4. R. Cotes, Harmonia Mensurarum (Cambridge, 1722).
+  5. Apollonius of Perga, Conics.
+  6. L. D. Landau and E. M. Lifshitz, Mechanics, 3rd ed. (Pergamon, 1976), §10.
+  7. A. M. Ampère, “Mémoire sur l’action mutuelle de deux courants électriques,” Ann. Chim.
+     Phys. 15 (1820).
+  8. M. Faraday, “On the physical character of the lines of magnetic force,” Phil. Mag. (1852).
+  9. J. C. Maxwell, A Treatise on Electricity and Magnetism (Oxford, 1873).
+ 10. M. von Laue, “Zur Dynamik der Relativitätstheorie,” Ann. Phys. 35 (1911).
+ 11. A. Einstein, “Erklärung der Perihelbewegung des Merkur aus der allgemeinen Relativitätsthe-
+     orie,” Sitzungsber. Preuss. Akad. Wiss. (1915).
+ 12. A. S. Eddington, “The internal constitution of the stars,” Nature 106 (1920).
+ 13. H. A. Bethe, “Energy production in stars,” Phys. Rev. 55 (1939).
+ 14. E. M. Burbidge, G. R. Burbidge, W. A. Fowler and F. Hoyle, “Synthesis of the elements in
+     stars,” Rev. Mod. Phys. 29 (1957).
+ 15. R. C. Carrington, Observations of the Spots on the Sun (London, 1863).
+ 16. G. E. Hale, F. Ellerman, S. B. Nicholson and A. H. Joy, “The magnetic polarity of sun-spots,”
+     Astrophys. J. 49 (1919).
+ 17. R. Abegg, “Die Valenz und das periodische System,” Z. anorg. Chem. 39 (1904).
+ 18. E. Madelung, Die mathematischen Hilfsmittel des Physikers (Springer, 1936).
+ 19. W. J. M. Rankine, A Manual of Applied Mechanics (London, 1858).
+ 20. C. Maclaurin, A Treatise of Fluxions (Edinburgh, 1742).
+ 21. P. C. Peters, “Gravitational radiation and the motion of two point masses,” Phys. Rev. 136
+     (1964).
+ 22. R. A. Hulse and J. H. Taylor, “Discovery of a pulsar in a binary system,” Astrophys. J. 195
+     (1975).
+ 23. J. M. Weisberg and Y. Huang, “Relativistic measurements from timing the binary pulsar PSR
+     B1913+16,” Astrophys. J. 829 (2016).
+ 24. J. M. Bardeen, W. H. Press and S. A. Teukolsky, “Rotating black holes,” Astrophys. J. 178 (1972).
+ 25. S. W. Hawking, “Black hole explosions?” Nature 248 (1974).
+ 26. S. W. Yee et al., “The orbit of WASP-12b is decaying,” Astrophys. J. Lett. 888 (2020).
+
+
+
+
+                                                 24
+

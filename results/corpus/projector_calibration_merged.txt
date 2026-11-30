@@ -1,0 +1,2025 @@
+           The Companion-Matrix Projector Diagnostic:
+     An Exact Order-2 Theorem, a Convergence Criterion, and a
+                      Complete Calibration
+         Against the Ramanujan Machine Challenge Proofs
+                                             Jeromie Beasley
+
+                                               August 2026
+
+
+                                                 Abstract
+         We thank the organizers of the Ramanujan Machine Challenge for posing these problems
+     and, in particular, for releasing complete official proofs after the deadline. That decision is what
+     made this work possible: a diagnostic can only be calibrated against ground truth, and several
+     of the corrections below — including two to earlier claims of our own — were found by testing
+     against their proofs rather than against our expectations.
+         We study a transport diagnostic for linear recurrences: the dominant right singular direction
+     v1 (N ) of the Frobenius-normalized cumulative transfer matrix, together with its spectral stress
+     Φ and the curvature of the spectral projector it tracks. We prove an exact order-2 limit theorem,
+     identifying v1 ’s limit as the Casoratian dual of the minimal solution, and a general convergence
+     criterion: v1 (N ) converges precisely when the dominant mode is simple and strictly dominant,
+     ties among non-dominant modes being immaterial. We show the diagnostic is exactly multi-
+     plicative under Kronecker products, and that for a polynomial continued fraction the limiting
+     slope is the value of the fraction itself, with Φ∞ = K 2 /(1 + K 2 ). We identify an intrinsic,
+     gauge-free Casoratian pairing conserved by any invertible transport. We construct a second
+     Conservative-Matrix-Field direction for Problem 2.5’s Meijer-G function, confirm the connec-
+     tion is exactly flat, and show that the spectral projector it transports is nonetheless curved:
+     the Hermitian Berry curvature vanishes identically for structural reasons, but the biorthogonal
+     connection appropriate to a non-normal transport carries a nonzero, gauge-invariant
+                                                                                 √             curvature,
+     validated against an exact sum rule and confirmed by an independent 2/n2 drift law.
+         The framework is then calibrated against all eight challenge recurrences and against Apéry’s
+     own ζ(3) recurrence. Two earlier claims are corrected: Problem 2.2’s regime was misassigned,
+     because its recurrence is the inverse transpose of its trajectory, and the previously reported
+     0.14% residual is shown to be a stable invariant of the reverse-ordered product rather than a
+     sampling artifact. Finally, we show the spectral gap predicts convergence across Conservative
+     Matrix Field trajectory directions to within 1% without running the transport, and ranks the
+     challenge’s own chosen trajectory as optimal per unit work.
+
+
+1    Setup
+Let T (n) ∈ GLd (Q(n)) be the companion matrix ofa linearrecurrence, ΦN = T (N ) · · · T (1). For
+                                                      an bn
+order-2 recurrences un = an un−1 + bn un−2 , T (n) =          . The diagnostic tracks the dominant
+                                                       1 0
+right singular vector v1 (N ) of the Frobenius-normalized ΦN . The recurrences studied throughout
+are those of the Ramanujan Machine Challenge [1], a set of ten research-level problems on explicit
+
+
+                                                      1
+formulas for mathematical constants released July 1, 2026 with a submission deadline of August 1,
+2026; official solutions for several problems, including the two studied in depth here (Problems 2.2
+and 2.5), were released by the challenge organizers on August 2, 2026 [2].
+
+
+2    The order-2 theorem
+Theorem 1. Let f be the Poincaré–Perron minimal solution of an order-2 recurrence (fn /dn → 0
+for any complementary solution d), with seed fseed = (f0 , f−1 )⊤ . Then
+
+                                  lim v1 (N ) = normalize(−f−1 , f0 ),
+                                 N →∞
+
+the Casoratian dual of fseed , independent of which complementary solution d is used to construct
+the argument.
+
+Proof. Any seed v = (v1 , v2 )⊤ decomposes uniquely as v = αfseed +βdseed for any fixed complemen-
+tary solution d. Forward evolution gives ΦN v = α(fN , fN −1 )⊤ + β(dN , dN −1 )⊤ . Since fn /dn → 0,
+for any v with β ̸= 0, ∥ΦN v∥/∥(dN , dN −1 )∥ → |β| as N → ∞: the cross term in ∥ΦN v∥2 is
+O(|αβ| ∥fN ∥ ∥dN ∥), which is o(β 2 ∥dN ∥2 ) by the minimality of f . Consequently, maximizing ∥ΦN v∥
+over the unit circle is, in the limit, exactly maximizing the fixed (N -independent) linear functional
+                                                                            1
+β(v). Writing M = [fseed | dseed ] and D = det M , one finds β(v) = D         (−f−1 v1 + f0 v2 ), and by
+Cauchy–Schwarz the maximizer of a fixed linear functional on the unit circle is exactly the vector
+representing it: (−f−1 , f0 ), i.e. the Casoratian dual of fseed . Any two choices of complementary d
+give proportional β functionals (both vanish exactly on fseed ’s line), so the limit is independent of
+that choice.
+
+    This proof requires only that a genuine minimal solution exists – no convergent coefficients,
+no fixed Poincaré–Perron roots, and no appeal to a Casoratian-vs-Euclidean gauge argument. A
+related limit theorem for companion matrices of arbitrary order, obtained by a different (row-
+solution decomposition) argument, appears as Lemma 3 of [3]; the β-maximization proof given
+here is a distinct route to the order-2 case of that same underlying fact.
+
+
+3    Four independent confirmations
+Fact 1. Theorem 1 was checked independently against four unrelated order-2 diverging recurrences.
+In every case the residual r = 1−|v1 (N )·(Casoratian dual)| vanished to the full numerical precision
+tested:
+          Recurrence                                      Target constant    Residual r
+          Problem 2.1 [2]                                 π                  ∼ 10−101
+          e-continued fraction (an = n, bn = n)           e                  0 (to precision)
+          π-continued fraction (an = 2n + 1, bn = n2 )    π                  ∼ 10−63
+          log 2 continued fraction                        log 2              ∼ 10−63
+  Four independently constructed recurrences, four exact confirmations, zero counterexamples.
+Combined with Theorem 1’s proof, the order-2 case is closed.
+
+
+
+
+                                                   2
+4     Order 3 with a tied pair: the phase rate and what it measures
+For order-d systems with d ≥ 3 the space complementary to the minimal solution’s line is (d − 1)-
+dimensional, so Theorem 1’s argument no longer singles out that line; what it identifies is the
+normal to the whole non-dominant subspace (Proposition 2, Section 8.3). Problem 2.2’s recurrence
+for Euler’s constant γ [1, 2] is where the distinction first matters, and it matters in a way that is
+easy to get backwards. The Birkhoff–Trjitzinsky scales of the underlying trajectory system are one
+real recessive branch at exp(−3n2/3 ) together with two complex-conjugate branches at exp(+ 32 n2/3 )
+                            √
+differing only by phase ± 3 2 3 n2/3 . The question’s own recurrence is the inverse transpose of that
+trajectory (Section 10.2), which reciprocates every scale: its dominant mode is simple and real,
+and the tied pair sits among its non-dominant modes. The phase measured below is therefore the
+phase of that tied recessive pair, and what it governs is the error term.
+
+Fact 2. (verified, exact rational arithmetic to n = 900). Let pn , qn be Problem 2.2’s challenge
+sequences and en = pn − γqn . The sign of en oscillates with a period that grows with n. Writing
+                                                        2/3
+nk for the position of the k-th sign change, the ratio nk /k decreases monotonically and converges
+toward the exact theoretical constant
+                                         2π
+                                         √ = 1.209199576 . . . ,
+                                        3 3
+predicted independently from the recurrence’s own asymptotic phase rate (a Birkhoff–Trjitzinsky
+analysis [10]), with the empirical-to-predicted gap shrinking monotonically from 0.374 at k = 10 to
+0.029 at k = 75, consistent with the known O(n1/3 ) subleading correction terms. The official proof ’s
+own Meijer-G saddle-point derivation of this recurrence’s asymptotics [2, Lemma 9] independently
+gives a recessive scale exp(−3n2/3 ) against complex-conjugate scales at exp(+ 23 n2/3 ), a gap of 29 n2/3
+matching this constant’s origin exactly.
+
+    This is a real, quantitatively verified structural fact, and it is a measurement of the error
+term rather than of a missing dominant direction: the beat frequency of the tied recessive pair
+is recoverable directly from the recurrence’s own sequences, with no auxiliary machinery. Section
+10.2 establishes the accompanying structural claim, that v1 (N ) converges here.
+
+
+5     Order 3, real-eigenvalue case: non-normality and the limits of
+      a fixed gauge
+Problem 2.5’s recurrence (Catalan’s constant G) [1, 2] is order 3√with three well-separated real
+       √ of the limiting companion matrix CG,∞ : µG = 17 − 12 2 ≈ 0.0294 (recessive), 1, and
+eigenvalues
+17 + 12 2 ≈ 33.97 (dominant). There is no rotation to exploit here, and Theorem 1’s mechanism
+does not directly generalize.
+
+5.1   Non-normality, and a caveat on what it measures
+Fact 3. (verified, single-step and cumulative product). For H the companion matrix (single-step or
+cumulative), write H = S+K with S = 12 (H+H ⊤ ) symmetric and K = 12 (H−H ⊤ ) skew-symmetric.
+The normalized commutator norm ∥[S, K]∥F /∥H∥2F – the standard non-normality/spectral-stress
+measure of Trefethen and Embree [9] – converges to exactly √12 = 0.70710678 . . . for Problem 2.5’s
+single-step matrix, and more slowly for the Frobenius-normalized cumulative product ΦN .
+
+
+                                                    3
+    This measure is computed with respect to the Frobenius/Euclidean inner product in the specific
+coordinate basis the challenge’s own Meijer-G contiguous-relation construction supplies. It is not
+claimed here to be an intrinsic property of the underlying analytic object independent of that basis
+choice; that question is addressed directly in Section 7.
+
+5.2   Correcting the gauge-matching result
+The official proof
+              √    supplies√the limiting companion matrix’s recessive eigenvector in closed form,
+rG = (17+12 2, −18−12 2, 1), and a depth-dependent Krylov gauge matrix UG (n) ([2, Sec. 8.3]),
+of which only the n = 0 instance, UG (0) ([2, Lemma 19]), appeared in the earlier version of this
+note.
+Fact 4. (revised; supersedes the earlier report of a stable 0.14% residual). Let vN be the dom-
+inant right singular vector of Problem 2.5’s transport product MN = M (0) · · · M (N − 1), in raw
+challenge coordinates. Testing the fixed gauge UG (0) across increasing transport depth N shows the
+alignment |normalize(UG (0)−1 vN ) · normalize(rG )| does not plateau near 0.9986: the residual grows
+monotonically with N (from 2.7% at N = 5 to 25.8% at N = 80). The originally reported 0.14%
+is not this quantity at any depth; Section 5.3 identifies what it was.
+    Using instead the official proof ’s own depth-matched gauge UG (N ) – the same Krylov construc-
+tion [2, Sec. 8.3], evaluated at the transport depth actually used – the alignment |normalize(UG (N )−1 vN )·
+normalize(rG )| converges cleanly to 1, with residual shrinking monotonically from 0.22% at N = 5
+to 0.0017% at N = 80 and continuing to fall. (Sanity check: UG (0) reconstructed independently
+from the official proof ’s own contiguous-relation matrix TG (n) [2, Lemma 16] matched the proof ’s
+stated UG (0) to 78 digits, confirming the calibration pipeline itself before this correction was drawn.)
+Observation 1. The earlier “0.14% open residual” was gauge drift, not a structural gap: comparing
+the raw transport direction to a fixed-index gauge matrix is comparing two objects in coordinate
+frames that separate as N grows. Once the gauge is matched to the depth of the data, the alignment
+is exact in the limit, with no residual left to explain. This resolves what Section 5.2 of the earlier
+version of this note posed as an open question.
+    The word “drift” is descriptive, and it is worth asking what forces it. Section 7.4 supplies
+the answer: the bundle whose section is being transported carries nonzero curvature, so parallel
+transport of the recessive direction is genuinely path-dependent. A gauge matrix fixed at depth 0 is
+not merely an inconvenient choice of coordinates but a frame that no path-independent rule relates
+to the frame at depth N .
+
+5.3   What the “0.14% residual” actually was
+The number corrected in Fact 4 has a definite origin, and it is a convention error rather than a
+numerical one: the earlier figure was computed from the transport product taken in the opposite
+order.
+Fact 5. (verified; anchored on the official UG (0)). Reconstructing TG (n) = σG (n)(M (n)⊤ )−1 from
+[2, Lemma 16] and forming UG (n) = [e1 , TG (n)e1 , TG (n)TG (n+1)e1 ] reproduces the official UG (0)
+of [2, Lemma 19] as an exact rational identity. With that anchor, the product order is decisive:
+
+                                                       N =5      N = 20        N = 40        N = 80
+  forward M (0) · · · M (N −1), fixed UG (0)         2.663%      15.68%        21.83%        25.75%
+  forward M (0) · · · M (N −1), matched UG (N )     0.2211%    0.02367%     0.006581%     0.001739%
+  reverse M (N −1) · · · M (0), fixed UG (0)        0.1357%     0.1357%       0.1357%       0.1357%
+
+                                                   4
+The forward rows reproduce Fact 4 to every quoted digit. The reverse row is constant to six signif-
+icant figures across a sixteen-fold range of N .
+
+    The originally reported 0.14% was therefore neither a snapshot nor unstable. It was a genuine
+stable invariant — of the reverse-ordered product, a different cocycle from the one the challenge
+defines. The same convention explains a second anomaly: the reverse-ordered product’s dominant
+right singular vector converges to (0.8520948764, −0.5195713796, 0.0630864731) and is stable to
+hundreds of digits, whereas the challenge’s own forward product has v1 (N ) → e1 with O(1/N )
+drift. Both limits are real; they belong to different products.
+
+
+6    An intrinsic invariant: the Casoratian pairing
+The gauge-matching required above raises a natural question: is there any quantity attached to a
+companion-matrix transport that is intrinsic – requiring no basis choice, no gauge transport, and
+no limiting process at all? There is.
+
+Proposition 1. Let M (n) ∈ GLd (Q(n)) be any invertible transport sequence. Let ℓn be a row
+covector evolving forward as ℓn+1 = ℓn M (n), and let zn be a column vector evolving as zn+1 =
+M (n)−1 zn . Then ℓn · zn = ℓ0 · z0 for every n.
+
+Proof. ℓn+1 · zn+1 = ℓn M (n) · M (n)−1 zn = ℓn · zn .
+
+    This is the discrete Casoratian/Wronskian pairing, and the proof shows it is conserved exactly,
+at every single step, for any invertible transport – no minimality, no spectral gap, no gauge or basis
+choice enters. A closely related conserved-pairing statement, restricted to the recessive/dominant
+mode pair under an inverse-transpose transport, appears as Corollary 3 of [2]; the proposition above
+holds for the full transport with no spectral hypothesis at all.
+
+Fact 6. (verified, exact rational arithmetic). Taking ℓ0 to be one of the challenge’s own given initial
+rows for Problem 2.5 and z0 = e1 , the pairing ℓn · zn was computed in exact rational arithmetic for
+n = 0, . . . , 11 against the real transport matrix M (n) ([2, Question 5]). The value was bit-for-bit
+identical at every step.
+
+    It is worth being precise about what this does and does not give. The pairing itself is intrinsic
+and requires no gauge. A single direction extracted from it is not automatically the recessive
+companion direction of Section 5: the dual sequence zn built this way (via M (n)−1 , not its transpose,
+applied to a generic fixed vector) converges on its own to a well-defined limiting direction – a genuine,
+basis-independent Oseledets-type limit of the matrix cocycle {M (n)−1 } – but this limit was checked
+numerically and found to be close to orthogonal to the gauge-matched target UG (N )−1 rG of Section
+5.2, not aligned with it. The official proof’s own recessive-selection machinery (its Corollary 1 [2])
+uses the transpose-inverse M (n)−T together with a specific terminal-vector connection condition,
+and it is that construction, not the untransposed one, that lands on rG ’s companion-coordinate
+line. The lesson: the pairing is intrinsic; the recessive direction is a section of a bundle that must
+be correctly and consistently transported (Section 7 returns to this distinction in geometric terms).
+
+
+7    Conservative Matrix Field flatness and projector holonomy
+Problem 2.5’s transport matrix M (n) arises as one trajectory through
+                                                                h      a Conservative Matrix
+                                                                                       i     Field
+                                                             4,2 −1−n,−1−n,n+5/2,n+3
+(CMF) [7, 5, 4] generated by a Meijer-G function, Fn = G4,4           3/2,1/2,1,0
+                                                                                      z at z = 1
+
+                                                    5
+([2, Sec. 8.2]). The CMF literature’s own flatness theorem – path-independence of the generating
+matrices’ composition, the defining property that gives the field its name – is a statement purely
+about how the transport matrices compose [3, 4]; it says nothing a priori about the curvature of the
+spectral projector that the diagnostic of Section 5 actually tracks. The CMF literature is concerned
+throughout with the conservation law itself and its arithmetic consequences for irrationality [7, 5,
+3, 4]; the geometry of the spectral sub-bundle transported by that flat connection does not appear
+to have been examined in it, including in a related, independently constructed rank-2 CMF for a
+different Catalan kernel [6]. We tested both directly on the present system.
+
+7.1    A validated second direction
+Two elementary Meijer-G parameter-shift identities were used, each independently confirmed against
+real numerical Meijer-G evaluation (matched to ∼17 digits) before being trusted symbolically: for
+a numerator-type parameter, (ϑ + 1 − a1 )G(. . . , a1 , . . .) = G(. . . , a1 − 1, . . .) ([12, Eq. 16.19.5]);
+for a denominator-type parameter, (aj − 1 − ϑ)G(. . . , aj , . . .) = G(. . . , aj − 1, . . .) (re-derived from
+the Mellin–Barnes integrand and independently verified numerically). Both were combined with
+the degree-3 reduction of ϑ3 Fn (1) obtained from the general Meijer-G differential equation ([12,
+Eq. 16.21.1]) evaluated at z = 1, where the ϑ4 terms cancel identically for this function’s shape. This
+reduction was checked to reproduce the official proof’s own stated reduction formula [2, Eq. 44] ex-
+actly, term for term, before being generalized away from the official proof’s specific (tied-parameter)
+trajectory.
+    Composing these gives a genuine second transport direction L(n), independent of the original
+n-direction TG (n) [2, Lemma 16], together with a companion n-direction operator T (n, k) defined
+at every point of a two-parameter lattice (n, k), with k = 0 recovering the official trajectory.
+Fact 7. (verified, exact rational arithmetic). At each of the lattice points
+
+                          (n, k) ∈ {(0, 2), (1, 2), (2, 3), (0, 4), (3, 1), (1, −1)}
+
+– including a negative-k point, well away from the official trajectory – the two paths around a unit
+plaquette, L(n + 1, k) T (n, k) versus T (n, k − 1) L(n, k), give bit-identical 3 × 3 transport matrices.
+The CMF connection for Problem 2.5’s actual Meijer-G function is exactly flat, confirmed on real
+computed data rather than asserted from the general theorem (cf. [5, 4, 3]), and this also validates
+the second-direction construction’s internal consistency.
+
+7.2    The lattice is not uniform: singular lines and a regime boundary
+Before any curvature can be measured, the geometry of the base must be known. Two loci matter.
+Fact 8. (exact). The determinant of the composed n-direction operator is
+
+                               (2n + 7)(k − n − 3)(k − n − 2)(2k − 2n − 7)(2k − 2n − 5)
+              det T (n, k) =                                                            ,
+                                           (n + 1)(n + 2)(2n + 3)2 (2n + 5)
+
+so T (n, k) is singular exactly on the four lines k = n + 2, n + 25 , n + 3, n + 72 .
+   This immediately identifies a defect in the test reported in the previous version of this note.
+That test used the plaquette with corners (0, 2), (1, 2), (1, 1), (0, 1), and the corner (0, 2) lies exactly
+on the line k = n + 2: numerically, T (0, 2) has an eigenvalue of exactly zero. The earlier holonomy
+computation was therefore evaluated at a degenerate point, and its result should be set aside on
+those grounds alone, independently of the more basic objection raised in Section 7.3.
+
+                                                      6
+Fact 9. (verified). The discriminant of the characteristic polynomial of T (n, k) is an irreducible
+polynomial of total degree 24 that admits no useful factorization. Its sign partitions the lattice into
+a region where all three eigenvalues of T (n, k) are real and well separated, and a region where the
+two dominant eigenvalues form a complex-conjugate pair of equal modulus. The complex region
+occupies small n; in particular the official trajectory k = 0 begins at (0, 0) inside the complex-pair
+region and crosses into the all-real region at n = 1.
+
+
+
+
+Figure 1: Regime structure of the (n, k) lattice for Problem 2.5, computed from the eigenvalues of
+T (n, k) on a 700 × 700 grid. Shading distinguishes the region where all three eigenvalues are real
+from the region where the two dominant eigenvalues form a complex-conjugate pair; the solid dark
+curve is the discriminant boundary. Dashed lines are the four components of the singular locus
+det T = 0 of Fact 5. The official trajectory k = 0 begins inside the complex region and crosses into
+the all-real region at n = 1. The marked point (0, 2), a corner of the plaquette used in the previous
+version’s holonomy test, lies on the singular line k = n + 2.
+
+    This is worth stating plainly, because it merges two regimes this note has so far treated as
+unrelated. Section 4 studied a rotating order-3 system (Problem 2.2) in which two modes are tied
+and the correct invariant is a phase rate; Section 5 studied an all-real order-3 system (Problem
+2.5) in which they are not. Those are not two different kinds of problem. They are two sides of
+one discriminant curve on a single two-parameter lattice, and Problem 2.5’s own trajectory passes
+through both.
+
+7.3   Why the standard lattice test cannot detect anything here
+The test reported previously – and any Fukui–Hatsugai–Suzuki test on this system – is structurally
+incapable of returning a nontrivial answer, for a reason that requires no computation.
+
+
+                                                  7
+Lemma 1. Let A(x) be a smooth family of real matrices over a real parameter space, and let v(x)
+be a smoothly varying, normalized eigenvector belonging to a simple real eigenvalue. Then the Berry
+connection A = i⟨v|dv⟩ vanishes identically, and hence so does its curvature.
+Proof. v may be chosen real and smooth locally. Differentiating ⟨v, v⟩ = 1 gives 2⟨v, dv⟩ = 0, so
+A = 0 pointwise, and dA = 0.
+
+    In the all-real region of Section 7.2 every eigenvalue of T (n, k) is real and simple, so the hy-
+potheses hold and the Hermitian Berry curvature is exactly zero everywhere – by proof, not by
+sampling. The only invariant such a test can return is the discrete Z2 orientation class of the
+real eigenline bundle. That was duly recomputed, now with true eigenvectors rather than singular
+vectors and on plaquettes clear of the singular locus: the Wilson loop is +1 for all three eigenlines
+on every plaquette tested. The correct reading of that +1, and of the previous version’s, is not that
+the projector geometry is flat. It is that the wrong connection was being measured.
+
+7.4   The biorthogonal curvature, and it is not zero
+For a non-normal T (n, k) the left and right eigenvectors differ, and the connection appropriate to
+the eigenline bundle is the biorthogonal one,
+                                                     ⟨L|dR⟩
+                                              α =           .
+                                                      ⟨L|R⟩
+This is the standard construction for non-Hermitian systems, where the Berry curvature is built
+from the left vector of the corresponding right eigenvector rather than its conjugate transpose [8].
+Under the real gauge freedom R 7→ λR, L 7→ L/λ it shifts by the exact form d log |λ|, so F = dα
+is gauge-invariant. Crucially, Lemma 1 does not apply to it: α is not forced to vanish for real
+matrices, because ⟨L|R⟩ = 1 constrains only the sum ⟨dL|R⟩ + ⟨L|dR⟩, not ⟨L|dR⟩ alone.
+    Two facts make the computation self-checking. First, writing P = [R1 R2 R3 ], the rows of P −1
+are the Lb , so                 X
+                                    αb = tr(P −1 dP ) = d log det P
+                                    b
+                          P
+is exact, and therefore    b Fb = 0 identically. Second, expanding F = dα directly,
+
+                                 Fb = (∂n Lb )·(∂k Rb ) − (∂k Lb )·(∂n Rb ),
+
+in which the second-derivative terms cancel. This second form is what we evaluate. A discrete
+Wilson-loop evaluation was attempted first and rejected: the per-link expansion ⟨L(x)|R(x + δ)⟩ =
+1 + αδ + 21 ⟨L|∂ 2 R⟩δ 2 leaves an O(h2 ) systematic of the same order as the signal itself, which the
+FHS normalization cannot remove here because the signal resides in the magnitude rather than
+the phase. The sum rule detected this directly – the loop values failed it, and assigned the middle
+band the wrong sign.
+Fact 10. (verified, 60-digit arithmetic, central differences). The biorthogonal curvature of the
+eigenline bundle of T (n, k) is nonzero. Representative values:
+                                                                          P
+                (n, k)             Fdom           Fmid          Frec         b Fb
+                 (2, 0)       −0.04034491    +0.02145958        +0.01888491    −4 × 10−7
+                 (3, 0)       −0.02255719    +0.00969006        +0.01286690    −2 × 10−7
+                 (3, 1)       −0.02386933    +0.00711706        +0.01675154    −7 × 10−7
+                 (5, −2)      −0.00948107    +0.00455309        +0.00492794    −4 × 10−8
+
+                                                     8
+                                                                                             P
+Two independent validations were required before these were accepted. The sum rule b Fb = 0
+is satisfied to O(δ 2 ): halving the finite-difference step divides the residual by exactly four, across
+four successive halvings. Gauge invariance was confirmed against four inequivalent gauge fixings
+(R1 = 1, R3 = 1, unit Euclidean norm, and a mixed linear functional), which agree to nine or ten
+significant figures.
+Fact 11. (verified, n = 4 to n = 48 along k = 0). The curvature decays with depth. Local log-log
+slopes drift monotonically toward −2 for the dominant and recessive bands and toward −3 for the
+middle band (at n = 32 → 48: −1.917, −1.859, and −2.839 respectively). This is the behaviour
+the sum rule demands: the two outer bands cancel at leading order, leaving the middle band as the
+subleading remainder. The exponents are indicated by the data rather than established, since the
+slopes have not converged by n = 48.
+
+
+
+
+Figure 2: Biorthogonal projector curvature along the official trajectory k = 0, from the direct
+evaluation of Fact 9. The dominant and recessive bands track a slope near −2 and the middle band
+near −3, so the two outer bands cancelPat leading order and the middleP   band is the remainder. The
+lowest series is the sum-rule residual | b Fb |, which the exact identity b αb = d log det P requires
+to vanish; it sits six to seven orders of magnitude below the individual curvatures at every depth,
+and is a numerical artifact of the finite-difference step rather than a feature of the geometry.
+
+Fact 12. (verified, 90-digit arithmetic, eigenvector rather than singular vector). The exponent above
+is not merely indicated. The dominant eigenvector√ of the Frobenius-normalized M (n) rotates be-
+                                           2
+tween consecutive n by an angle θn with n√θn → 2: measured 1.196, 1.319, 1.365, 1.389, 1.402,     1.408
+                                                                                           √
+at n = 20, 50, 100, 200, 400, 800, against 2 = 1.414214 . . . A section rotating at exactly 2/n2 ra-
+dians per unit step forces curvature of order n−2 on the bundle it spans, so the two determinations
+are independent and agree.
+Observation 2. Two consequences follow. First, the hypothesis stated at the head of Section 7 is
+confirmed rather than left open: a provably flat ambient connection here does carry a curved spectral
+
+                                                   9
+sub-bundle, which is the standard Berry-phase phenomenon and, so far as we   R∞can determine, has
+not previously been examined for Conservative Matrix Fields. Second, because     n−2 dn converges,
+the total holonomy accumulated along the official trajectory is finite and concentrated at small n
+– which is precisely where Section 5.2’s fixed-gauge alignment was measured, and precisely why it
+drifted.
+    What remains genuinely open is narrower than before and is no longer about whether curvature
+exists. The complex-pair region of Section 7.2 has not been analyzed: there the eigenline bundle
+is complex, Lemma 1 does not apply, and an ordinary Hermitian Berry curvature may coexist
+with the biorthogonal one. Whether the discriminant curve separating the two regions carries the
+concentrated curvature suggested by the small-n growth is the natural next question.
+
+
+8     Two further calibrations: Problems 2.6 and 2.7, and a sharp-
+      ened criterion
+Sections 2–5 calibrated the diagnostic against an order-2 family and two order-3 systems. Two
+further challenge recurrences [1] turn out to occupy regimes none of those cover, and together they
+sharpen exactly when the diagnostic converges at all.
+    Throughout this section we write Φ(P ) = 21 ∥[P, P ⊤ ]∥2F for the Frobenius-normalized cumulative
+product. This √ is the same quantity as Fact 3’s measure up to Φ = 2 ∥[S, K]∥2F , so Fact 3’s limit
+∥[S, K]∥F = 1/ 2 for Problem 2.5 corresponds to Φ → 1, the maximum: left and right dominant
+singular directions become orthogonal.
+
+8.1   Problem 2.6: Theorem 1 in a non-exponential regime
+Problem 2.6 [1] gives the order-2 recurrence
+0 = −2(n+3)3 (2n+5)(3n+5) un + (n+2)2 (15n3 +85n2 +155n+93) un−1 − (n+1)3 (n+2)(3n+8) un−2 .
+Fact 13. (exact). The Poincaré–Perron limits are −Bn /An → 5/4 and −Cn /An → −1/4, so the
+limiting characteristic polynomial is λ2 − 45 λ + 14 = (λ − 1)(λ − 41 ): the dominant root is exactly 1
+and the minimal root is 1/4. The dominant branch therefore decays only algebraically, un ∼ −3/n4 ,
+while the minimal solution decays geometrically as 4−n .
+   This is a regime none of Fact 1’s four confirmations occupies: all of those are exponentially
+convergent continued fractions. Theorem 1’s hypothesis is nonetheless satisfied, since 4−n /n−4 → 0,
+and the theorem separates cleanly from the incidental assumption that everything in sight converges
+geometrically.
+Fact 14. (exact). The minimal solution is w2 , the hypergeometric solution of the order-1 right
+factor R2 of this recurrence’s own operator, with
+                 w2 (n+1)       (n + 3)2       1                                   8
+                          =                  −→ ,           w2 (1) = 1,   w2 (2) = 45 .
+                  w2 (n)    2(n + 4)(2n + 7)   4
+Theorem 1 therefore predicts a limit in closed form:
+                                                     (45, −8)
+                v1 (N ) −→ normalize −w2 (1), w2 (2) = √       ,          2089 prime.
+                                                         2089
+Computed against the real transport at N = 2000, the measured v1 agrees with this closed form to
+1.7 × 10−121 at 120-digit working precision and to 7.4 × 10−251 at 250-digit precision – i.e. to full
+precision at every precision tested, limited by the arithmetic rather than by the transport.
+
+                                                  10
+Fact 15. (verified). Three further quantities are pinned exactly. The rank-one collapse of the
+cumulative product proceeds at exactly the spectral gap 1/4 per step: predicted (1/4)N −3 against
+measured residual gives 5.82 × 10−11 vs 1.25 × 10−10 √at N = 20, and 5.29 × 10−23 vs 6.17 × 10−22 at
+N = 40. The left direction satisfies u1 (N ) → (1, 1)/ 2 exactly, since uN −1 /uN → (N/(N −1))4 →
+1 on the λ = 1 branch, approached as O(1/N ). Consequently
+                       (45, −8)            372       2809
+      Φ∞ = 1 −       √1 , √1
+                        · √         = 1−           =         = 0.67233125897558640498 . . . ,
+                       2    2
+                            2089          2 · 2089     4178
+                                                √
+with 2809 = 532 ; equivalently ∥[S, K]∥F → 53 2089/4178. Numerically Φ rises to 0.8738 at
+N = 5 and then declines monotonically – 0.7542 (N =20), 0.6950 (N =80), 0.6739 (N =1200),
+0.6727 (N =5000) – converging as O(1/N ) to the stated rational.
+
+Fact 16. (verified, exact rational arithmetic). Proposition 1’s pairing was run on this transport
+with ℓ0 the challenge’s own seed (u2 , u1 ) and z0 = e1 : the value was bit-for-bit identical at every
+step n = 3, . . . , 15, equal to −117/14000.
+
+8.2    Problem 2.7: a tied recessive pair
+                                                                           Cn−1       Dn−2
+Problem 2.7 [1] gives a four-term (order-3) recurrence un+1 = B   An un − An−1 un−1 + An−2 un−2 for
+                                                                   n
+
+
+ζ(2) + ζ(3), with the coefficients evaluated at staggered indices as stated there.
+
+Fact 17. (exact). An has leading coefficient 991952896 = 946· 220 , and Bn /An → 55/64, Cn /An →
+1/2048, Dn /An → 2−20 . The limiting characteristic polynomial is
+            55 2
+       λ3 − 64       1
+               λ + 2048 λ − 2120 = 0,     equivalently 4x3 − 220x2 + 8x − 1 = 0 with x = 64λ.
+
+Its roots are one simple real dominant root λ1 = 0.858807735912230384 . . . and a complex-conjugate
+pair λ2,3 = 0.000283632043884808±0.001014897030215855 i of equal modulus |λ2 | = |λ3 | = 0.00105378513856 . . .
+
+    This is the mirror image of Problem 2.2. There the tied complex pair was dominant and the
+single real mode recessive; here the single real mode is dominant and the tied pair is recessive. The
+consequence is the opposite as well, and it is the point of this subsection.
+
+Fact 18. (verified). The spectral gap |λ2 /λ1 | = 0.0012270326576 predicts 2.911 digits per step.
+Measured in exact rational arithmetic from the challenge’s own initial conditions, |pn /qn − (ζ(2) +
+ζ(3))| gives 20.26 correct digits at n = 5, 34.70 at n = 10 and 63.68 at n = 20 – a measured rate of
+2.898 digits per step.
+
+Fact 19. (verified, 100-digit arithmetic). Despite the tie, v1 (N ) converges. Its limit is the normal to
+the two-dimensional non-dominant subspace at the seed index, computed independently by backward
+iteration of {T (n)−1 }:
+
+            v1 −→ (0.9999998298076253, −0.0005834237576191, 0.0000011997832185).
+
+Measured against that independent construction, ∥v1 (N )−prediction∥ falls to 1.7×10−24 at N = 10,
+7.8 × 10−54 at N = 20 and 7.0 × 10−105 at N = 40 – a rate of 2.91 digits per step, matching the
+spectral gap. With u1 (N ) → normalize(λ21 , λ1 , 1), the same rank-one identity gives Φ∞ = 1−(u·v)2 =
+0.7618951393, against a measured Φ(120) = 0.7618948981 still rising. Proposition 1’s pairing is
+again exactly conserved in rational arithmetic, bit-for-bit at every step n = 2, . . . , 13, with value
+−612218384750.
+
+                                                   11
+8.3   The sharpened criterion
+Problem 2.7 isolates a distinction that Problems 2.2 and 2.5 together cannot: 2.5 has no ties at
+all, and 2.2’s tie is among its dominant modes. Only 2.7 exhibits a tie among the non-dominant
+modes, and it shows that such a tie is harmless.
+
+Proposition 2. Let M (n) be an invertible transport sequence of order d whose solution space admits
+a mode of strictly largest growth. If that dominant mode is simple and strictly dominant, then v1 (N )
+converges to the unit vector representing the linear functional “coefficient of the dominant mode”
+– equivalently, the normal at the seed index to the (d−1)-dimensional subspace spanned by all non-
+dominant modes – irrespective of any ties among those non-dominant modes. If instead the largest
+growth class is attained by two or more modes, v1 (N ) does not converge, and the correct invariant
+is the phase rate of Section 4.
+                                                         P                                P
+Proof. Decompose a seed v in a basis of modes, v = j cj (v) mj . Then ΦN v = j cj (v) mj (N ),
+and if m1 is strictly dominant, ∥ΦN v∥/∥m1 (N )∥ → |c1 (v)|, the cross terms being o(1) by strict
+dominance. Maximizing ∥ΦN v∥ over the unit sphere is therefore, in the limit, maximizing the
+fixed linear functional c1 , whose maximizer is exactly the vector representing it (Cauchy–Schwarz).
+Nothing in this argument refers to the relative sizes of m2 , . . . , md , so ties among them are immate-
+rial. If two modes share the dominant growth class, |c1 | is replaced by a norm on a two-dimensional
+coefficient space whose maximizer rotates with N , and no limit exists.
+
+   For d = 2 the non-dominant subspace is precisely the minimal solution’s line, and the proposition
+reduces to Theorem 1. The three order-3 systems calibrated so far populate its positive half:
+
+           System         spectral structure                  v1 (N )             Φ∞
+                                                                       √
+           Problem 2.6    λ = 1 simple dom., 1/4 min.         (45, −8)/ 2089      2809/4178
+           Problem 2.5    three distinct reals                converges           1
+           Problem 2.7    simple real dom., tied rec. pair    converges           0.76189514
+
+    Read together with Section 7.2, the picture is consistent: what governs the diagnostic is never
+the order of the recurrence but where the ties sit. A tie below the dominant mode costs nothing;
+a tie at the top would replace the vector invariant by a phase. No calibrated system exhibits a tie
+at the top: Section 10.2 shows that Problem 2.2, the natural candidate, does not, and Section 13
+records the resulting gap.
+
+
+9     Working from the official proofs: Questions 3 and 8
+The official
+       √ solutions [2] prove all eight challenge problems. Two of them, Questions 3 (π + e)
+and 8 ( 10005/π), have transport structures unlike anything calibrated above, and each yields a
+structural refinement rather than another confirmation.
+
+9.1   Question 3: the diagnostic is multiplicative under Kronecker products
+The official proof of Question 3 builds its order-4 recurrence as the Kronecker product of the order-
+2 companion matrices of a continued fraction for e and one for π ([2, Sec. 6]). Because (A ⊗
+B)(C ⊗ D) = AC ⊗ BD, the transport products factor exactly, ΦNe⊗π = ΦNe ⊗ ΦNπ , and the singular
+value decomposition of a Kronecker product is the Kronecker product of the decompositions. Two
+consequences follow at once.
+
+                                                   12
+Proposition 3. Let A(n), B(n) be transport sequences to which Theorem 1 applies, and let T (n) =
+A(n) ⊗ B(n). Then
+                   v1A⊗B = v1A ⊗ v1B ,   ΦA⊗B   = 1 − 1 − ΦA         B
+                                                                      
+                                           ∞                 ∞ 1 − Φ∞ .
+
+    The composition law for Φ is worth stating in words: non-normality combines across a tensor
+product the way independent probabilities combine, so a Kronecker product is normal only if both
+factors are.
+Fact 20. (verified, 120-digit arithmetic, N = 400). For Question 3’s two factors, Theorem 1
+combined with Pincherle’s theorem gives the limits in closed form in the constants the problem is
+about:
+                                 (e − 1, 1)                (π, 4 − π)
+                        v1e = p               ,   v1π = p                ,
+                                 (e − 1)2 + 1             π 2 + (4 − π)2
+                   1                                                  (4 − π)2
+      Φe∞ =                = 0.25300491137 . . . ,        Φπ∞ =                  = 0.06947300477 . . .
+              1 + (e − 1)2                                        π 2 + (4 − π)2
+Measured against the real transport, v1 agrees with each closed form to 6 × 10−61 at N = 200 – full
+working precision. For the order-4 system, ∥v1e⊗π − v1e ⊗ v1π ∥ = 8 × 10−121 and the two sides of the
+Φ composition law agree to 3 × 10−121 , giving Φ∞ = 0.30490090473312 . . . The convergence of Φ
+itself is O(1/N ), that of v1 immediate.
+
+
+
+
+Figure 3: Question 3’s order-4 system is the Kronecker product of the order-2 companions of a
+continued fraction for e and one for π. Because (A⊗B)(C ⊗D) = AC ⊗BD, the transport products
+factor exactly and the singular value decomposition of a Kronecker product is the Kronecker product
+of the decompositions, so the diagnostic returns the two constants separately and the non-normality
+composes multiplicatively in 1 − Φ.
+
+    So the diagnostic does not see Question 3 as an order-4 problem at all: it decomposes it back
+into the two order-2 problems the official proof composed, and returns e and π separately.
+
+9.2   Question 8: two rates, two hundred orders of magnitude apart
+Question 8’s matrix walk is, projectively, the inverse transpose of a 4 F3 trajectory ([2, Lemma 29]),
+and its limiting characteristic polynomial (74) is analyzed there by a Rouché bound rather than by
+separating all four roots.
+
+                                                     13
+Fact 21. (verified, 200-digit arithmetic). With q = 53360−3 , the four roots of χπ are µπ =
+0.999999999999999177 . . ., a real root 5.909548078×1030 , and a complex-conjugate pair 5.909152534573×
+1030 ± 2.2836 × 1026 i whose moduli agree to fifty digits. The recessive root is isolated from the block
+by a factor 1.69 × 10−31 , but the block itself contains a genuine tie.
+
+   This is precisely the configuration the official proof’s Definition 4 is careful to permit – “the
+other characteristic roots need not have different moduli” – and it is the same relaxation Proposition
+2 makes on the dominant side. Question 8 is the system that shows the relaxation is not idle.
+
+Fact 22. (verified). The two convergence rates of the diagnostic are governed by different mech-
+anisms and, on this system, are separated by two hundred orders of magnitude. The rank-one
+collapse of the Frobenius-normalized product is governed by the spectral gap: the residual falls
+from 2.1 × 10−30 at N = 1 to below 10−200 by N = 7, roughly 31 digits per step, matching
+log10 (1.69 × 10−31 ). The convergence of the direction v1 (N ) is governed instead by the O(n−1 )
+convergence of the coefficient matrices, and is merely algebraic: v1 (N ) → e1 with error O(1/N ),
+still moving in the third decimal place at N = 200. Over the same range Φ → 0, consistent with
+Φ ≈ C/N 2 , C ≈ 2.25 (indicated by the data, not established).
+
+
+
+
+Figure 4: Question 8’s two convergence rates. The rank-one residual of the Frobenius-normalized
+product falls at the rate set by the spectral gap, roughly 31 digits per step, and is below 10−200
+by N = 7. The direction v1 (N ) is governed instead by the O(n−1 ) convergence of the coefficient
+matrices and decays only algebraically; the inset shows it on its own scale. At N = 7 the two are
+separated by two hundred orders of magnitude.
+
+   The gap between those two rates is the cleanest available statement of what Section 5.2 en-
+countered. A transport can be rank one to two hundred digits while the direction the diagnostic
+extracts is still visibly in motion; “the transport has collapsed” and “the diagnostic has converged”
+are different assertions, and only the first is controlled by the spectrum. A gauge fixed at one
+depth is therefore wrong at another by an amount that decays only like 1/N , which is exactly the
+behaviour Fact 4 recorded.
+
+
+                                                 14
+    Question 8 also fills in the bottom of the non-normality scale: Φ∞ = 0 here, against Φ∞ = 1
+for Problem 2.5. The five calibrated systems now span the range,
+                                          2809
+                        |{z} | {z . .}. < |{z}
+                         0 < 0.30490      4178 < |
+                                                 0.76190
+                                                     {z . .}. < |{z}
+                                                                 1 ,
+                         Q8           Q3          2.6         2.7          2.5
+
+
+so Φ separates these transports rather than saturating.
+
+9.3    Proposition 2 and the official selection principle are inverse-transpose duals
+The official proofs organize every recessive-solution argument around one principle ([2, Sec. 3.9]): if
+the limiting companion matrix has a simple, uniquely smallest root λ∗ , then the inverse-transpose
+product selects the recessive initial vector, [ΦC (N )−⊤ wN ] → [F0 ] ([2, Corollary 1]). The hypothesis
+is isolation at the bottom of the spectrum, with no separation required inside the complementary
+block.
+     Proposition 2 is the same statement on the dual cocycle. Inverse transposition replaces every
+characteristic factor by its reciprocal, so a uniquely smallest λ∗ becomes a uniquely largest λ−1    ∗
+– exactly Proposition 2’s hypothesis, applied to {Φ−⊤   N }. Isolation at the bottom for the official
+argument and isolation at the top for the singular-vector diagnostic are one condition seen from
+two sides, and in both cases ties within the remaining block are immaterial for the same reason.
+     This settles the question left open in Section 6. There the dual sequence zn built from M (n)−1
+was found to converge to a well-defined direction nearly orthogonal to the gauge-matched target
+UG (N )−1 rG . The explanation is now immediate rather than empirical: Proposition 2 applied to the
+cocycle {M (n)−⊤ } lands on rG ’s companion line, which is what the official machinery uses, while
+applied to {M (n)−1 } it lands on the dominant direction of a genuinely different cocycle. Both limits
+are real and intrinsic; they are limits of different objects. The transpose is not a normalization
+detail but the thing that selects which bundle is being transported.
+
+
+10     Questions 1 and 2, and a correction to Section 4
+The two remaining challenge recurrences were the ones treated most briefly above: Question 1
+appears only as a row of Fact 1’s table, and Question 2 was measured indirectly, through the
+sequence pn −γqn . The official proofs supply exact data for both, and the second forces a correction.
+
+10.1    Question 1: the diagnostic returns the continued fraction itself
+For an order-2 polynomial continued fraction with a minimal solution Z, Pincherle’s theorem ([2,
+Prop. 1]) gives the value K = −Z0 /Z−1 , while Theorem 1 gives v1 (N ) → normalize(−Z−1 , Z0 ).
+These are the same datum.
+
+Proposition 4. Let a polynomial continued fraction have a minimal solution, and let K be its
+value. Then v1 (N ) → normalize(1, K): the slope of the diagnostic’s limit direction is the continued
+fraction itself. If moreover an → ∞, so that the dominant solution’s consecutive ratio diverges and
+u1 → (1, 0), then
+                                                   K2
+                                          Φ∞ =          .
+                                                 1 + K2
+Fact 23. (verified, 120-digit
+                    √
+                              arithmetic). √For Question 1 the official proof ’s exact anchors ([2,
+Lemma 7]) F1 = 2 (π − 3), F2 = 11558 2 (22 − 7π) and scaling X−1 = 24
+                  15 2                                                         77
+                                                                                  F1 , X0 = F2 give
+
+
+                                                  15
+K = 6(22 − 7π)/(3 − π) and hence
+                                                           K2
+         v1 → normalize 3 − π, 6(22 − 7π) ,        Φ∞ =          = 0.1233336964066737 . . .
+                                                          1 + K2
+The measured v1 agrees with this closed form to 7 × 10−119 at N = 200, and the measured Φ
+reaches 0.123333696400899 at N = 800. The same proposition reproduces the two constants of
+Section 9.1 independently: K = 1/(e − 1) gives Φ∞ = 1/(1 + (e − 1)2 ) and K = (4 − π)/π gives
+Φ∞ = (4 − π)2 /(π 2 + (4 − π)2 ).
+    Three independent continued fractions therefore confirm that the transport’s non-normality is
+fixed entirely by the value of the continued fraction it encodes.
+
+10.2    Question 2: the regime was misassigned
+Section 4 presented Problem 2.2 as the case where no dominant direction exists, so that a phase
+rate must replace the vector invariant. That reading is incorrect, and the official proof shows why.
+    The Birkhoff–Trjitzinsky scales quoted in [2, Lemma 10] belong to the trajectory system S(n +
+1) = S(n)⊤ M (n): one real recessive branch at exp(−3n2/3 ) and a tied complex-conjugate pair at
+  ⊤
+
+exp(+ 23 n2/3 ). But Question 2’s own recurrence is the companion form of Mc (n) = (n + 1)4 M (n)−⊤
+([2, Lemma 11]) – the inverse transpose. Reciprocating every scale exchanges top and bottom: the
+question’s recurrence has a simple real dominant mode at exp(+3n2/3 ), and the tie sits among its
+non-dominant modes, at exp(− 23 n2/3 ).
+
+Fact 24. (verified). Stripping the common n2n e−2n n19/3 factor, the coefficient of n2/3 in log |qn |
+measures 3.085, 3.044, 3.019, 3.0045 at n = 500, 1000, 2000, 4000, converging to +3: the question’s
+own solutions follow the simple real dominant mode. Accordingly v1 (N ) converges rather than
+rotating – ∥v1 (100) − v1 (1500)∥ < 5 × 10−60 , stable to full working precision from N ≈ 200 – and its
+limit agrees to 5 × 10−60 with the normal to the non-dominant subspace computed independently by
+backward iteration, exactly as Proposition 2 requires. The top two singular values do not coalesce;
+σ1 /σ2 exceeds 1060 by N = 700. The measured Φ∞ = 0.9442325877.
+    Fact 2’s measurement is unaffected: pn and qn are both carried by the real dominant mode,
+which cancels in en = pn − γqn , leaving the tied pair. So en oscillates with the pair’s phase, and
+  2/3            √
+nk /k → 2π/(3 3) as reported. What was wrong was the interpretation: the phase rate is not
+a substitute for a dominant direction that fails to exist. It is the phase of the tied recessive pair,
+which governs the error term, and it coexists with a perfectly well-defined v1 .
+    Two consequences follow. First, Problems 2.2 and 2.7 are the same regime – simple real dom-
+inant mode above a tied complex-conjugate recessive pair – and Section 8.3’s table should place
+them together; Proposition 2 covers both, and the second half of Section 8.3’s reading, that a tie
+at the top replaces the vector by a phase, is not exhibited by either. Second, and more honestly:
+none of the eight challenge recurrences has a tied dominant pair. Every one of them has a simple,
+strictly dominant mode, so every one falls under Proposition 2’s positive half. The negative half of
+Proposition 2 remains a theorem without a calibrated example, and should be read as such until
+one is found.
+
+
+11     The two conjectures, and the end of the calibration
+The challenge paper closes with two unproven conjectures [1, Sec. 3]. Conjecture 3.1 concerns
+an integral over the roots of a knot A-polynomial and carries no transport, so the diagnostic has
+
+                                                  16
+nothing to act on. Conjecture 3.2 is different: it is about Apéry’s own ζ(3) recurrence, the historical
+ancestor of every recurrence in this challenge, and it calibrates cleanly.
+
+11.1    Apéry’s ζ(3) recurrence
+The recurrence is (n + 1)3 un+1 − (34n3 + 51n2 + 27n + 5)un + n3 un−1 = 0 with a0 = 0, a1 =
+        1, b1 =√5 [1, Sec. 3.2]. Its limiting characteristic polynomial is λ2 − 34λ + 1, with roots
+6, b0 = √
+17 ∓ 12 2 = ( 2 ∓ 1)4 , and the minimal solution is the linear form fn = an − ζ(3)bn that Apéry’s
+irrationality proof is built on.
+
+Fact 25. (verified, 120-digit arithmetic). Theorem 1 applies with seed (f1 , f0 ) = (6 − 5ζ(3), −ζ(3))
+and gives                                                           
+                              v1 (N ) −→ normalize ζ(3), 6 − 5ζ(3) ,
+whose slope is 6/ζ(3) − 5. The measured v1 agrees with this closed√form to 3 × 10−121 at N = 60 and
+at N = 400 – full working precision. Since bn /bn−1 → µ = 17+12 2, we have u1 → normalize(µ, 1),
+and using µ2 + 1 = 34µ,
+                                     √            2
+                              12(1 + 2) ζ(3) + 6
+         Φ∞ = 1 −                √                         = 0.001442113945494605 . . . ,
+                      34 (17 + 12 2) ζ(3)2 + (6 − 5ζ(3))2
+
+approached from above (0.0016140 at N = 20, 0.0014505 at N = 400) at the usual O(1/N ) rate.
+
+    So the diagnostic applied to Apéry’s recurrence returns ζ(3) in the slope of its limit direction,
+exactly as Proposition 4 does for continued fractions – the same phenomenon in the Apéry-limit
+setting rather than the continued-fraction one.
+
+Observation 3. The Apéry ζ(3) recurrence and Problem 2.5’s Catalan transport share their non-
+trivial spectral factor exactly. The official proof computes Problem 2.5’s limiting companion poly-
+nomial as χG (λ) = (λ − 1)(λ2 − 34λ                                 2
+                                  √ + 1) 4([2, Lemma 17]), and λ − 34λ + 1 is Apéry’s polynomial
+verbatim, with the same roots ( 2 ∓ 1) . The order-3 Catalan transport is therefore spectrally
+the Apéry ζ(3) transport with a λ = 1 mode adjoined. The pattern is in fact three-fold,    √ not two-
+fold. Problem 2.3’s order-4 recurrence for π + e has consecutive-ratio qn /qn−1 ∼ ( 2 + 1) n2
+— measured qn /qn−1 /n2 = 2.687, 2.549, 2.481, 2.4476 √
+√                                                          at n = 50, 100, 200, 399, extrapolating to
+  2 + 1 = 2.414213 . . . —√so its modes carry the base ( 2 ± 1)1 modulated by n2 , where Apéry’s
+and Problem 2.5’s carry ( 2 ± 1)4 exactly. Three superficially unrelated targets
+                                                                              √      — ζ(3), Catalan’s
+G, and π + e — therefore sit on powers of the fundamental unit of Q( 2). We record this as
+an exact observation rather than an explanation; whether it reflects a genuine relation among the
+constructions or the shared ancestry of their generating fields is not settled here, and it is the most
+concrete question this calibration leaves open.
+
+11.2    Question 4 is outside the scope, and a stored recurrence was wrong
+Question 4 is a double sum, not a transport, and enters this framework only through whatever
+recurrence its inner sum satisfies. The official proof obtains one by creative telescoping and states
+it as third-order and inhomogeneous ([2, Lemma 12]). An inhomogeneous recurrence is not a linear
+cocycle, so the diagnostic does not apply to it without first homogenizing, and the homogenization
+is not available in closed form here.
+
+
+
+
+                                                  17
+                                                                        m 2 2
+Fact 26. (verified, exact rational arithmetic). Writing T (m) = m
+                                                                  P       
+                                                                   k=0 k Hk , the candidate order-
+2 relation (m+2)3 T (m+2)−2(2m+3)(2m2 +6m+5)T (m+1)+4(m+1)(2m+1)(2m+3)T (m) = 0 is
+false: its residual is nonzero at every m from 0 to 21, growing                            19
+                                                            Pr from 20 at m = 0 to 4.39×10 /29070
+at m = 21. A direct search over homogeneous relations j=0 pj (m)T (m + j) = 0 with r ≤ 4 and
+deg pj ≤ 6, fitted against exact values of T up to m = 70, returns no solution – consistent with the
+official proof ’s inhomogeneous statement.
+
+    We record this because the false relation had been carried forward in working notes as a provi-
+sional result. It is not one.
+
+11.3     Closing the calibration
+Every recurrence in the Ramanujan Challenge has now been put through the diagnostic: Questions
+1, 2, 3, 5, 6, 7 and 8, together with Apéry’s recurrence from Conjecture 3.2. Question 4 and
+Conjecture 3.1 carry no homogeneous linear transport and are outside the framework. Across all
+of them the pattern is uniform in a way that was not visible from any one case:
+
+     • Every calibrated system has a simple, strictly dominant mode, so every one falls under Propo-
+       sition 2’s positive half, and v1 (N ) converges in every case. The negative half remains without
+       an example.
+
+     • Wherever the transport encodes a constant through a minimal solution – a continued fraction
+       or an Apéry limit – the constant appears directly in the slope of v1 ’s limit: K for continued
+       fractions (Proposition 4), 6/ζ(3) − 5 for Apéry’s recurrence, e − 1 and π/(4 − π) for the two
+       factors of Question 3.
+
+     • The non-normality Φ∞ is not incidental. It ranges over the whole interval, it is an exact
+       algebraic number in several cases (2809/4178 for Problem 2.6, K 2 /(1 + K 2 ) for any such
+       continued fraction, 1 for Problem 2.5, 0 for Question 8), and it is a closed form in the target
+       constant whenever the limit direction is.
+
+
+12      Scoring trajectory space
+Everything above is diagnostic: it takes a recurrence already in hand and says what invariant
+governs it. This last section asks whether the same spectral data can be used predictively, and on
+the one Conservative Matrix Field where the question can be settled, it can.
+   The relevant space is not the lattice of points but the lattice of directions. A CMF search
+enumerates trajectories, and a trajectory is a direction vector (a, b): a steps in n and b steps in k
+per unit. Each direction gives a genuinely different recurrence with its own limiting step matrix.
+Writing K↑ (n, k) = L(n, k+1)−1 for the k-raising operator, the direction-(a, b) step is
+                                     hQ                   ihQ                  i
+                                        b−1                   0
+                     S(a,b) (n, k) =    j=0 K↑ (n+a, k+j)     i=a−1 T (n+i, k) ,
+
+well defined by the flatness of Fact 6. The prediction uses only the eigenvalues of the limiting
+S(a,b) – one 3 × 3 computation, no transport run. Following Section 9.2 it is compared against the
+rank-one collapse rate, which the spectral gap governs, not against the convergence of the direction,
+which it does not.
+
+
+
+
+                                                   18
+Fact 27. (verified, 130-digit arithmetic, base point (n0 , k0 ) = (2, 0) so that k − n = −2 stays clear
+of the singular lines of Fact 7). Predicted digits per unit step, − log10 |λ2 /λ1 | of the limiting step
+matrix, against measured rank-one residual decay of the actual cumulative product, both Richardson-
+extrapolated in 1/m:
+
+                            direction     predicted        measured   rel. error
+                            (1, 0)      1.5309219      1.5300555        0.057%
+                            (1, 1)      1.0459312      1.0558498        0.939%
+                            (2, 1)      3.8459756      3.8362638        0.253%
+                            (3, 1)      5.5534098      5.5362977        0.309%
+                            (1, −1)     1.1980128      1.1986926        0.057%
+                            (3, 2)      5.9325622      5.9208851        0.197%
+                            (2, −1)     2.6796866      2.6805719        0.033%
+                            (4, 1)      7.2125692      7.1794133        0.462%
+
+Maximum relative error 0.94% across eight directions spanning 1.05 to 7.21 digits √    per step. Direc-
+tion (1, 0) is Problem 2.5’s official trajectory, whose exact rate is log10 (17+12 2) = 1.53110274 . . .;
+predicted 1.53092, measured 1.53006.
+
+Fact 28. (verified). Scanning 42 directions, a ∈ {1, . . . , 6}, b ∈ {−3, . . . , 3}, scored by digits per
+elementary operation with cost a + |b| matrix multiplications, ranks the six pure directions (a, 0)
+first, each at efficiency 1.53109 – identical because S(a,0) is the a-fold composition of S(1,0) , so its
+gap is exactly a times as large. Every direction with b ̸= 0 is strictly worse; the best is (6, 1) at
+1.49364, then (5, 1) at 1.47386 and (4, 1) at 1.44251.
+
+
+
+
+Figure 5: Predicted against measured convergence for eight Conservative Matrix Field trajectory
+directions. The prediction uses only the eigenvalues of the limiting step matrix – one 3×3 computa-
+tion per direction, with no transport
+                                √     run. The circled point is Problem 2.5’s own official trajectory,
+whose exact rate log10 (17 + 12 2) = 1.53110 anchors the test.
+
+
+Observation 4. The score therefore identifies the challenge’s own chosen direction as optimal
+per unit work in this CMF, without running a single transport. That is the sense in which the
+diagnostic complements a search rather than duplicating it: it does not discover trajectories, but it
+ranks them cheaply, and here its ranking agrees with the one the discovering group actually made.
+The invariance of the (a, 0) family is a free internal check that the score is measuring what it claims.
+
+
+                                                      19
+    Five limitations should be stated. This is one CMF, not trajectory space in general. The cost
+proxy a + |b| ignores coefficient bit-growth, which differs by direction and could reorder the table in
+practice. The prediction needs the limiting step matrix, so evaluation at large m with extrapolation;
+raw values at small m are several percent off. The identification of the rank-one collapse rate with
+the approximation rate was verified on Problems 2.6 and 2.7 but is not proved in general. And
+directions with b > a eventually cross the singular lines of Fact 7, since k − n = −2 + (b − a)m
+increases into {2, 25 , 3, 27 }; every direction in the top of the ranking has b ≤ a, so the conclusion is
+unaffected, but those rows were not audited.
+
+
+13     Summary and forward direction
+
+
+
+
+Figure 6: The spectral picture behind every result above. Each row places a system’s eigenvalue
+moduli relative to its dominant mode; the shaded band is the gap, and its width in decades is
+exactly the digits gained per transport step. Problem 2.6’s narrow band and Apéry’s wide one are
+the reason one converges slowly and the other quickly; Problem 2.7’s tied recessive pair appears
+as two coincident points. Question 8 is drawn on its own axis because its gap spans thirty-one
+decades. Question 1’s band gives 2.09 digits per level, matching the rate the official proof states for
+that continued fraction. Problems 2.2 and Question 3 are omitted: their modes are not geometric,
+so no fixed position exists to plot.
+
+
+   1. Order-2 diverging recurrences with a genuine minimal solution: closed. Theorem
+      1 proves exact alignment between the dominant transport direction and the Casoratian dual
+
+
+
+                                                   20
+Figure 7: The criterion as a decision procedure, with each calibrated system placed at the leaf it
+reaches. Ties matter only at the top: Problems 2.2 and 2.7 both have tied modes but the ties
+are recessive, so both converge. The right-hand branch records that the same underlying system
+yields no constant in v1 when the challenge presents it as a matrix walk σ(n)T (n)−⊤ rather than
+in companion form.
+
+     of the minimal solution; four independent recurrences confirm it to 60+ digits with zero
+     exceptions.
+
+  2. Order-3 with a tied pair: the phase rate measures the error term. Problem 2.2’s own
+     recurrence has a simple real dominant mode, so v1 converges (Section 10.2); the tie sits among
+                                                                                en = pn −γqn . Fact
+     its non-dominant modes, and it is the phase of that tied pair which governs√
+     2 confirms that rate matches the theoretically predicted constant 2π/(3 3), independently
+     corroborated by the official proof’s own Birkhoff–Trjitzinsky analysis.
+
+  3. An intrinsic, gauge-free invariant exists for any companion transport. The dis-
+     crete Casoratian pairing between a forward and a transpose-free backward-evolved solution
+     is exactly conserved at every step, with no basis or gauge dependence – confirmed in ex-
+     act arithmetic on Problem 2.5’s own transport. It is the pairing, not any single extracted
+     direction, that is intrinsic in this sense.
+
+  4. Order-3, real-eigenvalue case: the earlier residual was gauge drift, now resolved.
+     The originally reported 0.14% residual after gauge correction does not represent a stable
+     structural gap; it reflects comparing the transport direction to a gauge matrix fixed at the
+     wrong depth. Matching the gauge to the transport depth, using machinery the official proof
+     itself supplies, closes the alignment exactly.
+
+  5. CMF flatness confirmed; the transported projector is curved. A genuine second
+     transport direction was constructed for Problem 2.5’s underlying Meijer-G function from
+     validated contiguous-relation identities, and the resulting connection confirmed exactly flat
+
+                                               21
+    at six plaquettes in exact arithmetic. The spectral projector it transports is not flat. The
+    Hermitian Berry curvature vanishes identically here for structural reasons (Lemma 1), which
+    is why the standard lattice test returns a trivial answer and why the previous version’s
+    negative result carried no information; the biorthogonal connection appropriate to a non-
+    normal transport carries a nonzero, gauge-invariant curvature, validated against an exact sum
+    rule and four independent gauge fixings. This is the mechanism behind item 4: the recessive
+    direction’s transport is genuinely path-dependent, so no depth-fixed gauge can represent the
+    frame at another depth.
+
+ 6. Kronecker products factor the diagnostic; and two rates must be distinguished.
+    Working from the official proofs, Question 3’s order-4 system is a Kronecker product,p    and the
+    diagnostic factors through    it exactly (Proposition 3), returning v e = (e − 1, 1)/ (e − 1)2 + 1
+                           p                                              1
+    and v1π = (π, 4 − π)/ π 2 + (4 − π)2 separately, with Φ composing as 1 − (1 − Φe )(1 − Φπ ).
+    Question 8 separates the two convergence rates the earlier sections conflated: rank-one col-
+    lapse follows the spectral gap (31 digits per step here), while the diagnostic direction follows
+    the O(n−1 ) coefficient convergence and moves only like O(1/N ). Finally, Proposition 2 and
+    the official proofs’ inverse-transpose selection principle are the same statement on dual cocy-
+    cles, which resolves the discrepancy left open in Section 6.
+
+ 7. Continued fractions: the diagnostic returns the constant. For any polynomial con-
+    tinued fraction with a minimal solution, v1 (N ) → normalize(1, K) with K the value of the
+    fraction, and Φ∞ = K 2 /(1 + K 2 ) (Proposition 4) – confirmed on Question 1, where the of-
+    ficial proof’s exact anchors give v1 → normalize(3 − π, 6(22 − 7π)), and independently on
+    the e- and π-fractions of item 6, and on Apéry’s ζ(3) recurrence, whose limiting slope is
+    6/ζ(3) − 5. This is presentation-dependent: Problems 2.5 and Question 8 are posed as matrix
+    walks M (n) = σ(n)T (n)−⊤ , and there v1 (N ) → e1 carries no constant at all, the target being
+    recovered instead through the invariant pairing.
+
+ 8. A correction, and an honest gap. Section 4’s regime assignment for Problem 2.2 was
+    wrong: because the question’s recurrence is the inverse transpose of the trajectory, its domi-
+    nant mode is simple and real, and v1 converges. Problems 2.2 and 2.7 are the same regime.
+    Fact 2’s measurement stands; only its interpretation changes. Consequently none of the eight
+    challenge recurrences exhibits a tied dominant pair, and the negative half of Proposition 2
+    has no calibrated example.
+
+ 9. The calibration is complete, and the constant sits in the slope. All eight challenge
+    recurrences plus Apéry’s own ζ(3) recurrence are now calibrated; Question 4 and Conjecture
+    3.1 carry no homogeneous linear transport and are outside the framework. Apéry’s recurrence
+                                                2
+    and Problem√ 2.5 share the spectral factor λ − 34λ + 1 exactly, and Problem 2.3 carries the
+    same base √ 2 ± 1 to the first power — three unrelated targets on powers of the fundamental
+    unit of Q( 2), recorded as an observation rather than an explanation.
+
+10. The spectral gap scores trajectory space. The gap of the limiting step matrix predicts
+    measured convergence to within 0.94% across eight CMF directions, at the cost of one 3 × 3
+    eigenvalue computation each, and ranks Problem 2.5’s official trajectory optimal per unit work
+    among 42 directions. This is the one result here that points forward rather than backward.
+
+11. The two order-3 regimes are one lattice. The determinant and discriminant of T (n, k)
+    partition the (n, k) plane into four singular lines, an all-real region, and a complex-conjugate-
+
+
+
+                                                22
+     pair region. The rotating case of item 2 and the all-real case of item 4 are two sides of a single
+     discriminant curve, and Problem 2.5’s own trajectory crosses it at n = 1.
+
+
+
+
+Figure 8: Limiting spectral stress Φ∞ = 21 ∥[P, P ⊤ ]∥2F for the eight challenge recurrences. The
+measure separates them across its whole range rather than saturating: Question 8’s transport
+becomes asymptotically normal, Problem 2.5’s maximally non-normal, and the intermediate values
+include two exact closed forms, 2809/4178 for Problem 2.6 and K 2 /(1 + K 2 ) for every polynomial
+continued fraction.
+
+     The regimes identified here – exact order-2 alignment, phase-rate extraction under mode-tying,
+an intrinsic gauge-free pairing, depth-correct gauge matching under genuine non-normality, and a
+first look at projector-level curvature on a confirmed-flat connection – are not independent patches.
+Each is the correct question to ask once the underlying spectral and geometric structure is identified
+first, rather than applying one diagnostic uniformly across structurally different recurrences.
+
+
+
+
+                                                 23
+24
+
+
+
+
+     Figure 9: Graphical summary of the core diagnostic. Every quantity shown is reproduced from the facts stated in the text. The panels
+     cover the order-2 theorem, the tied-pair case, the intrinsic pairing, the gauge calibration, Conservative Matrix Field flatness, and the
+     biorthogonal projector curvature; the calibration results of Sections 8–12 are summarized in the text rather than here.
+A      Reproduction code
+The fourteen scripts below reproduce every computed quantity in this note. The first rebuilds the
+Meijer-G shift machinery from the identities of Section 7.1 and self-checks it against the official
+proof’s own reduction formula before use; the rest are grouped by the section they support. Only
+sympy and mpmath are required.
+
+Listing 1: catalan holonomy v6.py – shift machinery, validation anchors, flatness and eigenvalue
+structure (Sections 7.1–7.2).
+ 1   # ============================================================
+ 2   # SCRIPT: CATALAN_HOLONOMY_V6
+ 3   # Rebuild of the Problem 2.5 Meijer-G CMF shift machinery,
+ 4   # + eigenvector-based holonomy / degeneracy analysis.
+ 5   # Validation anchors: L(0) at (n=0,k=1); official Eq.44 coeffs at k=0.
+ 6   # ============================================================
+ 7   import sympy as sp
+ 8
+ 9   n, k, th = sp.symbols(’n k theta’)
+10
+11   B_PARAMS = [sp.Rational(3,2), sp.Rational(1,2), sp.Integer(1), sp.Integer(0)]
+12
+13   def a_params(nn, kk):
+14       """Numerator-type a1,a2 (j<=m’=2); denominator-type a3,a4."""
+15       return [-1-nn+kk, -1-nn, nn+sp.Rational(5,2), nn+3]
+16
+17   def reduction_coeffs(a):
+18       """Theta^3 F = c0 F + c1 Theta F + c2 Theta^2 F, from DLMF 16.21.1 at z=1.
+19          A(th)=prod(th-a_j+1), B(th)=prod(th-b_j); (A-B)F=0 is degree 3."""
+20       A = sp.prod([th - aj + 1 for aj in a])
+21       Bp = sp.prod([th - bj for bj in B_PARAMS])
+22       R = sp.expand(A - Bp)
+23       p = sp.Poly(R, th)
+24       assert p.degree() == 3, f"theta^4 did not cancel: deg={p.degree()}"
+25       r3, r2, r1, r0 = p.all_coeffs()
+26       return [sp.simplify(-r0/r3), sp.simplify(-r1/r3), sp.simplify(-r2/r3)], sp.simplify(r3)
+27
+28   def lower_numerator(a, j):
+29       """F(a_j - 1) = (theta + 1 - a_j) F(a_j).   Returns 3x3 acting on (F,ThF,Th2F)."""
+30       c, _ = reduction_coeffs(a)
+31       s = 1 - a[j]
+32       M = sp.Matrix([[s, 1, 0],
+33                      [0, s, 1],
+34                      [c[0], c[1], c[2] + s]])
+35       a2 = list(a); a2[j] = a[j] - 1
+36       return sp.simplify(M), a2
+37
+38   def lower_denominator(a, j):
+39       """F(a_j - 1) = (a_j - 1 - theta) F(a_j)."""
+40       c, _ = reduction_coeffs(a)
+41       s = a[j] - 1
+42       M = sp.Matrix([[s, -1, 0],
+43                      [0, s, -1],
+44                      [-c[0], -c[1], s - c[2]]])
+45       a2 = list(a); a2[j] = a[j] - 1
+46       return sp.simplify(M), a2
+47
+48   def raise_denominator(a, j):
+49       """F(a_j + 1): inverse of lower_denominator built at the TARGET point a_j+1."""
+50       at = list(a); at[j] = a[j] + 1
+51       M, _ = lower_denominator(at, j)
+52       a2 = list(a); a2[j] = a[j] + 1
+53       return sp.simplify(M.inv()), a2
+54
+55   def T_op(nn, kk):
+56       """n -> n+1 at fixed k: lower a1, lower a2, raise a3, raise a4."""
+
+
+                                                        25
+ 57       a = a_params(nn, kk)
+ 58       M = sp.eye(3)
+ 59       for (fn, j) in [(lower_numerator,0), (lower_numerator,1),
+ 60                       (raise_denominator,2), (raise_denominator,3)]:
+ 61           P, a = fn(a, j)
+ 62           M = P * M
+ 63       assert [sp.simplify(x-y) for x,y in zip(a, a_params(nn+1, kk))] == [0,0,0,0]
+ 64       return sp.simplify(M)
+ 65
+ 66   def L_op(nn, kk):
+ 67       """k -> k-1 at fixed n: lower a1 (numerator type)."""
+ 68       a = a_params(nn, kk)
+ 69       M, a2 = lower_numerator(a, 0)
+ 70       assert [sp.simplify(x-y) for x,y in zip(a2, a_params(nn, kk-1))] == [0,0,0,0]
+ 71       return sp.simplify(M)
+ 72
+ 73   # ---------- VALIDATION ANCHOR 1: stored L(0) at (n=0,k=1) ----------
+ 74   L01 = L_op(0, 1)
+ 75   EXPECT = sp.Matrix([[1,1,0],[0,1,1],
+ 76                       [sp.Rational(-12,5), sp.Rational(-11,10), sp.Rational(43,10)]])
+ 77   print("ANCHOR 1 L(n=0,k=1) =")
+ 78   print(L01)
+ 79   print("matches stored value:", sp.simplify(L01 - EXPECT) == sp.zeros(3,3))
+ 80
+ 81   # ---------- VALIDATION ANCHOR 2: official Eq.44 coefficients at k=0 ----------
+ 82   c_gen, r3_gen = reduction_coeffs(a_params(n, 0))
+ 83   print("\nANCHOR 2 general n, k=0: theta^3 leading coeff r3 =", r3_gen)
+ 84   print(" Theta^3 F = c0*F + c1*ThF + c2*Th2F with")
+ 85   print(" c0 =", sp.factor(sp.simplify(c_gen[0])))
+ 86   print(" c1 =", sp.simplify(sp.together(c_gen[1])))
+ 87   print(" c2 =", sp.simplify(sp.together(c_gen[2])))
+ 88   c_genk, r3_genk = reduction_coeffs(a_params(n, k))
+ 89   print(" general-k leading coeff r3 =", sp.simplify(r3_genk), " (expect 7/2 - k)")
+ 90
+ 91   # ---------- FLATNESS: multiple plaquettes, exact rational ----------
+ 92   print("\n=== FLATNESS (exact) ===")
+ 93   for (nn, kk) in [(0,2),(1,2),(2,3),(0,4),(3,1),(1,-1)]:
+ 94       P1 = sp.simplify(L_op(nn+1, kk) * T_op(nn, kk))
+ 95       P2 = sp.simplify(T_op(nn, kk-1) * L_op(nn, kk))
+ 96       print(f" (n,k)=({nn},{kk}): residual zero =", sp.simplify(P1-P2) == sp.zeros(3,3))
+ 97
+ 98   # ---------- DEGENERACY LOCUS: discriminant of char poly of T(n,k) ----------
+ 99   print("\n=== EIGENVALUE STRUCTURE OF T(n,k) ===")
+100   lam = sp.symbols(’lam’)
+101   for (nn, kk) in [(0,1),(0,2),(1,1),(1,2),(2,1),(2,2),(0,-1),(3,2),(5,2),(1,4)]:
+102       M = T_op(nn, kk)
+103       cp = sp.Poly(sp.expand(M.charpoly(lam).as_expr()), lam)
+104       disc = sp.simplify(sp.discriminant(cp.as_expr(), lam))
+105       roots = sp.nroots(cp.as_expr(), n=30)
+106       nreal = sum(1 for r in roots if abs(sp.im(r)) < sp.Float(’1e-25’))
+107       mags = sorted([abs(complex(r)) for r in roots], reverse=True)
+108       print(f" (n,k)=({nn:>2},{kk:>2}) disc sign={sp.sign(disc)} #real={nreal}       |lam|={[’%.6g’%m for m in
+            mags]}")
+
+
+Listing 2: curvature.py – direct evaluation of Fb = (∂n Lb ) · (∂k Rb ) − (∂k Lb ) · (∂n Rb ) with the sum
+rule as a built-in check (Fact 9).
+ 1    # SCRIPT: CATALAN_HOLONOMY_V6_CURVATURE
+ 2    exec(open(’catalan_holonomy_v6.py’).read().split(’# ---------- VALIDATION ANCHOR 1’)[0])
+ 3    import sympy as sp, mpmath as mp
+ 4    mp.mp.dps = 60
+ 5    Tsym = sp.simplify(T_op(n,k)); Tf = sp.lambdify((n,k), Tsym, modules=’mpmath’)
+ 6
+ 7    def gauged(nn,kk,band):
+ 8        """Smooth gauge: R[0]=1, then L scaled so L.R=1. Removes eig()’s arbitrary phase."""
+ 9        M = mp.matrix(Tf(mp.mpf(nn),mp.mpf(kk)))
+ 10       E,V = mp.eig(M); idx=sorted(range(3),key=lambda i:-abs(E[i])); i=idx[band]
+
+
+                                                        26
+11       R = mp.matrix([V[r,i] for r in range(3)]); R = R/R[0]
+12       Et,Vt = mp.eig(M.T); j=min(range(3),key=lambda t:abs(Et[t]-E[i]))
+13       L = mp.matrix([Vt[r,j] for r in range(3)])
+14       L = L/sum(L[r]*R[r] for r in range(3))
+15       return L,R
+16
+17   def curvature(nn,kk,band,d):
+18       d=mp.mpf(d)
+19       Lnp,Rnp = gauged(nn+d,kk,band); Lnm,Rnm = gauged(nn-d,kk,band)
+20       Lkp,Rkp = gauged(nn,kk+d,band); Lkm,Rkm = gauged(nn,kk-d,band)
+21       dnL=(Lnp-Lnm)/(2*d); dnR=(Rnp-Rnm)/(2*d)
+22       dkL=(Lkp-Lkm)/(2*d); dkR=(Rkp-Rkm)/(2*d)
+23       dot=lambda a,b: sum(a[r]*b[r] for r in range(3))
+24       return mp.re(dot(dnL,dkR)-dot(dkL,dnR))
+25
+26   for (n0,k0) in [(3,1),(2,0),(4,2),(2.5,0.5)]:
+27       print(f"\n=== biorthogonal projector curvature at (n,k)=({n0},{k0}) ===")
+28       for d in [’0.01’,’0.005’,’0.0025’,’0.00125’]:
+29           Fs=[curvature(n0,k0,b,d) for b in range(3)]
+30           print(f" delta={d:>8} F_dom={mp.nstr(Fs[0],12):>16} F_mid={mp.nstr(Fs[1],12):>16}"
+31                 f" F_rec={mp.nstr(Fs[2],12):>16} SUM={mp.nstr(sum(Fs),8)}")
+
+
+Listing 3: gaugecheck.py – gauge-invariance verification and curvature map across the all-real
+region (Fact 9).
+ 1   # SCRIPT: CATALAN_HOLONOMY_V6_GAUGECHECK
+ 2   exec(open(’catalan_holonomy_v6.py’).read().split(’# ---------- VALIDATION ANCHOR 1’)[0])
+ 3   import sympy as sp, mpmath as mp
+ 4   mp.mp.dps = 60
+ 5   Tsym = sp.simplify(T_op(n,k)); Tf = sp.lambdify((n,k), Tsym, modules=’mpmath’)
+ 6
+ 7   def gauged(nn,kk,band,mode):
+ 8       M = mp.matrix(Tf(mp.mpf(nn),mp.mpf(kk)))
+ 9       E,V = mp.eig(M); idx=sorted(range(3),key=lambda i:-abs(E[i])); i=idx[band]
+10       R = mp.matrix([V[r,i] for r in range(3)])
+11       if mode==’c0’: R=R/R[0]
+12       elif mode==’c2’: R=R/R[2]
+13       elif mode==’norm’: R=R/mp.norm(R)*mp.sign(mp.re(R[0]))
+14       elif mode==’mix’: R=R/(R[0]+2*R[1]+3*R[2])
+15       Et,Vt = mp.eig(M.T); j=min(range(3),key=lambda t:abs(Et[t]-E[i]))
+16       L = mp.matrix([Vt[r,j] for r in range(3)])
+17       L = L/sum(L[r]*R[r] for r in range(3))
+18       return L,R
+19
+20   def curv(nn,kk,band,d,mode):
+21       d=mp.mpf(d)
+22       Lnp,Rnp=gauged(nn+d,kk,band,mode); Lnm,Rnm=gauged(nn-d,kk,band,mode)
+23       Lkp,Rkp=gauged(nn,kk+d,band,mode); Lkm,Rkm=gauged(nn,kk-d,band,mode)
+24       dnL=(Lnp-Lnm)/(2*d); dnR=(Rnp-Rnm)/(2*d)
+25       dkL=(Lkp-Lkm)/(2*d); dkR=(Rkp-Rkm)/(2*d)
+26       dot=lambda a,b: sum(a[r]*b[r] for r in range(3))
+27       return mp.re(dot(dnL,dkR)-dot(dkL,dnR))
+28
+29   print("=== GAUGE INDEPENDENCE of F (delta=0.00125, base (3,1)) ===")
+30   for band,nm in [(0,’dominant’),(1,’middle’),(2,’recessive’)]:
+31       vals={m:curv(3,1,band,’0.00125’,m) for m in [’c0’,’c2’,’norm’,’mix’]}
+32       spread=max(vals.values())-min(vals.values())
+33       print(f" {nm:>10}: " + " ".join(f"{m}={mp.nstr(v,11)}" for m,v in vals.items())
+34             + f"   spread={mp.nstr(spread,3)}")
+35
+36   print("\n=== CURVATURE ACROSS THE REAL REGION (delta=0.00125) ===")
+37   for (n0,k0) in [(2,0),(3,0),(4,0),(5,0),(6,0),(8,0),(3,1),(3,-1),(5,2),(5,-2)]:
+38       Fs=[curv(n0,k0,b,’0.00125’,’c0’) for b in range(3)]
+39       print(f" (n,k)=({n0:>2},{k0:>2}) F_dom={mp.nstr(Fs[0],10):>15}"
+40             f" F_mid={mp.nstr(Fs[1],10):>15} F_rec={mp.nstr(Fs[2],10):>15} sum={mp.nstr(sum(Fs),3)}")
+
+
+
+
+                                                       27
+Listing 4: calibration 2 6 2 7 closeout.py – Problem 2.6 closed forms and the exact Casoratian
+pairings (Section 8.1).
+ 1   # SCRIPT: CALIBRATION_2_6_2_7_CLOSEOUT
+ 2   import sympy as sp, mpmath as mp
+ 3   from fractions import Fraction as F
+ 4   mp.mp.dps = 60
+ 5   n = sp.symbols(’n’)
+ 6
+ 7   print("=== 2.7: closed structural form for Phi_infinity ===")
+ 8   lam1 = mp.polyroots([1, -mp.mpf(55)/64, mp.mpf(1)/2048, -mp.mpf(1)/1048576],
+ 9                       maxsteps=300, extraprec=300)
+10   lam1 = max([r for r in lam1 if abs(mp.im(r))<mp.mpf(’1e-40’)], key=abs)
+11   lam1 = mp.re(lam1)
+12   u = mp.matrix([lam1**2, lam1, 1]); u = u/mp.norm(u)
+13   v = mp.matrix([mp.mpf(’0.9999998298076253001899064’),
+14                  mp.mpf(’-0.0005834237576191119365880258’),
+15                  mp.mpf(’0.000001199783218547303640081049’)])
+16   uv = sum(u[r]*v[r] for r in range(3))
+17   print(" u_inf = normalize(lam1^2, lam1, 1) =", [mp.nstr(x,18) for x in u])
+18   print(" u.v =", mp.nstr(uv,18))
+19   print(" PREDICTED Phi_inf = 1-(u.v)^2 =", mp.nstr(1-uv**2,18))
+20   print(" MEASURED Phi(120)                = 0.761894898134 (still rising)")
+21
+22   print("\n=== 2.6: Proposition 1 pairing, EXACT rational ===")
+23   def A(i): return -2*(i+3)**3*(2*i+5)*(3*i+5)
+24   def B(i): return (i+2)**2*(15*i**3+85*i**2+155*i+93)
+25   def C(i): return -(i+1)**3*(i+2)*(3*i+8)
+26   def Mex(i):
+27       return [[F(-B(i),A(i)), F(-C(i),A(i))],[F(1),F(0)]]
+28   def inv2(M):
+29       a,b=M[0]; c,d=M[1]; det=a*d-b*c
+30       return [[d/det,-b/det],[-c/det,a/det]]
+31   ell=[F(-117,14000),F(-93,4480)]           # (u2,u1), the challenge’s own seed
+32   z=[F(1),F(0)]
+33   base=sum(ell[r]*z[r] for r in range(2)); ok=True
+34   for i in range(3,16):
+35       M=Mex(i)
+36       ell=[sum(ell[r]*M[r][c] for r in range(2)) for c in range(2)]
+37       Mi=inv2(M); z=[sum(Mi[r][c]*z[c] for c in range(2)) for r in range(2)]
+38       if sum(ell[r]*z[r] for r in range(2))!=base: ok=False
+39   print(" bit-for-bit identical n=3..15:", ok, " value =", base)
+40
+41   print("\n=== 2.6: exact closed forms (recap, re-verified) ===")
+42   nn=sp.symbols(’nn’)
+43   ratio=(sp.Rational(1,4)*nn**2+sp.Rational(3,2)*nn+sp.Rational(9,4))/(nn**2+sp.Rational(15,2)*nn+14)
+44   print(" w2(n+1)/w2(n) =", sp.factor(ratio), "-> limit", sp.limit(ratio,nn,sp.oo))
+45   w2_2=ratio.subs(nn,1)
+46   print(" w2(1)=1, w2(2)=",w2_2," => seed ratio m1/m2 =", sp.simplify(1/w2_2))
+47   v6=[45/sp.sqrt(2089), -8/sp.sqrt(2089)]
+48   print(" v1 -> (45,-8)/sqrt(2089) =", sp.N(v6[0],20), sp.N(v6[1],20))
+49   u6=[1/sp.sqrt(2),1/sp.sqrt(2)]
+50   Phi6=sp.simplify(1-(u6[0]*v6[0]+u6[1]*v6[1])**2)
+51   print(" Phi_inf =", Phi6, "=", sp.N(Phi6,20))
+52   print(" Trefethen-Embree form m = sqrt(Phi/2) =", sp.simplify(sp.sqrt(Phi6/2)))
+
+
+Listing 5: calibration 2 7.py – Problem 2.7, exact Poincaré–Perron limits and root structure
+(Section 8.2).
+ 1   # SCRIPT: CALIBRATION_2_7_PROJECTOR
+ 2   import sympy as sp, mpmath as mp
+ 3   from fractions import Fraction as F
+ 4   mp.mp.dps = 80
+ 5   n = sp.symbols(’n’)
+ 6
+ 7   An = 1024*(2*n+5)**4*(2*n+7)**3*(2*n+9)**3*(946*n**2+6407*n+10860)
+ 8   Bn = 128*(2*n+7)**3*(2*n+9)**3*(104060*n**6+1745370*n**5+12145238*n**4
+
+
+                                                       28
+ 9          +44886481*n**3+92943995*n**2+102256019*n+46709052)
+10   Cn = 16*(n+3)**4*(2*n+9)**3*(3784*n**5+57792*n**4+351019*n**3
+11          +1059230*n**2+1587211*n+944620)
+12   Dn = (n+3)**4*(n+4)**6*(946*n**2+4515*n+5399)
+13
+14   print("=== 1. Poincare-Perron limits (exact, symbolic) ===")
+15   for nm,X in [(’B/A’,Bn/An),(’C/A’,Cn/An),(’D/A’,Dn/An)]:
+16       L = sp.nsimplify(sp.limit(sp.simplify(X), n, sp.oo))
+17       print(f" {nm} -> {L}")
+18   LB = sp.limit(sp.simplify(Bn/An), n, sp.oo)
+19   LC = sp.limit(sp.simplify(Cn/An), n, sp.oo)
+20   LD = sp.limit(sp.simplify(Dn/An), n, sp.oo)
+21   lam = sp.symbols(’lam’)
+22   chi = sp.expand(lam**3 - LB*lam**2 + LC*lam - LD)
+23   print(" char poly:", chi)
+24   print(" A_n leading coeff:", sp.LC(sp.Poly(sp.expand(An), n)))
+25
+26   print("\n=== 2. roots ===")
+27   rts = mp.polyroots([1, -mp.mpf(sp.Rational(LB).p)/sp.Rational(LB).q,
+28                       mp.mpf(sp.Rational(LC).p)/sp.Rational(LC).q,
+29                       -mp.mpf(sp.Rational(LD).p)/sp.Rational(LD).q],
+30                      maxsteps=300, extraprec=300)
+31   for r in rts: print("   lam =", mp.nstr(r,18), " |lam| =", mp.nstr(abs(r),14))
+32   mags = sorted([abs(r) for r in rts], reverse=True)
+33   gap = mags[1]/mags[0]
+34   print(" |lam2|=|lam3| (TIED complex pair):", mp.nstr(mags[1],14), mp.nstr(mags[2],14))
+35   print(" ratio |lam_sub/lam_dom| =", mp.nstr(gap,12), " -> digits/step:", mp.nstr(-mp.log10(gap),6))
+36
+37   # exact rational coefficient functions
+38   def a(i): return F(int(An.subs(n,i)))
+39   def b(i): return F(int(Bn.subs(n,i)))
+40   def c(i): return F(int(Cn.subs(n,i)))
+41   def d(i): return F(int(Dn.subs(n,i)))
+42   def coeffs(i): # for u_{i+1} from (u_i, u_{i-1}, u_{i-2})
+43       return (b(i)/a(i), -c(i-1)/a(i-1), d(i-2)/a(i-2))
+44
+45   print("\n=== 3. exact-rational check that p_n/q_n -> zeta(2)+zeta(3) ===")
+46   p = {0:F(-612218384750), 1:F(-9525021973931919,18100), 2:F(-29561828382772029,65380)}
+47   q = {0:F(-215040420000), 1:F(-167282265043404,905), 2:F(-964185327658080,6071)}
+48   NMAX = 60
+49   for i in range(2, NMAX):
+50       c0,c1,c2 = coeffs(i)
+51       p[i+1] = c0*p[i]+c1*p[i-1]+c2*p[i-2]
+52       q[i+1] = c0*q[i]+c1*q[i-1]+c2*q[i-2]
+53   tgt = mp.zeta(2)+mp.zeta(3)
+54   for i in [5,10,20,40,60]:
+55       r = mp.mpf(p[i].numerator)/p[i].denominator/(mp.mpf(q[i].numerator)/q[i].denominator)
+56       e = abs(r-tgt)
+57       print(f" n={i:3d}: |p_n/q_n - (z2+z3)| = {mp.nstr(e,6):>14}    digits={float(-mp.log10(e)):.2f}")
+
+
+Listing 6: calibration 2 7 projector.py – Problem 2.7, v1 against the recessive-plane normal
+(Section 8.2).
+ 1   # SCRIPT: CALIBRATION_2_7_PROJECTOR_PART2
+ 2   import sympy as sp, mpmath as mp
+ 3   from fractions import Fraction as F
+ 4   mp.mp.dps = 100
+ 5   n = sp.symbols(’n’)
+ 6   An = 1024*(2*n+5)**4*(2*n+7)**3*(2*n+9)**3*(946*n**2+6407*n+10860)
+ 7   Bn = 128*(2*n+7)**3*(2*n+9)**3*(104060*n**6+1745370*n**5+12145238*n**4+44886481*n**3+92943995*n
+          **2+102256019*n+46709052)
+ 8   Cn = 16*(n+3)**4*(2*n+9)**3*(3784*n**5+57792*n**4+351019*n**3+1059230*n**2+1587211*n+944620)
+ 9   Dn = (n+3)**4*(n+4)**6*(946*n**2+4515*n+5399)
+10   Af=sp.lambdify(n,An); Bf=sp.lambdify(n,Bn); Cf=sp.lambdify(n,Cn); Df=sp.lambdify(n,Dn)
+11   def T(i):
+12       c0 = mp.mpf(int(Bn.subs(n,i)))/int(An.subs(n,i))
+13       c1 = -mp.mpf(int(Cn.subs(n,i-1)))/int(An.subs(n,i-1))
+
+
+                                                       29
+14       c2 = mp.mpf(int(Dn.subs(n,i-2)))/int(An.subs(n,i-2))
+15       return mp.matrix([[c0,c1,c2],[1,0,0],[0,1,0]])
+16
+17   # ---- recessive 2-plane at the seed index, via backward iteration ----
+18   N0 = 120
+19   w = [mp.matrix([1,0,0]), mp.matrix([0,1,0])]
+20   for i in range(N0, 1, -1):
+21       Ti = T(i)**-1
+22       w = [Ti*x for x in w]
+23       w = [x/mp.norm(x) for x in w]
+24       # re-orthogonalize to keep the pair spanning, not collapsing
+25       d = sum(w[0][r]*w[1][r] for r in range(3))
+26       w[1] = w[1] - d*w[0]; w[1] = w[1]/mp.norm(w[1])
+27   nrm = mp.matrix([w[0][1]*w[1][2]-w[0][2]*w[1][1],
+28                     w[0][2]*w[1][0]-w[0][0]*w[1][2],
+29                     w[0][0]*w[1][1]-w[0][1]*w[1][0]])
+30   nrm = nrm/mp.norm(nrm)
+31   if nrm[0] < 0: nrm = -nrm
+32   print("PREDICTION: normal to the recessive 2-plane at the seed index n=2")
+33   print(" ", [mp.nstr(x,25) for x in nrm])
+34
+35   # ---- measured dominant right singular vector of the transport product ----
+36   print("\nMEASURED dominant right singular vector v1(N) of Frobenius-normalized Phi_N:")
+37   P = mp.eye(3)
+38   for k in range(2, 121):
+39       P = T(k)*P
+40       if k in (5,10,20,40,80,120):
+41           Pn = P/mp.norm(P)
+42           U,S,V = mp.svd_r(Pn)
+43           v = mp.matrix([V[0,0],V[0,1],V[0,2]])
+44           if v[0] < 0: v = -v
+45           err = mp.norm(v-nrm)
+46           comm = Pn*Pn.T - Pn.T*Pn
+47           phi = mp.mpf(1)/2*(mp.norm(comm)**2)
+48           print(f" N={k:4d} |v1 - prediction| = {mp.nstr(err,6):>12}      Phi = {mp.nstr(phi,12)}")
+49           if k==120:
+50               print("     v1 =", [mp.nstr(x,25) for x in v])
+51
+52   # ---- Proposition 1: Casoratian pairing, EXACT rational ----
+53   print("\nProposition 1 (exact rational): l_n . z_n conserved?")
+54   def Tex(i):
+55       a0=F(int(An.subs(n,i))); a1=F(int(An.subs(n,i-1))); a2=F(int(An.subs(n,i-2)))
+56       return [[F(int(Bn.subs(n,i)))/a0, -F(int(Cn.subs(n,i-1)))/a1, F(int(Dn.subs(n,i-2)))/a2],
+57               [F(1),F(0),F(0)],[F(0),F(1),F(0)]]
+58   def matvec(M,v): return [sum(M[r][c]*v[c] for c in range(3)) for r in range(3)]
+59   def vecmat(v,M): return [sum(v[r]*M[r][c] for r in range(3)) for c in range(3)]
+60   def inv3(M):
+61       a,b,c=M[0]; d,e,f=M[1]; g,h,i=M[2]
+62       det=a*(e*i-f*h)-b*(d*i-f*g)+c*(d*h-e*g)
+63       return [[(e*i-f*h)/det,(c*h-b*i)/det,(b*f-c*e)/det],
+64               [(f*g-d*i)/det,(a*i-c*g)/det,(c*d-a*f)/det],
+65               [(d*h-e*g)/det,(b*g-a*h)/det,(a*e-b*d)/det]]
+66   ell=[F(-612218384750),F(-9525021973931919,18100),F(-29561828382772029,65380)] # challenge p-row
+67   z=[F(1),F(0),F(0)]
+68   base=sum(ell[r]*z[r] for r in range(3))
+69   ok=True
+70   for i in range(2,14):
+71       M=Tex(i); ell=vecmat(ell,M); z=matvec(inv3(M),z)
+72       val=sum(ell[r]*z[r] for r in range(3))
+73       if val!=base: ok=False; print("   MISMATCH at n=",i)
+74   print("   bit-for-bit identical n=2..13:", ok, "    value =", base)
+
+
+Listing 7: calibration q3 kronecker.py – Question 3, Kronecker multiplicativity and the Φ
+composition law (Section 9.1).
+ 1   # SCRIPT: CALIBRATION_Q3_KRONECKER
+ 2   import mpmath as mp
+
+
+                                                       30
+ 3   mp.mp.dps = 120
+ 4
+ 5   def Te(n): return mp.matrix([[n, n],[1,0]])            # u_n = n u_{n-1} + n u_{n-2}   (e)
+ 6   def Tp(n): return mp.matrix([[2*n+1, n*n],[1,0]])      # u_n = (2n+1)u_{n-1} + n^2 u_{n-2} (pi)
+ 7   def kron(A,B):
+ 8       C = mp.matrix(4,4)
+ 9       for i in range(2):
+10           for j in range(2):
+11               for k in range(2):
+12                   for l in range(2):
+13                       C[2*i+k, 2*j+l] = A[i,j]*B[k,l]
+14       return C
+15
+16   def dom_rsv(P):
+17       Pn = P/mp.norm(P); U,S,V = mp.svd_r(Pn)
+18       v = mp.matrix([V[0,c] for c in range(P.cols)])
+19       u = mp.matrix([U[r,0] for r in range(P.rows)])
+20       if v[0] < 0: v,u = -v,-u
+21       uv = sum(u[r]*v[r] for r in range(P.rows))
+22       comm = Pn*Pn.T - Pn.T*Pn
+23       return v, u, mp.mpf(1)/2*(mp.norm(comm)**2), uv
+24
+25   N = 400
+26   Pe = mp.eye(2); Pp = mp.eye(2); Pk = mp.eye(4)
+27   for k in range(1, N+1):
+28       Pe = Te(k)*Pe; Pp = Tp(k)*Pp; Pk = kron(Te(k),Tp(k))*Pk
+29
+30   ve,ue,Phie,uve = dom_rsv(Pe)
+31   vp,up,Phip,uvp = dom_rsv(Pp)
+32   vk,uk,Phik,uvk = dom_rsv(Pk)
+33
+34   print("=== Q3 (pi+e): order-4 system is the Kronecker product of two order-2 systems ===")
+35   print("e-system   v1 =", [mp.nstr(x,20) for x in ve], " Phi =", mp.nstr(Phie,15))
+36   print("pi-system v1 =", [mp.nstr(x,20) for x in vp], " Phi =", mp.nstr(Phip,15))
+37   print("order-4    v1 =", [mp.nstr(x,20) for x in vk], " Phi =", mp.nstr(Phik,15))
+38
+39   tens = mp.matrix([ve[i]*vp[j] for i in range(2) for j in range(2)])
+40   tens = tens/mp.norm(tens)
+41   if tens[0] < 0: tens = -tens
+42   print("\nPREDICTED v1 = v1(e) tensor v1(pi):", [mp.nstr(x,20) for x in tens])
+43   print(" ||v1(order4) - v1(e)(x)v1(pi)|| =", mp.nstr(mp.norm(vk-tens),8))
+44
+45   pred_phi = 1 - (1-Phie)*(1-Phip)
+46   print("\nPREDICTED Phi = 1-(1-Phi_e)(1-Phi_pi) =", mp.nstr(pred_phi,20))
+47   print(" measured Phi(order 4)              =", mp.nstr(Phik,20))
+48   print(" difference =", mp.nstr(abs(pred_phi-Phik),8))
+49
+50   # Theorem 1 check on each factor: v1 -> Casoratian dual of the minimal solution
+51   def minimal_seed(T, NB=300):
+52       y = [mp.matrix([1,0]), mp.matrix([0,1])]
+53       for i in range(NB, 0, -1):
+54           Ti = T(i)**-1
+55           y = [Ti*x for x in y]; y = [x/mp.norm(x) for x in y]
+56       return y[0]   # backward iteration -> minimal direction
+57   for nm,T,v in (("e",Te,ve),("pi",Tp,vp)):
+58       m = minimal_seed(T)                       # (m_n, m_{n-1}) at the seed index
+59       dual = mp.matrix([-m[1], m[0]]); dual = dual/mp.norm(dual)
+60       if dual[0] < 0: dual = -dual
+61       print(f" Theorem 1 on {nm}-system: |v1 - Casoratian dual| = {mp.nstr(mp.norm(v-dual),8)}")
+
+
+Listing 8: calibration q8 rouche.py – Question 8, root isolation and the two convergence rates
+(Section 9.2).
+ 1   # SCRIPT: CALIBRATION_Q8_ROUCHE
+ 2   import mpmath as mp
+ 3   from fractions import Fraction as F
+ 4   mp.mp.dps = 200
+
+
+                                                       31
+ 5   R = 151931373056001
+ 6   q = mp.mpf(1)/mp.mpf(53360)**3
+ 7
+ 8   print("=== Q8: limiting characteristic polynomial of the PRIMAL companion (paper Eq. 74) ===")
+ 9   c = [mp.mpf(1),
+10        -256*(q+3)/q**2,
+11        8192*(3*q**2-83*q+24)/q**4,
+12        -mp.mpf(2)**20*(q**3+20*q**2+34*q+16)/q**6,
+13        mp.mpf(2)**24*(q+1)**2/q**6]
+14   rts = mp.polyroots(c, maxsteps=400, extraprec=800)
+15   mags = sorted([abs(r) for r in rts])
+16   for r in rts:
+17       print("   lam =", mp.nstr(r,22), " |lam| =", mp.nstr(abs(r),18))
+18   print(" smallest |lam| (recessive mu_pi):", mp.nstr(mags[0],20))
+19   print(" next      |lam|                  :", mp.nstr(mags[1],20))
+20   print(" isolation ratio mu_pi/next       :", mp.nstr(mags[0]/mags[1],12))
+21   nonreal = [r for r in rts if abs(mp.im(r)) > mp.mpf(’1e-60’)]
+22   print(" non-real roots present (tied pair among the NON-recessive block)?", len(nonreal)>0)
+23   if len(nonreal)>=2:
+24       print("   tied pair moduli:", mp.nstr(abs(nonreal[0]),18), mp.nstr(abs(nonreal[1]),18),
+25             " equal:", abs(abs(nonreal[0])-abs(nonreal[1])) < mp.mpf(’1e-50’))
+26
+27   # ---- the challenge matrix itself ----
+28   def Mn(nn):
+29       u = F(2*nn+3); w = u*(3*u-2)*(3*u+2); Rr = F(R)
+30       a1=(144*Rr-99)*u**5-(288*Rr-333)*u**4+(144*Rr-229)*u**3-114*u**2+40*u+64
+31       a2=(432*Rr-243)*u**4-(864*Rr-909)*u**3+(432*Rr-868)*u**2-80*u+272
+32       a3=(432*Rr-153)*u**3-(864*Rr-648)*u**2+(432*Rr-860)*u+360
+33       b1=9*u**4-(144*Rr-63)*u**3+158*u**2+168*u+64
+34       b2=36*u**3+(216*Rr-189)*u**2-316*u-168
+35       b3=54*u**2+(108*Rr-189)*u-158
+36       c1=18*u**5+(54*Rr+45)*u**4-(288*Rr**2-378*Rr+251)*u**3+(948*Rr-1086)*u**2+(1008*Rr-1384)*u+(384*Rr
+          -576)
+37       c2=(153*Rr-72)*u**4-(657*Rr-702)*u**3-(432*Rr**2-1292*Rr+1069)*u**2+(2064*Rr-2508)*u+(1072*Rr-1512)
+38       c3=(180*Rr-108)*u**3-(891*Rr-864)*u**2-(216*Rr**2-1450*Rr+1385)*u+(1116*Rr-1422)
+39       c4=(6*Rr-4)*u**2-(33*Rr-32)*u-(4*Rr**2-58*Rr-236337691420383)
+40       rows=[[a1/w,a2/w,a3/w,144*Rr*(u-1)**2/w],
+41              [-u**3,-3*u**2,-3*u,F(-1)],
+42              [b1/(144*Rr),-b2/(72*Rr),-b3/(36*Rr),-(2*u+2*Rr-7)/(2*Rr)],
+43              [c1/(288*Rr**2),c2/(144*Rr**2),c3/(72*Rr**2),c4/(4*Rr**2)]]
+44       return mp.matrix([[mp.mpf(x.numerator)/x.denominator for x in r] for r in rows])
+45
+46   print("\n=== v1(N) of the Frobenius-normalized challenge product M_N = M(0)...M(N-1) ===")
+47   P = mp.eye(4); prev=None
+48   for N in range(1, 13):
+49       P = P*Mn(N-1)
+50       Pn = P/mp.norm(P); U,S,V = mp.svd_r(Pn)
+51       v = mp.matrix([V[0,cc] for cc in range(4)])
+52       if v[0] < 0: v = -v
+53       u = mp.matrix([U[r,0] for r in range(4)])
+54       if u[0] < 0: u = -u
+55       comm = Pn*Pn.T - Pn.T*Pn
+56       phi = mp.mpf(1)/2*(mp.norm(comm)**2)
+57       rk = mp.norm(Pn - S[0]*(U[:,0]*V[0,:]))
+58       d = mp.nstr(mp.norm(v-prev),6) if prev is not None else " --"
+59       print(f" N={N:3d} rank-1 resid={mp.nstr(rk,6):>12} |v1(N)-v1(N-1)|={d:>12} Phi={mp.nstr(phi,14)}")
+60       prev = v
+61   print("\n v1 limit =", [mp.nstr(x,22) for x in prev])
+
+
+Listing 9: calibration q1 pcf.py – Question 1 and the continued-fraction corollary (Section 10.1).
+ 1   # SCRIPT: CALIBRATION_Q1_PCF_COROLLARY
+ 2   import mpmath as mp, sympy as sp
+ 3   mp.mp.dps = 120
+ 4
+ 5   # Question 1’s PCF
+ 6   def a(n): return -220*n**3-484*n**2-301*n-42
+
+
+
+                                                       32
+ 7   def b(n): return 4*n**2*(2*n+1)**2*(5*n-4)*(5*n+6)
+ 8   def T(n): return mp.matrix([[mp.mpf(a(n)), mp.mpf(b(n))],[1,0]])
+ 9
+10   # official proof’s exact anchors (Lemma 7) and scaling (Eq. 23-24)
+11   pi = mp.pi
+12   F1 = 15*mp.sqrt(2)/2*(pi-3)
+13   F2 = 1155*mp.sqrt(2)/8*(22-7*pi)
+14   Xm1 = mp.mpf(77)/24*F1      # X_{-1}
+15   X0 = F2                     # X_0
+16   K   = -X0/Xm1               # Pincherle: the continued fraction’s value
+17   print("=== Q1: exact seed of the minimal solution, from the official proof ===")
+18   print(" X_{-1} = (77/24)F1 =", mp.nstr(Xm1,25))
+19   print(" X_0     = F2        =", mp.nstr(X0,25))
+20   print(" K = -X_0/X_{-1}     =", mp.nstr(K,25))
+21   print(" closed form 6(22-7pi)/(3-pi) =", mp.nstr(6*(22-7*pi)/(3-pi),25))
+22   print(" full PCF = a_0 + K =", mp.nstr(a(0)+K,25), "     6/(3-pi) =", mp.nstr(6/(3-pi),25))
+23
+24   # Theorem 1 prediction: v1 -> normalize(-X_{-1}, X_0) == normalize(1, K)
+25   pred = mp.matrix([-Xm1, X0]); pred = pred/mp.norm(pred)
+26   if pred[0] < 0: pred = -pred
+27   alt = mp.matrix([1, K]); alt = alt/mp.norm(alt)
+28   if alt[0] < 0: alt = -alt
+29   print("\n Theorem 1 limit normalize(-X_{-1},X_0) =", [mp.nstr(x,22) for x in pred])
+30   print(" normalize(1, K)                          =", [mp.nstr(x,22) for x in alt])
+31   print(" identical:", mp.nstr(mp.norm(pred-alt),6))
+32
+33   print("\n=== measured against the real transport ===")
+34   for N in (50, 200, 800):
+35       P = mp.eye(2)
+36       for k in range(1, N+1): P = T(k)*P
+37       Pn = P/mp.norm(P); U,S,V = mp.svd_r(Pn)
+38       v = mp.matrix([V[0,0],V[0,1]]); u = mp.matrix([U[0,0],U[1,0]])
+39       if v[0] < 0: v,u = -v,-u
+40       if u[0] < 0: u = -u
+41       uv = u[0]*v[0]+u[1]*v[1]
+42       phi = 1-uv**2
+43       print(f" N={N:4d} |v1-prediction| = {mp.nstr(mp.norm(v-pred),6):>12}     Phi = {mp.nstr(phi,15)}")
+44
+45   print("\n=== the PCF corollary Phi_inf = K^2/(1+K^2) ===")
+46   print(" K^2/(1+K^2) =", mp.nstr(K**2/(1+K**2),20))
+47   # cross-check on the other two PCFs already in the paper
+48   for nm,Kv in (("e-CF (K=1/(e-1))", 1/(mp.e-1)), ("pi-CF (K=(4-pi)/pi)", (4-pi)/pi)):
+49       print(f" {nm}: Phi = {mp.nstr(Kv**2/(1+Kv**2),20)}")
+
+
+Listing 10: calibration q2 rotation.py – Question 2, convergence of v1 and the singular-value
+spectrum (Section 10.2).
+ 1   # SCRIPT: CALIBRATION_Q2_ROTATION
+ 2   import mpmath as mp
+ 3   mp.mp.dps = 60
+ 4
+ 5   def A0(n): return 8*n**3+51*n**2+105*n+68
+ 6   def Bc(n): return 24*n**5+337*n**4+1833*n**3+4818*n**2+6092*n+2928
+ 7   def Cc(n): return (n+2)*(n+3)*(24*n**5+273*n**4+1150*n**3+2154*n**2+1635*n+268)
+ 8   def Dc(n): return (n+1)*(n+2)**4*(n+3)*(8*n**3+75*n**2+231*n+232)
+ 9   def T(n):
+10       d = mp.mpf(A0(n))
+11       return mp.matrix([[mp.mpf(Bc(n))/d, -mp.mpf(Cc(n))/d, mp.mpf(Dc(n))/d],
+12                         [1,0,0],[0,1,0]])
+13
+14   P = mp.eye(3); prev = None; flips = []
+15   Phis = []
+16   for N in range(0, 1201):
+17       P = T(N)*P
+18       P = P/mp.norm(P)                     # scalar only; does not affect singular vectors
+19       U,S,V = mp.svd_r(P)
+20       v = mp.matrix([V[0,c] for c in range(3)])
+
+
+                                                       33
+21       if prev is not None and sum(v[r]*prev[r] for r in range(3)) < 0:
+22           v = -v                            # continuous sign along the path
+23       if prev is not None:
+24           # component that oscillates: track sign of the 2nd coordinate
+25           if v[1]*prev[1] < 0:
+26                flips.append(N)
+27       u = mp.matrix([U[r,0] for r in range(3)])
+28       uv = sum(u[r]*v[r] for r in range(3))
+29       Phis.append((N, 1-uv**2))
+30       prev = v
+31
+32   print("=== Q2 (gamma): does v1(N) converge? ===")
+33   print(" number of direction reversals up to N=1200:", len(flips))
+34   print(" first reversals at N =", flips[:8])
+35   print(" last reversals at N =", flips[-5:])
+36   print("\n Proposition 2 predicts NO convergence (dominant modes are a tied complex pair).")
+37
+38   target = 2*mp.pi/(3*mp.sqrt(3))
+39   print(f"\n=== phase rate: n_k^(2/3)/k -> 2*pi/(3*sqrt3) = {mp.nstr(target,12)} ===")
+40   for k in (5,10,20,40,60,len(flips)):
+41       if k <= len(flips) and k>0:
+42           nk = flips[k-1]
+43           r = mp.mpf(nk)**mp.mpf(2)/mp.mpf(3) # placeholder guard
+44           r = mp.power(mp.mpf(nk), mp.mpf(2)/3)/k
+45           print(f"   k={k:3d} n_k={nk:5d} n_k^(2/3)/k = {mp.nstr(r,10):>14}   gap = {mp.nstr(abs(r-target)
+          ,6)}")
+46
+47   print("\n=== Phi along the same range (does it settle?) ===")
+48   for N,ph in Phis:
+49       if N in (50,100,200,400,800,1200):
+50           print(f"   N={N:5d} Phi = {mp.nstr(ph,12)}")
+
+
+Listing 11: calibration apery q4.py – Apéry’s ζ(3) recurrence and the disproof of the candidate
+Question 4 relation (Section 11).
+ 1   # SCRIPT: CALIBRATION_APERY_AND_Q4
+ 2   import mpmath as mp
+ 3   from fractions import Fraction as F
+ 4   mp.mp.dps = 120
+ 5
+ 6   print("=== A. Conjecture 3.2: Apery’s own zeta(3) recurrence ===")
+ 7   # (n+1)^3 u_{n+1} - (34n^3+51n^2+27n+5) u_n + n^3 u_{n-1} = 0
+ 8   def T(n): return mp.matrix([[mp.mpf(34*n**3+51*n**2+27*n+5)/(n+1)**3, -mp.mpf(n**3)/(n+1)**3],[1,0]])
+ 9   a={0:F(0),1:F(6)}; b={0:F(1),1:F(5)}
+10   for n in range(1,400):
+11       a[n+1]=(F(34*n**3+51*n**2+27*n+5)*a[n]-F(n**3)*a[n-1])/F((n+1)**3)
+12       b[n+1]=(F(34*n**3+51*n**2+27*n+5)*b[n]-F(n**3)*b[n-1])/F((n+1)**3)
+13   z3=mp.zeta(3)
+14   r=mp.mpf(a[60].numerator)/a[60].denominator/(mp.mpf(b[60].numerator)/b[60].denominator)
+15   print(" a_60/b_60 - zeta(3) =", mp.nstr(abs(r-z3),6))
+16   print(" char poly: lam^2 - 34 lam + 1 -> roots 17 -+ 12sqrt2 =",
+17         mp.nstr(17-12*mp.sqrt(2),16), mp.nstr(17+12*mp.sqrt(2),16))
+18
+19   # Theorem 1: minimal solution is the linear form f_n = a_n - zeta(3) b_n; seed (f_1, f_0)
+20   f1 = 6-5*z3; f0 = -z3
+21   pred = mp.matrix([-f0, f1]); pred = pred/mp.norm(pred)
+22   if pred[0] < 0: pred = -pred
+23   print("\n Theorem 1 predicts v1 -> normalize(zeta(3), 6-5 zeta(3))")
+24   print("   =", [mp.nstr(x,22) for x in pred])
+25   mu = 17+12*mp.sqrt(2)
+26   u = mp.matrix([mu,1]); u = u/mp.norm(u)
+27   uv = u[0]*pred[0]+u[1]*pred[1]
+28   print(" predicted Phi_inf = 1-(u.v)^2 with u=normalize(17+12sqrt2, 1):", mp.nstr(1-uv**2,20))
+29
+30   P = mp.eye(2)
+31   for N in range(1,401):
+32       P = T(N)*P
+
+
+                                                       34
+33       if N in (20,60,200,400):
+34           Pn=P/mp.norm(P); U,S,V=mp.svd_r(Pn)
+35           v=mp.matrix([V[0,0],V[0,1]]); w=mp.matrix([U[0,0],U[1,0]])
+36           if v[0]<0: v,w=-v,-w
+37           if w[0]<0: w=-w
+38           ph=1-(w[0]*v[0]+w[1]*v[1])**2
+39           print(f"   N={N:4d} |v1-prediction| = {mp.nstr(mp.norm(v-pred),6):>12}    Phi = {mp.nstr(ph,14)}")
+40
+41   print("\n=== B. Question 4: verify the creative-telescoping recurrence against real data ===")
+42   from math import comb
+43   H=[F(0)]
+44   for k in range(1,80): H.append(H[-1]+F(1,k))
+45   def Tm(m): return sum(F(comb(m,k))**2*H[k]**2 for k in range(m+1))
+46   Ts={m:Tm(m) for m in range(0,26)}
+47   ok=True
+48   for m in range(0,22):
+49       lhs=(F((m+2)**3)*Ts[m+2] - F(2*(2*m+3)*(2*m**2+6*m+5))*Ts[m+1]
+50            + F(4*(m+1)*(2*m+1)*(2*m+3))*Ts[m])
+51       if lhs!=0: ok=False; print(f"   FAILS at m={m}: residual {lhs}")
+52   print(" recurrence (m+2)^3 T(m+2) - 2(2m+3)(2m^2+6m+5) T(m+1) + 4(m+1)(2m+1)(2m+3) T(m) = 0")
+53   print(" holds exactly for m=0..21:", ok)
+54   print(" limiting char poly: lam^2 - 8 lam + 16 = (lam-4)^2 -> REPEATED ROOT, no spectral gap")
+
+
+Listing 12: calibration fact4 audit.py – the product-order audit of Section 5.3, anchored on
+the official UG (0).
+ 1   # SCRIPT: FACT4_PRODUCT_ORDER_AUDIT
+ 2   import sympy as sp, mpmath as mp
+ 3   mp.mp.dps = 60
+ 4   n = sp.symbols(’n’)
+ 5   def M(nn):
+ 6       m=[[(-2*nn-5)*(nn+3)**2*(136*nn**4+1424*nn**3+5548*nn**2+9551*nn+6141),
+ 7           384*nn**6+6384*nn**5+44168*nn**4+162698*nn**3+336377*nn**2+369933*nn+169011,
+ 8           -480*nn**4-4980*nn**3-19210*nn**2-32690*nn-20730],
+ 9          [(nn+2)**2*(nn+3)**2*(4*nn+10)*(48*nn**3+386*nn**2+1017*nn+879),
+10           (nn+2)**2*(-272*nn**5-3848*nn**4-21732*nn**3-61184*nn**2-85761*nn-47808),
+11           (nn+2)**2*(320*nn**3+2540*nn**2+6610*nn+5640)],
+12          [(-4*nn-10)*(nn+2)**2*(nn+3)**2*(32*nn**4+302*nn**3+1037*nn**2+1530*nn+813),
+13           (nn+2)**2*(192*nn**6+2984*nn**5+19116*nn**4+64452*nn**3+120256*nn**2+117279*nn+46476),
+14           (nn+2)**2*(-16*nn**5-408*nn**4-2912*nn**3-8884*nn**2-12254*nn-6240)]]
+15       return sp.Matrix(m)
+16   def sig(nn): return -2*(nn+2)**2*(nn+3)**2*(2*nn+5)*(2*nn+7)**2
+17   # official Lemma 16: M(n) = sigma(n) T(n)^{-T}   =>   T(n) = sigma(n) * (M(n)^T)^{-1}
+18   def TG(nn): return sp.simplify(sp.Rational(sig(nn))*(M(nn).T).inv())
+19   def UG(nn):
+20       e1=sp.Matrix([1,0,0])
+21       c1=e1; c2=TG(nn)*e1; c3=TG(nn)*TG(nn+1)*e1
+22       return sp.Matrix.hstack(c1,c2,c3)
+23
+24   print("=== ANCHOR: U_G(0) against the official Lemma 19 value ===")
+25   U0=sp.simplify(UG(0))
+26   OFF=sp.Matrix([[1, sp.Rational(152,5), sp.Rational(195477,175)],
+27                  [0, sp.Rational(1723,90), sp.Rational(1963751,2800)],
+28                  [0, sp.Rational(-143,18), sp.Rational(-165201,560)]])
+29   print(U0)
+30   print("matches official:", sp.simplify(U0-OFF)==sp.zeros(3,3))
+31
+32   rG = mp.matrix([17+12*mp.sqrt(2), -18-12*mp.sqrt(2), 1]); rG = rG/mp.norm(rG)
+33   def tomp(A): return mp.matrix([[mp.mpf(sp.Rational(A[i,j]).p)/sp.Rational(A[i,j]).q for j in range(3)] for
+           i in range(3)])
+34   U0i = tomp(sp.simplify(U0.inv()))
+35   Ucache={}
+36   def UGi(nn):
+37       if nn not in Ucache: Ucache[nn]=tomp(sp.simplify(UG(nn).inv()))
+38       return Ucache[nn]
+39
+40   def align(v, Ui):
+
+
+                                                       35
+41        w = Ui*v; w = w/mp.norm(w)
+42        return abs(sum(w[i]*rG[i] for i in range(3)))
+43
+44    for order in ("FORWARD M(0)...M(N-1)", "REVERSE M(N-1)...M(0)"):
+45        print(f"\n=== {order} ===")
+46        print(f"{’N’:>4} {’resid fixed U_G(0)’:>22} {’resid matched U_G(N)’:>24}")
+47        P = mp.eye(3)
+48        Ms = [tomp(M(k)) for k in range(0,81)]
+49        for N in range(1,81):
+50            P = (P*Ms[N-1]) if order.startswith("FORWARD") else (Ms[N-1]*P)
+51            if N in (5,20,40,80):
+52                Pn=P/mp.norm(P); U,S,V=mp.svd_r(Pn)
+53                v=mp.matrix([V[0,c] for c in range(3)])
+54                r0 = 1-align(v,U0i); rN = 1-align(v,UGi(N))
+55                print(f"{N:4d} {mp.nstr(100*r0,6)+’ %’:>22} {mp.nstr(100*rN,6)+’ %’:>24}")
+56    print("\nPublished Fact 4: fixed gauge 2.7% (N=5) -> 25.8% (N=80);"
+57          " matched gauge 0.22% (N=5) -> 0.0017% (N=80)")
+
+
+                                                      √                                     √
+     Listing 13: calibration recheck.py – the             2/n2 drift law and Problem 2.3’s ( 2 + 1) base.
+1     # SCRIPT: RECHECK_AGAINST_STORED_FINDINGS
+2     import mpmath as mp
+3     mp.mp.dps = 90
+4     def M25(n):
+5         m=[[(-2*n-5)*(n+3)**2*(136*n**4+1424*n**3+5548*n**2+9551*n+6141),
+6             384*n**6+6384*n**5+44168*n**4+162698*n**3+336377*n**2+369933*n+169011,
+7             -480*n**4-4980*n**3-19210*n**2-32690*n-20730],
+8            [(n+2)**2*(n+3)**2*(4*n+10)*(48*n**3+386*n**2+1017*n+879),
+9             (n+2)**2*(-272*n**5-3848*n**4-21732*n**3-61184*n**2-85761*n-47808),
+10            (n+2)**2*(320*n**3+2540*n**2+6610*n+5640)],
+11           [(-4*n-10)*(n+2)**2*(n+3)**2*(32*n**4+302*n**3+1037*n**2+1530*n+813),
+12            (n+2)**2*(192*n**6+2984*n**5+19116*n**4+64452*n**3+120256*n**2+117279*n+46476),
+13            (n+2)**2*(-16*n**5-408*n**4-2912*n**3-8884*n**2-12254*n-6240)]]
+14        return mp.matrix([[mp.mpf(x) for x in r] for r in m])
+15
+16    stored = mp.matrix([mp.mpf(’0.852094876429348734’),
+17                        mp.mpf(’-0.519571379577363941’),
+18                        mp.mpf(’0.063086473089939902’)])
+19    print("=== (a) Problem 2.5: does v1 reach the STORED v_infty? ===")
+20    print("   stored v_infty =", [mp.nstr(x,18) for x in stored])
+21    P = mp.eye(3)
+22    for N in range(0, 121):
+23        P = P*M25(N)
+24        if N in (10,30,60,120):
+25            Pn=P/mp.norm(P); U,S,V=mp.svd_r(Pn)
+26            v=mp.matrix([V[0,c] for c in range(3)])
+27            if v[0]<0: v=-v
+28            d1=mp.norm(v-stored); d2=mp.norm(v+stored)
+29            print(f"   N={N:4d} v1 = {[mp.nstr(x,16) for x in v]}    dist to stored = {mp.nstr(min(d1,d2),6)}"
+           )
+30
+31    print("\n=== (b) Problem 2.5: dominant-EIGENVECTOR rotation rate (stored: exactly sqrt(2)/n^2 rad) ===")
+32    def domeig(n):
+33        A = M25(n); A = A/mp.norm(A)
+34        E,V = mp.eig(A); i = max(range(3), key=lambda t: abs(E[t]))
+35        w = mp.matrix([V[r,i] for r in range(3)]); w = w/mp.norm(w)
+36        if mp.re(w[0])<0: w=-w
+37        return mp.matrix([mp.re(x) for x in w])
+38    print(f"   {’n’:>6} {’angle(n->n+1) rad’:>24} {’n^2 * angle’:>20} (expect -> sqrt2 = 1.41421356)")
+39    for n in (20,50,100,200,400,800):
+40        a=domeig(n); b=domeig(n+1)
+41        c=sum(a[r]*b[r] for r in range(3))
+42        c=max(mp.mpf(-1),min(mp.mpf(1),c))
+43        th=mp.acos(c)
+44        print(f"   {n:6d} {mp.nstr(th,14):>24} {mp.nstr(th*n**2,12):>20}")
+45
+46    print("\n=== (c) Problem 2.3 (pi+e): are the growth ratios (sqrt2 +- 1)-based? ===")
+
+
+
+                                                          36
+47   from fractions import Fraction as F
+48   def A0(n): return -n**3+2*n**2+7*n+3
+49   def A1(n): return (n+2)*(2*n**4+n**3-26*n**2-48*n-19)
+50   def A2(n): return (n+2)*(n**6+9*n**5+8*n**4-87*n**3-249*n**2-234*n-68)
+51   def A3(n): return (n+1)**2*(n+2)*(2*n**5+3*n**4-13*n**3-21*n**2+4)
+52   def A4(n): return -n**3*(n+1)**2*(n+2)*(n**3+n**2-8*n-11)
+53   q={-3:F(1),-2:F(0),-1:F(4),0:F(48)}
+54   for n in range(1,400):
+55       q[n]=-(F(A1(n))*q[n-1]+F(A2(n))*q[n-2]+F(A3(n))*q[n-3]+F(A4(n))*q[n-4])/F(A0(n))
+56   for n in (50,100,200,399):
+57       r=mp.mpf(q[n].numerator)/q[n].denominator/(mp.mpf(q[n-1].numerator)/q[n-1].denominator)
+58       print(f"   n={n:4d} q_n/q_(n-1) = {mp.nstr(r,14):>18}    ratio/n^2 = {mp.nstr(r/n**2,10)}")
+59   print("   sqrt2+1 =", mp.nstr(mp.sqrt(2)+1,12), " (sqrt2+1)^2 =", mp.nstr((mp.sqrt(2)+1)**2,12))
+
+
+         Listing 14: cmf trajectory scoring.py – the trajectory scoring test of Section 12.
+1    # SCRIPT: CMF_TRAJECTORY_SCORING_TEST
+2    import sympy as sp, mpmath as mp
+3    exec(open(’/home/claude/catalan_holonomy_v6.py’).read().split(’# ---------- VALIDATION ANCHOR 1’)[0])
+4    mp.mp.dps = 60
+5    print("building T(n,k) and L(n,k) symbolically...")
+6    Tsym = sp.simplify(T_op(n,k)); Tf = sp.lambdify((n,k), Tsym, modules=’mpmath’)
+7    Lsym = sp.simplify(L_op(n,k)); Lf = sp.lambdify((n,k), Lsym, modules=’mpmath’)
+8    def T(nn,kk): return mp.matrix(Tf(mp.mpf(nn), mp.mpf(kk)))
+9    def Kup(nn,kk):           # (n,k) -> (n,k+1); L lowers k, so invert it at k+1
+10       return mp.matrix(Lf(mp.mpf(nn), mp.mpf(kk+1)))**-1
+11
+12   def step(nn,kk,a,b):
+13       """one unit of the direction-(a,b) trajectory: (n,k) -> (n+a, k+b)."""
+14       S = mp.eye(3)
+15       for i in range(a): S = T(nn+i, kk)*S
+16       for j in range(b): S = Kup(nn+a, kk+j)*S
+17       return S
+18
+19   def predicted_gap(a,b,n0,k0,m):
+20       """gap of the LIMITING step matrix, from a single eigenvalue computation."""
+21       S = step(n0+a*m, k0+b*m, a, b)
+22       E,_ = mp.eig(S)
+23       mg = sorted([abs(x) for x in E], reverse=True)
+24       return mg[1]/mg[0]
+25
+26   def measured_rate(a,b,n0,k0,M):
+27       """rank-one collapse rate of the actual cumulative product, digits per unit step."""
+28       P = mp.eye(3); prev=None; rates=[]
+29       for m in range(M):
+30           P = step(n0+a*m, k0+b*m, a, b)*P
+31           Pn = P/mp.norm(P)
+32           U,S,V = mp.svd_r(Pn)
+33           r = mp.norm(Pn - S[0]*(U[:,0]*V[0,:]))
+34           if r > mp.mpf(’1e-45’) and prev is not None:
+35               rates.append(mp.log10(prev)-mp.log10(r))
+36           prev = r
+37       return rates[-3:] if len(rates)>=3 else rates
+38
+39   n0,k0 = 2,0
+40   print(f"\nbase point (n0,k0)=({n0},{k0}); k-n = {k0-n0} stays clear of the singular lines")
+41   print(f"\n{’direction’:>10} {’PREDICTED digits/step’:>24} {’MEASURED (last 3)’:>34}")
+42   for (a,b) in [(1,0),(1,1),(2,1),(3,1),(1,-1),(3,2),(2,-1)]:
+43       try:
+44           g20 = predicted_gap(a,b,n0,k0,20); g40 = predicted_gap(a,b,n0,k0,40)
+45           pred = -mp.log10(g40)
+46           drift = abs(-mp.log10(g40) - (-mp.log10(g20)))
+47           meas = measured_rate(a,b,n0,k0,26)
+48           ms = " ".join(mp.nstr(x,7) for x in meas)
+49           print(f"{str((a,b)):>10} {mp.nstr(pred,8):>24}   (drift {mp.nstr(drift,2)}) {ms:>28}")
+50       except Exception as e:
+51           print(f"{str((a,b)):>10}   FAILED: {type(e).__name__} {e}")
+
+
+
+                                                       37
+References
+ [1] M. Shalyt, R. Kalisch, C. Schneider, H. Barkan, E. Leibtag, J. Campbell, S. Wein-
+     baum, T. Monderer, A. Narayanan, and I. Kaminer, The Ramanujan Challenge For AI,
+     arXiv:2607.09721 [math.HO], June 2026.
+
+ [2] Ramanujan Machine Group (T. Monderer, A. Narayanan, I. Kaminer, et al.), Ramanujan
+     Challenge Proofs, Technion – Israel Institute of Technology, preprint, August 2026. https:
+     //github.com/RamanujanMachine/RamanujanChallengeSolutions
+
+ [3] T. Raz, M. Shalyt, E. Leibtag, R. Kalisch, S. Weinbaum, Y. Hadad, and I. Kaminer, From Eu-
+     ler to AI: Unifying Formulas for Mathematical Constants, in Advances in Neural Information
+     Processing Systems 38 (NeurIPS 2025); arXiv:2502.17533 [math.NT].
+
+ [4] S. Weinbaum, E. Leibtag, R. Kalisch, M. Shalyt, and I. Kaminer, On Conservative Matrix
+     Fields: Continuous Asymptotics and Arithmetic, arXiv:2507.08138 [math.NT], July 2025 (re-
+     vised July 2026).
+
+ [5] R. Elimelech, O. David, C. De la Cruz Mengual, R. Kalisch, W. Berndt, M. Shalyt, M. Sil-
+     berstein, Y. Hadad, and I. Kaminer, Algorithm-Assisted Discovery of an Intrinsic Order
+     Among Mathematical Constants, Proceedings of the National Academy of Sciences 121(25),
+     e2321440121 (2024); arXiv:2308.11829 [math.NT].
+
+ [6] A. Shvets, Order-3 π-formulas, Apéry-like kernels, and Clausen functoriality for Conservative
+     Matrix Fields, arXiv:2604.09723 [math.NT], April 2026.
+
+ [7] O. David, The Conservative Matrix Field, arXiv:2303.09318 [math.NT], March 2023.
+
+ [8] Observation of Berry curvature in a non-Hermitian system from far-field radiation,
+     arXiv:2402.12755 [physics.optics], February 2024.
+
+ [9] L. N. Trefethen and M. Embree, Spectra and Pseudospectra: The Behavior of Nonnormal
+     Matrices and Operators, Princeton University Press, Princeton, NJ, 2005.
+
+[10] G. D. Birkhoff and W. J. Trjitzinsky, Analytic Theory of Singular Difference Equations, Acta
+     Mathematica 60(1), 1–89 (1933).
+
+[11] T. Fukui, Y. Hatsugai, and H. Suzuki, Chern Numbers in Discretized Brillouin Zone: Efficient
+     Method of Computing (Spin) Hall Conductances, Journal of the Physical Society of Japan 74,
+     1674–1677 (2005).
+
+[12] NIST Digital Library of Mathematical Functions, https://dlmf.nist.gov/, Release 1.2.7 of
+     2026-06-15, F. W. J. Olver, A. B. Olde Daalhuis, D. W. Lozier, B. I. Schneider, R. F. Boisvert,
+     C. W. Clark, B. R. Miller, B. V. Saunders, H. S. Cohl, and M. A. McClain, eds. Chapter 16
+     (Generalized Hypergeometric Functions and Meijer G-Function), Sec. 16.19 and Sec. 16.21.
+
+
+
+
+                                                38
+

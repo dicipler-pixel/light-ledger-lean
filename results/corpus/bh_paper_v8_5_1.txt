@@ -1,0 +1,2410 @@
+                           Beyond the Event Horizon:
+                          What Survives at a Rigidity Wall
+
+                                              Jeromie Beasley
+
+                                              15 October 2026
+
+
+A note for reviewers. The metric in this paper is the intrinsic kinetic metric of the four-body shape
+space, which is the Bures metric of a real qutrit. It is not a spacetime metric and is never substituted
+for one. Every statement about black holes is a structural comparison, and each one carries its
+grade where it is made: [ DERIVED ] for closed forms and identities proved here, [ MEASURED ] for
+numbers computed by the scripts listed at the end, and [ PROPOSED ] for conjectures and ansätze.
+AI-assisted. The ideas and research direction are the author’s; AI tools were used for literature
+search, computation, drafting and typesetting, and every number was checked by the scripts in the
+archive.
+
+                                                    Abstract
+      The four-body shape space Σ4 = { G ⪰ 0, Tr G = 1} has one genuine wall, the coplanar stratum
+      w3 = 0, and its kinetic metric is the Bures metric ∑i dwi2 /(4wi ) on the eigenvalue  √ block. The
+                              √
+      wall is a fold: in σi = wi the metric is flat, the wall lies at finite distance arcsin ε, and the sign
+      of σ3 is the orientation, so a tetrahedron meets its mirror image there. The transport operator
+      A( H ) = TH + HT − 2 Tr( TH ) G is the compression of the free scaling TH + HT onto trace-zero
+      tangents, and therefore self-adjoint in the kinetic metric. In the Gram frame its back-coupling
+      vanishes like σ32 , and on a codimension-two condition it forms a Jordan block whose square-root
+      branch is exactly the orientation double cover. Lifted to the cover, where the metric is regular,
+      the same operator is analytic and the wall point is a plain double point at the tip of a cone. Both
+      readings are exact, and the singular differential of the covering map converts one into the other.
+      A complex loop gives eigenvectors a sign −1 in the Gram frame and +1 on the cover, with
+      residue 12 equal to the share of each eigenvector lying across the fold. A real loop through the
+      mirror gives the chart-free sign, the conical −1 of a real self-adjoint family, which the Gram
+      observer cannot see. Through every frame the pair projector and the trace-log ledger stay exact,
+      while single eigenprojectors diverge in the Gram frame and keep norm 1 in the kinetic metric.
+      Four further results carry the same bookkeeping. Majorana stars fix the Jordan form of the
+      Weyl operator: Kerr is type D, diagonalisable, while type II is a Jordan block unfolded by its
+      stars as our wall is by σ3 . Ramanujan’s mock theta function and its modular partner each reach
+      10597 near q = −1 while their difference tends to 4; in black-hole microstate counting, mock
+      modularity is itself a wall-crossing effect, and orientation reversal of the Brieskorn spheres built
+      on the trefoil separates false theta functions from mock ones. The amphichiral figure-eight knot
+      has a real invariant growing at its volume 2.029883, while the chiral torus knots, the trefoil and
+      819 , are conjugated by the mirror and grow like N 3/2 , the second with a constant of period 16
+      in N. And the off-diagonal block B and its square BB† , a positive pullback, run through the
+      boundary census, the memory kernel, the contractive Cayley boundary and the transport itself.
+      These sort walls into spectral ones, where a real pair turns complex (the Sun’s dynamo, an
+      optical threshold), and geometric ones, where the spectrum stays real on both sides (the coplanar
+
+
+                                                        1
+        fold, the static base of a horizon). A black hole carries one of each: its horizon is a geometric fold,
+        and the innermost stable circular orbit of its exterior is a spectral wall, a Jordan block between
+        oscillation and growth, around which Levin’s whirling orbits gain azimuth like a logarithm.
+        In the same circular-orbit generator the ISCO is the point where gravity’s effective power law
+        reaches the inverse cube, p = 2 + 6M/r = 3. Its ringdown has spectral walls as well: near a
+        quasinormal exceptional point the excitation factors of the two merging overtones diverge with
+        opposite phases while their sum, fixed by the pair projector, stays finite and the signal acquires
+        a term linear in time. Families of such walls can climb or swap: a loop around several of the
+        near-extremal Kerr exceptional points carries the fundamental mode up the overtones, while
+        the Sun’s dynamo ladder, computed exactly, gives only separate swaps. The horizon’s surface
+        resistance equals the impedance of empty space, so in the boundary calculus it is a matched
+        load that returns nothing. Bell’s two results meet at the one-way boundary from opposite sides:
+        the outside half of a Hawking pair is thermal and blind to the pair’s phase while the pair beats
+        the CHSH bound at every frequency, and a theory that keeps only outgoing motion balances its
+        books only with Hawking’s flux, the same shape as the re-entry of what a reduction discards.
+        For a fermion pair the outside record’s offset, the log-odds of empty against full, is exactly
+        h̄ω/k B TH for every pair phase. Set beside a recent spacetime Penrose-inequality manuscript,
+        the shared items are the fold normal form dX 2 /(4c2 X ) with c the surface gravity there and
+        1 here, the chart lesson that an apparent singularity is a coordinate effect, a non-self-adjoint
+        horizon operator with no defect in the regular chart, and a degenerate form with a kernel. No
+        identification of horizons is claimed, and the paper states what one would need.
+
+
+1     Introduction
+
+Black holes occupy a unique position in modern physics. They are exact solutions of general
+relativity, laboratories for quantum field theory in curved spacetime, and testing grounds for
+ideas from thermodynamics to quantum information. Many of the tools used to analyse their
+perturbations are operator-theoretic: linearised perturbations evolve under differential operators
+whose spectra are the quasinormal modes, whose resolvents control stability, and whose non-self-
+adjoint structure governs transient amplification [89, 90, 1, 2, 3, 4].
+     This motivates a simple question:
+
+    Can black-hole geometry itself be viewed as an emergent manifestation of persistent operator structure?
+
+Rather than begin with spacetime geometry and derive operators, we reverse the direction. We
+begin with a transport operator on the shape space of four bodies, where everything can be
+computed exactly, and ask what happens when it reaches a wall of its configuration space: what
+fails, what survives, and which of those behaviours a black-hole horizon shares.
+     The answer has five parts.
+    The wall is a fold. The coplanar wall looks singular in the Gram coordinate, where the metric
+                                                                    √
+coefficient diverges like 1/w3 . In the amplitude coordinate σ3 = w3 it is smooth and at finite
+distance, and it is where a configuration meets its mirror image (Section 2).
+   The operator has two exact readings at the wall. The transport is self-adjoint in its own kinetic
+metric. The Gram observer, whose frame the fold squeezes, sees a one-way coupling and a Jordan
+block. On the oriented cover the same operator is regular and the wall point is a cone (Section 3).
+    The record survives, and so does a sign. Individual eigenprojectors depend on the frame, but the
+pair projector and the trace-log ledger do not. A real loop through the mirror reverses the eigenline,
+and only the oriented cover can make that loop. Majorana’s stars, Ramanujan’s radial limits and
+
+                                                          2
+the mirror rule for knots show the same bookkeeping in three other settings, and in black-hole
+microstate counting the mock side of Ramanujan’s functions comes from a wall crossing (Section 4).
+A passive boundary that returns nothing is a matched load, its contractivity is a pullback, and the
+horizon’s surface resistance makes it one (Section 5).
+    Bell meets the one-way boundary from both sides. The entanglement of a Hawking pair says what
+the outside record cannot hold, and the anomaly that fixes Hawking’s flux says what the outside
+books must carry (Section 7).
+    Walls come in two kinds. At a spectral wall a real pair turns complex and the Jordan block is in
+every frame. At a geometric wall the spectrum stays real on both sides and the block is a chart
+effect. A black hole has both: the horizon is geometric, and the innermost stable circular orbit and
+the exceptional points of its ringdown are spectral (Section 8).
+    Each part has a counterpart on the gravitational side. Section 9 sets them beside a recent
+spacetime Penrose-inequality manuscript [7] and the quasinormal-mode literature. The framework
+is a mathematical reformulation, not a replacement for general relativity. The Schwarzschild
+and Kerr geometries, perturbation equations and conservation laws remain intact. Throughout,
+established mathematical results are kept separate from speculative extensions.
+
+
+What is claimed, and what is not. The premise that horizon physics involves non-normal operator
+theory is not claimed here. It is the settled starting point of an active programme: quasinormal
+modes on hyperboloidal slices are the spectrum of a non-self-adjoint operator, unstable under
+high-frequency perturbations [1, 3], with gravitational-wave signatures [2]. The scalar product
+is structural [4]. Non-orthogonal quasinormal sums produce long transient plateaus [87, 5], and
+transient superradiance occurs in modally stable regimes [6]. What is claimed is the relational side
+and its exact structure, together with a graded set of structural comparisons.
+
+
+Two survival principles. When eigenvalues coalesce, contour-integrated functional calculus
+(Riesz projectors, trace-logs) stays exact where eigenvector arithmetic depends on the frame: the
+contour keeps the ledger. When a configuration passes through the wall, the Gram observer loses
+the sign of σ3 , but the orientation and the analytic labelling of the eigenvalue branches keep it: the
+orientation keeps the trace.
+
+
+2     The shape space and its wall
+
+2.1   Shape space and its kinetic metric
+
+Encode a four-body configuration in R3 , after centring and mass-weighting, by the 3 × 3 matrix X
+of Jacobi vectors. Rotations act by X 7→ RX, and the rotation-invariant datum is the Gram matrix
+G = X ⊤ X. Fixing scale by Tr G = 1 gives
+
+                                Σ4 = { G ⪰ 0 symmetric, Tr G = 1},                                  (1)
+
+a five-dimensional convex body stratified by rank. At a principal-frame point W = diag(w1 , w2 , w3 )
+with ∑ wi = 1, the tangent space of traceless symmetric matrices has the Frobenius-orthonormal
+basis
+            E1 = √1 diag(1, −1, 0), E2 = √16 diag(1, 1, −2), E(ij) = √1 (ei e⊤        ⊤
+                                                                             j + e j ei ),        (2)
+                    2                                                      2
+
+
+
+                                                  3
+with E3 , E4 , E5 = E(12) , E(13) , E(23) . E1 , E2 move the eigenvalues (shape); E3 , E4 , E5 rotate the eigen-
+frame (shear).
+
+Theorem 1 (the kinetic metric is the Bures metric). [ DERIVED ] The quotient of the flat Frobenius metric
+on {∥ X ∥ F = 1} by rotations is, at W,
+                                        3
+                                            ( Ea )ii ( Eb )ii                                  1
+                   g( Ea , Eb ) shape = ∑                     ,   g( E(ij) , E(ij) ) =                 ,       (3)
+                                       i =1
+                                                 4wi                                     2( wi + w j )
+
+with the shape and shear sectors orthogonal and distinct shear directions mutually orthogonal. It is the Bures
+metric of real density matrices, so Σ4 with its own kinetic metric is the state space of a real qutrit, and its
+collision strata are the rank strata.
+                                           √
+    The proof (horizontal lifts at X = diag wi ) is in Appendix A. At d = 2 the same construction
+gives the real-qubit Bures geometry, whose boundary is the Kendall shape sphere of radius 12 . That
+is the control used for all curvature computations: the code returns sectional curvature 4.0000000
+there [ MEASURED ].
+
+
+2.2   The wall is a fold
+
+The strata of Σ4 are: the interior (rank 3); the coplanar wall w3 = 0 (rank 2, codimension 1); and the
+collinear stratum w2 = w3 = 0 (rank 1, codimension 3). Interior eigenvalue coincidences wi = w j
+are not orbit-type strata: the stabiliser of a full-rank X is trivial whatever the spectrum of G, and
+the curvature is finite there.
+                                                                                  √
+Theorem 2 (the coplanar wall is a fold at finite distance). [ DERIVED ] Let σi = wi . Then:
+   (i) On the eigenvalue block the metric is ∑i dwi2 /(4wi ) = ∑i dσi2 : the flat metric of the octant of the unit
+       sphere ∑ σi2 = 1.
+  (ii) Along W (w) = diag 1−2 w √  , 1−2 w , w the metric is ds2 = dw2 /(4w(1 − w)), and the distance from
+                                              
+
+       the wall to w = ε is arcsin ε, finite.
+                                                                √
+ (iii) Extending σ3 to negative values by σ3 = sign(det X ) w3 realises the rotation-reduced shape space
+       as the double cover of Σ4 branched over det G = (det X )2 = 0. The metric dσ32 is smooth and even
+       under σ3 7→ −σ3 , which exchanges a configuration with its mirror image.
+
+Proof. (i) dwi = 2σi dσi gives dwi2 /(4wi ) = dσi2 . (ii) On the path, w1 = w2 = 1−2 w and dw1 =
+                                                 dw2 /4       dw2                dw2   dw2         dw2
+dw2 = − dw                                                                2
+            2 , so the two equal terms give 2 · 2(1−w) = 4(1−w) and ds = 4(1−w) + 4w = 4w(1−w) .
+                                                                  √
+With w = sin2 θ this is dθ 2 , so the length from 0 to ε is arcsin ε. (iii) det G = (det X )2 , and X is
+determined by G up to rotation and reflection. On rank-two X the rotation stabiliser is trivial, so
+the oriented quotient is smooth across det X = 0; σ3 is a smooth signed coordinate there, and the
+metric dσ32 is even.
+
+   In the Gram coordinate the wall direction E2 has coefficient g( E2 , E2 ) = 16 4w1 1 + 4w1 2 + w13 ∼ 6w1 3 .
+                                                                                                     
+
+This divergence is the square-root shadow of the fold, not a barrier, and its far side is the orientation
+double cover of the shape space branched over det X = 0, which holds for every square case
+N = d + 1 [75] (Theorem 2.4 there). The fold is Whitney’s: a map whose differential has a simple
+zero on a codimension-one locus looks like x 7→ x2 /2 there (type A2 ) [77], and reading a smooth
+signed coordinate through its square is what produces the 1/w3 coefficient. On the three-body
+shape sphere the same normal form accounts for the sec4 rigidity law near the collinear wall, and a
+
+                                                             4
+Figure 1: The coplanar wall as a fold. Top: in the signed coordinate σ3 the metric is dσ32 and a path
+passes from a tetrahedron to its mirror image. Bottom: the same path seen by the Gram   √ observer
+       2
+w3 = σ3 appears to bounce. The coefficient 1/(4w3 ) diverges, but the distance arcsin ε is finite.
+
+
+cusp (A3 ) would give a different exponent [72]. The same holds for curvature. Metric-normalised
+sectional curvatures stay finite as w3 → 0; for example, along a fixed generic direction V we
+measure K ( E2 , V ) → 5.61, K ( E4 , V ) → 6.43 and K ( E5 , V ) → 7.66 at w3 = 10−4 ; over two decades
+in w3 the largest change is in K ( E4 , V ), a factor 1.30, while K ( E2 , V ) moves by 2% [ MEASURED ].
+Divergences of order 1/w3 appear only when curvatures are measured against Frobenius-unit
+frames, whose metric length itself diverges.
+    The collinear stratum is different. The shear coefficient 1/(2(w j + wk )) diverges when w j =
+wk = 0 because rotations about the common line act trivially there: the orbit dimension drops. That
+is a genuine singular stratum of the quotient, of codimension three, and generic trajectories miss it.
+   What the Gram observer sees is shown in Figure 1. A path crossing σ3 = 0 at constant speed
+appears in w3 = σ32 as a bounce. The normal velocity measured in w3 is
+                                                           √
+                               ẇ3 = 2σ3 σ̇3 ,   |ẇ3 | = 2 w3 |σ̇3 | → 0,                           (4)
+
+so incoming trajectories appear to flatten against the wall and skim it, while in the signed coordinate
+they pass through to the mirror configuration [ DERIVED ].
+
+
+
+
+                                                   5
+3     The transport operator
+
+3.1   Definition and block structure
+
+The intrinsic transport operator is
+
+                     A( H ) = TH + HT − 2 Tr( TH ) G,              T = diag(t1 , t2 , t3 ) ≻ 0.                (5)
+
+Here T is a fixed anisotropic scaling of the configuration. Under X 7→ XesT the Gram matrix moves
+as G 7→ esT GesT , with velocity TG + GT; A applies the same scaling to a tangent H and returns it
+to the trace-zero tangents along G. The entries tk are the three scaling rates, and nothing else about
+T is used. The coefficient 2 is forced: it is the unique choice keeping A( H ) traceless when Tr G = 1,
+because Tr( TH + HT ) = 2 Tr( TH ). The operator is defined without reference to any metric.
+Theorem 3 (block structure). [ DERIVED ] In the basis E1 , . . . , E5 at W, with A( Eb ) = ∑ a A ab Ea :
+
+        A11 = (t1 + t2 ) − (t1 − t2 )(w1 − w2 ),                         A22 = 2t3 + w3 (t1 + t2 − 2t3 ),      (6)
+                                                                               √
+        A12 = √13 (t1 − t2 ) − (t1 + t2 − 2t3 )(w1 − w2 ) ,
+                                                        
+                                                                         A21 = 3 (t1 − t2 ) w3 ,               (7)
+
+the shear block is diagonal with entries t1 + t2 , t1 + t3 , t2 + t3 , and the shape–shear coupling is identically
+zero.
+
+    This is a direct computation, verified symbolically (BH-CORE-02). The vanishing shape–shear
+coupling matters. A defective 2 × 2 sub-block need not survive coupling to the rest of a matrix: the
+author’s filament paper gives a five-dimensional pattern whose sub-block is a Jordan block while
+the full matrix has only a simple eigenvalue there [73]. Here the shape block is an exact restriction
+of A, so whatever it shows at the wall, the full operator shows.
+
+
+3.2   The operator is self-adjoint in its own metric
+
+Write the kinetic metric of Theorem 1 on symmetric matrices as
+                                                                 Hij Kij
+                                          gW ( H, K ) = 21 ∑             ,                                     (8)
+                                                            i,j
+                                                                wi + w j
+
+which reproduces ∑i Hii Kii /(4wi ) on the diagonal and 1/(2(wi + w j )) on E(ij) . Let DT ( H ) =
+TH + HT be the free scaling.
+Theorem 4 (the transport is a compression of a self-adjoint scaling). [ DERIVED ] At every interior
+point:
+   (i) DT is self-adjoint for gW ;
+  (ii) gW (W, H ) = 14 Tr H, so PW ( Z ) = Z − Tr( Z ) W is the gW -orthogonal projection onto the trace-zero
+       tangent space, and QW = I − PW projects onto the scale direction W;
+ (iii) A = PW DT PW on trace-zero tangents. Hence A is self-adjoint for the kinetic metric, gW A = A⊤ gW
+       in any basis, its eigenvalues are real, and its eigenprojectors are gW -orthogonal, with kinetic norm
+       exactly 1.
+
+Proof. (i) gW ( DT H, K ) = 12 ∑ij (ti + t j ) Hij Kij /(wi + w j ) is symmetric in H, K. (ii) gW (W, H ) =
+1                      1
+2 ∑i wi Hii / (2wi ) = 4 Tr H, and PW is idempotent with kernel span W and image the trace-zero
+
+
+                                                        6
+matrices, which are gW -orthogonal to W by this formula. (iii) PW DT ( H ) = TH + HT − Tr( TH +
+HT ) W = A( H ). A compression of a self-adjoint operator by an orthogonal projection is self-
+adjoint.
+
+    The symbolic check BH-LIFT-05 confirms gW A − A⊤ gW = 0 identically on the full 5 × 5 operator.
+Theorem 4 gives a one-line reason for the reality of the interior spectrum, which the next subsection
+also proves by a similarity. It also places the operator’s non-normality. In the Frobenius frame
+Ea the commutator is nonzero only when both T and W are anisotropic: ∥[ A, A⊤ ]∥ F = 0.2314 at
+t = (2, 1, 1.3), w = (0.5, 0.3, 0.2), and it vanishes if T ∝ I or W = 13 I [ DERIVED ; VALUE MEASURED ].
+In the kinetic metric the operator is normal everywhere inside. The non-normality is a property of
+the Frobenius frame, which is the frame the Gram observer uses. That distinction carries through
+the rest of the paper.
+
+
+The hidden block of the transport. Because A is a compression, its square is not the compression
+of DT2 . The difference is
+                                                             ∗
+                  PW DT2 PW − A2 = PW DT QW DT PW = QW DT PW
+                                                                           
+                                                                QW DT PW ⪰ 0,                 (9)
+
+a positive operator of rank one in the kinetic metric [ DERIVED ; CHECKED , BH-SPINE-09]. Its
+single direction is the coupling of the shape tangents to the scale direction W, which fixing Tr G = 1
+removes from view. Section 5.4 shows that this BB† structure is the same one that runs through the
+boundary census, the memory kernel and the gravity quadratic form.
+
+
+3.3   Real spectrum in the interior
+
+Theorem 5 (no exceptional points inside). [ DERIVED ] If w1 , w2 , w3 > 0, the shape block of A is
+diagonalisable with real eigenvalues.
+
+Proof. This follows from Theorem 4. A second proof exhibits the similarity directly. On diagonal
+H = diag(√ h), A acts as the 3 ×√3 matrix 2( Dt − wt⊤ ) with Dt = diag(t), whose image is traceless.
+With ui = wi ti and S = diag wi /ti ,
+
+                                   S ( Dt − uu⊤ ) S−1 = Dt − wt⊤ ,
+                      √       √
+since (Suu⊤ S−1 )ij = wi /ti wi ti w j t j t j /w j = wi t j . So Dt − wt⊤ is similar to a symmetric
+                                    p      p
+
+matrix, and the invariant traceless plane inherits real, diagonalisable spectrum.
+
+    Both the similarity S and the kinetic metric degenerate exactly when some wi = 0. Away from
+the wall the discriminant D = ( A11 − A22 )2 + 4A12 A21 is strictly positive: over 2 × 104 random
+interior points its minimum is 2.9 × 10−4 , and for 5 × 104 random choices of (t, δ) no root of D in
+w3 falls inside the physical segment [ MEASURED ].
+
+
+3.4   The wall as the Gram observer sees it
+
+Theorem 6 (the wall in the Gram frame). [ DERIVED ] In the frame E1 , E2 at the coplanar wall:
+                                                                                √
+  (i) The back-coupling vanishes quadratically in the signed coordinate, A21 = 3(t1 − t2 ) σ32 , while A12
+      stays finite. The shape block becomes upper-triangular: the direction across the wall (E2 ) still drives
+      the direction in the wall (E1 ), but not the reverse.
+
+                                                      7
+Figure 2: One-way coupling at the wall, in the Gram frame.
+                                                        √ The coupling from across the wall into
+the wall, A12 , stays finite. The reverse coupling A21 = 3(t1 − t2 )σ32 vanishes quadratically in the
+distance to the wall.
+
+  (ii) At w3 = 0, A22 = 2t3 , and the shape block is a Jordan block if and only if A11 = A22 and A12 ̸= 0,
+       that is,
+                                     t1 + t2 − 2t3 = (t1 − t2 )(w1 − w2 ),                            (10)
+      a codimension-two condition in the joint space of ( G, T ).
+
+Proof. (i) is read from Theorem 3 with w3 = σ32 . (ii) A 2 × 2 upper-triangular matrix is non-
+diagonalisable exactly when its diagonal entries agree and its off-diagonal entry is nonzero. At
+w3 = 0, A11 − A22 = (t1 + t2 − 2t3 ) − (t1 − t2 )(w1 − w2 ).
+
+    In the dynamics ẋ = − Ax of the shape amplitudes, (i) says ẋ2 = − A21 x1 − A22 x2 → − A22 x2 :
+what happens in the wall cannot write back across it, while what arrives across the wall is written
+into it through A12 (Figure 2). The kinetic metric explains how a self-adjoint operator can show
+a Jordan block here. The coefficient gW ( E2 , E2 ) ∼ 1/(6w3 ) diverges at the wall, so the metric in
+which A is self-adjoint stops being a metric on the Gram tangent space. The Jordan block lives in
+that degenerate frame.
+
+
+3.5   The fold unfolds the exceptional point
+
+Fix T and δ = w1 − w2 on the√joint condition (10), and vary w3 with w1 + w2 = 1 − w3 . Then A11
+and A12 = (t1 − t2 )(1 − δ2 )/ 3 are constant, A22 − A11 = w3 (t1 + t2 − 2t3 ), and
+                          D (w3 ) = (t1 + t2 − 2t3 )2 w32 + 4(t1 − t2 )2 (1 − δ2 ) w3 .                    (11)
+Theorem 7 (the branch point lives on the orientation double cover). [ DERIVED√         ] On the joint condition,
+                                                                 1                   1
+D has a simple zero at w3 = 0, so the two eigenvalues λ± = 2 ( A11 + A22 ) ± 2 D have a square-root
+branch point in w3 . In the signed coordinate,
+                                                       q
+         λ± (σ3 ) = λ∗ + 12 (t1 + t2 − 2t3 )σ32 ± 21 σ3 4(t1 − t2 )2 (1 − δ2 ) + (t1 + t2 − 2t3 )2 σ32 ,   (12)
+
+                                                       8
+Figure 3: The braid gate at the joint point t = (2, 1, 1.3), w1 − w2 = 0.4. Left: one loop of w3 around
+the wall point exchanges the two eigenvalues. Right: one loop of σ3 (two loops of w3 ) returns each
+eigenvalue to itself. The branch cover is the orientation cover.
+
+
+which is analytic in σ3 . Consequently:
+   (i) a loop of w3 around 0 exchanges the pair, a loop of σ3 around 0 does not, and the mirror σ3 7→ −σ3
+       exchanges the two analytic branches; √
+  (ii) the gap is |λ+ − λ− | = 2|t1 − t2 | 1 − δ2 |σ3 | + O(σ33 ), linear in the distance to the wall; at the wall
+       1 − δ2 = 4w1 w2 ;
+ (iii) for real σ3 of either sign the two eigenvalues are real.
+
+Proof. Substitute w3√= σ32 into             2             2     2                    2 2
+                               p(11): D = σ3 [4(t1 − t2 ) (1 − δ ) + (t1 + t2 − 2t3 ) σ3 ]. The bracket is
+positive near 0, so D = σ3 [ · ] with an analytic square root, which gives (12). A loop of w3 is
+half a loop of σ3 , which carries σ3 7→ −σ3 and exchanges λ± . A full loop of σ3 returns each branch.
+For real σ3 the bracket and σ32 are positive, so (iii) holds.
+
+    The braid gate BH-N-01 confirms each statement on the full operator at t = (2, 1, 1.3), δ = 0.4,
+where λ∗ = 2.6 and A12 = 0.484974. One loop in w3 (radius 10−3 ) swaps the pair and two
+loops restore it. The discriminant winds   √ +1 per loop, and one loop in σ3 does not swap. The
+measured gap/σ3 is 1.833030 against 2 0.84 = 1.833030 [ MEASURED ]. Figure 3 shows the two
+loops. Off the joint condition, D (0) = ( A11 − A22 )2 > 0, and every zero of D lies outside the closed
+physical segment, beyond the wall (negative w3 , that is, imaginary σ3 ) or beyond the opposite walls
+[ DERIVED AT THE WALL ; MEASURED ELSEWHERE ]. Part (iii) is the property that separates this wall
+from a spectral exceptional point (Section 8): along every physical path the spectrum stays real on
+both sides, including through the mirror. Over 41 values of t3 and 241 values of σ3 ∈ [−0.6, 0.6] the
+largest imaginary part is exactly 0 (BH-LIFT-05) [ MEASURED ].
+
+
+
+
+                                                        9
+3.6   The operator on the cover: a plain double point
+
+The Gram frame E1 , E2 is a frame of the tangent space of Σ4 . On the oriented cover the natural
+coordinates near the wall are (δ, σ3 ), and their coordinate vectors are
+                                             √                            √
+                  ∂δ = √1 E1 ,                             J = diag √1 , − 6 σ3 .
+                                                                               
+                                    ∂σ3 = − 6 σ3 E2 ,                                       (13)
+                             2                                               2
+
+The covering map has differential J, which is singular exactly at the wall. The transport lifted to the
+cover is B = J −1 AJ.
+
+Theorem 8 (the lift is regular and the wall point is diabolic). [ DERIVED ] With c = t1 + t2 − 2t3 ,
+                                                                                   !
+                                    (t1 + t2 ) − δ(t1 − t2 ) 2σ3 δc − (t1 − t2 )
+                        B(σ3 ) =                                                        ,                  (14)
+                                        − 21 σ3 (t1 − t2 )         2t3 + c σ32
+
+which is analytic in σ3 , including at the wall. B is self-adjoint for the pulled-back metric J ⊤ gW J, which is
+finite and positive at the wall, with ( J ⊤ gW J )σ3 σ3 → 1. On the joint condition B(0) = λ∗ I. Near that point
+                                                                                        !              !
+                                                                      0    2 ( δ 2 − 1)           0  0
+   B = λ∗ I + σ3 B1 + εB2 + O(σ32 , εσ3 ),         B1 = (t1 − t2 )                        , B2 =         , (15)
+                                                                     − 12         0               0 2
+
+with ε = t3 − t3∗√the departure from the joint condition. The two eigenvalues therefore meet at a cone: the
+gap is 2|t1 − t2 | 1 − δ2 |σ3 | along the wall direction and 2|ε| across the joint condition, linear in both.
+
+                                                −1
+                                                               √             −1
+                                                                                                  √
+Proof. B = J −1 AJ has entries A11 , J11           A12 J22 = − 12 σ3 A12 , J22  A21 J11 = − A21 /( 12 σ3 ) and
+A22 . Substituting Theorem 3 with w1 − w2 = δ and w3 = σ32 gives (14); the factor σ32 in A21
+cancels the pole. Self-adjointness transfers through any change of frame. The pulled-back metric
+is J ⊤ gW J; its σ3 σ3 entry is 6σ32 gW ( E2 , E2 ) → 6σ32 /(6w3 ) = 1, and its off-diagonal entry is O(σ3 ). At
+σ3 = 0 the diagonal entries are A11 and 2t3 , equal on (10). The expansion (15) follows from (14),
+using c − (t1 − t2 )δ = −2ε on the shifted condition. The off-diagonal entries of B1 have product
+(t1 − t2 )2 (1 − δ2 ), which gives the stated gap in σ3 , and B2 gives 2|ε|.
+
+    BH-LIFT-05 checks (14) against J −1 AJ to 6 × 10−17 at σ3 = 0.3, 0.05, −0.2, finds B(0) = 2.6 I
+exactly at the paper point, and measures the cone: gap 1.833030 × 10−3 at σ3 = √10−3 and
+2.000000
+ √       × 10−3 at ε = 10−3 [ MEASURED ]. The closed form agrees: at this point 2|t1 − t2 | 1 − δ2 =
+2 0.84 = 1.833030278, and BH-QUTRIT-18 measures the slope 1.833030278 [ DERIVED ; CHECKED ,
+BH-QUTRIT-18].
+    So the wall point has two honest descriptions. To the Gram observer, who uses the tangent
+space of Σ4 , it is a Jordan block with a square-root branch in w3 . On the oriented cover, where the
+operator is self-adjoint in a regular metric, it is a diabolic point: a plain double eigenvalue at the
+tip of a cone. The singular differential J of the covering map converts the second description into
+the first. That J has a simple zero at the wall is the fold of Theorem 2, now seen by the operator.
+Throughout, “Gram frame” and “cover” name these two spaces, not two bases of one space: no
+similarity changes a Jordan form, and none is claimed. Away from the wall A and B are similar; at
+the wall J is singular, so A on the tangent space of Σ4 and B on the tangent space of the cover are
+different operators, and A there is genuinely defective.
+
+
+
+
+                                                        10
+3.7    The declared operator decides
+
+A Jordan block in a given frame is a property of the declared operator and of that frame, not of
+the wall alone. Replace the Frobenius-closed choice T = diag(t) by the volume structure T = G −1 ,
+whose metric is the affine-invariant ⟨ H, K ⟩G = tr( G −1 HG −1 K ).
+Proposition 9. [ DERIVED ] With T = G −1 , A is self-adjoint for ⟨·, ·⟩G at every interior point, hence
+diagonalisable with real spectrum. Approaching the wall, three eigenvalues diverge like (1, 1, 2)/w3 and two
+stay finite. No Jordan block forms in any frame.
+
+Proof. ⟨ H, A(K )⟩G = tr( G −2 HG −1 K ) + tr( G −1 HG −2 K ) − 2 tr( G −1 K ) tr( G −1 H ). The first two terms
+exchange under H ↔ K by cyclicity and the third is symmetric. The divergence rates are measured:
+eigenvalues × w3 → (1.000, 1.000, 2.000) at w3 = 10−6 [ MEASURED ].
+
+    At the same wall, one declared operator gives a diabolic point that the Gram frame reads
+as a Jordan block, and the other gives a pole. The words “the wall” therefore always need the
+operator and the frame named alongside. This matters for any comparison with horizons, where
+the operator is fixed by physics.
+
+
+4     What survives the wall
+
+4.1    The contour keeps the ledger
+
+For a contour Γ enclosing the colliding pair and nothing else, the Riesz projector and the trace-log
+ledger
+             1                                           1
+                  I                                           I
+                                    −1
+    Ppair =               (z − A)        dz,       Lc =               log(c + z) Tr(z − A)−1 dz = log det(c + Apair ) (16)
+            2πi       Γ                                 2πi       Γ
+
+are analytic in the matrix entries for as long as Γ stays clear of the spectrum. Neither quantity uses
+a metric, and neither notices whether the enclosed eigenvalues are distinct, form a Jordan block
+in one frame, or meet at a cone in another. Individual eigenprojectors depend on the metric used
+to measure them. In the Gram frame  p with the Frobenius norm, a 2 × 2 block with off-diagonal
+entry A12 and gap g has ∥ P± ∥ = 1 + | A12 |2 /g2 up to O(σ32 ) corrections, so ∥ P± ∥ g → | A12 |. In
+the kinetic metric the same projectors are orthogonal (Theorem 4) and their norm is exactly 1.
+
+
+      w3       gap             Gram norm·gap            kinetic norm         count in Γ     Tr Ppair         ledger
+
+    10−2   1.83 × 10−1                   0.502311        1.000000                2        2.0000000000   2.562330546753
+    10−4   1.83 × 10−2                   0.485147        1.000000                2        2.0000000000   2.561872320543
+    10−6   1.83 × 10−3                   0.484976        1.000000                2        2.0000000000   2.561867737220
+      0           0                            —              —                  2        2.0000000000   2.561867690924
+
+
+The ledger column is log det(1 + Apair ). At t = (2, 1, 1.3), δ = 0.4, with Γ the circle of radius 0.25
+about λ∗ = 2.6 [ MEASURED ]. In the Gram frame the product ∥ P± ∥·gap tends to | A12 | = 0.484974:
+the divergence constant of a single projector is the Jordan coupling. In the kinetic metric nothing
+diverges (the Gram-frame norms themselves are 2.74, 26.47 and 264.58 at σ3 = 0.1, 0.01, 0.001). The
+ledger tends to 2 log(1 + λ∗ ) = 2 log 3.6 = 2.561867690924, its exact value at the wall point. The
+
+                                                                      11
+Figure 4: The record outlives the metric. Approaching the joint point along σ3 : one eigenprojector
+measured in the Gram frame diverges like 1/σ3 while the gap closes linearly; measured in the
+kinetic metric the same projector has norm 1. The pair projector keeps trace 2 and the ledger
+det(1 + Apair ) stays finite all the way to the wall, in every frame.
+
+
+ledger is smooth, not constant: it is a record, not a conserved charge. It needs no metric at all, and
+in that sense the record outlives the metric.
+    One hypothesis is visible in the data. At w3 = 10−1 the pair spreads to [2.33, 2.91] and the
+shear eigenvalue t2 + t3 = 2.3 enters any circle wide enough to hold the pair. The contour must
+isolate the cluster with a spectral margin, which is exactly the hypothesis of the persistence bounds
+(Appendix A, Lemma 18 and Theorem 19). With the margin in place, the map from operators to
+their Grassmannian projector data is locally Lipschitz, in any frame.
+    The same law holds on a real orbit. Along the Chenciner–Montgomery figure-eight of three
+equal masses, the shape passes through the collinear wall six times per period. There the metric
+                                   −2
+layer collapses: the rigidity R = λmin  diverges and reaches 2.5 × 1016 at the closest sampled point.
+Through all six crossings the contour count holds at 2 to 5.1 × 10−15 and the shifted trace-log equals
+log(1 + λmin ) + log 2 to 2.2 × 10−15 . With no shift the branch point of the logarithm sits inside
+the contour and the ledger fails, reaching −0.580 against the correct minimum log 2 [72] [ CITED
+MEASUREMENT ]. The hypothesis doing the work is a branch condition, not positivity.
+
+
+4.2   The orientation keeps the trace
+
+A configuration crossing the coplanar wall changes orientation. The Gram observer cannot see
+it, because G depends on σ32 only, but two other objects carry the record. The sign of det X is
+one. The other is the analytic labelling of the eigenvalue pair: by Theorem 7 the branch that was
+λ+ before the crossing continues analytically into the branch the Gram observer calls λ− . The
+
+
+                                                 12
+encounter leaves a Z2 record, readable as a monodromy, while every Gram-level quantity returns
+to its starting value. The same fold appears one dimension down. For three bodies in the plane, the
+three normalised mutual distances keep the shape of the triangle up to reflection and lose the sign
+of its oriented area: a triangle and its mirror image share one distance record, and their two sheets
+meet at the collinear configurations [41].
+
+
+The handed record cancels across the mirror. The pairing N − Tr( A† B) splits into a symmetric
+part, which is a distance and cannot tell a configuration from its mirror image, and an antisymmetric
+part. On projector tangents the antisymmetric part is Ω(V, W ) = Tr( P[V, W ]). For a real orthogonal
+projector family it vanishes identically, since Tr( PVW ) = Tr ( PVW )⊤ = Tr(WVP) = Tr( PWV ).
+In the Gram frame the wall’s eigenprojector P+ is oblique (it is orthogonal only for the kinetic
+metric, which varies from point to point), and there Ω does not vanish. Because P+ depends on σ3
+only through w3 = σ32 , ∂σ3 P+ = 2σ3 ∂w3 P+ , so Ω(∂σ3 P+ , ∂δ P+ ) is odd under the mirror [ DERIVED ].
+At t = (2, 1, 1.3), δ = 0.4:
+
+                      |σ3 |    Ω at +σ3       Ω at −σ3          symmetrised operator
+
+                      0.1     −27.257764    +27.257764                      < 10−11
+                      0.2     −6.799872     +6.799872                       < 10−11
+                      0.4     −1.685527     +1.685527                       < 10−11
+
+[ MEASURED ]. Each side of the wall is handed in the Gram frame, the two sides cancel exactly, and
+the handedness lives only in the split of the pair: on the pair projector, which is the identity on the
+shape block, Ω = 0. This is the behaviour of an object fixed by an involution, where every reading
+odd under the involution sums to zero while the even readings survive. Section 4.6 shows the same
+rule in knot invariants.
+
+
+4.3   The sign the cover keeps
+
+Theorems 7 and 8 settle the eigenvalues. The eigenvectors carry one more piece of information, a
+sign, and where that sign lives depends on which loop is taken and in which chart. Transport right
+and left eigenvectors biorthogonally, keeping u · v = 1 and moving v by the connection
+
+                                           u · dv                       R
+                                     a=           ,         v 7→ v e−       a
+                                                                                .                   (17)
+                                           u·v
+A change of frame v 7→ Fv, u 7→ F −⊤ u with
+                                          H F single-valued and invertible leaves u · v unchanged,
+changes a by an exact form, and leaves e− a unchanged. The frame J of (13) is not invertible at the
+wall, and that is where the two charts part company.
+
+Theorem 10 (two loops, two charts). [ DERIVED√ ] On   the joint condition (10), write c = t1 + t2 − 2t3 ,
+                   2      2    1 2 2              1
+Q(σ3 ) = (t1 − t2 ) (1 − δ ) + 4 c σ3 and p = Q + 2 c σ3 .
+  (i) Gram frame, complex loop. The analytic eigenvectors
+                                                  √          v = ( A12 , λ − A11 )⊤ and u = ( A21 , λ −
+           ⊤                  1
+      A11 ) of the branch λ = 2 ( A11 + A22 ) + σ3 Q satisfy
+
+                                                 p                      p + σ3 p′
+                                 u · v = 2 σ32       Q p,      aG =        √ dσ3 ,                  (18)
+                                                                        2σ3 Q
+
+                                                       13
+       a simple pole with residue exactly 12 . One loop of σ3 returns each eigenvector multiplied by −1; one
+       loop of w3 acts by a monodromy M with M2 = − I and M4 = I.
+  (ii) The same loop on the cover. For the lifted operator B the connection areg is holomorphic at the wall
+       point and the same loop returns +1. The two connections differ by
+
+                                                             u2 v2 dσ3
+                                               aG = areg +              ,                                      (19)
+                                                             u · v B σ3
+
+       where u2 v2 /(u · v) is the share of the eigenvector pairing carried by the folded direction ∂σ3 . At the
+       wall point it equals 12 exactly, because B1 in (15) has zero diagonal. The residue 12 in (i) is therefore the
+       simple zero of det J weighted by the half of each eigenvector that lies across the fold.
+ (iii) Real loop through the mirror. On the cover, take a real loop in (σ3 , ε) that encircles the wall point.
+       It must pass through σ3 < 0, the mirror configurations. Along it the eigenvalues stay real and distinct,
+       and a continuously chosen real eigenvector returns reversed: the eigenline has holonomy −1. A real
+       loop that does not encircle the point returns +1.
+ (iv) The Gram observer cannot see (iii). The Gram image of the loop in (iii) lies in w3 ≥ 0 and retraces
+       itself, so it returns +1. No loop in w3 ≥ 0 encircles the wall point.
+                                                                                                   √
+Proof. (i) On the joint condition A12 is constant and A22 − A11 = c σ32 , so λ − A11 = σ3 p and √3(t1 −
+t2 ) A12 = (t1 − t2 )2 (1 − δ2 ) = Q − 41 c2 σ32 . Then u · v = A12 A21 + σ32 p2 = σ32 (2Q + cσ3 Q) =
+      √
+2σ32 Q p. Since dv =H (0, d(σ3 p)), u · dv = σ3 p ( p + σ3 p′ ) dσ3 . The residue is p(0)/(2 Q(0)) = 12 ,
+                                                                                             p
+
+so aG = iπ and e− aG = −1. A loop of w3 is half a loop of σ3 , carrying λ+ into λ− , so M2 = − I
+     H
+and M4 = I. (ii) The eigenvectors of A = JBJ −1 are vG = Jv and uG = J −⊤ u for eigenvectors
+v, u of B, so uG · vG = u · v and uG · dvG = u · dv + u · ( J −1 dJ )v. With J −1 dJ = diag(0, dσ3 /σ3 ) this
+is (19). B is analytic with B(0) = λ∗ I, so its eigenvectors near 0 are analytic continuations of those
+of B1 , the pairing is nonzero, and areg is holomorphic. For a 2 × 2 matrix with zero diagonal and
+off-diagonal entries β, γ, with eigenvalue µ, µ2 = βγ, v = ( β, µ) and u = (γ, µ), so u · v = 2µ2
+and u2 v2 = µ2 , a share of 12 . (iii) In coordinates orthonormal for the pulled-back metric at the wall
+                                                                                            √
+point, σ3 B1 + εB2 has traceless part −ε σz + κσ3 σx (Pauli matrices) with κ = |t1 − t2 | 1 − δ2 , a real
+symmetric family whose eigenvector turns through half the angle that (ε, κσ3 ) turns. One full turn
+of the parameter point reverses the eigenvector. (iv) w3 = σ32 maps the loop onto an arc in w3 ≥ 0
+traversed out and back, which is contractible away from the wall point.
+
+    The check BH-LIFT-05 confirms each part at t = (2, 1, 1.3), δ = 0.4. For a complex loop of
+radius 0.02 in σ3 : Gram frame −1.00012, regular frame +1.00000. The folded share at the wall point
+is 0.500000000000 on both branches. For a real loop of radius 0.05 in (σ3 , t3 ) around (0, 1.3), the
+eigenline orientation in the kinetic metric is −1.000000000 on the cover and +1.000000000 in the
+Gram frame. For the same loop moved to centre σ3 = 0.2 it is +1 in both [ MEASURED ]. Figure 5
+shows all three.
+    So the cover does keep a sign. It is not the complex-loop sign, which is the trace the fold leaves
+on the Gram observer’s eigenvectors, half a unit of flux per simple zero of det J. It is the sign of
+a conical intersection of a real self-adjoint family. That is the Herzberg–Longuet-Higgins sign of
+molecular physics [21], the real case of Berry’s phase [22]. Here it is carried around a point that
+only the oriented configuration space can encircle, because the loop has to pass through the mirror.
+The order-four monodromy around a generic exceptional point, with its geometric phase, is known
+and has been observed in microwave cavities [16, 17]. What is specific here is that both signs occur
+at the same point and are told apart exactly by the fold.
+
+
+
+                                                        14
+Figure 5: Two loops, two charts, at t = (2, 1, 1.3), δ = 0.4. (a) A complex loop of σ3 about the wall
+point: the transported phase runs to −π in the Gram frame and stays at 0 on the cover. (b) A real
+loop on the cover in (σ3 , t3 ) about the wall point, passing through the mirror side σ3 < 0. The
+eigenline (kinetic-orthonormal coordinates) turns half a turn and comes home reversed. (c) The
+Gram observer’s image of the same loop lies in w3 ≥ 0 and retraces itself, so it carries no sign.
+
+                                                                                                     √
+Beside a Majorana exchange. Exchanging two Majorana modes γ1 , γ2 acts by R = (1 + γ1 γ2 )/ 2,
+that is R = eπγ1 γ2 /4 [18]. Then R2 = γ1 γ2 , ( R2 )2 = − I and R8 = I, relations checked on four modes
+in the Jordan–Wigner representation [ MEASURED ]. The Gram-frame monodromy M of a w3 loop
+obeys the relations of the double exchange R2 : it exchanges, M2 = − I and M4 = I. A Majorana
+pair is fixed by charge conjugation, and the wall point is fixed by the mirror. The comparison is
+structural. Unlike a Majorana sign, which belongs to the representation, the Gram monodromy
+belongs to a chart. The chart-free sign at this point is the real conical one of part (iii) [ STRUCTURAL
+COMPARISON ].
+
+
+4.4   Majorana stars and the Petrov types
+
+Majorana represented a spin-j state by 2j points on the sphere, the roots of a polynomial [23]. A
+Weyl tensor is a spin-2 object, and its four points are its principal null directions. The algebraic
+classification of spacetimes is the classification of how those four stars coincide [24, 25]. This gives
+the black-hole side a precise object with which to compare the two readings of our wall point.
+   Represent the Weyl spinor by the traceless complex symmetric 3 × 3 matrix Q acting on self-dual
+bivectors, and its stars by the roots of
+
+             ψQ ( z ) = n ( z ) ⊤ Q n ( z ) , n(z) = 1 − z2 , i (1 + z2 ), −2z ,
+                                                                              
+                                                                                 n · n = 0.    (20)
+
+Because n(z) is null, the trace part of Q drops out, and Q 7→ ψQ is linear from the five traceless
+directions to binary quartics.
+
+Proposition 11 (stars fix the Jordan form). [ DERIVED ; CHECKED , BH-PETROV-06] The map Q 7→
+ψQ is invertible; in the basis diag(1, −1, 0), diag(1, 1, −2), ei e⊤        ⊤
+                                                                   j + e j ei its determinant is 3072. The
+multiplicities of the four stars fix the Jordan structure of Q:
+
+
+
+
+                                                   15
+                 stars            Petrov type   Jordan structure of Q
+
+                 four distinct    I             three distinct eigenvalues, diagonalisable
+                 one double       II            one 2 × 2 Jordan block
+                 two double       D             eigenvalues (λ, λ, −2λ), diagonalisable
+                 one triple       III           one nilpotent 3 × 3 block
+                 one quadruple    N             nilpotent, Q2 = 0, blocks (2, 1)
+
+    The correspondence is the classical one [26]; the check builds Q from prescribed stars and reads
+the Jordan structure from ranks of powers.
+    How each degeneracy unfolds. Split the double star of a type II quartic by a separation      √ δ. The
+quartic’s coefficients move by ϵ ∝ δ2 , and the gap of the colliding pair of Q grows like ϵ, that is,
+linearly in δ: gap/δ = 0.800000 at δ = 10−1 , . . . , 10−4 for the configuration in the check [ MEASURED ].
+The coefficients are the even observable and the star separation is the signed coordinate. This is the
+fold again, now in the space of Weyl tensors. Type II is a genuine Jordan block of Q; the stars unfold
+its square-root branch without removing the block. Split both double stars of a type D quartic
+symmetrically instead, and the double eigenvalue of Q splits quadratically: gap/δ2 = 0.250000
+[ MEASURED ]. Type D is diagonalisable, so its gap is linear in the quartic’s coefficients, and those
+move by δ2 : the degeneracy is protected to first order.
+   Kerr. In the Kinnersley tetrad the only nonzero Weyl component of the Kerr metric is Ψ2 =
+− M/(r − ia cos θ )3 [27], so its stars are two doubled pairs at every point. The check builds Q at three
+points with M = 1, a = 0.7 and finds type D each time, eigenvalue ratio −2 to 10−9 [ MEASURED ].
+The Kerr exterior, horizon included, is a type D object: a degenerate but diagonalisable Weyl
+operator, a diabolic rather than an exceptional degeneracy. The marginally trapped surface operator
+gives the same answer by a second route: its principal eigenvalue is always real and simple [8].
+    The comparison now reads cleanly. Our wall point read in the Gram frame looks like type II: a
+Jordan block with a square-root branch in the even coordinate, unfolded by the signed one. Read
+on the cover it is a diabolic point, like type D. The gap laws differ, which is a real difference: our
+cover point is a cone, linear in both directions, while D splits quadratically under the symmetric
+splitting (Figure 6). The two operators are different objects. The comparison is between Jordan
+structures and unfolding exponents, not an identification of a Weyl tensor with a transport operator
+[ STRUCTURAL COMPARISON ].
+    The three-body shape sphere shows why the two gap laws differ. With equal masses, the
+equilateral configuration is fixed by the Z3 relabelling of the bodies, and there the linear splitting
+vanishes: the gap closes quadratically (gap/ϑ2 → 1.000000) and the soft eigendirection returns with
+holonomy +1. Break the symmetry with masses (1, 2, 3) and the degeneracy becomes a genuine
+cone: the gap closes linearly (gap/r → 2.16280) and the eigenvector returns negated, −1.000000 at
+every radius tested [72] [ CITED MEASUREMENT ]. The two quadratic laws have different causes. For
+Kerr’s type D it is the one above, a diagonalisable degeneracy whose coefficients move by δ2 . On
+the shape sphere it is a property of this operator at a Z3 -fixed point, not of the symmetry alone:
+a degeneracy fixed by Z3 can also split linearly, as in the E ⊗ e Jahn–Teller problem [94], and the
+holonomy +1 is the mark that the linear term vanishes here. Breaking the symmetry gives the
+generic cone, which is what our cover point is [ STRUCTURAL COMPARISON ].
+
+
+
+
+                                                    16
+Figure 6: Majorana stars and Petrov types. (a) The multiplicities of the four principal null directions
+fix the Jordan form of the Weyl operator Q; Kerr is type D at every point. (b) How the degeneracies
+unfold: toward type II the gap is linear in the star separation (the stars unfold a genuine Jordan
+block); toward type D it is quadratic (diagonalisable). The wall point read on the cover is diagonal-
+isable with a linear gap, a cone.
+
+4.5   Ramanujan’s shadow: the divergence cancels in the pair
+
+In his last letter to Hardy, Ramanujan described functions he called mock theta functions by their
+behaviour at the roots of unity. One of them is
+                   2
+               qn                           (q; q)∞
+ f (q) = ∑            2
+                        ,         b(q) =             = (1 − q)(1 − q3 )(1 − q5 ) · · · (1 − 2q + 2q4 − · · · ). (21)
+         n≥0 (− q; q )n                    (−q; q)2∞
+
+As q approaches a root of unity ζ of even order 2k along the radius, f and the modular function b
+each blow up, but the combination f (q) − (−1)k b(q) stays bounded. Folsom, Ono and Rhoades
+proved this and identified the limit as a finite sum at the root of unity [28]:
+
+                     lim f (q) − (−1)k b(q) = L(ζ ) = −4 ∑ (−ζ; ζ )2n ζ n+1 ,
+                                              
+                                                                                              (22)
+                            q→ζ                                         n ≥0
+
+which terminates as soon as a factor 1 + ζ j vanishes. The bounded value is the visible trace of
+the mock theta function’s shadow, the modular correction that makes it a harmonic Maass form
+[29, 30].
+    BH-SHADOW-07 computes both functions along the radius at working precision set from their
+size, using Gauss’s and Euler’s series for b [ MEASURED ]:
+
+                       ζ      1 − |q|      log10 | f |          f − (−1)k b             L(ζ )
+
+                   −1             10−3      180.26              3.996012                  4
+                   −1        3 × 10−4       597.24              3.998801
+                     i       3 × 10−4       150.67       0.002390 + 3.994025 i           4i
+                                                                                          √
+                  e iπ/3     3 × 10−4        67.91       −1.988709 − 3.450721 i     −2 − 2 3 i
+
+                                                           17
+Two numbers of size 10597 cancel to 3.9988. A three-point extrapolation in 1 − |q| gives 3.9999999,
+0.0000022 + 3.9999947 i and −1.9999547 − 3.4640476 i, against L(ζ ) = 4, 4i and 4e−2πi/3 .
+    The pattern is the one of Section 4. Each member of a pair diverges at the special point, and
+the pair has a finite, exact value there. At the wall the individual eigenprojectors diverge in the
+Gram frame and the pair projector and ledger stay finite. At the root of unity f and b diverge
+and their signed difference lands on a finite sum. For f itself the analogy is one of bookkeeping,
+not mechanism: this mock theta function has no transport operator behind it [ STRUCTURAL
+COMPARISON ]. In the counting of black-hole microstates, however, mock modularity does come
+from a wall.
+
+
+Where black holes meet mock modularity. Dabholkar, Murthy and Zagier showed that the
+function counting quarter-BPS black-hole states in N = 4 string theory splits canonically into two
+parts [58]. One is a mock Jacobi form, whose coefficients count single-centred black holes, which
+are immortal. The other is an Appell–Lerch sum, which counts multi-centred bound states. Those
+bound states come apart when the moduli cross walls of marginal stability, and that wall-crossing
+is where the mock behaviour comes from. Adding the shadow’s non-holomorphic completion
+restores the modular symmetry that holography expects. Their family contains almost all known
+mock modular forms, Ramanujan’s among them. So the pattern of this subsection has a black-hole
+instance with a mechanism: a single piece fails a symmetry, and the piece that restores it is exactly
+what a wall crossing removes. These walls lie in the moduli space of the theory, not in spacetime
+and not at a horizon. They are a third kind of wall, beside the two of Section 8, and no identification
+with the coplanar fold is made [ CITED RESULT; STRUCTURAL COMPARISON ].
+
+
+The mirror joins this subsection to the next. Reversing the orientation of a three-manifold sends
+q to q−1 in its quantum invariants, which is the knot mirror of Section 4.6. For the Brieskorn spheres
+the two orientations land on two different kinds of function. For one orientation the q-series
+invariant Ẑ is a false theta function. For the reversed orientation it is conjectured to be a mock
+theta function, with Σ(2, 3, 7) worked out in detail [59, 60]. On the false-theta side, the strong
+quantum-modularity conjecture for the Witten–Reshetikhin–Turaev invariants of every Brieskorn
+homology sphere is now proved [61]. These spheres are built from the knots of the next subsection:
+1/n surgery on the torus knot T ( p, q) gives Σ( p, q, | pqn − 1|) [62], so ±1 surgery on the trefoil gives
+the Poincaré sphere Σ(2, 3, 5) and Σ(2, 3, 7) [ DERIVED ; BH-KNOT-14]. The orientation reversal
+that separates the false side from the mock side is the same sign flip that carries a configuration
+to its mirror image at the coplanar wall (Theorems 2 and 10). Two cautions: the mock functions
+in this link are of Ramanujan’s seventh order, not the third-order f above, and the mock side is a
+conjecture supported by computation. Neither is a transport operator [ CITED RESULT; STRUCTURAL
+COMPARISON ].
+
+
+4.6   The mirror rule in knots
+
+Quantum knot invariants evaluated at roots of unity show the mirror rule of Section 4 with no
+transport at all. Take q = e2πi/N . The Kashaev invariant of the figure-eight knot is ⟨41 ⟩ N =
+∑kN=−01 |(q; q)k |2 , and the Kontsevich–Zagier series F (q) = ∑n≥0 (q; q)n terminates at a root of unity
+and gives the Kashaev invariant of the trefoil up to conjugation [32, 31]. The mirror replaces q by
+q−1 , which conjugates both.
+Proposition 12 (the mirror rule, checked). [ MEASURED , BH-KNOT-08]
+
+                                                    18
+Figure 7: Ramanujan’s radial limits. (a) Along the radius toward −1, i and eiπ/3 , the mock theta
+function f and its modular partner b each blow up (to 10597 at 1 − |q| = 3 × 10−4 toward −1).
+(b) The signed difference f − (−1)k b converges to the finite sum L(ζ ), with error proportional to
+1 − | q |.
+
+
+   (i) The figure-eight knot is amphichiral. Its invariant is real (imaginary part 10−13 of the real part at
+       N = 200), its signature is 0, and it grows exponentially with rate set by its hyperbolic volume:
+       with the known N 3/2 and 3−1/4 factors removed, 2π      N log⟨41 ⟩ N gives 2.029889 at N = 800, against
+       Vol(41 ) = 2.029883 [33].
+  (ii) The trefoil is chiral. Its invariant is not real, the mirror conjugates it, its signature changes sign (−2
+       and +2), and it grows only like a power: | F (e2πi/N )|/N 3/2 = 1.000012 at N = 800. Its complement
+       has no hyperbolic volume.
+ (iii) The torus knot T (3, 4), which is 819 , is chiral as well, and it shows that the trefoil’s row is a class. Its
+       Alexander polynomial is t6 − t5 + t3 − t + 1, its genus is 3, and its Jones polynomial is q3 + q5 − q8
+       up to the mirror [ DERIVED ]. Its invariant at q = e2πi/N , computed from the Rosso–Jones formula
+       after the formula reproduces the unknot, both Jones polynomials and the trefoil series above, grows
+       like a power with no volume, and the mirror conjugates it. The constant in front of N 3/2 is where it
+       differs from the trefoil: it depends on N modulo 16, taking sixteen values from 0.0858 at N ≡ 0 to
+       2.9142 at N ≡ 8, symmetric under r 7→ 16 − r and repeating to 10−4 along each class [ MEASURED ,
+       BH-KNOT-14]. The trefoil has a single constant. Its ±1 surgeries give Σ(3, 4, 11) and Σ(3, 4, 13)
+       [62]. A molecular 819 has been made by self-assembly [64], and the modular structure of torus-knot
+       invariants is treated in [63].
+
+    At a configuration fixed by the mirror, every reading odd under the mirror vanishes (the
+signature, the imaginary part, the handed part Ω summed across the wall), while the even readings
+survive, and the volume and the ledger are among them. The same rule appears in a fermion chain:
+the boundary offset of a half-filled Rice–Mele chain is exactly the part odd in the staggering, and a
+boundary-preserving particle–hole conjugacy protects its zero [57]. Figure 8 shows the three knots.
+
+
+
+
+                                                        19
+Figure 8: Knots at roots of unity. (a) The figure-eight knot, fixed by the mirror: its Kashaev invariant
+is real and grows at the rate of its hyperbolic volume 2.029883. (b) The trefoil, chiral: its invariant
+grows like N 3/2 with a single constant and no exponential rate, and the mirror conjugates it. (c)
+The torus knot 819 = T (3, 4): also power growth with no volume, but the constant depends on N
+modulo 16; three runs of sixteen consecutive N fall on the same sixteen values.
+
+4.7   Transients and the transverse oscillator
+
+On the black-hole side the transient story is the literature’s [1, 5, 4, 6]. Onthe shape side, a
+                                                                                            b µ
+near-defective block in a given frame sizes its own transients exactly. For Jµ =            0 b
+                                                                                                  ,
+                                                               p
+                                       − Jµ t            −bt        4 + µ2 t2 + | µ | t
+                                  ∥e            ∥2 = e                                  ,             (23)
+                                                                         2
+so transient growth above 1 occurs exactly when |µ|/b > 2 (Appendix A). At the joint point,
+read in the Gram frame, |µ|/b = 0.4850/2.6 = 0.1865: there is no transient amplification, only a
+slowed decay [ DERIVED ; VALUE MEASURED ]. In the kinetic metric the operator is self-adjoint and
+∥e− At ∥ = e−λmin t , with no transient at all. The choice of norm is structural on both sides [4]. The
+classical bound on such transients is Kreiss’s [88].
+     Three refinements come from companion papers. The ε-pseudospectrum of Jµ is exactly the
+                 p
+disk |λ − b| < ε|µ| + ε2 . An input confined to the interface coordinate, the model of a prescribed
+hit rather than the optimal state, grows above its starting size only for |µ|/b > κr = 2.48527, above
+the optimal-state threshold 2; a black hole struck by infalling matter receives a prescribed kick, so κr
+is the relevant test. And the same block is approached at two rates: diagonal detuning collapses the
+eigenvector linearly, a reverse coupling collapses it as a square root [73] [ CITED ; DERIVED THERE ].
+On a real orbit, the figure-eight amplifies perturbations 45.7-fold in energy within one period, with
+mean gain 10.58 in the quartile of the orbit nearest the collinear wall and 26.10 in the quartile
+farthest from it [72] [ CITED MEASUREMENT ]. Transients live away from the geometric wall, as they
+do here. Persistence of structure over vectors is measured by the overlap C (∆) = Tr P(t) P(t + ∆):
+observable channels are those with C (∆) → rank P.
+    Where a confining stiffness ω 2 acts across the wall, the √ transverse motion ÿ + ω √
+                                                                                           2 y = 0 at
+                  1 2    1 2 2
+fixed energy E = 2 ẏ R+ 2 ω y has displacement amplitude 2E/ω, velocity amplitude 2E, and
+accumulated phase ω dt [ DERIVED ]. A stiffness growing without bound therefore suppresses
+the displacement as ω −1 at fixed energy, while the velocity amplitude is fixed and the phase keeps
+counting. On Σ4 the kinetic metric supplies no such stiffness, since curvature is finite in σ3 . What
+
+                                                               20
+looks like suppression in the Gram coordinate is the fold law (4). A physical potential that stiffens
+toward coplanarity would be extra input, and the statement above is its conditional form.
+    Ordinary physics supplies that input. Any potential built from the mutual distances is a function
+of G, because the squared distances are linear in its entries, and in the fold chart G depends on σ3
+only through w3 = σ32 . Such a potential is therefore even under orientation reversal. The wall is
+always a transverse critical point, with stiffness
+
+                                           ∂2 V         ∂V
+                                    ω2 =      2
+                                                     =2                                              (24)
+                                           ∂σ3 σ3 =0    ∂w3 w3 =0
+
+[ DERIVED ]. The factor 2 is the chain rule through w3 = σ32 , and since the metric in the signed
+coordinate is dσ32 at the wall (Theorem 2), ω is a frequency in the kinetic metric. Two realisations
+follow.
+    A thin disk. Bodies held near a plane by an external field feel V = 12 ν2 ∑i mi z2i , with the centre
+of mass in the plane. The sum is the zz entry of XX ⊤ , whose eigenvalues are those of G, so
+its minimum over orientations is the smallest of them, w3 . At that orientation V = 12 ν2 σ32 : the
+transverse frequency of the shape is exactly the disk’s vertical frequency ν, and at fixed energy the
+out-of-plane amplitude falls as ν−1 [ DERIVED ; CHECKED , BH-QUTRIT-18]. The check confirms
+the minimum to 2 × 10−16 and the identity ∑i mi z2i = ( XX ⊤ )zz on explicit bodies.
+    Newtonian gravity. At fixed moment of inertia the shape potential of four equal masses, U =
+− ∑i< j 1/rij with unit masses and unit gravitational constant, stiffens toward coplanarity on an
+open set of flat shapes: ∂U/∂w3 > 0 at all 400 sampled flat configurations, the smallest value
++1.89, and at all of 20 000 more [ MEASURED , BH-QUTRIT-18, BH-STIFF-19]. Like charges do the
+opposite, ∂U/∂w3 < 0 at every sample, so for them the wall is a transverse maximum. The sign
+is decided shape by shape. A flat shape of four unit masses has exactly one out-of-plane shape
+direction c, orthogonal to the constant vector and to both in-plane coordinates; lifting along c and
+rescaling back to I = 1 gives
+
+                                   ∂U    1h    ( c i − c j )2         1i
+                                   ∂w3
+                                       =    ∑
+                                         2 i< j |c|2 rij3
+                                                              − ∑    r
+                                                                                                     (25)
+                                                                i < j ij
+
+[ DERIVED ; CHECKED , BH-STIFF-19]. The first term is the lift stretching the pairs that c separates,
+the second the cost of shrinking back to fixed I. The rhombus shows √        that the second term can
+win.
+   √ With  diagonals    in ratio k  ≤  1, every edge has length 1/    2  at I = 1, and (25) becomes
+1
+          p
+             (1 + k )/2 (1 + 1/k) . It vanishes where (1 + k )(1 + k) = 64k2 , at k ∗ = 0.144557
+                                                               2           2
+                                    
+                     2
+2 4 2−
+[ DERIVED ; CHECKED , BH-STIFF-19]. Gravity therefore stiffens the rhombus toward its plane
+only for k > k ∗ ; an elongated rhombus with one close pair, k < k ∗ , sits on a transverse maximum,
+as like charges do (Figure 9b). The square is an exact control. Lifting alternate corners by ±h at
+I = 1 moves √ along the path of Theorem 2(ii) with w3 = 4h2 , and expanding the six distances gives
+U = U0 + (2 2 − 1) w3 + O(w32 ). By (24) the transverse frequency is
+                                           q √
+                                      ω = 2(2 2 − 1) = 1.912290                                   (26)
+
+       √ ; CHECKED , BH-QUTRIT-18], and a transverse kick of energy E lifts the square at most
+[ DERIVED
+|σ3 | = 2E/ω
+          √   out of its plane. Lifted all the way, the square becomes a regular tetrahedron at
+σ3 = ±1/ 3, one on each side of the wall: a mirror pair with the same G (Figure 9).
+
+
+
+                                                    21
+Figure 9: A potential that stiffens toward coplanarity. (a) The square lifted at fixed moment of
+inertia, in the signed coordinate σ3 . Gravity (blue) and like
+                                                             √ charges2 (orange) are both even in σ3 , as
+every distance potential
+                    q √    is; at the wall they follow  ±( 2  2 − 1)σ3 (dashed), so gravity holds the
+square with ω = 2(2 2 − 1) and like charges push it out. The ends are the regular tetrahedron
+and its mirror image, which have the same Gram matrix. (b) The rhombus with diagonals in ratio
+k, lifted by raising one diagonal and lowering the other: the stiffness (25) at the wall. Gravity
+stiffens only for k > k ∗ = 0.144557; like charges have the opposite sign throughout. Computed by
+BH-FIGS-V8-5 from the formulas of BH-QUTRIT-18 and BH-STIFF-19.
+
+
+4.8   What fidelity measures on the shape space
+
+Theorem 1 makes Σ4 the state space of a real qutrit, with ρ = G. Two quantities of quantum
+information then acquire mechanical meanings, and a third shows which observer they belong to.
+    Fisher information is kinetic energy. The quantum Fisher information of a curve of states is four
+times its Bures metric [91], so along any shape motion FQ = 4 g( Ġ, Ġ ). At unit moment of inertia
+the shape kinetic energy is K = 12 g( Ġ, Ġ ), and therefore
+
+                                                 FQ = 8K :                                           (27)
+
+the quantum Fisher information of a moving configuration is eight times its shape kinetic energy
+[ DERIVED ; CHECKED , BH-QUTRIT-18]. The check computes g without any formula, as the
+smallest | Ẋ |2 that produces Ġ, and finds FQ /g = 4 to 10−11 on 200 random motions.
+                                                                        p √ √ 2
+    The wall distance is a Bures angle. With the fidelity F (ρ, σ) = Tr    ρ σ ρ [92, 93], the coplanar
+                                                                          √     q           √
+configuration diag( 2 , 2 , 0) and W (ε) of Theorem 2(ii) commute, so F = 2 12 · 1−
+                       1 1                                                             ε
+                                                                                     2 =      1 − ε and
+                                                 √                √
+                                        arccos       F = arcsin       ε.                             (28)
+
+The finite distance to the wall is the Bures angle between the flat configuration and the lifted one
+[ DERIVED ; CHECKED , BH-QUTRIT-18], to 3 × 10−14 .
+    Fidelity is the Gram observer. A configuration and its mirror image have the same G, so their
+fidelity is exactly 1. On the orientation cover they are 2 arcsin |σ3 | apart along the fold path through
+the wall [ DERIVED ; CHECKED , BH-QUTRIT-18]. Every function of G, fidelity included, is blind to
+
+                                                      22
+orientation; only the cover separates the pair, as it keeps the sign of Section 4.3. The two tetrahedra
+at the ends of Figure 9 are such a pair.
+
+
+5     A one-way boundary
+
+5.1   Interface Schur complement
+
+Partition a transport operator into a boundary block and the two sides it separates,
+                                                       
+                                             A B 0
+                                                       
+                                        K= C DΣ F  .
+                                                        
+                                                      0        G   E
+
+Eliminating both sides gives the effective boundary operator
+
+                           KΣ (z) = DΣ − z − C ( A − z)−1 B − F ( E − z)−1 G,                           (29)
+
+in which the interior and exterior loadings enter additively (Appendix A). A boundary is one-way
+when one loading vanishes because one coupling does, that is, when the operator is block-triangular
+across it. That is what Theorem 6(i) gives at the coplanar wall in the Gram frame. The Schur load
+A12 A21 /(z − A22 ) that the transverse direction places on the in-wall direction vanishes like σ32 .
+                                          −1
+Equivalently, the resolvent entry (z − A)21  = A21 /[(z − A11 )(z − A22 ) − A12 A21 ] vanishes, while
+        −1
+(z − A)12 does not [ DERIVED ].
+    The same elimination has a determinant version, proved in the author’s offset paper [57]. For a
+Gaussian fermion state with regional covariance 0 < C < I, the offset τ = log det( I − C )/ det C
+is the log-odds of an empty region against a full one. When one site is added to a protected even
+block, the determinant of the whole interior cancels, and eτ = s0 /s1 is the ratio of two scalar Schur
+complements on the added site, its conditional vacancy and occupation. There the boundary holds
+the record exactly, as a ratio of two boundary numbers. The interior still enters those numbers
+through the inverse of its block, so this is a reduction to boundary data, not a proof that only a few
+sites matter [ CITED RESULT, [57], T HEOREM 8].
+
+
+5.2   Matched load: the boundary that returns nothing
+
+Let L be passive, Herm L = 12 ( L + L∗ ) ⪰ 0, with boundary and interior blocks b, i.
+                                                                                            −1
+Proposition 13 (Schur–Cayley boundary).
+                                       [ DERIVED ] The boundary impedance Zb = Lbb − Lbi Lii Lib
+                                           I
+satisfies Zb = W ∗ LW with W =        − Lii−1 Lib   , so Herm Zb = W ∗ (Herm L)W ⪰ 0 with no normality
+assumption. The scattering matrix Sb = ( Zb − I )( Zb + I )−1 obeys
+
+                   I − Sb∗ Sb = 4 (WVb )∗ Herm L (WVb ) ⪰ 0,           Vb = ( Zb + I )−1 ,              (30)
+
+so ∥Sb ∥ ≤ 1. The power not returned is the pullback of the interior dissipation, and Sb = 0 exactly for the
+matched load Zb = I.
+
+   The proof is in Appendix A; the identities hold to 2.4 × 10−15 on random passive samples,
+with largest ∥Sb ∥ = 0.901 [ MEASURED , BH-SPINE-09]. A perfect absorber is a matched load.
+
+                                                          23
+Two cautions come with this. No reflection is not full absorption, since transmitted, reflected
+and absorbed power must be counted separately. And a matched load is a statement about an
+impedance, not about causality. As a model of a one-way membrane it is the honest one, at the
+structural grade.
+    The horizon is a matched load. In the membrane description of a black hole, the stretched horizon
+carries a surface resistivity R H = 4π in Gaussian units with c = 1, which is the impedance of empty
+space, 376.73 Ω, and its tangential fields obey B H = E H × n, the relation of a plane wave in vacuum
+[42, 43, 44]. This is the resistance that closes the circuit in Levin’s black-hole pulsar, where a black
+hole moving through a magnetic field drives currents through its own horizon [45]. Normalised
+by the vacuum impedance the horizon load is Zb = 1, and the Cayley map gives Sb = 0: the
+horizon returns nothing, the matched load of Proposition 13. Converting 4π/c from Gaussian units
+gives 376.7303135 Ω = µ0 c, a unit identity rather than a measurement, and Sb = ∓ 13 at Zb = 12
+and 2 [ DERIVED ; CHECKED , BH-MATCHED-12]. The membrane sources state the resistivity
+and the plane-wave relation; reading them as zero reflection is the Cayley statement Sb (1) = 0,
+so the comparison is structural [ STRUCTURAL COMPARISON , SOURCED ]. Read the Smith chart
+as a Poincaré disk, where the distance from the centre, 2 artanh|Γ|, measures mismatch [76]: the
+matched horizon sits at the centre, at zero distance. The match belongs to the horizon surface, not to
+the hole seen from far away: outside the horizon the potential barrier reflects most long-wavelength
+radiation, and the greybody factors that count what crosses it vanish as ωM → 0 [95]. A wave that
+reaches the horizon is not returned; a wave from infinity mostly never reaches it.
+
+
+5.3   The contractive pullback, and one tensor doing two jobs
+
+The scattering matrix Sb is a contraction, and there is a second way to say so that does not mention
+the interior. Let the incoming and outgoing waves be the two halves of an ambient space with the
+indefinite form J = diag( I, − I ), and let G = SIb map an input to the pair (input, response), the
+graph of the response. Then
+
+                           G ∗ J G = I − Sb∗ Sb = 4 (WVb )∗ Herm L (WVb ).                           (31)
+
+[ DERIVED ; CHECKED , BH-SPINE-09], to 2.4 × 10−15 on random passive samples. The boundary’s
+response graph pulls the ambient form back onto itself, and contractivity is the statement that
+this pullback is positive. The same quadratic form is also the pullback of the interior dissipation
+through the lift WVb . Two pullbacks, one through the boundary’s own graph and one through the
+interior, give the same form. In this precise sense the boundary subspace has a pullback of its own,
+and it agrees with the one the interior supplies. The graph reading is the operator-graph language
+of Nag and Sullivan [36]; a period-map interpretation would need more structure than is used here.
+    One tensor, two jobs. In general relativity one tensor, the metric gµν , is both the ruler and the
+potential whose derivatives give the connection and the curvature. The premetric programme
+separates these, keeping the field equations metric-free and adding the metric later as a constitutive
+law [34]. The projector geometry used here takes the other route. For a family of projectors P( x )
+the quantum geometric tensor
+
+                                 Q ab = Tr P ∂ a P ∂b P = gab − 2i Ω ab
+                                                       
+                                                                                                  (32)
+
+carries the metric in its real part and the curvature in its imaginary part [35]. It is positive semidefi-
+nite, and positivity ties the two jobs together:
+
+                                            |Ω12 | ≤ 2 det g
+                                                      p
+                                                                                                     (33)
+
+                                                   24
+in any two parameters [ DERIVED ; CHECKED , BH-SPINE-09]; on 200 random two-parameter
+families of states the smallest slack is 1.0 × 10−3 . An independently assigned Hermitian form
+g − 2i Ω need not be positive even when g is, so a biorthogonal application has to verify positivity
+rather than inherit it from the notation. With an orthogonal projector family it is automatic. The
+contractive boundary (31) and the tensor (32) are the same idea at two scales: in each, a positive
+form is a pullback, and the positivity is what makes it a ruler.
+
+
+5.4   The off-diagonal block and its square
+
+Wherever a space is split into a kept part and a hidden part, the off-diagonal block B appears, and
+with it the positive operator BB† . Four exact identities, each one line, are used in this paper and in
+the author’s related work [ DERIVED ; CHECKED ON RANDOM INSTANCES , BH-SPINE-09]:
+                                               
+  (a) For an orthogonal projector P = BC† CB′ , the upper block of P2 = P gives C − C2 = BB† , so
+      Tr(C2 − C ) = −Tr BB† ≤ 0. This is the boundary census of Light Keeps the Ledger (Theorem
+      5.1 there) [37], and   the negative quadratic form q(C ) = −Tr BB† of the gravity edition [40].
+ (b) For H = BA† D   B
+                          , eliminating the hidden block gives the memory kernel K (t) = Be−iDt B† ,
+                        
+
+      whose footprint is K (0) = BB† [39].
+  (c) With P the kept projection and Q = I − P, PH 2 P − ( PHP)2 = PHQHP = BB† : an exit and
+      return in operator composition [41].
+ (d) For the transport operator itself, PW DT2 PW − A2 = PW DT QW DT PW , equation (9), is of rank
+      one and positive in the kinetic metric. The hidden direction is the scale.
+The Schur loads of (29) and the impedance of Proposition 13 are built from the same off-diagonal
+blocks, divided by the hidden resolvent instead of squared. At the wall, the off-diagonal block that
+couples back across the wall is A21 , and it vanishes. Every form in this list is a pullback, and every
+one is positive.
+
+
+5.5   Delay is not trapping
+
+A one-way coupling and a slow coupling look alike for a while. Two exact models separate them.
+    One-way readout. Let Lb = −          1 0
+                                             
+                                       0.3 −b act on (exterior, hidden) amplitudes, with the exterior
+read through (1, 0). The exterior signal is e−t x1 (0) for every hidden rate b and every hidden
+initial state [ DERIVED ; CHECKED , BH-SPINE-09]; over b ∈ {0.1, 1, 7} and three hidden states
+the exterior signals agree to 10−14 . A record that reaches the hidden block and never returns
+is invisible from outside, however it evolves. The hidden-block ambiguity says the same of
+compressions: P( X + QYQ) P = PXP for every Y, so exterior data do not determine the hidden
+block without additional structure. Silence can also be certified in finitely many steps. A hidden
+block of dimension q, entered through C and read through B, never passes a signal if and only
+if BD j C = 0 for j = 0, . . . , q − 1, because the Cayley–Hamilton theorem carries those zeros to
+every later power; checking fewer can miss a delayed response [ DERIVED ]. In the readout above,
+(1, 0) Lkb ( x, h)⊤ = (−1)k x for every k, by induction, so the certificate holds for every b.
+    Retention and return. Let x, y ≥ 0 be accessible and retained energy, with input power P , release
+rate κ, capture rate a and return rate b ≥ 0:
+                                                                 d
+                 ẋ = P − (κ + a) x + by,     ẏ = ax − by,      dt ( x + y ) = P − κx.            (34)
+
+After an impulse x (0) = E0 , for every b > 0 all of the energy eventually leaves and its mean
+
+                                                  25
+residence time is (1 + a/b)/κ, which grows without bound as b ↓ 0. At b = 0 a fraction a/(κ + a)
+stays forever [ DERIVED ; CHECKED SYMBOLICALLY, BH-SPINE-09]. The limits t → ∞ and b ↓ 0
+do not commute. A very long delay and an absent return channel look the same over any finite
+observation and differ in their eventual outcome. Storage decides how long energy stays; the return
+structure decides whether it can come back through that channel at all. This is a conditional energy
+model, not a simulation of a star or a black hole.
+
+
+6     Hair, as boundary compression
+
+Classical no-hair behaviour motivates a precise information question: how much of a configura-
+tion’s history is recoverable from a restricted record at the boundary? On the operator side the
+natural compression is D( X ) = PXP with P the Riesz projector of a retained cluster. It keeps the
+cluster’s trace and ledger. It discards the individual eigenprojectors, which are the objects whose
+norms depend on the frame at the wall. The interface therefore performs rank compression, not
+destruction. What crosses the wall is the cluster record (Section 4) and the orientation record. What
+is lost is the splitting into individual vectors, and the hidden block, which the compression cannot
+see (Section 5.5).
+    The informal name for this mechanism is the hairdresser, and it is imagery only. Its scissors are
+the exact vanishing back-coupling A21 ∝ σ32 . Its fingers are the fold law (4), which makes trajectories
+skim the wall in the Gram picture. Its mirror is the reflection σ3 7→ −σ3 , together with the ledger
+that is exact at the wall point. Its light is the contour that keeps the enclosed invariants finite. No
+claim is made that this is a no-hair theorem. In general relativity, uniqueness at equality proceeds
+through Killing initial data, staticity and doubling [7], a different route.
+    Two 2026 results sit closest to this section’s question, what a horizon’s exterior keeps after a
+process. Hou and Zhu show that a change in a Kerr black hole’s soft hair, its charges under the
+generalised BMS symmetries, shifts the black hole’s image in the observer’s sky, an image memory
+effect [85]. Ashtekar, Paraizo and Shu extend the first and second laws to black holes far from
+equilibrium, relating the change in dynamical-horizon area to the infalling energy flux [86]. Neither
+uses the compression D , and nothing here reproduces their results [ CITED ; STRUCTURAL ].
+
+
+7     Bell at the horizon: two routes, compared
+
+Bell left two results that reach a horizon from opposite sides. His inequality limits the correlations
+that any locally carried hidden record can produce [48, 49]. His anomaly with Jackiw shows that a
+balance law of the full theory can fail in a theory that keeps only one direction of motion [50]. A
+third result, with Leinaas, reads the temperature of an accelerated frame from the spin of a stored
+electron [51]. It sets a scale, which projector data cannot do (Proposition 16, and Proposition 13 of
+[57]), so it stays outside this paper. The first two are worked out below, side by side.
+
+
+7.1   The entanglement route: what the outside record cannot hold
+
+A Hawking mode of frequency ω leaves its partner behind the horizon in the two-mode squeezed
+state [52]
+                               tanhn r
+                    |ψ⟩ = ∑            |n⟩out |n⟩in , tanh r = e−ω/(2TH ) .              (35)
+                          n ≥0  cosh r
+
+                                                  26
+Proposition 14 (the outside record and the pair).        (i) The outside half alone is exactly thermal, with
+                         2n         2
+       Bose weights tanh r/ cosh r, and it is the same for every phase put on the pairp [ DERIVED ].
+  (ii) With the parity pseudospin operators, the largest CHSH value of the pair is 2 1 + tanh2 2r, above
+       the bound 2 for every frequency [53] [ REPRODUCTION ].        √
+ (iii) Two states with identical one-mode records, (|10⟩ ± i |01⟩)/ 2, evolve under the same exchange
+       coupling g into opposite imbalances ± sin 2gt [ DERIVED ].
+
+Proof. (i) Tracing out the inside mode of (35) removes every off-diagonal term, since each |n⟩out is
+paired with its own |n⟩in ; a phase einϕ cancels in |cn |2 . (ii) The pseudospin operators obey the spin- 12
+algebra, so the Horodecki criterion gives the maximum from the two largest singular values of the
+correlation matrix, which are 1 and tanh 2r. (iii) The one-mode states are both 12 of each occupation.
+The relative phase ±i sets the sign of the population flow under g(|10⟩⟨01| + |01⟩⟨10|).
+
+    BH-BELL-11 confirms (i) to machine precision, (ii) to 10−10 at four squeezings (2.0385848200 at
+r = 0.1, 2.8054348865 at r = 1.2), and (iii) with imbalances ±0.531186 = ± sin 0.56 [ MEASURED ]. In
+terms of the horizon, the CHSH value is 2.785688 at ω/TH = 12 , 2.383254 at 2 and 2.000182 at 10: it
+exceeds 2 at every frequency and approaches it only for modes far above the Hawking temperature
+(Figure 10a).
+    The comparison with Section 5.5 is direct. There, the identity P( X + QYQ) P = PXP says the
+outside record does not determine the hidden block. Here, Bell’s theorem says something stronger
+in the other direction. The correlation between the outside half and the inside half is one that no
+record carried locally on either side could produce. The outside record is complete as a record and
+blind to the pair’s phase (i), and that phase decides what the pair does next (iii) [ STRUCTURAL
+COMPARISON ]. A study of Bell violation in an analogue black hole is in [56].
+   For a fermion mode the outside record has an exact zero point. Replace (35) by the Dirac
+pair cos r |00⟩ + eiϕ sin r |11⟩ with tan2 r = e−ω/TH . The outside half is Fermi–Dirac thermal with
+occupation C = sin2 r, and its offset [57] is
+                                      det( I − C )       P(empty)     h̄ω
+                            τ = log                = log          =        ,                            (36)
+                                        det C             P(full)   k B TH
+the same for every pair phase ϕ, and for several independent modes τ = ∑k h̄ωk /k B TH [ DERIVED ].
+BH-OFFSET-15 computes the outside state by partial trace of the full pair and finds τ = ω/TH to
+6 × 10−16 over six frequencies and seven phases, and 13.26 both ways for four modes [ MEASURED ].
+The identity is the logarithm of a Boltzmann factor, so what it adds is the reading: the outside
+record’s zero point is fixed by ω/TH , and the phase that decides the pair’s future never enters it.
+It needs 0 < C < I, so it holds for fermion modes and not for the bosonic pair (35), where a full
+mode is not defined. It also fixes only the ratio ω/TH , never an absolute scale: rescaling ω and TH
+together leaves τ unchanged, as Proposition 16 and its twin in the offset paper require. Routes from
+a horizon record to Einstein’s equation are developed elsewhere: Jacobson’s, from local horizon
+heat flux and the Unruh temperature [82], and Dorau and Much’s, from the relative entropy of
+horizon quantum-field states [83], with an axisymmetric extension by Dorau, Much and Verch
+noted in [40]. The offset line supplies none of their premises: it fixes a ratio, not an area or a flux.
+
+
+7.2   The anomaly route: what the one-way books must carry
+
+Near a horizon the modes that fall in cannot affect the outside. Robinson and Wilczek removed
+them from the near-horizon theory. What remains is a theory with one direction of motion, in which
+
+                                                    27
+energy balance fails by an anomaly, and they showed that the balance is restored exactly by Hawk-
+ing’s flux [54, 55]. For f (r ) = 1 − 2M/r, the flux fixed by the anomaly is f ′ (r H )2 /(192π ), which
+equals the flux πTH  2 /12 of one chiral mode at T = f ′ (r ) / (4π ) = 1/ (8πM ) [ REPRODUCTION ;
+                                                    H        H
+CHECKED SYMBOLICALLY, BH-BELL-11].
+      Each step of that argument has an exact counterpart on our side.
+ (a) Removing one direction. At the coplanar wall in the Gram frame the back-coupling A21 vanishes
+     (Theorem 6): the reduced dynamics carries information into the wall and none back.
+ (b) A law fails in the reduced theory. For a reduction x ⋆ y = P( xy) of an associative product, the
+     associativity defect is exactly the discarded part coming back:
+                                                                     
+                     ( x ⋆ y) ⋆ z − x ⋆ (y ⋆ z) = P x Q(yz) − Q( xy) z ,    Q = I − P.           (37)
+
+      For the transport, the reduced square misses PW DT2 PW − A2 = PW DT QW DT PW , the rank-one
+      term of (9) [ DERIVED ; CHECKED , BH-BELL-11], to 1.1 × 10−14 on random instances.
+  (c) The flux restores it. In the retention model with no return, ẋ = P − κx − ax: the outside books
+      close only when the one-way flux ax into the retained stock is counted (Section 5.5, Figure 10b)
+      [ DERIVED ].
+In each case the reduced description is exact once the one-way term is carried and fails without it.
+That is the shape of the anomaly argument. No anomaly coefficient and no temperature come out
+of our side [ STRUCTURAL COMPARISON ].
+
+
+7.3     The two routes compared
+
+                              entanglement route                  anomaly route
+
+  Bell’s result               inequality (1964)                   anomaly with Jackiw (1969)
+  what it says at a           the pair beats any local record     a one-way theory keeps its
+  horizon                                                         balance only with Hawking’s
+                                                                  flux
+  our object                  hidden-block identity; same         vanishing back-coupling;
+                              record, opposite futures            associator; reduced square
+  what is exact here          thermal
+                               p      outside record; CHSH        the defect identities; the
+                              2 1 + tanh2 2r                      one-way balance
+  what is not ours            the quantum state of the pair       the anomaly coefficient and TH
+  grade                       reproduction plus structural        reproduction plus structural
+                              comparison                          comparison
+
+The two routes meet at the same place, the one-way boundary. The entanglement route says what
+the outside record cannot contain, and the anomaly route says what the outside books must carry.
+Read together, they are the quantum versions of the two models of Section 5.5: the hidden block
+nobody outside can see, and the one-way flux nobody outside can return.
+
+
+
+
+                                                  28
+Figurep 10: Bell at the horizon. (a) Entanglement route: the largest CHSH value of one Hawking
+pair, 2 1 + tanh2 2r with tanh r = e−ω/2TH , against the bound 2 for any local hidden record. (b)
+Anomaly route: energy that has left through the outside after an impulse, in the retention model.
+With any return the outside eventually receives all of it; with none, the one-way flux keeps a fixed
+share, and the outside books close only if that flux is counted.
+
+
+8     Three walls
+
+The word “wall” has been used for several different failures, and they must have different names
+[37]: a pullback metric losing rank, a smallest singular value tending to zero, a spectral cluster
+meeting its contour, a numerator cancelling in a response, and a loss of positivity. The last can
+happen with no exceptional point at all: the gravity edition gives an analytic rank-one projector
+family whose tangent form passes from positive definite to indefinite across a line, while the
+generator’s two eigenvalues stay separated and the contour count and trace-log remain regular
+[40]. Their loci need not agree, and no codimension slogan settles in advance whether a geometric
+wall and an exceptional point are distinct; the operators decide. Four examples, all computed, sort
+into two kinds, and a black hole carries one of each. A third kind lies outside this paper’s operators:
+walls of marginal stability in the moduli space of a string compactification, where bound states of
+black holes come apart and the count of states jumps (Section 4.5). Those walls live in a space of
+theories, not in a configuration space or in spacetime, and they are not compared with the other
+two here.
+
+
+8.1   Spectral walls
+
+The Sun’s dynamo. The minimal Parker αΩ operator on colatitude x ∈ [0, π ],
+
+                          ∂t A = α0 cos x B + ∂2x A,    ∂t B = G ∂ x A + ∂2x B,                   (38)
+
+            R conditions and G = η = 1, was studied in the author’s solar paper in its energy
+with Dirichlet
+norm E = (|∂ x A|2 + | B|2 ) [38]. There the oscillatory dynamo-wave branch is born at a genuine
+exceptional point, α0∗ = 3.8717, where a real eigenvalue pair collides
+                                                                  √ and leaves as a complex pair.
+The eigenvector condition number obeys the square-root law κ δ = 1.842, 1.850, 1.853, 1.853 at
+δ = 0.2, 0.05, 0.0125, 0.003125. A contour enclosing the pair alone (count 2.000000) gives a shifted
+
+                                                   29
+trace-log ledger equal to ∑ log(c + λpair ) to 9 × 10−14 at the exceptional point and beside it. A loop
+α0 = α0∗ + 0.15eiφ exchanges the pair after one turn and restores it after two, with discriminant
+winding +1.0000 and +2.0000, while the ledger returns single-valued to 10−8 [ MEASURED THERE ].
+This exceptional point is distinct from the steady instability onset at α0c = 12.696.
+     An optical threshold. For a lossless TE half-space with D = Ropt,2 − (k ∥ /k0 )2 , the normal propa-
+gation equation u′′ + Du = 0 has the first-order generator M( D ) = −0D 10 with M2 = − DI. At
+                                                                                 
+                                                     √
+D = 0 it is defective, its two projectors 12 ( I ± M/ − D ) are singular, and their sum I is regular [37].
+                                                             √
+The reflection coefficient in the Smith chart is Γ = 1 − 2a D + O( D ), a square-root threshold. In
+                                      √                            √                         √       √
+the frame (u, u′ /k z ), with k z = k0 D, the generator becomes D −01 01 , regular in D. But D
+                                                                             
+                                                                      √
+is real on one side and imaginary on the other: the eigenvalues ±i D are oscillatory for D > 0 and
+growing or decaying for D < 0 [ DERIVED ].
+   The Sun’s acoustic cutoff. The Sun has a spectral wall at its surface as well as in its dynamo. In
+Lamb’s isothermal atmosphere, with scale height H and sound speed c, vertical acoustic waves
+obey wtt = c2 wzz − (c2 /H )wz . Writing w = ez/2H ψ e−iωt gives
+
+                                                       ω 2 − ωac
+                                                               2              c
+                          ψ′′ + k2z ψ = 0,     k2z =         2
+                                                                 ,   ωac =                             (39)
+                                                           c                 2H
+[80, 81] [ DERIVED , BH-ISCO-CUBE-17]. This is the optical-threshold equation with k2z in the place
+of D. Below the cutoff the wave is evanescent and, in this
+                                                        model,
+                                                              the atmosphere reflects it; above
+the cutoff it propagates out; at ω = ωac the generator −0k2z 10 is a nonzero nilpotent. In the solar
+photosphere the cutoff lies near 5 mHz [81]. In the boundary calculus of Section 5, the photosphere
+reflects on one side of a spectral wall in frequency, while the horizon surface is a matched load that
+returns nothing at every frequency; the reflection a distant observer sees comes from the barrier
+outside it (Section 5) [ STRUCTURAL COMPARISON ].
+                                                             p
+    A two-level model. H (γ) = σx + iγσz has eigenvalues ± 1 − γ2 , real below γ = 1 and imaginary
+above it. The individual projectors fail at γ = 1 while the pair projector is the identity [37].
+     The innermost stable circular orbit. A black hole has a spectral wall of its own, in the orbits around
+it. For a test body in the Schwarzschild exterior (G = c = M = 1, proper time), radial motion obeys
+ṙ2 + V (r ) = E2 with V = (1 − 2/r )(1 + L2 /r2 ). Circular orbits sit at L2 = r2 /(r − 3), and a small
+push about a circular orbit at r0 evolves under
+                            !                      !       !
+                     d δr                 0      1     δr        1 ′′            r0 − 6
+                               =       1   ′′
+                                                             ,   2 V (r0 ) = 3            .             (40)
+                    dτ δṙ          − 2 V (r0 ) 0      δṙ                    r0 (r0 − 3)
+                                                                                              √
+                                                                                                   ′′
+Proposition 15 (the ISCO is a spectral√ wall). [ DERIVED ] For r0 > 6 the eigenvalues are ±i V /2, an
+oscillation; for 3 < r0 < 6 they are ± −V ′′ /2, growth and decay. At r0 = 6, the innermost√stable circular
+orbit, the generator is nonzero with square zero: a Jordan                                     ′′
+                                                       p block. The unfolding
+                                                                           √ coordinate V /2 is real
+outside and imaginary inside, and the gap divided by |r0 − 6| tends to 2/ 648 = 0.0785674 from both
+sides.
+
+Proof. Differentiate V twice and substitute L2 = r2 /(r − 3); the numerator of 12 V ′′ is r − 6. The
+generator squares to − 12 V ′′ I. Near r0 = 6, 12 V ′′ ≈ (r0 − 6)/648.
+
+   BH-ISCO-10 confirms each part: eigenvalues ±0.02700 i at r0 = 7 and ±0.06325 at r0 = 5,
+and gap/ |r0 − 6| = 0.078567 outside and 0.078568 inside at |r0 − 6| = 10−5 [ MEASURED ]. The
+        p
+
+
+                                                       30
+Figure 11: Two more spectral walls. (a) The effective power of gravity on circular Schwarzschild
+orbits, defined by ωr2 /Ω2 = 3 − p: p = 2 + 6M/r runs from Newton’s 2 far away to the inverse
+cube at the ISCO. (b) Lamb’s acoustic cutoff: below ωac the vertical wave is evanescent and reflected,
+above it the wave propagates out; at the cutoff the generator is a Jordan block.
+
+
+generator (40) has exactly the form of the optical threshold M( D ) above, with 12 V ′′ in the place of
+D.
+    The same generator gives the ISCO a classical reading. For a Newtonian central force F ∝ r − p , a
+nudged circular orbit has ωr2 /Ω2 = 3 − p, so circular orbits are stable exactly when p < 3; at p = 3,
+the inverse cube, a nudged orbit spirals. Defining p by the same ratio for Schwarzschild, (40) with
+Ω = dφ/dτ = L/r2 gives
+                                  ωr2       6M                  6M
+                                      = 1−       ,     p = 2+                                     (41)
+                                  Ω 2         r                   r
+[ DERIVED , BH-ISCO-CUBE-17]: Newton’s value far away, and the inverse-cube value exactly at
+the ISCO. The author’s essay on Walter Russell reads this as the radius at which Einstein’s orbit
+becomes Russell’s spiral [74]. Levin’s whirling orbits live just inside it, where p > 3 (Figure 11).
+    Levin and Perez-Giz built their periodic table of black-hole orbits and their homoclinic orbits
+on the unstable circular orbits inside this wall [46, 47]. A bound orbit with energy just below that
+of an unstable circular orbit whirls around it before zooming out, and the azimuth it sweeps per
+radial period grows like a logarithm,
+
+                                              Ω     1
+                                       ∆φ ≃     ln    + const,                                     (42)
+                                              λ    δE
+with Ω the angular rate and λ the growth rate of the unstable orbit. At L2 = 13 (ru = 4.697224)
+the measured slope is 1.898773 against Ω/λ = 1.898829, as the orbits go from 2.55 to 6.02 whirls
+per period over δE = 10−3 to 10−8 [ REPRODUCTION , BH-ISCO-10]. The logarithm has the same
+                                                          1
+source as the logarithm in static time near a horizon, − 2κ log N: passage close to a point that is left
+at a fixed exponential rate [ STRUCTURAL ].
+   Ringdown has spectral walls too, located and looped around. In massive-field perturbations of
+Kerr–Newman black holes, carrying the quasinormal spectrum around closed loops in parameter
+space permutes the mode frequencies [69]. In near-extremal Kerr the exceptional points form a
+cascade, with numerical evidence that it is infinite, and a path that encloses the first n of them
+
+                                                  31
+Figure 12: The Sun’s dynamo ladder swaps (BH-SUNLADDER-16b). (a) Real parts of the leading
+eigenvalues of the solar paper’s dynamo operator: at each birth point a different pair of real
+eigenvalues merges and leaves as a complex pair. (b) One loop in the complex α0 plane around the
+first three birth points, starting from α0 = 3 where all eigenvalues are real (dots): each enclosed
+pair is exchanged, and nothing climbs.
+
+
+returns the fundamental mode as the nth overtone [70]: one turn exchanges a pair, and the overtone
+reached counts the exceptional points enclosed. An exceptional point with hysteresis was reported
+earlier for Kerr [71]. That is the dynamo’s braid behaviour, and the count column of the ledger, in a
+black hole’s own spectrum [ CITED RESULT; STRUCTURAL COMPARISON ].
+    The Sun’s own ladder answers the same question the other way. The solar paper’s dynamo
+operator has five pair-birth points in 0 < α0 ≤ 13 [38]. BH-SUNLADDER-16b rebuilds that operator
+exactly and carries its spectrum around loops based at α0 = 3, below the first birth point, where
+every tracked eigenvalue is real and can be labelled by size. Each birth point joins its own pair:
+counting the least-damped mode as 0, the five points exchange eigenvalues (1, 2), (3, 4), (5, 6), (7, 8)
+and (9, 10). A loop around the first n points gives n disjoint swaps. The discriminant winds exactly
+n times, two loop heights give the same permutation, the reversed loop gives the inverse, and every
+loop around several points equals the product of the single-point loops; the least-damped mode
+never moves [ MEASURED ]. So two families of spectral walls with the same local law, a square-root
+branch and one exchange per point, differ in how their points connect. The near-extremal Kerr
+cascade links its exceptional points through shared modes, so a loop climbs the overtones. The
+solar ladder is a stack of independent pairs, so a loop only swaps. Climb or swap is a checkable
+label for a family of exceptional points (Figure 12) [ STRUCTURAL COMPARISON ].
+    What these share is the defining property of a spectral wall. The square-root coordinate that
+unfolds the branch point is real on one side of the wall and imaginary on the other. A real eigenvalue
+pair turns into a complex pair along a physical path. The Jordan block at the wall is a property of a
+fixed operator on a fixed space, so no change of frame removes it. A loop of the physical parameter
+exchanges the pair.
+
+
+
+
+                                                  32
+8.2   Geometric walls
+                                                                √
+The coplanar fold. The unfolding coordinate σ3 = sign(det X ) w3 is real on both sides, because the
+other side is the mirror image (Theorem 2). Along every physical path the spectrum is real on both
+sides (Theorem 7(iii)). The operator is self-adjoint in a metric that is regular on the cover, and the
+wall point is a cone (Theorem 8). The Jordan block of the Gram frame comes from the singular
+differential of the covering map, and the complex-loop sign comes with it. The chart-free sign is
+the conical one, carried by a real loop through the mirror (Theorem 10). The same fold appears
+one dimension down: an observer who records three bodies only through their distances sees the
+collinear circle as a fold, with a triangle and its mirror image as the two sheets that meet there [41]
+(Example 8.8 there).
+   The static base of a horizon. The static base of a Schwarzschild
+                                                           √           exterior has the same fold
+normal form, smooth and even in the signed lapse λ = ± N (Section 9). The Penrose-inequality
+manuscript doubles the base across the horizon by λ 7→ −λ, and calls the divergence of the
+coordinate expression at the horizon a coordinate singularity [7]. The Weyl operator of Kerr is type
+D, diagonalisable (Section 4.4), and the principal eigenvalue of the marginally trapped surface
+operator is simple [8].
+
+
+                                    spectral wall                    geometric wall
+
+  examples                          Sun’s dynamo-wave birth;         coplanar fold of Σ4 ; static
+                                    optical threshold; σx + iγσz ;   base of a horizon
+                                    the ISCO; ringdown
+                                    exceptional points
+  unfolding coordinate              real on one side, imaginary      real on both sides (the mirror,
+                                    on the other                     the doubled base)
+  spectrum along physical           real pair turns complex          real on both sides
+  paths
+  Jordan block                      in every frame                   only in the folded chart
+  what a loop does                  parameter loop exchanges         real loop through the mirror
+                                    the pair, winding +1             reverses the eigenline
+  what survives                     pair projector, ledger, braid    pair projector, ledger,
+                                    winding                          orientation, conical sign
+  term linear in time               eλt ( I + tN ) in every norm:    removable: none in the
+                                    the ISCO drift, a double-pole    kinetic metric (Section 4)
+                                    ringdown
+
+A black hole carries both kinds: the horizon is a geometric wall and the innermost stable orbit is a
+spectral one (Figure 13). In both kinds the pair projector and the ledger survive exactly. That is
+the common law, and it is the reason the ledger, rather than an eigenvector, is the right record to
+compare across the two (Figure 14). One caution keeps the ledger in its place: a quantity that varies
+smoothly through a wall cannot by itself detect the wall. The ledger records what survives; the
+orientation, the conical sign and the change of spectral type are what locate the wall.
+    Transient growth with no block present is a separate effect. The Sun’s dynamo, with every
+eigenvalue damped at 0.9 of its steady-onset value and far from any exceptional point, still amplifies
+
+
+                                                    33
+Figure 13: The black hole’s spectral wall. (a) Eigenvalues of the wobble generator (40) of circular
+Schwarzschild orbits: an imaginary pair (oscillation, dashed) outside r0 = 6M, a real pair (growth
+and decay, solid) inside, meeting at a Jordan block at the innermost stable circular orbit. (b) Levin’s
+separatrix: whirls per radial period against ln(1/δE) at L2 = 13; the line has the slope Ω/(2πλ) of
+the unstable circular orbit.
+
+by 3.5, with an instantaneous growth rate of +5.84 against a modal rate of −0.063 [38]. That is
+non-normal growth, not the linear-in-time term of a Jordan block.
+   Codimension follows the symmetry class. How rare a degeneracy is depends on the class of the
+operator, not on whether the wall is spectral or geometric:
+
+      class of the family                          degeneracy                     codimension
+
+      real, non-symmetric          exceptional point (real pair turns complex)           1
+      complex, non-Hermitian                    exceptional point                        2
+      real symmetric                          diabolic point (cone)                      2
+      complex Hermitian                           diabolic point                         3
+
+The first two rows are Proposition 12 of the gravity edition, with its caution that symmetry can
+lower the count [40]; the last two are von Neumann and Wigner’s count [78, 79]. The class to use
+is the operator’s hidden class, not the look of its matrix. In the Gram frame our wall block is real
+and non-symmetric, which by appearance would give codimension 1. It lands at codimension
+2, the joint condition (10), because the operator is self-adjoint in the kinetic metric (Theorem 4).
+A geometric wall is a real operator secretly in the symmetric class. The Sun’s dynamo is a real
+operator in the non-symmetric class, and its pair births sit on codimension-one walls, as the solar
+paper says [38]. Ringdown operators are complex, and the Kerr–Newman exceptional lines lie in
+a three-parameter space (spin, charge and field mass), so they too are codimension two [69]. For
+complex operators codimension cannot tell spectral from geometric, which is why the divider in
+the table above is a Jordan block in every frame, not a count [ CITED RESULTS ; DERIVED READING ].
+
+
+
+
+                                                  34
+Figure 14: Spectral and geometric walls. Left: a spectral wall, σx + iγσz , where a real pair (solid)
+becomes a complex pair (dashed imaginary parts). Middle: the coplanar wall on the cover,
+eigenvalues of the lifted transport against σ3 on the joint condition (coloured) and beside it (grey);
+real on both sides, meeting at a cone. Right: the Schwarzschild static base in the signed lapse, finite
+and even across the doubled horizon.
+
+9     Black holes beside the wall
+
+9.1     Three geometries, kept apart
+
+Three different metrics appear in this section, and they are never mixed:
+    (a) the Lorentzian spacetime metric of general relativity;
+    (b) the Riemannian static base h = g + N −1 X ♭ ⊗ X ♭ of a stationary spacetime, the quotient by the
+        Killing flow, with Killing norm N = u2 − | X |2 for lapse u and shift X;
+    (c) the kinetic (Bures) metric of Σ4 , and the projector metric gijP = 21 Tr(∂i P ∂ j P) of spectral
+        projectors.
+Comparisons below are between (b) and (c), or between operators, and are graded structural.
+
+
+9.2     A horizon need not be a projector wall
+
+Proposition 16 (local-symbol control). [ DERIVED ] Let h(r, k ) = N (r ) (k σx + m σz ) with N = 1 −
+2M/r, a model local symbol of a massive two-component field in a static Schwarzschild frame (lower-
+order terms dropped). Its band projectors are independent of N. The projector metric in k is gkk  P =
+                                                                                 √
+m2 /(4(k2 + m2 )2 ) at every r, including
+                                 √        r → 2M. The gap in local proper time, 2 k2 + m2 , stays open,
+and only the coordinate gap 2N k2 + m2 closes.
+                                                                                1
+Proof. A positive scalar multiple does not change eigenvectors. P =
+          √                                                                     2 ( I + n̂ · σ ) with n̂   =
+(k, 0, m)/ k2 + m2 , and 12 Tr(∂k P)2 = 41 |∂k n̂|2 = m2 /(4(k2 + m2 )2 ).
+
+   A horizon can therefore coexist with an open local gap and a positive projector metric (Figure 15).
+This is the general fact that projector data are blind to positive rescaling, H 7→ αH, evaluated
+
+                                                   35
+Figure 15: Local-symbol horizon control. The lapse and the coordinate gap vanish at r = 2M. The
+proper gap and the projector metric do not notice the horizon.
+
+
+pointwise: projector geometry cannot set an absolute scale, so it cannot supply a mass. Every
+identification of a horizon with a projector wall must fail this control or explain why it does not.
+The offset paper proves the same fact for occupied projectors, as its Proposition 13, and shows that
+the boundary offset is unchanged under the rescaling too, so the offset does not supply the missing
+scale either [57].
+    The local thermal law of a flat horizon has been measured on the operator side. By the
+Bisognano–Wichmann theorem, the entanglement Hamiltonian of a half-space is 2π times the
+boost generator, which is the origin of the Unruh temperature. The offset paper compares the
+near-cut slope of a lattice entanglement Hamiltonian with the continuum value 2π/v F and reports
+agreement at about two percent in its tested range [57]. That is a measured instance of the structure
+that makes a Rindler horizon thermal, on a fermion chain; it says nothing about a curved horizon
+[ CITED MEASUREMENT; STRUCTURAL ].
+
+
+9.3   The shared fold normal form
+
+For a Schwarzschild exterior the static base is h = dr2 /N + r2 dΩ2 , N = 1 − 2M/r. Writing
+r = 2M/(1 − N ),
+                                         4M2            1             1
+                              h NN =             4
+                                                   ∼ 2 ,         κ=      ,                         (43)
+                                      N (1 − N )     4κ N            4M
+                        √
+and in the lapse λ = N, hλλ = 16M2 (1 − λ2 )−4 , finite and even, with hλλ (0) = κ −2 . Proper
+distance from the horizon is ≈ λ/κ, so the lapse is linear in proper distance. Since the curvature of
+− N 2 dt2 + dx2 is R = −2N ′′ /N, a lapse linear in proper distance is flat: near the horizon the (t, ρ)
+plane is a Rindler wedge with N = κρ [40] [ DERIVED , BH-ISCO-CUBE-17]. The fold needs that
+linear lapse, so it needs κ ̸= 0. At an extremal horizon proper distance diverges logarithmically
+and the lapse is exponential in it: there is no fold [ DERIVED , BH-ISCO-CUBE-17]. In four space
+
+
+                                                  36
+Figure 16: The shared fold normal form. Left: in the even observable (N or w), c2 X gXX → 41 for
+the Schwarzschild
+                √ and Tangherlini
+                            √      static bases and for the Bures wall path. Right: in the signed
+coordinate (λ = N or σ = w) both metrics are finite and even.
+
+                                     √
+dimensions (N = 1 − 2M/r2 , κ = 1/ 2M) the same computation gives Nh NN → M/2 = 1/(4κ 2 )
+and hλλ (0) = 2M = κ −2 [ DERIVED ; CHECKED SYMBOLICALLY, BH-FOLD-PARALLEL-01]. On
+Σ4 , w gww → 41 and gσσ = 1 at the wall. Both are the fold normal form
+
+                             dX 2    dλ2
+                     ds2 =         =     ,     X = λ2 ,   λ 7→ −λ an isometry,                    (44)
+                             4c2 X    c2
+with c = κ in general relativity and c = 1 here (Figure 16). The Penrose-inequality manuscript
+doubles the static base across the horizon with an odd lapse, h± = ((1 ± λ)/2)4 h [7]. It calls the
+divergence of the coordinate expression at the horizon “a coordinate singularity” and says the
+apparent degeneracy “is removed by the isotropic radius or the regular base collar.” That is the
+same lesson as Theorem 2, and it is the author’s own rule for degenerate strata: a stratum whose
+kernel points across it is a fold, silent at first order and resolved at the next, not a barrier [41]
+(Section 8.5 there).
+    The grade is structural, for three reasons. The constant does not match: κ is physical, our c is a
+fixed normalisation, and matching powers without a fixed parameter is insufficient. The base h is a
+quotient of a Lorentzian spacetime by a flow that goes null at the horizon, and nothing on our side
+goes null. And the fold normal form is generic: any smooth metric seen through the square of a
+coordinate has it, Whitney’s A2 [77].
+
+
+9.4   A non-self-adjoint horizon operator
+
+The stability operator of a marginally outer trapped surface S is
+
+                     Ls = −∆S s + 2K (ν, ∇S s) + trS ∇ν K − | II |2 − Ric(ν, ν) s.
+                                                                               
+                                                                                                  (45)
+
+                                                  37
+Here ν is the outward normal in the slice, K the extrinsic curvature of the slice, and Q denotes
+the zeroth-order coefficient in parentheses. The drift term 2K (ν, ∇s) makes L non-self-adjoint. Its
+principal eigenvalue is still real and simple, with positive right and left eigenfunctions φ, φ∗ [8]. In
+the equality case of the spacetime Penrose inequality, the lapse restricted to the horizon satisfies
+2L∗ u = cH, with H ≥ 0 the outward mean curvature and c a constant [7]: the lapse answers to the
+adjoint operator. When the drift is exact, K (ν, ·) = dψ, a weighted similarity removes it:
+
+                                 e−ψ Leψ = −∆S + Q + |∇ψ|2 − ∆S ψ ,
+                                                                      
+                                                                                                    (46)
+
+which is self-adjoint, and a rotational drift cannot be removed this way [ DERIVED ; CHECKED
+SYMBOLICALLY, BH-DRIFT-SYM-02]. This parallels Theorem 5, where the transport operator
+                                                    √
+is similar to a symmetric one through S = diag w/t, and Theorem 4, where it is self-adjoint
+in the kinetic metric; on both sides the symmetrising weight degenerates where the structure is
+special. The principal eigenvalue of L is always simple, so the horizon stability operator never
+forms a Jordan block. On our side, read on the cover where the metric is regular, the wall point
+is not a Jordan block either: it is a plain double point (Theorem 8). The Jordan block belongs to
+the folded Gram chart. Read this way the two sides agree, and the meeting point is the left/right
+(biorthogonal) structure together with the absence of a defect in the regular chart [ STRUCTURAL ].
+
+
+9.5   A degenerate form with a kernel
+
+On a Killing horizon the induced form is degenerate. The generator direction spans its kernel, and
+the pullback to any section is the same round metric [7]. The author’s IQGT paper sorts degenerate
+strata in exactly these terms [41]. A stratum is polar if the kernel runs along it, and then nothing
+moves along it at any order (Lemma 8.5 there); it is a fold if the kernel points across it, and then the
+family is silent at first order and moves at second, with two sheets meeting, while an odd first order
+is only a parametrisation artefact (Proposition 8.6 there). At a fold the degenerate metric does not
+determine the motion across it: a direction in the kernel must be supplied, which is the structure
+basic to Carrollian geometry [96] (Remark 8.7 there). A Killing horizon is the polar case: its kernel
+is the generator and runs along the locus. The supplied kernel vector field, the Carrollian structure,
+is on the operator side the Riesz block. Our wall is the fold case. In the Gram picture the kernel of
+the degenerating coefficient points across the locus [ STRUCTURAL ].
+
+
+9.6   Two type D objects, and where the exceptional points are
+
+Kerr is type D at every point (Section 4.4): its Weyl operator has a doubled eigenvalue and no
+Jordan block. The exceptional points of black-hole physics are elsewhere, in the quasinormal
+spectrum. Exceptional points and exceptional lines have recently been located there, with double-
+pole excitation and pseudospectral structure [9, 10, 11]. In the language of Section 8 these are
+spectral walls of the ringdown operator, the kind the Sun’s dynamo shows. The orbits around the
+hole carry one as well: the innermost stable circular orbit is a spectral wall of the circular-orbit
+family (Proposition 15). Theorem 8 suggests a concrete question for that setting: is there a natural
+signed coordinate, real on both sides, in which a ringdown exceptional point becomes a plain
+crossing? If so it is geometric; if the coordinate turns imaginary across it, it is spectral [ PROPOSED ].
+   The excitation of the two merging modes shows the pair rule of Section 4 on the gravitational
+side. In Kerr–de Sitter, where exceptional points are generic in the quasinormal spectrum, the
+excitation factors of two merging overtones grow large near an exceptional point and acquire
+
+
+                                                   38
+Figure 17: Two merging ringdown overtones (BH-QNM-13). (a) Each excitation factor diverges
+like the Jordan coupling divided by the gap between the overtones, while their sum is fixed by the
+pair projector. (b) Near the exceptional point the two single-mode terms are large and opposite; the
+ringdown they make together is finite and approaches the Jordan form with its term linear in time
+(dotted).
+
+
+nearly opposite phases [67]. In Kerr, the paired excitation factors are enhanced in almost opposite
+directions near an avoided crossing, with the product of the factor difference and the frequency
+difference nearly constant [68], and the Nariai case is treated analytically, including destructive
+excitation and transient linear growth [11]. In our terms, a single eigenprojector grows like
+| A12 |/gap at a Jordan point while the pair projector stays exact. The author’s light paper shows
+thepmechanismpin the simplest case: for σx + iγσz the left–right overlap of a single mode collapses
+as 1 − γ2 ≈ 2(1 − γ), with Petermann factor (1 − γ2 )−1 , while the contour count stays 2 [37].
+An excitation factor carries the inverse overlap, so it grows like the inverse square root of the
+distance to the exceptional point. The gap closes like that same square root, so this is the 1/gap
+law. BH-QNM-13 checks this in a two-mode model of a ringdown exceptional point, complex
+symmetric as quasinormal modes are under their bilinear product. Each excitation factor grows
+like |u · Nv|/gap, with N the Jordan coupling, reaching 391 at gap 2.8 × 10−3 , and the two acquire
+opposite phases (arg B+ /B− = 0.99986 π). Their sum is u · v at every gap, because P+ + P− is the
+pair projector. The ringdown signal stays bounded through the exceptional point and becomes
+e−iω0 t (u · v − it u · Nv) there, a term linear in time, with the two-mode sum approaching it like
+the square of the gap. A contour around both modes gives the same signal to 3 × 10−13 at and
+beside the point, and one loop around it exchanges the two modes and their factors while the
+ledger returns single-valued (Figure 17) [ MEASURED FOR THE MODEL ]. Destructive excitation and
+transient linear growth near an exceptional line are already studied in that literature [11]. What
+this paper adds is the reading: the contour and the ledger are what survive the exceptional point,
+and the single modes are not [ STRUCTURAL COMPARISON FOR K ERR – DE S ITTER ].
+
+
+9.7   A square that vanishes is not equality
+
+In the anti-de Sitter part of the Penrose manuscript the second-order deficit is a lapse-weighted
+square whose kernel is exactly four-dimensional. Equality is decided only after the kernel directions
+are carried to fourth order, where a second weighted square and a degree-one obstruction appear
+
+                                                 39
+[7]. Three results here share the discipline. The fixed-family trace-log ledger is even to all orders,
+Z (t) − Z (0) = ∑ j log(1 + t2 ω 2j ), so its first-order term vanishes while the ledger is not constant
+[37]. The handed part Ω cancels across the mirror while each side is handed (Section 4). And
+Ramanujan’s f and b cancel to a finite sum while each diverges (Section 4.5). In each case a
+vanishing combination says nothing about the parts. The parts have to be followed further, and the
+author’s own rule says how far: to the first order that does not vanish. That order decides whether
+a silent direction folds or passes through [41] (Proposition 8.6 there), and whether a nonnegative
+branch touches zero or crosses it, an even first order being a touch and an odd one a crossing [40]
+(Proposition 17 there) [ STRUCTURAL , DISCIPLINE ].
+
+
+9.8   What exterior data recover
+
+At equality the Penrose manuscript recovers the full initial data ( g, K ) of a Schwarzschild slice,
+through a Lagrange multiplier turned into Killing initial data, a static base and its doubling [7].
+Its bordered map at the zero eigenvalue of the trapped-surface operator is a Schur complement,
+the move of Section 5. Our hidden-block identity P( X + QYQ) P = PXP says that an exterior
+compression alone cannot recover a hidden block (Section 5.5). The two statements are consistent.
+Recovery needs structure beyond the exterior record, and in their theorem that structure is supplied
+by the Einstein constraint equations and the dominant energy condition. Nothing on our side plays
+that role [ STRUCTURAL ].
+
+
+9.9   What an identification would need
+
+A chart wall can be identified with a horizon only after each of the following is in place: (1) one
+operator K [ g, Φ] coupling the projector data to a physical metric; (2) a fixed pairing (the inner
+product is structural); (3) a source response with a probe; (4) an areal spectral measure; (5) a
+four-dimensional conserved field equation, with lensing; (6) a wave sector. None is supplied here.
+In particular there is nothing on our side corresponding to mass, the dominant energy condition,
+the area inequality, the value of the surface gravity, charge, or uniqueness. Proposition 16 explains
+why projector data alone cannot provide the first of these.
+
+
+
+
+                                                  40
+     Coplanar wall of Σ4              Horizon                                      Grade
+
+     fold normal form, c = 1          static base, c = κ                           shared form, verified
+     apparent exceptional point is    apparent singularity is a                    same lesson
+     a chart effect (Gram frame)      coordinate singularity
+     transport self-adjoint in the    MOTS operator similar to                     same object type
+     kinetic metric; regular on the   self-adjoint iff drift exact
+     cover
+     plain double point on the        principal eigenvalue always                  agreement, read in
+     cover; Jordan block only in      simple                                       the regular chart
+     the Gram frame
+     read on the cover, diabolic (a   Weyl operator type D, diabolic               same kind; different
+     cone)                                                                         unfolding exponent
+     kernel across the locus (fold)   kernel along the generator                   same object type,
+                                                                                   opposite case
+     conical sign −1 for a real       —                                            ours only
+     loop through the mirror
+     matched load, Zb = I, Sb = 0     horizon surface resistance equal             structural, sourced
+                                      to the vacuum impedance
+     spectral walls: the Sun’s        the innermost stable circular                same object type
+     dynamo, the optical              orbit, a Jordan block between
+     threshold                        oscillation and growth
+     Bell: outside record thermal     Hawking pair beats CHSH;                     reproduction,
+     and blind to the pair;           anomaly fixed by Hawking’s flux              structural
+     one-way books need the flux
+     pair projector and ledger        —                                            ours only
+     survive
+     exterior compression cannot      equality recovers ( g, K ) with              consistent
+     recover the hidden block         constraints and energy condition
+     —                                mass, energy condition, area                 theirs only
+                                      bound, κ, uniqueness
+
+No isomorphism is claimed.
+
+
+10    Colour extension
+
+Internal non-Abelian charge is incorporated at the standard grade. A charge q ∈ g coupled along
+the trajectory through L = 12 gµν ẋ µ ẋ ν + gs Tr(qAµ ) ẋ µ obeys the Wong equations [12]
+                                                       q̇ = − gs [ Aµ ẋ µ , q],                           (47)
+                               d
+                                  ( gµν ẋ ν ) − 12 ∂µ gαβ ẋ α ẋ β = gs Tr(qFµν ) ẋ ν ,       (48)
+                               dt
+with F = dA + gs [ A, A]: the charge is dragged and rotated by transport, and its current back-reacts
+as a Lorentz-type force. A colour singlet decouples.
+
+                                                  41
+Proposition 17 (conditional persistence of non-normality). [ DERIVED , CONDITIONAL ] Let K =
+                                       ⊤
+Kgeom + Kgauge and suppose ∥[Kgauge , Kgauge ]∥ > ∥ Rmixed ∥, where
+                                                  ⊤                    ⊤
+                               Rmixed = [Kgeom , Kgauge ] + [Kgauge , Kgeom ].
+
+Then ∥[K, K ⊤ ]∥ > 0 even at perfect isotropy t1 = t2 = t3 , where [Kgeom , Kgeom
+                                                                             ⊤    ] = 0.
+
+   The algebra is a reverse triangle inequality. Its content lies entirely in the hypothesis, whose
+verification for a concrete field configuration is open.
+
+
+11    Proposed extensions
+
+Nothing in this section is derived. Each item is an ansatz, recorded because it points somewhere
+concrete.
+    Superradiant extraction. Motivated by transient superradiance in modally stable regimes [6], an
+extraction rate for the gauge-extended shape system is proposed, combining an alignment term
+and an advective non-normality term:
+
+                       dE ?
+                                 Z                                      Z
+                                          Jcolour Fµν Ẇ ν ∥ J ∥2 + γ       Tr [ Dt K, K ⊤ ] J J † .
+                                           µ                                                     
+                          = αs       Tr
+                       dt
+Its derivation from an energy functional with the kinetic metric of Theorem 1 has not been carried
+out.
+    Junction matching. A Darmois–Israel-type matching [13] of discrete wall data, such as the
+turning angle Θn = arccos⟨vmax (n), vmax (n + 1)⟩ of the leading direction, to a continuum exterior
+is a programme, not a result.
+   Interface analogues. Polariton and other non-Hermitian interfaces plausibly realise the same
+one-way and Jordan structure near their exceptional points. A quantitative trapping law awaits a
+dimensionally consistent derivation.
+
+
+12    Open problems
+
+   1. Derive the block structure of a concrete hyperboloidal ringdown operator near an exceptional
+      line, and decide whether it is spectral or geometric in the sense of Section 8: does a signed
+      coordinate, real on both sides, unfold it? The exceptional points located in near-extremal Kerr
+      and in Kerr–Newman, with their loops in a physical parameter plane [70, 69], are the first
+      concrete places to ask.
+   2. Do the Ẑ invariants of Σ(3, 4, 11) and Σ(3, 4, 13), the ±1 surgeries on 819 , turn from false theta
+      into mock theta functions under q → q−1 , as Σ(2, 3, 7) is conjectured to, and do their radial
+      limits show the pair cancellation of Section 4.5? Recent work on Ẑ and surgery [65, 66] may
+      already decide the first part.
+   3. Find the frame-free analogue of the Petrov classification for the transport operator on the
+      square-case ladder N = d + 1, d = 4, 5, where more than two eigenvalues can meet at a
+      wall, and compare its unfolding exponents with types II, III, D and N. The interior half is
+      settled: for every d the eigenvalue block obeys a secular equation with interlacing real roots,
+      so exceptional points occur only on the boundary det G = 0, where an eigenvalue is pinned
+
+                                                         42
+     at 2tk [75]. The boundary classification is what remains. It now reduces to one computation
+     that can fail: build the eigenvalue block of the transport for d = 4 on the stratum where
+     one eigenvalue of G vanishes and at the corner where two vanish, and decide whether a
+     size-3 Jordan block, the analogue of type III, occurs at the corner. The labels to compare are
+     frame-free: the leading Puiseux exponent and the monodromy permutation on each stratum.
+  4. Answered in Section 4.8. Give the physical content of the qutrit dictionary: what do fidelity and
+     quantum Fisher information measure mechanically on Σ4 ? Section 4.8: the Fisher information
+     is eight times the shape kinetic energy, the wall distance is a Bures angle, and fidelity is the
+     Gram observer, blind to the mirror (BH-QUTRIT-18).
+  5. Partly answered in Section 4.7. Find a physically motivated potential that stiffens toward
+     coplanarity, and compute its transverse frequency and the resulting displacement suppression.
+     A thin disk gives the frequency ν exactly; every distance
+                                                            q √ potential has stiffness 2 ∂V/∂w3 ;
+     equal-mass gravity stiffens the square with ω = 2(2 2 − 1) = 1.912290 and amplitude
+     √
+        2E/ω, and its stiffness at any flat shape is (25), but the rhombus turns over at k ∗ = 0.144557
+     (BH-QUTRIT-18, BH-STIFF-19). What remains is the region of flat shapes on which gravity
+     stiffens, and its boundary.
+  6. Establish or refute the hypothesis of the conditional colour proposition for a concrete non-
+     Abelian background.
+  7. State a Bell-type bound for operator records across the wall, with the hidden-block identity as
+     the model of a local record, and decide whether the one-way wall of Section 5 can exceed it.
+  8. Follow the innermost stable orbit (a spectral wall) and the horizon (a geometric fold) together
+     as the Kerr spin grows, and find where, if anywhere, the two kinds of wall meet. A candidate
+     is extremality: there the fold loses its surface gravity (Section 9) and the ringdown exceptional
+     points pile up [70, 69]. In Boyer–Lindquist coordinates the prograde ISCO reaches the horizon
+     radius as the spin reaches its maximum, but the two stay at different proper locations in the
+     extremal throat [84], so “meet” needs a coordinate-free meaning first.
+  9. The accelerated-detector reading of horizon temperature (Bell and Leinaas) needs an absolute
+     scale, which projector data cannot supply; find the extra structure that would let it join this
+     comparison.
+ 10. Supply any one of the six items of the identification list in Section 9.
+
+
+A    Proofs of the results used
+                              √
+Theorem 1. At X = diag( wi ), the horizontal lift H of a base direction E solves X ⊤ H + H ⊤ X = E
+together with horizontality, XH ⊤ symmetric. The metric is g( Ea , Eb ) = ⟨ Ha , Hb ⟩ F . For a diagonal
+                                          √
+E the lift is diagonal with hi = Eii /(2 wi ), giving ∑i Eii Eii′ /(4wi ). For E(ij) the lift has Hij =
+√      √                           √     √                             √          √              √
+  wi /( 2(wi + w j )) and Hji = w j /( 2(wi + w j )): it satisfies wi Hij + w j Hji = 1/ 2 and
+√           √
+  wi Hji = w j Hij , so ∥ H ∥2 = 1/(2(wi + w j )). Distinct directions have lifts with disjoint supports,
+hence the orthogonality. The resulting metric is the Bures metric of density matrices at W [14, 15].
+
+
+Persistence bounds. Let Γ isolate part of the spectrum of A with margin δ = dist(Γ, σ( A)), let
+CΓ = δ supΓ ∥(z − A)−1 ∥, and let A′ = A + E with ∥ E∥ ≤ ϵ.
+
+Lemma 18. If ϵ supΓ ∥(z − A)−1 ∥ < 1, then (z − A′ )−1 exists on Γ and ∥(z − A′ )−1 ∥ ≤ ∥(z −
+A)−1 ∥/(1 − ϵ∥(z − A)−1 ∥).
+
+
+                                                   43
+Proof. z − A′ = (z − A)( I − (z − A)−1 E), and the Neumann series of the second factor converges
+geometrically.
+
+                                                                                        ℓ(Γ) CΓ2 ϵ
+Theorem 19. For ϵ < δ/CΓ , the Riesz projectors over Γ satisfy ∥ P′ − P∥ ≤                           .
+                                                                                      2π δ(δ − ϵCΓ )
+
+Proof. P′ − P = 2πi
+                 1
+                        (z − A′ )−1 E(z − A)−1 dz by the resolvent identity. Bound the integrand by
+                    H
+                      Γ
+Lemma 18, with ∥(z − A)−1 ∥ ≤ CΓ /δ.
+
+
+Projector norm near a Jordan block. For B = ac db with distinct eigenvalues λ± and gap
+                                                     
+
+g = λ+ − λ− , P+ = ( B − λ− )/g. With c → 0 and d − a = O( g), ∥ P+ ∥2 = 1 + |b|2 /g2 + O(·), so
+∥ P+ ∥ g → |b|.
+
+                                           
+                                               1 −µt
+                                                                                                              √
+                            e− Jt = e−bt                                                         1 s
+                                                                                                       
+Jordan semigroup norm.                         0 1
+                                                           , and the largest singular value of   01        is ( 4 + s2 +
+|s|)/2 = earsinh(|s|/2) . So log ∥e− Jt ∥ = arsinh(|µ|t/2) − bt. The first term is concave in t ≥ 0 with
+slope |µ|/2 at t = 0, so the difference is positive for some t > 0 if and only if |µ|/2 > b.
+
+
+Interface Schur complement (29). Solve the first and third block rows of (K − z) x = y for the
+side variables with y supported on the boundary: x A = −( A − z)−1 BxΣ and x E = −( E − z)−1 GxΣ .
+Substitute into the middle row.
+
+
+Proposition 13. The second block row of LW is Lib − Lii Lii−1 Lib = 0, so LW = Z0b and W ∗ LW =
+                                                                                      
+
+Zb , hence Herm Zb = W ∗ Herm L W. Then ( Z + I )∗ ( Z + I ) − ( Z − I )∗ ( Z − I ) = 2( Z + Z ∗ ), and
+multiplying on both sides by ( Z + I )−1 gives the identity.
+
+
+Equation (31). With G = ( I, Sb )⊤ and J = diag( I, − I ), G ∗ J G = I · I − Sb∗ Sb , and the second
+equality is (30).
+
+
+The identities of Section 5.4. (a) The upper-left block of P2 is C2 + BB† ; equating it with C gives
+C − C2 = BB† . (b) K (t) = Be−iDt B† at t = 0. (c) PH 2 P = PH ( P + Q) HP, so PH 2 P − ( PHP)2 =
+PHQHP, whose kept block is BB† . (d) As (c), with DT , PW and QW ; QW has rank one, so the
+difference has rank at most one, and gW ( H, PW DT QW DT PW H ) = gW ( QW DT PW H, QW DT PW H ) ≥ 0
+because DT is gW -self-adjoint and QW is a gW -orthogonal projection.
+
+
+Retention model. The Laplace transform of the outward flux κx after an impulse E0 is F̂ (s)/E0 =
+κ (s + b)/(s2 + (κ + a + b)s + κb). Its value at s = 0 is 1 for b > 0, and − F̂ ′ (0)/E0 = (1 + a/b)/κ.
+At b = 0, x = E0 e−(κ +a)t and y → aE0 /(κ + a).
+
+
+B    Checks
+
+Every derived statement above was also checked by computation, and every measured number
+comes from these scripts. Each script states its kill condition before it runs. They are included in
+the code archive.
+
+                                                            44
+• BH-WALL-CHECK-01:
+                  √           the Kendall control (4.0000000 at three points); flat shape block in σ;
+                          − 6
+  length arcsin ε to 10 ; metric-normalised curvature finite at the wall.
+• BH-CORE-02: symbolic block structure (Theorem 3); interior discriminant positive; joint
+  condition; braid gate BH-N-01; the ledger table; volume-structure self-adjointness; the Jordan
+  semigroup formula.
+• BH-WALL-03: closed form of D (w3 ) and the location of its roots; the Schur–Cayley identities;
+  the local-symbol horizon control.
+• BH-NONNORMAL-04: ∥[ A, A⊤ ]∥ F in the Frobenius frame, anisotropic and isotropic cases.
+• BH-FOLD-PARALLEL-01 and BH-DRIFT-SYM-02: the static-base normal forms in three and
+  four dimensions, and the drift symmetrisation identity.
+• BH-EP-SPINOR-04: the Gram-frame pairing (18) and its residue 12 symbolically; the mon-
+  odromy after one, two and four loops of w3 ; the Majorana exchange relations; the handed
+  part Ω and its cancellation across the mirror.
+• BH-LIFT-05: kinetic self-adjointness (symbolic, 5 × 5); A = PW DT PW ; the lifted operator (14)
+  and B(0) = λ∗ I; complex loops in both frames; the folded share 12 ; kinetic and Gram-frame
+  projector norms; real loops through the mirror in both frames; the cone; real spectrum on
+  both sides.
+• BH-PETROV-06: the map (20) and its determinant; the Jordan structure of all five Petrov
+  types; the unfolding laws toward II and D; Kerr type D at three points.
+• BH-SHADOW-07: Ramanujan’s radial limits at −1, i and eiπ/3 , with the finite sum (22).
+• BH-KNOT-08: the volume conjecture for 41 to N = 800; the trefoil series; mirror conjugation;
+  signatures.
+• BH-SPINE-09: the BB† identities, the transport compression, the Cayley and graph identities,
+  the geometric-tensor inequality, the one-way readout, the hidden-block identity and the
+  retention model.
+• BH-ISCO-10: the wobble generator of circular Schwarzschild orbits, its sign change and
+  Jordan block at r0 = 6, the square-root law on both sides, and Levin’s whirl law at L2 = 13.
+• BH-BELL-11: the thermal outside record and its blindness to the pair phase; the CHSH value
+  of a Hawking pair; same record, opposite futures; the anomaly flux against the thermal flux;
+  the associator and reduced-square identities; the one-way balance.
+• BH-MATCHED-12: the horizon surface resistivity against the vacuum impedance, and the
+  Cayley map at and beside the matched value.
+• BH-QNM-13: two merging ringdown overtones in a complex-symmetric two-mode model;
+  single excitation factors against the gap; the pair sum; the bounded signal and its Jordan form;
+  the contour integral; one and two loops around the exceptional point.
+• BH-KNOT-14: the Rosso–Jones invariant of torus knots, checked against the unknot, two
+  Jones polynomials and the trefoil series; growth of the 819 invariant and its period-16 constant;
+  mirror conjugation; Alexander polynomial, genus and Moser surgeries.
+• BH-OFFSET-15: the outside half of a fermionic Hawking pair by partial trace; its offset
+  against ω/TH for every phase; four modes; the rescaling.
+• BH-SUNLADDER-16b: the solar dynamo operator rebuilt from the solar paper’s census
+  script; its birth points; loops around the first n, at two heights and reversed; discriminant
+  winding; the product of single-point loops.
+• BH-ISCO-CUBE-17: the inverse-cube reading p = 2 + 6M/r of the ISCO; R = −2N ′′ /N and
+  the Rindler lapse; the extremal lapse; Lamb’s acoustic cutoff and its nilpotent generator.
+• BH-QUTRIT-18: quantum Fisher information against the kinetic metric on random motions;
+  the wall distance against the Bures angle; the mirror pair’s fidelity; the thin-disk minimum
+  over orientations; the sign of the transverse stiffness for gravity and like charges on random
+
+                                               45
+     flat configurations, with the square as an exact control; the closed-form cone slope. Its first
+     kill condition, that gravity does not stiffen, failed, and the run note records the correction.
+   • BH-STIFF-19: the gravitational stiffness at a flat shape in closed form, against the lift by finite
+     differences; the square; the rhombus sign change and its exact root k ∗ ; the stiffness minimised
+     over flat shapes away from collisions; the fraction of random flat shapes that stiffen.
+   • BH-FIGS-05, BH-FIGS-NEW-05, BH-FIGS-V6, BH-FIGS-V7, BH-FIGS-V8, BH-FIGS-V8-4
+     and BH-FIGS-V8-5: every figure, computed from the same formulas.
+
+
+References
+ [1] J. L. Jaramillo, R. Panosso Macedo, L. Al Sheikh, Pseudospectrum and black hole quasinormal mode instability,
+     Phys. Rev. X 11, 031003 (2021).
+
+ [2] J. L. Jaramillo, R. Panosso Macedo, L. Al Sheikh, Gravitational wave signatures of black hole quasinormal
+     mode instability, Phys. Rev. Lett. 128, 211102 (2022).
+
+ [3] K. Destounis, R. Panosso Macedo, E. Berti, V. Cardoso, J. L. Jaramillo, Pseudospectrum of Reissner–
+     Nordström black holes: quasinormal mode instability and universality, Phys. Rev. D 104, 084091 (2021).
+
+ [4] E. Gasperín, J. L. Jaramillo, Energy scales and black hole pseudospectra: the structural role of the scalar product,
+     Class. Quantum Grav. 39, 115010 (2022).
+
+ [5] J. Besson, J. Carballo, C. Pantelidou, B. Withers, Front. Phys. 13, 1638583 (2025).
+
+ [6] J. Carballo, C. Pantelidou, B. Withers, JHEP 08 (2025) 179.
+
+ [7] OpenAI, Spacetime Penrose inequalities: enclosing area, charge, rigidity, AI-generated manuscript dated 5
+     October 2026, unrefereed and not publicly available; statements cited from it are graded as cited, not
+     checked.
+
+ [8] L. Andersson, M. Mars, W. Simon, Stability of marginally outer trapped surfaces and existence of marginally
+     outer trapped tubes, Adv. Theor. Math. Phys. 12, 853 (2008).
+
+ [9] Exceptional line and pseudospectrum in black hole spectroscopy, arXiv:2511.17067.
+
+[10] Exceptional points and resonance in black hole ringdown, arXiv:2512.02110.
+
+[11] N. Nakamoto, N. Oshita, Exceptional lines and excitation of (nearly) double-pole quasinormal modes: a
+     semi-analytic study in the Nariai black hole, arXiv:2601.00704.
+
+[12] S. K. Wong, Field and particle equations for the classical Yang–Mills field and particles with isotopic spin,
+     Nuovo Cimento A 65, 689 (1970).
+
+[13] W. Israel, Singular hypersurfaces and thin shells in general relativity, Nuovo Cimento B 44, 1 (1966).
+
+[14] D. Bures, An extension of Kakutani’s theorem on infinite product measures to the tensor product of semifinite
+     w∗ -algebras, Trans. Amer. Math. Soc. 135, 199 (1969).
+
+[15] R. Bhatia, T. Jain, Y. Lim, On the Bures–Wasserstein distance between positive definite matrices, Expo. Math.
+     37, 165 (2019).
+
+[16] C. Dembowski, H.-D. Gräf, H. L. Harney, A. Heine, W. D. Heiss, H. Rehfeld, A. Richter, Experimental
+     observation of the topological structure of exceptional points, Phys. Rev. Lett. 86, 787 (2001).
+
+[17] A. A. Mailybaev, O. N. Kirillov, A. P. Seyranian, Geometric phase around exceptional points, Phys. Rev. A
+     72, 014104 (2005).
+
+
+                                                          46
+[18] D. A. Ivanov, Non-Abelian statistics of half-quantum vortices in p-wave superconductors, Phys. Rev. Lett. 86,
+     268 (2001).
+
+[19] T. Kato, Perturbation Theory for Linear Operators, Springer (1995).
+
+[20] L. N. Trefethen, M. Embree, Spectra and Pseudospectra, Princeton (2005).
+
+[21] G. Herzberg, H. C. Longuet-Higgins, Intersection of potential energy surfaces in polyatomic molecules,
+     Discuss. Faraday Soc. 35, 77 (1963).
+
+[22] M. V. Berry, Quantal phase factors accompanying adiabatic changes, Proc. R. Soc. Lond. A 392, 45 (1984).
+
+[23] E. Majorana, Atomi orientati in campo magnetico variabile, Nuovo Cimento 9, 43 (1932).
+
+[24] A. Z. Petrov, The classification of spaces defining gravitational fields, Sci. Not. Kazan State Univ. 114, 55
+     (1954); English translation Gen. Relativ. Gravit. 32, 1665 (2000).
+
+[25] R. Penrose, A spinor approach to general relativity, Ann. Phys. 10, 171 (1960).
+
+[26] H. Stephani, D. Kramer, M. MacCallum, C. Hoenselaers, E. Herlt, Exact Solutions of Einstein’s Field
+     Equations, 2nd ed., Cambridge (2003).
+
+[27] W. Kinnersley, Type D vacuum metrics, J. Math. Phys. 10, 1195 (1969).
+
+[28] A. Folsom, K. Ono, R. C. Rhoades, Mock theta functions and quantum modular forms, Forum Math. Pi 1, e2
+     (2013).
+
+[29] S. Zwegers, Mock theta functions, PhD thesis, Utrecht (2002).
+
+[30] D. Zagier, Quantum modular forms, in Quanta of Maths, Clay Math. Proc. 11, 659 (2010).
+
+[31] D. Zagier, Vassiliev invariants and a strange identity related to the Dedekind eta-function, Topology 40, 945
+     (2001).
+
+[32] R. M. Kashaev, The hyperbolic volume of knots from the quantum dilogarithm, Lett. Math. Phys. 39, 269
+     (1997).
+
+[33] H. Murakami, J. Murakami, The colored Jones polynomials and the simplicial volume of a knot, Acta Math.
+     186, 85 (2001).
+
+[34] F. W. Hehl, Yu. N. Obukhov, Foundations of Classical Electrodynamics: Charge, Flux, and Metric, Birkhäuser
+     (2003).
+
+[35] J. P. Provost, G. Vallee, Riemannian structure on manifolds of quantum states, Commun. Math. Phys. 76,
+     289 (1980).
+
+[36] S. Nag, D. Sullivan, Teichmüller theory and the universal period mapping via quantum calculus and the H 1/2
+     space on the circle, Osaka J. Math. 32, 1 (1995).
+
+[37] J. Beasley, Light Keeps the Ledger, research edition 7.2 (2026).
+
+[38] J. Beasley, Transient Structure at Solar Rigidity Interfaces and the Exceptional Point of the Dynamo Wave, v1.5,
+     Zenodo 22013524 (2026).
+
+[39] J. Beasley, Universal Projector Geometry from Electrical Measurements, v3.2 (2026).
+
+[40] J. Beasley, The Ledger Outlives the Metric, gravity edition 7 (2026).
+
+[41] J. Beasley, Intrinsic Quantum Geometric Tensor on the Grassmannian and Spectral Lower Bounds on Dissipation,
+     v7.3.1 (2026).
+
+
+                                                        47
+[42] T. Damour, Black-hole eddy currents, Phys. Rev. D 18, 3598 (1978).
+
+[43] K. S. Thorne, R. H. Price, D. A. Macdonald (eds.), Black Holes: The Membrane Paradigm, Yale University
+     Press (1986).
+
+[44] The membrane model of black holes and applications, arXiv:astro-ph/9711276.
+
+[45] J. Levin, D. J. D’Orazio, S. Garcia-Saenz, Black hole pulsar, Phys. Rev. D 98, 123002 (2018).
+
+[46] J. Levin, G. Perez-Giz, A periodic table for black hole orbits, Phys. Rev. D 77, 103005 (2008), arXiv:0802.0459.
+
+[47] J. Levin, G. Perez-Giz, Homoclinic orbits around spinning black holes I: exact solution for the Kerr separatrix,
+     arXiv:0811.3814.
+
+[48] J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964).
+
+[49] J. F. Clauser, M. A. Horne, A. Shimony, R. A. Holt, Proposed experiment to test local hidden-variable theories,
+     Phys. Rev. Lett. 23, 880 (1969).
+
+[50] J. S. Bell, R. Jackiw, A PCAC puzzle: π 0 → γγ in the σ-model, Nuovo Cimento A 60, 47 (1969).
+
+[51] J. S. Bell, J. M. Leinaas, Electrons as accelerated thermometers, Nucl. Phys. B 212, 131 (1983).
+
+[52] S. W. Hawking, Particle creation by black holes, Commun. Math. Phys. 43, 199 (1975).
+
+[53] Z.-B. Chen, J.-W. Pan, G. Hou, Y.-D. Zhang, Maximal violation of Bell’s inequalities for continuous variable
+     systems, Phys. Rev. Lett. 88, 040406 (2002).
+
+[54] S. P. Robinson, F. Wilczek, Relationship between Hawking radiation and gravitational anomalies, Phys. Rev.
+     Lett. 95, 011303 (2005).
+
+[55] S. Iso, H. Umetsu, F. Wilczek, Hawking radiation from charged black holes via gauge and gravitational
+     anomalies, Phys. Rev. Lett. 96, 151302 (2006).
+
+[56] Violation of Bell inequalities in an analogue black hole, arXiv:2404.16497.
+
+[57] J. Beasley, The Offset Belongs to the Boundary: Boundary Log-Odds and the Cosmological-Constant Problem,
+     complete edition v31 (2026).
+
+[58] A. Dabholkar, S. Murthy, D. Zagier, Quantum black holes, wall crossing, and mock modular forms,
+     arXiv:1208.4074.
+
+[59] M. C. N. Cheng, S. Chun, F. Ferrari, S. Gukov, S. M. Harrison, 3d modularity, JHEP 10 (2019) 010,
+     arXiv:1809.10148.
+
+[60] M. C. N. Cheng, F. Ferrari, G. Sgroi, Three-manifold quantum invariants and mock theta functions,
+     arXiv:1912.07997.
+
+[61] P. Putrov, A. Singh, On quantum modularity for geometric 3-manifolds, arXiv:2512.10768.
+
+[62] L. Moser, Elementary surgery along a torus knot, Pacific J. Math. 38, 737 (1971).
+
+[63] K. Hikami, Quantum invariant for torus link and modular forms, arXiv:math-ph/0305039.
+
+[64] J. J. Danon, A. Krüger, D. A. Leigh, et al., Braiding a molecular knot with eight crossings, Science 355, 159
+     (2017).
+
+[65] 3d modularity revisited, arXiv:2403.14920.
+
+[66] Ẑ-TQFT, surgery formulas, and new algebras, arXiv:2509.14311.
+
+
+                                                        48
+[67] D. Rossi, N. Oshita, L. Gualtieri, E. Berti, Excitation factors and exceptional points of Kerr–de Sitter
+     quasinormal modes, arXiv:2609.03009.
+
+[68] H. Motohashi, Resonant excitation of quasinormal modes of black holes, arXiv:2407.15191.
+
+[69] J. P. Cavalcante, M. Richartz, Exceptional lines in the Kerr–Newman black hole spectrum, arXiv:2607.09878.
+
+[70] J. P. Cavalcante, M. Richartz, B. Carneiro da Cunha, Ergodic hysteresis of the Kerr black hole spectrum,
+     arXiv:2511.16640.
+
+[71] Exceptional point and hysteresis in perturbations of Kerr black holes, arXiv:2407.20850.
+
+[72] J. Beasley, The Three-Body Problem, Operator-First: spectral anatomy of relational transport on the shape sphere,
+     v3 (2026).
+
+[73] J. Beasley, A Five-Dimensional Non-Normal Stability Operator with a Verified Interface Block, research
+     revision 4 (2026).
+
+[74] J. Beasley, What Russell Saw, v1 (2026).
+
+[75] J. Beasley, The Square Case: Gram Reduction and Spectral Transport for N = d + 1 Bodies, v4 (2026).
+
+[76] J. Beasley, VOTKP: The Vector of Traits Kept under Peeling, v2.1 (2026).
+
+[77] H. Whitney, On singularities of mappings of Euclidean spaces I, Ann. of Math. 62, 374 (1955).
+
+[78] J. von Neumann, E. Wigner, Über das Verhalten von Eigenwerten bei adiabatischen Prozessen, Phys. Z. 30,
+     467 (1929).
+
+[79] M. V. Berry, Physics of nonhermitian degeneracies, Czech. J. Phys. 54, 1039 (2004).
+
+[80] H. Lamb, Hydrodynamics, 6th ed., Cambridge University Press (1932).
+
+[81] F.-L. Deubner, D. Gough, Helioseismology: oscillations as a diagnostic of the solar interior, Annu. Rev. Astron.
+     Astrophys. 22, 593 (1984).
+
+[82] T. Jacobson, Thermodynamics of spacetime: the Einstein equation of state, Phys. Rev. Lett. 75, 1260 (1995).
+
+[83] P. Dorau, A. Much, From quantum relative entropy to the semiclassical Einstein equations, Phys. Rev. Lett.
+     136, 091602 (2026).
+
+[84] J. M. Bardeen, W. H. Press, S. A. Teukolsky, Rotating black holes: locally nonrotating frames, energy extraction,
+     and scalar synchrotron radiation, Astrophys. J. 178, 347 (1972).
+
+[85] S. Hou, Z.-H. Zhu, Shaving off soft hairs and the black hole image memory effect, arXiv:2603.12670.
+
+[86] A. Ashtekar, D. E. Paraizo, J. Shu, Thermodynamics of black holes, far from equilibrium, arXiv:2512.11659.
+
+[87] J. Carballo, B. Withers, Transient dynamics of quasinormal mode sums, JHEP 10 (2024) 084.
+
+[88] H.-O. Kreiss, Über die Stabilitätsdefinition für Differenzengleichungen die partielle Differentialgleichungen
+     approximieren, Math. Scand. 10, 85 (1962).
+
+[89] T. Regge, J. A. Wheeler, Stability of a Schwarzschild singularity, Phys. Rev. 108, 1063 (1957).
+
+[90] E. Berti, V. Cardoso, A. O. Starinets, Quasinormal modes of black holes and black branes, Class. Quantum
+     Grav. 26, 163001 (2009).
+
+[91] S. L. Braunstein, C. M. Caves, Statistical distance and the geometry of quantum states, Phys. Rev. Lett. 72,
+     3439 (1994).
+
+
+                                                         49
+[92] A. Uhlmann, The “transition probability” in the state space of a ∗-algebra, Rep. Math. Phys. 9, 273 (1976).
+
+[93] R. Jozsa, Fidelity for mixed quantum states, J. Mod. Opt. 41, 2315 (1994).
+
+[94] H. A. Jahn, E. Teller, Stability of polyatomic molecules in degenerate electronic states. I. Orbital degeneracy,
+     Proc. R. Soc. Lond. A 161, 220 (1937).
+
+[95] D. N. Page, Particle emission rates from a black hole: massless particles from an uncharged, nonrotating hole,
+     Phys. Rev. D 13, 198 (1976).
+
+[96] L. Ciambelli, P. Jai-akson, Foundations of Carrollian geometry, arXiv:2510.21651 (2025).
+
+
+
+
+                                                        50
+

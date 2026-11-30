@@ -1,0 +1,842 @@
+                                   Two Trees in One Ball
+                 Version 3: v1 and v2 reconciled, with a corrected literature check
+
+                                                Jeromie Beasley
+                                                30 October 2026
+GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                    ORCID 0009-0006-4645-5643
+
+      Status of this document. This is a working report, not a peer-reviewed paper. It records a
+      synthesis (a proposal) and a set of computations, and reconciles two earlier versions. Every claim
+      carries a status tag: [Literature] proved in cited published work; [Lean (compiled by the author,
+      reviewed statically by us)] kernel-checked in core Lean 4 in v1’s files; the author reports compiling
+      them (exit 0); we read the source but did not build it; [Proved here] a complete argument in v1 or
+      v2, written with AI assistance and not checked by any mathematician; [Computed] verified by exact
+      symbolic or numerical computation (scripts named, outputs kept), not a proof beyond the cases
+      computed; [Drawing] a convention of the picture; [Proposal] unreviewed, or part of the synthesis.
+      Our own Lean drafts (Section 9, Appendix B) have never been compiled. The AI use is described
+      in Section 10.
+      Versions. v1: J. Beasley, Two Trees in One Ball: Norm Ladders, Peel Steps and Knot
+      Boosts, 63 pp., prepared with AI assistance (Claude, Anthropic), with three core Lean 4 files
+      (PeelTrees.lean, PeelTrees2.lean, PeelTrees3.lean; 130 theorems, no Mathlib) and scripts in its
+      appendices. v2: the working report of 30 October 2026 (computations A–F and a literature read
+      by Grok-based assistants). v3 (this document): v2 corrected against v1 and against a second
+      literature check. Where v1 and v2 overlap, v1 has priority for Lean-checked statements.
+      Sources. (i) The dated record peel-atlas/ in dicipler-pixel/votkp-lean, commit a1a0257; (ii) v1
+      and its Lean source as printed in v1’s Appendix A (the review in Section 8 was done on that
+      printed source; the separate archive of Lean files did not reach us); (iii) v2’s scripts A_thomas.py,
+      B_pingpong.py, C_distance.py, D_riley.py, D2_branches.py, F_crosscheck_newbot.py, each with
+      saved output; (iv) literature reads (Section 7). The v2 scripts are not yet in a public repository.
+
+
+Contents
+1 The idea                                                                                                        2
+
+2 Relation to v1                                                                                                  3
+
+3 What is proved or computed                                                                                      3
+   3.1   Thomas–Wigner rotation: tan(ω/2) = Γ2             . . . . . . . . . . . . . . . . . . . . . . . . .      3
+   3.2   The threshold Γ2 = 21 (known in substance)          . . . . . . . . . . . . . . . . . . . . . . . .      4
+   3.3   Step ln 7: Schottky, hence free and discrete [Proved here] . . . . . . . . . . . . . . . . .             5
+   3.4   Step ln 5: not discrete [Proved here, using a published criterion] . . . . . . . . . . . . . . . .       6
+   3.5   Riley polynomials for 41 , 52 , 62 [Computed: exact symbolic] . . . . . . . . . . . . . . . . .          6
+   3.6   The figure-eight real curve starts at the golden ratio . . . . . . . . . . . . . . . . . . .             6
+
+4 The ln 5 group is free                                                                                          6
+   4.1   Route 1: residues mod 5, in Lean (v1) [Lean (compiled by the author, reviewed statically by us)]         7
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   1
+                                            · ORCID 0009-0006-4645-5643
+    4.2   Route 2: 5-adic ping-pong (v2), a second, independent proof [Proved here, AI-written,
+          unreviewed] . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .       7
+
+5 What turned out false, or a drawing artifact                                                                    7
+    5.1   The ln 5 placement does not keep distances in proportion [Proved here; Computed] . . . .                7
+    5.2   The frame turning around a knot’s loop is not a knot invariant . . . . . . . . . . . . .                8
+    5.3   The loop closing is automatic . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .           8
+    5.4   The turned path is shorter only in the drawing . . . . . . . . . . . . . . . . . . . . . .              8
+
+6 Updated claims table                                                                                            8
+
+7 Literature                                                                                                      9
+
+8 Static review of v1’s Lean                                                                                    11
+
+9 Our Lean drafts (UNBUILT)                                                                                     11
+
+10 AI use                                                                                                       12
+
+A Key v1 Lean statements (excerpt, transcribed from v1’s PDF)                                                   12
+
+B Our Lean draft source (UNBUILT)                                                                               13
+
+
+1     The idea
+There are two trees.
+    1. A quaternion tree. The six integer quaternions 1 ± 2i, 1 ± 2j, 1 ± 2k have norm 5. After
+       the standard normalization (odd real part, even i, j, k parts, not divisible by 5, up to sign and
+       powers of 5), every integer quaternion of norm 5L is exactly one reduced word in these six
+       (Lubotzky–Phillips–Sarnak). Read that way they generate a free group whose Cayley graph is
+       a 6-regular tree that never closes. [Literature]
+    2. A knot’s tree. A two-bridge knot group has two meridians a, b and one relation a W b−1 W −1 =
+       1 (Schubert; Riley). Its tree branches four ways and the relation is a loop that closes. [Literature]
+The synthesis puts both in one Poincaré ball, using the peel coordinate of VOTKP
+(doi:10.5281/zenodo.23011140) as the common ruler. A step that multiplies the norm by 5 is read as
+a peel step of ratio z = 5, with Smith step Γ = (z − 1)/(z + 1) = tanh( 12 ln z) = 2/3 and hyperbolic
+length ln 5 (VOTKP Theorem 8.1, Corollary 15.2). Each quaternion step is drawn as a hyperbolic
+boost of length ln 5 along its axis ±i, ±j, ±k. On the knot side, at real points of the character variety
+with |M | 6= 1, the meridians are boosts of length 2 ln |M | acting on the flat disk through the centre,
+identified with VOTKP’s Smith disk. [Proposal]
+Interactive version (hosted on claude.ai, not in the repository; it may change): https://claude.ai/ar
+tifact/JVPZneCArPgpfRQ9SFt9PV#peel.
+
+What is new is the combination and the picture, not the ingredients. In one sentence: at step ln 5
+the drawn boost group is free (Lean, v1) but not discrete, and its placement does not keep tree distances
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   2
+                                            · ORCID 0009-0006-4645-5643
+in proportion; at step ln 7 it is a Schottky group and the placement is a quasi-isometry; the dividing
+line for “discrete and free” is Γ2 = 12 , which is a classical boundary specialised to this picture.
+Convention. A boost of length ℓ along a unit axis n is cosh(ℓ/2) I + sinh(ℓ/2) n · σ ∈ SL(2, C); a
+tree node is the word’s product applied to the centre O. This reproduces the artifact’s panel numbers:
+d(O, XXY O) = 4.1757 at ln 5 and 5.1652 at ln 7. [Computed]
+Notation for angles. In this version the Thomas–Wigner rotation angle is written ω. The letter θ
+is kept for the angle between the two boost directions, as in Rhodes–Semon. (v1 and v2 wrote θ for
+the Thomas angle; only the letter changes.)
+
+
+2     Relation to v1
+v1 and v2 were written independently on the same day and reach the same picture. Where they
+overlap:
+    • Freeness at ln 5. v1 proves it in Lean for every word length (free5, from the residue statement
+      time_not_div5: 5L cosh d(w) 6≡ 0 (mod 5) for every non-backtracking word), and extends it to
+      every whole-number peel ratio z ≥ 2 that is not a power of 2 (free_not_pow_two). v2’s 5-adic
+      tree argument (Section 4.2) is a second, independent route to the ln 5 case. [Lean (compiled by the
+       author, reviewed statically by us)]
+
+    • Thomas rotation. Both find tan(ω/2) = Γ2 for two equal perpendicular steps; v1 checks the
+      full decomposition Bi Bj = LR in Lean for symbolic z (thomas_rat, thomas_general). It is a
+      special case of Rhodes–Semon (Section 3.1).
+    • Threshold. v1’s Theorem 5.3 (Schottky for Γ2 > 21 , by ping-pong on planes) and v2’s Dirichlet-
+                                                   √
+      cap argument give the same line ℓ∗ = ln(3 + 2 2).
+    • Not discrete at ln 5. v1’s Theorem 5.4 and v2’s Section 2.4 agree: the commutator [Bi , Bj ] is a
+      rotation with cos φ = −527/625 (in SL(2, C), trace −14/25), of infinite order, and d(O, cn O) ≤
+      3.5255 for all n. v1’s exact data (fixed point (3, 2, 2, 0), trace 196/625 in SO(3, 1)) are [Lean
+      (compiled by the author, reviewed statically by us)].
+
+    • Figure-eight start. v1’s Corollary 6.3 gives x0 = 12 arcosh(3/2) = ln φgold = 0.48121; v2’s
+      log |M | = 0.4812118 at |M | = φgold is the same point (Section 3.6).
+    • Knot loop. Both find that the frame turn along the drawn relator polygon depends on the
+      base point, so it is a property of the drawing, not of the knot.
+What v1 has that v2 lacked: the Lean proofs above, the residue argument for general z, the exact
+points of the ratio-5 and ratio-7 words in Lean, and the knot identities over any commutative ring
+(Riley relations for 31 and 41 , trefoil longitude). What v2 adds: the 5-adic route, the explicit ln 7
+quasi-isometry constants checked to depth 9, the Riley and branch computations for 52 and 62 , and
+the literature corrections in Section 7.
+
+
+3     What is proved or computed
+
+3.1    Thomas–Wigner rotation: tan(ω/2) = Γ2
+
+Write Γ = tanh(r/2), so cosh r = (1 + Γ2 )/(1 − Γ2 ) and sinh r = 2Γ/(1 − Γ2 ). For two perpendicular
+boosts of equal rapidity r, the product splits as a pure boost times a rotation by ω about the third
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   3
+                                            · ORCID 0009-0006-4645-5643
+axis, with
+                                        1 − Γ4                  2Γ2               ω
+                            cos ω =            ,    sin ω =          ,      tan     = Γ2 .
+                                        1 + Γ4                1 + Γ4              2
+So (cos ω, sin ω) comes from the Pythagorean triple (1 − t2 , 2t, 1 + t2 ) with t = Γ2 .
+Source. This is the special case θ = π/2, φ1 = φ2 of Rhodes–Semon, eq. (142b),
+                                       [                               ]
+                             ω2 = 2 arg 1 + tanh(φ1 /2) tanh(φ2 /2) eiθ ,
+
+where φ1 , φ2 are the rapidities and θ is the angle between the boost directions (J. A. Rhodes, M. D. Se-
+mon, Am. J. Phys. 72 (2004) 943–960, doi:10.1119/1.1652040, arXiv:gr-qc/0501070). Rhodes–Semon
+do not use Γ. With Γk = tanh(φk /2), (142b) gives tan(ω/2) = Γ1 Γ2 sin θ/(1 + Γ1 Γ2 cos θ); for perpen-
+dicular boosts (θ = π/2) this is tan(ω/2) = Γ1 Γ2 , which needs perpendicularity only; equal rapidities
+then give Γ2 . [Literature]
+Checks. v1: the decomposition Bi Bj = LR with L symmetric Lorentz and R a rotation with
+cos ω = (1 − t2 )/(1 + t2 ), t = Γ(z)2 , for every rational z > 0; exact matrices at z = 5, 7. [Lean (compiled
+by the author, reviewed statically by us): thomas_rat, thomas_general, thomas5, thomas7]. v2: exact symbolic
+(A_thomas.py); numeric cross-checks in SO(3, 1) and SL(2, C) over 1000 random Γ agree to 1.4 × 10−8 ;
+Ungar’s closed form (arXiv:1302.5678, eqs. 57–58) agrees. [Computed]
+
+         Case                            tan(ω/2)        cos ω, sin ω        triple            ω
+         ln 5, i then j (Γ = 2/3)        4/9             65/97, 72/97        (65, 72, 97)      47.924978◦
+         ln 7, i then j (Γ = 3/4)        9/16            175/337, 288/337    (175, 288, 337)   58.715507◦
+         panel path (i, i, j) at ln 5    13 · 3 = 8/13
+                                         12 2
+                                                         105/233, 208/233    (105, 208, 233)   63.215004◦
+
+
+For ln 5, i then j, the composite boost has cosh d = cosh2 (ln 5) = 169/25, d ≈ 2.5987 (v1 turn5, [Lean
+(compiled by the author, reviewed statically by us)]).
+The Pythagorean-triple tree. The triples (65, 72, 97) and (175, 288, 337) lie in the Berggren–
+Barning tree of primitive Pythagorean triples, whose three generating matrices preserve a2 + b2 − c2 .
+Satija (arXiv:1802.04585, §2.1) states that these matrices and their products lie in the integer Lorentz
+group O(2, 1; Z). [Literature] The classical sources are Berggren (1934) and Barning
+                                                                                   √ (1963); we did not
+open them. Satija writes one   √ of the matrices using a boost of velocity v = 8/9, i.e. γ = 3 and
+rapidity arcosh 3 = ln(3 + 2 2), which is exactly the threshold ℓ∗ of Section 3.2. At ℓ∗ the Thomas
+angle is the (3, 4, 5) angle, cos ω = 3/5. [Computed; the link is our observation]
+On “velocity 12/13”. One ln 5 step has velocity tanh(ln 5) = 12/13 and γ = 13/5: the (5, 12, 13) triple
+built from Γ, since 9(1 − Γ2 , 2Γ, 1 + Γ2 ) = (5, 12, 13). The Thomas angle uses Γ2 instead. For ln 7:
+velocity 24/25, γ = 25/7, triple (7, 24, 25).
+
+
+3.2    The threshold Γ2 = 12 (known in substance)
+
+For a boost of length ℓ through O, the Dirichlet half-space D(g) = {x : d(x, gO) < d(x, O)} is bounded
+by the plane perpendicular to the axis at distance ℓ/2; its cap at infinity has angular radius α with
+cos α = tanh(ℓ/2) = Γ. Adjacent axes are 90◦ apart, so the six closed caps are pairwise disjoint exactly
+when α < 45◦ , i.e. Γ2 > 12 , i.e.
+                                       √               √
+                      ℓ > ℓ∗ = 2 ln(1 + 2) = ln(3 + 2 2) = arcosh 3 ≈ 1.762747.
+
+Two perpendicular bounding planes are at distance δ with cosh δ = sinh2 (ℓ/2), positive exactly when
+ℓ > ℓ∗ . [Proved here (v1 Thm 5.3 by planes; v2 by caps); B_pingpong.py]
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   4
+                                            · ORCID 0009-0006-4645-5643
+The commutator gives the same line. With c = cosh(ℓ/2) and X, Y the boosts along i, j:
+
+      tr[X, Y ] = −4c4 + 8c2 − 2 = 2 − 4 sinh4 (ℓ/2),      tr +2 = −4c2 (c2 − 2),      tr −2 = −4(c2 − 1)2 .
+
+So [X, Y ] is elliptic exactly when c2 < 2 (the same Γ2 < 12 ), parabolic at ℓ∗ , hyperbolic above it.
+[Computed: exact symbolic]
+This threshold is known in substance. For two hyperbolic elements with crossing axes, the
+classical Fricke/Purzitsky boundary (see Goldman, Geom. Topol. 7 (2003), §3.1) says the planar pair
+is discrete and free exactly when tr[A, B] ≤ −2. The line Γ2 = 12 is that boundary specialised to two
+equal, perpendicular boosts. We found the explicit phrasing “Γ2 = 21 ” in nothing we opened, but we
+do not claim the threshold as new. [Literature, specialised here] Precise statements:
+   • “Sharp” refers to discrete-and-free (Schottky), not to freeness alone. Below the line
+     the group can still be free: at ln 5 it is (Section 4).
+   • Non-discreteness below the line needs the commutator to have infinite order. At the
+     special lengths where the elliptic commutator has cone angle 2π/n the planar group is discrete
+     but not free. At ln 5 the order is infinite (Section 3.4).
+   • The equality case ℓ = ℓ∗ in 3D is not proved here. There the caps are tangent; the
+     planar pair is discrete and free (a once-punctured torus, tr[A, B] = −2), but the three-generator
+     statement is open in this document.
+   • Unequal perpendicular boosts: the cap condition becomes α1 + α2 ≤ 90◦ , i.e.
+     sinh(a/2) sinh(b/2) ≥ 1, i.e. Γ21 +Γ22 ≥ 1. [Proved here, v2 derivation, unreviewed] (A form “Γ1 Γ2 > 21 ”
+     seen in a search summary is unsourced and agrees only when a = b.)
+   • Not Jørgensen-type: Jørgensen’s inequality is violated here only for ℓ < 0.8814, so it does not
+     detect the non-discreteness at ln 5 (where its left side is 5.76).
+
+
+3.3    Step ln 7: Schottky, hence free and discrete [Proved here]
+
+At ℓ = ln 7: Γ = 3/4, α = 41.4096◦ < 45◦ , sinh2 (ℓ/2) = 9/7, δ = arcosh(9/7) = 0.738998. Each
+generator maps the complement of the opposite half-space onto the closure of its own, and the six
+closed regions are disjoint, so by ping-pong the six-boost group is a Schottky group: free of rank
+3 and discrete. The commutator trace is −226/49 < −2 (hyperbolic); in SO(3, 1) its trace is
+51076/2401 (v1 comm7_trace, [Lean (compiled by the author, reviewed statically by us)]). The ping-pong itself
+is not in Lean (v1 checks only the inequalities Γ(5)2 < 12 < Γ(7)2 ).
+Quasi-isometry. The nested ping-pong half-spaces give, for every reduced word w of length L,
+
+                                      ℓ + (L − 1)δ ≤ d(O, wO) ≤ Lℓ,
+
+so the ln 7 placement is a quasi-isometric embedding of the 6-regular tree. The lower bound is asymp-
+totically sharp: XY X −1 Y −1 translates by exactly 4δ per 4 letters, so the infimum of d/(Lℓ) tends
+to δ/ℓ = 0.37977. [Proved here; checked on all nodes to depth 9 (2,343,750 at depth 9), C_distance.py]. v1
+records these constants as not re-checked there.
+Garrett’s caption. At ln 7: straight 3 ln 7 = 5.8377 and the word i j i at 4.7415 (cosh d = 19657/343),
+matching the caption’s 5.838 and 4.742. [Lean (compiled by the author, reviewed statically by us): garrett7;
+Computed]
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   5
+                                            · ORCID 0009-0006-4645-5643
+3.4    Step ln 5: not discrete [Proved here, using a published criterion]
+
+At ℓ = ln 5: Γ = 2/3, α = 48.1897◦ > 45◦ , so the caps overlap and ping-pong fails. Exactly, c2 = 9/5,
+sinh2 (ℓ/2) = 4/5 and
+                         trSL(2,C) [X, Y ] = − 14
+                                               25 ,
+                                                                            196
+                                                     trSO(3,1) [Bi , Bj ] = 625 .
+This is elliptic, a rotation by φ = 2 arccos(7/25) = 147.4796◦ , cos φ = −527/625, about an axis
+through p = (3, 2, 2, 0). [Lean (compiled by the author, reviewed statically by us): comm5_fixes_p, comm5_trace,
+comm5_cos] Since cos(φ/2) = 7/25 is rational and not in {0, ± 2 , ±1}, Niven’s theorem shows φ is not
+                                                                    1
+
+a rational multiple of π, so [X, Y ] has infinite order. A discrete subgroup of P SL(2, C) contains
+no elliptic of infinite order (Gilman, arXiv:1207.1062, §7; Goldman 2003, §3.1; Beardon). Hence
+the drawn ln 5 boost group is not discrete, already in the i–j plane. v1 (Thm 5.4) and v2
+(B_pingpong.py, F_crosscheck_newbot.py) agree.
+
+3.5    Riley polynomials for 41 , 52 , 62 [Computed: exact symbolic]
+
+Group ha, b | aW = W bi, W = be1 ae2 · · · with ek = (−1)⌊kq/p⌋ : 41 = K(5/3), W = ba  −1 −1 a;
+                                                                                    ( b )
+52 = K(7/3), W = bab−1 a−1 ba; 62 = K(11/3), W = baba−1 b−1 a−1 b−1 aba. With a = m       1
+                                                                                       0 1/m ,
+    (        )                            (      )
+      m 0                                    0 ϕ
+b = −t  1/m , sympy gives aW − W b =        tϕ 0   with ϕ = (m − 1/m)W12 + W22 , so for t 6= 0
+the relation holds iff ϕ = 0. Fox calculus gives Alexander polynomials t2 − 3t + 1, 2t2 − 3t + 2,
+t4 − 3t3 + 3t2 − 3t + 1. With s = m2 + m−2 : ϕ41 = t2 − (s − 3)t − (s − 3); ϕ52 and ϕ62 are cubic and
+quintic in t (D_riley_output.txt). At m = 1 the parabolic Riley polynomials are t2 + t + 1 (no real
+root), −t3 + t2 − 2t + 1 (real root 0.5698403) and −t5 + 5t4 − 8t3 + 3t2 + t + 1 (real root 1.4828812).
+At sampled real points the relation residual is ≤ 2 × 10−12 and the longitude commutes with a. For
+the trefoil and figure-eight, v1 proves the identity “AW − W B = Riley polynomial × fixed matrix”
+over every commutative ring [Lean (compiled by the author, reviewed statically by us): trefoil_relation,
+figure_eight_relation].
+
+
+
+3.6    The figure-eight real curve starts at the golden ratio
+
+The discriminant of ϕ41 in t is (m2 − m − 1)(m2 − m + 1)(m2 + m − 1)(m2 + m + 1); its only root with
+m > 1 is                                 √
+                                m = 1+2 5 = φgold ,         log |M | = 0.4812118.
+                                       √
+At that point t = 0, M = (3 + 5)/2 is a root of ∆(t) = t2 − 3t + 1, L = 1. [Computed: exact
+                            2
+
+(v2)] This is the same point as v1’s Corollary 6.3, x0 = 21 arcosh(3/2) = ln φgold = 0.48121, since
+arcosh(3/2) = ln φ2gold ; v1 derives it from the discriminant c(c + 4) with c = s2 + s−2 − 3 [Lean (compiled
+by the author, reviewed statically by us) for the identities fig8_riley_c, fig8_disc]. (The original claude.ai
+artifact text does not state 0.48121; the citation is to the v1 PDF.)
+For comparison: 52 has one real branch for every m > 1, with two more born at m ≈ 2.0613323, and
+never meets t = 0 at real m. 62 has one branch from m = 1, two more born at m ≈ 1.4307327, and
+one branch crosses t = 0 at m ≈ 1.4676. [Computed: numeric]
+
+
+4     The ln 5 group is free
+Claim. The three perpendicular ln 5 boosts generate a free group of rank 3; no non-backtracking
+word returns O to itself. Consequently 1 + 2u 7→ boostu extends to an isomorphism of abstract groups
+from the LPS group (free on the same three generators, Literature) onto the drawn group.
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   6
+                                            · ORCID 0009-0006-4645-5643
+4.1    Route 1: residues mod 5, in Lean (v1) [Lean (compiled by the author, reviewed statically
+       by us)]
+
+Scale each boost by 5 to get integer matrices. Mod 5 each is a rank-one matrix 3 wu wuT with w±i =
+                                                                             T
+(1, ∓1, 0, 0) etc. Along a non-backtracking word the product stays c wfirst wlast with c 6≡ 0, because
+                             −1
+wg · wh ∈ {2, 1} unless h = g (where it is 0). So the time entry 5 cosh d(w) is never divisible by 5,
+                                                                   L
+
+while a return to O would make it 5L . v1’s theorems, as printed in its Appendix A:
+    • time_not_div5: for every first step g and every list l with RedFrom g l, (word B5 (g :: l)).a00
+      % 5 ≠ 0;
+
+    • no_return5: (word B5 (g :: l)).a00 ≠ 5^(l.length + 1);
+    • free5: word B5 (g :: l) ≠ M4.smul (5^(l.length + 1)) I4.
+These hold for words of every length (induction over the list), not up to a depth. The same file has the
+ln 7 versions (free7). PeelTrees2.lean generalises: for every whole number z ≥ 2 that is not a power
+of 2, no non-backtracking word of the ratio-z boosts returns to O or is the identity (free_not_pow_two,
+via an odd divisor m > 1 of z and free_general). Powers of 2 are not covered. Exact search to length
+7 (117,186 reduced words, both ratios) also finds no return. [Computed]
+
+
+4.2    Route 2: 5-adic ping-pong (v2), a second, independent proof [Proved here, AI-
+       written, unreviewed]
+√
+  5 times each generator is gu± = 3I ± 2σu , with entries in Z[i] and determinant 5; gu+ gu− = 5I. Since
+5 ≡ 1 (mod 4), i ∈ Q5 ; send i 7→ 2. Each g has determinant of 5-adic valuation 1, so it moves the
+standard vertex v0 of the 6-regular Bruhat–Tits tree of P GL2 (Q5 ) to a neighbour, namely the image
+line of g mod 5 in P1 (F5 ). Computed image lines: (1:4), (1:1), (1:3), (1:2), (0:1), (1:0), all six points,
+distinct. A reduced word of length n therefore traces a non-backtracking path, which in a tree is a
+geodesic, so it moves v0 distance n and is never scalar. The group acts freely and simply transitively
+on the tree’s vertices. [Computed for the image lines, B_pingpong.py] This route is independent of Route 1
+and works on 2 × 2 lifts rather than the 4 × 4 boosts. Whether the drawn group is conjugate to the
+LPS group inside P GL2 (Q5 ) was not tested; the isomorphism above is abstract.
+Method and prior art. The method is standard tree ping-pong: Conder, “Discrete and free groups
+acting on locally finite trees”, arXiv:2110.10904 (Example 3.4; the introduction cites Weidmann’s
+result that a group generated by tree isometries is either free or contains an elliptic), and Conder’s
+PhD thesis Discrete and free subgroups of SL2 (Cambridge, 2020). It is the same mechanism as LPS
+freeness and Parzanchevski–Sarnak’s “super golden gates”. Not found in the literature by our
+searches: a statement of either freeness proof for these Lorentz boosts. That is a report of searches,
+not a proof of novelty.
+Context. The drawn group, inside P GL2 (Z[i, 1/5]), is non-discrete in P SL2 (C) yet acts freely and
+simply transitively on a 5-adic tree, as LPS is dense in SO(3) yet discrete on its tree.
+
+
+5     What turned out false, or a drawing artifact
+
+5.1    The ln 5 placement does not keep distances in proportion [Proved here; Computed]
+
+E = XY X −1 Y −1 is elliptic (Section 3.4), so d(O, E n O) ≤ 2 d(O, axis of E) = 2 arcosh 3 = 3.5255
+for every n (v1 Thm 5.4; v2 computed for all n ≤ 400), while the tree distance is 4n edges. At
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   7
+                                            · ORCID 0009-0006-4645-5643
+n = 100: hyperbolic distance 0.585, ratio 0.0009. So the ln 5 placement is not a quasi-isometric
+embedding. Minimum ratio d/(Lℓ) over all reduced words:
+
+          depth L       1         2        3         4         5        6         7        8         9
+          ln 5        1.0000   0.8073    0.6546   0.5357    0.4379   0.3522    0.2713   0.1874    0.0888
+          ln 7        1.0000   0.8319    0.7217   0.6500    0.6010   0.5661    0.5403   0.5206    0.5051
+
+
+At ln 7 the ratio is bounded below and tends to δ/ℓ = 0.37977. (v1 also notes that the squared steps
+Bu2 , of rapidity ln 25, lie above the line, so the doubled-letter subtree is Schottky.)
+
+
+5.2    The frame turning around a knot’s loop is not a knot invariant
+
+    • Pushed by the group, a frame returns exactly unturned: the product is I. This holds for
+      every representation, by definition; v1 shows it even survives lifting to the universal cover (its
+      Prop. 7.1). [Automatic]
+    • Parallel-transported along the drawn geodesic polygon, the frame returns turned by the
+      polygon’s signed area (Gauss–Bonnet). Examples, folded to [0◦ , 180◦ ]: 41 at m = 1.7: 66.165◦
+      or 16.987◦ ; 52 at m = 1.2: 13.282◦ ; 62 at m = 1.7: 50.272◦ , 3.768◦ , 49.894◦ . [Computed]
+    • It depends on the base point: 66.165◦ → 63.164◦ and 13.282◦ → 38.428◦ . So it measures
+      the drawn polygon, not the knot. v1 reaches the same conclusion.
+
+
+5.3    The loop closing is automatic
+
+The relation loop closes because every representation satisfies the relation by definition. It checks the
+numerics; it is not a finding. “The knot’s tree closes where his does not” contrasts a free group with
+a one-relator group, which is true by algebra; it stays an illustration.
+
+
+5.4    The turned path is shorter only in the drawing
+
+In the LPS tree every reduced 3-step path has 3 edges; the 0.6526 saving of (i, i, j) belongs to the
+picture.
+
+
+6     Updated claims table
+Changes from v2 are marked [v3].
+
+ #      Claim                                                               Status
+ Q1     48 integer quaternions of norm 5; six normalized generators         Lean, v1 (norm5_count, lps_six)
+        1 ± 2i, 1 ± 2j, 1 ± 2k.
+ Q2     Unique reduced words for norm 5L , only after normalization         Literature (LPS 1988); Lean L = 3
+        and up to ±5r .                                                     (v1)
+ Q3     Modulo ±5r the quaternion group is free; 6-regular tree.            Literature (LPS 1988)
+ Q4     Each step 1 + 2u is drawn   √ as a boost of length ln 5 along u.    Drawing; biquaternion form Com-
+        Over the reals √          √ 5 is a rotation; the biquaternion
+                          (1 + 2u)/                                         puted
+        boost is (3 + 2 −1 u)/ 5 (Quinn, arXiv:1701.06709, Thm
+        3.5).
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   8
+                                            · ORCID 0009-0006-4645-5643
+ #      Claim                                                              Status
+ Q5     [v3] The ln 5 boost group is not discrete (infinite-order          Not discrete: Proved here (exact
+        elliptic commutator, trace −14/25) and free of rank 3;             data Lean, v1). Free: Lean (com-
+        1 + 2u 7→ boostu is an abstract isomorphism from the LPS           piled by the author, reviewed stat-
+        group.                                                             ically by us) (free5); second route:
+                                                                           5-adic, Proved here, unreviewed
+ Q5′    [v3, new] For every whole z ≥ 2 not a power of 2, the ratio-z      Lean (compiled by the au-
+        boost group is free and no reduced word returns to O.              thor, reviewed statically by us)
+                                                                           (free_not_pow_two)
+ Q7     At ln 7 the six-boost group is Schottky and the placement is       Proved here; constants Computed to
+        a quasi-isometry, ℓ + (L − 1)δ ≤ d ≤ Lℓ, cosh δ = 9/7. Not         depth 9
+        the p = 7 LPS tree.
+ V1     Γ = (z − 1)/(z + 1) = tanh( 21 ln z); z = 5 ⇒ Γ = 2/3.             Lean (votkp-lean smith_identity);
+                                                                           VOTKP Thm 8.1
+ V3     [v3] Perpendicular steps: tan(ω/2) = Γ1 Γ2 ; equal steps Γ2 ; at   Literature: special case of Rhodes–
+        ln 5, cos ω = 65/97, sin ω = 72/97; composite cosh d = 169/25.     Semon (142b). Decomposition for all
+                                                                           z: Lean (compiled by the author, re-
+                                                                           viewed statically by us) (thomas_rat)
+ V5     [v3, new] The line Γ2 = 12 (ℓ∗ = arcosh 3) separates Schottky      Literature        in        substance
+        from non-Schottky; sharp for discrete-and-free; equality case      (Fricke/Purzitsky/Goldman); spe-
+        open in 3D; unequal case Γ21 + Γ22 ≥ 1.                            cialisation Proved here
+ V6     [v3, new] The Pythagorean-triple tree lies in O(2, 1; Z);          Literature (Satija §2.1); link Com-
+        Satija’s boost has rapidity ℓ∗ .                                   puted
+ D1     Three straight steps: 3 ln 5 = 4.8283; (i, i, j): 4.1757; ln 7:    Lean, v1 (straight5, turned5,
+        5.8377, (i, j, i) = 4.7415.                                        garrett7)
+ D3     “A turned path is shorter” holds only in the drawing; at ln 5      Drawing; non-QI Proved here
+        the placement is not a quasi-isometry.
+ K1     Two-bridge presentation ha, b | aW = W bi.                         Literature (Schubert 1956;       Riley
+                                                                           1984)
+ K2     “Real peripheral curve” = real points of the character vari-       Definition
+        ety with |M | 6= 1; not Culler–Dunfield’s translation extension
+        locus.
+ K3     Where |M | 6= 1 and the character is real, meridians are boosts    Literature (Thakar Thm 2.9); Lean
+        of length 2 ln |M |.                                               identities, v1
+ K4     For T (2, n), n = 3, 5: the longitude is a boost of length 2|y|.   Numeric;       trefoil: Lean,  v1
+                                                                           (trefoil_longitude)
+ K8     [v3] Figure-eight real curve starts at |M | = φgold , log |M | =   Computed (exact); v1 Cor. 6.3
+        0.4812118; same point as v1’s x0 = 0.48121.
+ K9     Frame holonomy along the drawn loop depends on the base            Computed (v1 and v2 agree)
+        point; not a knot invariant.
+ H1     “The knot’s tree closes where his does not” is an illustration.    Proposal (illustration)
+ H2     The synthesis: one picture holding both trees with the             Proposal
+        VOTKP peel coordinate as ruler.
+
+
+
+7     Literature
+Entries were read on 30 October 2026 by an AI assistant (New Bot) unless marked otherwise.
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                   9
+                                            · ORCID 0009-0006-4645-5643
+Read (full text or the cited section)
+
+   • J. A. Rhodes, M. D. Semon, “Relativistic velocity space, Wigner rotation, and Thomas pre-
+     cession”, Am. J. Phys. 72 (2004) 943–960, doi:10.1119/1.1652040; arXiv:gr-qc/0501070, §VIII,
+     eqs. (139)–(149). Read on arXiv; the AIP full text was not opened.
+   • I. I. Satija, “Pythagorean triplets, integral Apollonians and the Hofstadter butterfly”,
+     arXiv:1802.04585 (v3), §2–2.1.
+   • M. Conder, “Discrete and free groups acting on locally finite trees”, arXiv:2110.10904 (intro-
+     duction, Example 3.4); M. Conder, Discrete and free subgroups of SL2 , PhD thesis, Cambridge,
+     2020 (abstract and method).
+   • C. McA. Gordon, “Riley’s conjecture on SL(2, R) representations of 2-bridge knots”, J. Knot
+     Theory Ramifications 26 (2017) 1740003; arXiv:1602.02787.
+                                                                        ]
+   • O. Thakar, “Left-orderable surgeries on the knot 62 via hyperbolic P SL(2, R)-representations”,
+     arXiv:2307.00107.
+   • M. Culler, N. M. Dunfield, “Orderability and Dehn filling”, Geom. Topol. 22 (2018) 1405–1457;
+     arXiv:1602.03793.
+   • J. A. Quinn, “A complex quaternion model for hyperbolic 3-space”, arXiv:1701.06709. Caution:
+     the translation length in Thm 4.3 appears off by a factor of 2; do not quote it unchecked.
+   • A. A. Ungar, arXiv:1302.5678, §11, eqs. 57–58.
+   • J. Gilman, arXiv:1207.1062, §7.               W. M. Goldman, Geom. Topol. 7 (2003) 443–486;
+     arXiv:math/0305096, §3.1.
+   • A. Lubotzky, R. Phillips, P. Sarnak, “Ramanujan graphs”, Combinatorica 8 (1988) 261–277
+     (final remark: the tree as P GL2 (Qp )/P GL2 (Zp )).
+   • T. Jørgensen’s inequality (Amer. J. Math. 98 (1976) 739–749), via the Wikipedia statement.
+
+
+Partly read or not opened
+
+   • N. Purzitsky, “Two-generator discrete free products”, Math. Z. 126 (1972) 209–223 (metadata
+     only). B. Berggren, “Pytagoreiska trianglar”, Elementa 17 (1934) 129–139; F. J. M. Barning
+     (1963), CWI record only; A. Hall, Math. Gazette 54 (1970) 377–379 (not opened). Weidmann’s
+     theorem is cited via Conder, not opened.
+   • Parzanchevski–Sarnak, arXiv:1704.02106 (abstract only); Khoi 2003 (via Thakar); Ungar 1988;
+     Maskit; LPS 1986; Quinn’s thesis; Satija EPJ ST 2016.
+   • J. Beasley, VOTKP, doi:10.5281/zenodo.23011140, checked against paper v2.9.
+
+Prior art, summary. Known: the Thomas half-angle (Rhodes–Semon special case); the Γ2 =
+2 threshold in substance (Fricke/Purzitsky/Goldman); the Pythagorean tree in O(2, 1; Z) (Satija;
+1
+
+Berggren, Barning); tree ping-pong as a method (Conder, Weidmann). Not found by our searches: (a)
+a freeness proof for these Lorentz boosts by residues or by the 5-adic tree; (b) any earlier placement
+of the LPS tree in hyperbolic space by boosts. These are reports of searches, not proofs of novelty.
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                  10
+                                            · ORCID 0009-0006-4645-5643
+8    Static review of v1’s Lean
+We did not build v1’s Lean. We read the source as printed in v1’s Appendix A (the separate archive
+of .lean files did not reach us; differences between the printed and the compiled files, if any, are not
+ruled out).
+    • Forbidden constructs. In the three core files, sorry, admit, native_decide and axiom ap-
+      pear only in comments and in the axiom-audit text; unsafe, implemented_by, @[extern], opaque
+      and set_option maxHeartbeats do not appear. Each file sets set_option maxRecDepth 200000,
+      which affects elaboration depth, not soundness. The printed axiom audits list only propext,
+      Classical.choice, Quot.sound.
+
+    • Count. 74 + 49 + 7 = 130 theorem declarations, matching v1’s claim.
+    • free5 states, for every first step and every list satisfying the non-backtracking predicate RedFrom
+      (no step followed by its own reverse), that the scaled word matrix is not 5L I; no_return5 states
+      the stronger fact that its time entry is not 5L (no return to O). There is no length bound and
+      no hypothesis that trivialises it. Since Bu B−u = I (inverse5), this is freeness of rank 3.
+    • free_not_pow_two takes z ∈ N, z ≥ 2, z 6= 2k for all k, and any non-backtracking word, and con-
+      cludes both “no return to O” and “not the identity”. The hypotheses are exactly the advertised
+      ones.
+    • Weaker-than-the-prose items (labelled correctly in v1): the Schottky theorems in Lean
+      (schottky_*) are only the numeric inequalities, not the ping-pong; thomas_half_angle in the first
+      file is an arithmetic check (the symbolic version is thomas_rat); non-discreteness (Thm 5.4) uses
+      Lean only for the exact commutator data.
+    • Internal inconsistencies in v1 (minor, not in the Lean): its CLAIMS.md (Appendix A.4)
+      still says Theorem 5.1 for general z is “in Lean only for z = 5 and z = 7” and that the Thomas
+      phase around a knot loop is “untested”, both superseded by PeelTrees2.lean and §7.1; and the
+      printed output of garrett_hyperbolic.py calls a sampled ratio 0.2330 “bounded away from 0”,
+      which Theorem 5.4 shows is false for the ln 5 placement.
+
+
+9    Our Lean drafts (UNBUILT)
+       These are v2’s own drafts. No Lean or Mathlib build was run on them. Nothing
+       in this section is proved in Lean until a CI build passes. They are not in any
+       repository yet.
+
+    • ThomasClosedForm.lean: real-algebra identities for cos ω = (1 − Γ4 )/(1 + Γ4 ), the general Γ1 Γ2
+      form, the Pythagorean identity, the ln 5, ln 7 values and the commutator-trace identity.
+    • GammaTanhHalfDist.lean:           tanh(dist(I, zI)/2)      =      (z − 1)/(z + 1)           via    Mathlib’s
+       UpperHalfPlane.tanh_half_dist. One corollary is sorry.
+
+    • v1 also contains Mathlib-based drafts (Smith.lean, Riley.lean) that, by its own account, have
+      not been built.
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                  11
+                                            · ORCID 0009-0006-4645-5643
+10     AI use
+The synthesis — the choice of what to combine and what to ask — is Jeromie Beasley’s. AI tools wrote
+the mathematics and code under his direction: Claude (Anthropic) built the Knot Atlas in 3D artifact
+and prepared v1 with its Lean files; Grok-based assistants wrote v2’s computations and literature
+reads, drafted v2’s Lean files, reviewed v1’s Lean statically and wrote this document. Jeromie Beasley
+is the only human reviewer. No professional mathematician has checked any of it.
+
+
+Not yet verified
+   • v1’s Lean has not been built by us; we rely on the author’s report (exit 0) and our reading of
+     the printed source.
+   • The 5-adic route (Section 4.2) and the “Proved here” arguments: AI-written, not refereed.
+   • The equality case ℓ = ℓ∗ in 3D; the unequal-boost threshold Γ21 +Γ22 ≥ 1 (derivation not reviewed).
+   • Whether the drawn ln 5 group is conjugate to the LPS group in P GL2 (Q5 ).
+   • Freeness for peel ratios that are powers of 2.
+   • Our Lean drafts and v1’s Mathlib drafts: never compiled.
+   • Literature marked partly read or not opened; the classical sources Berggren, Barning, Hall,
+     Purzitsky, Weidmann.
+   • The artifact’s other views and its 26-knot census data.
+
+
+A Key v1 Lean statements (excerpt, transcribed from v1’s PDF)
+
+-- EXCERPT, transcribed by us from the PDF text of v1, Appendix A (not from the .lean files).
+-- Statements only; proofs omitted. Source files: PeelTrees.lean, PeelTrees2.lean (Jeromie Beasley,
+-- prepared with Claude). Compiled by the author (reported: exit 0, core Lean 4.34.1, no Mathlib).
+-- NOT compiled by us.
+
+
+-- PeelTrees.lean
+def boost (c s z : Int) : Dir → M4           -- z times the boost of peel ratio z along a direction
+def B5 : Dir → M4 := boost 13 12 5            -- peel ratio 5: cosh ln 5 = 13/5, sinh ln 5 = 12/5
+def word (B : Dir → M4) (w : List Dir) : M4 := w.foldl (fun M d => M4.mul M (B d)) I4
+def RedFrom : Dir → List Dir → Prop           -- non-backtracking: no step followed by its reverse
+| _, [] => True
+| g, h :: t => h ≠ g.inv ∧ RedFrom h t
+
+
+theorem time_not_div5 (g : Dir) (l : List Dir) (hr : RedFrom g l) :
+     (word B5 (g :: l)).a00 % 5 ≠ 0
+theorem no_return5 (g : Dir) (l : List Dir) (hr : RedFrom g l) :
+     (word B5 (g :: l)).a00 ≠ 5 ^ (l.length + 1)
+theorem free5 (g : Dir) (l : List Dir) (hr : RedFrom g l) :
+     word B5 (g :: l) ≠ M4.smul (5 ^ (l.length + 1)) I4
+
+
+-- PeelTrees2.lean
+def Qz (z : Int) : Dir → M4                   -- 2z times the boost of peel ratio z
+theorem free_general (z m : Int) (hm : m ∣ z) (hodd : m % 2 = 1) (h1 : 1 < m)
+     (g : Dir) (l : List Dir) (hr : RedFrom g l) :
+     word (Qz z) (g :: l) ≠ M4.smul ((2 * z) ^ (l.length + 1)) I4
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                  12
+                                            · ORCID 0009-0006-4645-5643
+theorem free_not_pow_two (z : Nat) (hz : 2 ≤ z) (hp : ∀ k : Nat, z ≠ 2 ^ k)
+       (g : Dir) (l : List Dir) (hr : RedFrom g l) :
+       (word (Qz (z : Int)) (g :: l)).a00 ≠ (2 * (z : Int)) ^ (l.length + 1) ∧
+       word (Qz (z : Int)) (g :: l) ≠ M4.smul ((2 * (z : Int)) ^ (l.length + 1)) I4
+theorem thomas_rat (z : Rat) (hz : 0 < z) :
+       MQ.mul (Lq ((z*z+1)/(2*z)) ((z*z-1)/(2*z))) (Rq (gam z * gam z)) =
+       MQ.mul (Bqi ((z*z+1)/(2*z)) ((z*z-1)/(2*z))) (Bqj ((z*z+1)/(2*z)) ((z*z-1)/(2*z)))
+
+
+
+
+B       Our Lean draft source (UNBUILT)
+
+B.1         lean_drafts/README.md
+
+# lean_drafts — ALL FILES UNBUILT
+
+
+Nothing here has been compiled. No Lean or Mathlib build was run (standing rule).
+Treat every theorem as a draft until a CI build passes.
+
+
+- ThomasClosedForm.lean — real-algebra identities: cos θ = (1-Γ⁴)/(1+Γ⁴), the general
+     (γ₁+γ₂)/(1+γ₁γ₂) = (1-(Γ₁Γ₂)²)/(1+(Γ₁Γ₂)²), the Pythagorean identity, ln 5 / ln 7 values,
+     and the commutator-trace identity. Only `field_simp; ring` / `norm_num` style proofs.
+- GammaTanhHalfDist.lean — Γ = tanh(dist/2) = (z-1)/(z+1) for the points I and z·I of ℍ,
+     using `UpperHalfPlane.tanh_half_dist` (name confirmed in Mathlib master source, commit
+     f9738e46, 30 Oct 2026). Closing simp steps unverified; one corollary is `sorry`.
+- Not drafted: the 3D (H³) statements. I only confirmed the upper half-PLANE metric; I did not
+     search Mathlib for an H³ / Poincaré-ball metric (unchecked).
+
+
+
+
+B.2         lean_drafts/ThomasClosedForm.lean
+
+/-
+     UNBUILT DRAFT — NOT COMPILED. Written 30 Oct 2026 without a Lean/Mathlib build.
+     Expect to fix tactic details (field_simp / nlinarith goals) when it is first built.
+
+
+     Thomas–Wigner rotation of two perpendicular boosts, as real algebra.
+     With Γ = tanh (r/2):    γ = cosh r = (1+Γ²)/(1-Γ²).
+     Standard formula for perpendicular boosts:    cos θ = (γ₁+γ₂)/(1+γ₁γ₂).
+     Result (checked symbolically in sympy, scripts/A_thomas.py):
+        cos θ = (1-Γ⁴)/(1+Γ⁴),    sin θ = 2Γ²/(1+Γ⁴),   i.e. tan(θ/2) = Γ².
+     More generally tan(θ/2) = Γ₁Γ₂.
+-/
+import Mathlib
+
+
+namespace TwoTrees
+
+
+/-- `cos θ = 2γ/(1+γ²)` rewritten in the half-rapidity variable `Γ`. -/
+theorem thomas_cos_closed_form (Γ : ℝ) (h : Γ ^ 2 < 1) :
+       2 * ((1 + Γ ^ 2) / (1 - Γ ^ 2)) / (1 + ((1 + Γ ^ 2) / (1 - Γ ^ 2)) ^ 2)
+            = (1 - Γ ^ 4) / (1 + Γ ^ 4) := by
+     have h1 : (1 - Γ ^ 2) ≠ 0 := by
+       have : 0 < 1 - Γ ^ 2 := by linarith
+       exact this.ne'
+     have h2 : (1 + Γ ^ 4) ≠ 0 := by positivity
+     have h3 : (1 - Γ ^ 2) ^ 2 + (1 + Γ ^ 2) ^ 2 ≠ 0 := by positivity
+     field_simp
+     ring
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                  13
+                                            · ORCID 0009-0006-4645-5643
+/-- Two perpendicular boosts with half-rapidities `Γ₁, Γ₂`:
+`(γ₁+γ₂)/(1+γ₁γ₂) = (1-(Γ₁Γ₂)²)/(1+(Γ₁Γ₂)²)`. -/
+theorem thomas_cos_general (a b : ℝ) (ha : a ^ 2 < 1) (hb : b ^ 2 < 1) :
+       let g₁ := (1 + a ^ 2) / (1 - a ^ 2)
+       let g₂ := (1 + b ^ 2) / (1 - b ^ 2)
+       (g₁ + g₂) / (1 + g₁ * g₂) = (1 - (a * b) ^ 2) / (1 + (a * b) ^ 2) := by
+     intro g₁ g₂
+     have h1 : (1 - a ^ 2) ≠ 0 := (by linarith : (0:ℝ) < 1 - a ^ 2).ne'
+     have h2 : (1 - b ^ 2) ≠ 0 := (by linarith : (0:ℝ) < 1 - b ^ 2).ne'
+     have h3 : (1 + (a * b) ^ 2) ≠ 0 := by positivity
+     have h4 : (1 - a ^ 2) * (1 - b ^ 2) + (1 + a ^ 2) * (1 + b ^ 2) ≠ 0 := by
+       have : 0 < (1 - a ^ 2) * (1 - b ^ 2) := mul_pos (by linarith) (by linarith)
+       positivity
+     simp only [g₁, g₂]
+     field_simp
+     ring
+
+
+/-- The pair (cos θ, sin θ) is a rational point on the unit circle: a Pythagorean-type
+triple with parameter `t = Γ²`. -/
+theorem thomas_pythagorean (t : ℝ) :
+       ((1 - t ^ 2) / (1 + t ^ 2)) ^ 2 + (2 * t / (1 + t ^ 2)) ^ 2 = 1 := by
+     have h : (1 + t ^ 2) ≠ 0 := by positivity
+     field_simp
+     ring
+
+
+/-- ln 5 case: Γ = 2/3 gives cos θ = 65/97, sin θ = 72/97. -/
+example : (1 - (2/3 : ℝ) ^ 4) / (1 + (2/3) ^ 4) = 65 / 97 := by norm_num
+example : 2 * (2/3 : ℝ) ^ 2 / (1 + (2/3) ^ 4) = 72 / 97 := by norm_num
+/-- ln 7 case: Γ = 3/4 gives cos θ = 175/337, sin θ = 288/337. -/
+example : (1 - (3/4 : ℝ) ^ 4) / (1 + (3/4) ^ 4) = 175 / 337 := by norm_num
+example : 2 * (3/4 : ℝ) ^ 2 / (1 + (3/4) ^ 4) = 288 / 337 := by norm_num
+
+
+/-- Commutator of perpendicular boosts, c = cosh(ℓ/2):      tr[X,Y] = -4c⁴+8c²-2,
+and    -tr/2 = 2(c²-1)² - 1.    Elliptic iff c² < 2 (the ping-pong threshold). -/
+theorem comm_trace_identity (c : ℝ) :
+       -(-4 * c ^ 4 + 8 * c ^ 2 - 2) / 2 = 2 * (c ^ 2 - 1) ^ 2 - 1 := by ring
+
+
+end TwoTrees
+
+
+
+
+B.3         lean_drafts/GammaTanhHalfDist.lean
+
+/-
+     UNBUILT DRAFT — NOT COMPILED. Written 30 Oct 2026 without a Lean/Mathlib build.
+
+
+     Γ = tanh(dist/2), stated through Mathlib's hyperbolic-distance lemma.
+     Lemma name CONFIRMED by reading Mathlib source on GitHub master
+     (commit f9738e46d32221bdd20d876adf69c619543cc523, 30 Oct 2026), file
+     Mathlib/Analysis/Complex/UpperHalfPlane/Metric.lean:
+       theorem UpperHalfPlane.tanh_half_dist (z w : ℍ) :
+             tanh (dist z w / 2) = dist (z : ℂ) w / dist (z : ℂ) (conj ↑w)
+     Also confirmed in Basic.lean: `structure UpperHalfPlane` with fields `coe`, `coe_im_pos`,
+     `UpperHalfPlane.mk`, `UpperHalfPlane.I`, `coe_I`, `coe_mk`.
+
+
+     Statement: for a ratio z > 1, the points I and z·I of ℍ are at hyperbolic distance ln z,
+     and tanh(dist/2) = (z-1)/(z+1) — the VOTKP/Smith Γ.    For z = 5 this is 2/3, for z = 7 it is 3/4.
+     The proof below is a sketch: the `simp`/`norm_num` closing steps are unverified.
+-/
+import Mathlib
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                  14
+                                            · ORCID 0009-0006-4645-5643
+open UpperHalfPlane Complex
+
+
+namespace TwoTrees
+
+
+/-- The point `z·I` of the upper half-plane, for `z > 0`. -/
+noncomputable def ptI (z : ℝ) (hz : 0 < z) : ℍ :=
+  UpperHalfPlane.mk ((z : ℂ) * Complex.I) (by simpa using hz)
+
+
+theorem gamma_eq_tanh_half_dist (z : ℝ) (hz : 1 < z) :
+    Real.tanh (dist UpperHalfPlane.I (ptI z (by linarith)) / 2) = (z - 1) / (z + 1) := by
+  rw [UpperHalfPlane.tanh_half_dist]
+  -- (I : ℂ) - z I = (1 - z) I,   |.| = z - 1 ;   (I : ℂ) - conj (z I) = (1 + z) I,   |.| = z + 1
+  have e1 : dist ((UpperHalfPlane.I : ℍ) : ℂ) ((ptI z (by linarith) : ℍ) : ℂ) = z - 1 := by
+    simp only [ptI, UpperHalfPlane.coe_mk, UpperHalfPlane.coe_I, Complex.dist_eq]
+    have : Complex.I - (z : ℂ) * Complex.I = ((1 - z : ℝ) : ℂ) * Complex.I := by push_cast; ring
+    rw [this, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_neg (by linarith), neg_sub]
+  have e2 : dist ((UpperHalfPlane.I : ℍ) : ℂ) (conj ((ptI z (by linarith) : ℍ) : ℂ)) = z + 1 := by
+    simp only [ptI, UpperHalfPlane.coe_mk, UpperHalfPlane.coe_I, Complex.dist_eq, map_mul,
+      Complex.conj_ofReal, Complex.conj_I]
+    have : Complex.I - (z : ℂ) * -Complex.I = ((1 + z : ℝ) : ℂ) * Complex.I := by push_cast; ring
+    rw [this, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs,
+      abs_of_pos (by linarith)]
+    ring
+  rw [e1, e2]
+
+
+/-- Corollary (sketch): the hyperbolic distance itself is `ln z`, via `Real.tanh` injectivity
+and `tanh (ln z / 2) = (z-1)/(z+1)`.   Left as `sorry`: NOT PROVED. -/
+theorem dist_I_ptI (z : ℝ) (hz : 1 < z) :
+    dist UpperHalfPlane.I (ptI z (by linarith)) = Real.log z := by
+  sorry
+
+
+end TwoTrees
+
+
+
+
+Jeromie Beasley · GitHub dicipler-pixel · X @d1c1pler · YouTube @AtlasMemoriae · atlas-memoriae.dicipler.workers.dev
+                                                                                                                  15
+                                            · ORCID 0009-0006-4645-5643
+

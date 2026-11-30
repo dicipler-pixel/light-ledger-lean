@@ -37,7 +37,21 @@ ids are in the manifest.
 
 ## Three things established by reading them, which the record had been guessing at
 
-1. **`Connection Energy` is one page and one identity**, not a framework:
+0. **CORRECTION (30 Nov, after the owner pointed at the newer folder).** The file I read first,
+   `nonnormality_is_connection_energy_v7.pdf`, is a **one-page** note — but it is *not* the current
+   version. The current one is **`nonnormality_is_connection_energy_v15.pdf`, 94 pages**, Zenodo record
+   **23787997**, DOI `10.5281/zenodo.23787997`, published 30 October 2026, SHA-256
+   `ef551a910ec431359f918cd5f8c6ad3c0252694e482294a34606e442add32436`, subtitle *"...and its opposite"*.
+   It is embedded, byte-identical, in a **223-page volume**
+   `nonnormality_connection_energy_complete_v1.pdf` (built 30 Oct 2026) that also carries the claim→Lean
+   theorem map, headline theorems, the full Lean source, an independent verification record and the
+   numerical scripts — repository `github.com/dicipler-pixel/nonnormality-connection-energy-lean`, commit
+   `a98c881`, Lean 4.34.1, Mathlib `d13f23b`. My "one page" description was of the older preprint and was
+   wrong about the current work. What survives: a grep of the **whole 223-page volume** for `Sidon`,
+   `2√2/3`, `0.9428`, `8/9`, `N^{1/4}`, `Akwei`, `Erdős` returns **0 hits**, so the provenance conclusion
+   below is unchanged.
+
+1. **The one-page `v7` preprint is a single identity**, not a framework:
    `(1/8)‖[H,H*]‖_F² = Σ_{edges} ‖D_i − A_ij D_j A_ij*‖_F²` for `H = D + A` with block-diagonal Hermitian `D`
    and skew block-unitary `A` on the edges; `H` is normal **iff** `D` is parallel for the induced connection,
    and `ker E_A ≅ Fix_Herm Hol_Ad(i₀)`. The paper says itself that the identity and the graph-connection
