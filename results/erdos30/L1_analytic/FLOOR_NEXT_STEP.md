@@ -193,3 +193,28 @@ where the excess is `8/(9m²)` and the binding systems are mixtures. So this is 
 dual bound, quartic Bernstein in the kernel parameter, periodicity in `L` to kill the size parameter — on the
 smallest non-trivial class, not progress on the floor itself. The next question it raises: does the same
 three-step shape survive at `m = 6`, and does the periodicity slope stay equal to the coefficient of `2L`?
+
+## Two construction routes closed, with exact numbers (swarm m7)
+
+**Proportional lifts give `ab ≥ 1`.** If every boundary is proportional to its own kernel on the first block,
+`w_j^(r) = s_r p_j^(r)/P_r` for `j < m` and `w = 1` thereafter, then `ab ≥ 1` for arbitrary symmetric mixtures
+and arbitrary real scales. At `L = 1`, `ab = 2PΦ − mP` and `Φ ≥ (m+1)²/(√m+√P)²` gives
+`ab ≥ 2s²(m+1)²/(√m+s)² − ms²` with `s = √P`, which is identically `1` at `s = 1/√m` (the uniform kernel) and
+increases with `s`; I scanned `m = 2…100` and the minimum is exactly `1`. So this family is stuck at the
+classical constant and can approach the floor from neither side.
+
+**The reflected lift has an exact optimum.** Take `m = 4k`, kernel `p = 1/(6k)` on `[0,k) ∪ [3k,4k)` and
+`1/(3k)` on `[k,3k)`, boundary `w = (5/9, 10/9, 1)` on the three blocks. Then the covering minimum is exactly
+`1`, the energy is exactly `17m/18`, `a = 10/9`, `b = 8/9`, and
+
+$$ab = \tfrac{80}{81} = 0.987654\ldots$$
+
+with a two-row nonnegative dual certificate proving global optimality — corroborated independently here: my
+own NNLS solver returns `17m/18` as the true minimum to 8+ digits for `m = 4, 8, 12, 20, 40, 80`. **And the
+`L > 1` case, which the member left open, is flat:** `ab = 0.986928` at `L = 2` and `0.986920` for every
+`L ≥ 3`, independent of `k` (checked `k = 1,2,3,5,10` against `L = 1,2,3,4,6,8,12,16`). So the reflected lift
+sits `11%` above the floor for every `L`.
+
+Both are guard-rails with exact numbers rather than progress: `0.9877` and `1` are far from `8/9`, whose
+content is the `8/(9m²)` regime. Their value is that any future general theorem must reproduce these two
+values on these two families, which is a cheap and sharp test of any candidate proof.
