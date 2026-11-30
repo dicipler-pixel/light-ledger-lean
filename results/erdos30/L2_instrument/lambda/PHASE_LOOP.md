@@ -219,3 +219,33 @@ first-moment proof buys.
 consecutive integer translates of `P^{-1}` fail to cover `(ℤ/d)^*`. The union bound gives only `r < φ(d)/k`,
 weaker than `d/k`, so this lives or dies on overlap control — but it is the only lane in the run that attacks
 the problem multiplicatively rather than additively.
+
+## The swarm closed: 7 of 8 accepted, the target is not proved, and it now sits in finite geometry
+
+`smx3b57om` (8 members, deepseek-v4.1-flash, 180 min) ended solved with seven accepted lanes and one
+abandoned. What it settled:
+
+| | |
+|---|---|
+| **proved** | `M(q) ≥ (3/2 − O(1/k))·d*/k` for every prime power `q`, by `λ=1` multiplicity packing (m5), **and independently** `M(q) ≥ β(q)/p_min` with `β = 3(q+1)/2` (prime `q`) or `q+√q+1`, by the line-free blocking-set bound (m4). Two unrelated mechanisms agreeing at exactly `3/2`. |
+| **proved** | `M(q) ≥ √2·d*/k` from a second-moment refinement (m1), now superseded by `3/2` but historically the first bound past pigeonhole. |
+| **the wall, exact** | `Σ_a C_u(a)² = (k+c_d)r + λr(r−1)` for **every** unit `u` (m7, verified cell-by-cell here), so every coverage second moment is dilate-invariant. Four independent confirmations that order-2 data is exhausted. |
+| **the wall, sharp** | `λ=1` alone caps at `3/2`, with an explicit extremal gap multiset (m5). |
+| **certified finite** | `M(q) ≥ ⌈(d*/k)ln k⌉` for all 98 composite `q ≤ 500` (m2), the crossing at `≈1.6(d*/k)ln k`. |
+| **the target, relocated** | `cyc_d(uπ_d(D)) ≥ r+1` ⟺ `S_u` (an `m`-fold thickening of an AP) is **not a blocking set** of `PG(2,q)` (m4). Residual: "the `m`-arc unions `u[0,r)+H_m` cannot all block `PG(2,q)` at `r = c(d*/k)ln k`". |
+| **why truncation fails** | the empty-window count is `χ_A(q)/((q−1)m)` for the arrangement `A = {Tr(g^{sd+uj}x)=0}` (m4) — a matroid characteristic polynomial whose `|S| ≥ 3` terms *are* collinearity data. |
+| **first-moment calibration** | proving `Σ_u W_r ≥ 1` at `r = (d*/k)ln k` would give `c = 1`; measured `r*/((d*/k)ln k) ∈ [0.89, 2.03]`, so that route has slack (m7). |
+| **predictor** | `M ≈ (d*/k)(ln k + ln n_eff)` with `n_eff = φ(d*)/|Stab|`, `Stab = ⟨q⟩` of order `3m`; ratio `[0.655, 1.006]`, mean `0.84`, **drift-free** (m8, m3). Safe empirical constant `c = 0.6`. |
+
+**Not proved, and now precisely located:** the `ln k`. It cannot come from `λ = 1` (caps at `3/2`), nor from
+any second-order statistic (dilate-invariant), nor from a truncated Ramanujan/moment expansion (`|S| ≥ 3`
+terms are collinearity). It needs the three-point structure at multiplicative ratios — `Sing(l)` data in
+`PG(2,q)`, or the multiplicative correlations at ratios `(a+i)/(a+i')`.
+
+**One unverified route worth one attempt:** the multiplicative-covering dual, `M(q) ≥ r` ⟺ `r` consecutive
+integer translates of `P^{-1}` fail to cover `(ℤ/d)^*` (m7, posted with an off-by-one). The union bound gives
+only `r < φ(d)/k`, so it needs overlap control — but it is the only *multiplicative* attack in the run.
+
+**Citations to keep unverified:** Bruen 1971 (`q+√q+1` for line-free blocking sets) and Blokhuis 1984
+(`3(p+1)/2` in `PG(2,p)`) are classical and were used as stated; neither m4 nor I opened the papers.
+Quoting them with attribution is fine; treating them as checked is not.
