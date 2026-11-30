@@ -276,6 +276,14 @@ vector-valued smoothing method. Before it: `0.9434925907` (Hou–Zhao), `0.94304
 **Closed because `2√2/3 > 0`:** a positive coefficient cannot express `√N + O(N^ε)`. Tuning constants in
 this family is over. Evidence in [`L1_analytic/`](L1_analytic/README.md).
 
+**A certificate the project built itself.** The `0.9428095` certificate is *supplied upstream*; the project
+verified it but never constructed it. On 30 Nov a 16-kernel system at `m = 32`, `L = 4` was built here with
+only **129 covering inequalities**, `a = 341/256`, `b = 0.6679687867255725`, giving `γ = 0.9432684` — below
+Hou–Zhao's certified `0.9434925907` and verifiable in `Fraction` arithmetic from the stored boundary matrix
+alone. Not a new best (it is worse than `0.9428095`), but the first end-to-end demonstration that this
+project's own code can construct a certificate beating the published record.
+[`L1_analytic/small_cert/`](L1_analytic/small_cert/README.md).
+
 **The one comparable statement the project owns.** With the certificate, `h(N) ≤ N^{1/2} +
 0.9428094912N^{1/4} + 0.4483` for **all** `N ≥ 35^4 = 1 500 625`, and `0.4455` / `0.4446` at `10^8` / `10^12`
 — an *effective* bound with an explicit additive constant, which is what makes it comparable term by term

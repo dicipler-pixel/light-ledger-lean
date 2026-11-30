@@ -88,6 +88,13 @@ text, the COT PDF, zbMATH records for BFR/O'Bryant/CHO), which is what this file
   ("a November certificate supplied upstream (m1 of this run replayed it)"); the theorem is Hou–Zhao's; the
   verification is this project's. So the project does not currently *own* a record — it has verified someone
   else's better certificate.
+* **30 Nov: the project now owns a certificate, just not the best one.** Swarm `smx34t3pt` member m8 built,
+  from scratch, a 16-kernel system at `m = 32`, `L = 4` with only **129 covering inequalities** and
+  `γ = 0.9432684 < 0.9434925907` (Hou–Zhao's certified value). I verified it independently from the stored
+  boundary matrix in `Fraction` arithmetic: all 129 inequalities hold, minimum exactly `1` at `q = 128`,
+  `a = 341/256`, `b = 0.6679687867255725 > 0`. It is worse than `0.9428095`, so it is not a new internal
+  best — its value is that the machinery is now demonstrated end to end at a size anyone can audit, by this
+  project's own code. [`L1_analytic/small_cert/`](L1_analytic/small_cert/README.md).
 * The claimed sharp floor of the entire vector-valued smoothing method is `2√2/3 = 0.9428090416`, from an
   **unrefereed** report (Akwei, quoted second-hand). **30 Nov: this is no longer a mystery number.** The
   certificate is the `n = 512` member of an explicit family — kernels the centred uniform boxes with weights
