@@ -60,3 +60,29 @@ The numerical and symbolic checks of the fit audit itself (the wall chart, the P
 the exit bisections, the free-fermion count) — those are in `results/fit_report.md` §6 and the
 seam reports in `results/fit_appendix/`. They are computations, not proofs, and they carry the
 grades the report gives them.
+
+## 6. The three Singer files join the build (30 Nov 2026)
+
+`SingerSelection.lean`, `SingerFourier.lean` and `SingerFibre.lean` are the Erdős 30 gap lane's formal
+side, taken from swarm `smx3fol7a` submissions m4 and m6 and re-checked here from independent copies with
+the `#print axioms` exports appended. They import only `Mathlib` — no sibling library, so they do not depend
+on `LIGHT`/`MATTERGAS`/`VOTKP`.
+
+| file | what it pins down | what it leaves on paper |
+|---|---|---|
+| `SingerSelection.lean` | the extremal selection lemmas **with their equality cases**: density `0 ≤ f ≤ 1`, mass 1, minimum mean `a+1/2` ⟹ `f` is uniform on `(a,a+1]`; the maximum-mean dual; and the two block-law specialisations (`first_law_eq_base`, `block_law_eq_base`) | compactness and stationarity of the rescaled gap process |
+| `SingerFourier.lean` | the uniform-law character `∫ e^{3πix} = −2/(3π)` by exact antiderivative; `6 − 20/π < 0`; and `no_six_gram`, the contradiction for a PSD real bilinear form with six unit vectors and every off-diagonal `−2/(3π)`, with **no independence hypothesis** | the identification of the stationary correlations with that value, and the passage from capacity to measures |
+| `SingerFibre.lean` | `(root, length) ↦ (p i, p (i+r))` is injective, so the `h` block families are disjoint and the capacity has **no factor `h`**; `Σ_y f_y² = k + n − 1` for any planar difference set; and `2(k−s)+1 ≤ n`, i.e. `0 ≤ k−s ≤ (n−1)/2`, **without** any fibre-size hypothesis | the asymptotic rewrites that turn these into `s = q + O_n(1)` |
+
+**Run of `./build.sh` (30 Nov 2026, with the three files in the build):** exit 0 in 32 s, last line
+`== Seams, Refutations, Joins, Thm38_one_mode, VpVnp, Section2 and the three Singer files compiled`,
+**0 error lines, 0 `sorryAx`, 75 `depends on axioms` lines** (the 48 of the previous run plus 27 new), every
+one of them `[propext, Classical.choice, Quot.sound]` or the `[propext, Quot.sound]` of the two injectivity
+lemmas, and nothing else. `MANIFEST.json` carries 12 new entries for these theorems with their statements and
+the paper or report claim each one backs.
+
+**Scope, stated narrowly because it is easy to overclaim here.** These files do not prove the strict
+`3/2 + ε` improvement, and they do not supply an `ε` or a threshold. What they remove is the possibility that
+the two load-bearing steps are *false*: the equality cases in the selection lemmas, and the exactness of the
+`h`-free capacity. The analytic bridge between them stays a paper argument, and the record says so in
+`results/erdos30/L2_instrument/lambda/SWARM_smx3fol7a.md`.

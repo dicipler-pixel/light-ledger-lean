@@ -16,6 +16,21 @@ all three still compile, so the split is a policy choice, not an obstacle. There
 build here — `/opt/mathlib` is root-owned — so every file is checked with `lean file.lean` and the
 `LEAN_PATH` below.
 
+## The Erdős 30 gap lane (added 30 Nov 2026)
+
+Three files, `SingerSelection.lean`, `SingerFourier.lean` and `SingerFibre.lean`, formalise the two
+load-bearing steps of the gap lane's strict-improvement argument and the finite combinatorics behind Singer
+applicability. They import only `Mathlib`. See §6 of [`VERIFICATION_LOG.md`](VERIFICATION_LOG.md) for what each
+pins down and what it explicitly leaves on paper, and
+[`../erdos30/L2_instrument/lambda/SWARM_smx3fol7a.md`](../erdos30/L2_instrument/lambda/SWARM_smx3fol7a.md) for
+the mathematics and the three routes that were closed.
+
+| file | the theorem that carries the weight |
+|---|---|
+| `SingerSelection.lean` | `eq_base_of_mass_mean_of_density_le_one` (equality case), `block_law_eq_base`, `first_law_eq_base` |
+| `SingerFourier.lean` | `no_six_gram` (the `h=5` contradiction, no independence hypothesis), `six_gram_energy`, `fourier_energy_h4_positive` |
+| `SingerFibre.lean` | `SingerGap.rootBlockMap_injective` (capacity has no factor `h`), `sq_fibreCard_sum_of_perfect`, `support_deficit_bounds_of_perfect` |
+
 ## What was added in this audit
 
 `Seams.lean` — the joins, none of which existed in any of the three libraries:

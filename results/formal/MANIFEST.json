@@ -481,5 +481,89 @@
   "statement": "(B : Matrix m n \u2102) {lam : \u211d} (hlam : 0 < lam) : (lam : \u2102) \u2208 spectrum \u2102 (B * B\u1d34) \u2194 (lam : \u2102) \u2208 spectrum \u2102 (B\u1d34 * B)",
   "paper_claim": "S2-SPECTRUM (specialised)",
   "gloss": "positive-real membership agrees"
+ },
+ {
+  "theorem": "eq_base_of_mass_mean_of_density_le_one",
+  "file": "SingerSelection.lean",
+  "statement": "(a b : \u211d) (f : \u211d \u2192 \u211d) (hab : a + 1 \u2264 b) \u2026 (hmass : \u222b x in a..b, f x = 1) (hmean : \u222b x in a..b, x * f x = a + 1/2) : f =\u1d50[volume.restrict (Set.Ioc a b)] base a",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a73 (extremal selection)",
+  "gloss": "a density 0 \u2264 f \u2264 1 of mass 1 on [a,b] with the minimum mean a+1/2 is the uniform density on (a,a+1]; equality case included"
+ },
+ {
+  "theorem": "block_law_eq_base",
+  "file": "SingerSelection.lean",
+  "statement": "(r : \u211d) (hr : 1 \u2264 r) \u2026 (hmass : \u222b x in (r-1/2)..(3*r/2), f x = 1) (hmean : \u222b x in (r-1/2)..(3*r/2), x * f x = r) : f =\u1d50 base (r-1/2)",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a73 (the r-th block law)",
+  "gloss": "the induction step: joint capacity leaves [r-1/2, 3r/2], where the mean r is minimal and forces the uniform law"
+ },
+ {
+  "theorem": "first_law_eq_base",
+  "file": "SingerSelection.lean",
+  "statement": "(f : \u211d \u2192 \u211d) \u2026 (hmass : \u222b x in (0:\u211d)..(3/2), f x = 1) (hmean : \u222b x in (0:\u211d)..(3/2), x * f x = 1) : f =\u1d50 base (1/2)",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a73 (first law)",
+  "gloss": "mean one on [0, 3/2] is the maximum 3/2 - 1/2, so f is uniform on (1/2, 3/2]"
+ },
+ {
+  "theorem": "no_six_gram",
+  "file": "SingerFourier.lean",
+  "statement": "(B : V \u2192\u2097[\u211d] V \u2192\u2097[\u211d] \u211d) (hpos : \u2200 x, 0 \u2264 B x x) (z : Fin 6 \u2192 V) (hdiag : \u2200 j, B (z j) (z j) = 1) (hoff : \u2200 j k, j \u2260 k \u2192 B (z j) (z k) = -2/(3*\u03c0)) : False",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a74 / CORRECTION_3HALVES.md",
+  "gloss": "no PSD real bilinear form has six unit vectors with every off-diagonal -2/(3\u03c0); this is the h=5 contradiction with no independence hypothesis"
+ },
+ {
+  "theorem": "six_gram_energy",
+  "file": "SingerFourier.lean",
+  "statement": "\u2026 : B (\u2211 j, z j) (\u2211 k, z k) = 6 - 20 / Real.pi",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a74",
+  "gloss": "the exact value of the six-vector energy from the diagonal and off-diagonal data alone"
+ },
+ {
+  "theorem": "fourier_energy_negative",
+  "file": "SingerFourier.lean",
+  "statement": "(6 : \u211d) - 20 / Real.pi < 0",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a74",
+  "gloss": "6 < 20/\u03c0, closed with \u03c0 < 22/7"
+ },
+ {
+  "theorem": "fourier_energy_h4_positive",
+  "file": "SingerFourier.lean",
+  "statement": "(0 : \u211d) < 5 + 20 * (-2 / (3 * Real.pi))",
+  "paper_claim": "Erd\u0151s 30 gap lane, swarm m1 (h \u2264 4 cannot contradict)",
+  "gloss": "at the review's frequency the h=4 energy is still +0.756, so five terms cannot give the contradiction"
+ },
+ {
+  "theorem": "uniform_character",
+  "file": "SingerFourier.lean",
+  "statement": "\u222b x in (-1/2)..(1/2), exp(I * (3*\u03c0) * x) = -2/(3*\u03c0)",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a74",
+  "gloss": "the off-diagonal correlation of the uniform block law at frequency 3\u03c0, by exact antiderivative"
+ },
+ {
+  "theorem": "SingerGap.rootBlockMap_injective",
+  "file": "SingerFibre.lean",
+  "statement": "(p : Fin s \u2192 \u03b1) (hp : Function.Injective p) : Function.Injective (fun q : Fin s \u00d7 \u2115 => (p q.1, p (q.1 + q.2)))",
+  "paper_claim": "Erd\u0151s 30 gap lane, external review \u00a72 (capacity has no factor h)",
+  "gloss": "(root, block length) recovers its ordered support pair, so the h block families give disjoint ordered pairs"
+ },
+ {
+  "theorem": "SingerGap.Fibre.sq_fibreCard_sum_of_perfect",
+  "file": "SingerFibre.lean",
+  "statement": "(pi : E \u2192+ F) (D : Finset E) (hD : PerfectDifferences D) : \u2211 y, (fibreCard pi D y)^2 = D.card + (kernelFinset pi).card - 1",
+  "paper_claim": "Erd\u0151s 30 gap lane, swarm m2 (Singer applicability)",
+  "gloss": "\u03a3 f\u00b2 = k + n - 1 for any planar difference set, with no fibre-size hypothesis"
+ },
+ {
+  "theorem": "SingerGap.Fibre.support_deficit_bounds_of_perfect",
+  "file": "SingerFibre.lean",
+  "statement": "\u2026 : (D.image pi).card \u2264 D.card \u2227 2 * (D.card - (D.image pi).card) + 1 \u2264 (kernelFinset pi).card",
+  "paper_claim": "Erd\u0151s 30 gap lane, swarm m2 (Singer applicability)",
+  "gloss": "0 \u2264 k - s \u2264 (n-1)/2 without assuming fibres of size at most two; strictly sharper as 2(k-s)+1 \u2264 n"
+ },
+ {
+  "theorem": "SingerGap.Fibre.singer_zmod_support_deficit",
+  "file": "SingerFibre.lean",
+  "statement": "(hd : d \u2223 v) (hD : PerfectDifferences D) : (D.image (zmodProjection hd)).card \u2264 D.card \u2227 2 * (D.card - (D.image (zmodProjection hd)).card) + 1 \u2264 v / d",
+  "paper_claim": "Erd\u0151s 30 gap lane, swarm m2 (Singer applicability)",
+  "gloss": "the same deficit bound with the kernel size v/d for the cyclic reduction ZMod v \u2192 ZMod d"
  }
 ]
