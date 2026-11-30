@@ -1305,3 +1305,37 @@ correction, and a genuine failure of the union-bound intuition. *(Convention: m6
 are multipliers in `(Z/d)^*`, and the count over units mod `v` is `72` because the kernel of
 `(Z/273)^* → (Z/91)^*` has order 2. `π_d(uD) = (u mod d)·π_d(D)` depends only on `u mod d`, so the reduced
 count is the right one for a projected question.)*
+
+### §25 addendum: the 3-AP development unifies the projection, and gives the prime case a divisor-free handle
+
+`smx33c7rz` m2, verified on every unit.
+
+**The identity.** For `E = uD` and `U = E ∪ (E+d) ∪ (E+2d)` with `d = v/3`:
+
+$$\Gamma(U) \;=\; \operatorname{cyc}_d\big(\pi_d(E)\big), \qquad |U| = 3q .$$
+
+Verified for **all 252 units** at `q = 19` (`v = 381`, `d = 127`), no exceptions. `U` is `π_d`-saturated —
+`Z_v` splits into `d` blocks of 3, each a copy of `π_d(E)` — so its gaps *are* the projected gaps. This
+recovers the projection quantity of §24 from a different direction, and it explains why that quantity is
+what it is: the projection bound is the gap bound for a 3-AP-developed set.
+
+**The prime-`v` handle, which needs no divisor.** For prime `v` take `t = ⌊v/3⌋` and
+`U = E ∪ (E+t) ∪ (E+2t)`. Containment `E ⊂ U` gives `Γ(E) ≥ Γ(U)` for free, so a bound on the *structured*
+union transfers to `E` — with no divisor, which is exactly what the prime case lacked. The essential
+separation is also proved: a small offset collapses, `Γ(E ∪ (E+1)) ≥ Γ(E) − 1`, so `{0, t, 2t}` with
+`t ≈ v/3` is the right shape and a unit shift is not.
+
+**Its price, measured, and it must be quoted with the device.** At `q = 17` (`v = 307` prime, `t = 102`):
+
+| quantity | value | as `× q ln q` |
+|---|---|---|
+| `max_u Γ(E)` | **91** (at `u = 15`) | 1.89 |
+| `max_u Γ(U)` | **31** | **0.644** |
+| median `Γ(U)/Γ(E)` over all 306 units | 0.362 | — |
+
+So STG would give a companion constant near `0.6`, not near `1.9`. That is still better than the `0.428`
+the composite half delivers, so it is worth attacking — but anyone aiming at it should aim at `0.6`, and
+should know the device throws away two thirds of the object it certifies.
+
+*Wording to keep: `ESTG_c` **suffices** for Target 1 (`Γ(U) ≤ Γ(E)`), and it is *exactly* the projection
+bound when `d | v` — it is not an equivalent reformulation of Target 1.*
