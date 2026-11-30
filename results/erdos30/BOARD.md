@@ -315,8 +315,12 @@ template does not transfer for free. Two live traps it was told about: `inf ab(m
 
 ## Closed: L1 — the analytic bound, at its own ceiling
 
-`F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I
-replayed from scratch (all 12,289 covering inequalities, `a = 349525/262144`, `γ = √(ab) = 0.9428094912`).
+`F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. ~~State of the art~~ **This tree's certified value is `c ≤ 0.9428094912`**, a
+November certificate replayed from scratch (all 12,289 covering inequalities, `a = 349525/262144`). **It is not
+the state of the art**: the optimisation-constants table (5a, commit `9044cca`, 2026-11-30) lists
+`0.94304` unstarred [COT26] and `0.942809048611`* [Nutz26, 27 Nov 2026], and `0.9428094912` sits **between**
+them — better than every not-starred row, behind the starred one. Corrected 30 Nov on the audit of swarm
+`smx3m6grc` m2, verified here.
 It sits **within `4.5×10⁻⁷` of `2√2/3 = 0.9428090416…`**, the reported sharp floor of the whole
 vector-valued smoothing method. Before it: `0.9434925907` (Hou–Zhao), `0.94304` (Carter–O'Bryant–Tao),
 `0.98183` (CHO), `0.99703` (O'Bryant), `0.998` (BFR), `1` (Erdős–Turán).
@@ -328,8 +332,10 @@ this family is over. Evidence in [`L1_analytic/`](L1_analytic/README.md).
 verified it but never constructed it. On 30 Nov a 16-kernel system at `m = 32`, `L = 4` was built here with
 only **129 covering inequalities**, `a = 341/256`, `b = 0.6679687867255725`, giving `γ ≤ 0.9432684124591` — below
 Hou–Zhao's certified `0.9434925907` and verifiable in `Fraction` arithmetic from the stored boundary matrix
-alone. Not a new best (it is worse than `0.9428095`), but the first end-to-end demonstration that this
-project's own code can construct a certificate beating the published record.
+alone. Not a new best — it is worse than `0.9428094912` *and* than COT26's `0.94304` and the starred
+`0.942809048611` — but the first end-to-end demonstration that this project's own code can construct a
+certificate beating **Hou–Zhao's** `0.9434925907`. ~~beating the published record~~ (that phrase was wrong:
+it is true of Hou–Zhao's row only).
 [`L1_analytic/small_cert/`](L1_analytic/small_cert/README.md).
 
 **The one comparable statement the project owns.** With the certificate, `h(N) ≤ N^{1/2} +
