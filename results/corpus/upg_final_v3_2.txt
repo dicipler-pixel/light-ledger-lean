@@ -1,0 +1,1731 @@
+Universal Projector Geometry from Electrical Measurements:
+ A Coordinate-Free Framework for Transport, Persistence,
+                  and Emergent Structure
+
+                                        Jeromie Beasley
+
+                                        September 2026
+
+                                            Abstract
+    We present a unified, operator-first framework in which macroscopic geometric structure
+emerges from the continuous tracking of persistent spectral projection bundles on stratified
+configuration spaces, bypassing the conventional requirement of an a priori background met-
+ric tensor. The electric side of the framework rests on a single root operator: Dirac’s, whose
+algebra, paired spectrum, and integer invariants organize every observable developed here. Mod-
+ule I (Geometric Admissibility) develops the intrinsic Hilbert–Schmidt quantum metric of the
+Grassmannian and a canonical redistribution operator F (Ω, Π) quantifying the incompatibility
+of structural change with the current transport decomposition; its algebraic theorems are gated
+numerically, and its twisted torus anchor is carried onto a finite noncommutative torus, where
+the integer record acquires an explicit domain of validity and an amplitude floor. Module II
+(Topological Continuation) uses character varieties and the A-polynomial of the figure-eight knot
+complement as a structural laboratory for global continuability, with the integer transport record
+carried by a verified winding invariant whose self-adjoint ancestor is the Levine–Tristram signa-
+ture. Module III (Covariance Realization) defines every intrinsic observable — principal angles,
+transport capacity, chirality, rigidity, persistence, refraction, and effective dimension — with
+explicit estimators, evaluates the framework on the calibrated band of a published Bloch-state
+tomography experiment on a Bose–Einstein condensate, where the winding currency reproduces
+the measured Chern number, and specifies the independence protocol under which the interface
+refraction test becomes falsifiable on the instrument’s archived data. Every claim carries an ex-
+plicit grade; verification scripts are included as the proof of record, and the finite block algebra
+that identifies redistribution with the zero-time footprint of the hidden-sector memory kernel is
+machine-checked in Lean.
+
+
+
+
+                                                 1
+Figure 1: From electrical measurements to intrinsic transport geometry. Raw electrical data →
+covariance operators → spectral projectors → universal projector geometry → transport invariants
+→ physical interpretation.
+                                               2
+0    What is claimed, and at what grade
+Every claim in this paper carries one of five grades, never silently promoted: [T] exact/derived
+(closed forms and identities); [V] verified (gated numerical checks, scripts in Appendix B); [C]
+cited (established literature, attributed); [D] data-reported (empirical values from the instrument
+pipeline, quoted with the protocol that must accompany any re-run); [H] hypothesis, protocol, or
+interpretation. Where a chain mixes grades, the weakest link is named.
+
+
+1    Framework Overview: the Redistribution Operator
+The framework begins with raw electrical measurements and extracts coordinate-free geometric
+structure through a two-phase pipeline. In Phase I (data-driven), covariance matrices are formed
+from single-shot I/Q quadrature data and decomposed into rank-k spectral projectors Πk (t) on the
+Grassmannian. In Phase II (framework-dependent), intrinsic geometric quantities are computed
+from these projectors (§6).
+To describe how admissible subspaces change under structural evolution we introduce a second
+fundamental operator.
+Definition 1.1 (Structural Transition Generator). A structural transition generator Ω is an opera-
+tor on the underlying Hilbert space representing an infinitesimal or discrete structural deformation
+of the current spectral decomposition. Unlike the projector Π, which identifies the presently admis-
+sible transport subspace, Ω is not required to preserve that decomposition and may transfer spec-
+tral weight between the projector and its orthogonal complement. Ω may be realized by weighted
+transport operators, Jacobi stiffness operators, Grassmannian connection generators, experimen-
+tally inferred covariance deformations, or effective Hamiltonian perturbations; the development
+depends only on the algebra relating Ω and Π (Appendix A).
+Given such a generator, the redistribution operator is
+                             F (Ω, Π) = (I − Π) Ω Π + Π Ω (I − Π).                               (1)
+
+Theorem 1.2 (Equivalent forms and structural properties; [T]+[V]). F (Ω, Π) admits the equivalent
+representations F = [Ω, Π]Π + Π[Π, Ω] and F = ΩΠ + ΠΩ − 2ΠΩΠ. Moreover F is traceless and
+purely off-diagonal with respect to the decomposition induced by Π: ΠF Π = 0 and (I −Π)F (I −Π) =
+0.
+Theorem 1.3 (Compatibility criterion; [T]+[V]). F (Ω, Π) = 0 if and only if [Ω, Π] = 0.
+Corollary 1.4. The scalar transport intensity T (Ω, Π) := ∥F (Ω, Π)∥F is non-negative, vanishes
+precisely when the generator commutes with the projector, and is invariant under unitary changes
+of basis.
+All identities of Theorems 1.2–1.3 are gated numerically: equivalent forms, tracelessness, and cross-
+subspace support hold over 200 random Hermitian-generator trials, and the constructive direction
+of the compatibility criterion holds to 9 × 10−16 (Appendix B).
+
+Redistribution as the zero-time footprint of memory. Write a Hamiltonian generator in a
+basis adapted to the projector,
+                                                    
+                                     A B           I 0
+                                H=         ,  Π=         ,
+                                    B† D           0 0
+
+                                                 3
+with B the coupling between the retained and the hidden sector. Eliminating the hidden sector
+from iψ̇ = Hψ leaves the retained equation
+                                                  Z t
+         iψ̇r (t) = A ψr (t) + B e−itD ψh (0) − i     K(t − s) ψr (s) ds, K(t) = B e−itD B † ,
+                                               0
+
+with two history carriers: the source term, which transports the initial hidden amplitude, and the
+memory kernel. The retained sector runs on its own exactly when B = 0, and the kernel’s zero-
+time value is K(0) = BB † [T]. That value is the instantaneous footprint of the memory, not the
+memory itself: holding B fixed and changing D leaves K(0) unchanged while it changes K(t) and
+the retained trajectory (Appendix B.9).
+Proposition 1.5 (Redistribution is the
+                                     zero-time
+                                               footprint; [T]+[V]). For the adapted pair (H, Π):
+                0 B                    0 −B
+                    
+(i) F (H, Π) = B † 0 and [H, Π] = B † 0 , independent of the diagonal sectors A and D; (ii)
+T (H, Π)2 = ∥F (H, Π)∥2F = ∥[H, Π]∥2F = 2 Tr K(0); (iii) the retained block of −[H, Π]2 is K(0); (iv)
+[H, Π] = 0 ⇐⇒ F (H, Π) = 0 ⇐⇒ B = 0 ⇐⇒ K(0) = 0.
+
+Proof. Block multiplication gives (i), and [H, Π]2 = − diag(BB † , B † B), which is (iii). The two
+matrices in (i) carry the                                    †          †
+                  †
+                       P same 2blocks up to sign, and Tr(BB ) + Tr(B B) = 2 Tr K(0), which is
+(ii). Since Tr(BB ) = ij |Bij | vanishes only at B = 0, (iv) follows with Theorem 1.3.
+
+The transport intensity of Corollary 1.4 is therefore the zero-time footprint of the memory the
+retained sector feels when the hidden one is eliminated: it certifies that a memory kernel is present
+and fixes its size at t = 0, while the later history of the kernel is carried by D. For real blocks,
+(i), (iii), (iv) and the commutator form of (ii) are machine-checked in Lean, together with the
+positive-response criterion (a positive-definite hidden response R gives BRB † = 0 only at B = 0)
+and the transport bridge (a two-sided transport with endpoint derivatives H and −H has tangent
+[H, Π] at the retained projector): forty theorems, kernel-replayed and axiom-audited, with a false
+control that must fail to compile (Appendix B.8, [43]). The complex case is gated numerically:
+over 500 random blocks the identities hold to 6 × 10−14 with no mismatch in (iv) (Appendix B.6).
+Hypothesis 1 (Hysteresis under topological driving). When a control parameter is driven forward
+and backward across a topological critical point at finite rate, the geometric quantities extracted
+from the evolving projectors (in particular deff and P (∆t)) exhibit history dependence, visible as a
+statistically significant nonzero area between forward and backward trajectories.
+Hypothesis 2 (Correlations with transport intensity). Larger T (Ω, Π) correlates with increased
+projector redistribution, larger changes in effective dimensionality, and stronger persistence effects
+across rigidity interfaces.
+
+
+2    The Dirac Foundation of the Electric Side
+The electric side of this framework has one root operator. Dirac’s equation, in linearizing energy,
+produced three permanent structures: the σ-algebra, which every two-level and two-band system
+since has inherited; the paired ± spectrum, the first chiral spectrum in physics; and the electron
+itself, whose transport is the subject of every covariance matrix measured in this work. The
+framework’s observables, currencies, and material realizations are organized as consequences of this
+single foundation.
+
+
+
+                                                   4
+The integer currencies. A Dirac operator carries its topology in integers: zero modes counted
+by the index; spectral asymmetry measured by ρ-invariants, which for a knot K take the form of
+the Levine–Tristram signature σK : S 1 → Z [4, 5], up to sign the ρ-invariant of the twisted odd
+signature operator of the zero-surgery on K [C] [1] — an integer step function that can step only at
+the unit-circle roots of the Alexander polynomial, a root being a possible step rather than a forced
+one [T]; and the winding of the mass vector, whose loop integrals are exact integers [V]. These
+three integers — index, asymmetry, winding — are the currencies in which every topological claim
+of this framework is denominated. Modern index theory realizes the same structure in topological
+matter, where phases are classified by η-invariants and spectral flow under Atiyah–Patodi–Singer
+boundary conditions [C] [1, 7, 37].
+
+The geometric identity. Every two-band Hamiltonian h(k) · σ is a Dirac Hamiltonian with
+a momentum-dependent mass vector, and for its band projectors the metric–curvature bound of
+§6.2 holds with equality — an exact identity of the Dirac class [T], verified to machine precision
+and evaluated on the calibrated band of a measured system in §6.5. Multi-band systems obey the
+same bound as an inequality. Equality holds exactly when the two projected tangent vectors are
+complex-parallel, so saturation flags a rank-one tangent structure: two bands force it, since the
+complement of a rank-one band is one complex line [T]; a symmetry can also supply it in larger
+systems, as on the outer bands of a three-band kagome lattice at bond phase π/6, which saturate
+with curvature present while a generic phase leaves slack [V] (Appendix B.9).
+
+The material ladder. The Dirac operator’s laboratory realizations span the platforms  √         of this
+                                                                                                   √
+program. Graphene realizes the massless operator: the Landau ladder En = vF 2ℏeBn [V: n
+ratios exact to 10−6 on the ladder operator], with a single n = 0 level seating the parity anomaly and
+a Berry phase of exactly π around the cone [V] [12, 18], anchored by the measured vF = 1.10 × 106
+m/s giving E1 (10 T) = 126 meV, the scale of the observed scanning-tunneling ladder [C] [39].
+The charge-neutrality point is the Dirac point occupied by a quantum-critical electron fluid whose
+viscous flow has been imaged directly [C] [30, 38, 31]; the quantum-anomalous-Hall lattice bands
+realized in cold-atom tomography are lattice Dirac operators with mass textures [C] [21]; the
+nonlinear-Hall hotspots of the quantum-metric-dipole experiments are massive Dirac points [C]
+[23, 24, 25]; and the transmon qubit is the bare σ-kernel — the Dirac algebra with the field
+stripped away, which is why covariance data from a driven transmon engine furnishes a faithful
+substrate for projector geometry.
+
+The chiral spectral class. Spectra symmetric  R under λ → −λ form the Dirac operator’s ensemble
+class [20], and the ledger functional Z/M = 12 ρ(λ) ln(1 + λ2 ) dλ is native to it: the half-Cauchy
+family gives Z/M = ln(1 + a) in closed form [T], and the chiral-Gaussian ensemble (Marchenko–
+Pastur singular-value law) matches its integral at finite size to 5 × 10−5 [V]. The constant π 2 /12
+                                                            2
+is realized at a calibrated width in each family: a∗ = eπ /12 − 1 = 1.276108 (half-Cauchy) and
+a∗ = 2.665 (chiral Gaussian) [T+V].
+
+Scope. Non-normal advective and dissipative flow operators belong to a different class and are
+outside this paper. What extends beyond the Dirac family is not the operator but the currencies
+— chirality, winding, spectral flow — each an integer record carried by a spectral object through
+a wall. The electric side is where those currencies are minted, and they are minted by Dirac’s
+operator.
+
+
+
+                                                  5
+3     Global Admissibility and Axiomatic Bulk Structure
+Definition 3.1 (Admissible bulk). A compact, orientable 3-manifold X with boundary ∂X is an
+admissible bulk if: (1) each component of ∂X supports a first-order elliptic boundary operator
+whose holonomy family carries the integer winding record of §4.1; (2) the boundary data arise as
+the restriction of a global bulk structure and flat U (1) connection on X; (3) π1 (∂X) ,→ π1 (X)
+is injective up to conjugacy (incompressible boundary); (4) Spectral rigidity: the integer record
+is locally constant in the holonomy parameters, with jumps confined to a discrete wall set; (5)
+Minimality: the total record satisfies |ntotal | = 1.
+
+
+4     Module I: Twisted Boundary Transport and Continuation Ob-
+      structions
+4.1   The torus anchor and phase-transport calculus
+Let T 2 = R2 /Z2 carry the twisted operator family
+
+                                                         λ±
+                                                                      p
+         Dα,β = iσ1 (∂x + 2πiα) + iσ2 (∂y + 2πiβ),        m,n = ±2π    (m + α)2 + (n + β)2 .        (2)
+
+With the complex modecoordinate Zm,n = 2π[(m + α) + i(n + β)], the positive-sector projector is
+              1    −Z̄/|Z|
+Pm,n = 12   −Z/|Z|    1
+                             and the eigenspace orientation is carried by the phase eiΦm,n = Z/|Z|.
+
+Theorem 4.1 (Phase keeps the record; [T]+[V]). Along any smooth deformation (α(t), β(t)), the
+scalar eigenvalue λ = |Z| compresses directional input into an orientation-blind magnitude, while
+the phase obeys the transport law
+
+                                    dΦm,n   (m + α)β̇ − (n + β)α̇
+                                          =                       ,                                 (3)
+                                      dt     (m + α)2 + (n + β)2
+
+a gauge-invariant angular velocity on the holonomy torus. Loop integrals of (3) around the spectral
+zero are exact integers: winding 0 for non-enclosing loops, +1 per enclosure, +2 for a double loop
+(verified to 10−6 , Appendix B).
+
+The currency. The spectrum of (2) is symmetric under λ → −λ by the exact chiral symmetry
+{σ3 , Dα,β } = 0, so the spectral-asymmetry invariant η vanishes identically on this family; the integer
+content of transport resides in the winding record of Theorem 4.1. Its self-adjoint knot-theoretic
+ancestor is the Levine–Tristram signature σK : S 1 → Z, an integer step function that can step only
+at the unit-circle Alexander roots on the holonomy circle (trefoil: plateau −2 between holonomies
+1/6 and 5/6; the amphichiral 41 : σ ≡ 0; the square knot carries unit-circle roots of multiplicity two
+and never steps) [T].
+
+4.2   Local neutrality and global obstruction lower bounds
+The obstruction curvature is formalized via the regularized quartic potential UC (T ) = (T 2 −
+a2 IN )2 + ϵI√N with curvature operator RC (T ) = 4(3T 2 − a2 IN ); local neutral sectors occur at
+T∗ = ±(a/ 3)IN , where ker RC (T∗ ) ̸= 0. The global obstruction along
+                                                                     R a a path γ : t 7→ T (t) of
+Hermitian matrices from T (−a) = −aIN to T (a) = aIN is O(γ) = −a N1 Tr UC (T (t)) dt, and the
+path is normalized when ∥Ṫ (t)∥ ≤ 1 in operator norm.
+
+
+                                                   6
+Theorem 4.2 (Persistence of the global bound; [T]+[V]). Local neutral sectors do not permit the
+global obstruction to vanish along a continuous deformation. Every continuous path, commuting or
+not, satisfies O(γ) > 2aϵ, and the floor 2aϵ is sharp. Every normalized path is the commuting path
+T (t) = tIN , on which
+                                Z a
+                                                                16 5
+                     Omin = 2       (t4 − 2a2 t2 + a4 + ϵ) dt =    a + 2aϵ > 0.                (4)
+                                 0                              15
+
+Proof. (T 2 − a2 IN )2 is positive semidefinite, so N1 Tr UC (T (t)) ≥ ϵ at every t and O(γ) ≥ 2aϵ. Each
+ordered eigenvalue of T (t) runs continuously from −a to a, so it spends an interval of positive
+length in |λ| < a/2, where (λ2 − a2 )2 ≥ 9a4 /16; the inequality is strict. Compressing every crossing
+into a window of width w, for instance T (t) = a tanh(t/w)/ tanh(a/w) IN , brings O(γ) down to
+2aϵ as w → 0. On a normalized path Weyl’s inequality makes every ordered eigenvalue 1-Lipschitz;
+covering the distance 2a in time 2a forces λi (t) = t for all i, hence T (t) = tIN , and the integral
+                                                                              16
+evaluates as displayed. The gate of Appendix B.7 returns 1.086667 = 15           + 0.02 on the normalized
+path at a = 1, ϵ = 0.01, values falling to 0.0268 as the crossing window closes, and no path below
+the floor among random non-commuting paths.
+
+4.3   Interface gluing anomalies
+When continuation patches A and B are glued along a boundary component
+                                                                  R ϵ Σ, the combined
+                                                                    A BΣ
+connection operator couples them through the interface block RM = ϵ† RB , and each patch
+                                                                   BΣ
+carries the obstruction O(X) = Tr log(I + RX ).
+Assumption 1. The glued connection operator takes the block form RM ; (I + RA ), (I + RB ) and
+(I + RM ) are strictly positive definite; and ϵBΣ is bounded.
+Theorem 4.3 (Interface anomaly; [T] under Assumption 1). Gluing is subadditive. By Schur
+decomposition and trace-log equivalence, O(A ∪Σ B) = O(A) + O(B) + ∆interface with
+                                                                 X
+         ∆interface = Tr log I − ϵ†BΣ (I + RA )−1 ϵBΣ (I + RB )−1 =  log(1 − µk ) ≤ 0, (5)
+                                                                         k
+
+where µk ∈ [0, 1) are the eigenvalues of the boundary product
+                        X = (I + RB )−1/2 ϵ†BΣ (I + RA )−1 ϵBΣ (I + RB )−1/2 ,
+with equality exactly when ϵBΣ = 0.
+
+Proof. The Schur complement of I + RA in I + RM gives det(I + RM ) = det(I + RA ) det I + RB −
+ϵ†BΣ (I + RA )−1 ϵBΣ = det(I + RA ) det(I + RB ) det(I − X), and the last determinant equals the one
+                    
+
+in the displayed trace-log by similarity. X is positive semidefinite because (I + RA )−1 is positive
+definite, and positivity of I + RM makes the Schur complement positive definite, so every µk lies
+in [0, 1) and every log(1 − µk ) ≤ 0. All µk vanish only when X = 0, which forces ϵBΣ = 0.
+
+Joining two regions therefore costs no more than the parts: the seam is a discount. Obstruction
+that each side carried on its own is partly carried by the other, and at the interface it cancels
+rather than adds [H]. The determinant identity is textbook; what carries the hypotheses is that
+the interface operator takes this block form. The gate of Appendix B.7 confirms the trace-log form
+to 3 × 10−13 over 273 random seams with a positive glued operator, every anomaly negative; a
+skew-coupled block, run as a control on all 400 draws, returns the opposite sign on every one, so
+the test can fail.
+
+                                                   7
+4.4   The noncommutative torus anchor
+The torus family of §4.1 carries its holonomy in two parameters α, β that commute. Nothing in
+the winding currency requires them to. Replacing the two holonomy coordinates by two unitary
+operators that fail to commute by a scalar moves the same anchor onto a finite-dimensional non-
+commutative torus, and the integer record survives the move with an explicit domain of validity.
+Definition 4.4 (Noncommutative anchor and its readouts). Let U, V ∈ U(d) and set the relator
+
+                             R = U V U †V †,         λ1 , . . . , λd = spec(R).                     (6)
+
+The defect, the branch guard, and the winding record are
+                                                                                   d
+                      ∥R − I∥2F                                              1 X
+                 δ=             ,     g = min |λj + 1|,        w(U, V ) =        arg λj ,           (7)
+                         d                  j                               2π
+                                                                                  j=1
+
+with arg the principal branch. The anchor is admissible at tolerance τ when g > τ .
+The defect is the normalised Hilbert–Schmidt distance of the relator from the identity: the ampli-
+tude by which the two generators fail to commute. The winding is the phase that failure accumulates
+across the spectrum, and it is the same currency the smooth family of §4.1 carries around a spectral
+zero.
+Theorem 4.5 (Integrality and invariance; [T]+[V]). Let g > 0. Then (i) w(U, V ) ∈ Z, and
+|w| ≤ ⌊(d − 1)/2⌋; (ii) w(QU Q† , QV Q† ) = w(U, V ) for every Q ∈ U(d); (iii) w(eiθ U, eiφ V ) =
+w(U, V ) for all θ, φ ∈ R; (iv) w(U, V ) is the winding number about the origin of the closed loop
+t 7→ det (1 − t)I + tR , t ∈ [0, 1].
+                                                                      Q
+Proof.
+P        R  is a commutator   of unitaries, so det R  = 1  and  hence   j λj = 1. Taking arguments,
+   j arg λj ∈ 2πZ, which is (i). Since g > 0, no eigenvalue equals −1, so | arg λj | < π and 2π|w| < dπ;
+an integer below d/2 is at most ⌊(d − 1)/2⌋. For (ii), conjugation carries R to QRQ† and preserves
+the spectrum. For (iii), the scalars cancel identically inside the commutator. For (iv), det R = 1 at
+t = 1 and det I = 1 at t = 0, so the path closes; the identification of its winding with the summed
+principal arguments is the Exel–Loring formula [C] [40], whose two formulations — K-theoretic
+and winding-number — were proved to agree.
+
+The determinant of the relator is identically one. That triviality is not an obstacle to reading the
+record; it is the reason the record is an integer.
+Theorem 4.6 (The admissible domain; [T]+[V]). For every U, V ∈ U(d),
+
+                                                δ + g 2 ≤ 4,                                        (8)
+
+with equality if and only if Re λj is constant over the spectrum of R.
+
+                                                     2          2        2
+Proof. Each λP j lies on the unit circle, so |λj − 1| + |λj + 1| = 2|λj | + 2 = 4. Averaging over j
+           −1              2                      2
+gives δ + d      j |λj + 1| = 4 exactly. Since g is the minimum of the quantities being averaged,
+ 2     −1              2                                                       2
+          P
+g ≤d        j |λj + 1| = 4 − δ. Equality holds precisely when every |λj + 1| = 2 + 2 Re λj takes
+the same value.
+
+
+
+
+                                                     8
+Corollary 4.7 (Forced refusal). g 2 ≤ 4 − δ: the branch guard is capped by the defect. Consequently
+no anchor with δ > 4 − τ 2 is admissible at tolerance τ , in any dimension and for any pair of
+generators.
+A large defect and a safe branch cannot coexist. The refusal at the boundary is therefore a statement
+about the anchor rather than about the estimator: at δ = 4 the relator is −I, the guard has closed,
+and the principal branch no longer selects a value.
+
+The readouts are half-angles. Write λj = eiϑj . Then |λj − 1|2 = 4 sin2 (ϑj /2) and |λj + 1|2 =
+4 cos2 (ϑj /2), so the defect is four times the mean of sin2 of the half-angles and the guard squared
+is four times their minimum cos2 . Equation (8) then reads
+
+                                 meanj sin2 (ϑj /2) + min cos2 (ϑj /2) ≤ 1 :                       (9)
+                                                              j
+
+the Pythagorean identity, with a minimum standing where a mean belongs, and equality exactly
+when the half-angles agree [T]. This places the anchor in the same currency as the rest of the
+framework’s projector observables, which are natively P  sin2 -valued in principal angles because the
+Hilbert–Schmidt distance between two projectors is 2 i sin2 θi by construction. The defect is a
+squared sine, the guard its cosine, and the wall is the right angle.
+Theorem 4.8 (Amplitude floor; [T]+[V]). For every U, V ∈ U(d) with g > 0,
+
+                                     d√                                                   16
+                   |w(U, V )| ≤         δ,        hence           w(U, V ) ̸= 0 =⇒ δ ≥       .    (10)
+                                     4                                                    d2
+
+Proof. With λj = eiϑj , ϑj ∈ (−π, π], we have |λj − 1| = 2| sin(ϑj /2)|. Concavity of the sine on
+[0, π/2] gives sin x ≥ 2x/π there, hence |ϑj | ≤ π2 |λj − 1|. Summing and applying Cauchy–Schwarz,
+
+                                                                                  π √
+                                                                   s X
+                             X              πX            π
+                  2π|w| ≤         |ϑj | ≤      |λj − 1| ≤           d  |λj − 1|2 = d δ.
+                                            2             2                       2
+                             j                j                         j
+
+                             √
+If w ̸= 0 then |w| ≥ 1 and       δ ≥ 4/d.
+
+An integer record cannot be carried by an arbitrarily small defect. The amplitude may collapse as
+the dimension grows — and on the realisation below it does — but not faster than d−2 , or there is
+nothing left for the record to ride on.
+Proposition 4.9 (Clock and shift; [T]+[V]). Let ω = e2πi/d , let U = diag(1, ω, . . . , ω d−1 ) and let
+V be the cyclic shift. Then U V = ω V U , R = ωI, and
+                                π                     π
+                      δ = 4 sin2 ,           g = 2 cos ,            w(U, V ) = 1   (d ≥ 3).       (11)
+                                d                     d
+Every half-angle equals π/d, so the family
+                                      √      realises equality in (8) at every d, and it saturates (10)
+                                    d       d
+up to the constant π/2: the bound 4 δ = 2 sin(π/d) decreases to π/2 while w stays at 1. At d = 2
+the half-angle reaches π/2, the relator is −I, δ = 4, g = 0, and the anchor is inadmissible.
+Higher windings reach the constant. Pairing the clock with the m-th power of the shift, m =
+(d − 1)/2 for odd d, gives the scalar          m
+                                  d
+                                    √ relator ω I, every half-angle πm/d, and w = m, the largest
+value (i) allows. The ratio |w|/( 4 δ) = 2m/(d sin(πm/d)) rises to 1 — 0.841 at d = 5, 0.985 at
+d = 65 (Appendix B.9) — so the constant 14 in (10) is sharp [T]+[V].
+
+
+                                                          9
+Figure 2: The admissible domain of Theorem 4.6. Every anchor lies in the shaded triangle; scalar
+relators lie on its hypotenuse, where the clock–shift family sits at every d. Decreasing d slides the
+family into the corner at which the guard closes.
+
+
+The gate of Appendix B returns w = 1.000000000 by both estimators of Theorem 4.5 at d =
+3, 5, 7, 11, 17, 31, 53, 97, with the defect falling from 3.000 to 4.194 × 10−3 and δ + g 2 = 4.000000000
+on every row; w = 0 on commuting pairs; w unchanged under conjugation and under either
+generator rephasing; w = 1 preserved under unitary perturbations at η = 10−1 down to 10−4 ,
+where the relator leaves the scalar locus and δ + g 2 falls strictly below 4; no violation of (8) in 1000
+random unitary pairs at d = 12 (largest observed 2.310779); and refusal at d = 2.
+
+One currency, two realisations. The record of Definition 4.4 is the winding currency of §2
+evaluated on a noncommutative holonomy rather than a smooth one. Its literature name is the
+Exel–Loring invariant, equivalently the Bott index, and it was constructed to separate pairs of
+unitaries that admit commuting approximants from pairs that do not [C] [40]. On a lattice on
+a two-torus the Bott index of the pair of projected position unitaries equals the Chern number,
+under the hypotheses that the Hamiltonian is short-ranged, bounded and gapped, and in the
+thermodynamic limit [C] [41, 42]. Those hypotheses are what places the measured Chern number
+of §6.5 and the winding of Proposition 4.9 in the same currency; an explicit normalisation carrying
+the loop integral of (3) onto w on a common family is not established here and is carried at [H].
+
+Scope. The obstruction read by w is an obstruction to approximation in the operator norm. It is
+not an obstruction in the normalised Hilbert–Schmidt or Hamming metrics, where the clock–shift
+family lies close to a commuting pair despite carrying w = 1; the amplitude floor of Theorem 4.8
+bounds the defect from below at fixed d and says nothing as d → ∞. Statements about metric
+approximation of groups belong to that second setting and are outside this anchor.
+
+
+
+
+                                                   10
+Figure 3: The amplitude floor of Theorem 4.8. Below the boundary no integer record is available
+at that dimension. The clock–shift family rides above the floor by the factor 14 d2 sin2 (π/d), which
+rises from 1.69 at d = 3 toward π 2 /4, while carrying w = 1.
+
+5     Module II: Character-Variety Substrates and Topological Con-
+      tinuation
+5.1   The continuation laboratory
+Continuation trajectories are constrained to the character variety of the figure-eight knot comple-
+ment MK = S 3 \ 41 , XK = Hom(π1 (MK ), SL2 (C))//SL2 (C), with peripheral torus governed by
+meridian and longitude holonomies u = log M , v = log L, and admissible trajectories confined to
+the zero locus of the A-polynomial [2, 3]
+                A41 (L, M ) = L2 M 4 + L(−M 8 + M 6 + 2M 4 + M 2 − 1) + M 4 = 0.                (12)
+The continuation philosophy — global admissibility determined by higher-dimensional continuation
+rather than local presentation — is methodologically inspired by trace-construction reasoning in
+four-dimensional topology [13]; no result of that field is used or claimed here.
+
+5.2   Tangent Jacobians and kinematic coupling
+With JM = M ∂AK /∂M and JL = L ∂AK /∂L, implicit differentiation of (12) yields u̇ = −(JL /JM )v̇,
+and lifting the phase-velocity law (3) into curve coordinates gives the interaction field
+                                                                              
+                   dΦ    (m + u)v̇ − (n + v)u̇      (m + u) + (n + v)(JL /JM )
+                       =                       =                                 v̇.        (13)
+                   dt     (m + u)2 + (n + v)2          (m + u)2 + (n + v)2
+Parallel flows (v̇1 ≈ v̇2 ) drive dΦ/dt → 0 (compressed bands); opposed flows near zero modes
+produce superlinear amplification — transport-resistance walls where continuation is structurally
+threatened.
+
+                                                 11
+5.3    Chirality forcing
+Corollary 5.1 (Chirality forcing; [T]). A statically amphichiral substrate carries a vanishing in-
+teger record: mirror image reverses the Levine–Tristram signature, so the plateau function of an
+amphichiral knot is identically zero (41 : verified, Appendix B.9), and minimal admissibility |n| = 1
+cannot be realized at a static amphichiral basepoint. Persistent spectral distinction therefore requires
+either an intrinsically chiral substrate or a trajectory that breaks amphichiral symmetry.
+A symmetric start does not break the symmetry by itself. A mirror-symmetric configuration carried
+by mirror-equivariant transport stays symmetric for all time, and an instability amplifies a nonzero
+seed rather than creating one: in the gate of Appendix B.9 a start at the symmetric point stays
+there, while seeds of ±10−6 run to ±0.9946. On the 41 laboratory the transport field (13) is the
+amplifier. Seeded by a fluctuation, by a boundary orientation, or by a residual record left from an
+earlier cycle, it drives the configuration away from the symmetric origin, culminating in the discrete
+staircase jumps of §5.5 [H].
+
+5.4    Minimality of multi-component boundaries
+Definition
+Fk             5.2 (Minimal admissible realization). A Pmulti-toroidal boundary configuration ∂X =
+        2 , with integer records n and total n
+      T
+  i=1 i                           i            total =  i ni , is minimal when exactly one component
+carries ni = ±1 and all others are neutral.
+Remark 5.3. Additivity of the winding record over disjoint boundary tori holds by construction;
+the “exactly one” clause is the definition of minimality, adopted as a design principle of the admis-
+sibility axioms. Neutral components are spectrally inert and may be filled by Dehn surgery without
+altering the global record, reducing the configuration effectively to a single-component complement.
+
+5.5    Phase-lock rupture and staircase jumps
+The locked leading phase is governed by the second-order field d2 Φ/dt2 = N (u, v, u̇, v̇, ü, v̈)/((m +
+u)2 + (n + v)2 )2 . Rupture occurs at the zero locus of the meridian Jacobian, JM → 0: the curve
+exhibits a vertical tangent, the ratio JL /JM diverges, tracking regularity breaks, and the phase
+profile executes a discrete non-adiabatic jump ∆θ = π · sgn(dΦ/dt).
+
+5.6    The stable trichotomy
+Theorem 5.4 (The lattice split; [T]). Every boundary flow on a multi-toroidal cluster is exactly
+one of: (1) an open boundary flow (winding vector undefined globally; source/sink conduits); (2) a
+chiral loop (primitive homology class, gcd(wα , wβ ) = 1, protected by homotopy invariance); (3) a
+neutral loop (w = (0, 0), contractible, metastable); or (4) a composite loop, w = k w0 with k ≥ 2
+and w0 primitive.
+The trichotomy is the statement that the fourth case does not survive: under generic perturbation
+a composite vector splits into primitive components, so every stress-minimizing configuration falls
+into the first three classes [H]. The stress functional of the boundary transport is not fixed in this
+paper, and the selection stays at [H] until it is. Two candidates carry the required structure: the
+departure from normality of the transport operator C = S +K, Φ(C) = 21 ∥[C, C ⊤ ]∥2F = 2∥[S, K]∥2F ,
+which vanishes exactly when the symmetric and skew parts commute; and the layered spectral
+stress Sij = ∂i ρ ∂j ρ + ∆2 gij + χη ∂i η ∂j η, which carries the spectral scale ρ, the subspace orientation
+through the metric g weighted by the squared gap ∆2 , and the odd spectral record η where one is
+defined.
+
+                                                    12
+5.7   The rigidity class
+Theorem 5.5 (Realization by knot complements). The rigidity class demanded by the axioms
+— an integer record on a single toroidal boundary, locally constant in holonomy with jumps con-
+fined to a discrete wall set — is realized by knot complements in S 3 : on the holonomy circle the
+Levine–Tristram signature is an integer step function whose wall set is contained in the unit-circle
+Alexander-root locus, a discrete set [T]. Exhaustiveness of the exclusion of alternatives rests on
+Lemmas 5.6 and 5.7 at their stated grades.
+Lemma 5.6 (Torus bundles excluded by the rigidity axiom). Admissibility requires the boundary
+invariant to be locally constant in the holonomy parameters with integer jumps on a discrete wall
+set. Torus bundles over S 1 carry boundary holonomies constrained along continuous representation
+families fixed by the monodromy and do not support an integer-plateau invariant of this type; they
+are excluded by the axiom. (For the product-type boundary operators of §4.1, chiral symmetry forces
+η ≡ 0 identically, so no asymmetry-based invariant is available on this family; the plateau axiom is
+stated in the winding currency.)
+Lemma 5.7 (Seifert substrates excluded at [C]). Fractional ρ/η values on Seifert-fibered pieces are
+established in the literature (Nicolaescu-type adiabatic analysis) [C] [6]. Fractional plateaus violate
+the integer-jump axiom; Seifert substrates are therefore excluded at grade [C].
+
+
+6     Module III: Covariance Realization and the Intrinsic Observ-
+      ables
+Module III tests whether physical nature realizes the admissible transport pathways derived above.
+The instrument is the flux-tunable transmon quantum heat engine of Uusnäkki et al., a circuit-QED
+device executing a driven Otto cycle [9, 8], whose data and analysis codes are archived publicly
+[10] [C]; for each stroke s, amplitude a, and shot j the complex amplitude xs,a,j = Is,a,j + iQs,a,j is
+recorded (3 cycles × 6 strokes × 29 amplitudes × 9949 shots). After removal of invalid shots and
+centering, the covariance Tsym (s, a) is formed, eigendecomposed Tsym = U ΛU † , and lifted to rank-k
+projectors Πk = Uk Uk† on the Grassmannian Gr(k, N ) of the covariance space [17].
+
+6.1   The intrinsic quantities: definitions and estimators
+All observables below are functionals of the projector path alone.
+Principal angles. cos θi (t) = σi (Πk (t)Πk (t + ∆t)), 0 ≤ θ1 ≤ · · · ≤ θk ≤ π/2. [D at k = 4: 32.33◦ ,
+23.29◦ , 13.22◦ , 4.72◦ .]
+Transport capacity (metric). For a tangent V = dΠk /dt, C(V ) = gΠk (V, V ) = 12 Tr(V 2 ) ≥ 0:
+the intrinsic cost of transport in direction V ; bosonically, this is the superfluid-weight functional of
+the quantum-geometry literature (§6.9).
+                                                       p
+Alignment and chirality. cos θG = gΠk (V, W )/ C(V )C(W ), and the oriented area (signed
+geometric flux) ΩΠk (V, W ) = +i Tr(Πk [V, W ]), so that Tr(Πk V † W ) = gΠk (V, W ) − 2i ΩΠk (V, W ).
+The sign is fixed here and used throughout: with it, the lower band of the calibrated two-band
+system of §6.5 returns Chern number −1, the sign of the published measurement, and the opposite
+convention returns +1 (Appendix B.9).
+Rigidity (weak transport). Rη (t) = 1/(σmin (Aintr (t))2 + η), η > 0, where Aintr is the declared
+intrinsic transport operator, represented in fixed domain and range inner products, and σmin (A) =
+
+                                                   13
+min∥v∥=1 ∥Av∥ counts a kernel. Equivalently Rη = ∥(A† A + ηI)−1 ∥, so 0 < Rη ≤ 1/η, with the
+cap reached exactly when Aintr has a kernel [T]. Rigidity is not a metric eigenvalue and not the
+spectral gap. The gap γk = λk − λk+1 of Tsym at the rank-k cut sets the projector’s compliance: the
+linear response of Πk to a perturbation of Tsym has singular values 1/|λi − λj | across the cut, the
+largest 1/γk , and the Davis–Kahan bound is its inequality form [16] [T+V]. If σmin (Aintr (s)) ∼ a|s|p
+near a singular locus, then Rη ∼ 1/(a2 |s|2p + η): the divergence exponent belongs to the declared
+operator and is derived for it, and at fixed η the field saturates at 1/η. On the calibrated two-band
+system of §6.5 the declared operator is the Bloch Hamiltonian h(q)·σ, whose smallest singular value
+|h(q)| is half the local gap. For the covariance pipeline it is the intrinsic transport operator of the
+trace-normalized covariance G, A(H) = T H + HT − 2 Tr(T H) G on symmetric traceless H with
+[T, G] = 0; which canonical form is declared — the additive choice T = G−1 or the congruence form
+H 7→ G−1/2 HG−1/2 − Tr(G−1 H) G, whose divergences at the boundary differ — is left open here,
+and no rigidity value on the instrument data is reported until it is fixed. Rigidity enters transport
+as the kinetic coefficient of §6.3.
+Persistence (memory). P (∆t) = Tr(Πk (t)Πk (t + ∆t)) = ki=1 cos2 θi (∆t), with 0 ≤ P ≤ k.
+                                                                P
+
+Participation and effective dimension. IPR = i p2i with pi = λi / j λj over the spectrum
+                                                        P                     P
+of Tsym , and DC = 1/IPR, bounded by the rank of Tsym . The baseline value of DC reflects rank
+saturation of the uniform state; the physical signal is the collapse deff → 1 across the cycle. [D:
+IPR ≈ 0.1251; autocorrelation AV (28) ≈ 0.10448, Ana (28) ∈ [0.42686, 0.56003].]
+
+6.2    The metric–curvature bound
+Theorem 6.1 (Fundamental inequality; [T]+[V]). For any tangents V, W at Πk ,
+                       q                                          p
+      |ΩΠk (V, W )| ≤ 2 gΠk (V, V ) gΠk (W, W ) − gΠk (V, W )2 = 2 C(V )C(W ) sin θG .                (14)
+
+The bound holds over 1000 random Grassmannian trials with zero violations, saturates exactly for
+the two-band Dirac class (§2), and bounds the geometric flux capacity; its family has classical-wave
+experimental verification [C] [26].
+
+6.3    Geometric refraction across interfaces
+Rigidity enters transport once an action is stated. Across a locally planar interface Σ12 , take on a
+coordinate patch with a common reference norm the scalar action
+                                       Z                         
+                                            1            2
+                                S[q] =        R
+                                            2 η (q) |q̇|   − V (q)  dτ,
+
+the isotropic reduction of the full tensor action, adopted as a modelling assumption [H].
+Proposition 6.2 (Interface refraction; [T] under the scalar action). Let the two regions carry
+constant coefficients R1 , R2 > 0 and potentials V1 , V2 , let the interface be stationary and translation-
+invariant along itself, and let a path of conserved energy E > Vi cross it satisfying the variational
+corner conditions. With θi the velocity angle from the interface normal,
+
+                               R1 (E − V1 ) sin2 θ1 = R2 (E − V2 ) sin2 θ2 ,                          (15)
+
+which for equal potentials reads R1 sin2 θ1 = R2 sin2 θ2 .
+
+
+                                                    14
+Proof. Translation invariance along the interface makes the tangential momentum p∥ = Ri vi sin θi
+the same on both sides, and the autonomous action conserves the energy, E − Vi = 12 Ri vi2 . Elimi-
+nating the speed vi gives p2∥ = 2Ri (E − Vi ) sin2 θi on each side.
+
+Stationarity alone gives the first power of the sine; the square is the energy relation eliminating
+the speed. A real transmitted angle requires R1 (E − V1 ) sin2 θ1 ≤ R2 (E − V2 ), the turningpbarrier:
+for equal potentials and R1 > R2 , a path incident beyond the critical angle θc = arcsin R2 /R1
+returns to its own side. With the rigidity of §6.1 and si = σmin (Aintr ) on each side, equal potentials
+give
+                                                 s2 + η
+                                      sin2 θ2 = 22      sin2 θ1 ,
+                                                 s1 + η
+so as s2 → 0 at fixed η the transmitted angle approaches the floor set by η/(s21 + η) rather than
+zero: collapse toward the normal, where only longitudinal transport survives, is the zero-regularizer
+limit with s1 bounded away from zero. The gate of Appendix B.9 integrates the Euler–Lagrange
+flow across a smoothed interface and reproduces (15) to 10−11 , with and without a potential step,
+and returns the path to its own side above the critical angle.
+The angles are velocity angles of a path relative to the interface, not principal angles between
+endpoint subspaces; comparing them with the readouts of §6.1 needs an explicit path map. Where
+the kinetic metric of the path is the intrinsic metric itself and depends only on the normal coordinate,
+                                                     √
+the same conservation gives Clairaut’s relation g∥ sin θ = const, with g∥ the metric component
+                                                                                       √
+along the interface and θ measured in that metric: the intrinsic index is n = g∥ [T]. Law (15)
+has the form of optical phase matching, Ropt,1 sin2 θ1 = Ropt,2 sin2 θ2 ; identifying rigidity with an
+optical index requires Rη (q1 )/Rη (q2 ) = Ropt (q1 )/Ropt (q2 ) across the class of media, a constitutive
+identification that agreement at one point does not establish and that remains open [H].
+
+6.4   The refraction pipeline: independence protocol
+The reported refraction angle θref = 14.22◦ against the predicted window [14.21◦ , 14.23◦ ] is graded
+[D] pending execution of the following protocol on the archived shots. (i) Split: partition shots into
+disjoint halves SA (odd) and SB (even). (ii) Predict from SA : estimate R1 , R2 on the two sides of
+the interface via the rigidity estimator of §6.1, with its transport operator declared, on SA alone;
+propagate bootstrap uncertainty to a predicted window for θ2 through the refraction law (15). (iii)
+Measure from SB : extract the transport direction change across the interface from the projector
+path on SB alone, with no reference to R1 , R2 . (iv) Report: the prediction and the measurement
+are independent by construction; agreement is then evidence, and the entry upgrades to [V]. Any
+report that cannot exhibit this split carries the [D] grade.
+
+6.5   Realization on published tomography data
+The framework’s Phase I–II pipeline exists independently in the laboratory record: complete Bloch-
+state tomography of a two-dimensional optical Raman lattice realized with ultracold 87 Rb Bose–
+Einstein condensates reconstructs band eigenfunctions from measured spin textures and assembles
+the full quantum geometric tensor across the Brillouin zone [C] [21]. On the experimentally cal-
+ibrated tight-binding band of that system (t0 = 0.09, tso = −0.05, δ = −0.2 in recoil units),
+the framework’s observables evaluate as follows (Appendix B): the winding currency returns Chern
+number −0.99931 against the published measurement −1.00±0.02 [C+V]; the bound (14) saturates
+pointwise as the two-band identity requires (grid mean 0.99996, exact analytically); the integrated
+
+
+                                                   15
+strictness pattern of the quantum-volume inequality volg ≥ |C| reproduces the published behavior
+(volg = 1.145 > |C| in the topological phase; strict and small on the trivial side); and the rigidity
+of the declared operator h(q) · σ, whose largest value over the zone is Rη = 1/(minq |h|2 + η), sweeps
+from 1.0 × 102 at δ = −0.4 to 4.0 × 106 at δ = −0.719 (η = 10−12 ) approaching the transitions
+at δ = 0 and δ = −8t0 , while at η = 10−4 it saturates below 1/η = 104 (Appendix B.9), with the
+quantum volume rising toward the δ = 0 wall — metric concentration at degeneracy, the mechanism
+by which local quantum geometry governs flat-band condensate stability [C] [27]. The calibrated
+band of a published Bose–Einstein-condensate experiment thereby carries the framework’s projec-
+tor pipeline, its integer currency, its fundamental inequality, and its rigidity divergence together,
+with the integer checked against that experiment’s measured Chern number.
+
+6.6   Dimensional collapse and extremal framing
+The cycle drives the system from the uniform baseline, where deff sits at its rank-saturation value,
+to a single dominant channel (deff → 1). This collapse is analyzed in the spirit of the auxiliary-
+function optimization philosophy introduced by Viazovska [14]; no linear-programming bound of
+sphere-packing type is claimed or used. The demonstrated facts are: deff saturates its trivial bounds
+— the rank of Tsym at the baseline and 1 at the collapse — the baseline reflecting rank saturation
+and the collapse constituting the physical signal.
+
+6.7   Finite-time friction shields
+Work lost to inner-dissipative quantum friction across a stroke scales with the Frobenius norm of
+the Hamiltonian-derivative commutator. The measured suppression of anti-symmetric off-diagonal
+correlations (Tanti ∼ O(10−4 )) forces the non-adiabatic friction work to scale as O(10−8 ) — a
+macroscopic friction shield, the physical consequence of the directional filtering of Module II. [D+H:
+the suppression is measured; the mechanism attribution is interpretive.]
+
+6.8   Weak-value phase separation
+Protocol 1 (Weak-value phase separation; [H]). Let |ψi ⟩, |ψf ⟩ be pre- and post-selected states of
+the network and decompose Atotal = Arigid eiδ + Πphase . The protocol conjectures a joint alignment
+(γ = 1, δ = π/2 − 2Φ) — with γ the pre/post selection-overlap alignment parameter to be defined
+operationally on the instrument — at which the rigid matrix elements cancel from the weak-value
+numerator, leaving ⟨Atotal ⟩w = ⟨ψf |Πphase |ψi ⟩/⟨ψf |ψi ⟩ ̸= 0: direct access to the structural phase
+with anomalous amplification ∝ |⟨ψf |ψi ⟩|−1 (the amplification itself is standard weak-value theory
+[C] [11]). The cancellation is conjectural pending the explicit model computation.
+
+6.9   Convergence with the quantum-geometry literature
+The core observables of §6.1 are individually measured or formalized in the current literature:
+the quantum-metric tensor has been measured momentum-resolved in solids [22]; the quantum-
+metric-dipole nonlinear Hall effect is experimentally established [23, 24] and field-tunable up to
+room temperature [29], with the intrinsic nonlinear Hall conductivity decomposed into quantum-
+geometric contributions within a projector-based formalism [25]; the inequality (14) family has
+classical-wave experimental verification, in the form of the quantum distance bounding the Berry
+phase [26]; and the superfluid weight of flat bands is proportional to the quantum metric [28], with
+the stability of flat-band condensates decided by the local-vs-global distribution of the metric [27]
+— the bosonic realization of the transport-capacity functional C(V ). The integer side is equally
+
+
+                                                  16
+current: the anomalous Hall resistance is quantized to RK within parts in 109 at zero magnetic
+field [32], and in twisted graphene the Chern integer switches between +1 and −1 only across field-
+driven walls [33]. Light carries the same geometry: photons have a momentum-space quantum
+metric that shifts rays at second order across a refractive-index gradient [34], and the metric of
+a photonic system can be read directly from the light it emits under weak periodic driving [35].
+The projector itself as the carrier of this geometry — dΠ as the central object, principal angles
+from the projector geodesic, metric and curvature from the interband block — has been developed
+independently [36]. What is unified here is the single operator-first architecture connecting these
+observables, the topological continuation layer above them, and a raw-covariance pipeline realizing
+all of them on one instrument.
+
+
+7    Bridging the Continuum: the Khovanov Spectral Complex
+Let C i,j (D) be the bigraded Khovanov chain complex [19] of a link diagram D over R with dif-
+ferential di : C i,j → C i+1,j and adjoint d∗i induced by declaring the standard cube-basis elements
+orthonormal.     The combinatorial Laplacian on C i,j and the Dirac operator on the total complex
+         i,j
+L
+   i,j C     are
+                     ∆i,j      ∗          ∗
+                       Kh = di di + di−1 di−1 ,    DKh = d + d∗ ,       2
+                                                                      DKh  = ∆Kh ,              (16)
+standard combinatorial Hodge theory [T]: ker DKh = ker ∆Kh , and ker ∆i,j       ∼     i,j in each
+                                                                            Kh = Kh
+bidegree,    so the graded Euler characteristic recovers the unnormalized Jones polynomial, χ =
+           i q j dim ker ∆i,j = V (q). The proposed alignment of the non-harmonic spectrum with
+P
+   i,j (−1)               Kh     K
+continuum connection-velocity gradients, and of phase-lock rupture (JM → 0) with discrete re-
+combination through the harmonic boundary, is a structural hypothesis [H]; the harmonic-sector
+statements are theorems of the construction.
+
+
+8    Projector Persistence: the Lipschitz Stability Bound
+Theorem 8.1 (Local Lipschitz stability; [T], Kato-type [15]). Let A be a bounded non-normal
+operator, A′ = A + E with ∥E∥ ≤ ϵ, and Γ an isolated contour tracking a spectral cluster with gap
+δgap = dist(Γ, σ(A) \ σΓ (A)) > 0 and growth factor CΓ = supλ∈Γ ∥(λI − A)−1 ∥ · δgap . If ϵ < δgap /CΓ ,
+the Riesz projectors satisfy
+                                                              ℓ(Γ)CΓ2
+                          ∥Π′ − Π∥ ≤ KΓ ϵ,       KΓ =                        ,                     (17)
+                                                        2πδgap (δgap − ϵCΓ )
+so the persistence functional P (A, E) = 1 − ∥Π − Π′ ∥ obeys P ≥ 1 − KΓ ϵ: the map from operators to
+the cluster’s Riesz projector is locally Lipschitz — the cluster remains stable and continuable even
+where individual eigenvectors break down.
+For non-normal A the Riesz projector is idempotent but oblique. The principal-angle and persis-
+tence readouts of §6.1 apply to the orthogonal projector onto its range, not to the Riesz projector
+itself: two oblique idempotents of rank one can have Tr(Π0 Π1 ) = 2, outside the range [0, 1] of a
+squared cosine.
+
+Proof. With RA (λ) = (λI − A)−1 , Π′ − Π = 2πi1
+                                                 H
+                                                   Γ RA (λ) E RA (λ) dλ by the resolvent identity;
+                                                                ′
+
+the Neumann bound ∥RA′ ∥ ≤ ∥RA ∥/(1 − ∥RA ∥ϵ) and the triangle inequality for integrals give the
+constant. The gate of Appendix B.7 confirms the contour formula on 50 non-normal matrices, with
+∥Π′ − Π∥ at most 0.16 KΓ ϵ.
+
+                                                  17
+9     Conclusion
+Module I established which transport directions are geometrically possible, with its operator alge-
+bra gated and machine-checked, redistribution identified with the zero-time footprint of the hidden-
+sector memory kernel, and its torus anchor carried onto a noncommutative holonomy where the
+integer record acquires a proved domain and an amplitude floor; Module II filtered which trajecto-
+ries are globally continuable, with its integer currency verified and its knot-theoretic ancestry made
+exact; Module III defined every intrinsic observable with an estimator, evaluated the framework
+on the calibrated band of a published Bose–Einstein-condensate experiment, where its integer cur-
+rency reproduces the measured Chern number, and specified the protocol under which its flagship
+instrument test becomes falsifiable. Beneath all three modules stands one operator: the Dirac
+foundation supplies the algebra of every two-band sector, the paired spectra of the chiral ensemble
+class, and the integer currencies — index, asymmetry, winding — in which the framework’s topol-
+ogy is denominated. Structural evolution is represented by transition generators; incompatibility
+with the current spectral decomposition is quantified by the canonical redistribution operator; and
+geometry emerges from the interaction between what presently exists and what attempts to change
+it.
+
+
+A     The Canonical Structural Transition Generator
+The projector Π describes what presently exists; the generator Ω describes what attempts to change
+it. Geometry emerges from their interaction, measured entirely by [Ω, Π]. The redistribution
+operator F (Ω, Π) = [Ω, Π]Π + Π[Π, Ω] = ΩΠ + ΠΩ − 2ΠΩΠ = (I − Π)ΩΠ + ΠΩ(I − Π) satisfies:
+(1) F = 0 iff [Ω, Π] = 0; (2) Tr F = 0; (3) F acts exclusively across the projector boundary;
+(4) larger commutators produce stronger redistribution. No microscopic realization is required:
+all results depend only on the algebra relating Ω and Π. Experimentally, nonzero [Ω, Π] predicts
+correlated changes in persistence, participation, effective dimension, and directional hysteresis —
+testable hypotheses, not algebraic consequences.
+
+
+B     Scripts: proof of record
+B.1    Operator algebra and winding gates
+# SCRIPT: UPG-GATE-01 (Module I winding law; Section 1 F(Omega,Pi) theorems)
+import numpy as np
+
+print("=== G1: phase-transport -- winding around the zero is the honest integer ===")
+
+def winding(loop_pts):
+   a, b = loop_pts[:, 0], loop_pts[:, 1]
+   ph = np.unwrap(np.arctan2(b, a))
+   return (ph[-1] - ph[0]) / (2*np.pi)
+
+th = np.linspace(0, 2*np.pi, 4001)
+m, n = 0, 0
+enc = np.stack([0.30 + 0.25*np.cos(th) + m, 0.30 + 0.25*np.sin(th) + n], 1)
+enc2 = np.stack([0.10*np.cos(th), 0.10*np.sin(th)], 1)
+enc3 = np.stack([0.10*np.cos(2*th), 0.10*np.sin(2*th)], 1)
+print(f" loop not enclosing zero: winding = {winding(enc):+.6f}")
+print(f" loop enclosing zero: winding = {winding(enc2):+.6f}")
+print(f" double loop: winding = {winding(enc3):+.6f}")
+print()
+
+print("=== G3: Theorems 1.2/1.3 -- F(Omega,Pi) identities, random gates ===")
+
+
+
+                                                 18
+rng = np.random.default_rng(5)
+ok_forms = ok_iff = ok_trace = ok_cross = True
+for trial in range(200):
+   N, k = 8, 3
+   A = rng.normal(size=(N, N)) + 1j*rng.normal(size=(N, N))
+   Om = A + A.conj().T
+   Q, _ = np.linalg.qr(rng.normal(size=(N, k)) + 1j*rng.normal(size=(N, k)))
+   Pi = Q @ Q.conj().T
+   I = np.eye(N)
+   F1 = (I - Pi) @ Om @ Pi + Pi @ Om @ (I - Pi)
+   F2 = Om @ Pi + Pi @ Om - 2*Pi @ Om @ Pi
+   C = Om @ Pi - Pi @ Om
+   ok_forms &= np.allclose(F1, F2, atol=1e-10)
+   ok_trace &= abs(np.trace(F1)) < 1e-10
+   ok_cross &= (np.allclose(Pi @ F1 @ Pi, 0, atol=1e-10) and
+             np.allclose((I - Pi) @ F1 @ (I - Pi), 0, atol=1e-10))
+   ok_iff &= (np.linalg.norm(F1) < 1e-10) == (np.linalg.norm(C) < 1e-10)
+
+w = np.sort(rng.normal(size=8))
+U, _ = np.linalg.qr(rng.normal(size=(8, 8)) + 1j*rng.normal(size=(8, 8)))
+Om = U @ np.diag(w) @ U.conj().T
+Pi = U[:, :3] @ U[:, :3].conj().T
+F = (np.eye(8) - Pi) @ Om @ Pi + Pi @ Om @ (np.eye(8) - Pi)
+print(f" equivalent forms agree (200 trials): {ok_forms}")
+print(f" Tr F = 0 (200 trials): {ok_trace}")
+print(f" cross-subspace only (Pi F Pi = 0 = Qc F Qc): {ok_cross}")
+print(f" F=0 <=> [Om,Pi]=0, generic direction: {ok_iff}")
+print(f" commuting pair gives ||F|| = {np.linalg.norm(F):.2e}")
+
+
+B.2   Inequality, saturation, persistence, rigidity gates
+# SCRIPT: UPG-PROVE-01a (metric-curvature bound, its saturation, persistence
+# identity, rigidity divergence)
+import numpy as np
+rng = np.random.default_rng(11)
+
+print("=== P1: bound |Omega| <= 2 sqrt(g11 g22 - g12ˆ2), 1000 random trials ===")
+
+def tangent(Pi, N):
+   X = rng.normal(size=(N, N)) + 1j*rng.normal(size=(N, N))
+   X = (X + X.conj().T)/2
+   I = np.eye(N)
+   return (I - Pi) @ X @ Pi + Pi @ X @ (I - Pi)
+
+viol = 0
+margins = []
+for t in range(1000):
+   N, k = 8, 3
+   Q, _ = np.linalg.qr(rng.normal(size=(N, k)) + 1j*rng.normal(size=(N, k)))
+   Pi = Q @ Q.conj().T
+   V, W = tangent(Pi, N), tangent(Pi, N)
+   g11 = 0.5*np.trace(V @ V).real
+   g22 = 0.5*np.trace(W @ W).real
+   g12 = 0.5*np.trace(V @ W).real
+   Om = (-1j*np.trace(Pi @ (V @ W - W @ V))).real
+   bound = 2*np.sqrt(max(g11*g22 - g12**2, 0))
+   if abs(Om) > bound + 1e-9:
+      viol += 1
+   margins.append(bound - abs(Om))
+print(f" violations: {viol}/1000; min margin = {min(margins):.3e}")
+print()
+
+print("=== P2: saturation for the two-band Dirac model (rank-1 on Cˆ2) ===")
+
+def bloch_pi(th, ph):
+   n = np.array([np.sin(th)*np.cos(ph), np.sin(th)*np.sin(ph), np.cos(th)])
+   sx = np.array([[0, 1], [1, 0]])
+   sy = np.array([[0, -1j], [1j, 0]])
+
+
+                                               19
+   sz = np.array([[1, 0], [0, -1]])
+   return 0.5*(np.eye(2) + n[0]*sx + n[1]*sy + n[2]*sz)
+
+th0, ph0, h = 1.1, 0.7, 1e-5
+P0 = bloch_pi(th0, ph0)
+V = (bloch_pi(th0 + h, ph0) - bloch_pi(th0 - h, ph0))/(2*h)
+W = (bloch_pi(th0, ph0 + h) - bloch_pi(th0, ph0 - h))/(2*h)
+g11 = 0.5*np.trace(V @ V).real
+g22 = 0.5*np.trace(W @ W).real
+g12 = 0.5*np.trace(V @ W).real
+Om = (-1j*np.trace(P0 @ (V @ W - W @ V))).real
+bd = 2*np.sqrt(g11*g22 - g12**2)
+print(f" |Omega| = {abs(Om):.8f} bound = {bd:.8f} ratio = {abs(Om)/bd:.8f}")
+print()
+
+print("=== P3: persistence identity C(dt) = Tr(Pi Pi’) = sum cosˆ2 theta_i ===")
+ok = True
+for t in range(200):
+   N, k = 8, 4
+   Q1, _ = np.linalg.qr(rng.normal(size=(N, k)) + 1j*rng.normal(size=(N, k)))
+   Q2, _ = np.linalg.qr(rng.normal(size=(N, k)) + 1j*rng.normal(size=(N, k)))
+   P1, P2 = Q1 @ Q1.conj().T, Q2 @ Q2.conj().T
+   s = np.linalg.svd(P1 @ P2, compute_uv=False)[:k]
+   ok &= abs(np.trace(P1 @ P2).real - np.sum(s**2)) < 1e-9
+print(f" identity holds (200 trials): {ok}")
+print()
+
+print("=== P4: rigidity R = 1/(sigma_minˆ2 + eps) at a synthetic gap closing ===")
+eps = 1e-12
+for gap in [1.0, 0.1, 0.01, 0.001]:
+   A = np.diag([1.0, gap]) @ np.array([[1, 0.3], [0, 1.0]])
+   smin = np.linalg.svd(A, compute_uv=False).min()
+   print(f" gap={gap:6.3f}: sigma_min = {smin:.4e} R = {1/(smin**2+eps):.3e}")
+
+
+B.3    Realization on the published tomography band
+# SCRIPT: UPG-PROVE-02B (the framework on PUBLISHED data: Yi et al. arXiv:2301.06090
+# Raman-lattice QAH band, calibrated t0=0.09, tso=-0.05, delta=-0.2 in E_r units;
+# their measured C = -1.00 +/- 0.02)
+import numpy as np
+
+t0, tso = 0.09, -0.05
+
+def hvec(qx, qy, dlt):
+   return np.array([2*tso*np.sin(qy),
+                2*tso*np.sin(qx),
+                dlt/2 - 2*t0*(np.cos(qx) + np.cos(qy))])
+
+def band_data(dlt, N=201):
+   qs = np.linspace(-np.pi, np.pi, N, endpoint=False)
+   h = np.array([[hvec(qx, qy, dlt) for qy in qs] for qx in qs])
+   nrm = np.linalg.norm(h, axis=2)
+   gapm = 2*nrm.min()
+   n = -h/nrm[:, :, None]
+   dq = qs[1] - qs[0]
+   dnx = (np.roll(n, -1, axis=0) - np.roll(n, 1, axis=0))/(2*dq)
+   dny = (np.roll(n, -1, axis=1) - np.roll(n, 1, axis=1))/(2*dq)
+   gxx = 0.25*np.sum(dnx*dnx, axis=2)
+   gyy = 0.25*np.sum(dny*dny, axis=2)
+   gxy = 0.25*np.sum(dnx*dny, axis=2)
+   F = -0.5*np.sum(n*np.cross(dnx, dny), axis=2)
+   detg = gxx*gyy - gxy**2
+   ratio = np.abs(F)/(2*np.sqrt(np.maximum(detg, 1e-300)))
+   C = np.sum(F)*dq*dq/(2*np.pi)
+   volg = np.sum(np.sqrt(np.maximum(detg, 0)))*dq*dq/np.pi
+   return C, volg, ratio, gapm
+
+print(’=== calibrated band (delta = -0.2 E_r); published C = -1.00 +/- 0.02 ===’)
+
+
+                                                20
+C, volg, ratio, gap = band_data(-0.2)
+print(f’ framework Chern (winding currency) = {C:+.5f}’)
+print(f’ pointwise saturation |F| = 2 sqrt(det g):’)
+print(f’ mean = {ratio.mean():.8f} min = {ratio.min():.8f} max = {ratio.max():.8f}’)
+print(f’ quantum volume vol_g = {volg:.5f} vs |C| = {abs(C):.5f}’)
+
+qs = np.linspace(-np.pi, np.pi, 201, endpoint=False)
+h = np.array([[hvec(qx, qy, -0.2) for qy in qs] for qx in qs])
+n = -h/np.linalg.norm(h, axis=2)[:, :, None]
+dq = qs[1] - qs[0]
+dnx = (np.roll(n, -1, 0) - np.roll(n, 1, 0))/(2*dq)
+dny = (np.roll(n, -1, 1) - np.roll(n, 1, 1))/(2*dq)
+F = -0.5*np.sum(n*np.cross(dnx, dny), axis=2)
+print(f’ F <= 0 everywhere: {bool(np.all(F <= 1e-12))}’)
+print()
+
+print(’=== rigidity of the declared operator h(q).sigma at the walls: gap closings at delta = 0
+    and -8 t0 = -0.72 ===’)
+for dlt in [-0.6, -0.71, -0.719, -0.4, -0.2, -0.05, -0.005]:
+   C, volg, ratio, gap = band_data(dlt, N=141)
+   R = 1/((gap/2)**2 + 1e-12) # sigma_min(h.sigma) = |h| = gap/2 at the minimizing q
+   print(f’ delta={dlt:+7.3f}: C = {C:+7.4f} gap = {gap:.5f}’
+        f’ R_eta = {R:11.2f} vol_g = {volg:.4f}’)
+print()
+
+print(’=== trivial side (|delta| > 0.72): C -> 0, vol_g stays positive ===’)
+for dlt in [-0.85, -1.0]:
+   C, volg, ratio, gap = band_data(dlt, N=141)
+   print(f’ delta={dlt:+7.3f}: C = {C:+7.4f} vol_g = {volg:.4f}’)
+
+
+B.4   Dirac ladder and chiral-ensemble gates
+# SCRIPT: DIRAC-SPINE-01 (the graphene Dirac ladder on published parameters;
+# the chiral-ensemble ledger)
+import numpy as np
+from scipy.integrate import quad
+from scipy.optimize import brentq
+
+print("=== B: graphene -- the measured Dirac spectrum through the framework ===")
+Nl = 60
+a = np.diag(np.sqrt(np.arange(1, Nl)), 1)
+H = np.block([[np.zeros((Nl, Nl)), a], [a.T, np.zeros((Nl, Nl))]])
+ev = np.sort(np.linalg.eigvalsh(H))
+pos = ev[ev > 1e-12][:8]
+print(" ladder E_n / E_1 vs sqrt(n): " +
+    " ".join(f"{pos[n]/pos[0]:.6f}/{np.sqrt(n+1):.6f}" for n in range(4)))
+nz = int(np.sum(np.abs(ev) < 1e-12))
+print(f" zero modes: {nz}")
+
+th = np.linspace(0, 2*np.pi, 2001)
+ph = 0.0
+for i in range(len(th) - 1):
+   k1, k2 = th[i], th[i+1]
+   u1 = np.array([-np.exp(-1j*k1), 1])/np.sqrt(2)
+   u2 = np.array([-np.exp(-1j*k2), 1])/np.sqrt(2)
+   ph += np.angle(np.vdot(u1, u2))
+print(f" Berry phase around the Dirac point = {ph:.6f} (pi = {np.pi:.6f})")
+
+hbar, e = 1.0546e-34, 1.602e-19
+vF, B = 1.10e6, 10.0
+E1 = vF*np.sqrt(2*hbar*e*B)/e*1000
+print(f" with published v_F = 1.10e6 m/s: E_1(10 T) = {E1:.1f} meV")
+print()
+
+print("=== C: the chiral-ensemble ledger on the Dirac random-matrix class ===")
+rng = np.random.default_rng(3)
+M = 1200
+X = (rng.normal(size=(M, M)) + 1j*rng.normal(size=(M, M)))/np.sqrt(2*M)
+
+
+                                               21
+s = np.linalg.svd(X, compute_uv=False)
+Z_sample = np.mean(0.5*np.log(1 + s**2))
+rho = lambda t: np.sqrt(np.maximum(4 - t**2, 0))/np.pi
+Z_MP, _ = quad(lambda t: rho(t)*0.5*np.log(1 + t**2), 0, 2)
+print(f" chGUE sample (M=1200): Z/M = {Z_sample:.6f} MP integral: {Z_MP:.6f}")
+
+target = np.pi**2/12
+f = lambda aa: quad(lambda t: rho(t)*0.5*np.log(1 + (aa*t)**2), 0, 2)[0] - target
+a_mp = brentq(f, 0.1, 10)
+a_hc = np.exp(target) - 1
+print(f" piˆ2/12 realized at a* = {a_mp:.6f} (chGUE/MP) and a* = {a_hc:.6f} (half-Cauchy)")
+print(f" check: ln(1+a_hc) = {np.log(1+a_hc):.10f} vs piˆ2/12 = {target:.10f}")
+
+
+B.5   The noncommutative torus anchor
+# SCRIPT: UPG-GATE-02 (Module I, noncommutative torus anchor: winding integrality
+# and invariance; the admissible domain delta + gˆ2 <= 4; the amplitude floor
+# |w| <= (d/4) sqrt(delta))
+#
+# R = U V Uˆdagger Vˆdagger, lambda_i = eig(R)
+# w = (1/2pi) sum_i arg(lambda_i) [principal branch]
+# delta = ||R - I||_Fˆ2 / d
+# g = min_i |lambda_i + 1| [branch guard]
+# second estimator: winding of t -> det((1-t)I + tR) on [0,1]
+
+import numpy as np
+
+TAU = 1e-3
+rng = np.random.default_rng(20260820)
+
+
+def clock_shift(d):
+   w = np.exp(2j*np.pi/d)
+   U = np.diag([w**k for k in range(d)])
+   V = np.roll(np.eye(d, dtype=complex), 1, axis=0)
+   return U, V
+
+
+def commuting_pair(d):
+   U = np.diag(np.exp(1j*rng.uniform(0, 2*np.pi, d)))
+   V = np.diag(np.exp(1j*rng.uniform(0, 2*np.pi, d)))
+   return U, V
+
+
+def relator(U, V):
+   return U @ V @ U.conj().T @ V.conj().T
+
+
+def unitary_kick(U, eta):
+   d = U.shape[0]
+   H = rng.normal(size=(d, d)) + 1j*rng.normal(size=(d, d))
+   H = (H + H.conj().T)/2
+   H /= np.linalg.norm(H, 2)
+   ev, W = np.linalg.eigh(H)
+   return U @ (W @ np.diag(np.exp(1j*eta*ev)) @ W.conj().T)
+
+
+def readout(R):
+   d = R.shape[0]
+   lam = np.linalg.eigvals(R)
+   g = np.min(np.abs(lam + 1.0))
+   delta = np.linalg.norm(R - np.eye(d), ’fro’)**2 / d
+   w = np.sum(np.angle(lam)) / (2*np.pi)
+   return lam, g, delta, w
+
+
+def winding_chord(R, nt=20001):
+   lam = np.linalg.eigvals(R)
+
+
+                                               22
+  t = np.linspace(0.0, 1.0, nt)[:, None]
+  ang = np.unwrap(np.angle((1.0 - t) + t*lam[None, :]), axis=0)
+  return np.sum(ang[-1] - ang[0]) / (2*np.pi)
+
+
+def report(tag, R, expect=None):
+   d = R.shape[0]
+   lam, g, delta, w = readout(R)
+   if g < TAU:
+      print(f"{tag:<32s} REFUSED g={g:.2e} delta={delta:.6f}"
+          f" delta+gˆ2={delta+g*g:.9f}")
+      return
+   w2 = winding_chord(R)
+   floor = d*np.sqrt(delta)/4
+   ok = "" if expect is None else (
+      " PASS" if abs(w-expect) < 1e-9 and abs(w2-expect) < 1e-6 else " FAIL")
+   print(f"{tag:<32s} w={w:+.9f} w_chord={w2:+.9f} delta={delta:.6e}"
+       f" g={g:.6f} delta+gˆ2={delta+g*g:.9f} bound={floor:.4f}{ok}")
+
+
+print("="*116)
+print("G1 INTEGRALITY AND THE SCALAR EQUALITY CASE: clock and shift.")
+print(" w = 1 at every d; delta + gˆ2 = 4 exactly; bound = (d/4)sqrt(delta) -> pi/2.")
+print("="*116)
+for d in [3, 5, 7, 11, 17, 31, 53, 97]:
+   U, V = clock_shift(d)
+   report(f" d={d:<4d} exact", relator(U, V), expect=1.0)
+
+print()
+print("="*116)
+print("G2 NEGATIVE CONTROL: commuting pair. w = 0, delta = 0, g = 2.")
+print("="*116)
+for d in [7, 31, 97]:
+   U, V = commuting_pair(d)
+   report(f" d={d:<4d} commuting", relator(U, V), expect=0.0)
+
+print()
+print("="*116)
+print("G3 STABILITY AND THE STRICT INEQUALITY: kicked clock-shift, d=31.")
+print(" w stays 1; the relator leaves the scalar locus so delta + gˆ2 < 4.")
+print("="*116)
+for eta in [1e-1, 1e-2, 1e-3, 1e-4]:
+   U, V = clock_shift(31)
+   report(f" eta={eta:.0e}", relator(unitary_kick(U, eta),
+                             unitary_kick(V, eta)), expect=1.0)
+
+print()
+print("="*116)
+print("G4 INVARIANCE: unitary conjugation and generator rephasing leave w fixed.")
+print("="*116)
+U, V = clock_shift(31)
+report(" baseline", relator(U, V), expect=1.0)
+X = rng.normal(size=(31, 31)) + 1j*rng.normal(size=(31, 31))
+Q, _ = np.linalg.qr(X)
+report(" conjugated", relator(Q @ U @ Q.conj().T, Q @ V @ Q.conj().T), expect=1.0)
+report(" U -> eˆ{i th} U", relator(np.exp(0.7371j)*U, V), expect=1.0)
+report(" both rephased", relator(np.exp(0.7371j)*U, np.exp(-2.11j)*V), expect=1.0)
+
+print()
+print("="*116)
+print("G5 THE DOMAIN BOUND OVER RANDOM RELATORS: delta + gˆ2 <= 4, strict off")
+print(" the scalar locus. 1000 random unitary pairs, d = 12.")
+print("="*116)
+worst = -1.0
+viol = 0
+for _ in range(1000):
+   A = rng.normal(size=(12, 12)) + 1j*rng.normal(size=(12, 12))
+   B = rng.normal(size=(12, 12)) + 1j*rng.normal(size=(12, 12))
+
+
+
+                                               23
+   QA, _ = np.linalg.qr(A)
+   QB, _ = np.linalg.qr(B)
+   _, g, delta, _ = readout(relator(QA, QB))
+   s = delta + g*g
+   worst = max(worst, s)
+   if s > 4 + 1e-9:
+      viol += 1
+print(f" violations: {viol}/1000 max delta+gˆ2 = {worst:.9f} (bound 4)")
+
+print()
+print("="*116)
+print("G6 THE BOUNDARY: d=2 places an eigenvalue at -1. The gate refuses.")
+print("="*116)
+U, V = clock_shift(2)
+report(" d=2 clock-shift", relator(U, V))
+U, V = clock_shift(4)
+report(" d=4 clock-shift", relator(U, V), expect=1.0)
+
+
+B.6    Redistribution as the zero-time footprint; the zero modes of the truncated
+       ladder
+The second kernel vector reported by the ladder gate of B.4 sits on the last level of the truncated
+ladder; the single physical zero mode is the n = 0 level.
+# SCRIPT: UPG-GATE-03 (redistribution = zero-time memory: the complex case of the block form
+    machine-checked in upg-lean,
+# and the physical zero-mode count of the truncated Landau ladder)
+import numpy as np
+rng = np.random.default_rng(3)
+print("=== K0: F(H,P) for H = [[A,B],[B*,D]], P = diag(I,0) ===")
+worst = 0.0; worst_iff = 0.0
+for trial in range(500):
+   n, m = rng.integers(1, 7), rng.integers(1, 7)
+   A = rng.normal(size=(n, n)) + 1j*rng.normal(size=(n, n)); A = A + A.conj().T
+   D = rng.normal(size=(m, m)) + 1j*rng.normal(size=(m, m)); D = D + D.conj().T
+   B = rng.normal(size=(n, m)) + 1j*rng.normal(size=(n, m))
+   if trial % 5 == 0: B = np.zeros((n, m))
+   H = np.block([[A, B], [B.conj().T, D]]); P = np.diag(np.r_[np.ones(n), np.zeros(m)])
+   Q = np.eye(n + m) - P
+   F = Q @ H @ P + P @ H @ Q
+   K0 = B @ B.conj().T # zero-time memory kernel K(t) = B eˆ{-itD} B* at t = 0
+   Fblock = np.block([[np.zeros((n, n)), B], [B.conj().T, np.zeros((m, m))]])
+   worst = max(worst, np.abs(F - Fblock).max(), abs(np.linalg.norm(F, ’fro’)**2 - 2*np.trace(K0).
+        real))
+   comm = np.linalg.norm(H @ P - P @ H); zero_F = np.linalg.norm(F) < 1e-12; zero_K = np.linalg.
+        norm(K0) < 1e-12
+   worst_iff = max(worst_iff, float((comm < 1e-12) != zero_F) + float(zero_F != zero_K))
+print(f" max |F - [[0,B],[B*,0]]| and max | ||F||_Fˆ2 - 2 Tr K(0) | over 500 trials: {worst:.2e
+    }")
+print(f" [H,P]=0 <=> F=0 <=> K(0)=0 mismatches: {int(worst_iff)}")
+print("\n=== Z: zero modes of the truncated Landau ladder H = [[0,a],[a*,0]] ===")
+Nl = 60
+a = np.diag(np.sqrt(np.arange(1, Nl)), 1)
+H = np.block([[np.zeros((Nl, Nl)), a], [a.T, np.zeros((Nl, Nl))]])
+w, v = np.linalg.eigh(H)
+for j in np.where(np.abs(w) < 1e-12)[0]:
+   k = int(np.argmax(np.abs(v[:, j]))); lvl = k % Nl
+   print(f" zero mode supported on level n = {lvl}: " + ("physical n = 0 Landau level" if lvl ==
+        0 else "truncation edge of the finite ladder"))
+
+
+
+B.7    Sector projector, path floor, interface sign, Riesz difference
+# SCRIPT: UPG-GATE-04 (Module I sector projector and winding; the path floor of Theorem 4.2;
+# the interface sign of Theorem 4.3; the Riesz difference behind Theorem 8.1)
+import numpy as np
+
+
+
+                                                24
+rng = np.random.default_rng(4)
+
+print("=== P: positive sector of D = i s1 (dx + 2 pi i al) + i s2 (dy + 2 pi i be) on the mode e
+    ˆ{2 pi i (m x + n y)} ===")
+s1 = np.array([[0, 1], [1, 0]], complex); s2 = np.array([[0, -1j], [1j, 0]])
+hits = 0
+for trial in range(200):
+   m, n = rng.integers(-3, 4, 2); al, be = rng.uniform(-0.5, 0.5, 2)
+   D = 1j*s1*(2j*np.pi*(m + al)) + 1j*s2*(2j*np.pi*(n + be))
+   Z = 2*np.pi*((m + al) + 1j*(n + be))
+   P = 0.5*np.array([[1, -np.conj(Z)/abs(Z)], [-Z/abs(Z), 1]])
+   w, v = np.linalg.eigh(D)
+   hits += np.abs(P - np.outer(v[:, 1], v[:, 1].conj())).max() < 1e-9 and abs(w[1] - abs(Z)) < 1e
+       -9
+print(f" P = (1/2)[[1, -conj(Z)/|Z|], [-Z/|Z|, 1]] is the +|Z| eigenprojector in {hits}/200
+    random modes")
+th = np.linspace(0, 2*np.pi, 4001); Zl = 0.3*np.exp(1j*th)
+print(f" winding of Z/|Z| and of -Z/|Z| around the zero: {np.sum(np.diff(np.unwrap(np.angle(Zl)))
+    )/(2*np.pi):.6f}, {np.sum(np.diff(np.unwrap(np.angle(-Zl))))/(2*np.pi):.6f}")
+
+print("\n=== O: path obstruction O = int_{-a}ˆ{a} (1/N) Tr[(Tˆ2 - aˆ2)ˆ2 + eps] dt, paths from -
+    aI to aI ===")
+a, eps, N = 1.0, 0.01, 3
+t = np.linspace(-a, a, 200001)
+def O_of(T_of_t):
+   vals = [np.mean((np.linalg.eigvalsh(T_of_t(tt))**2 - a**2)**2) + eps for tt in t[::500]]
+   return np.trapezoid(vals, t[::500])
+print(f" normalized path T = t I : O = {O_of(lambda tt: tt*np.eye(N)):.6f} (16/15 aˆ5 + 2 a eps =
+     {16/15*a**5 + 2*a*eps:.6f})")
+for wdt in (0.3, 0.1, 0.02, 0.005):
+   lam = lambda tt, wdt=wdt: a*np.tanh(tt/wdt)/np.tanh(a/wdt)
+   print(f" crossing window w = {wdt:<6}: O = {O_of(lambda tt: lam(tt)*np.eye(N)):.6f}")
+worst = np.inf
+for trial in range(40):
+   X = rng.normal(size=(N, N)) + 1j*rng.normal(size=(N, N)); X = 10**rng.uniform(-2, 0)*(X + X.
+       conj().T)/2
+   wdt = 10**rng.uniform(-2.5, 0)
+   Tp = lambda tt: a*np.tanh(tt/wdt)/np.tanh(a/wdt)*np.eye(N) + np.sin(np.pi*(tt + a)/(2*a))**2*X
+   worst = min(worst, O_of(Tp))
+print(f" 40 random non-commuting paths: smallest O = {worst:.6f} > floor 2 a eps = {2*a*eps:.6f
+    }")
+
+print("\n=== G: gluing, I + R_M with a skew or a Hermitian interface block ===")
+skew_err = herm_err = 0.0; skew_min = np.inf; herm_max = -np.inf; count = 0
+for trial in range(400):
+   n, m = rng.integers(1, 6), rng.integers(1, 6)
+   def pd(k):
+      X = rng.normal(size=(k, k)) + 1j*rng.normal(size=(k, k)); return X @ X.conj().T + 0.3*np.
+          eye(k)
+   A, B = pd(n), pd(m)
+   E = 0.4*(rng.normal(size=(n, m)) + 1j*rng.normal(size=(n, m)))
+   K = E.conj().T @ np.linalg.inv(A) @ E @ np.linalg.inv(B)
+   base = np.linalg.slogdet(A)[1] + np.linalg.slogdet(B)[1]
+   d_skew = np.linalg.slogdet(np.block([[A, E], [-E.conj().T, B]]))[1] - base
+   skew_err = max(skew_err, abs(d_skew - np.linalg.slogdet(np.eye(m) + K)[1])); skew_min = min(
+       skew_min, d_skew)
+   Mh = np.block([[A, E], [E.conj().T, B]])
+   if np.linalg.eigvalsh(Mh).min() > 0:
+      d_herm = np.linalg.slogdet(Mh)[1] - base; count += 1
+      herm_err = max(herm_err, abs(d_herm - np.linalg.slogdet(np.eye(m) - K)[1])); herm_max = max
+          (herm_max, d_herm)
+print(f" skew block : Delta = Tr log(I + K) to {skew_err:.1e} over 400 trials, smallest Delta = {
+    skew_min:.4f} > 0")
+print(f" Hermitian block: Delta = Tr log(I - K) to {herm_err:.1e} over {count} trials, largest
+    Delta = {herm_max:.4f} < 0")
+
+print("\n=== L: Riesz difference, P’ - P = +(1/2 pi i) oint R_A E R_A’ with R_A = (lambda I - A)
+    ˆ{-1} ===")
+
+
+
+                                               25
+ok = 0; worst_ratio = 0.0
+for trial in range(50):
+   d = 6
+   A = np.triu(rng.normal(size=(d, d)), 1)*0.8 + np.diag(np.r_[rng.normal(0, 0.1, 2), 3 + rng.
+       normal(0, 0.3, d - 2)])
+   E = rng.normal(size=(d, d)); E *= 0.02/np.linalg.norm(E, 2)
+   r0, c0 = 0.8, 0.0
+   ph = np.linspace(0, 2*np.pi, 4001)[:-1]; lam = c0 + r0*np.exp(1j*ph); dl = 1j*r0*np.exp(1j*ph)
+       *(2*np.pi/len(ph))
+   I = np.eye(d)
+   RA = [np.linalg.inv(l*I - A) for l in lam]; RB = [np.linalg.inv(l*I - A - E) for l in lam]
+   P = sum(R*w_ for R, w_ in zip(RA, dl))/(2j*np.pi); Pp = sum(R*w_ for R, w_ in zip(RB, dl))/(2j
+       *np.pi)
+   J = sum(Ra @ E @ Rb*w_ for Ra, Rb, w_ in zip(RA, RB, dl))/(2j*np.pi)
+   ok += np.abs((Pp - P) - J).max() < 1e-9
+   dgap = np.min(np.abs(np.linalg.eigvals(A)[np.abs(np.linalg.eigvals(A) - c0) > r0][:, None] -
+       lam[None, :]))
+   CG = max(np.linalg.norm(R, 2) for R in RA)*dgap; eps_ = np.linalg.norm(E, 2)
+   if eps_ < dgap/CG:
+      KG = (2*np.pi*r0)*CG**2/(2*np.pi*dgap*(dgap - eps_*CG))
+      worst_ratio = max(worst_ratio, np.linalg.norm(Pp - P, 2)/(KG*eps_))
+print(f" plus-sign resolvent formula matches P’ - P in {ok}/50 non-normal trials")
+print(f" largest ||P’ - P|| / (K_Gamma eps) = {worst_ratio:.3f} (bound requires <= 1)")
+
+
+B.8   Machine-checked record
+The finite block algebra of Proposition 1.5 and its extensions are formalized in Lean 4 (v4.33.0,
+Mathlib v4.33.0) in the public repository [43]. Every module is built, replayed by Lean’s inde-
+pendent kernel checker, and axiom-audited on every push: each named theorem depends only on
+propext, Classical.choice and Quot.sound, with no sorry, no project axioms and no
+native decide. A false control — a nonzero one-channel coupling with vanishing zero-time ker-
+nel — must fail to compile. The modules are finite and real: no matrix exponential, continuum
+limit, or physical dictionary is formalized.
+
+Module                         Content                                                          Theorems
+UPGFeedback                    redistribution zero ⇐⇒ coupling zero ⇐⇒ zero-time kernel                5
+                               zero
+UPGBlockFeedback               exact block form of [H, Π]; four equivalent diagnostics of              7
+                               retained–hidden coupling
+UPGProjectorMetric             Tr K(0) equals the coupling energy; equal energy in both                7
+                               cross blocks; the factor-of-two identity
+UPGProjectorDynamics           a two-sided transport with endpoint derivatives H and −H                3
+                               has tangent [H, Π]
+UPGResolventFeedback           a Gram-factorized hidden response reduces to the zero-time              3
+                               Gram
+UPGPositiveFeedback            a positive-definite hidden response detects every nonzero cou-          3
+                               pling
+UPGInterfacePersistence        [H, Π] and its cross-block metric are independent of the di-            6
+                               agonal sectors; the retained block of −[H, Π]2 is K(0)
+UPGInterfaceSpectrum           channel Gram weights are nonnegative and vanish exactly                 6
+                               when that channel decouples
+                               Total                                                                  40
+
+B.9   Curvature sign, declared rigidity, zero-time footprint, anchor bound, re-
+      fraction, symmetric start, saturation, signature walls
+# SCRIPT: UPG-GATE-05 (curvature sign on the calibrated band; rigidity of the declared operator;
+# the zero-time footprint; the integer bound of the anchor; the scalar-action refraction law;
+
+
+
+                                                 26
+# a mirror-symmetric start under mirror-equivariant transport)
+import numpy as np
+from scipy.linalg import expm
+from scipy.integrate import solve_ivp
+
+rng = np.random.default_rng(5)
+sx = np.array([[0, 1], [1, 0]], complex)
+sy = np.array([[0, -1j], [1j, 0]])
+sz = np.array([[1, 0], [0, -1]], complex)
+
+print(’=== S: curvature sign, Omega = +i Tr(P[dP_x, dP_y]) on the lower band ===’)
+t0, tso = 0.09, -0.05
+def hvec(qx, qy, dlt):
+   return np.array([2*tso*np.sin(qy), 2*tso*np.sin(qx), dlt/2 - 2*t0*(np.cos(qx) + np.cos(qy))])
+def Plow(qx, qy, dlt):
+   h = hvec(qx, qy, dlt)
+   w, V = np.linalg.eigh(h[0]*sx + h[1]*sy + h[2]*sz)
+   u = V[:, 0]
+   return np.outer(u, u.conj())
+def chern(dlt, N=160, sign=1.0):
+   qs = np.linspace(-np.pi, np.pi, N, endpoint=False)
+   dq = qs[1] - qs[0]
+   e = 1e-5
+   tot = 0.0
+   for qx in qs:
+      for qy in qs:
+         P = Plow(qx, qy, dlt)
+         dx = (Plow(qx + e, qy, dlt) - Plow(qx - e, qy, dlt))/(2*e)
+         dy = (Plow(qx, qy + e, dlt) - Plow(qx, qy - e, dlt))/(2*e)
+         tot += (sign*1j*np.trace(P @ (dx @ dy - dy @ dx))).real
+   return tot*dq*dq/(2*np.pi)
+print(f’ calibrated band (delta = -0.2): +i convention gives C = {chern(-0.2):+.5f}; -i
+    convention gives C = {chern(-0.2, sign=-1.0):+.5f}’)
+print(’ published measurement: C = -1.00 +/- 0.02’)
+print()
+
+print(’=== R: rigidity of the declared operator A_intr(q) = h(q).sigma, R_eta = 1/(sigma_minˆ2 +
+    eta) ===’)
+def band_min_norm(dlt, N=141):
+   qs = np.linspace(-np.pi, np.pi, N, endpoint=False)
+   return min(np.linalg.norm(hvec(qx, qy, dlt)) for qx in qs for qy in qs)
+Aq = hvec(0.3, -1.1, -0.2)
+Aop = Aq[0]*sx + Aq[1]*sy + Aq[2]*sz
+sv = np.linalg.svd(Aop, compute_uv=False)
+print(f’ control: sigma_min(h.sigma) = {sv.min():.10f}, |h| = {np.linalg.norm(Aq):.10f}, half the
+     local gap’)
+for dlt in [-0.4, -0.2, -0.6, -0.05, -0.005, -0.71, -0.719]:
+   smin = band_min_norm(dlt)
+   print(f’ delta = {dlt:+7.3f}: min gap = {2*smin:.5f} max R_eta (eta = 1e-12) = {1/(smin**2 + 1
+       e-12):12.2f} (eta = 1e-4) = {1/(smin**2 + 1e-4):9.2f}’)
+print(’ the regularized field never exceeds 1/eta’)
+N6, k6 = 6, 2
+lam6 = np.sort(rng.normal(size=N6))[::-1]
+Uq, _ = np.linalg.qr(rng.normal(size=(N6, N6)))
+Sig = Uq @ np.diag(lam6) @ Uq.T
+def proj(M):
+   w, V = np.linalg.eigh(M); V = V[:, ::-1][:, :k6]; return V @ V.T
+basis = []
+for i in range(N6):
+   for j in range(i, N6):
+      E = np.zeros((N6, N6)); E[i, j] = E[j, i] = 1.0
+      basis.append(E/np.linalg.norm(E))
+e = 1e-6
+J = np.array([((proj(Sig + e*E) - proj(Sig - e*E))/(2*e)).ravel() for E in basis]).T
+svals = np.sort(np.linalg.svd(J, compute_uv=False))[::-1]
+pred = np.sort([1/abs(lam6[i] - lam6[j]) for i in range(k6) for j in range(k6, N6)])[::-1]
+print(f’ compliance: largest singular values of dSigma -> dPi {np.round(svals[:3], 6)}, predicted
+     1/|lambda_in - lambda_out| {np.round(pred[:3], 6)}, largest = 1/gap = {1/(lam6[k6-1] - lam6[
+
+
+
+                                               27
+    k6]):.6f}’)
+print()
+
+print(’=== K: the zero-time footprint, same coupling B, two hidden generators D ===’)
+n, m = 2, 3
+B = rng.normal(size=(n, m)) + 1j*rng.normal(size=(n, m))
+A = np.diag([0.2, -0.4]).astype(complex)
+D1 = np.diag([0.5, 1.5, 3.0]).astype(complex)
+D2 = np.diag([-2.0, 0.1, 4.0]).astype(complex)
+Pi = np.diag([1, 1, 0, 0, 0]).astype(complex)
+def full(D):
+   return np.block([[A, B], [B.conj().T, D]])
+def F_of(H):
+   Q = np.eye(5) - Pi
+   return Q @ H @ Pi + Pi @ H @ Q
+K = lambda D, t: B @ expm(-1j*t*D) @ B.conj().T
+print(f’ ||F(H1,Pi) - F(H2,Pi)|| = {np.linalg.norm(F_of(full(D1)) - F_of(full(D2))):.1e} ||K1(0)
+    - K2(0)|| = {np.linalg.norm(K(D1, 0) - K(D2, 0)):.1e}’)
+for t in [0.5, 1.0, 2.0]:
+   psi0 = np.array([1, 0, 0, 0, 0], complex)
+   r1 = (expm(-1j*t*full(D1)) @ psi0)[:2]
+   r2 = (expm(-1j*t*full(D2)) @ psi0)[:2]
+   print(f’ t = {t}: ||K1(t) - K2(t)|| = {np.linalg.norm(K(D1, t) - K(D2, t)):.4f} retained
+        amplitudes differ by {np.linalg.norm(r1 - r2):.4f}’)
+print()
+
+print(’=== N: the integer bound |w| <= floor((d-1)/2) and the sharp constant of the amplitude
+    floor ===’)
+def wind(U, V):
+   lam = np.linalg.eigvals(U @ V @ U.conj().T @ V.conj().T)
+   return np.sum(np.angle(lam))/(2*np.pi), np.min(np.abs(lam + 1)), np.mean(np.abs(lam - 1)**2)
+worst = 0
+for trial in range(600):
+   d = int(rng.integers(2, 12))
+   X = rng.normal(size=(d, d)) + 1j*rng.normal(size=(d, d))
+   Y = rng.normal(size=(d, d)) + 1j*rng.normal(size=(d, d))
+   U, _ = np.linalg.qr(X)
+   V, _ = np.linalg.qr(Y)
+   w, g, dl = wind(U, V)
+   if g > 1e-6:
+      worst = max(worst, abs(round(w)) - (d - 1)//2)
+print(f’ 600 random pairs, d = 2..11: largest |w| - floor((d-1)/2) = {worst} (must be <= 0)’)
+for d in [5, 9, 17, 33, 65]:
+   mm = (d - 1)//2
+   om = np.exp(2j*np.pi/d)
+   U = np.diag(om**np.arange(d))
+   S = np.roll(np.eye(d), 1, axis=0)
+   V = np.linalg.matrix_power(S, mm)
+   w, g, dl = wind(U, V)
+   print(f’ clock with shiftˆ{mm} at d = {d:3d}: w = {w:.6f} |w| / ((d/4) sqrt(delta)) = {abs(w)
+        /((d/4)*np.sqrt(dl)):.6f}’)
+print()
+
+print(’=== F: refraction for the scalar action S = int (1/2 R |qdot|ˆ2 - V) across a smoothed
+    interface ===’)
+def run(R1, R2, V1, V2, E, th1, width=0.02):
+   Rf = lambda x: R1 + (R2 - R1)*0.5*(1 + np.tanh(x/width))
+   dRf = lambda x: (R2 - R1)*0.5/(width*np.cosh(x/width)**2)
+   Vf = lambda x: V1 + (V2 - V1)*0.5*(1 + np.tanh(x/width))
+   dVf = lambda x: (V2 - V1)*0.5/(width*np.cosh(x/width)**2)
+   v = np.sqrt(2*(E - V1)/R1)
+   y0 = [-1.0, 0.0, R1*v*np.cos(th1), R1*v*np.sin(th1)]
+   def f(t, z):
+      x, y, px, py = z
+      R = Rf(x)
+      return [px/R, py/R, (px**2 + py**2)*dRf(x)/(2*R**2) - dVf(x), 0.0]
+   hit = lambda t, z: z[0] - 1.0
+   hit.terminal = True
+
+
+
+                                               28
+   back = lambda t, z: z[0] + 1.5
+   back.terminal = True
+   s = solve_ivp(f, (0, 200), y0, events=[hit, back], rtol=1e-11, atol=1e-12, max_step=0.01)
+   x, y, px, py = s.y[:, -1]
+   if x < 0:
+      return None
+   return np.arctan2(abs(py), abs(px))
+for R1, R2, V1, V2, E, th1 in [(1.0, 3.0, 0.0, 0.0, 1.0, 0.6), (2.0, 0.7, 0.0, 0.0, 1.0, 0.3),
+    (1.0, 2.0, 0.0, 0.4, 1.0, 0.8)]:
+   th2 = run(R1, R2, V1, V2, E, th1)
+   lhs = R1*(E - V1)*np.sin(th1)**2
+   rhs = R2*(E - V2)*np.sin(th2)**2
+   print(f’ R = ({R1}, {R2}), V = ({V1}, {V2}): R1(E-V1)sinˆ2 th1 = {lhs:.8f} R2(E-V2)sinˆ2 th2 =
+         {rhs:.8f} relative difference {abs(lhs - rhs)/lhs:.1e}’)
+R1, R2 = 2.0, 0.5
+thc = np.arcsin(np.sqrt(R2/R1))
+for th1 in [thc - 0.05, thc + 0.05]:
+   th2 = run(R1, R2, 0.0, 0.0, 1.0, th1)
+   fate = ’returned to side 1’ if th2 is None else ’transmitted’
+   print(f’ R1 = {R1}, R2 = {R2}, critical angle {np.degrees(thc):.2f} deg: incidence {np.degrees
+        (th1):.2f} deg -> {fate}’)
+eta, s1, th1 = 1e-3, 0.5, 0.4
+for s2 in [0.1, 0.01, 0.0]:
+   val = (s2**2 + eta)/(s1**2 + eta)*np.sin(th1)**2
+   print(f’ R = 1/(sˆ2 + eta), eta = {eta}: s2 = {s2:<5} sinˆ2 th2 = {val:.6e}’)
+print(f’ floor at fixed eta: eta/(s1ˆ2 + eta) sinˆ2 th1 = {eta/(s1**2 + eta)*np.sin(th1)**2:.6e}
+    (not zero)’)
+print()
+
+print(’=== Z: mirror-equivariant transport from a mirror-symmetric start ===’)
+mu, lam = -1.0, 1.0
+flow = lambda t, z: [z[1], -(mu*z[0] + lam*z[0]**3) - 0.2*z[1]]
+for a0 in [0.0, 1e-6, -1e-6]:
+   s = solve_ivp(flow, (0, 60), [a0, 0.0], rtol=1e-12, atol=1e-14)
+   print(f’ a(0) = {a0:+.0e}: a(60) = {s.y[0, -1]:+.6f}’)
+print()
+
+print(’=== Q: saturation of 4 det g >= Omegaˆ2 beyond two bands (three-band kagome, bond phase
+    phi) ===’)
+def Hk(q, phi):
+   kx, ky = q
+   a1 = np.array([1.0, 0.0]); a2 = np.array([0.5, np.sqrt(3)/2]); a3 = a2 - a1
+   k = np.array([kx, ky]); t = np.exp(1j*phi)
+   M = np.zeros((3, 3), complex)
+   M[0, 1] = -2*np.cos(k @ a1/2)*t; M[1, 2] = -2*np.cos(k @ a2/2)*t; M[2, 0] = -2*np.cos(k @ a3
+        /2)*t
+   return M + M.conj().T
+def qgt3(q, phi, b, e=1e-5):
+   def P(qq):
+      w, V = np.linalg.eigh(Hk(qq, phi)); u = V[:, b]; return np.outer(u, u.conj())
+   P0 = P(q); d = []
+   for mu in range(2):
+      s = np.zeros(2); s[mu] = e; d.append((P(q + s) - P(q - s))/(2*e))
+   Q = np.array([[np.trace(P0 @ d[a] @ d[c]) for c in range(2)] for a in range(2)])
+   return Q.real, -2*Q[0, 1].imag
+for phi in [np.pi/6, 0.3]:
+   for b in [0, 2]:
+      sl = []; om = []
+      for trial in range(300):
+          q = rng.uniform(-2.4, 2.4, 2); w = np.linalg.eigvalsh(Hk(q, phi))
+          if min(abs(w[b] - w[j]) for j in range(3) if j != b) < 0.08: continue
+          g, Om = qgt3(q, phi, b); fd = 4*np.linalg.det(g)
+          if fd < 1e-10: continue
+          sl.append((fd - Om**2)/fd); om.append(Om**2)
+      print(f’ phi = {phi:.4f}, outer band {b}: largest relative slack (4 det g - Omegaˆ2)/(4 det
+            g) = {max(sl):.2e}, median Omegaˆ2 = {np.median(om):.2e}’)
+print()
+
+
+
+
+                                               29
+print(’=== W: Levine-Tristram signature steps only at unit-circle Alexander roots, and a root
+    need not step ===’)
+def lt_sig(Vs, a):
+   w = np.exp(2j*np.pi*a)
+   M = (1 - w)*Vs + (1 - np.conj(w))*Vs.T
+   ev = np.linalg.eigvalsh(0.5*(M + M.conj().T))
+   return int(np.sum(ev > 1e-9) - np.sum(ev < -1e-9))
+V31 = np.array([[-1.0, 1.0], [0.0, -1.0]])
+V41 = np.array([[1.0, 1.0], [0.0, -1.0]])
+Vsq = np.block([[V31, np.zeros((2, 2))], [np.zeros((2, 2)), -V31.T]])
+al = np.linspace(0.0005, 0.9995, 4000)
+for name, Vs in [(’trefoil’, V31), (’figure-eight’, V41), (’square knot’, Vsq)]:
+   sg = np.array([lt_sig(Vs, a) for a in al])
+   steps = al[1:][np.abs(np.diff(sg)) > 0]
+   print(f’ {name:13s}: signature range [{sg.min()}, {sg.max()}], steps at alpha = {np.round(
+       steps, 3)}’)
+for name, poly in [(’trefoil’, [1, -1, 1]), (’figure-eight’, [1, -3, 1]), (’square knot’, list(np
+    .polymul([1, -1, 1], [1, -1, 1])))]:
+   rts = np.roots(poly)
+   onc = sorted(round(float((np.angle(r)/(2*np.pi)) % 1), 3) for r in rts if abs(abs(r) - 1) < 1e
+       -6)
+   print(f’ {name:13s}: Alexander roots on the unit circle at alpha = {onc}’)
+
+
+References
+ [1] M. F. Atiyah, V. K. Patodi, I. M. Singer, Spectral asymmetry and Riemannian geometry I,
+     Math. Proc. Camb. Phil. Soc. 77, 43 (1975).
+ [2] D. Cooper, M. Culler, H. Gillet, D. D. Long, P. B. Shalen, Plane curves associated to character
+     varieties of 3-manifolds, Invent. Math. 118, 47 (1994).
+ [3] S. Garoufalidis, T. T. Le, Asymptotics of the colored Jones polynomial and the A-polynomial
+     of a knot, Geom. Topol. 9, 1253 (2005).
+ [4] J. Levine, Knot cobordism groups in codimension two, Comment. Math. Helv. 44, 229 (1969).
+ [5] A. G. Tristram, Some cobordism invariants for links, Proc. Camb. Phil. Soc. 66, 251 (1969).
+ [6] L. I. Nicolaescu, Adiabatic limits of the Seiberg–Witten equations on Seifert manifolds, Comm.
+     Anal. Geom. 6, 331 (1998).
+ [7] K. van den Dungen, Dirac–Schrödinger operators, index theory, and spectral flow, J. London
+     Math. Soc. 112, e70301 (2025).
+ [8] R. Kosloff, Quantum thermodynamics: a dynamical viewpoint, Entropy 15, 2100 (2013).
+ [9] T. Uusnäkki et al., Initial demonstration of a quantum heat engine based on dissipation-
+     engineered superconducting circuits, Nat. Commun. 17, 6054 (2026), doi:10.1038/s41467-026-
+     72651-x.
+[10] T. Uusnäkki et al., Data and analysis codes for “Initial demonstration of a quantum heat
+     engine based on dissipation-engineered superconducting circuits”, Zenodo, version 3 (2026),
+     doi:10.5281/zenodo.20023151.
+[11] Y. Aharonov, D. Z. Albert, L. Vaidman, How the result of a measurement of a component of
+     the spin of a spin-1/2 particle can turn out to be 100, Phys. Rev. Lett. 60, 1351 (1988).
+[12] M. V. Berry, Quantal phase factors accompanying adiabatic changes, Proc. R. Soc. Lond. A
+     392, 45 (1984).
+
+
+                                                30
+[13] L. Piccirillo, The Conway knot is not slice, Ann. Math. 191, 581 (2020).
+[14] M. S. Viazovska, The sphere packing problem in dimension 8, Ann. Math. 185, 991 (2017).
+[15] T. Kato, Perturbation Theory for Linear Operators, Springer (1995).
+[16] C. Davis, W. M. Kahan, The rotation of eigenvectors by a perturbation III, SIAM J. Numer.
+     Anal. 7, 1 (1970).
+[17] A. Edelman, T. A. Arias, S. T. Smith, The geometry of algorithms with orthogonality con-
+     straints, SIAM J. Matrix Anal. Appl. 20, 303 (1998).
+[18] B. Simon, Holonomy, the quantum adiabatic theorem, and Berry’s phase, Phys. Rev. Lett. 51,
+     2167 (1983).
+[19] M. Khovanov, A categorification of the Jones polynomial, Duke Math. J. 101, 359 (2000).
+[20] J. J. M. Verbaarschot, T. Wettig, Random matrix theory and chiral symmetry in QCD, Ann.
+     Rev. Nucl. Part. Sci. 50, 343 (2000).
+[21] C.-R. Yi et al., Extracting the quantum geometric tensor of an optical Raman lattice by
+     Bloch-state tomography, Phys. Rev. Research 5, L032016 (2023).
+[22] S. Kim, Y. Chung, Y. Qian, S. Park, C. Jozwiak, E. Rotenberg, A. Bostwick, K. S. Kim, B.-J.
+     Yang, Direct measurement of the quantum metric tensor in solids, Science 388, 1050 (2025).
+[23] A. Gao et al., Quantum metric nonlinear Hall effect in a topological antiferromagnetic het-
+     erostructure, Science 381, 181 (2023).
+[24] N. Wang et al., Quantum-metric-induced nonlinear transport in a topological antiferromagnet,
+     Nature 621, 487 (2023).
+[25] Y. Ulrich, J. Mitscherling, L. Classen, A. P. Schnyder, Quantum geometric origin of the in-
+     trinsic nonlinear Hall effect, Phys. Rev. B 113, L201107 (2026).
+[26] T. Liu, Q. Zhang, C. Qiu, Quantum geometric inequality and its classical wave verification,
+     Phys. Rev. Lett. 136, 116602 (2026).
+[27] K.-E. Huhtinen, M. Dürrnagel, V. Peri, S. D. Huber, Interplay of local and global quantum
+     geometry in the stability of flat-band superfluids, arXiv:2603.08791 (2026).
+[28] S. Peotta, P. Törmä, Superfluidity in topologically nontrivial flat bands, Nat. Commun. 6,
+     8944 (2015).
+[29] W. Zhao et al., Room temperature quantum metric effect in TbMn6 Sn6 , Nat. Commun. 16,
+     6837 (2025).
+[30] J. Crossno et al., Observation of the Dirac fluid and the breakdown of the Wiedemann–Franz
+     law in graphene, Science 351, 1058 (2016).
+[31] A. Majumdar et al., Universality in quantum critical flow of charge and heat in ultraclean
+     graphene, Nat. Phys. 21, 1374 (2025).
+[32] D. K. Patel et al., A zero external magnetic field quantum standard of resistance at the 10−9
+     level, Nat. Electron. 7, 1111 (2024).
+[33] R. Su et al., Moiré-driven topological electronic crystals in twisted graphene, Nature 637, 1084
+     (2025).
+
+                                                 31
+[34] K. Akiba, N. Yamamoto, Quantum metric and nonlinear Hall effect of photons,
+     arXiv:2604.27751 (2026).
+[35] A. Montag, T. Ozawa, Quantum geometrical effects in non-Hermitian systems, Phys. Rev.
+     Research 8 (2026), doi:10.1103/qb8s-9c6y.
+[36] S.-M. Huang, Quantum-state projectors on Grassmannian: geometry, holonomy, and topology,
+     arXiv:2608.06777 (2026).
+[37] C. Bourne, A. L. Carey, K. van den Dungen, A. Rennie, Analytic index theory and spectral
+     flow in real Hilbert C ∗ -modules, arXiv:2606.31322 (2026).
+[38] M. J. H. Ku et al., Imaging viscous flow of the Dirac fluid in graphene, Nature 583, 537 (2020).
+[39] D. L. Miller et al., Observing the quantization of zero mass carriers in graphene, Science 324,
+     924 (2009).
+[40] R. Exel, T. A. Loring, Invariants of almost commuting unitaries, J. Funct. Anal. 95, 364
+     (1991).
+[41] M. B. Hastings, T. A. Loring, Topological insulators and C ∗ -algebras: theory and numerical
+     practice, Ann. Physics 326, 1699 (2011).
+[42] D. Toniolo, On the Bott index of unitary matrices on a finite torus, Lett. Math. Phys. 112,
+     126 (2022).
+[43] J. Beasley, Universal Projector Geometry from Electrical Measurements: Lean proofs, v1.0.0,
+     github.com/dicipler-pixel/upg-lean (2026), commit 9a9604a.
+
+
+
+
+                                                 32
+

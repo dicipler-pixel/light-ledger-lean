@@ -1,0 +1,1161 @@
+                        The Price of a Direction:
+             Boundary Channel Budgets, Directional Capacity,
+               and Kakeya Structure in Operator Transport
+                                          Jeromie N. Beasley
+
+                                            August 13, 2026
+
+
+                                                 Abstract
+         In an operator-first transport framework, a direction is not free: carrying it as a resolvable
+     channel through a region costs one unit of that region’s boundary-trackable census. We de-
+     velop this statement into a quantitative theory and test it on lattice vacua. (1) A dictionary
+     [T]: two transport directions at angle θ are distinct trackable channels at threshold ϵ if and
+     only if sin2 θ ≥ ϵ, so resolving δ-separated directions requires census depth 2 log(1/ sin δ), i.e.
+     2 log(1/δ) to leading order; and µ simultaneous directions require µ channels, not log µ bits. (2)
+     A directional capacity, measured twice [V] in the tested lattice regimes: the rank capacity of
+     simultaneously resolvable directions through a region equals the aperture count (πR/w = 12.6
+     predicted, 13 measured) and, at the cell scale, 2k̄ r with the internal-component factor (8.2 pre-
+     dicted, 8 measured), flat across seven orders of magnitude of the census threshold; universality
+     of this law is stated as a conjecture. (3) Overflow observed [V]: forty threaded directions coarse-
+     grain to the capacity’s worth of channels, the rank-one directional fine structure dying while the
+     coarse subspace survives—the same mechanism as trackability loss at defective points, at rank
+     one instead of rank k. (4) A finite-cutoff dimension bound [T, from stated inputs]: because the
+     measured capacity is threshold-flat, the bound takes the clean form d ≥ n − log C0 / log(1/a),
+     and a concentration alternative: full dimension, or a quantitatively defined concentration of di-
+     rection multiplicity on lower-dimensional strata—which in this framework are exceptional-point
+     walls. For support sets satisfying the classical Kakeya hypotheses (straight unit segments), the
+     three-dimensional concentration escape is excluded by the Wang–Zahl theorem, cited as input.
+     (5) The interior wall [V]: with backreaction on, the crossing cell of a crowded direction family
+     develops its own pseudospectral bulge—the dominant pseudomode localizes to 99.2% on one
+     percent of the lattice—and exhibits the stored-versus-released stress decoupling of solar shear
+     lanes; bulge formation is activation-gated in the coupling. Every borrowed result is cited with
+     its hypotheses named.
+
+
+0. Claims, grades, and verification protocol
+Grades: [T] proven theorem; [V] computationally verified (named script, Appendix A, measured
+value quoted); [C] cited literature with hypotheses stated; [H] hypothesis, labeled. All scripts are
+listed in full so any reader can re-run every number.
+
+
+
+
+                                                     1
+       Claim                                                               Grade       Evidence
+       Directions distinct iff sin2 θ ≥ ϵ; depth 2 log(1/ sin δ) exactly   [T]         Lem. 2.1
+       Simultaneous directions cost channels, not bits                     [T]         Rem. 2.2
+       Rank capacity Crank = πR/w: 12.57 pred., 13 meas.                   [V]         KAKEYA-CENSUS-01
+       Strict-margin capacity Ctrack collapses earlier (µ∗ ≈ 4)            [V]         KAKEYA-CENSUS-01
+       Capacity = 2k̄r (internal factor): 8.17 pred., 8 meas.              [V]         KAKEYA-CENSUS-02
+       Universality of the capacity law                                    [H]         Conj. 3.1
+       Capacity independent of ϵ (geometry, not threshold)                 [V]         both census gates
+       Overflow = forced coarse-graining (40 → 13, 40 → 8)                 [V]         both census gates
+       Census bounds all probes; monochromatic families cannot             [V]         KAKEYA-CENSUS-01
+       reach it
+       Census budget N = (bc/π 2 ) log(ξ/a) log(1/ϵ) in 1+1d               [C]         [16]; d>1+1 [H]
+       Finite-cutoff dimension deficit bound                               [T]inputs   Thm. 4.1
+       Concentration alternative (conditional structural)                  [H]struct   Prop. 5.1
+       3D concentration escape closed                                      [C]         Wang–Zahl [1]
+       Overflow ≡ trackability loss at rank 1 vs rank k                    [T]         Prop. 5.2
+       Interior bulge: pseudomode 0.992 in the crossing cell               [V]         KAKEYA-BULGE-01
+       Stress concentration rises 7% → 60%; normalized total varies        [V]         KAKEYA-BULGE-01
+       only weakly
+       Bulge formation activation-gated; resolved onset superlinear        [V]         KAKEYA-BULGE-02R
+       (tested regime)
+       Activation boundary near-flat in drive: ε∗ = 0.25 ± 0.03,           [V]         KAKEYA-BULGE-02R
+       p = 0.15
+       Ratio-gate mechanism (lockstep detuning)                            [T]         App. B.7
+       Triality: the entanglement leg is the census                        [C]+[H]     Sec. 1; [7, 8]
+
+
+1    Introduction: what a direction costs
+Let P be the projector onto a gapped vacuum band and 1A the projector onto a region A. The
+eigenvalues ν of CA = 1A P 1A record what the band and the region know of each other: ν ≈ 1 is
+content wholly inside, ν ≈ 0 wholly outside, and the middle band ν ∈ (ϵ, 1 − ϵ) is the boundary-
+trackable census N (ϵ, A)—the channels genuinely shared across ∂A [16, 11, 12]. The knowledge
+is exactly two-sided: spec(QP Q) \ {0} = spec(P QP ) \ {0} for any projectors (Appendix B.1), so
+inside-knows-outside and outside-knows-inside are the same spectrum [16]. In 1+1 dimensions the
+census size is a derived quantity, N = (bc/π 2 ) log(ξ/a) log(1/ϵ) + O(log) for central charge c and b
+boundary points [16, 9, 10].
+    This paper develops one consequence: a transport direction is purchased in boundary channels.
+A region threaded by many simultaneous directions is in tight quarters when the directional demand
+approaches what its boundary can carry; what happens at and past that point is a Kakeya-type
+problem, and we treat it with the tools of the operator framework—census, trackability threshold,
+projector persistence, and the non-normal sector.
+    The physical frame is the quantitative form of wave–particle duality. The two-sided complemen-
+tarity relations close only when a third leg is added: V 2 + P 2 + E 2 = 1, with E the entanglement
+of the interfering system with its environment or path marker [7, 8]. In the present framework
+the particle face is the rank-one needle (direction known), the wave face is the bundle spread, and
+the third leg—the one that balances the books—is the boundary census. The experiments below
+measure the E-leg as a directional budget, and find, among other things, that a monochromatic
+(maximally particle-like) direction family provably cannot spend it.
+    Positioning. The Kakeya set conjecture in three dimensions is a theorem (Hausdorff and
+Minkowski [1]; Assouad [3]); the maximal-function conjecture remains open even in three dimen-
+
+
+                                                        2
+sions, and the set conjecture is open in n ≥ 4, where sticky sets have dimension at least 3.25 [5] and
+the known obstruction to tube-counting arguments is multiplicity concentration near low-degree
+varieties [4]. We are aware of no prior work connecting Kakeya directional packing to entanglement
+or boundary-channel budgets. Nothing below claims to reprove any measure-theoretic statement;
+the mathematical theorem enters once, as input, at the one point where it is needed.
+     Self-containment. This paper stands alone. Every result imported from the companion operator-
+first series—the census and its exchange symmetry, the trackability threshold, trackability loss
+at defective points, the entropy–census bridge, the census coefficient, and the metric–curvature
+inequality—is restated with proof in Appendix B; companion citations are pointers to context,
+never dependencies.
+
+
+2    The dictionary
+Lemma 2.1 (Directions as channels). Under the trackability criterion of Appendix B.2 (a channel
+is trackable at noise level ϵ when its margin beats ϵ), the following holds. Let u, v be unit transport
+directions at angle θ and Pu = uu⊤, Pv = vv ⊤ the associated rank-one projectors. Then Tr(Pu Pv ) =
+cos2 θ and 21 ∥Pu − Pv ∥2F = sin2 θ. Consequently, at trackability threshold ϵ in the sense of the
+Lipschitz stability bound (Appendix B.2), u and v are carried as distinct trackable channels if and
+only if sin2 θ ≥ ϵ; and a family of directions pairwise separated by angle δ is resolvable if and only
+if the census is read at depth
+
+         Λϵ = log(1/ϵ),      ϵ = sin2 δ,     i.e.   Λδ = 2 log(1/ sin δ) = 2 log(1/δ) + O(δ 2 ),
+
+exact in the first form; with t = log(1/δ) the scale-induction variable, Λδ = 2t + O(δ 2 ) and we work
+at leading order throughout.
+
+Proof. Tr(Pu Pv ) = (u⊤ v)2 = cos2 θ; ∥Pu − Pv ∥2F = 2 − 2 cos2 θ. The margin between the two chan-
+nels in any census containing both is their Hilbert–Schmidt separation sin2 θ, and the trackability
+condition (Appendix B.2) is that the margin beat ϵ.
+
+   The same sin2 that runs the variational refraction law R1 sin2 θ1 = R2 sin2 θ2 and makes Grass-
+mannian diagnostics natively gain-blind [16] is what prices a direction in boundary channels: an-
+gular resolution is census depth.
+Remark 2.2 (Channels, not bits). µ simultaneous directions through a region require µ distinct
+channels, not log2 µ bits: they are concurrent transport, not alternatives to be labeled. This is
+why the directional budget is an area-type object and not a logarithm; within the 1+1-dimensional
+census–entropy correspondence of Appendix B.4–B.5, the census—an area object—is the correct
+currency.
+
+
+3    Directional capacity, measured
+Two gates measure the capacity directly on gapped two-band lattice vacua. In each, µ needle modes
+(Gaussian tubes of width w, plane-wave carriers) are threaded through a region at µ distinct angles;
+each needle’s signature is its overlap vector with the region’s census channels after projection onto
+the vacuum band; the number of resolvable directions is the effective rank of the signature family,
+and the resolvability margin is the smallest eigenvalue of the normalized signature Gram matrix.
+   Gate 1 (KAKEYA-CENSUS-01; 322 torus, region 12 × 12, m = 0.5, carrier k0 = π/2, w = 1.5,
+48 angles). Two distinct capacities must be separated. The rank capacity Crank is the plateau of
+
+                                                    3
+                                          capacity, gate 1                                                                        two regimes
+                                                                                                                                                        predicted
+                           12                                                                                       12                                  measured
+
+
+
+
+   resolvable directions                                                                     directional capacity
+                           10                                                                                       10
+
+                                                                                                                    8
+                           8
+                                                                                                                    6
+                           6
+                                                                                                                    4
+                           4
+                                                               effective rank (gate 1)                              2
+                                                               πR/w = 12.6 predicted
+                           2
+                                                                                                                    0
+                                0   10        20         30           40             50                                  gate 1                 gate 2
+                                         μ (threaded directions)                                                          πR/w                  2k ̄ rcell
+
+
+
+
+Figure 1: Directional capacity (KAKEYA-CENSUS-01/02). Left: the effective rank of the needle-
+signature family saturates at 13 against the aperture prediction πR/w = 12.6, independent of the
+census threshold. Right: the capacity law in both measured regimes.
+
+
+the effective signature rank: it rises with µ and saturates at 13 against the aperture prediction
+πR/w = 12.57, independent of ϵ across 10−2 –10−6 , as a geometric cap must be. The strict-margin
+capacity Ctrack = max{µ : λmin (Gµ ) ≥ λ∗ } is smaller: under the chosen Gram-margin threshold,
+strict simultaneous trackability of the full family collapses by µ∗ ≈ 4 for tightly packed angles. The
+two are not in tension—the rank counts how many directions the region can carry as a subspace, the
+margin counts how many survive worst-pair resolution—but they are different quantities and both
+are reported. The census of the region is N ≈ 152–156: an order of magnitude above the achieved
+capacity. Monochromatic needles—the most particle-like family—explore only the single-carrier
+shell of the census and provably cannot spend the budget.
+    Gate 2 (KAKEYA-CENSUS-02; 362 torus, tight-quarters cell 3×3 shared by all tubes, four carriers
+k ∈ {0.35, 0.55, 0.75, 0.95}π, 40 angles). The capacity at the cell is 8, flat across ϵ ∈ [10−8 , 10−1 ]; the
+prediction 2k̄ rcell = 8.17, the factor 2 counting the internal (spinor) components. The cell census is
+Ncell = 14, again above the achieved capacity. Overflow is observed directly: forty directions enter,
+the capacity’s worth of channels survives, and the rank-one directional fine structure becomes
+unresolvable while the coarse channel content persists.
+    Two conclusions carry forward. First, the observed directional capacity law C ≃ (internal components)×
+k̄ × (aperture) holds in the tested lattice regimes to a few percent and is threshold-independent
+over seven orders of magnitude.
+
+Proposition 3.1 (Conjecture: universality of the capacity law). [H] For gapped substrates and
+probe families of bounded spectral content, the directional capacity is geometric, Cdir (a, ϵ, P) =
+C0 (geometry) independent of ϵ, with C0 proportional to internal components, mean carrier, and
+aperture.
+
+   Second, at a healthy full-dimensional cell the census generically sits above the directional
+demand—which is the contrapositive of the overflow bound of the next section, and the reason
+such cells are safe.
+
+
+
+
+                                                                                         4
+4    The overflow bound
+Let K be a directional support set in an n-dimensional substrate with cutoff a: a compact set
+containing a straight unit transport segment in every direction of a δ-net, with projector persistence
+maintained along each segment. (Straightness is part of the definition; the generalization to curved
+admissible paths, which would require replacing paths by controlled straight tubes without losing
+trackability, is left open. With straight segments, the classical Kakeya hypotheses are satisfied by
+construction.) Elementary tube counting at scale δ = e−t [6] gives δ −(n−1) tubes, δ −n tube–cell
+incidences, and, for box dimension d, δ −d occupied cells, so the mean number of distinct directions
+through a cell is
+                                       µ(t) ∼ δ d−n = e(n−d)t .
+Each such direction is a channel shared between the cell’s inside and outside, and by Sec. 2 keeping
+them distinct requires reading the census at depth Λδ = 2 log(1/ sin δ) = 2t+O(δ 2 ), at leading order
+2t. Define the directional capacity function Cdir (a, ϵ, P) as the maximal number of simultaneously
+resolvable directions through a terminal cell for probe class P. The measured input of Sec. 3
+is that Cdir is flat in ϵ over seven orders of magnitude and geometric in size: with k̄ ≤ π/a,
+Cdir = C0 = O(1) per cutoff cell at the terminal scale δ → a, with no logarithmic growth in
+the threshold. Here C0 denotes the calibrated terminal directional capacity: it absorbs the fixed
+multiplicative normalization of the tube-counting estimate (µ ∼ Ae(n−d)t with A = O(1)), so the
+comparison below is exact as stated. (Whether Cdir ∼ C0 holds universally is Conjecture 3.1; it is
+the measured behavior in both tested regimes.)
+
+Theorem 4.1 (Finite-cutoff dimension deficit). Under the stated inputs (straight-tube counting;
+the threshold-flat capacity Cdir = C0 ; the trackability threshold), a directional support set with
+maintained resolvability of its direction family at the terminal scale satisfies
+                                         log C0
+                               n−d ≤            ,       tmax = log(1/a),
+                                          tmax
+so d → n as the cutoff refines. The price of a direction is not an ever-growing number of channels;
+it is the depth required to keep a geometrically capped number of channels distinguishable. Curva-
+ture enters operationally: by the metric–curvature inequality (Appendix B.6), squeezing transport
+capacity forces curvature growth, which blurs channel margins by ∼ sup |ΩΠ |/γ and caps the usable
+depth t, giving
+                                                     sup |ΩΠ |
+                                      d ≥ n − C′
+                                                   inf C(∆) · γ
+with every symbol carrying its operational meaning: curvature-limited angular resolution truncates
+the scale induction.
+
+Proof. At δ = a the demand is e(n−d)tmax and the capacity is C0 ; the inequality is their comparison.
+The curvature statement substitutes the blurred threshold ϵeff = ϵ + O(sup |Ω|/γ) into Lemma 2.1
+and re-runs the comparison at the largest t for which δ 2 ≥ ϵeff .
+
+    Within the 1+1-dimensional census–entropy correspondence of Appendix B.4 (whose higher-
+dimensional extension is open), the directional load admits an entropy reading: each cell boundary
+carries entanglement entropy at least (π 2 /6) times the directional load it resolves—a conditional
+interpretation, stated as such.
+
+
+
+
+                                                    5
+5    The dichotomy
+The multiplicity µ above is a mean; extremal sets do not spread their overlap evenly. Concentration
+is the known escape in n ≥ 4 [4], and any argument that ignored it would prove too much. The
+statement the mechanism supports is therefore a dichotomy.
+
+Proposition 5.1 (Conditional structural alternative: concentration). Fix η, α ∈ (0, 1). A direc-
+tional support set in a cutoff substrate with maintained trackability either satisfies the deficit bound
+of Theorem 4.1, or is (η, α)-concentrated: there exist a subset S ⊂ K with dimB S ≤ n − η and a
+sequence of scales δj → a along which the tube–cell incidences of S carry at least a (1−α) fraction of
+the incidences of K, Iδj (S)/Iδj (K) ≥ 1−α. The deficit computation then applies to the complement,
+and the concentrated fraction is exempt from it only by living on the lower-dimensional stratum.
+Status: this is a structural alternative under the stated incidence-decomposition hypothesis, not an
+unconditional theorem; supplying the full incidence argument is open.
+
+    In this framework the second horn has a face: multiplicity concentrating on a lower-dimensional
+set is direction coalescence, and direction coalescence in the transport operator is eigenvector
+coalescence—the exceptional-point, Jordan-block, rank-collapse structure that lives on walls [19,
+14, 15]. In three dimensions the concentration escape is closed mathematically: the Kakeya set
+conjecture is the Wang–Zahl theorem [1], cited here as input, so a three-dimensional directional
+support set has full dimension outright. In n ≥ 4, where the mathematics still permits the es-
+cape, the framework says what the escape looks like physically: wall-shaped, consistent with the
+variety-clustering structure of the known obstructions [4].
+
+Proposition 5.2 (Two ranks, one theorem). Overflow acts by forced coarse-graining: the rank-
+one directional channels lose trackability while the coarse rank-k subspace persists. This is the
+trackability-loss mechanism at defective points [16, 19]— individual eigenprojectors diverge and
+cease to be continuously trackable while the cluster Riesz projector survives—realized at rank one
+instead of rank k.
+
+Proof. In the gates, the signature Gram’s smallest eigenvalues collapse below threshold (fine struc-
+ture untrackable) while its leading block retains the capacity’s worth of well-separated channels
+(coarse content persists); the formal statement is Lemma 2.1 applied to a coalescing direction pair,
+whose rank-one projectors separate by sin2 θ → 0 while their rank-two sum is constant.
+
+
+6    The interior wall
+Where does the non-normal sector live in a crowded geometry? Two companion results serve as
+controls. In the four-body/black-hole geometry, an interior coincidence diverges nothing: the wall
+mechanisms (metric blow-up, curvature blow-up, Jordan blocks) co-locate only on the genuine
+codimension-one stratum [19]. In the solar study, the bulges are interior to the body but sit on self-
+generated walls— shear lanes and flux-tube boundaries built by the flow itself—and those interior
+walls store non-normal stress they cannot release [18].
+    The crowding cell is a wall-generator of the solar kind. With backreaction on—the needle
+intensity I(x) perturbing the obstruction sector, D0 = g I, and its gradients generating the skew
+sector on links [17]—the operator H = A + D0 + εE develops its non-normality where the light
+crowded itself.
+    Gate 3 (KAKEYA-BULGE-01; 282 lattice, µ up to 40). With drive off, the operator is normal:
+Φ = 0 exactly, Gmax = 1, pseudomode uniform—the null, consistent with the linear census gates.
+
+
+                                                   6
+With drive on: the crossing/arm intensity contrast locks near 8×; the crossing cell’s share of
+the total spectral stress rises 7% → 33% → 59% → 60% as µ runs 1 → 40; and the dominant
+pseudomode localizes onto the crossing cell with weight
+
+                             0.012 → 0.18 → 0.93 → 0.986 → 0.992,
+
+one percent of the lattice holding 99% of the pseudomode at µ ≥ 8. The bulge is born inside,
+away from any material boundary, at the wall the light built. Normalization controls sharpen
+what grows: the scale-invariant ratio Φ/∥H∥4F varies only weakly across the entire crowding range
+(6 × 10−8 to 4 × 10−8 ), so raw stress growth tracks operator scale and is not itself the result.
+What grows in scale-free measures is concentration: the crossing cell’s share of total spectral stress
+rises 7% → 33% → 59% → 60%, and the pseudomode localizes as above, while Gmax moves only
+1.30 → 1.37. Crowding does not add normalized stress; it gathers the stress and its pseudomode
+onto the self-made wall. This reproduces, as an analogy at the level of our models, the stored-
+versus-released separation found in the solar shear-lane computation [18]; no claim is made that
+the Sun obeys this lattice mechanism.
+    Gate 4 (KAKEYA-BULGE-02R; the η-protocol). Bulge height is measured as the protrusion of
+the η-pseudospectrum beyond the symmetric baseline band, with three instrument requirements
+built in: the real-axis scan is anchored on the eigenvalues of H0 (plus midpoints and a coarse
+spread), so the symmetric baseline h = η is resolved rather than sampled between eigenvalues;
+protrusion is clipped, P = max(0, hmax − η); and the instrument’s resolution is measured explicitly
+by running it on H0 itself (result: 0.00000), with scaling fits restricted to points above resolution.
+On this instrument the onset is activation-gated : P is exactly zero for ε ≤ 0.2 at the reference
+drive, then P = 0.033, 0.079 at ε = 0.4, 0.8; the two-point resolved slope is approximately 1.28,
+                                                                                   √
+consistent with superlinear onset in this tested regime and inconsistent with the ε law there. The
+                                     √
+perturbative resolvent estimate O( ε ∆n ) concerns near-degenerate sites and is not probed by a
+level-set instrument; measuring it site-resolved is Open Problem 2.
+    Gate 5 (KAKEYA-BULGE-02R; the activation boundary). The activation boundary is defined
+operationally: ε∗ (g) is the crossing of P = PON = 0.005 on the instrument above, so the scaling
+below is an instrument-defined result. Mapping this onset across drive strengths g ∈ [0.4, 1.4]
+at fixed crowding gives ε∗ = 0.2803, 0.2497, 0.2803, 0.2191: near-flat, fitted exponent p = 0.147
+against p = 1 for a gate in the product ε∆. The gate lives in the ratio. The two-level computation
+of Appendix B.7 derives this: on a wall link the skew coupling is εg ∂I while the diagonal detuning
+is g ∆I—both proportional to the drive—so complexification onsets at ε∗ ∼ ∆I/|∂I|, independent
+of g, with the residual mild decrease matching the finite-g square-root correction of the same
+computation. The wall stiffens as fast as it is stressed; only the ratio dial opens the gate—the
+operator-level form of the concentration lockstep above, with its activation law measured and
+derived.
+    This closes the dichotomy loop with the correct codimension discipline: the second horn’s
+concentration strata are viable precisely where they can carry genuine wall structure, and the
+bulges of this section are what those walls look like when the crowding itself creates them.
+
+
+7     Open problems
+    1. The census-binding regime. Both census gates found the geometric capacity binding below
+       the census. Constructing a substrate and probe family where the census is the smaller cap—
+       large ξ with a live Λϵ ladder, probes richer than any single direction family—would measure
+       the budget itself as the collapse point, with the derived coefficient of [16] behind the curve.
+
+                                                  7
+                                                       the wall is born inside                                                 concentration vs amplification
+                                                                                                                                                                      1.6
+                                         1.0                                                                     0.6
+
+
+
+
+    pseudomode weight in crossing cell
+                                                                                                                                                                      1.5
+                                         0.8                                                                     0.5
+                                                                                                                                                                      1.4
+
+                                                                                                                 0.4
+
+                                                                                                   Φcross/Φtot
+                                         0.6                                                                                                                          1.3
+                                                                                 uniform (9/784)                                                                            Gmax
+                                                                                                                 0.3                                                  1.2
+                                         0.4
+
+                                                                                                                 0.2                                                  1.1
+                                         0.2
+                                                                                                                                                                      1.0
+                                                                                                                 0.1
+                                         0.0
+                                                                                                                                                                      0.9
+                                               0   5   10   15   20    25   30       35      40                        0   5     10   15    20   25    30   35   40
+                                                                 μ                                                                           μ
+
+
+
+
+Figure 2: The interior wall (KAKEYA-BULGE-01). Left: the dominant pseudomode’s weight in the
+3 × 3 crossing cell versus crowding; at µ ≥ 8 one percent of the area holds 99% of the pseudomode.
+Right: stored stress Φ climbs while released transient growth Gmax saturates—the interior wall
+stores what it cannot shed.
+
+    2. The perturbative bulge law at the crossing. Measure the near-degenerate-site resolvent growth
+                                                       √              √
+       directly (site-resolved, contour at distance η ≳ ε) to test O( ε ∆n ) in the crowded geom-
+       etry. The activation boundary in (ε, g) is measured (Gate 5) and derived (App. B.7); its
+       µ-dependence and the residual g-drift beyond the finite-g correction remain open.
+
+    3. The budget in d > 1+1. The census coefficient is derived in 1+1 dimensions [16]; its dimen-
+       sional extension (plausibly Widom reduction of the boundary into transverse channels [13])
+       is open, though nothing in Theorem 4.1 depends on it.
+
+    4. Sensitivity study. The two capacity gates fix one lattice, cell, carrier set, and tube width each
+       (the ϵ-axis is swept over seven orders); a systematic variation of L, ℓ, w, m, carriers, and
+       rank/margin thresholds, reported as parameter-sensitivity ranges C = 13 ± ?, would turn the
+       two demonstrations into a scaling study.
+
+    5. Dimension-deficient supports on the lattice. A gate threading directions through supports
+       of tunable box dimension, measuring the onset of forced coarse-graining against the deficit
+       bound.
+
+    6. The frontier. The maximal-function conjecture (open in all dimensions) and the n ≥ 4 set
+       conjecture; the wall-shaped-concentration prediction of Sec. 5 is this framework’s statement
+       about the latter.
+
+
+A                                        Scripts
+Every computational gate in this paper is generated by the scripts below, listed in full; each gate
+writes its results to a machine-readable output file (gate1 out.json, gate2 out.json, gate3 out.json,
+gate45 out.json), and the figure script reads those files rather than transcribed numbers, so a
+figure cannot silently diverge from a gate. Each script carries its name in a header comment; they
+require only numpy and scipy.
+
+
+
+
+                                                                                                            8
+A.1 KAKEYA-CENSUS-01 (capacity and overflow, region scale)
+# SCRIPT: KAKEYA-CENSUS-01
+# Gate: in a gapped 2D free-fermion vacuum, is the boundary-trackable census
+# N(eps) of a region the capacity that caps how many needle DIRECTIONS can be
+# threaded through it as simultaneously resolvable channels?
+# Measured: (1) effective rank of needle signatures vs mu (predict min(mu, cap));
+# (2) margin lambda_min of normalized needle Gram vs mu (predict collapse at cap);
+# (3) cap vs log(1/eps) (predict census running) vs the diffraction reference kR.
+import numpy as np, json
+from numpy.linalg import eigh, svd
+RESULTS = {}
+
+rng = np.random.default_rng(3)
+Lt = 32            # torus side
+ell = 12           # region side (A = ell x ell block)
+m_mass = 0.5       # Dirac mass -> gapped vacuum
+k0 = np.pi/2       # needle carrier wavevector
+wid = 1.5          # needle tube width (sites)
+MU_MAX = 48
+
+# ---- vacuum band projector C on the torus (two-band Dirac), FFT assembly ----
+kx = 2*np.pi*np.arange(Lt)/Lt
+KX, KY = np.meshgrid(kx, kx, indexing='ij')
+dx, dy, dz = np.sin(KX), np.sin(KY), m_mass + np.cos(KX) + np.cos(KY)
+nrm = np.sqrt(dx**2 + dy**2 + dz**2)
+P11 = 0.5*(1 - dz/nrm); P22 = 0.5*(1 + dz/nrm)
+P12 = -0.5*(dx - 1j*dy)/nrm
+G11 = np.fft.ifft2(P11); G22 = np.fft.ifft2(P22)
+G12 = np.fft.ifft2(P12); G21 = np.conj(np.fft.ifft2(np.conj(P12)))
+Ns = Lt*Lt
+X, Y = np.meshgrid(np.arange(Lt), np.arange(Lt), indexing='ij')
+xf, yf = X.ravel(), Y.ravel()
+RX = (xf[:, None] - xf[None, :]) % Lt
+RY = (yf[:, None] - yf[None, :]) % Lt
+C = np.zeros((2*Ns, 2*Ns), complex)
+C[0::2, 0::2] = G11[RX, RY]; C[1::2, 1::2] = G22[RX, RY]
+C[0::2, 1::2] = G12[RX, RY]; C[1::2, 0::2] = G21[RX, RY]
+
+# correlation length from |C| decay along a row
+row = np.abs(C[0, 0::2].reshape(Lt, Lt)[2:Lt//3, 0])
+sl = np.polyfit(np.arange(2, Lt//3), np.log(row + 1e-300), 1)[0]
+xi = -1.0/sl
+
+# ---- region A and its census ----
+cx = cy = Lt//2
+inA = (np.abs(((xf - cx + Lt//2) % Lt) - Lt//2) < ell/2) & \
+      (np.abs(((yf - cy + Lt//2) % Lt) - Lt//2) < ell/2)
+idxA = np.where(np.repeat(inA, 2))[0]
+CA = C[np.ix_(idxA, idxA)]
+nu, chi = eigh(CA)
+
+# ---- needle modes through the center of A ----
+def needle(theta):
+    ux, uy = np.cos(theta), np.sin(theta)
+    ddx = ((xf - cx + Lt/2) % Lt) - Lt/2
+    ddy = ((yf - cy + Lt/2) % Lt) - Lt/2
+    s_par = ddx*ux + ddy*uy
+    s_per = -ddx*uy + ddy*ux
+    prof = np.exp(-s_per**2/(2*wid**2)) * (np.abs(s_par) < ell) \
+           * np.exp(1j*k0*s_par)
+    v = np.zeros(2*Ns, complex)
+    v[0::2] = prof/np.sqrt(2); v[1::2] = prof/np.sqrt(2)
+    return v/np.linalg.norm(v)
+
+thetas = np.pi*np.arange(MU_MAX)/MU_MAX
+W = np.column_stack([needle(t) for t in thetas])
+PW = C @ W                       # vacuum-band content of each needle
+
+
+
+                                                         9
+PW_A = PW[idxA, :]               # restricted to the region
+
+print(f"KAKEYA-CENSUS-01 Lt={Lt} ell={ell} m={m_mass} xi={xi:.2f} "
+      f"k0=pi/2 tube_w={wid}")
+print(f"diffraction reference k0*R = {k0*(ell/2):.1f} resolvable directions\n")
+
+for eps in [1e-2, 1e-3, 1e-4, 1e-6]:
+    mid = (nu > eps) & (nu < 1 - eps)
+    Ncen = int(mid.sum())
+    S = chi[:, mid].conj().T @ PW_A            # signatures: N_census x MU_MAX
+    nrms = np.linalg.norm(S, axis=0)
+    Sn = S/np.maximum(nrms, 1e-300)
+    print(f"eps = {eps:.0e}    census N = {Ncen}    "
+          f"needle coupling |s| range [{nrms.min():.3f},{nrms.max():.3f}]")
+    print("   mu   effrank    lambda_min(Gram)")
+    collapse = None
+    for mu in range(2, MU_MAX + 1, 2):
+        G = Sn[:, :mu].conj().T @ Sn[:, :mu]
+        w = np.linalg.eigvalsh(G)
+        sig2 = svd(Sn[:, :mu], compute_uv=False)**2
+        effrank = int(np.sum(sig2 > 1e-4*sig2.max()))
+        lam = max(w[0], 0.0)
+        if collapse is None and lam < 1e-3:
+            collapse = mu
+        effrank_last = effrank
+        if mu % 6 == 0 or mu in (2, 4):
+            print(f"   {mu:3d}    {effrank:5d}      {lam:.3e}")
+        RESULTS.setdefault("traj_"+str(eps), []).append([mu, effrank, float(lam)])
+    print(f"   -> margin collapse at mu* ~ {collapse}, census N = {Ncen}\n")
+    RESULTS[str(eps)] = {"N_census": Ncen, "effrank_final": effrank_last,
+                          "mu_collapse": collapse}
+
+with open("gate1_out.json", "w") as f:
+    json.dump(RESULTS, f)
+print("gate1_out.json written")
+
+
+A.2 KAKEYA-CENSUS-02 (capacity at the tight-quarters cell)
+# SCRIPT: KAKEYA-CENSUS-02
+# Discriminating gate. Run 01 showed the big region's census never binds for
+# monochromatic needles (geometric cap pi*R/w wins). The overflow claim lives
+# at the TIGHT-QUARTERS cell: the tube-width cell that every needle shares.
+# Here A = the small center cell all mu tubes cross. Its census N_cell(eps) is
+# small and RUNS with eps (larger xi => live ladder). Needles are POLYCHROMATIC
+# (4 carriers) so the family can spend the budget.
+# DISCRIMINATOR: sweep eps at fixed geometry.
+#   census-bound cap -> effrank cap and collapse point mu* TRACK N_cell(eps),
+#                        growing with log(1/eps);
+#   geometry-bound cap-> cap flat in eps.
+import numpy as np, json
+from numpy.linalg import eigh, svd
+
+Lt = 36
+m_mass = 0.25            # smaller mass -> larger xi -> live census ladder
+cell = 4                 # tight-quarters cell (about the tube width)
+wid = 1.2
+carriers = np.pi*np.array([0.35, 0.55, 0.75, 0.95])
+MU_MAX = 40
+
+kx = 2*np.pi*np.arange(Lt)/Lt
+KX, KY = np.meshgrid(kx, kx, indexing='ij')
+dx, dy, dz = np.sin(KX), np.sin(KY), m_mass + np.cos(KX) + np.cos(KY)
+nrm = np.sqrt(dx**2 + dy**2 + dz**2)
+P11 = 0.5*(1 - dz/nrm); P22 = 0.5*(1 + dz/nrm); P12 = -0.5*(dx - 1j*dy)/nrm
+G11 = np.fft.ifft2(P11); G22 = np.fft.ifft2(P22)
+G12 = np.fft.ifft2(P12); G21 = np.conj(np.fft.ifft2(np.conj(P12)))
+Ns = Lt*Lt
+
+
+
+                                                     10
+X, Y = np.meshgrid(np.arange(Lt), np.arange(Lt), indexing='ij')
+xf, yf = X.ravel(), Y.ravel()
+RX = (xf[:, None] - xf[None, :]) % Lt
+RY = (yf[:, None] - yf[None, :]) % Lt
+C = np.zeros((2*Ns, 2*Ns), complex)
+C[0::2, 0::2] = G11[RX, RY]; C[1::2, 1::2] = G22[RX, RY]
+C[0::2, 1::2] = G12[RX, RY]; C[1::2, 0::2] = G21[RX, RY]
+
+row = np.abs(C[0, 0::2].reshape(Lt, Lt)[2:Lt//3, 0])
+xi = -1.0/np.polyfit(np.arange(2, Lt//3), np.log(row + 1e-300), 1)[0]
+
+cx = cy = Lt//2
+inA = (np.abs(((xf - cx + Lt/2) % Lt) - Lt/2) < cell/2) & \
+      (np.abs(((yf - cy + Lt/2) % Lt) - Lt/2) < cell/2)
+idxA = np.where(np.repeat(inA, 2))[0]
+nu, chi = eigh(C[np.ix_(idxA, idxA)])
+marg = np.sort(np.minimum(nu, 1 - nu))[::-1]
+
+def needle(theta):
+    ux, uy = np.cos(theta), np.sin(theta)
+    ddx = ((xf - cx + Lt/2) % Lt) - Lt/2
+    ddy = ((yf - cy + Lt/2) % Lt) - Lt/2
+    s_par = ddx*ux + ddy*uy
+    s_per = -ddx*uy + ddy*ux
+    env = np.exp(-s_per**2/(2*wid**2)) * (np.abs(s_par) < Lt/2 - 2)
+    prof = env * sum(np.exp(1j*k*s_par) for k in carriers)
+    v = np.zeros(2*Ns, complex)
+    v[0::2] = prof/np.sqrt(2); v[1::2] = prof/np.sqrt(2)
+    return v/np.linalg.norm(v)
+
+thetas = np.pi*np.arange(MU_MAX)/MU_MAX
+W = np.column_stack([needle(t) for t in thetas])
+PW_A = (C @ W)[idxA, :]
+
+kbar = carriers.mean()
+print(f"KAKEYA-CENSUS-02 Lt={Lt} m={m_mass} xi={xi:.2f} cell={cell} "
+      f"w={wid} carriers=4")
+print(f"cell states = {len(idxA)}; single-shell geometric ref kbar*cell/2 = "
+      f"{kbar*cell/2:.1f}; 4-shell ref ~ {4*kbar*cell/2:.0f}")
+print(f"top cell margins min(nu,1-nu): {np.round(marg[:10], 6)}\n")
+
+print(f"{'eps':>8} {'N_cell':>7} | cap(effrank@40) mu*(collapse)")
+caps = []
+for eps in [1e-1, 1e-2, 1e-3, 1e-5, 1e-8]:
+    mid = (nu > eps) & (nu < 1 - eps)
+    Ncell = int(mid.sum())
+    S = chi[:, mid].conj().T @ PW_A
+    nrms = np.linalg.norm(S, axis=0)
+    Sn = S/np.maximum(nrms, 1e-300)
+    collapse = None
+    caprank = 0
+    for mu in range(2, MU_MAX + 1, 2):
+        sig2 = svd(Sn[:, :mu], compute_uv=False)**2
+        caprank = int(np.sum(sig2 > 1e-4*sig2.max()))
+        lam = np.linalg.eigvalsh(Sn[:, :mu].conj().T @ Sn[:, :mu])[0]
+        if collapse is None and lam < 1e-3:
+            collapse = mu
+    caps.append((eps, Ncell, caprank, collapse))
+    print(f"{eps:>8.0e} {Ncell:>7} |     {caprank:3d}          {collapse}")
+
+with open("gate2_out.json", "w") as f:
+    json.dump({"caps": [[float(e), int(n), int(c), (None if m is None else int(m))]
+                        for e, n, c, m in caps]}, f)
+print("gate2_out.json written")
+print("\nverdict rule: cap tracking N_cell across eps = census-bound;")
+print("flat cap = geometry-bound.")
+
+
+
+
+                                                     11
+A.3 KAKEYA-BULGE-01 (the interior wall; nulls; stored vs released)
+# SCRIPT: KAKEYA-BULGE-01
+# Question (his): does the pseudospectral bulge happen ON THE INSIDE, as in
+# the sun paper (interior self-generated walls) vs the BH paper (interior
+# coincidence diverges nothing)?
+# Mechanism under test: needle crowding + backreaction = a self-made wall.
+# The needles' intensity I(x) perturbs the obstruction sector (D0 = g*I) and
+# its GRADIENTS generate the skew non-normal sector (Paper V structure
+# H = A + D0 + eps*E, E from delta-V on links).
+# PREDICTIONS (written before running):
+# P1 null: drive-off (mu=0) => normal operator, Phi=0, G_max=1, no bulge.
+# P2 crowding: local non-normality and resolvent bulge at the CROSSING cell
+#     grow with mu, and the crossing/arm contrast grows ~ mu (intensities add
+#     at the crossing, stay O(1) on single arms).
+# P3 localization: the dominant pseudomode concentrates at the crossing cell
+#     (the wall is born inside, away from any material boundary).
+# P4 Paper-V law: bulge height scales ~ sqrt(eps) at fixed mu (two-point check).
+# P5 sun signature (P6 of SHEAR-LANE-01): at large mu, Phi keeps climbing
+#     while transient G_max saturates - stored vs released stress.
+import numpy as np, json
+from numpy.linalg import svd, eig, norm
+RESULTS = []
+
+Lt = 28
+Ns = Lt*Lt
+wid = 1.2
+MU_LIST = [0, 1, 8, 24, 40]
+eps0 = 0.4
+gdrive = 1.0
+
+X, Y = np.meshgrid(np.arange(Lt), np.arange(Lt), indexing='ij')
+xf, yf = X.ravel(), Y.ravel()
+cx = cy = Lt//2
+
+def intensity(mu):
+    I = np.zeros(Ns)
+    if mu == 0:
+        return I
+    for j in range(mu):
+        th = np.pi*j/mu
+        ux, uy = np.cos(th), np.sin(th)
+        ddx = ((xf - cx + Lt/2) % Lt) - Lt/2
+        ddy = ((yf - cy + Lt/2) % Lt) - Lt/2
+        s_par = ddx*ux + ddy*uy
+        s_per = -ddx*uy + ddy*ux
+        I += np.exp(-s_per**2/wid**2) * (np.abs(s_par) < Lt/2 - 2)
+    return I
+
+# neighbor list (periodic)
+def site(i, j):
+    return (i % Lt)*Lt + (j % Lt)
+nbrs = []
+for i in range(Lt):
+    for j in range(Lt):
+        s = site(i, j)
+        nbrs.append((s, site(i+1, j)))
+        nbrs.append((s, site(i, j+1)))
+
+A = np.zeros((Ns, Ns))
+for s, t in nbrs:
+    A[s, t] = 1.0; A[t, s] = 1.0
+
+cellC = (np.abs(xf - cx) <= 1) & (np.abs(yf - cy) <= 1)       # crossing 3x3
+cellR = (np.abs(xf - 5) <= 1) & (np.abs(yf - 5) <= 1)         # reference 3x3
+armx, army = cx + 8, cy                                       # on the th=0 arm
+cellA = (np.abs(xf - armx) <= 1) & (np.abs(yf - army) <= 1)   # single-arm 3x3
+
+
+
+
+                                                     12
+def build(mu, eps):
+    V = gdrive*intensity(mu)
+    D0 = np.diag(V)
+    E = np.zeros((Ns, Ns))
+    for s, t in nbrs:
+        dv = 0.5*(V[t] - V[s])
+        E[s, t] = dv; E[t, s] = -dv
+    H = A + D0 + eps*E
+    # damp to spectral abscissa -0.1 so transients are meaningful
+    alpha = np.max(eig(H)[0].real)
+    return H - (alpha + 0.1)*np.eye(Ns), V
+
+def local_phi(H, mask):
+    C = H @ H.T.conj() - H.T.conj() @ H
+    tot = 0.5*norm(C)**2
+    loc = 0.5*np.sum(np.abs(C[mask, :])**2)
+    return tot, loc
+
+def bulge(H):
+    """max over a small z-grid of Re(z)/sigma_min(zI-H) (Kreiss proxy) and
+    the pseudomode's weight in each cell at the maximizing z."""
+    best = (0, None)
+    for re in (0.05, 0.15):
+        for im in (0.0, 0.4, 0.9):
+            z = re + 1j*im
+            u, s, vh = svd(z*np.eye(Ns) - H)
+            val = re/s[-1]
+            if val > best[0]:
+                best = (val, vh[-1].conj())
+    K, v = best
+    w = np.abs(v)**2
+    return K, w[cellC].sum(), w[cellR].sum(), w[cellA].sum()
+
+def gmax(H):
+    lam, Vv = eig(H)
+    Vi = np.linalg.inv(Vv)
+    g = 1.0
+    for t in np.geomspace(0.05, 30, 8):
+        M = (Vv * np.exp(lam*t)) @ Vi
+        g = max(g, norm(M, 2))
+    return g
+
+print(f"KAKEYA-BULGE-01 Lt={Lt} w={wid} g={gdrive} eps={eps0}")
+print(f"{'mu':>4} {'I_cross':>8} {'I_arm':>7} {'Phi_tot':>10} "
+      f"{'Phi_cross':>10} {'Phi_ref':>9} {'Kreiss':>8} "
+      f"{'psm_cross':>9} {'psm_ref':>8} {'psm_arm':>8} {'G_max':>7}")
+res = {}
+for mu in MU_LIST:
+    H, V = build(mu, eps0)
+    ptot, pC = local_phi(H, cellC)
+    _, pR = local_phi(H, cellR)
+    K, wc, wr, wa = bulge(H)
+    G = 1.0 if mu == 0 else gmax(H)
+    nH4 = norm(H)**4; nD2 = max(norm(V)**2, 1e-300)
+    RESULTS.append({"mu": mu, "Phi": float(ptot), "Phi_cross": float(pC),
+         "Phi_ref": float(pR), "Phi_over_H4": float(ptot/nH4),
+         "Phi_over_D2sq": float(ptot/nD2**2) if mu else 0.0,
+         "frac_cross": float(pC/ptot) if ptot else 0.0,
+         "Kreiss": float(K), "psm_cross": float(wc), "G_max": float(G)})
+    res[mu] = (ptot, pC, pR, K, wc, G)
+    print(f"{mu:>4} {V[cellC].mean():>8.2f} {V[cellA].mean():>7.2f} "
+           f"{ptot:>10.3f} {pC:>10.4f} {pR:>9.2e} {K:>8.3f} "
+           f"{wc:>9.4f} {wr:>8.2e} {wa:>8.4f} {G:>7.3f}")
+
+with open("gate3_out.json", "w") as f:
+    json.dump(RESULTS, f)
+print("gate3_out.json written; normalized columns: Phi/||H||^4, Phi/||D0||^4, frac_cross")
+print("\nP4 sqrt(eps) two-point check at mu=24:")
+
+
+
+                                                     13
+for ep in (0.2, 0.8):
+    H, _ = build(24, ep)
+    K, wc, _, _ = bulge(H)[0], *bulge(H)[1:]
+    print(f" eps={ep}: Kreiss proxy = {K:.3f}")
+print(" ratio expectation if ~sqrt(eps): sqrt(0.8/0.2) = 2.0 "
+      "(bulge height component; Kreiss proxy mixes in baseline)")
+
+
+A.4 KAKEYA-BULGE-02R (the repaired η-instrument: gating and boundary)
+# SCRIPT: KAKEYA-BULGE-02R
+# Repaired eta-instrument. Fixes vs BULGE-02: (1) the real-axis scan is
+# anchored on the ACTUAL eigenvalues of H0 (plus midpoints), so the
+# symmetric baseline h=eta is resolved instead of sampled between
+# eigenvalues; (2) protrusion is clipped at zero, P = max(0, hmax-eta);
+# (3) the baseline is measured explicitly on H0 and reported, and scaling
+# fits use only points demonstrably above instrument resolution.
+# Re-measures: (a) the eps-sweep at g=1 (activation gating), (b) the
+# activation boundary eps*(g) (ratio-gate test).
+import numpy as np, json
+from numpy.linalg import svd, eigh, eigvalsh
+
+Lt = 20; Ns = Lt*Lt; wid = 1.2; mu = 24; eta = 0.05
+P_ON = 0.005
+
+X, Y = np.meshgrid(np.arange(Lt), np.arange(Lt), indexing='ij')
+xf, yf = X.ravel(), Y.ravel(); cx = cy = Lt//2
+I = np.zeros(Ns)
+for j in range(mu):
+    th = np.pi*j/mu; ux, uy = np.cos(th), np.sin(th)
+    ddx = ((xf - cx + Lt/2) % Lt) - Lt/2
+    ddy = ((yf - cy + Lt/2) % Lt) - Lt/2
+    s_par = ddx*ux + ddy*uy; s_per = -ddx*uy + ddy*ux
+    I += np.exp(-s_per**2/wid**2) * (np.abs(s_par) < Lt/2 - 2)
+
+def site(i, j): return (i % Lt)*Lt + (j % Lt)
+nbrs = []
+for i in range(Lt):
+    for j in range(Lt):
+        s = site(i, j)
+        nbrs.append((s, site(i+1, j))); nbrs.append((s, site(i, j+1)))
+A = np.zeros((Ns, Ns))
+for s, t in nbrs: A[s, t] = 1.0; A[t, s] = 1.0
+
+def ops(g, eps):
+    V = g*I; D0 = np.diag(V); E = np.zeros((Ns, Ns))
+    for s, t in nbrs:
+        dv = 0.5*(V[t] - V[s]); E[s, t] = dv; E[t, s] = -dv
+    return A + D0, A + D0 + eps*E
+
+def scan_points(H0, w_cell=None, n_anchor=8):
+    """eigenvalues of H0 weighted toward the crossing cell, plus midpoints"""
+    lam, U = eigh(H0)
+    if w_cell is None:
+        idx = np.linspace(0, Ns-1, n_anchor).astype(int)
+    else:
+        wt = (np.abs(U[w_cell, :])**2).sum(axis=0)
+        idx = np.argsort(wt)[-n_anchor:]
+    pts = np.sort(lam[idx])
+    mids = 0.5*(pts[:-1] + pts[1:])
+    spread = np.linspace(lam[0], lam[-1], 6)
+    return np.concatenate([pts, mids, spread])
+
+cell_mask = (np.abs(xf - cx) <= 1) & (np.abs(yf - cy) <= 1)
+
+def protrusion(H0, H, svals):
+    hmax = 0.0
+    for s in svals:
+
+
+
+                                                      14
+       lo, hi = eta*0.25, 3.0
+       if svd((s+1j*hi)*np.eye(Ns) - H, compute_uv=False)[-1] < eta:
+           hmax = max(hmax, hi); continue
+       for _ in range(8):
+           mid = 0.5*(lo + hi)
+           if svd((s+1j*mid)*np.eye(Ns) - H, compute_uv=False)[-1] < eta:
+               lo = mid
+           else:
+               hi = mid
+       hmax = max(hmax, lo)
+   return max(0.0, hmax - eta)
+
+out = {"eta": eta, "mu": mu}
+# baseline resolution: run the instrument on H0 itself
+H0, _ = ops(1.0, 0.0)
+sv = scan_points(H0, np.where(cell_mask)[0])
+base = protrusion(H0, H0, sv)
+print(f"KAKEYA-BULGE-02R baseline protrusion on H0 itself = {base:.5f} "
+      f"(instrument resolution; must be ~0)")
+out["baseline"] = base
+RES = 2*base + 1e-4   # points must exceed this to enter fits
+
+print("\neps-sweep at g=1.0 (repaired instrument):")
+sweep = []
+for eps in [0.05, 0.1, 0.2, 0.4, 0.8]:
+    H0, H = ops(1.0, eps)
+    P = protrusion(H0, H, scan_points(H0, np.where(cell_mask)[0]))
+    sweep.append([eps, P])
+    print(f" eps={eps:>4}: P = {P:.5f}")
+out["sweep"] = sweep
+fitpts = [(e, p) for e, p in sweep if p > RES]
+if len(fitpts) >= 2:
+    sl = np.polyfit(np.log([e for e, _ in fitpts]),
+                     np.log([p for _, p in fitpts]), 1)[0]
+    print(f" fit over {len(fitpts)} resolved points: slope = {sl:.2f} "
+           f"(sqrt law = 0.5; gated onset = steeper)")
+    out["sweep_slope"] = float(sl)
+
+print("\nactivation boundary eps*(g) (repaired instrument):")
+gs = [0.4, 0.7, 1.0, 1.4]; stars = []
+for g in gs:
+    lo, hi = 0.02, 1.0
+    H0, _ = ops(g, 0.0)
+    sv = scan_points(H0, np.where(cell_mask)[0])
+    _, Hh = ops(g, hi)
+    if protrusion(H0, Hh, sv) < P_ON:
+        print(f" g={g}: no onset below eps=1.0"); stars.append(None); continue
+    for _ in range(5):
+        mid = 0.5*(lo + hi)
+        _, Hm = ops(g, mid)
+        if protrusion(H0, Hm, sv) > P_ON: hi = mid
+        else: lo = mid
+    es = 0.5*(lo + hi); stars.append(es)
+    print(f" g={g}: eps* = {es:.4f}")
+out["boundary"] = [[g, s] for g, s in zip(gs, stars)]
+good = [(g, e) for g, e in zip(gs, stars) if e]
+if len(good) >= 3:
+    p = -np.polyfit(np.log([g for g, _ in good]),
+                    np.log([e for _, e in good]), 1)[0]
+    print(f" fit eps* ~ g^-p: p = {p:.3f} (ratio gate predicts p = 0; "
+          f"product gate predicts p = 1)")
+    out["boundary_p"] = float(p)
+
+with open("gate45_out.json", "w") as f:
+    json.dump(out, f)
+print("gate45_out.json written")
+
+
+
+
+                                                     15
+A.5 FIG-KAK-02 (figures read the gate output files)
+# SCRIPT: FIG-KAK-02 (figures read the gate output files directly)
+import numpy as np, json, matplotlib
+matplotlib.use('Agg'); matplotlib.rcParams['pdf.fonttype'] = 42
+import matplotlib.pyplot as plt
+
+g1 = json.load(open('gate1_out.json'))
+g2 = json.load(open('gate2_out.json'))
+g3 = json.load(open('gate3_out.json'))
+
+traj = np.array(g1['traj_0.001'])   # [mu, effrank, lam_min]
+fig1, ax = plt.subplots(1, 2, figsize=(10, 3.6))
+ax[0].step(traj[:, 0], traj[:, 1], where='mid', label='effective rank (gate 1)')
+ax[0].axhline(np.pi*6/1.5, ls='--', color='k', lw=1,
+              label=r'$\pi R/w = 12.6$ predicted')
+ax[0].set_xlabel(r'$\mu$ (threaded directions)')
+ax[0].set_ylabel('resolvable directions')
+ax[0].legend(fontsize=8); ax[0].set_title('capacity, gate 1')
+cap2 = g2['caps'][2][2]   # effective rank at eps=1e-3
+pred = [np.pi*6/1.5, 2*(0.65*np.pi)*2.0]
+meas = [traj[-1, 1], cap2]
+x = np.arange(2)
+ax[1].bar(x - 0.17, pred, 0.34, label='predicted')
+ax[1].bar(x + 0.17, meas, 0.34, label='measured')
+ax[1].set_xticks(x)
+ax[1].set_xticklabels(['gate 1\n' r'$\pi R/w$', 'gate 2\n' r'$2\bar k\,r_{\rm cell}$'])
+ax[1].set_ylabel('directional capacity'); ax[1].legend()
+ax[1].set_title('two regimes')
+fig1.tight_layout(); fig1.savefig('figk1_capacity.pdf'); plt.close(fig1)
+
+mus = [r['mu'] for r in g3]
+loc = [r['psm_cross'] for r in g3]
+frac = [r['frac_cross'] for r in g3]
+G = [r['G_max'] for r in g3]
+fig2, ax = plt.subplots(1, 2, figsize=(10, 3.6))
+ax[0].plot(mus, loc, 'o-')
+ax[0].axhline(9/784, ls='--', color='k', lw=1, label='uniform (9/784)')
+ax[0].set_xlabel(r'$\mu$'); ax[0].set_ylabel('pseudomode weight in crossing cell')
+ax[0].set_title('the wall is born inside'); ax[0].legend(fontsize=8)
+ax2 = ax[1].twinx()
+ax[1].plot(mus[1:], frac[1:], 's-', color='C0',
+           label='stress concentration')
+ax2.plot(mus[1:], G[1:], '^-', color='C3', label=r'$G_{\max}$')
+ax[1].set_xlabel(r'$\mu$')
+ax[1].set_ylabel(r'$\Phi_{\rm cross}/\Phi_{\rm tot}$', color='C0')
+ax2.set_ylabel(r'$G_{\max}$', color='C3'); ax2.set_ylim(0.9, 1.6)
+ax[1].set_title('concentration vs amplification')
+fig2.tight_layout(); fig2.savefig('figk2_wall.pdf'); plt.close(fig2)
+print('figures written from gate JSONs, fonttype 42')
+
+
+
+B     Imported results, restated and proved
+This appendix makes the paper self-contained: each result used from the operator-first series is
+stated and proved here in the form used above.
+
+B.1    The census and the exchange symmetry
+Definition B.1. Let P be the projector onto the vacuum band and 1A the projector onto a region
+A. The eigenvalues ν of CA = 1A P 1A are the squared cosines of the principal angles between Ran P
+and Ran 1A . The boundary-trackable census at threshold ϵ is N (ϵ, A) = #{ν ∈ [ϵ, 1 − ϵ]}.
+
+Proposition B.2 (Exchange symmetry). For any projectors P, Q: spec(QP Q)\{0} = spec(P QP )\
+
+
+                                                     16
+{0}.
+
+Proof. QP Q = (QP )(P Q) and P QP = (P Q)(QP ); for any operators X, Y , XY and Y X share
+their nonzero spectrum.
+
+B.2    The trackability threshold
+Theorem B.3 (Lipschitz projector stability). Let A′ = A + E with ∥E∥ ≤ ϵ, and let Γ isolate a
+spectral cluster of A with gap δgap = dist(Γ, σ(A) \ σΓ (A)) > 0 and CΓ = supλ∈Γ ∥(λI − A)−1 ∥ δgap .
+If ϵ < δgap /CΓ then
+                                                      ℓ(Γ) CΓ2 ϵ
+                                  ∥Π′ − Π∥ ≤                          .
+                                                2π δgap (δgap − ϵCΓ )
+
+Proof. The second resolvent identity gives Π′ − Π = − 2πi      1
+                                                                 H
+                                                                   Γ RA (λ) E RA (λ) dλ; the Neumann
+                                                                                ′
+
+bound ∥RA ∥ ≤ ∥RA ∥/(1 − ∥RA ∥ϵ) and the triangle inequality along Γ give the constant. A channel
+             ′
+
+is trackable at noise level ϵ when its margin beats ϵ; this is the threshold used in Lemma 2.1.
+
+B.3    Trackability loss at defective points
+                                  
+                               b µ
+Theorem B.4. Let K(δ) =              , µ ̸= 0. As δ → 0+ the individual rank-one spectral projectors
+                               δ b
+diverge in norm and admit no continuous extension through the Jordan block at δ = 0, while the
+rank-two Riesz projector of the cluster is constant.
+                       √                         √     √
+Proof. Eigenvalues b ± µδ with eigenvectors ( µ, ± δ)⊤ ; the left/right pairing ⟨L|R⟩ → 0, so
+∥P± ∥ = 1/|⟨L|R⟩| → ∞. The Riesz projector over a contour enclosing both eigenvalues equals
+the identity on the two-dimensional space for every δ, including δ = 0. Proposition 5.2 is this
+mechanism at rank one: a coalescing direction pair has sin2 θ → 0 (fine structure untrackable)
+while Pu + Pv remains rank two.
+
+B.4    The entropy–census bridge
+Lemma
+R∞        B.5. Write the entanglement spectrum in Hamiltonian variables ν = 1/(1 + eε ). Then
+                    2                                                                     2
+ −∞ H(ν(ε)) dε = π /3, so a uniform level density ρ per unit ε carries entropy S = (π /3)ρ, and
+since the census counts levels with |ε| < Λϵ = log(1/ϵ), S = (π 2 /6) dN/dΛϵ .
+                                                                         R∞
+Proof. H(ν) = log(1 + eε ) − εeε /(1 + eε ); the integral is elementary ( 0 log(1 + e−x )dx = π 2 /12
+twice, plus the matching tail terms), totalling π 2 /3. The census window gives dN/dΛϵ = 2ρ.
+
+B.5    The census coefficient
+Theorem B.6. For a gapped 1+1-dimensional vacuum of central charge c with b boundary points,
+N (ξ, ϵ) = (bc/π 2 ) log(ξ/a) log(1/ϵ) + O(log).
+
+Proof. The low-lying entanglement spectrum of a gapped chain is a uniform ladder: the corner-
+transfer-matrix spectrum, a conformal spectrum in effective size log(ξ/a) [11, 10]. By the bridge
+lemma, S = (π 2 /6) dN/dΛϵ ; by the Calabrese–Cardy result for gapped systems [9], S = (bc/6) log(ξ/a)+
+const. Eliminating S and integrating in Λϵ gives the statement. (These two inputs are external
+literature, cited as such; the elimination is the derivation.)
+
+
+
+
+                                                 17
+B.6    The metric–curvature inequality
+Proposition B.7. On tangent vectors V, W of the Grassmannian at Π, with QΠ (V, W ) = Tr(ΠV W ) =
+gΠ (V, W ) + 2i ΩΠ (V, W ),
+                                          p
+                          |ΩΠ (V, W )| ≤ 2 gΠ (V, V ) gΠ (W, W ) − gΠ (V, W )2 .
+
+Proof. QΠ is a positive-semidefinite sesquilinear form on the off-diagonal tangent space (it is
+⟨V Π, W Π⟩-type up to bookkeeping); Cauchy–Schwarz for its real and imaginary parts gives ( 12 Ω)2 ≤
+g(V, V )g(W, W ) − g(V, W )2 . Squeezing capacity (g small) with curvature demand (Ω fixed) is thus
+impossible: curvature growth blurs channel margins, the mechanism invoked in Theorem 4.1.
+
+B.7    The ratio gate
+Proposition B.8 (Lockstep detuning). Model a wall link between sites of intensities I1 , I2 (∆I =
+I2 − I1 , mean gradient ∂I) as
+                                            
+                                    gI1 1 + e
+                               h=              ,    e = 21 εg ∂I.
+                                   1 − e gI2
+
+The eigenvalues are g(I12+I2 ) ±
+                                   p
+                                    (g∆I/2)2 + 1 − e2 , complex if and only if e2 > 1 + (g∆I/2)2 . For
+g∆I ≫ 1 the onset is
+                                                       ∆I
+                                               ε∗ ≃        ,
+                                                      |∂I|
+independent of g: the drive raises skew coupling and diagonal detuning in lockstep, and only the
+ratio ε opens the gate.
+                                                                          p
+Proof. Direct computation of the discriminant; the large-g limit replaces 1 + (g∆I/2)2 by g∆I/2.
+Gate 5’s measured near-flatness (p ≃ 0.15 against 1 for a product gate) is this proposition’s content;
+the residual mild decrease of ε∗ (g) with drive matches the finite-g square root, and the site-to-site
+spread of ∆I/|∂I| sets the remaining scatter.
+
+
+Acknowledgments
+Computational verification, gating, and drafting assistance by an AI collaborator (Claude, An-
+thropic); every gate above is independently re-runnable from Appendix A. License: CC BY 4.0.
+
+
+References
+ [1] H. Wang and J. Zahl, Volume estimates for unions of convex sets, and the Kakeya set conjecture
+     in three dimensions, arXiv:2502.17655 (2025).
+
+ [2] N. H. Katz, S. Wu, and J. Zahl, Kakeya sets from lines in SL2 , Ars Inven. Anal. 6, 1–23
+     (2023).
+
+ [3] H. Wang and J. Zahl, The Assouad dimension of Kakeya sets in R3 , Invent. Math. 241, 153–206
+     (2025); arXiv:2401.12337.
+
+ [4] L. Guth, Outline of the Wang–Zahl proof of the Kakeya conjecture in R3 , arXiv:2508.05475
+     (2025); see also A Survey of the Kakeya conjecture, 2000–2025, arXiv:2512.09397.
+
+                                                    18
+ [5] An improved bound on the Hausdorff dimension of sticky Kakeya sets in R4 , arXiv:2410.23579
+     (2024).
+
+ [6] A. Córdoba, The Kakeya maximal function and the spherical summation multipliers, Amer.
+     J. Math. 99, 1 (1977).
+
+ [7] M. Jakob and J. A. Bergou, Quantitative complementarity relations in bipartite systems:
+     entanglement as a physical reality, Opt. Commun. 283, 827 (2010).
+
+ [8] X.-F. Qian et al., Entanglement limits duality and vice versa, Optica 5, 942 (2018); and the
+     universal conservation relations for wave–particle–entanglement triality (2025).
+
+ [9] P. Calabrese and J. Cardy, Entanglement entropy and quantum field theory, J. Stat. Mech.
+     P06002 (2004).
+
+[10] G. Y. Cho, A. W. W. Ludwig, and S. Ryu, Universal entanglement spectra of gapped one-
+     dimensional field theories, Phys. Rev. B 95, 115122 (2017).
+
+[11] I. Peschel, Calculation of reduced density matrices from correlation functions, J. Phys. A 36,
+     L205 (2003).
+
+[12] H. Li and F. D. M. Haldane, Entanglement spectrum as a generalization of entanglement
+     entropy, Phys. Rev. Lett. 101, 010504 (2008).
+
+[13] D. Gioev and I. Klich, Entanglement entropy of fermions in any dimension and the Widom
+     conjecture, Phys. Rev. Lett. 96, 100503 (2006).
+
+[14] T. Kato, Perturbation Theory for Linear Operators, Springer (1995).
+
+[15] L. N. Trefethen and M. Embree, Spectra and Pseudospectra, Princeton (2005).
+
+[16] J. N. Beasley, Foundational Operator Field Theory on Stratified Manifolds, v2.2 (2026), com-
+     panion paper.
+
+[17] J. N. Beasley, Directional Transport Geometry of Admissible Channels, (2026), companion
+     paper.
+
+[18] J. N. Beasley, Transient Structure at Solar Rigidity Interfaces and the Exceptional Point of
+     the Dynamo Wave, v1.4 (2026), companion paper.
+
+[19] J. N. Beasley, Beyond the Event Horizon, v2 (2026), companion paper.
+
+
+
+
+                                                19
+

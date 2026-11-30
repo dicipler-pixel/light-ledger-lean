@@ -1,0 +1,483 @@
+                    The Three-Body Problem, Operator-First
+ Spectral anatomy of relational transport on the shape sphere, a spectral record surviving
+                                    metric degeneracy,
+                  and a birefringent reading of the two-sheet geometry
+
+                                             Jeromie Beasley
+
+                                             August 22, 2026
+
+
+                                                  Abstract
+         The planar three-body problem is treated as a question about one operator: the Gram
+     matrix of the differential of the map that sends a shape to its three mutual distances. Four
+     results follow. (i) That operator is coordinate-free and its singular values are cos2 ϑ and 1
+     exactly, with ϑ the polar angle on the shape sphere and no dependence on longitude – replacing
+     an earlier weighted tensor two of whose three degeneracy loci were coordinate artefacts. (ii)
+     The two singular loci are of different species and were previously conflated: at syzygy the
+     operator drops rank while its spectral gap is maximal, and at the equilateral configurations
+     the gap closes while the operator stays invertible. (iii) The equilateral degeneracy is not a
+     diabolical point: the gap closes quadratically, gap/ϑ2 → 1.000000, the soft direction returns
+     with holonomy +1 rather than a sign, and the line field carries integer index +1 at each pole –
+     so the obstruction to a global choice of most-rigid direction is χ(S 2 ) = 2 and there is no Berry
+     phase to collect. (iv) Along the Chenciner–Montgomery figure-eight the metric layer collapses
+     at every one of six syzygies per period, where R = λ−2  min diverges and reaches 2.5 × 10
+                                                                                                16
+                                                                                                   at the
+                                                                           −15
+     closest sampled point, while the contour count holds at 2 to 5.1 × 10     and the shifted trace-log
+     equals log(1 + λmin ) + log 2 to 2.2 × 10−15 at every step. The unshifted ledger fails, and fails for
+     the stated reason: its branch point is enclosed by the contour. The record outlives the metric
+     on a real orbit, and the branch condition is doing visible work. (v) The open problem of the
+     previous version is closed in the direction it predicted: breaking the mass symmetry replaces
+     the protected touching by a genuine conical intersection, with the gap closing linearly and the
+     eigenvector returning negated, −1.000000 at every radius tested. (vi) The two singular values
+     are two index sheets, so the degeneracies are optic axes, and the family is a crystal: equal masses
+     are uniaxial with one axis, unequal masses biaxial with exactly two, and a residual symmetry
+     confines both axes to its plane. A single point then admits a circle of ray directions rather than
+     one — conical refraction, in shape space. (vii) At a generic collinear configuration of N bodies
+     the rank of dΦ is N − 2 for a reason available in one line, so the three-body rank drop is the
+     smallest member of a family.
+
+
+1    What is and is not being solved
+No general closed-form solution of the planar three-body dynamics is claimed. What is offered is
+a coordinate-free spectral anatomy of relational transport – how much the three mutual distances
+resist change per unit motion of the shape – together with two quantities that survive the places
+where that anatomy degenerates. The claim to novelty is narrow: the singular behaviour of side-
+length coordinates at collinear configurations is ninety years old (Murnaghan 1936; Lemaı̂tre 1952),
+and what is new here is its statement as a rank drop of an explicit operator, the correct separation
+
+
+                                                      1
+of two loci that the literature and my own earlier draft treated as one, and the measurement of a
+spectral record through them on an actual orbit.
+
+
+2    The operator, and why this one
+Let S 2 be the Kendall shape sphere of the planar three-body problem in the coordinates w =
+(sin ϑ cos φ, sin ϑ sin φ, cos ϑ), with w3 the signed area, so the equator w3 = 0 is the collinear (syzygy)
+locus and the poles are the equilateral (Lagrange) configurations.
+    The three squared mutual distances, normalised by the moment of inertia I, are affine in (w1 , w2 )
+and independent of w3 . Explicitly,
+                2
+               r01                  2
+                                   r02               √             2
+                                                                  r12               √
+                   = 1 + w1 ,          = 1 − 12 w1 + 23 w2 ,          = 1 − 21 w1 − 23 w2 ,            (1)
+                I                   I                              I
+verified to 1.6×10−15 over random configurations, with the coefficient of w3 vanishing to 4.6×10−16 .
+The three coefficient vectors are the unit vectors at 0◦ , 120◦ and 240◦ : the relational map is the
+projection of the shape onto three directions at mutual 120◦ , and the Z3 symmetry that protects the
+equilateral degeneracy in Sec. 5 is already visible here. Dropping the constant, write Φ : S 2 → R2 ,
+Φ(w) = (w1 , w2 ), for the induced map. The object of study is
+
+                                             M = dΦ⊤ dΦ,                                               (2)
+
+the Gram matrix of its differential, read in an orthonormal frame of the round metric.
+
+Theorem 1 (Exact spectrum of the Gram operator). In the frame {eϑ , eφ }, dΦ(eϑ ) = (cos ϑ cos φ, cos ϑ sin φ)
+and dΦ(eφ ) = (− sin φ, cos φ), so
+                                         !
+                                 cos2 ϑ 0
+                         M=                , λmin = cos2 ϑ, λmax = 1,
+                                   0    1
+
+with no dependence on φ and no free constant. Throughout, λ denotes an eigenvalue of the Gram
+operator M ; the singular values of dΦ are their square roots, | cos ϑ| and 1, and are not used
+elsewhere.
+
+Proof. Direct substitution of the embedding derivatives into (2); the cross term is − cos ϑ cos φ sin φ+
+cos ϑ sin φ cos φ = 0.
+
+Remark 2 (What this replaces, and why the replacement was forced). An earlier draft used the
+weighted tensor T (w) = diag(w12 , w22 , w32 ). That object is axis-dependent: its determinant on the
+sphere is 43 sin6 ϑ cos2 ϑ sin2 2φ, which vanishes on the great circles φ = 0 and φ = π/2 at generic
+latitude – two degeneracy loci with no invariant meaning, since only w3 = 0 is coordinate-free.
+Theorem 1 keeps the one locus that survives a change of axes and discards the two that do not.
+The relational rigidity
+                                            R = λ−2        4
+                                                  min = sec ϑ
+
+is unchanged by the replacement, and now has prefactor exactly 1 and no longitude dependence,
+where the earlier route reported a φ-averaged constant.
+
+
+
+
+                                                    2
+3    Two degeneracies, of different species
+Proposition 3 (Rank drop at syzygy; the gap is maximal there). At ϑ = π/2 the smaller eigenvalue
+of M vanishes while the larger equals 1, so the spectral gap is 1 − cos2 ϑ = sin2 ϑ, which attains its
+maximum exactly on the syzygy locus.
+Proposition 4 (Degeneracy at the equilateral points; the operator stays invertible). At ϑ → 0, π
+both eigenvalues tend to 1; the gap closes while det M → 1.
+These are opposite situations and the distinction is not cosmetic. A Riesz projector requires a gap,
+not invertibility: it continues real-analytically through syzygy, where the gap is widest, and it is
+only at the equilateral points that the two spectral subspaces cease to be separable. Any “diabolical
+point” or projector-collapse language belongs at the poles, and any regularisation introduced to
+carry a projector across the equator is unnecessary – there is nothing there to regularise.
+
+
+4    The equilateral degeneracy is not diabolical
+A generic degeneracy of a real symmetric 2 × 2 family in two parameters is a conical intersection:
+the gap closes linearly, the eigenvector line field winds by half a turn, and one circuit returns the
+eigenvector multiplied by −1. None of that happens here.
+Theorem 5 (Quadratic closing, integer index, no Berry phase). Near a pole the gap closes quadrat-
+ically, gap/ϑ2 → 1; the softest eigendirection transported once around the pole returns with Z2
+eigenline monodromy +1; and as a line field on the sphere it has index +1 at each pole. The
+eigenline is trivially monodromic along every punctured loop, which is not the same as extending
+through the pole: no globally nonvanishing tangent direction exists there.
+Proof and verification. gap = 1 − cos2 ϑ = sin2 ϑ, so the ratio to ϑ2 tends to 1: measured 0.996671,
+0.999967, 1.000000, 1.000000 at ϑ = 10−1 , 10−2 , 10−3 , 10−4 . The soft direction is eϑ , which is
+smooth and single-valued along any circle of constant latitude, so the transported vector returns to
+itself: measured holonomy +1.000000 at ϑ = 0.3, 0.05, 0.01 with zero sign flips during continuation.
+Its winding in the coordinate frame is 0 and, as a field on the sphere, +1 – the coordinate frame
+supplies the whole rotation (LAGRANGE-PHASE-01).
+
+Corollary 6 (The obstruction is topological, not local). Two poles of index +1 sum to 2 = χ(S 2 ).
+There is therefore no global smooth choice of “most rigid direction” on the shape sphere, and the
+obstruction is the Euler characteristic rather than any stratum.
+Remark 7 (Why the linear term is absent). The equilateral configuration is fixed by the Z3 re-
+labelling of the three bodies, and an invariant symmetric 2-tensor at a fixed point of that action
+must be a multiple of the identity to leading order. The linear anisotropy is forbidden by symme-
+try, which is why the degeneracy is quadratic and the winding integer rather than half-integer. A
+generic three-body problem with unequal masses breaks Z3 and is the place to look for a genuine
+conical intersection.
+
+
+5    The cos4 law is a fold, not a three-body fact
+Proposition 8 (A2 normal form). Near the syzygy locus write ϑ = π/2+ϵ. Then w1 = cos ϵ cos φ ∼
+(1 − ϵ2 /2) cos φ: the displacement of the image of Φ is quadratic in ϵ, which is Whitney’s fold
+x 7→ x2 /2. The singular value of dΦ has a simple zero, the Gram operator squares it to λmin ∼ ϵ2 ,
+and R = λ−2                                 4
+            min squares it again, giving sec .
+
+
+                                                  3
+So the exponent 4 is two bookkeeping squarings on top of a simple zero, and the invariant content
+of the “cos4 rigidity law” is only that dΦ has a simple zero on a codimension-one locus. Since a
+fold is the generic singularity of a map between equal-dimensional manifolds, the same exponent
+appears for this rigidity functional at any generic degenerate locus of the same type. That converts
+a recurring coincidence into a theorem and predicts where it should fail: at an A3 cusp, which the
+equal-mass problem does not have and which unequal masses or four bodies may supply.
+
+
+6    The transport form is pinched, and by two independent mech-
+     anisms
+The shape sphere is the d = 2 rung of the square case N = d + 1, whose transport operator on the
+eigenvalue block is A = Dt − g t⊤ .
+Theorem 9 (Reciprocity). A is complex-symmetric with respect to the bilinear pairing B =
+diag(t/g): A⊤ B = BA exactly, with left eigenvectors ℓn = BRn . Consequently, for probes symmet-
+ric under the same pairing the outbound and return amplitudes coincide, the round-trip form is a
+perfect square, the rank measure W vanishes, and det g ≤ 0 with equality when the amplitudes are
+phase-aligned.
+This is the symmetrisation theorem Dt − g t⊤ = S(Dt − uu⊤ )S −1 read as a pairing rather than
+a similarity, with B = S −2 . Because the operator, the pairing and the spectrum are all real on
+the regular stratum, the amplitudes are real, their relative phase is zero, and det g = 0 exactly:
+measured W = 1.7 × 10−16 and det g = 0.00 with B-symmetric probes, against W = 0.17 and
+det g = −1.5 × 10−4 with generic probes on the same operator (BODY-RECIP-01). The transport
+form carries no cone anywhere on the regular stratum, and ∥B∥ = maxi ti /gi diverges exactly on
+the collision divisor – so the only place the geometry could open is the boundary.
+
+
+7    The record along the figure-eight
+Everything above is a statement about the shape sphere. The orbit supplies the test: the figure-
+eight walks the system through the degenerate locus repeatedly and unassisted.
+
+Protocol. Equal masses, the standard initial data, integrated by fourth-order Runge–Kutta at
+h = 2 × 10−5 over one period T = 6.32591398; closure |q(T ) − q(0)| = 4.1 × 10−5 . At each step
+the configuration is mapped to the shape sphere and the spectrum {cos2 ϑ, 1} of Theorem 1 is
+formed. Two contour quantities are then evaluated on a Hcircle of radius 0.9 about 0.5, which
+                                                       1
+encloses Hboth eigenvalues with margin: the count N = 2πi   Tr R(z) dz and the shifted trace-log
+      1
+Z = 2πi log(z + η) Tr R(z) dz with η = 1.
+Theorem 10 (Measured: the record outlives the metric). The standard initial condition is itself
+collinear (the third body lies on the line through the other two, signed area 0.000), so the signed area
+vanishes at both ends of the period and a count of sign changes is ambiguous by one; locating the
+roots directly gives six zeros in [0, T ), at t/T = 0, 16 , . . . , 65 — evenly spaced at exactly T /6. Along
+one period,
+    • the metric layer collapses at every crossing: at the exact syzygy λmin = 0 and R diverges, and
+      at the closest finite sampled point λmin = 6.3 × 10−9 with R = 2.5 × 1016 ;
+
+    • the count holds: max |N − 2| = 5.1 × 10−15 over the whole orbit, crossings included;
+
+                                                     4
+                                          syzygy crossings: the orbit walks itself through the wall
+
+
+
+
+     w3 (signed area)
+                         0.5
+
+
+                         0.0
+
+
+                        −0.5
+
+
+                                             the metric layer, spiking through sixteen orders
+                             33
+                        10
+
+                        1026
+          −2
+     R = σmin
+                        1019
+
+                        1012
+
+                         105
+
+
+                                                the record, flat through every one of them
+
+                             2
+
+                                                                                                          contour count N
+                             1                                                                            shifted trace-log Z
+
+
+
+                             0
+                                  0   1            2                 3             4                  5          6
+                                                                         t
+
+
+
+Figure 1: The two layers along one period of the Chenciner–Montgomery figure-eight
+(FIG8-LEDGER-01). Above: the signed area w3 , whose six zeros are the syzygies. Middle: the
+metric layer R = λ−2
+                   min , spiking through sixteen orders at every crossing. Below: the contour count
+and the shifted trace-log, flat through all six.
+
+    • the shifted trace-log holds: Z = log(1 + λmin ) + log 2 to 2.2 × 10−15 at every step, finite
+      everywhere, taking its minimum log 2 exactly at each syzygy.
+Remark 11 (Convergence, and the level of the residuals). The contour results are stable under
+refinement: across step sizes h = 2 × 10−4 down to 1.25 × 10−5 , max |N − 2| stays at 4–5 × 10−15
+and max |Z − (log(1 + λmin ) + log 2)| at 2–3 × 10−15 , with the orbit closing to 2.4 × 10−6 at the finest
+step. Residuals quoted at the 10−15 level are at the double-precision floor and are not physical
+uncertainties.
+Remark 12 (The branch condition is not a technicality). Repeating the computation with η = 0
+breaks it, and breaks it for the stated reason: the branch point of the logarithm then sits at the
+origin, which is inside the contour, so the integrand is not meromorphic in the enclosed region
+and the result is not the sum of the enclosed logarithms (measured minimum −0.580, against
+log 2 = 0.693 for the correct evaluation). The hypothesis under which the ledger is defined – a
+branch analytic on and inside Γ – is doing visible work here, and the orbit shows what its failure
+looks like. It is a branch condition, not a positivity condition, and the shift is what restores it.
+
+
+8       The symmetry broken: a genuine conical intersection
+Theorem 5 attributes the trivial holonomy to Z3 and therefore predicts that breaking the mass
+symmetry should produce the generic alternative. It does.
+
+                                                                 5
+Proposition 13 (Numerical evidence for a conical intersection at unequal masses). For m =
+(1, 2, 3) the two singular values coincide at isolated √ points of the shape sphere. At one of them,
+a = 0.845154255, ψ = 5.034139535, both equal 2 and the gap closes to 1.5 × 10−14 . On a
+circle of radius r about that point the gap is linear, gap/r = 2.16437, 2.16294, 2.16281, 2.16280
+at r = 10−2 , 3 × 10−3 , 10−3 , 3 × 10−4 , and the softest eigenvector transported once around returns
+negated: Z2 eigenline monodromy −1.000000 at every radius tested. The degeneracy is located
+numerically; no analytic proof of its existence or of the nonvanishing of the local Jacobian is offered
+here.
+Linear closing, sign flip, Berry phase π: the generic real-symmetric degeneracy in two parameters,
+appearing exactly when the protection is removed. The prediction was recorded before the test
+(UNEQUAL-CHECK-01).
+
+
+9    The shape manifold is a birefringent crystal
+The two singular values of M are two sheets of an index surface, so a point where they coincide is an
+optic axis, and the classification of such points is the classification of crystals. That correspondence
+is exact here, not decorative.
+Proposition 14 (Uniaxial, biaxial, and the symmetry plane). A grid search with local refine-     √
+ment over the whole sphere (BIAXIAL-01) finds: equal masses give two points, a = 1/ 2 at
+ψ = π/2, 3π/2, i.e. one axis meeting the sphere twice — the uniaxial case, with the touching
+forced by symmetry. Masses (1, 2, 3) give four points                      2              2
+                                                     √ in two pairs, at a = 5/7 and a = 2/7, both
+carrying coincident singular values of dΦ equal to 2 (equivalently λ1 = λ2 = 2) — two axes, the
+biaxial case. Masses (1, 1, 5/2), which retain one reflection, also give four points, but every one lies
+at ψ = π/2 or 3π/2: the axes are confined to the symmetry meridian. A grid search cannot certify
+that no further coincidences exist; “two axes” means two found for the tested mass family.
+Remark 15 (The crystallographic reading, and what it predicts). A uniaxial crystal has its sheets
+touching along a single symmetry-forced axis; a biaxial crystal has no such symmetry and exactly
+two isolated optic axes; and a crystal retaining one symmetry plane has both axes lying in it.
+The three rows of Proposition 14 are those three statements, so the reading is a crystallographic
+analogue with the same local geometry, not a claim of literal optics. The prediction that transfers
+is Hamilton’s: at a biaxial optic axis the sheets meet conically, so the surface normal — the ray
+direction — is undefined there, and a single incident ray refracts into a hollow cone.
+Proposition 16 (A circle of ray directions). Near an optic axis write the traceless part of M
+as a linear map J of the two shape coordinates; det J = −4.463, so the cone is nondegenerate.
+Approaching the axis from twelve equally spaced directions, the gradient of the lower sheet points in
+ten distinct directions, with |∇λ| ranging over 0.638 to 8.080 (CONICAL-RAY-01).
+So a single point of shape space admits a circle of ray directions rather than one. This is the only
+statement in the paper about what a trajectory would do rather than what an operator’s spectrum
+is, and it is the natural next computation.
+
+
+10     The rank drop is the smallest member of a family
+Proposition 17 (Collinear rank for N bodies). At a generic collinear configuration of N planar
+bodies, rank dΦ = N − 2, so the kernel also has dimension N − 2 in the (2N − 4)-dimensional shape
+space.
+
+                                                   6
+           equal masses: 1 axis                  m=(1,2,3): 2 axes                                       one point, a circle of rays
+
+
+                                                                                               325
+
+                                                                                               300
+
+
+
+
+                                                                         ray direction (deg)
+                                                                                               275
+
+                                                                                               250
+
+                                                                                               225
+
+                                                                                               200
+
+                                                                                               175
+           2 points on the sphere               4 points on the sphere                               0     100           200           300
+                                                                                                         direction of approach (deg)
+
+
+
+
+Figure 2: The crystal reading. Left and centre: coincidences of the two singular values on the shape
+sphere, two points for equal masses (one optic axis) and four for m = (1, 2, 3) (two axes). Right:
+the ray direction against the direction of approach at one axis — the gradient does not converge,
+which is what makes the refraction conical.
+
+Proof. Squared distances depend on the transverse offsets quadratically: ∂rij   2 /∂y ∝ (y − y ),
+                                                                                      k      i     j
+which vanishes identically when all y = 0. Every transverse direction is therefore in the kernel, and
+the transverse displacements number N − 2 after removing translation and the rotation that acts
+as yi ∝ xi .
+
+Verified for N = 3, . . . , 8: ranks 1, 2, 3, 4, 5, 6 against shape dimensions 2, 4, 6, 8, 10, 12 (LADDER-CHECK-01).
+At N = 3 a single direction collapses, which is the syzygy result of Sec. 3; for larger N several
+collapse at once, so the three-body case is the unusually clean member rather than the repre-
+sentative
+        √ one. The regular polygons carry structured degeneracies of their own — the square
+gives {  8, 2, 2, 2} with a threefold    degeneracy that splits linearly under perturbation, the pentagon
+ p      √ p          √         p      √ p           √
+{ 5 + 5, 5 + 5, 2, 2, 5 − 5, 5 − 5} in three pairs.
+
+
+11     Transient amplification under the chosen compression
+The orbit is linearly stable, which is a statement about eigenvalues. Non-normal operator theory
+supplies a second, independent rate, and it is the one that governs finite perturbations over one
+period.
+
+Proposition 18 (Measured). In mass-weighted Jacobi coordinates — where translation and boost
+are absent by construction and the Euclidean norm is the kinetic-energy norm — perturbations
+restricted to the energy and angular-momentum level set and measured modulo the time-shift and
+rotation directions are amplified by 45.7 in energy, 6.8× in amplitude, within one period, returning
+to 9.6 at the end. Energy is conserved to 6.5 × 10−14 and angular momentum to 2.2 × 10−14
+(TB-TRANSIENT-03).
+
+The amplification is timed by the shape: the mean gain in the quartile of the orbit closest to syzygy
+is 10.58, and in the quartile farthest from it 26.10. The burst lives on the triangular configurations,
+not at the wall — which is what Sec. 6 requires, since at syzygy the transport form is degenerate
+and there is no geometry left to amplify through.
+Remark 19 (What this is not). The quotient used is an orthogonal complement of the symmetry and
+integral directions, and that complement is not invariant under the flow. The object measured is
+therefore a compression of the propagator, not a restriction, and its eigenvalues are not the Floquet
+
+                                                         7
+multipliers; only the gain is quoted. The practical reading is nonetheless available: a perturbation
+of size ϵ reaches ≈ 7ϵ before the neutral multipliers return it, so the orbit’s usable basin is set by
+that excursion rather than by its linear stability.
+
+
+12     What is claimed
+Not a solution of the three-body problem. Not a new integral of motion in the classical sense: N
+and Z are functions of the shape alone, and Z varies smoothly along the orbit between log 2 and
+1.045. What is claimed is that they are insensitive to the degeneracy that destroys the metric layer,
+at machine precision, on a real solution, six times per period – and that this is the same ordering
+measured on synthetic operator families, now realised in celestial mechanics with no dial to turn
+by hand.
+    The remaining content is the anatomy: an invariant operator with an exact spectrum, two
+degeneracies correctly separated, an equilateral degeneracy that is quadratic rather than conical
+and therefore carries no geometric phase, a cos4 law identified as a fold normal form and there-
+fore universal, a transport form pinched everywhere on the regular stratum by two independent
+mechanisms, a genuine conical intersection the moment the mass symmetry is broken, the uniax-
+ial/biaxial classification with its optic axes located, the collinear rank law for all N , and a transient
+amplification of the figure-eight that its linear stability does not predict.
+
+
+13     Open
+   1. The relation a21 + a22 = 1 between the two optic axes, and the exact rationals a2 = 5/7, 2/7
+      at m = (1, 2, 3) against a total mass of 6. Observed to the printed digits; not derived.
+
+   2. A closed form for the regular-N -gon spectra. The hexagon’s spectrum contains the pentagon’s
+      values, which a table of special cases would not do.
+
+   3. Proposition 8 predicts a different exponent at an A3 cusp. The equal-mass shape sphere has
+      folds only; where the first cusp appears is not known.
+
+   4. The ledger on the divisor, where the pairing B of Theorem 9 is undefined and the count is
+      the only surviving object.
+
+   5. A genuinely reduced monodromy for Sec. 11: the quotient used there is an orthogonal com-
+      plement and therefore a compression, not a restriction, so its spectrum is not the Floquet
+      spectrum. The symplectic complement inside ker dE ∩ ker dL would make it one.
+
+   6. Conical refraction at the level of trajectories rather than of ray directions: integrate an orbit
+      into an optic axis and ask what the reduced dynamics does there.
+
+
+References
+ [1] D. G. Kendall, Shape manifolds, Procrustean metrics, and complex projective spaces, Bull.
+     London Math. Soc. 16, 81 (1984).
+
+ [2] R. Montgomery, The three-body problem and the shape sphere, Amer. Math. Monthly 122,
+     299 (2015).
+
+
+
+                                                    8
+ [3] A. Chenciner and R. Montgomery, A remarkable periodic solution of the three-body problem
+     in the case of equal masses, Ann. of Math. 152, 881 (2000).
+
+ [4] G. E. Roberts, Linear stability of the figure-eight orbit in the three-body problem, Ergodic
+     Theory Dynam. Systems 27, 1947 (2007).
+
+ [5] F. D. Murnaghan, A symmetric reduction of the planar three-body problem, Amer. J. Math.
+     58, 829 (1936).
+
+ [6] G. Lemaı̂tre, The three body problem, NASA CR-110 (1964).
+
+ [7] W. R. Hamilton, Third supplement to an essay on the theory of systems of rays, Trans. Roy.
+     Irish Acad. 17, 1 (1837); H. Lloyd, On the phenomena presented by light in its passage along
+     the axes of biaxal crystals, Phil. Mag. 2, 112 (1833).
+
+ [8] M. V. Berry and M. R. Jeffrey, Conical diffraction: Hamilton’s diabolical point at the heart
+     of crystal optics, Prog. Optics 50, 13 (2007).
+
+ [9] M. V. Berry, Quantal phase factors accompanying adiabatic changes, Proc. Roy. Soc. Lond. A
+     392, 45 (1984).
+
+[10] V. I. Arnold, Catastrophe Theory, 3rd ed., Springer (1992); H. Whitney, On singularities of
+     mappings of Euclidean spaces, Ann. of Math. 62, 374 (1955).
+
+[11] T. Kato, Perturbation Theory for Linear Operators, Springer (1995).
+
+[12] I. C. Gohberg and M. G. Kreı̆n, Introduction to the Theory of Linear Nonselfadjoint Operators,
+     Amer. Math. Soc. (1969).
+
+[13] L. N. Trefethen and M. Embree, Spectra and Pseudospectra, Princeton University Press (2005).
+
+[14] G. H. Golub, Some modified matrix eigenvalue problems, SIAM Review 15, 318 (1973).
+
+
+
+
+                                                9
+
