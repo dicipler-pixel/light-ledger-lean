@@ -218,3 +218,37 @@ sits `11%` above the floor for every `L`.
 Both are guard-rails with exact numbers rather than progress: `0.9877` and `1` are far from `8/9`, whose
 content is the `8/(9m²)` regime. Their value is that any future general theorem must reproduce these two
 values on these two families, which is a cheap and sharp test of any candidate proof.
+
+## The floor is now proved for `m ≤ 4`, every `R` and every `L`
+
+Swarm member m1 closed the small-`m` end: for every admissible system with `m ≤ 4` — **all** `R`, **all**
+`L`, all symmetric kernels, weights and real covering-feasible `w` — `ab ≥ 8/9`. Certified uniform bounds:
+
+| `m` | certified lower bound on `ab` | cells (dual / outside) |
+|---|---|---|
+| 3 | `13947616362764942801163/15625000000000000000000 = 0.8926474472169563` | 325 / 970 |
+| 4 | `223172787906983286973293/250000000000000000000000 = 0.8926911516279331` | 296 / 957 |
+
+`m = 1, 2` are elementary with `ab ≥ 1`. This subsumes the earlier `R = 1`, `m = 4` theorem.
+
+**The mechanism, and the identity that makes it work.** All symmetric `4`-kernels are `p(s) = (s, 1/2−s,
+1/2−s, s)`, so
+
+$$P(s) = 2s^2 + 2(\tfrac12 - s)^2 = 4s^2 - 2s + \tfrac12
+\quad\Longrightarrow\quad P = 4\nu - 2\mu + \tfrac12,$$
+
+**affine in the moments** `μ = E s`, `ν = E s²`. A *common* nonnegative convolution multiplier therefore
+gives a bound `ab ≥ mP − 2P·R_z(μ, ν)` depending on the mixture only through `(μ, ν)`, and the achievable
+moment domain is a two-dimensional curved region which the certificate covers by exact rectangles, minimising
+the resulting quadratic exactly on each. I verified the affine identity myself; `verify_all.py` passes with
+the cell counts and least bounds above.
+
+**Independent check of the statement, and a note on tightness.** My own random search over mixtures at
+`m = 4` (400 draws per `R`, `R ≤ 6`, `L ∈ {1,2,4,8}`, my own NNLS inner solve) finds nothing below
+`0.925949`. So the certified `0.89269` is valid and about **3.6% loose** — the true `m = 4` infimum looks
+near `0.926`. Not a defect (only `> 8/9` is needed), but do not read `0.8927` as the infimum.
+
+**Why it matters for what comes next.** This is a base case, not the floor: the content of the floor is at
+large `m`, where mixtures drive the excess toward `8/(9m²)`. But an induction or a scaling argument in `m`
+now has an honest starting point, and `m ≤ 4` is settled in the strongest available sense — every system, not
+a family.
