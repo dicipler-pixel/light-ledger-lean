@@ -326,7 +326,7 @@ this family is over. Evidence in [`L1_analytic/`](L1_analytic/README.md).
 
 **A certificate the project built itself.** The `0.9428095` certificate is *supplied upstream*; the project
 verified it but never constructed it. On 30 Nov a 16-kernel system at `m = 32`, `L = 4` was built here with
-only **129 covering inequalities**, `a = 341/256`, `b = 0.6679687867255725`, giving `γ = 0.9432684` — below
+only **129 covering inequalities**, `a = 341/256`, `b = 0.6679687867255725`, giving `γ ≤ 0.9432684124591` — below
 Hou–Zhao's certified `0.9434925907` and verifiable in `Fraction` arithmetic from the stored boundary matrix
 alone. Not a new best (it is worse than `0.9428095`), but the first end-to-end demonstration that this
 project's own code can construct a certificate beating the published record.
@@ -484,7 +484,7 @@ And what is now known *about* it, each item checked here:
 * **Nothing computed anywhere goes below `8/9`**, and nothing proves it either.
 * **`L = 12` is load-bearing**; truncation to `L' ≤ 11` breaks a covering inequality.
 
-Two side-products worth keeping: COT's `1.88607` improves to `1.8860636` with an exact certificate
+Two side-products worth keeping: COT's `1.88607` improves to `1.8860636456` (`1.886063646` is a safe bound; `1.8860636` is not) with an exact certificate
 (`L1_analytic/cot_wt/`), and the project now owns a *self-built* certificate at `γ = 0.9432684` with only 129
 covering inequalities, beating Hou–Zhao's certified `0.9434926` (`L1_analytic/small_cert/`).
 

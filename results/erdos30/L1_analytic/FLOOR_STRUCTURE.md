@@ -36,7 +36,25 @@ Hence `a(n) + b*(n) = 2` for every `n` — the certificate sits on a line — an
 
 $$\boxed{\lim_{n\to\infty}\gamma(n) = \frac{2\sqrt2}{3}}$$
 
-with `γ² − 8/9 = 2/(9n²) − 1/(9n⁴)`, which at `n = 512` is `+8.477e−7`. That is precisely where the
+> **CORRECTION, 30 Nov — `S*(n)` above is not exact.** An external review of this archive pointed out that
+> `S*(2) = 47.5` fails, and it is right: the exact optimum is `S*(2) = 95/2 + Δ` with
+> `Δ = 19707920018012491193281/987956040175985667779031672128886664903005082 ≈ 1.9948175×10⁻²³`, and at `n = 3`
+> the defect is `≈ 2.9057×10⁻²⁵`. I reproduced `Δ` to its last digit with an independent exact rational
+> active-set on the `n = 2` primal–dual pair, from scratch (`S = b'M⁻¹b` over the orthant `y ≥ 0`), and got the
+> same fraction the review printed. So:
+> * `S*(n) = 24n − n/3 + 1/(3n)` is an **asymptotic** formula with a positive error `Δ(n)`, not an identity;
+> * **`a(n) + b*(n) = 2` is false** at order `10⁻²³`;
+> * and the way this file reached "exact" was an SLSQP match to nine decimals — which cannot distinguish `Δ`
+>   from zero. That is the error class this project keeps producing: a numerical agreement recorded as an
+>   identity.
+>
+> **What survives untouched:** the limit `2√2/3`, every quoted constant (`Δ` moves `γ²` by ~`10⁻²³`), the
+> algebra in §3 for `a` and `b`, and the conclusion that the November certificate is the `n = 512` member of
+> this family. The review also found 130,816 positive entries of the stored `n = 512` boundary that appear in no
+> covering constraint — I have **not** verified that, and it would only strengthen the point that "the boundary
+> vectors are exactly optimal" is unproved.
+
+with `γ² − 8/9 = 2/(9n²) − 1/(9n⁴)` **to leading order**, which at `n = 512` is `+8.477e−7`. That is precisely where the
 certificate's `γ = 0.9428094912` sits above `2√2/3`. So the coincidence is not a coincidence: the
 certificate is the `n = 512` member of a family whose limit is `2√2/3`.
 
@@ -55,9 +73,11 @@ certificate is the `n = 512` member of a family whose limit is `2√2/3`.
    | 3 | 216 × 73 | 71.111111111 | 71.111… | 0.703704 | 0.703703… | 0.912208505 | 0.912208505 |
    | 4 | 384 × 97 | 94.750000000 | 94.75 | 0.687500 | 0.6875 | 0.902343750 | 0.90234375 |
 
-   Minimum constraint value `−9×10⁻¹⁵`, i.e. feasible to solver precision. So the closed form is the true
-   optimum of the stated problem at every `n` I could check, by a method (primal QP) different from the
-   member's (dual/NNLS probe).
+   Minimum constraint value `−9×10⁻¹⁵`, i.e. feasible to solver precision. ~~So the closed form is the true
+   optimum of the stated problem~~ **This inference was wrong — see the correction in §2.** The primal QP agreed
+   with the closed form to every digit it printed, which is exactly why it could not detect a defect of order
+   `10⁻²³`; the method was sound (primal QP, independent of the member's dual/NNLS probe) and the conclusion was
+   still false.
 
 3. **The one place the member's own first guess was wrong, and it is a scope correction for the record.**
    A *single smooth* kernel already beats the classical `c = 1`: at `m = 8`, `L = 2` with a centred
@@ -69,7 +89,8 @@ certificate is the `n = 512` member of a family whose limit is `2√2/3`.
 
 ## 4. What this does and does not settle
 
-**Settled.** `2√2/3` is attained as a limit by an explicit family, with exact closed forms, and the
+**Settled.** `2√2/3` is attained as a limit by an explicit family (the limit, and the algebra for `a` and `b`, are
+upheld by the §2 correction; `S*` itself is asymptotic, not exact), and the
 November certificate is that family's `n = 512` optimum. The number now has a derivation rather than a
 provenance anecdote.
 

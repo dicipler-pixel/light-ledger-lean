@@ -13,6 +13,13 @@ vector-valued smoothing method. Unrefereed, second-hand, previously untested.
 
 **What is now known.**
 
+* **The published record has moved, and this file must not imply otherwise.** The live optimisation-constants
+  table (5a) now lists `0.942809048611`* [Nutz26, 27 Nov 2026] — a symmetric Hou–Zhao certificate at
+  `n = 4096, m = 8192, L = 12`, with 98,305 exact 256-bit checks and a Lean 4.33.1 covering proof. The gap ratio
+  it quotes, `63.96×`, is `(4096/512)²`, so it is the *same family* one generation further out; that is an
+  independent confirmation of the family formula and it means the `n = 512` value below is **not** the current
+  best. Likewise this project's own `0.9432684` certificate is beaten by [Mad26]'s `0.943260253` on the same
+  `m=32, L=4` grid.
 * **The number is not a mystery.** The project's certificate is the `n = 512` member of an explicit family
   whose optimum is closed-form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`,
   `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`. Hence `2√2/3 = lim γ(n)` exactly, and the certificate's `4.5×10⁻⁷` excess
@@ -31,12 +38,12 @@ vector-valued smoothing method. Unrefereed, second-hand, previously untested.
   average" points the wrong way.
 * **The claim's three equivalent forms:** `9(m+2S−2N)P ≥ 8`; `Φ ≥ Lm − m/2 + 4m/(9a)`; and the linear family
   `t·a + b ≥ 2√(8t/9)` for all `t`, tangent at `(a,b) = (4/3, 2/3)`.
-* **A certified improvement of a published constant:** COT's `1.88607` improves to `1.8860636` by an explicit
+* **A certified improvement of a published constant:** COT's `1.88607` improves to `1.8860636456` (a safe upper bound is `1.886063646`; `1.8860636` rounds the wrong way) by an explicit
   strong WT-triple (`4αβ = 3.5572360752 < 1.88607²`, `k₀ = 482.35 ≤ 483`), verified here in exact rationals.
 * **The first effective version of the project's coefficient:** `h(N) ≤ N^{1/2} + 0.9428094912N^{1/4} + 0.4483`
   for all `N ≥ 35⁴ = 1 500 625`, by three Bernstein-certified rounds; `0.4455` at `10^8`, `0.4446` at `10^12`.
   Beats every published row that carries an additive constant, including COT's large-`k` `0.94304N^{1/4}+0.44466`.
-* **A certificate the project built itself:** 16 kernels, 129 covering inequalities, `γ = 0.9432684`, beating
+* **A certificate the project built itself:** 16 kernels, 129 covering inequalities, `γ ≤ 0.9432684124591` (not `0.9432684`, which rounds the wrong way), beating
   Hou–Zhao's certified `0.9434926`; verified from the stored boundary matrix alone.
 
 **What is not known.** The floor itself. Every route tried terminates at `3/2` or at `2` in the relevant
@@ -53,7 +60,10 @@ family saturates the optimum in `m`. And a statement that the multiplier orbit i
 ## 2. Erdős 30 — the gap lane and the projection bound
 
 **The `M(q)` quantity.** For the Singer `(v,k,1)` set `D ⊂ ℤ/v`, `M(q) = max_{d|v} max_{u∈(ℤ/d)*}
-cyc_d(u·π_d(D))`, and every unit image of the Singer ruler has largest gap `≥ M(q)`.
+cyc_d(u·π_d(D))`. **`M` is a MAXIMUM over unit images, so it constrains no single image**: the earlier wording
+here ("every unit image of the Singer ruler has largest gap `≥ M(q)`") was a category error, and an external
+review refuted it with an exact instance (`q=277`: one image has gap `1507` against `M = 1612`). The original
+statement was an existence claim; this summary had turned it into a universal one.
 
 * **Computed for all 56 `p_min = 3` cases**, verified three times independently. Minimum `0.42830009` at
   **`q = 16`**; mean `0.7414`; median `0.7389`; `q = 277` gives `1.0348` and `q = 409` gives `1.0022`. The

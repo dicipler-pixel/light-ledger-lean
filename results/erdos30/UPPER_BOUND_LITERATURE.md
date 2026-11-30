@@ -90,7 +90,7 @@ text, the COT PDF, zbMATH records for BFR/O'Bryant/CHO), which is what this file
   else's better certificate.
 * **30 Nov: the project now owns a certificate, just not the best one.** Swarm `smx34t3pt` member m8 built,
   from scratch, a 16-kernel system at `m = 32`, `L = 4` with only **129 covering inequalities** and
-  `γ = 0.9432684 < 0.9434925907` (Hou–Zhao's certified value). I verified it independently from the stored
+  `γ ≤ 0.9432684124591 < 0.9434925907` (Hou–Zhao's certified value). I verified it independently from the stored
   boundary matrix in `Fraction` arithmetic: all 129 inequalities hold, minimum exactly `1` at `q = 128`,
   `a = 341/256`, `b = 0.6679687867255725 > 0`. It is worse than `0.9428095`, so it is not a new internal
   best — its value is that the machinery is now demonstrated end to end at a size anyone can audit, by this
@@ -203,7 +203,7 @@ corrected.)*
 What does bound a Singer image's largest gap is the **diameter** theorem, read through `diam = v − Γ`:
 `Γ ≤ 1.89k^{3/2} − k + 1` for every `k`, `1.88607k^{3/2} − k + 1` for `k ≥ 483`. That beats the Fejér cap
 from `q = 97`, and **30 Nov it was improved in the sixth digit**: a certified strong WT-triple with
-`4αβ = 3.5572360752 < 1.88607²` and `k₀ = 482.35` gives `b = 1.8860636`, so `Γ ≤ 1.886064k^{3/2} − k + 1` —
+`4αβ = 3.5572360752 < 1.88607²` and `k₀ = 482.35` gives `b = 1.8860636456` (safe bound `1.886063646`), so `Γ ≤ 1.886064k^{3/2} − k + 1` —
 see §9. The Delsarte LP showing that no nonneg positive-definite test function can get below `2` is in
 [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md) §3.
 
