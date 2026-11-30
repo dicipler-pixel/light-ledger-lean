@@ -1258,3 +1258,50 @@ quotient, Bonferroni to order `O(log q)`) each reduce the prime-`v` companion to
 plus the flat Fourier magnitudes `|D̂(s)|² = q` provably cannot. That three-way agreement is now the
 strongest statement in the record about what is missing, and it should be quoted instead of the older,
 vaguer "the finite-field structure must be used".
+
+### §25. What is actually missing, named five times over (`smx33c7rz`, judged)
+
+Five accepted directions reached the same missing input by five different routes. This is the most
+informative thing the lane has produced, and it should replace the older vague "the finite-field structure
+must be used".
+
+| route | member | the missing input, in its own language |
+|---|---|---|
+| trace products / Nullstellensatz | m4 | `∏_{j<r} Tr(zU^j) ≢ 0` mod `(X^q−X, Y^q−Y, Z^q−Z)`: a nonvanishing witness |
+| interval folds | m7 | `Pr(N=0) > 0` at `L ≈ η n log q/k`: the third factorial moment |
+| cyclotomic quotient | m3 | `π(J_R)A⁻¹ ≠ G`, i.e. Bonferroni `B_T > 0` at odd `T = O(log q)`: joint moments to order `log q` |
+| projected autocorrelation | m8 | **`A_n(t) = 3` for all `t ≠ 0`** (equivalently `|n̂(b)|² = q`), and whether it *suffices* |
+| discriminants / degree | m6 | log-discriminant is exactly `log v` for every unit image, so no discriminant argument can see gaps |
+
+**The sharpest of the five is m8's**, because it is stated as an identity that the real Singer projections
+satisfy unconditionally and that a counterexample can fail:
+
+$$\sum_a n_a^2 = q+3, \qquad A_n(t) = \sum_a n_a n_{a+t} = 3 \quad\text{for every } t \ne 0 \bmod d .$$
+
+Both verified by me on six real Singer cases (`q = 4, 7, 16, 19, 25, 37`): the off-diagonal value set is
+literally `{3}`, and Fourier inversion gives `A_n(t) = ((q+1)² − q)/d = v/d = 3` ✓. So condition (1) is a
+*consequence* of the Singer property, available to any proof, and the question is whether it suffices.
+
+**m8's no-go shows the axioms do not suffice.** Rebuilt from its layer definition
+(`S = {0} ∪ ⋃_f {d/f · y : gcd(y,f) = 1}`) and verified exactly:
+
+| `q` | `d` | `Σφ(f)` | `|S|` | `Σn²` | `cyc_d(S)` | vs `q/2` |
+|---|---|---|---|---|---|---|
+| 1369 | 625177 | 1368 = q−1 | 1369 = q | 1372 = q+3 | 938 | above |
+| 2557 | 2180269 | 2556 = q−1 | 2557 = q | 2560 = q+3 | **1261** | **below** (1278.5) |
+
+Both have the correct support size, one double class, the correct Lemma A moment, and are invariant under
+*every* unit — a strictly stronger hypothesis than the Singer projections satisfy — yet have max gap `O(q)`.
+They fail only `A_n(t) = 3`. So the axioms plus Frobenius invariance cannot give a logarithmic gap, and
+**the open question of this lane is now exactly: does `A_n(t) = 3` for `t ≠ 0`, together with the occupancy
+data, force a gap `≥ c q ln q`?** That is a clean, self-contained question about a set `S ⊂ Z_d` with `|S| = q`,
+one double class, and flat off-diagonal autocorrelation — no difference sets, no primes, no prime powers.
+
+**m6's exact qualifications, verified.** At `q = 19`, `d = 127`, the good starts (starts `a ∈ Z_d` whose
+projected `L`-window some unit image misses) are exactly `{20, 81}` at `L = 27` and **none** at `L = 28` — the
+gcd criterion reproduces the `27 → 28` transition exactly. At `q = 16`, `d = 91`, window class `{78}`: exactly
+**36** multipliers in `(Z/91)^*` are bad, against the naive union bound `|I||S| = 16` — the nonunit-kernel
+correction, and a genuine failure of the union-bound intuition. *(Convention: m6 calls these "bad units"; they
+are multipliers in `(Z/d)^*`, and the count over units mod `v` is `72` because the kernel of
+`(Z/273)^* → (Z/91)^*` has order 2. `π_d(uD) = (u mod d)·π_d(D)` depends only on `u mod d`, so the reduced
+count is the right one for a projected question.)*
