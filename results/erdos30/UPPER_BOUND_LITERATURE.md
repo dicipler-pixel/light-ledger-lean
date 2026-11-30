@@ -89,12 +89,19 @@ text, the COT PDF, zbMATH records for BFR/O'Bryant/CHO), which is what this file
   verification is this project's. So the project does not currently *own* a record — it has verified someone
   else's better certificate.
 * The claimed sharp floor of the entire vector-valued smoothing method is `2√2/3 = 0.9428090416`, from an
-  **unrefereed** report (Akwei, quoted second-hand). The certificate sits `4.5×10⁻⁷` above it. If that floor
-  is right, `c ≥ 0.9428` is the end of the road for this family and the prize needs a different method —
-  which is what `L1_analytic/README.md` already concludes.
-* **Nobody has checked that floor.** It is the single highest-leverage unverified statement in the tree: it
-  decides whether the family is finished or has room, and it is a statement about a finite-dimensional
-  optimisation problem, so it is checkable.
+  **unrefereed** report (Akwei, quoted second-hand). **30 Nov: this is no longer a mystery number.** The
+  certificate is the `n = 512` member of an explicit family — kernels the centred uniform boxes with weights
+  `λ_ℓ = 4ℓ³/n⁴`, `m = 2n`, `L = 12` — whose optimum has the closed form `a = (4n²−1)/(3n²)`,
+  `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so `a + b = 2` and
+  `γ² = 8/9 + 2/(9n²) − 1/(9n⁴) → 8/9`. Hence **`2√2/3` is exactly `lim_n γ(n)`**, and `γ² − 8/9 = +8.477e−7`
+  at `n = 512` is that formula, not a coincidence. I verified the algebra and re-solved the underlying
+  quadratic program independently at `n = 2, 3, 4` (values `47.5`, `71.111…`, `94.75`; the closed form
+  matches to 9+ digits). See [`L1_analytic/FLOOR_STRUCTURE.md`](L1_analytic/FLOOR_STRUCTURE.md).
+  What is still **not** checked is the floor over the whole class: whether `γ ≥ 2√2/3` for *every* admissible
+  system. That is now the single scalar inequality `9(m+2S−2N)P ≥ 8`, and since this family saturates the
+  limit from above, **any refutation must change the kernel mixture**. No floor can be an artefact of
+  `w ∈ [0,1]`: `w` is real and unbounded in Theorem 2.1. And a single-component reduction is unavailable,
+  because `b > 0` is constrained only in total.
 
 ## 5. What a swarm must not redo
 
@@ -111,8 +118,10 @@ Closed, with the reason, and none of it should be re-attempted:
 
 Three live questions, in decreasing order of how much they could move:
 
-1. **Is `2√2/3` the true floor of the vector-valued smoothing family?** Unverified, decision-relevant,
-   finite-dimensional, and it decides whether `c` can go below `0.9428` by this method at all.
+1. **Is `2√2/3` the true floor of the vector-valued smoothing family?** **Half answered 30 Nov**: it is
+   exactly `lim_n γ(n)` for an explicit family with closed-form `a(n), b*(n)`, and the certificate is that
+   family's `n = 512` optimum. What remains is the floor over the whole class, now the single inequality
+   `9(m+2S−2N)P ≥ 8`. Finite-dimensional, decision-relevant, and no longer mysterious.
 2. **Can the *diameter* constant `1.88607` be improved** (COT's `s_k ≤ 1.88607k^{3/2}` for `k ≥ 483`)?
    This is the formulation that maps onto the prize, and COT's convex-programming route is new.
 3. **COT's upper bound on the largest gap of a near-optimal ruler** — the one literature item that touches

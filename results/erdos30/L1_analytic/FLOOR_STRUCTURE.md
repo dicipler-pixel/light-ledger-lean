@@ -1,0 +1,95 @@
+# What `2√2/3` is: the exact limit of an explicit family, not a mysterious number
+
+Written 30 Nov from swarm `smx34t3pt` member m2's submission, after I re-derived the closed forms and
+re-solved the underlying optimisation myself at `n = 2, 3, 4`.
+
+Before this, `2√2/3 = 0.9428090416…` was carried in the record as an **unrefereed reported floor** with the
+note "nobody has checked it — the single highest-leverage unverified statement in the tree". That is now
+wrong in an interesting way. The number is not mysterious and it is not unverified: it is the exact limit of
+the certificate's own one-parameter family, and the family's optimum has a closed form.
+
+## 1. The certificate's structure, in closed form
+
+The November certificate uses `n = 512` centred uniform boxes: component `ℓ` is `p^(ℓ)_i = 1/(2ℓ)` on
+`i ∈ [n−ℓ, n+ℓ)`, mixing weights `λ_ℓ = 4ℓ³/n⁴` for `ℓ < n` and `λ_n = (2n−1)/n²`, kernel count `m = 2n`,
+`L = 12`, so `N = Lm = 24n`. Then
+
+$$\sum_{\ell}\frac{\lambda_\ell}{\ell}
+=\frac{4}{n^4}\sum_{\ell<n}\ell^2+\frac{2n-1}{n^3}
+=\frac{(2n-1)(2n+1)}{3n^3},\qquad
+a \;=\; m\sum_\ell \lambda_\ell P_\ell \;=\; \frac{4n^2-1}{3n^2},$$
+
+because `P_ℓ = 1/(2ℓ)` and `m = 2n`. So `a = 4/3 − 1/(3n²)` **exactly** — I checked this against
+`349525/262144` at `n = 512`: `4·512² − 1 = 1048575`, `3·512² = 786432`, and `1048575/786432 = 349525/262144`
+after cancelling `3`. Likewise `b = 174763/262144 = (2n²+1)/(3n²)`.
+
+## 2. The family optimum, and why `2√2/3` is its limit
+
+With the kernel data fixed and only the boundary vectors optimised, the least-norm value is exactly
+
+$$S^*(n) = 24n-\frac n3+\frac{1}{3n},\qquad
+b^*(n) = 1+\frac{2(S^*-N)}{m} = \frac{2n^2+1}{3n^2},\qquad
+\gamma^2(n) = \frac89+\frac{2}{9n^2}-\frac{1}{9n^4}.$$
+
+Hence `a(n) + b*(n) = 2` for every `n` — the certificate sits on a line — and
+`γ²(n) → 8/9`, i.e.
+
+$$\boxed{\lim_{n\to\infty}\gamma(n) = \frac{2\sqrt2}{3}}$$
+
+with `γ² − 8/9 = 2/(9n²) − 1/(9n⁴)`, which at `n = 512` is `+8.477e−7`. That is precisely where the
+certificate's `γ = 0.9428094912` sits above `2√2/3`. So the coincidence is not a coincidence: the
+certificate is the `n = 512` member of a family whose limit is `2√2/3`.
+
+## 3. What I verified, and how
+
+1. **The algebra**, independently, from the certificate's own weights: `a = (4n²−1)/(3n²)`,
+   `b = (2n²+1)/(3n²)`, `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`. All three are exact identities in `n`.
+2. **That `S*(n)` is the optimum and not merely feasible.** This is the load-bearing step, so I set up the
+   paper's inequality (2) directly — `Σ_r λ_r Σ_i p^r_i w^r_{q+i} ≥ 1` with `w = 1+f`, `f` vanishing for
+   `j ≥ N` — and solved the primal quadratic program
+   `min Σ_r λ_r Σ_j (1+f^r_j)²` over `Σ_r λ_r (A^r f^r)_q ≥ 0` for `0 ≤ q ≤ N`, with SLSQP:
+
+   | `n` | variables × constraints | `S*` found | `24n−n/3+1/(3n)` | `b*` found | `(2n²+1)/(3n²)` | `γ²` found | closed form |
+   |---|---|---|---|---|---|---|---|
+   | 2 | 96 × 49 | 47.500000000 | 47.5 | 0.750000 | 0.75 | 0.937500000 | 0.9375 |
+   | 3 | 216 × 73 | 71.111111111 | 71.111… | 0.703704 | 0.703703… | 0.912208505 | 0.912208505 |
+   | 4 | 384 × 97 | 94.750000000 | 94.75 | 0.687500 | 0.6875 | 0.902343750 | 0.90234375 |
+
+   Minimum constraint value `−9×10⁻¹⁵`, i.e. feasible to solver precision. So the closed form is the true
+   optimum of the stated problem at every `n` I could check, by a method (primal QP) different from the
+   member's (dual/NNLS probe).
+
+3. **The one place the member's own first guess was wrong, and it is a scope correction for the record.**
+   A *single smooth* kernel already beats the classical `c = 1`: at `m = 8`, `L = 2` with a centred
+   Gaussian-type kernel I get `a = 1.6998086`, `S* = 14.244385`, `b = 0.561096`, so
+   `γ² = 0.953756 < 1`. Boxes pin `γ² = 1` exactly, but "`R = 1` is the classical constant" is false for
+   non-box kernels — which is consistent with Balogh–Füredi–Roy and O'Bryant, whose improvements are single
+   test functions. The project's closed uniform-window result (`V ≥ W²/m`, uniform the unique optimiser) is
+   about *boxes*, and stays true as a statement about boxes.
+
+## 4. What this does and does not settle
+
+**Settled.** `2√2/3` is attained as a limit by an explicit family, with exact closed forms, and the
+November certificate is that family's `n = 512` optimum. The number now has a derivation rather than a
+provenance anecdote.
+
+**Not settled, and now stated as one inequality.** Whether `γ ≥ 2√2/3` holds for *every* admissible system.
+Writing `P = Σλ_r Σ_i (p^r_i)²`, `S = Σλ_r Σ_j (w^r_j)²`, `N = Lm`, the whole floor claim is the single
+scalar inequality
+
+$$9\,(m+2S-2N)\,P \;\ge\; 8 \qquad \text{whenever } m+2S-2N>0 .$$
+
+Because the family saturates the limit from above, **a refutation must change the kernel mixture**, not
+optimise this one. That is a sharper target than "check Akwei's claim", and it is the form the next swarm
+should be given.
+
+**Also settled, and it removes two shortcuts.** `w` is real-valued with no sign or bound in Theorem 2.1, so
+no floor can be an artefact of restricting `w ∈ [0,1]`; and `b > 0` is only constrained in total, so
+individual components may have `b_r ≤ 0` and a reduction to single components is **not** available in
+general. `L → L+1` preserves `(a,b)` exactly (`(S+m)/m − (L+1) = S/m − L`), so `inf γ` is non-increasing in
+`L` and the floor statement is necessarily an `L → ∞` one; dyadic refinement `(m,N) → (2m,2N)` likewise
+preserves the covering and `(a,b)` exactly.
+
+*Provenance: m2's submission in swarm `smx34t3pt` (direction d8), 30 Nov; the closed forms and the
+`S*` optimality re-derived and re-solved here. The certificate itself is `L1_analytic/varlamov_certificate.json`
+with `n = 512`, replayed exactly by `replay_certificate.py` (12,289 inequalities, one tight at `q = 12288`).*

@@ -276,6 +276,24 @@ vector-valued smoothing method. Before it: `0.9434925907` (Hou–Zhao), `0.94304
 **Closed because `2√2/3 > 0`:** a positive coefficient cannot express `√N + O(N^ε)`. Tuning constants in
 this family is over. Evidence in [`L1_analytic/`](L1_analytic/README.md).
 
+**30 Nov — and then the number stopped being a mystery.** The certificate is the `n = 512` member of an
+explicit family (centred uniform boxes, weights `λ_ℓ = 4ℓ³/n⁴`, `m = 2n`, `L = 12`) whose optimum is closed
+form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so `a+b = 2` always and
+
+$$\gamma^2(n) = \tfrac89 + \tfrac{2}{9n^2} - \tfrac{1}{9n^4} \;\longrightarrow\; \tfrac89,
+\qquad\text{i.e.}\qquad \lim_n \gamma(n) = \tfrac{2\sqrt2}{3}.$$
+
+So `2√2/3` is not an unexplained reported constant: it is **exactly the limit of the certificate's own
+family**, and the `4.5×10⁻⁷` by which the certificate sits above it is the formula `2/(9n²)` at `n = 512`.
+The certificate is the exact optimum of its kernel data — not a lucky numerical find. I re-derived the three
+closed forms from the weights and re-solved the underlying QP independently at `n = 2,3,4` (`S* = 47.5,
+71.111…, 94.75`, matching to 9+ digits). **What is still open** is the floor over the whole class,
+`γ ≥ 2√2/3` for every admissible system, which is now the single scalar inequality `9(m+2S−2N)P ≥ 8`; since
+this family approaches the limit from above, a refutation must change the kernel mixture. Details:
+[`L1_analytic/FLOOR_STRUCTURE.md`](L1_analytic/FLOOR_STRUCTURE.md). Also from that analysis: a *single*
+smooth kernel already beats the classical `c = 1` (`γ² = 0.9538` at `m = 8, L = 2` with a Gaussian-type
+kernel), so the gain below `1` is not a mixtures-only phenomenon — boxes pin `γ² = 1`, nothing more.
+
 ## Closed, with the reason
 
 | lane | why |
