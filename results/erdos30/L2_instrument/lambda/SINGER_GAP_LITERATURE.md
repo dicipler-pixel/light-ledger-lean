@@ -42,10 +42,15 @@ most `O(n^{3/4} log n)`, the log removable "with a little more care"; and the re
    literature's `Γ ≥ q + √q − 1` this already gives `s_k ≥ q + √q + k − 3 ≈ 2k`, i.e. the known
    `h(N) ≥ (1−o(1))√N` with an explicit linear saving. Every improvement of the *proved* gap is an
    improvement of the *proved* saving, and a proof of `Γ ≥ c q ln q` gives `s_k ≥ c k ln k`.
-4. **Our Fejér cap is competitive with the published upper bound and is explicit.** `Γ ≤ 2q^{3/2}+2`
-   for every unit image (proved here, `STATE.md` §5) against the published `O(n^{3/4} log n) =
-   O(q^{3/2} log q)`. Same order, no log, explicit constant. That is a small, checkable contribution
-   and it should be quoted that way — not as a new method.
+4. **Our Fejér cap has the same leading constant as a published theorem; what is ours is the lower-order term.**
+   `Γ ≤ 2q^{3/2}+2` for every unit image (proved here, `STATE.md` §5) against the published
+   `O(n^{3/4} \log n) = O(q^{3/2}\log q)`. **But the constant `2` is not new**: Carter–O'Bryant–Tao's
+   Corollary 1.6 (`(4−b)k^{3/2}+2` for a Sidon set of diameter `k²−bk^{3/2}`), applied to a cut Singer
+   set with `b = (k−1+Γ)/k^{3/2}`, already gives `Γ ≤ 2k^{3/2} − k/2 + 3/2`. The Fejér form is sharper
+   in the `O(q)` term (by `≈1.5q`) and elementary; that is the whole claim. See
+   [`GAP_CEILING.md`](GAP_CEILING.md). Note also that Cilleruelo's disputed `2√2` constant, if true,
+   would give `Γ ≤ √2 q^{3/2}` here — a factor `√2` below the cap — and no test function of the
+   Fejér/Delsarte type can reach it.
 
 ## What the lane should therefore claim, and nothing more
 

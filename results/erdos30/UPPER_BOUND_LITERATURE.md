@@ -49,6 +49,12 @@ Plus a survey that should be read before anything else: **Ruzsa, "Sidon sets fro
 yesterday", J. Lond. Math. Soc. 114 (2026), doi:10.1112/jlms.70702** ✓ (zbMATH review by J. Rué). Its §3 is
 exactly "refinements of the classical Erdős–Turán upper bound and recent progress on the second-order term".
 
+**Tried and blocked, 30 Nov:** the survey is CC BY 4.0 (stated in its zbMATH record) but its only full
+text is Wiley's `pdfdirect`, which answers `403`; OpenAlex reports `any_repository_has_fulltext: false`, so
+there is no repository copy, and Ruzsa's own publication list stops around 2005. **§3 remains unread.** Do
+not cite it as read. Its subject matter is covered by the primary papers this repo already holds (HZ full
+text, the COT PDF, zbMATH records for BFR/O'Bryant/CHO), which is what this file is built from.
+
 ## 3. The techniques, and where each one stops
 
 1. **Counting with a sliding window (Erdős–Turán / Lindström).** `r(x) = #{(a,b) : a+b = x}` over a window
@@ -145,6 +151,25 @@ settling the floor near `0.9428` would extend that conjecture.
 `SINGER_GAP_LITERATURE.md`, all three of which carried the short form. So `Γ ≥ c q ln q` gives
 `s_k ≥ c k ln k + k − 1`, and the gap between the two literatures' `4k^{3/2}` (largest gap, COT) and
 `1.886k^{3/2}` (diameter, COT) is a factor `2.12` — the largest-gap statement is the weaker of the two.
+
+**One more thing in their text, which is a named open problem and was not in our record.** The remark
+after Corollary 1.6, quoted verbatim:
+
+> "In the case of Sidon sets (that is, `γ = 1`), Cilleruelo [8] gave a result of this form without an
+> explicit constant, and later [9] claimed the stronger bound `max_{1≤ℓ<k}(a_{ℓ+1}−a_ℓ) ≤ (2√2 − b)k^{3/2}
+> + O(k)` with an incorrect proof. We suspect that the latter result is still true, and that a variant of
+> our argument could extend that result to `γ`-Golomb rulers."
+
+So the largest-gap constant has three values in play: **`4` proved** (COT Cor 1.6, tight inside their WT
+framework by Theorem 5.5), **`2√2 ≈ 2.828` claimed with a faulty proof** (Cilleruelo) and **`√2`
+conjectural** (which is what `2√2` becomes when you impose the Singer self-consistency, since
+`Γ ≤ (2√2 − b)k^{3/2}` with `b = (k−1+Γ)/k^{3/2}` halves to `Γ ≤ √2 k^{3/2}`). Our Fejér cap sits exactly
+on the proved constant `2`. Details, the exact self-consistency arithmetic, and a Delsarte LP showing that
+no nonneg positive-definite test function can get below `2`: [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
+
+**Two different `2√2` in this project, not to be conflated.** `2√2/3 = 0.9428090…` is the smoothing floor
+of the `N^{1/4}` lane (§4, §8). `2√2 = 2.8284…` is Cilleruelo's largest-gap constant. They share an
+irrational and nothing else; §8's exact-rational rule is about the first.
 
 ## 8. Standing constraint from the owner (30 Nov)
 

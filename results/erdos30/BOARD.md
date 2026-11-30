@@ -347,6 +347,31 @@ beyond the literature and settles Problem 2 in a strong form; and our Fejér cap
 the published `O(q^{3/2} log q)` without the log, explicitly. That is the honest size of the contribution,
 and it is why the target is worth a swarm.
 
+## 30 Nov: the gap ceiling audited against the literature — constant `2` is prior art, and the mechanism is closed
+
+The Fejér cap `Γ ≤ 2q^{3/2}+2` has been carried on this board as one of the lane's two positive outputs. Read
+against Carter–O'Bryant–Tao's §1 at the PDF, it splits into three statements of unequal value:
+
+| claim | status |
+|---|---|
+| `Γ ≤ 2q^{3/2} + O(q)` for every unit image | **prior art.** COT Corollary 1.6 (`(4−b)k^{3/2}+2`) applied to a cut Singer set, `b = (k−1+Γ)/k^{3/2}`, gives `Γ ≤ 2k^{3/2} − k/2 + 3/2` |
+| the `O(q)` term, i.e. `Γ ≤ 2⌊T_q⌋+1` with `T_q = √q v/(k+√q)` | **ours**, sharper than COT's by `≈1.5q`, elementary proof |
+| `Γ ≤ √2 q^{3/2}` | **not proved by anyone.** That is Cilleruelo's `2√2` claim (COT: "an incorrect proof"; "we suspect that the latter result is still true") under the Singer self-consistency |
+
+I re-derived the cap from scratch (three lines: `|Ê(n)|²=q`, `Σψ̂=v`, triangle inequality), re-checked it
+against exact `Γ_max` over every unit image for 11 primes and the nine `q` the lane had already certified,
+and recorded the exact square-`q` form `T_q = m³−m²+m`, `R_q = 2m³−2m²+2m+1`.
+
+**And the mechanism behind it is closed.** Every bound of this shape needs a nonneg positive-definite test
+function of mass `Ψ` and support radius `R`; the Fejér triangle has `Ψ = R+1`, and the question is whether
+any such function carries more mass per radius. It does not, measurably: the Delsarte LP (HiGHS, 17
+instances) gives `Ψ_max = R+1+cR³/v²`, `c ∈ [0.4,1.5]`, so the relative gain is `O((R/v)²) = O(1/q)` in the
+Singer regime. **A better kernel cannot beat `2`.** Going to `√2` needs third-order data; `|Ê(n)|²=q` is
+second-order and no more.
+
+Nothing here touches the lower-bound target: the cap is `2q^{3/2}` and `S1` asks for `c q ln q`, a factor
+`2√q/ln q` of room. [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
+
 ## Rules this board runs on
 
 Every report ends with **(a) what it needs from whom**, **(b) one plain sentence for the owner**, **(c) how

@@ -40,15 +40,38 @@ the margin is verified above; the *theorem instantiation* is not, and the record
    suppliers. This is the same conditioning-dependence that produced the `D`-is-generator-indexed crack in
    the gap lane: a number that looks intrinsic is tied to the domain it was computed on.
 2. **Two exact limits on price shapes.** 2,867 atoms (verified) defeat every nonnegative *nonincreasing* price
-   by summation by parts; 891 more pass all 40 coarse band rows. So the successful certificates genuinely
+   by summation by parts; **891** pass all 40 coarse band rows. So the successful certificates genuinely
    need addressed, non-monotone combinations — a useful constraint on any attempt to smooth the ledger.
+   **Corrected 30 Nov (swarm `smx35lww8`, m7, verified by me):** the two sets are **not disjoint**. The
+   overlap is **694**, so 197 atoms are band-only, 2,173 are prefix-only, and the union is **3,064** — not
+   `2,867 + 891 = 3,758`. The phrase "891 more", which stood in this file and in the run brief, was wrong;
+   the package's own text reports the two counts side by side and never claimed disjointness. m7 also
+   upgraded the prefix test from sufficient to **exact**: `Σλ_d s_d = λ_75 S_75 + Σ_t (λ_t−λ_{t+1})S_t`, so
+   `S_t ≤ 0` for all `t` characterises nonpositivity under every nonnegative nonincreasing distance price
+   (a positive `S_t` is scored by the admissible prefix price `λ_1…λ_t = 1`, rest `0`).
 3. **A carry representation of additive equality**: `a+b = c+d` iff three-state carries `κ ∈ {−1,0,1}` with
-   `a_j+b_j−c_j−d_j+κ_j = Bκ_{j+1}`. Checked by the author on 607,987 quadruples; the important qualification
-   is that the carry component has three states but set membership does not, so Sidonicity is not a
-   constant-width condition.
+   `a_j+b_j−c_j−d_j+κ_j = Bκ_{j+1}`. **Now independently verified** (swarm m5, re-checked by me): the general
+   proof is a two-line telescoping (`P_m = B^mκ_m − κ_0`) plus the exact numerator bound
+   `−2B+1 ≤ s_j+κ_j ≤ 2B−1`, and the exhaustive search reproduces all **607,987** quadruples with 0
+   mismatches; the equality counts match the closed form `(2n³+n)/3` in all seven cases. The important
+   qualification stands: the carry component has three states but set membership does not, so Sidonicity is
+   not a constant-width condition.
 4. **Two exact counterexamples to tempting shortcuts**: XOR invents a collision on the Sidon set
-   `{0,5,9,12}`; and a graded price family accepts the non-Sidon `{0,2,4,7}` for every `q > 0` because
-   `q^6+q^{−6}+q+q^{−1}−q^2−q^{−2} > 0` (i.e. `2cosh t + 2cosh 6t − 2cosh 2t > 0`).
+   `{0,5,9,12}` (verified digit by digit); and a graded price family accepts the non-Sidon `{0,2,4,7}` for
+   every `q > 0` because `q^6+q^{−6}+q+q^{−1}−q^2−q^{−2} ≥ q+q^{−1} ≥ 2` — exact, by
+   `q^{−6}(q^8−1)(q^4−1) ≥ 0`. **Scope caveat found by m6 and confirmed by me:** those negative `q^{±2}`
+   coefficients belong to the **formal pair-labelled** profile. Under collision-merged output labels, which
+   is the faithful tensor for a set with a repeated difference, the residual is `q+q^{−1}+q^6+q^{−6} > 0`
+   with all signs positive — so this control does **not** contradict restriction monotonicity, it only
+   shows the scalarised graded test cannot see a collision. The package's stronger reading of it is not
+   supported.
+5. **The tensor route buys nothing new.** m6's independent reconstruction gives `rank(T_k) = k(k−1)+1`
+   exactly (over every field, by a `1+k(k−1)`-term decomposition and a flattening lower bound), and
+   restriction monotonicity against interval convolution yields only `k(k−1) ≤ 2D` — the elementary ordered
+   difference count. Tensor powers give the same inequality. Verified here: I rebuilt the 21×21
+   `Q_5` restriction matrix from the five root sets and got m6's 164-digit determinant exactly, and my own
+   enumeration of all 462 five-subsets of `{0..10}` gives maximum 9 distinct positive differences, no Sidon
+   set.
 
 ## The remaining obligation, and it is the right one
 
@@ -59,3 +82,13 @@ full Cartesian products repeat differences (`r_{A×B}(u,0) = |B|`), and the coll
 
 That is now a swarm target (`smx35lww8`), together with independent reproduction of the six pooled
 counts, the two price-shape counts, the carry lemma and the tensor controls.
+
+## Swarm `smx35lww8` verdicts so far (30 Nov)
+
+Three of eight directions have reported and all three were accepted after I re-checked their claims with my
+own code or by hand: **m5** (carry lemma — general proof plus 607,987/0 mismatches), **m6** (tensor ranks,
+the exact `Q_5` determinant, the 462-subset enumeration, the `E(q)` factorisation), **m7** (price shapes —
+2,867 and 891 reproduced, the 694-overlap correction, and the summation-by-parts converse). What changed in
+the record as a result is items 2, 3, 4 and 5 above: one retraction of mine ("891 more"), one scope
+downgrade of the package's graded-price counterexample, one exactness upgrade (prefix prices characterise
+the cone), and one confirmed negative (the tensor route is the ordered-difference count).
