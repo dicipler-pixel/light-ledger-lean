@@ -372,9 +372,9 @@ against Carter–O'Bryant–Tao's §1 at the PDF, it splits into three statement
 
 | claim | status |
 |---|---|
-| `Γ ≤ 2q^{3/2} + O(q)` for every unit image | **prior art, and not even the best.** COT's Corollary 1.4 (diameter `≥ k² − 1.89k^{3/2}`, `1.88607` for `k ≥ 483`) is a gap bound on a cyclically perfect ruler, because `diam = v − Γ` exactly: `Γ ≤ 1.89k^{3/2} − k + 1`. That beats the Fejér cap from **`q = 97`** on. COT's own Corollary 1.6 (`(4−b)k^{3/2}+2`) reproduces constant `2` and is the *weaker* of their two theorems here |
-| `Γ ≤ 2⌊T_q⌋+1`, `T_q = √q v/(k+√q)` | **ours, and best only for `2 ≤ q ≤ 96`**: sharper than COT's Cor 1.6 route by `≈1.5q`, sharper than their diameter route for `q ≤ 96`, elementary, and with no `k ≥ 9` or `k ≥ 483` threshold |
-| `Γ ≤ √2 q^{3/2}` | **not proved by anyone.** Cilleruelo's `2√2` claim (COT: "an incorrect proof"; "we suspect that the latter result is still true") under the Singer dictionary |
+| `Γ ≤ 2q^{3/2} + O(q)` for every unit image | **prior art, and not even the best.** COT's Corollary 1.4 (diameter `≥ k² − 1.89k^{3/2}`, `1.88607` for `k ≥ 483`) is a gap bound on a cyclically perfect ruler, because `diam = v − Γ` exactly: `Γ ≤ 1.89k^{3/2} − k + 1`. That beats the Fejér cap from **`q = 97`** on. Their Corollary 1.6 is *not* usable here without a factor `2`: it bounds a linear gap, and cutting at `Γ` makes `Γ` the complement, so the valid form is `Γ ≤ 4k^{3/2} − k + 2` |
+| `Γ ≤ 2⌊T_q⌋+1`, `T_q = √q v/(k+√q)` | **ours, and best only for `2 ≤ q ≤ 96`**: sharper than COT's diameter route in that range, elementary, and with no `k ≥ 9` or `k ≥ 483` threshold |
+| `Γ ≤ 1.886064 k^{3/2}` | **proved 30 Nov** by a certified WT-triple (`4αβ = 3.5572360752 < 1.88607²`, `k₀ = 482.35`), improving COT's `1.88607` in the sixth digit; verified here in exact rationals |
 
 I re-derived the cap from scratch (three lines: `|Ê(n)|²=q`, `Σψ̂=v`, triangle inequality), re-checked it
 against exact `Γ_max` over every unit image for 11 primes and the nine `q` the lane had already certified,

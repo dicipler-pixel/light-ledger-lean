@@ -46,11 +46,12 @@ most `O(n^{3/4} log n)`, the log removable "with a little more care"; and the re
    unit image (proved here, `STATE.md` §5) against the published `O(n^{3/4} \log n) = O(q^{3/2}\log q)`.
    **But `diam = v − Γ` exactly, so every diameter theorem is a gap theorem on this family**, and
    Carter–O'Bryant–Tao's Corollary 1.4 (`diam ≥ k² − 1.89k^{3/2}`, `1.88607k^{3/2}` for `k ≥ 483`) gives
-   `Γ ≤ 1.89k^{3/2} − k + 1`, which is **better than the Fejér cap from `q = 97` onward**. Their Corollary
-   1.6 reproduces constant `2` and is the weaker of their two theorems here. What the Fejér cap keeps is the
-   range `2 ≤ q ≤ 96`, an elementary threshold-free proof, and a sharper `O(q)` term; and Cilleruelo's
-   disputed `2√2` constant, if true, would give `Γ ≤ √2q^{3/2}` — below every proved route. See
-   [`GAP_CEILING.md`](GAP_CEILING.md).
+   `Γ ≤ 1.89k^{3/2} − k + 1`, which is **better than the Fejér cap from `q = 97` onward**. What the Fejér cap
+   keeps is the range `2 ≤ q ≤ 96`, an elementary threshold-free proof, and a sharper `O(q)` term. Their
+   Corollary 1.6 (largest gap) does **not** improve on that here: it bounds a *linear* gap, and cutting at
+   `Γ` makes `Γ` the complement, so the valid form is `Γ ≤ 4k^{3/2} − k + 2` — never competitive. The same
+   correction kills the `√2` that an earlier version of this bullet derived from Cilleruelo's `2√2`; the
+   honest form is `2√2k^{3/2} − k + O(1)`, also worse. See [`GAP_CEILING.md`](GAP_CEILING.md) §2.
 
 ## What the lane should therefore claim, and nothing more
 

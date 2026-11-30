@@ -183,12 +183,22 @@ after Corollary 1.6, quoted verbatim:
 
 So the largest-gap constant has three values in play: **`4` proved** (COT Cor 1.6, tight inside their WT
 framework by Theorem 5.5), **`2√2 ≈ 2.828` claimed with a faulty proof** (Cilleruelo) and **`√2`
-conjectural** (which is what `2√2` becomes when you impose the Singer self-consistency, since
-`Γ ≤ (2√2 − b)k^{3/2}` with `b = (k−1+Γ)/k^{3/2}` halves to `Γ ≤ √2 k^{3/2}`). Our Fejér cap sits exactly
-on the proved constant `2` — but `2` is **not** the state of the art on Singer sets either: COT's *diameter*
-corollary, read through `diam = v − Γ`, gives `1.89k^{3/2}` and beats it from `q = 97`. Details, the exact
-dictionary, the crossing table, and a Delsarte LP showing that no nonneg positive-definite test function can
-get below `2`: [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
+conjectural or better**. *(Corrected 30 Nov: an earlier version of this paragraph derived `√2` by
+"imposing the Singer self-consistency" on Cilleruelo's `(2√2 − b)k^{3/2}`. That substitution is invalid — a
+bound of the form `max gap ≤ (c−b)k^{3/2}` restricts the **linear** gaps of the ruler it is applied to, and on
+a circle the largest gap `Γ` is the complement of the cut, not one of them. Cutting at a different gap `g₀`
+to make `Γ` linear forces `b = (k−1+g₀)/k^{3/2} ≥ k^{−1/2}`, so the honest forms are `2√2k^{3/2} − k + O(1)`
+and `4k^{3/2} − k + 2` respectively. Both are **worse** than the proved diameter constant `1.88607`, so the
+largest-gap lane is not the route to improving a Singer-set gap bound. See
+[`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md) §2c–d, where the same error is
+corrected.)*
+
+What does bound a Singer image's largest gap is the **diameter** theorem, read through `diam = v − Γ`:
+`Γ ≤ 1.89k^{3/2} − k + 1` for every `k`, `1.88607k^{3/2} − k + 1` for `k ≥ 483`. That beats the Fejér cap
+from `q = 97`, and **30 Nov it was improved in the sixth digit**: a certified strong WT-triple with
+`4αβ = 3.5572360752 < 1.88607²` and `k₀ = 482.35` gives `b = 1.8860636`, so `Γ ≤ 1.886064k^{3/2} − k + 1` —
+see §9. The Delsarte LP showing that no nonneg positive-definite test function can get below `2` is in
+[`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md) §3.
 
 **Two different `2√2` in this project, not to be conflated.** `2√2/3 = 0.9428090…` is the smoothing floor
 of the `N^{1/4}` lane (§4, §8). `2√2 = 2.8284…` is Cilleruelo's largest-gap constant. They share an
@@ -203,3 +213,46 @@ system below it turns on digits far below floating-point verification. Every suc
 covering inequalities checked in exact integer/rational arithmetic and a replayable checker; a float-based
 claim of `γ < 2√2/3` is not evidence and will be rejected. The same discipline applies to `γ < 0.94349`
 (beating Hou–Zhao) and to `s_k < 1.88607 k^{3/2}` (beating Carter–O'Bryant–Tao).
+
+## 9. `1.88607` improved in the sixth digit — certified exactly (30 Nov)
+
+Swarm `smx34t3pt`, member m6, reconstructed COT's WT-triple programme from their TeX source and their
+repository, then produced an explicit **strong WT-triple** that beats their reported constant. This is the
+one claim in the tree today that crosses the standing exact-rational bar (`§8`), so it was checked here line
+by line with my own code (`.scratch/fejopt/wt_check.py`, `fractions.Fraction` only, no float in any
+decision):
+
+| what | value |
+|---|---|
+| triple | `υ = 10`, `σ = 20`, `N = 400` cells of width `δ = 1/40`, `K = 6` components |
+| `Σ p_i`, all `p_i ≥ 0` | `1` exactly ✓ |
+| `∫ w_i` for every atom | `1` exactly ✓ |
+| covering `A_j ≥ 1`, `j = 0…2N` | **401 of 401 hold**, `min_j A_j = 1` exactly at `j = 400`, `max = 1.00000665` ✓ |
+| `α = E‖t‖² − σ` | `50234576754247504316529354519845591573 / 53169119831396634916152282411213783040 = 0.9448073790490648` ✓ |
+| `β = E‖w‖²` | `25022972320260410486492464050205542203 / 26584559915698317458076141205606891520 = 0.9412596033039545` ✓ |
+| `4αβ` | `3.5572360752094867` **<** `1.88607² = 3.5572600449` (margin `2.40×10⁻⁵`) ✓ |
+| `b = 2√(αβ)` | `1.8860636456 < 1.88607` |
+| `k₀ = 4(1+υ√(β/α))²` | `482.348 ≤ 483` ✓ |
+
+**What it gives.** With COT's diameter theorem (their `thm:motivation`), every `γ`-Golomb ruler with
+`k ≥ max{483, γ+1}` satisfies
+
+$$\operatorname{diam}(A)\ \ge\ \frac{k^2}{\gamma}\Big(\frac{1}{1+c\,(k-\gamma)k^{-3/2}}-\frac{c}{\sqrt k}\Big)-1
+\ \ge\ \frac{k^2}{\gamma}-1.886064\,\frac{k^{3/2}}{\gamma},\qquad c = 0.943032,$$
+
+i.e. the constant improves `1.88607 → 1.8860636` (safe rounded form `1.886064`), and for Sidon sets
+`k ≤ √N + 0.943032\,N^{1/4} + 0.44466` against COT's `0.94304`. **The gain is `6.4×10⁻⁶`.**
+
+**What it is and is not.** It is a genuine improvement of a published constant, exact and replayable, and it
+refutes the optimality of COT's own triple inside their discretisation. It is *not* a step toward the prize:
+the improvement is in the sixth digit, and m6's own reconstruction reproduces COT's point as a fixed point of
+their biconvex scheme (`1.886067719637` for their `N = 200` data, which is what `1.88607` rounds), so the
+whole gain comes from refining `N = 200 → 400` and exactifying. Their Conjecture (`2√(αβ) ≳ 1.886` for every
+WT-triple) is untouched — m6's value sits *above* it. Nor is there a lower bound: COT's proved floor for
+`b*` is `√2`, and nothing here improves it.
+
+**Record-keeping.** The certificate is `.ultramath/smx34t3pt/m6/cert_400.json` — a scratch path, so it is
+not durable. To keep it, the tables must be lifted into `results/`; I have not done that, and until it is
+done the claim rests on a file under `.ultramath/`, which this project's rules do not treat as a durable
+artefact. **Action for the next session: copy `cert_400.json` and `verify_cert.py` into
+`results/erdos30/L1_analytic/` and re-run there.**
