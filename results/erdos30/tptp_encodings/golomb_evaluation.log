@@ -1,0 +1,8 @@
+golomb_4_length5.p: 29 formulae parsed; 0 satisfying mark functions
+  matches direct enumeration; rulers=[]
+golomb_4_length6.p: 29 formulae parsed; 2 satisfying mark functions
+  matches direct enumeration; rulers=[(0, 1, 4, 6), (0, 2, 5, 6)]
+Every generated Golomb formula parsed, and every allowed mark function was checked.
+Singer instances are checked bit-parallel by evaluate_singer.py.
+This restricted evaluator is independent verification, not an ATP or official TPTP syntax tool.
+elapsed 61.99 s
