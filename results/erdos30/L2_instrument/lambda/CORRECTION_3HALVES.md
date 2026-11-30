@@ -83,3 +83,29 @@ real but bounded; the logarithm needs finite incidence or algebraic information,
 * The exact finite-geometry reduction and the cubic characteristic polynomial
   `χ_A(t) = t³ − Nt² + b(S)t + N − 1 − b(S)`, with the number of missing lines `= χ_A(q)/(q−1)`. This makes the
   residual target exact: there must be a unit `u` with `b(S_u(r)) > nr(q+1) − v` at `r ≈ c(d*/k)\ln k`.
+
+## Confirmed independently, at the two weakest steps (swarm m2)
+
+The withdrawal above rested on my own check of the final arithmetic plus the review's word for everything
+else. Two steps have now been certified independently, and one of them was not proved in the review at all.
+
+**1. The capacity step has no factor `h`.** The risk was that distinct `(root, r)` pairs might collide onto
+the same difference and inflate the count by up to `h`, which would break
+`ν_1 + ⋯ + ν_h ≤ Lebesgue`. They cannot: for `r ≤ h < s` the pair `(root, root+r)` determines the support
+pair and conversely, so the `h` block-sum families contribute **disjoint** ordered pairs and the capacity `n`
+applies to their sum directly. Exhaustive check over 1981 cyclic sets.
+
+**2. Singer applicability holds without the false fibre assumption.** The theorem needs `s_j → ∞`,
+`μ_j = d_j/s_j → ∞` and `n_j d_j/s_j² → 1`. The natural derivation would use "every fibre has size ≤ 2",
+which the review itself refutes. Instead `Σ_x f(x)² = k+n−1` plus Cauchy–Schwarz gives
+
+$$0 \;\le\; k - s \;\le\; \tfrac{n-1}{2},$$
+
+so `s = q + O_n(1)` with no fibre hypothesis, hence `μ ~ q/n → ∞` and `n d/s² → 1`. Verified here on the
+certified sets at `q = 7, 16, 25, 32, 64`: `Σ f² = k+n−1` exactly in every case, and `k−s = 1, 1, 1, 2, 1`
+against `(n−1)/2 = 1, 1, 1, 3, 1`. **So the theorem does apply to the objects we care about**, which the
+review asserted and did not prove.
+
+**What is still not verified:** `ε = 10⁻⁶⁰`, any effective threshold in `q`, and the review's other six
+"repairs". The record should say **"strict improvement, non-effective"** and should not quote `10⁻⁶⁰` as a
+checked constant.
