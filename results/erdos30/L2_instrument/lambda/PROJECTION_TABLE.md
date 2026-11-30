@@ -234,7 +234,44 @@ The 20 missing `p_min = 3` cases (`q = 289, 307, 313, 331, 337, 343, 349, 361, 3
 433, 439, 457, 463, 487, 499`) are being recomputed; `289, 343, 361` are composite prime powers and need the
 two-layer `GF(p^m) → GF(q^3)` construction rather than the prime-field route.
 
-## The 56 recomputed: 53 of them, and the claims hold
+## The 56, all recomputed — the write-up's numbers were right, the file just did not contain them
+
+**All 56 `p_min = 3` cases are now computed**: 36 carried from the stored table, 17 primes recomputed from
+scratch (`singergap`), 3 composite prime powers recomputed from scratch (`genfield`, two-layer
+`GF(p^m) → GF(q^3)`, each certified `(v,k,1)`): `M(289) = 1152`, `M(343) = 1466`, `M(361) = 1601`. Full
+table: [`M56_pmin3.csv`](M56_pmin3.csv).
+
+| statistic | recomputed, all 56 | this file claimed (56) |
+|---|---|---|
+| **minimum** `M/(q ln q)` | `0.42830009` at **`q = 16`** | `0.428` at `q = 16` ✓ |
+| mean | `0.7414` | `0.741` ✓ |
+| median | `0.7389` | `0.739` ✓ |
+| values `≥ 1` | `q = 277` `1.0348`, `q = 409` `1.0022` | same ✓ |
+
+So the defect was **only** that the evidence was not stored — not that the numbers were wrong. Every
+statistic in this file reproduces exactly once the missing 20 cases are recomputed.
+
+## What the tail minima are — the number the proof needs
+
+`M/(q ln q)` is **not monotone** (`0.541, 0.587, 0.600, 0.428, 0.500` at `q = 4, 7, 13, 16, 19`), and a
+mean says nothing about an infimum. But the *tail* minima do rise neatly, which is exactly what the "check
+small `q`, then prove a constant past a threshold" plan needs:
+
+| threshold | cases | minimum in that tail |
+|---|---|---|
+| all `q` | 56 | `0.4283` at `q = 16` |
+| `q > 50` | 46 | `0.5899` at `q = 64` |
+| `q > 100` | 40 | `0.6066` at `q = 121` |
+| `q > 200` | 28 | `0.6333` at `q = 256` |
+| `q > 283` | 20 | `0.7035` at `q = 289` |
+
+So the whole `0.428` floor is carried by `q = 16` alone; anything past `q = 100` is already `≥ 0.607` on
+the computed range. A proof at `c = 0.6` past `q = 100` would be both plausible on this evidence and a
+substantial improvement on `0.428` — and it needs a lower bound, not a mean, which is the point the fit
+cannot supply: fitting `M/(q ln q) = a + b/ln q` gives `a = 0.92` over all 56 but `a = 1.34` over `q > 100`,
+with residual rms `0.09`. The asymptotic constant is **not** determined by this data.
+
+## The 53-case intermediate version (superseded)
 
 Full table: [`M56_pmin3.csv`](M56_pmin3.csv) (columns `q, M_q, M_over_qlnq, source`; 36 rows from the
 stored table, 17 recomputed from scratch on 30 Nov). `289, 343, 361` are still missing — composite prime

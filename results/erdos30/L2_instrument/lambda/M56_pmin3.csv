@@ -35,20 +35,23 @@ q,M_q,M_over_qlnq,source
 271,1329,0.875393614,stored proj_table.csv
 277,1612,1.034757552,stored proj_table.csv
 283,1385,0.866892032,stored proj_table.csv
-307,1357,0.771837429,recomputed 30 Nov
-313,1396,0.776175807,recomputed 30 Nov
-331,1597,0.831553771,recomputed 30 Nov
-337,1649,0.840739751,recomputed 30 Nov
-349,1779,0.870599246,recomputed 30 Nov
-367,1849,0.853147913,recomputed 30 Nov
-373,1731,0.783701632,recomputed 30 Nov
-379,1891,0.840322608,recomputed 30 Nov
-397,2051,0.863352584,recomputed 30 Nov
-409,2465,1.002191609,recomputed 30 Nov
-421,2039,0.801509960,recomputed 30 Nov
-433,2102,0.799656266,recomputed 30 Nov
-439,2380,0.891020268,recomputed 30 Nov
-457,2127,0.759919601,recomputed 30 Nov
-463,2337,0.822375475,recomputed 30 Nov
-487,2483,0.823908373,recomputed 30 Nov
-499,2618,0.844491491,recomputed 30 Nov
+289,1152,0.703469645,"recomputed 30 Nov (composite, genfield)"
+307,1357,0.771837429,"recomputed 30 Nov (prime, singer_set)"
+313,1396,0.776175807,"recomputed 30 Nov (prime, singer_set)"
+331,1597,0.831553771,"recomputed 30 Nov (prime, singer_set)"
+337,1649,0.840739751,"recomputed 30 Nov (prime, singer_set)"
+343,1466,0.732142828,"recomputed 30 Nov (composite, genfield)"
+349,1779,0.870599246,"recomputed 30 Nov (prime, singer_set)"
+361,1601,0.753098142,"recomputed 30 Nov (composite, genfield)"
+367,1849,0.853147913,"recomputed 30 Nov (prime, singer_set)"
+373,1731,0.783701632,"recomputed 30 Nov (prime, singer_set)"
+379,1891,0.840322608,"recomputed 30 Nov (prime, singer_set)"
+397,2051,0.863352584,"recomputed 30 Nov (prime, singer_set)"
+409,2465,1.002191609,"recomputed 30 Nov (prime, singer_set)"
+421,2039,0.801509960,"recomputed 30 Nov (prime, singer_set)"
+433,2102,0.799656266,"recomputed 30 Nov (prime, singer_set)"
+439,2380,0.891020268,"recomputed 30 Nov (prime, singer_set)"
+457,2127,0.759919601,"recomputed 30 Nov (prime, singer_set)"
+463,2337,0.822375475,"recomputed 30 Nov (prime, singer_set)"
+487,2483,0.823908373,"recomputed 30 Nov (prime, singer_set)"
+499,2618,0.844491491,"recomputed 30 Nov (prime, singer_set)"
