@@ -125,3 +125,44 @@ Two scope corrections applied to m3's report: its "a whole-class `m=5` proof mus
 `0.9036` rather than the run's best `0.8963116`, so the real window is `[8/9, 0.8963116]` = 0.8% relative; and its
 centred-box profile comparison does not name its `L`, while family (v)'s values are at `L=12` with an *optimised*
 boundary — so that negative result is recorded about box profiles at the stated `L`, not about family (v).
+
+## Fifth accepted (m7, d2) — the extremal family, and it beats family (v)
+
+All three certified values reproduced exactly by my solver, and the closed-form family checked at four sizes.
+
+**The `L` axis, settled a third time and now with a proof of the direction.** `d(N) := S_N − N` is
+nonincreasing in `N = Lm` (extend `w` by ones past `N`: rows `q ≤ N` unchanged, rows `q > N` read `1 ≥ 1`,
+cost `S_N + N′ − N`), so `ab` is nonincreasing in `L`, `L = 1` is the **easy** end, and
+
+> **the floor over all `L` is equivalent to its statement at `L = ∞`.**
+
+d2's original Lemma A had this backwards; m8, m1 and now m7 all give the same direction, and I confirmed it by
+exact computation at two witnesses and on the reflected lift. A certificate proved at `L ≤ 3` does not cover
+`L ≥ 4`.
+
+**The extremal family.** For `m = 2n`, take the `n` nested centred boxes with weights `∝ ℓ³` (normalised over
+all `n`, including the widest). Then, as `L → ∞`,
+
+```text
+ab → (8/9)·(1 + 1/(m(m+2))):   m=4: 25/27,  m=6: 49/54,  m=8: 9/10,  m=10: 121/135.
+```
+
+Verified exactly at `n = 2,3,4,5` (my own solver), with the `L = 3, 6, 12` values converging from above as
+monotonicity requires. **It beats family (v) at every `m`** — `25/27` against `15/16` at `m=4`, `49/54` against
+`665/729 = 0.9122` at `m=6` — so the certificate's own weighting was not optimal even inside the nested-box
+class, and the true excess over `8/9` is
+
+```text
+8/(9m²) − O(1/m³),
+```
+
+not `8/(9m²)`. The constraint `R ≤ ⌊m/2⌋` also stops being an empirical observation: it is `n = m/2` nested
+boxes.
+
+**The target this creates.** m1's numerical order-2 relaxation minimum at `m=6` is `49/54`, and m7's family
+**attains** it as `L → ∞`. If that relaxation lower bound is certified, `inf_6 = 49/54` exactly and the floor at
+`m = 6` is proved — a finite SDP/LP, not a search. At `m=4` the exact value for the box class is `25/27 =
+0.925926`, better than the record's random-search `0.9276`.
+
+**Certified upper bounds from this lane** (all reproduced here): `m=5, L=6`: `0.9055139907338292`;
+`m=6, L=6`: `0.9074074091178163`; `m=4, L=6`: `0.9259259523920224`.

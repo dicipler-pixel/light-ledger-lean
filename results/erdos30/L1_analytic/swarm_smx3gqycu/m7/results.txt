@@ -1,0 +1,43 @@
+[m=4 nested boxes, lam=(1,8)/9] m=4 L=6 N=24 R=2
+  kernels: ['(0, Fraction(1, 2), Fraction(1, 2), 0)', '(Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4))']
+  lams: ['1/9', '8/9']
+  checks: mu>=0 True, all covering rows >=0 True, cost(w)= -res/4 True
+  min row = 0
+  P = 5/18
+  S = 14473971863030417/611576274671643
+  ab = P*(m+2(S-N)) = 5096469101271355/5504186472044787
+  ab (decimal) = 0.925925952392
+  8/9 = 0.888888888889   margin = 0.037037063503
+
+[m=5 width-3 box + uniform] m=5 L=6 N=30 R=2
+  kernels: ['(0, Fraction(1, 3), Fraction(1, 3), Fraction(1, 3), 0)', '(Fraction(1, 5), Fraction(1, 5), Fraction(1, 5), Fraction(1, 5), Fraction(1, 5))']
+  lams: ['233/1000', '767/1000']
+  checks: mu>=0 True, all covering rows >=0 True, cost(w)= -res/4 True
+  min row = 0
+  P = 1733/7500
+  S = 7687782826950287949373751705754559560417790896934627233554539751881827394087449005917873027666502590380665414119460380122338601/260961771638460413629210422748473428193981555525770142275866957843085844470136593060500139330846753787937203909094045540380400
+  ab = P*(m+2(S-N)) = 886142007244921853730615983937279314049355641918318440237887846604343241118014443474888566786219820481075867371375363411333882533/978606643644226551109539085306775355727430833221638033534501091911571916763012223976875522490675326704764514659102670776426500000
+  ab (decimal) = 0.905513990734
+  8/9 = 0.888888888889   margin = 0.016625101845
+
+[m=6 nested boxes, lam=(1,8,27)/36] m=6 L=6 N=36 R=3
+  kernels: ['(0, 0, Fraction(1, 2), Fraction(1, 2), 0, 0)', '(0, Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), Fraction(1, 4), 0)', '(Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6), Fraction(1, 6))']
+  lams: ['1/36', '2/9', '3/4']
+  checks: mu>=0 True, all covering rows >=0 True, cost(w)= -res/4 True
+  min row = 0
+  P = 7/36
+  S = 4864480490142911279791678749498281/137673976118982860147210148300840
+  ab = P*(m+2(S-N)) = 2248674947515338264536206988993927/2478131570141691482649782669415120
+  ab (decimal) = 0.907407409118
+  8/9 = 0.888888888889   margin = 0.018518520229
+
+Structural facts (proved in report.md):
+Lemma 1 (L-monotonicity): S_N - N is nonincreasing in N, hence P*(m+2(S_N-N)) is
+nonincreasing in L.  So the floor for all L is equivalent to its statement at L=inf;
+finite-L bounds do NOT cover larger L, and a refutation must persist as L->inf.
+Lemma 2 (dual): with b=w-1 supported on [0,N-1] the covering rows are
+E_r(p^r*b^r)_q>=0 and S-N = -(1/4) min_{mu>=0} sum_r lam_r sum_{j<N} ((E^r mu)_j-2)^2.
+The primal optimum is w^r_j = (E^r mu)_j/2, so the certificate is the pair (mu,w).
+Extremal family: for even m, nested centred boxes with weights lam_l prop l^3 give,
+as L->inf, a = 2(2n+1)/(3(n+1)), b = (2n+1)/(3n), ab = (8/9)(1+1/(m(m+2))).
+m=4: 25/27 = 0.9259259 (reproduces the project's 0.926 estimate) ; m=6: 49/54 = 0.9074074.
