@@ -202,3 +202,34 @@ that need something better than this method for a *uniform* `c`:
 *Replay: `.scratch/judge/projtable.py` (with `START_Q`/`OUTCSV`) for `q <= 283` and `q >= 289`,
 `.scratch/judge/genfield.py` for the two-layer field, `.scratch/judge/Mq.py` for the single-`q` check.
 Every number is an exact maximum over all proper divisors and all their multipliers; nothing is sampled.*
+
+## Correction, 30 Nov: the stored table does not cover the range this file claims
+
+The owner asked to recompute the `p_min = 3` values from the data. Checking that request exposed a
+propagation failure of the usual kind.
+
+**`proj_table.csv` on disk has 77 rows and stops at `q = 283`.** This file says "114 prime powers `q ≤ 500`",
+that `d* = v/p_min` in "98 of 98" composite cases, that the median `M/(q ln q)` at `p_min = 3` is `0.741`
+over 56 cases, and that `M/(q ln q) ≥ 1` at `q = 277` (`1.0348`) **and at `q = 409` (`1.0022`) — a value
+outside the stored range.** So:
+
+* the "114" and the "56" are **not** backed by the CSV;
+* `q = 409` cannot be re-checked from the stored data at all;
+* over the **36** `p_min = 3` cases the CSV does cover, mean and median are **0.6987 / 0.6993**, not the
+  quoted `0.741 / 0.739`. The gap must be carried by the 20 missing cases, which is plausible (the ratio
+  rises with `q`) but was never checked in one place.
+
+**What survives without recomputation, and now can be quoted with confidence:**
+
+* `M(16) = 19`, `d*(16) = 91`, `M/(q ln q) = 19/(16 ln 16) = 0.42830009…` — so the claimed uniform floor
+  `0.428` **is** the `q = 16` case, the smallest member of the class, and it is in the stored data;
+* the `p_min = 3` split is now a **theorem**, not a pattern (owner's argument, verified here against all
+  114 cases): `v = q²+q+1 = Φ₃(q)`, and a prime `p ≠ 3` dividing `Φ₃(q)` forces `ord_p(q) = 3`, hence
+  `p ≡ 1 (mod 3)`. So every prime factor of `v` is `3` or `≡ 1 mod 3`, and `3 ∤ v` unless `q ≡ 1 (mod 3)`,
+  in which case `3 ‖ v` exactly (with `q = 1+3t`, `v = 3(1+3t+3t²)`, never divisible by 9).
+* Consequently, when `q ≢ 1 (mod 3)` the smallest prime factor is `≥ 7` — verified on all 58 such cases,
+  with `spf = 7` in 22, `13` in 6, `19` in 7.
+
+The 20 missing `p_min = 3` cases (`q = 289, 307, 313, 331, 337, 343, 349, 361, 367, 373, 379, 397, 409, 421,
+433, 439, 457, 463, 487, 499`) are being recomputed; `289, 343, 361` are composite prime powers and need the
+two-layer `GF(p^m) → GF(q^3)` construction rather than the prime-field route.
