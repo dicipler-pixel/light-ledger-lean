@@ -79,6 +79,23 @@ scalar inequality
 
 $$9\,(m+2S-2N)\,P \;\ge\; 8 \qquad \text{whenever } m+2S-2N>0 .$$
 
+There is a second, cleaner form of the same statement, from swarm member m7 and verified here. Put
+`Φ = Σ_r λ_r Σ_{j<Lm} (w_j^(r))²`, the boundary energy. Since `b = 1 + 2(Φ/m − L)`, the floor claim is
+*exactly*
+
+$$ab \ge \tfrac89 \iff \Phi \;\ge\; Lm - \tfrac m2 + \frac{4m}{9a},$$
+
+an inequality in `Φ` alone at fixed `(m, {p^(r)}, λ)`. At the certificate the threshold is
+`12117.333658854` and `Φ_cert = 12117.333984378`, a margin of `+3.26×10⁻⁴` — the same statement as
+`ab − 8/9 = +8.477×10⁻⁷`. Note `L` enters only as `Lm`, so `inf γ` is a function of `(m, {p^(r)}, λ)`;
+this is the same invariance as m2's exact `L → L+1` lemma.
+
+**Where the room is not.** For the certificate's own kernels the boundary vectors are not merely
+near-optimal, they are *exactly* optimal: `Φ* = 24n − n/3 + 1/(3n) = 12117.3335` at `n = 512` (§2). So no
+choice of `w` improves the certificate — a refutation of the floor must change the kernels or the weights
+`λ`, not re-optimise the boundary. (A dual bound of `Φ* ≥ 12117.166` was offered as evidence for this; the
+exact value is stronger and the dual is simply loose by `1.7×10⁻⁴`.)
+
 Because the family saturates the limit from above, **a refutation must change the kernel mixture**, not
 optimise this one. That is a sharper target than "check Akwei's claim", and it is the form the next swarm
 should be given.
