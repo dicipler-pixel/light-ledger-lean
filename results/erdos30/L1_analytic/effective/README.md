@@ -65,3 +65,21 @@ python3 check_bernstein_independent.py 35 4482 9428 4486 # fails, as it must
    inequality — their windows reach past the cut, so the truncated rows are *not* a subset of the 12,289 —
    and `L' = 3` would give `0.9422990` but is infeasible; the cheapest scaling repair worsens `γ` to
    `0.9592`. So there is no free improvement by shrinking `L`, and `L = 12` is not waste.
+
+## FAILURE, 30 Nov: the negative control passes, and the sharpness claim is wrong
+
+Recorded rather than silently repaired. Swarm `smx3m6grc` m4 found it; I reproduced it.
+
+* `python3 check_bernstein_independent.py 35 4482 9428 4486` — the line above marked "fails, as it must" — **exits 0**
+  and prints `0 negative coefficients out of 18` and `=> F(t) <= (t^2+g t+C)^2 for all t >= T1 : True`.
+  A control that passes certifies nothing while looking like it does.
+* Bisected here: `C = 0.4482` gives minimum Bernstein coefficient `+0.00942530` (passes);
+  `C = 0.4480` gives `−0.49395327` with 1 negative coefficient (fails); the slope is `≈2517` per unit `C`, so the
+  true crossing at `t₁ = 35`, `β = 0.9428` is `C* = 0.4481963`.
+* So "the boundary is sharp — `C = 0.4482` at `t₁ = 35` makes exactly one coefficient negative" is **wrong by
+  `3.7×10⁻⁶`**: it is `0.4480`, not `0.4482`, that first fails, and the documented control sits on the wrong side
+  of the boundary.
+
+**What is unaffected:** the bound. `C = 0.4483` is safe, with `1.04×10⁻⁴` of margin above `C*`, so
+`h(N) ≤ N^{1/2} + 0.9428094912 N^{1/4} + 0.4483` for `N ≥ 35⁴` stands. The *sharp* value the record may quote is
+`0.4481964`, not `0.4483`, and the sharpness claim must be restated with `0.4480` as the failing side.
