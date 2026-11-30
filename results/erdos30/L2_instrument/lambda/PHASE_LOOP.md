@@ -146,3 +146,44 @@ safe.)
 wind freely, so average over the orbit" is superseded: the orbit average is unnecessary (m3), order-2
 arguments are exhausted (m1), and the difficulty is a tail-of-an-alternating-sum problem (m2, Thm D), not a
 dependence problem.
+
+## Two more, and the lane has a real theorem now: `3/2` is the wall for `λ = 1`
+
+**m5 proved, for every prime power `q`:** `M(q) ≥ (3/2 − O(1/k))·d*/k`. The argument is elementary and
+needs no characters, no orbit average, and no maximum over units — it holds for every single `u`, so `u = 1`
+suffices.
+
+* `λ = 1` in `ℤ/v` makes the fold correlation exactly `n = v/d` off zero, so every nonzero difference of `P`
+  is realised **at most `n` times**, and a repeated *gap value* is a repeated difference. So no gap value
+  occurs more than `n` times.
+* Packing: `q'` positive integers summing to `d`, each value used at most `n` times, have sum at most
+  `n(mR − m(m−1)/2)` with `m = ⌈q'/n⌉`. Inverting gives
+  `cyc_d(uP) ≥ (d + n·m(m−1)/2)/(n·m)`, i.e. `≈ d/q' + q'd/(2v) ≈ q/3 + q/6 = q/2`, which is `(3/2)(d/k)`.
+
+I verified it on the certified sets: `n = 3` and the **maximum gap multiplicity is exactly `3 = n`** in every
+case checked (`q = 7, 13, 16, 19, 25, 31, 49, 64, 121, 169, 256`), so the lemma is exactly tight; the bound
+evaluates to `3.11, 6.07, 7.56, 9.05, 12.04, 15.03, 24.02, 31.52, 60.01, 84.01, 127.50` against actual
+single-image gaps `8, 20, 19, 28, 48, 62, 130, 157, 352, 596, 899` — valid, and weak by a factor `2.5–7.1`
+because it is a per-unit bound while `M` maximises over units.
+
+**And the route ends there.** `λ = 1` alone caps at `3/2`: the extremal gap multiset (`n` copies of every
+integer in `[q/6, q/2]`) attains max `q/2` and sum `d`, so no use of order-2 data can beat `3/2`. Three
+independent routes now say the same thing — m5 constructively, m1 by LP duality (order-2 optimal), m3 by the
+moment count. **`3/2` is the wall; the `ln k` lives strictly above order 2.** The same formula also *explains*
+the binding-divisor law: it is `~(1/n)(v/k + k/2)`, decreasing in `n`, hence maximal at `d* = v/p_min` — so
+the 98-of-98 argmax is a consequence, not a coincidence.
+
+**m8's audit** corrected a false claim in a sibling lane (`q·π_d(D) = π_d(D) + 1` is false for every `d > 1`;
+the truth is `q·D = D` by the Frobenius, `Tr(θ^{qi}) = Tr(θ^i)^q = Tr(θ^i)`), which is *why* `|Stab| = 3m` and
+hence why m3's stabiliser correction is right. And its `n_eff = φ(d*)/|Stab|` predictor gives
+`M/((d*/k)(ln k + ln n_eff)) ∈ [0.655, 1.006]`, mean `0.84`, **with no drift** — the first drift-free version,
+which is what licenses quoting a constant.
+
+## The lane's state, one paragraph
+
+Order-2 data (equivalently `λ = 1`, equivalently the projected correlation) is **exhausted at `3/2`** — proved,
+sharp, with an extremiser, from three directions. The `ln k` needs order `(1.6–2.5)ln k`, and the object that
+would supply it is the single inequality `T_d(r) ≥ φ(d)d(1−k/d)^r` with `(1+ε) ≤ ln d/ln k`, which m2
+certified for all 98 composite `q ≤ 500` (`M ≥ ⌈(d*/k)ln k⌉` there) and which remains unproved. The best
+*safe* empirical constant for a future proof to aim at is `c = 0.6` (tail minimum `0.607` past `q = 100`;
+drift-free predictor mean `0.84`).
