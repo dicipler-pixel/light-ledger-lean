@@ -40,7 +40,8 @@ vector-valued smoothing method. Unrefereed, second-hand, previously untested.
   Hou–Zhao's certified `0.9434926`; verified from the stored boundary matrix alone.
 
 **What is not known.** The floor itself. Every route tried terminates at `3/2` or at `2` in the relevant
-normalisations; nothing has ever gone below `8/9`; and nothing proves it.
+normalisations; nothing has ever gone below `8/9`; and nothing proves it. (A `3/2` that appears in the *gap*
+lane below is a different quantity — and even there `3/2` turned out **not** to be the wall. See §2.)
 
 **Retracted in this session.** A `√2 q^{3/2}` gap bound I derived for Singer sets — the substitution was
 invalid (a bound on the largest *linear* gap does not bound the circular gap, which is the complement of the
@@ -61,16 +62,49 @@ cyc_d(u·π_d(D))`, and every unit image of the Singer ruler has largest gap `�
   dividing it has `ord_p(q) = 3`, hence `p ≡ 1 (mod 3)`; and `3 ‖ v` exactly when `q ≡ 1 (mod 3)`.
 * **`M(q) ≥ (3/2 − O(1/k))·d*/k`, proved twice** by unrelated mechanisms: `λ = 1` multiplicity packing, and
   the line-free blocking-set bound (Blokhuis 1994, `3(p+1)/2` for prime `p`). `λ = 1` alone **caps at `3/2`**
-  with an explicit extremal gap multiset, so this route is finished.
-* **Order-2 information is exhausted:** every coverage second moment of every dilate is identical,
-  `Σ_a C_u(a)² = (k+c_d)r + λr(r−1)` for every unit `u` (verified cell by cell). No second-order statistic can
-  distinguish multipliers.
+  with an explicit extremal gap multiset, so that relaxation is finished.
+
+**`3/2` IS NOT THE WALL — withdrawn 30 Nov.** An external 35-page review (attached by the owner) proves a
+strict improvement, and it is right; full record in
+[`L2_instrument/lambda/CORRECTION_3HALVES.md`](erdos30/L2_instrument/lambda/CORRECTION_3HALVES.md). The
+multiplicity-only relaxation caps at `3/2`, but **sums of 2–5 consecutive gaps are also ordered differences**
+competing for the same capacity `n`, and imposing them forces `lim inf G/μ ≥ 3/2 + ε`. The chain: rescale by
+`μ`, pass to a stationary limit `X_i ∈ [0,3/2]` with `EX = 1`; block capacity `ν_1+⋯+ν_h ≤ Leb` for `h ≤ 5`;
+induction gives `ν_r = Unif[r−1/2, r+1/2]`; then `0 ≤ E|Σ_{j=0}^{5}Z_j|² = 6 + 30(−2/(3π)) = 6 − 20/π < 0`.
+**Our three "independent confirmations" were three confirmations of one weakened object** — the same
+propagation failure this project keeps producing.
+
+* **It is effective, not merely asymptotic** (swarm m5): `M_d > (3/2+δ)d/s` with `δ = 10⁻⁷¹` whenever
+  `q ≥ 24n/δ`, i.e. `q ≥ 72×10⁷¹` at `n = 3`. The boundary was probed: `δ = 10⁻⁷¹` passes (`R = 0.019249` vs
+  `7/363`), `2×10⁻⁷¹` fails. `h = 5` is forced, and the margin is half-used, so `δ ~ 10⁻⁵¹` is available.
+* **Six terms is now proved necessary** (swarm m1): the optimal frequency is `λ = 2x*` with `tan x* = x*`,
+  `c_min = cos x* = −0.2172336`, energies `(h+1)(1+h c_min)`, and `h ≤ 4` admits no exponential
+  contradiction. But **no `ε` follows from a longer horizon** without a quantitative stability estimate, so
+  the review's `10⁻⁶⁰` stays unverified.
+* **The relaxation cannot reach `2`** (m1): `T_n = n + U + ε_n` is a genuine stationary mean-one process with
+  gaps in `[0,2]` whose block laws tile Lebesgue for every `h`. The `ε` is real but bounded; the logarithm
+  needs algebraic or incidence information.
+* **The residual is not a reduction** (m3): with `E_u(r) = Σ_i(g_i−r)_+` over cyclic forward gaps of `uP`,
+  the lines disjoint from `S_u(r)` number exactly `n·E_u(r)` and `b(S_u(r)) = nr(q+1) − v + n·E_u(r)`. So the
+  blocking-set form of the target *is* "some gap exceeds `r`", and geometry can only enter through coarse size
+  bounds — where every known stability theorem stops strictly below `3(q+1)/2`.
+* **The support second moment is closed, not open** (m8): support coverage moments are unit-dependent
+  (`18` vs `20` at `q=7, d=19`) but the capacity-only quadratic certifies at most `d/s + 1 + o(1)`, ratio
+  `→ 1 < 3/2`, so it is not a route to the wall. Details, verdicts and the independent checks:
+  [`L2_instrument/lambda/SWARM_smx3fol7a.md`](erdos30/L2_instrument/lambda/SWARM_smx3fol7a.md).
+
+* **Order-2 information is exhausted — for the fibre multiset.** Every coverage second moment of every dilate
+  of the *multiset* is identical, `Σ_a C_u(a)² = (k+c_d)r + λr(r−1)` for every unit `u` (verified cell by
+  cell). That is **false for the support** (see above), and the two objects must not be conflated. Likewise
+  the line-intersection moments `Σ_x C_x = rk`, `Σ_x C_x(C_x−1) = r(nr−1)`, `Σ_x C_x² = r(q+nr)` are
+  unit-independent and are a third object again.
 * **`M(q) ≥ ⌈(d*/k)ln k⌉` is certified for all 98 composite `q ≤ 500`**, with the crossing at
   `≈1.6(d*/k)ln k`; the predictor `M ≈ (d*/k)(ln k + ln n_eff)`, `n_eff = φ(d*)/|Stab|`, is drift-free with
   ratio `[0.655, 1.006]`.
 * **The target has moved to finite geometry:** `cyc_d(uπ_d(D)) ≥ r+1` iff `S_u`, an `m`-fold thickening of an
   arithmetic progression, is **not a blocking set of `PG(2,q)`**. The `ln k` needs three-point data at
-  multiplicative ratios — `Sing(l)` information — which `λ = 1` does not determine.
+  multiplicative ratios — `Sing(l)` information — which `λ = 1` does not determine. Note (m3, 30 Nov) that
+  this reformulation is an *identity*, not a reduction: at the exact level it is the gap bound restated.
 
 **Citations used and their status.** Blokhuis 1994 (Combinatorica 14, `3(p+1)/2`, prime `p`) — verified from
 the zbMATH review. Bruen 1971 (`q+√q+1`, **square `q` only**) and Blokhuis–Brouwer 1986 (`q+√(2q)+1` general)
@@ -102,12 +136,25 @@ the zbMATH review. Bruen 1971 (`q+√q+1`, **square `q` only**) and Blokhuis–B
 
 ## 4. The open items, in priority order
 
-1. **The floor.** The `ln k` cannot come from `λ = 1` (caps at `3/2`), nor from any second-order statistic, nor
-   from a truncated Ramanujan expansion (the `|S| ≥ 3` terms *are* collinearity). It needs three-point data at
-   multiplicative ratios. A first-moment inequality `Σ_u W_r ≥ 1` at `r = (d*/k)ln k` would give `c = 1`.
-2. **The multiplicative-covering dual**, now correctly stated, needs overlap control — the only multiplicative
-   attack available.
-3. **The three 14-mark files** arrived on 30 Nov and are read; the arity-4 bound there does **not** give a
+**Gap lane.** `3/2` is now known to be beaten, effectively but uselessly (`δ ~ 10⁻⁵¹`, `q ≥ 10⁵²`). What is
+open is everything above that:
+
+1. **A quantitative stability estimate at `L = 3/2 + δ`.** This is the single item that would turn the
+   effective `δ` into a usable one, and the exponential optimum (`c_min = −0.2172`, `h = 5` minimal) is
+   already the sharp constant for the test it feeds. Nothing in the tree supplies it.
+2. **The `ln k`.** It cannot come from `λ = 1` *at* `3/2`, nor from the support second moment (closed, m8),
+   nor from a truncated Ramanujan expansion (the `|S| ≥ 3` terms *are* collinearity), nor from size-only
+   blocking/stability theorems (they stop strictly below `3(q+1)/2`). It needs three-point data at
+   multiplicative ratios: a first-moment inequality `Σ_u W_r ≥ 1` at `r = (d*/k)ln k` would give `c = 1`, and
+   the measured `r*/((d*/k)ln k) ∈ [0.89, 2.03]` says that route has slack.
+3. **The multiplicative-covering dual**, now correctly stated, needs overlap control — the only multiplicative
+   attack available. The union bound alone gives `r < φ(d)/k + 1`, weaker than `d/k`.
+4. **The three 14-mark files** arrived on 30 Nov and are read; the arity-4 bound there does **not** give a
    four-mark ledger (4-locality is about the decision problem, and the arity-4 counting relaxation is vacuous).
-4. **Attribution** is still blocked for the ~17 papers the Atlas names and the workspace cannot read; the
+5. **Attribution** is still blocked for the ~17 papers the Atlas names and the workspace cannot read; the
    Drive fetch closed most of that gap, not all of it.
+
+**Upper-bound lane (the floor `√(ab) ≥ 2√2/3`).** Untouched by everything above and still the largest open
+item in the tree: unproved, unrefuted, second-hand. It is now known to be exactly the limit of the project's
+own certificate family, which makes it *sharp* but not proved; `inf ab(m)` over symmetric mixtures is unknown
+for every `m ≥ 5`.

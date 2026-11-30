@@ -1385,3 +1385,44 @@ cannot reach, the statement holds at constant 1 with the crudest possible witnes
 joint data at logarithmic order); one clean self-contained open question; the prime case verified but not
 proved; and a measured price on every device that does work. That is a map, not a theorem — and it is a
 better map than the lane had.
+
+## 27. `smx3fol7a` closed: **the `3/2` ceiling is withdrawn**, and three routes are closed (`smx3fol7a`, 5 accepted)
+
+**This section supersedes every statement in §1–26 that treats `3/2` as the wall.** The sections stand as
+statements about the multiplicity-only relaxation; the conclusion drawn from them does not.
+
+**The withdrawal.** An external 35-page review, attached by the owner, proves a strict improvement
+`lim inf G/μ ≥ 3/2 + ε`. It is right. Sums of 2–5 consecutive gaps are also ordered differences of support
+points and compete for the same per-distance capacity `n`, so imposing them forces the improvement. The chain:
+rescale by `μ` and take a stationary limit `X_i ∈ [0,3/2]`, `EX = 1`; block capacity `ν_1+⋯+ν_h ≤ Leb` for
+`h ≤ 5`; induction gives `ν_r = Unif[r−1/2,r+1/2]`; then `0 ≤ E|Σ_{j=0}^{5}Z_j|² = 6 − 20/π < 0`. Record and
+the independent certification of its two weakest steps: [`CORRECTION_3HALVES.md`](CORRECTION_3HALVES.md).
+
+**Why the lane did not see it, in one line.** Every route in §1–26 used the same relaxation — gap
+multiplicities, equivalently `λ = 1`, equivalently the projected correlation — so the agreement of five
+routes was agreement about a weakened object. Saying it again because it is the sixth instance in this
+project: **agreement between methods counts for nothing if the methods are all looking at the same weakened
+object.**
+
+**New, and each checked against my own code rather than the member's:**
+
+| | |
+|---|---|
+| effective | `M_d > (3/2+δ)d/s`, `δ = 10⁻⁷¹`, for `q ≥ 24n/δ` (`q ≥ 72×10⁷¹` at `n=3`); probed: `2×10⁻⁷¹` fails. `δ ~ 10⁻⁵¹` available with the full margin |
+| six terms forced | optimal `λ = 2x*`, `tan x* = x*`, `c_min = cos x* = −0.2172336`; energies `(h+1)(1+h c_min)`; `h ≤ 4` cannot contradict; no `ε` from longer `h` without quantitative stability |
+| tops out at 2 | `T_n = n + U + ε_n`: stationary, mean `1`, gaps in `[0,2]`, block laws tiling Lebesgue for every `h`; so capacity alone cannot force an unbounded gap |
+| residual = gap excess | lines disjoint from `S_u(r)`: `n·E_u(r)`; `b(S_u(r)) = nr(q+1) − v + n·E_u(r)`; `χ_A(q) = (q−1)nE_u(r)` — the blocking-set target **is** "some gap exceeds `r`" |
+| support moments closed | unit-dependent (`18` vs `20`, `q=7,d=19`) but capacity-only quadratics certify at most `d/s + 1 + o(1)`, ratio `→ 1 < 3/2` |
+| size-only geometry stops at the question | BB Szönyi–Weiner Thm 3.5 needs `|B| ≤ 3(q+1)/2 − β`; a projective triangle attains `3(q+1)/2` |
+
+**Closed in the negative, so do not reopen:** the support-level second moment as a route to `3/2`+ (m8);
+finite geometry as a *reduction* of the residual (m3 — it is an identity); size/stability theorems above
+`3(q+1)/2` (m6, d10); direct counterexample sequences to the `3/2+ε` theorem under its capacity hypothesis
+(d6, d7 — no such sequence exists, by the accepted capacity audit); a longer exponential horizon as a source
+of `ε` (m1).
+
+**Still open, and now the whole of it:** a quantitative stability estimate at `L = 3/2 + δ`; the `ln k`
+(third-order joint data at multiplicative ratios); the multiplicative-covering dual with overlap control; and
+the floor `√(ab) ≥ 2√2/3` in the other lane, untouched by all of this.
+
+Files and replays: [`SWARM_smx3fol7a.md`](SWARM_smx3fol7a.md).

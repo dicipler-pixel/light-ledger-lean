@@ -220,6 +220,10 @@ the regime the prize needs. [`L2_instrument/poly/SURFACE.md`](L2_instrument/poly
 
 ## L2 closed for the session: the degree question is answered, and the wall has moved
 
+> **Superseding note, 30 Nov.** The "wall" this heading means is *not* `3/2`. `3/2` has since been withdrawn
+> as the wall entirely — see the next section, and [`L2_instrument/lambda/CORRECTION_3HALVES.md`](L2_instrument/lambda/CORRECTION_3HALVES.md).
+> The body below stands as recorded; only the word "wall" in the heading is stale.
+
 Swarm `smx1f7u04` (8 members, `deepseek-v4.1-flash`, 150 min) ended solved with **8 accepted** lanes.
 What the lane now knows, each item exact and replayed by me independently of the member that found it:
 
@@ -254,9 +258,12 @@ one-gap statement: the ladder bounds `Pr(N=0)` below but not its derivative, and
 
 **(e) Three clearing negatives, each proved.** The multiplicative side is at the random level and its
 scaled-interval covering is vacuous at second order (`r ≤ v`). The input data is certified (70/70 perfect
-difference sets) but the multiplier stabiliser is `⟨p⟩` of order `3m`, so there are `φ(v)/(3m)` distinct
-images — which corrects every trial-count argument in the project, including the "best of 4096 multipliers"
-Gumbel shift. And the right null model is the **hypergeometric** (uniform `k`-subset), not the binomial:
+difference sets) but the multiplier stabiliser was recorded here as `⟨p⟩` of order `3m`, giving `φ(v)/(3m)`
+distinct images.**That order is wrong**: `q·D = D` gives `ord_d(q) | 3` only, and at `q = 4, d* = 7` the
+support stabiliser is `{1,2,4}`, order 3 against `3m = 6` (verified; [`L2_instrument/lambda/CORRECTION_3HALVES.md`](L2_instrument/lambda/CORRECTION_3HALVES.md)
+item 4). The distinct-image counts that rested on `3m` — including the Gumbel shift — need recomputing, so
+treat the "best of `4096` multipliers" correction as **unverified in its size**. The rest of (e) stands. And
+the right null model is the **hypergeometric** (uniform `k`-subset), not the binomial:
 `k(k−1) = v−1` forces `F_1 = kr/v` and `F_2 = r(r−1)/v` exactly, and that model's `m*` is exactly `2t−1`
 on all 211 cells, while the binomial drifts.
 
@@ -264,6 +271,32 @@ on all 211 cells, while the binomial drifts.
 `r = c q log q`, `c < 1`. Everything else is machinery. Evidence: [`L2_instrument/`](L2_instrument/),
 [`ACCEPTED.md`](L2_instrument/ACCEPTED.md), [`poly/HIERARCHY.md`](L2_instrument/poly/HIERARCHY.md),
 [`stein/UNIFORM.md`](L2_instrument/stein/UNIFORM.md).
+
+## The `3/2` ceiling is withdrawn, and three routes closed (swarm `smx3fol7a`, 30 Nov)
+
+**The headline: `3/2` is not the wall.** An external 35-page review the owner attached proves
+`lim inf G/μ ≥ 3/2 + ε`, and it is right: the multiplicity-only relaxation caps at `3/2`, but sums of 2–5
+consecutive gaps are also ordered differences competing for the same capacity, and imposing them forces the
+strict improvement. Full withdrawal, argument and its independent certification of the two weakest steps:
+[`L2_instrument/lambda/CORRECTION_3HALVES.md`](L2_instrument/lambda/CORRECTION_3HALVES.md). **The three
+"independent confirmations" recorded above were three confirmations of one weakened object.** The
+`(3/2 − O(1/k))d*/k` bound, the extremal gap multiset, and the blocking-set derivation all survive as
+statements about that relaxation; the conclusion that they settled the problem does not.
+
+What the swarm added on top, each checked here against my own code, not the member's:
+
+| | |
+|---|---|
+| **effective, not asymptotic** | `M_d > (3/2+δ)d/s` with `δ = 10⁻⁷¹` for `q ≥ 24n/δ` (`q ≥ 72×10⁷¹` at `n=3`); boundary probed, `2×10⁻⁷¹` fails. `h=5` forced; margin half-used, so `δ ~ 10⁻⁵¹` is available. |
+| **six terms proved necessary** | optimal frequency `λ = 2x*`, `tan x* = x*`, `c_min = cos x* = −0.2172336`, energies `(h+1)(1+h c_min)`; `h ≤ 4` admits no exponential contradiction. No `ε` follows without quantitative stability, so `10⁻⁶⁰` stays unverified. |
+| **the relaxation tops out at 2** | `T_n = n + U + ε_n` is a genuine stationary mean-one process, gaps in `[0,2]`, block laws tiling Lebesgue for every `h`. So capacity alone cannot force an unbounded gap. |
+| **the residual is gap excess, exactly** | lines disjoint from `S_u(r)` number `n·E_u(r)`, `b(S_u(r)) = nr(q+1) − v + n·E_u(r)`, `χ_A(q) = (q−1)nE_u(r)`. So `b > nr(q+1) − v` ⟺ some gap exceeds `r`: the blocking-set form is a **restatement**, not a reduction. |
+| **the support second moment is closed** | unit-dependent (`18` vs `20` at `q=7,d=19`) but capacity-only quadratics certify at most `d/s + 1 + o(1)`, ratio `→ 1 < 3/2`. Not a route to the wall. |
+| **size-only geometry stops where the question starts** | Blokhuis–Brouwer–Szönyi–Weiner Thm 3.5 needs `|B| ≤ 3(q+1)/2 − β`, verified verbatim from the survey; a projective triangle attains `3(q+1)/2`. |
+
+Abandoned by their own members, with reasons that agree: a direct combinatorial counterexample (d6), a search
+over actual Singer sets for prime `q ≤ 31` (d7), and finite-geometry stability theorems (d10). Record, replays
+and the independent checks: [`L2_instrument/lambda/SWARM_smx3fol7a.md`](L2_instrument/lambda/SWARM_smx3fol7a.md).
 
 ## Closed: L1 — the analytic bound, at its own ceiling
 

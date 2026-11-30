@@ -56,8 +56,10 @@ dependence. Concretely, for the count of empty `r`-windows `W_r(P) = #{a : [a, a
 $$\sum_{u \in U} W_r(uP) \;=\; \sum_a \#\{u : uP \cap [a,a+r) = \varnothing\},$$
 
 and the `u`-sum is a **Ramanujan sum** `c_d(n) = Σ_{u∈U} e(nu/d)` whenever the inner count is written in
-Fourier form — an object that is *exactly* computable and *bounded* by `τ(d)` (in fact
-`|c_d(n)| ≤ τ(d)` always, with `c_d(n) = μ(d/(d,n))φ(d)/φ(d/(d,n))`). So the dependence between multipliers,
+Fourier form — an object that is *exactly* computable, with
+`c_d(n) = μ(d/(d,n))φ(d)/φ(d/(d,n))`. ~~and bounded by `τ(d)` (`|c_d(n)| ≤ τ(d)` always)~~ **That bound was
+wrong: the truth is `|c_d(n)| ≤ (d,n)`, and `c_91(13) = −12` against `τ(91) = 4` refutes the old form
+outright — see [`CORRECTION_3HALVES.md`](CORRECTION_3HALVES.md) item 3.** So the dependence between multipliers,
 which is blocked for the Singer gap itself, becomes an **exact character-orthogonality computation** the
 moment the statistic is written spectrally. That is the cheapest attack: it costs one Ramanujan-sum
 identity, not a dependence hypothesis.
@@ -169,20 +171,33 @@ because it is a per-unit bound while `M` maximises over units.
 **And the route ends there.** `λ = 1` alone caps at `3/2`: the extremal gap multiset (`n` copies of every
 integer in `[q/6, q/2]`) attains max `q/2` and sum `d`, so no use of order-2 data can beat `3/2`. Three
 independent routes now say the same thing — m5 constructively, m1 by LP duality (order-2 optimal), m3 by the
-moment count. **`3/2` is the wall; the `ln k` lives strictly above order 2.** The same formula also *explains*
+moment count. **`3/2` is the wall for `λ = 1`; the `ln k` lives strictly above order 2.**
+
+> **CORRECTION, 30 Nov — the conclusion drawn from this sentence was wrong.** `3/2` is the wall of the
+> *gap-multiplicity-only* relaxation, not of the problem. Sums of 2–5 consecutive gaps are also ordered
+> differences competing for the same capacity `n`, and imposing them forces `lim inf G/μ ≥ 3/2 + ε`. The
+> withdrawal, the argument and its effective version are in [`CORRECTION_3HALVES.md`](CORRECTION_3HALVES.md).
+> The three "independent confirmations" listed in this paragraph were three confirmations of one weakened
+> object. `λ = 1` remains exhausted *at* `3/2`; it is the conclusion "no more is available" that was false.
+
+The same formula also *explains*
 the binding-divisor law: it is `~(1/n)(v/k + k/2)`, decreasing in `n`, hence maximal at `d* = v/p_min` — so
 the 98-of-98 argmax is a consequence, not a coincidence.
 
 **m8's audit** corrected a false claim in a sibling lane (`q·π_d(D) = π_d(D) + 1` is false for every `d > 1`;
-the truth is `q·D = D` by the Frobenius, `Tr(θ^{qi}) = Tr(θ^i)^q = Tr(θ^i)`), which is *why* `|Stab| = 3m` and
-hence why m3's stabiliser correction is right. And its `n_eff = φ(d*)/|Stab|` predictor gives
+the truth is `q·D = D` by the Frobenius, `Tr(θ^{qi}) = Tr(θ^i)^q = Tr(θ^i)`). It then claimed this is *why*
+`|Stab| = 3m` — **that part is also wrong: the stabiliser is not `3m`.** `q·D = D` gives `ord_d(q) | 3` only,
+and at `q = 4, d* = 7` the support stabiliser is `{1,2,4}`, order 3, against `3m = 6` (see
+[`CORRECTION_3HALVES.md`](CORRECTION_3HALVES.md) item 4). And its `n_eff = φ(d*)/|Stab|` predictor gives
 `M/((d*/k)(ln k + ln n_eff)) ∈ [0.655, 1.006]`, mean `0.84`, **with no drift** — the first drift-free version,
 which is what licenses quoting a constant.
 
 ## The lane's state, one paragraph
 
 Order-2 data (equivalently `λ = 1`, equivalently the projected correlation) is **exhausted at `3/2`** — proved,
-sharp, with an extremiser, from three directions. The `ln k` needs order `(1.6–2.5)ln k`, and the object that
+sharp, with an extremiser, from three directions. **But `3/2` is not the wall of the problem** (see the
+correction above and [`CORRECTION_3HALVES.md`](CORRECTION_3HALVES.md)): the block-sum capacity forces
+`3/2 + ε`, effective at `δ = 10⁻⁷¹` for `q ≥ 24n/δ`. The `ln k` needs order `(1.6–2.5)ln k`, and the object that
 would supply it is the single inequality `T_d(r) ≥ φ(d)d(1−k/d)^r` with `(1+ε) ≤ ln d/ln k`, which m2
 certified for all 98 composite `q ≤ 500` (`M ≥ ⌈(d*/k)ln k⌉` there) and which remains unproved. The best
 *safe* empirical constant for a future proof to aim at is `c = 0.6` (tail minimum `0.607` past `q = 100`;
@@ -229,10 +244,10 @@ abandoned. What it settled:
 |---|---|
 | **proved** | `M(q) ≥ (3/2 − O(1/k))·d*/k` for every prime power `q`, by `λ=1` multiplicity packing (m5), **and independently** `M(q) ≥ β(q)/p_min` with `β = 3(q+1)/2` (prime `q`) or `q+√q+1`, by the line-free blocking-set bound (m4). Two unrelated mechanisms agreeing at exactly `3/2`. |
 | **proved** | `M(q) ≥ √2·d*/k` from a second-moment refinement (m1), now superseded by `3/2` but historically the first bound past pigeonhole. |
-| **the wall, exact** | `Σ_a C_u(a)² = (k+c_d)r + λr(r−1)` for **every** unit `u` (m7, verified cell-by-cell here), so every coverage second moment is dilate-invariant. Four independent confirmations that order-2 data is exhausted. |
-| **the wall, sharp** | `λ=1` alone caps at `3/2`, with an explicit extremal gap multiset (m5). |
+| **the `λ=1` ceiling, exact** | `Σ_a C_u(a)² = (k+c_d)r + λr(r−1)` for **every** unit `u` (m7, verified cell-by-cell here), so every coverage second moment of the **fibre multiset** is dilate-invariant. Four independent confirmations that order-2 *multiset* data is exhausted. **Not** true of the support `1_P`: at `q=7, d=19` the support moments are `18` and `20` across units — and that route is now closed in the negative too, see [`SWARM_smx3fol7a.md`](SWARM_smx3fol7a.md). |
+| **the `λ=1` ceiling, sharp** | `λ=1` alone caps at `3/2`, with an explicit extremal gap multiset (m5). This is a ceiling of one relaxation, not of the problem. |
 | **certified finite** | `M(q) ≥ ⌈(d*/k)ln k⌉` for all 98 composite `q ≤ 500` (m2), the crossing at `≈1.6(d*/k)ln k`. |
-| **the target, relocated** | `cyc_d(uπ_d(D)) ≥ r+1` ⟺ `S_u` (an `m`-fold thickening of an AP) is **not a blocking set** of `PG(2,q)` (m4). Residual: "the `m`-arc unions `u[0,r)+H_m` cannot all block `PG(2,q)` at `r = c(d*/k)ln k`". |
+| **the target, relocated — and it is the same target** | `cyc_d(uπ_d(D)) ≥ r+1` ⟺ `S_u` (an `m`-fold thickening of an AP) is **not a blocking set** of `PG(2,q)` (m4). Residual: "the `m`-arc unions `u[0,r)+H_m` cannot all block `PG(2,q)` at `r = c(d*/k)ln k`". **As of 30 Nov this is an identity, not a reduction:** with `E_u(r) = Σ_i(g_i − r)_+` over the cyclic forward gaps of `uP`, the number of lines disjoint from `S_u(r)` is exactly `n·E_u(r)` and `b(S_u(r)) = nr(q+1) − v + n·E_u(r)`, so `b > nr(q+1) − v` is *exactly* "some gap exceeds `r`". Geometry can only enter through coarse size or blocking bounds ([`SWARM_smx3fol7a.md`](SWARM_smx3fol7a.md), m3). |
 | **why truncation fails** | the empty-window count is `χ_A(q)/((q−1)m)` for the arrangement `A = {Tr(g^{sd+uj}x)=0}` (m4) — a matroid characteristic polynomial whose `|S| ≥ 3` terms *are* collinearity data. |
 | **first-moment calibration** | proving `Σ_u W_r ≥ 1` at `r = (d*/k)ln k` would give `c = 1`; measured `r*/((d*/k)ln k) ∈ [0.89, 2.03]`, so that route has slack (m7). |
 | **predictor** | `M ≈ (d*/k)(ln k + ln n_eff)` with `n_eff = φ(d*)/|Stab|`, `Stab = ⟨q⟩` of order `3m`; ratio `[0.655, 1.006]`, mean `0.84`, **drift-free** (m8, m3). Safe empirical constant `c = 0.6`. |

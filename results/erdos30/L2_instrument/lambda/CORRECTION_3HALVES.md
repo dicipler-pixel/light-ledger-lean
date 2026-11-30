@@ -62,6 +62,13 @@ real but bounded; the logarithm needs finite incidence or algebraic information,
    for the support**, and the review shows a degree-2 argument already works: at `q = 7, d = 19, r = 3` the
    multiset has `ΣC = 24`, `ΣC² = 48`, `C ≤ 4`, and `Σ_a (C−1)(4−C) = −48 + 5·24 − 4·19 = −4 < 0` forces an
    empty three-window, well beyond the first-moment pigeonhole radius.
+   **Superseded 30 Nov, in the direction that closes it:** the support route is open as a method but cannot
+   reach the wall. Swarm `smx3fol7a` member m8 proved the capacity-only quadratic certifies at most
+   `d/s + 1 + o(1)`, whose ratio to `μ = d/s` tends to `1`, against the established `3/2`; at `r = m+2` the
+   absolute ceiling and the threshold coincide (`64 = 64` at `q=7`) and the actual maximum over units is `58`.
+   So it is not a route to `3/2 + ε`. A *smaller-than-capacity* bound on the maximum window coverage would be
+   new input and is not excluded. Detail and the replay in
+   [`SWARM_smx3fol7a.md`](SWARM_smx3fol7a.md).
 2. **"No moment argument can ever work" is false in general.** It holds for the specific truncated relaxation
    m3 and m1 analysed. With the finite upper support bound, degree 2 suffices.
 3. **My Ramanujan bound was wrong.** I recorded `|c_d(n)| ≤ τ(d)`; the truth is `|c_d(n)| ≤ (d,n)`, and
@@ -143,3 +150,54 @@ it stays unverified.
 **Useless numerically, and that is not the point.** `q ≥ 10⁷²` is not a range any census will reach. What the
 effective version buys is that the improvement over `3/2` is no longer a pure existence statement: it has a
 formula, a threshold, and a rational certificate that can be replayed in seconds.
+
+## Two later results that sharpen this file, both checked here
+
+Recorded after the sections above; both are swarm `smx3fol7a` submissions that I verified against **my own**
+code, not against the member's checker. Files, replays and the independent checks are in
+[`SWARM_smx3fol7a.md`](SWARM_smx3fol7a.md).
+
+**1. The best exponential frequency, and why six terms is forced (m1).** At `L = 3/2` the laws are
+`ν_r = Unif[r−1/2, r+1/2]`, so `c_r(λ) = ∫ e^{iλt}dt = sin(λ/2)/(λ/2) = sinc(λ/2)` for every `r`, and every
+quadratic form is `(1−c)‖a‖² + c|Σa|²` on `a = (a_0,…,a_h)`, a Toeplitz matrix whose all-ones eigenvalue is
+`1 + hc`. The global minimum of `sin x/x` is at the root of `tan x = x`:
+
+```text
+x* = 4.4934094579090641753...     c_min = cos x* = −0.21723362821122165741...
+Q_h = (h+1)(1 + h c_min):  Q_5 = −0.51700884633665,  Q_8 = −6.64082123120796,  Q_12 = −20.88844600095058
+```
+
+Since `c_min > −1/4`, **`h ≤ 4` cannot produce any exponential contradiction**; `h = 5` (six terms `Z_0…Z_5`)
+is the minimum, so the review's six-term choice is forced rather than convenient. At the review's own
+frequency `λ = 3π` one has `c = −2/(3π) = −0.21221` and `Q_5 = 6 − 20/π = −0.36620`; the optimum is the
+better constant. Verified independently: `sinc` against fine quadrature, `(h+1)(1+hc)` against a direct
+double sum of the covariance form at `h = 4, 5, 8, 12`, and `c_min` global because `|sin x/x| ≤ 1/(2π) =
+0.15915` for `x ≥ 2π`. **No `ε` and no `q`-threshold follow from this** — at `L = 3/2 + δ` the induction has
+free laws and the loss of `S_r ≥ r/2` needs a quantitative stability estimate, which neither `h = 8` nor
+`h = 12` supplies. The review's `10⁻⁶⁰` stays unverified for that reason, not because of arithmetic.
+
+**2. The block-sum relaxation alone cannot reach `2` (m1).** `T_n = n + U + ε_n` with `U` uniform on `[0,1)`
+and `ε_n` iid uniform on `[−1/2,1/2]` is a genuine stationary process: gaps `1 + ε_{n+1} − ε_n ∈ [0,2]`, mean
+`1`, block laws `ν_r = (1 − |x−r|)_+`, and `Σ_r ν_r = 1` pointwise for **every** `h` (the triangular hats
+tile — checked over 20 001 points, no violations). Hence `L_* ≤ 2` for the abstract stationary relaxation, so
+the capacity alone cannot force an unbounded gap and cannot exclude a factor near `2`. This is the review's
+own remark given an explicit witness. It says nothing about Singer realizability.
+
+**3. The "exact residual" is gap excess, so finite geometry is a restatement (m3).** Let
+`E_u(r) = Σ_i (g_i − r)_+` over the cyclic forward gaps `g_i` of `uP`. Then the number of lines disjoint from
+`S_u(r) = H + u^{-1}J_r` is exactly `L_0 = n·E_u(r)`, and
+
+```text
+b(S_u(r)) = nr(q+1) − v + n·E_u(r),      χ_A(q) = (q−1)·n·E_u(r),
+```
+
+so `b > nr(q+1) − v` ⟺ `E_u(r) > 0` ⟺ **some unit image has a cyclic gap exceeding `r`**. Checked by direct
+line counting in `PG(2,q)` with Singer sets I constructed myself (backtracking, not `GF(q³)`): 328 cases at
+`q = 7` and 40 at `q = 4`, every identity, plus `Σ_x C_x = rk`, `Σ_x C_x(C_x−1) = r(nr−1)`,
+`Σ_x C_x² = r(q+nr)`. Consequence: the blocking-set reformulation is not a reduction of the gap problem, and
+geometry can only act on it through coarse size or blocking bounds — which is exactly how Blokhuis's
+`3(p+1)/2` produced `3/2`. Combining this with the primary-source check in
+[`swarm_smx3fol7a/m6_d10/stability_notes.md`](swarm_smx3fol7a/m6_d10/stability_notes.md) (Blokhuis–Brouwer–
+Szönyi–Weiner Thm 3.5 requires `|B| ≤ 3(q+1)/2 − β`, and a projective triangle attains `3(q+1)/2`): **every
+known size-only blocking or stability theorem stops exactly where the question starts.** The improvement
+beyond `3/2` therefore cannot come from that direction either.
