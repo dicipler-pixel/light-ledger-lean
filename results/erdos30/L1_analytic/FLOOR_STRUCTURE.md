@@ -90,6 +90,41 @@ general. `L → L+1` preserves `(a,b)` exactly (`(S+m)/m − (L+1) = S/m − L`)
 `L` and the floor statement is necessarily an `L → ∞` one; dyadic refinement `(m,N) → (2m,2N)` likewise
 preserves the covering and `(a,b)` exactly.
 
+## 5. The floor is a statement about *symmetric* kernels, and the covering alone is not enough
+
+This is the sharpest scope finding of the run and the one most likely to be misread, so it is stated with
+its guard. Take `m` divisible by `4`, any `L ≥ 1`, `R = 1`,
+
+$$p = \text{uniform on } [m/4,\,m)\quad(\text{width } 3m/4),\qquad
+w_j = 0 \ (j < m/4),\quad w_j = 1 \ (m/4 \le j < n),$$
+
+with `w_j = 1` beyond `n` as always. Then **every one of the `n+1` covering inequalities is an equality**
+(the window sum is `Σ_{i ≥ m/4} p_i = 1` for every `q`, because `w = 1` on `[m/4, n)` *and* beyond `n`), and
+
+$$a = \tfrac43,\qquad b = \tfrac12,\qquad \gamma = \sqrt{2/3} = 0.8164965\ldots$$
+
+I verified this in exact rational arithmetic at `(m,L) = (12,1), (12,12), (16,3), (40,7), (100,2)`: minimum
+covering value exactly `1`, `a = 4/3`, `b = 1/2`, `ab = 2/3` exactly.
+
+**This does not refute the floor, and the reason matters.** Hou–Zhao's Theorem 2.1 takes as a *hypothesis*
+that each `p^(r)` is symmetric — read at the paper's own text, `p_i^(r) = p_(m−1−i)^(r)`, and used in the
+proof as `K_s^(r) = K_(H−1−s)^(r)`. The construction violates symmetry, so it carries no theorem. What it
+shows is only that the covering inequalities `(2)` **alone** do not imply `γ ≥ 2√2/3`: the floor is a
+statement about symmetric kernels. That is worth knowing before anyone tries to beat `0.9428090` with an
+asymmetric kernel.
+
+And symmetry is the honest class, not a technical convenience: if a system satisfies `(2)` and the reflected
+covering `(2′)` — which is what the right-boundary step actually needs — then `p̄ = (p + rev p)/2` is
+symmetric, still satisfies `(2)`, has the same `b`, and has `a(p̄) ≤ a(p)` by Jensen, so every `(2)+(2′)`
+system is dominated by a symmetric one.
+
+Two consequences for the search. **First**, a single centred box cannot beat the trivial constant: `ab ≥ 1`
+exactly (proved by chaining prefix sums, and independently in §3 of this file as `γ² = 1` for boxes). So the
+certificate's gain is not available from the uniform-window family at all — it is a genuine mixture effect
+between widths, and the deficiency `D = n − Φ*` is manufactured by compensation between components, not by
+any single kernel. **Second**, a single *non-box* symmetric kernel already beats `1` (`γ² = 0.9538` at
+`m = 8, L = 2`), so the `0.9435`-region is reachable from `R = 1` too.
+
 *Provenance: m2's submission in swarm `smx34t3pt` (direction d8), 30 Nov; the closed forms and the
 `S*` optimality re-derived and re-solved here. The certificate itself is `L1_analytic/varlamov_certificate.json`
 with `n = 512`, replayed exactly by `replay_certificate.py` (12,289 inequalities, one tight at `q = 12288`).*
