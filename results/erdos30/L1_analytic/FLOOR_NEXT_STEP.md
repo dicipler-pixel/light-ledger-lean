@@ -161,3 +161,35 @@ version of this no-go would carry positive covariance along a family with `ab �
 per-component route is dead *as a general strategy* but not proved dead *near the boundary*. And the scope
 m2 states is the right one: joint dual and cross-term arguments are untouched, and nothing here bears on
 whether the floor is true — the witness satisfies it comfortably.
+
+## Step 2, first instance: the floor is proved for `R = 1`, `m = 4`, every `L`
+
+Swarm `smx37s2hz` member m4 proved, with a machine-checked certificate: for one symmetric kernel, `m = 4`,
+**every** integer `L ≥ 1` and every real feasible `w`, `ab ≥ 8/9` (and hence `b ≥ 8/(9a) > 0`). This is the
+first `(B)`-type theorem of the run.
+
+**The argument, in the shape worth reusing.** Write `p = (x, s, s, x)` with `s = 1/2 − x`, `x ∈ [0, 1/2]`
+(all symmetric probability vectors of length 4), and fold the `w_j = 1` tail into the right-hand side:
+`Aw ≥ g` with `A_{q,j} = p_{j−q}` and `g_q = 1 − Σ_{i: q+i ≥ N} p_i`. Weak duality gives, for every `y ≥ 0`,
+
+$$\Phi \ \ge\ 2g^{\mathsf T}y - \|A^{\mathsf T}y\|^2 =: D_y,
+\qquad\text{so}\qquad
+F_y(x) := a(x)\Big(1 + \tfrac{D_y}{2} - 2L\Big) - \tfrac89 \ \le\ ab - \tfrac89 .$$
+
+`F_y` is quartic in `x`, so `F_y ≥ 0` on `[0,1/2]` is certified by rational Bernstein coefficients — 39
+intervals for `L = 1…5`. For `L ≥ 6` a periodic dual with multipliers `(α, β)`, `α + β = 2` and
+`(Aᵀy)_j = 1` gives `D_{L+1} = D_L + 4`, which cancels the `−2L` in `b` exactly; five more intervals then
+cover every `L ≥ 6`.
+
+**What I verified.** The statement, numerically and independently (my own NNLS inner solver): over `x` on a
+grid of step `0.01` and `L ∈ {1,2,3,4,5,6,8,10,12,16,24}` the minimum of `ab` is `0.959219`, attained near
+`x = 0.11`, i.e. `0.070` above `8/9`. The structural crux: `b` is constant at `0.730221` for `L ≥ 5`, which
+forces `Φ* = 4L − 0.539558` and hence `D_{L+1} − D_L = 4` — the periodicity claim, confirmed from my own
+numbers. The reduction and the dual bound, algebraically. Both of the member's checkers pass, the second in
+SymPy. **Not done by me:** re-deriving the Bernstein certificates from `F_y` myself.
+
+**Scope, so this is not over-read.** `m = 4`, `R = 1`, margin `7%`. The floor's content lives at large `m`
+where the excess is `8/(9m²)` and the binding systems are mixtures. So this is a worked *template* —
+dual bound, quartic Bernstein in the kernel parameter, periodicity in `L` to kill the size parameter — on the
+smallest non-trivial class, not progress on the floor itself. The next question it raises: does the same
+three-step shape survive at `m = 6`, and does the periodicity slope stay equal to the coefficient of `2L`?
