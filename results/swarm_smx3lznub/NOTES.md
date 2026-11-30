@@ -49,3 +49,42 @@ improvement below `2` is non-Cartesian — so effort on this lane belongs in sig
 ## Files
 
 `m3_tensor_nogo.md`, `m3_tensor_nogo_verify.py`, `m6_unround_bound.md`, `m6_verify_unrounding.py`.
+
+**m5 — the best value on this lane: `gamma = 94303/50000 = 1.88606` for every `k >= 483`.** From refining COT's
+scalar WT certificate from grid `N=100` to `N=200` and rounding to a six-atom exact rational strong WT-triple
+(`certificate.json`; `verify_certificate.py`; 401 step-function convolutions, two L2 energies and the exact
+square comparison, all rational). Consequences verified here: `alpha = 0.9448192821856711…`,
+`beta = 0.9412383447940332…`, `2 sqrt(alpha beta) = 1.8860542275278593` (matching), `gamma^2 - 4 alpha beta =
+2.177e-05 > 0`, `1.88607 - gamma = 1/100000` exactly, and the improvement over COT's published *unrounded*
+witness is `1.3492e-05` — so this is a better triple, not a rounding. The ordering, written out rather than
+ranked:
+
+```text
+1.8856180972  (starred frontier equivalent)
+1.8860543     (m5's 2 sqrt(alpha beta))
+1.88606       (m5's rational gamma)          <- best produced on this lane
+1.8860636456  (this tree's WT-triple)
+1.88606965    (m6's exact un-rounding)
+1.88607       (COT printed)
+```
+
+**m7 — a second sharp no-go, for a different class, also at `gamma = 2`.** For weighted first-moment short-order
+certificates with arbitrary `c_r >= 0`, integer rearrangement plus weight-level/mediant decomposition reduces
+every certificate to initial order segments, giving the exact envelope
+
+```text
+max_s B_s,  B_s = ((k s - q_s)(k s - q_s + 1))/(s(s+1)),  q_s = s(s+1)/2,
+```
+
+verified here for `s` in the valid range `q_s <= k s`: `(k^2 - B)/k^{3/2}` runs `1.5495, 1.6484, 1.6938,
+1.7461, 1.8680, 1.9416, 1.9597` at `k = 10, 16, 20, 28, 100, 483, 1000`, increasing to `2`, and the envelope
+statement `B_s <= k^2 - 2k^{3/2} + 6k` holds at every `k` tested. **This is not a restatement of m3's no-go**:
+the envelopes cross (`1.9416` here against `1.9525` for m3 at `k=483`), so neither class contains the other,
+while both limit to `gamma = 2`. Two different arguments converging on the same constant. Also recorded as m7's:
+the boundary-gap curvature refinement with numerator `E_l = l(l-1)(l+1)^2/6` moves only `Theta(k)` and not
+`gamma`, and the optimal `k = 24, 26, 28` rulers cover all differences through `floor(k^{3/2})`, which blocks the
+obvious small-difference density idea.
+
+**A trap for anyone rechecking m7's formula.** Allowing `s` with `q_s > ks` makes both factors negative and their
+product spuriously large — a first check of mine "broke" the bound at `k=10` for that reason. The constraint
+`q_s <= ks` is part of the statement.
