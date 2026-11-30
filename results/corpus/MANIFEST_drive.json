@@ -1,0 +1,382 @@
+[
+ {
+  "name": "4_Body_Prob (3).pdf",
+  "id": "1QCh2wgkoKkZjOWikWVsVmat5erNpzK5r",
+  "mime": "application/pdf",
+  "bytes": 238532,
+  "sha256": "818eb6920c261cba2b8c240ba6b16be1d5efd52adbc1874f48a54c04916b681d",
+  "text": "../../results/corpus/4_Body_Prob.txt"
+ },
+ {
+  "name": "Band_Edge_Rectification_Test.pdf",
+  "id": "17BpLl_b451SaoT2O0yync458B_8D4_db",
+  "mime": "application/pdf",
+  "bytes": 1290381,
+  "sha256": "9d93c3725c59b83bb9999fda39a4ed2ba424d8bf98491d337981da9b82aadd8f",
+  "text": "../../results/corpus/Band_Edge_Rectification_Test.txt"
+ },
+ {
+  "name": "CURRENT_PAPERS_20261011.md",
+  "id": "1leQQoruNUloki1bJH00VZQXriSEbuIkK",
+  "mime": "text/markdown",
+  "bytes": 9762,
+  "sha256": "aba76ba7aec718af7e147acd19f5faa9ba7f3fe6bbb2d73f9c846be39a6b0d32",
+  "text": "../../results/corpus/CURRENT_PAPERS_20261011.md"
+ },
+ {
+  "name": "CURRENT_PAPERS_20261013.md",
+  "id": "14HfLOZOokuYsOWKEpOgp4ybs_NnfJ7G-",
+  "mime": "text/markdown",
+  "bytes": 10384,
+  "sha256": "1c42775e6654277996c484e5b80694e7b0d4d0b4e2758caef81d712cdddf96a1",
+  "text": "../../results/corpus/CURRENT_PAPERS_20261013.md"
+ },
+ {
+  "name": "DIRAC_TIME_OF_THE_GIGANTEFERMION_FULL_LONGFORM_v3_0_1_20260925.pdf",
+  "id": "11Aei3j3GjvKeNlBbu5JEo1AmvZBFdwNY",
+  "mime": "application/pdf",
+  "bytes": 2590634,
+  "sha256": "b741b0b615ed3c308a8394844ab63828bab45bde812ccc78790aa64c1f390590",
+  "text": "../../results/corpus/DIRAC_TIME_OF_THE_GIGANTEFERMION_FULL_LONGFORM_v3_0_1_20260925.txt"
+ },
+ {
+  "name": "Directional_Transport_Geometry_of_Admissible_Channels__Subspace_Persistence__Refraction__and_Directional_Support_Sets (3).pdf",
+  "id": "1GJ_l-4JdsiHQX7qLOx1SE5CzVXL-PMoZ",
+  "mime": "application/pdf",
+  "bytes": 1896522,
+  "sha256": "81cddb54ad03cda90fd3100b8eaa3b2099b1615d5822e838d09cb20a75c51aeb",
+  "text": "../../results/corpus/Directional_Transport_Geometry_of_Admissible_Channels__Subspace_Persistence__Refraction__a.txt"
+ },
+ {
+  "name": "Filament_Operator_Research_Revision_4.pdf",
+  "id": "1cHwBAlHEhBTEuVoCB5ZqnHlfi-9VBWD7",
+  "mime": "application/pdf",
+  "bytes": 1319751,
+  "sha256": "4ca05fb6edf520b3714eae093121079842e2725072a70f50e8d1d4c2be5c5ba0",
+  "text": "../../results/corpus/Filament_Operator_Research_Revision_4.txt"
+ },
+ {
+  "name": "Gravity_Ledger_Full_Research_Edition_6_20260924.pdf",
+  "id": "1tVHGGS3fFYJDh-rq_isRfXOpsG-oC5Nd",
+  "mime": "application/pdf",
+  "bytes": 1609083,
+  "sha256": "b0f6a9630261966e0dd277e9da8a915017e0ec7c110996b67f393d91daf91f0d",
+  "text": "../../results/corpus/Gravity_Ledger_Full_Research_Edition_6_20260924.txt"
+ },
+ {
+  "name": "Light_Research_Edition_7_2_Full(2).pdf",
+  "id": "1CJ8h5dSCqPPzo2KmTlWMDmPdFshcEdnx",
+  "mime": "application/pdf",
+  "bytes": 1348518,
+  "sha256": "c96c314ec7c2ec0c000c39d474375e20030dc1d33cfd3418135ae7c2b38c319d",
+  "text": "../../results/corpus/Light_Research_Edition_7_2_Full.txt"
+ },
+ {
+  "name": "THE_OPERATOR_FIRST_ATLAS.pdf",
+  "id": "1_ivfE98DMA7XfRhBHrBkheYwJENobx-r",
+  "mime": "application/pdf",
+  "bytes": 863718,
+  "sha256": "78bd821452cb31add40e2a4568eacafcb9ae62be112b90dc2ec5a8be4629e9bc",
+  "text": "../../results/corpus/THE_OPERATOR_FIRST_ATLAS.txt"
+ },
+ {
+  "name": "Two Trees in One Ball v2 (Jeromie Beasley, 2026-10-30).pdf",
+  "id": "1u7EXH_7UTTFsiEBcKR4tW9tZ8bgu-sKG",
+  "mime": "application/pdf",
+  "bytes": 165437,
+  "sha256": "b615b401932f2639eb8413c06166672529d35f4e97f191678b0e87327f90214f",
+  "text": "../../results/corpus/Two_Trees_in_One_Ball_v2_Jeromie_Beasley_2026-10-30.txt"
+ },
+ {
+  "name": "Two Trees in One Ball v3 (Jeromie Beasley, 2026-10-30).pdf",
+  "id": "18MZmfMy_MrH9blDILKMSV4ry61Vpg9HP",
+  "mime": "application/pdf",
+  "bytes": 189602,
+  "sha256": "848acbd2d8e06d22d9bd2ace9ba7d01721147eb715f1ef9a09ea4f4f9f8fd0f1",
+  "text": "../../results/corpus/Two_Trees_in_One_Ball_v3_Jeromie_Beasley_2026-10-30.txt"
+ },
+ {
+  "name": "VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008 (1).html",
+  "id": "1XhIo-VAECGwczr2ACUj7jo2tv5__zkft",
+  "mime": "text/html",
+  "bytes": 6993305,
+  "sha256": "5869929c25cfac984385c2411771c3a0dae1db6f67543e0ac354eea9943a388f",
+  "text": "../../results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.html"
+ },
+ {
+  "name": "VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008 (1).md",
+  "id": "1XG8YGdR3bkt3yBUfPL6FG5s_Y2PrrjeL",
+  "mime": "text/markdown",
+  "bytes": 228096,
+  "sha256": "38b110c430b954ceabd35f0c68b1c727639dd8cabd996ad2fbbb710bf970bd94",
+  "text": "../../results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.md"
+ },
+ {
+  "name": "VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008 (1).pdf",
+  "id": "1HRtlYx7A7q-oCX_nnBiN95Yti5rSNoML",
+  "mime": "application/pdf",
+  "bytes": 4327620,
+  "sha256": "2f886e4d6938922a54d1f3962f275d175e9fc7709b203fd444d3444d4f79aeb5",
+  "text": "../../results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.txt"
+ },
+ {
+  "name": "VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.html",
+  "id": "1mx-IRyCR-dvjnfQXUI0Lq0T94McnFRKn",
+  "mime": "text/html",
+  "bytes": 8423193,
+  "sha256": "b6e9462a4eb7b65e8eb09e0810d13c2af76c2c6c9fc9ac85da80fd5a4ea30880",
+  "text": "../../results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.html"
+ },
+ {
+  "name": "VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.pdf",
+  "id": "16Qu0AKr1tcCi3jfmByd-AfU6qw16QYDN",
+  "mime": "application/pdf",
+  "bytes": 18183391,
+  "sha256": "6843992c46fdf3c84bd5530ab6626040cb7480399fde23314a07874677908019",
+  "text": "../../results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.txt"
+ },
+ {
+  "name": "VOTKP_Elemental_Peeling_Paper_v2_1_Package_20261008 (1).zip",
+  "id": "1UGNzzVVJrP6vvV7SP4RrALkaGKG_BhQk",
+  "mime": "application/x-zip-compressed",
+  "skipped": "zip package, not fetched"
+ },
+ {
+  "name": "VOTKP_Mixer_v1_3_20261013_standalone.html",
+  "id": "1t7rB7xewlzzql6vt4IEbX9mEDyZ_8Pmv",
+  "mime": "text/html",
+  "bytes": 828152,
+  "sha256": "1fce7745c16f22f919b140c0f79214e08c480301dae0c51e392b35eccd66470e",
+  "text": "../../results/corpus/VOTKP_Mixer_v1_3_20261013_standalone.html"
+ },
+ {
+  "name": "VOTKP_v2_9_Code_Proofs_Data_20261013.zip",
+  "id": "1frQjp9MGIhYi3R8KxsdzNOaO4y_ST6zl",
+  "mime": "application/zip",
+  "skipped": "zip package, not fetched"
+ },
+ {
+  "name": "What_Transport_Keeps(2).pdf",
+  "id": "18VqfJ9tSpzY4M6L9o0CAPemp5p5uDdyt",
+  "mime": "application/pdf",
+  "bytes": 677076,
+  "sha256": "3ecb354ce727ca3e6e326c09d5a0bef77efa8482660efd8d4a4fc7d8951929bb",
+  "text": "../../results/corpus/What_Transport_Keeps.txt"
+ },
+ {
+  "name": "bh_mixer_v1.html",
+  "id": "1sR7OwK7emJLr8xSbPXIvFWR-JPKJTFYJ",
+  "mime": "text/html",
+  "bytes": 482237,
+  "sha256": "1dd9658f9224fc565ad470630bea2dbb2ad0b8f8162de30e93cd09caa8c8d99f",
+  "text": "../../results/corpus/bh_mixer_v1.html"
+ },
+ {
+  "name": "bh_paper_v8_5_1.html",
+  "id": "1NDm_dsSMySmebEqwUw0bsUOSFXgjGRz4",
+  "mime": "text/html",
+  "bytes": 11572042,
+  "sha256": "fc63a19eb51919762807b7c4b98f0d93d4e869f624a971605de169a53b9a8b3c",
+  "text": "../../results/corpus/bh_paper_v8_5_1.html"
+ },
+ {
+  "name": "bh_paper_v8_5_1.pdf",
+  "id": "10FbEn_jz4k_TiTP1UHFfRWKrs4O9t3M7",
+  "mime": "application/pdf",
+  "bytes": 3422560,
+  "sha256": "124bbb3fa2c51b64cf9688fd098e751a932dc10d2569b03356b4ed873cb8030c",
+  "text": "../../results/corpus/bh_paper_v8_5_1.txt"
+ },
+ {
+  "name": "bh_v8_5_code_and_sources.zip",
+  "id": "1QOv9LacpsT35lAQSyarfjY2ZAl3zCvGO",
+  "mime": "application/zip",
+  "skipped": "zip package, not fetched"
+ },
+ {
+  "name": "blkhole_v2_final.pdf",
+  "id": "1e3P7pMGRRY-bcRYEMv5sRbU_rzbecKe-",
+  "mime": "application/pdf",
+  "bytes": 2203746,
+  "sha256": "41704441cd9c8204c646becba5b4fc04d421069acf6de36671c7659f7d330311",
+  "text": "../../results/corpus/blkhole_v2_final.txt"
+ },
+ {
+  "name": "earth_moon_kakeya_epoch_v2_PUBLIC_SUPPLEMENT.zip",
+  "id": "143s6aqxI_IfI4nIRgb71hsG7fni0HPVw",
+  "mime": "application/zip",
+  "skipped": "zip package, not fetched"
+ },
+ {
+  "name": "earth_moon_subgraph_obstruction_v1.pdf",
+  "id": "1gEBK220uZYEQ1zmnGF6pXs2H4SGZUi85",
+  "mime": "application/pdf",
+  "bytes": 98132,
+  "sha256": "8a351b22289684f12877d138b1adae73804afd303b652289be24e9df3aa99c9a",
+  "text": "../../results/corpus/earth_moon_subgraph_obstruction_v1.txt"
+ },
+ {
+  "name": "foft_v2.pdf",
+  "id": "1wxGMwmFl49MjSmE1NkN2ZcETdsW0IpHT",
+  "mime": "application/pdf",
+  "bytes": 446263,
+  "sha256": "9a22a87a69f91e397ddc34a7cdc82dac7866055d66a91df259080ef1487f1afb",
+  "text": "../../results/corpus/foft_v2.txt"
+ },
+ {
+  "name": "grassmannian_mixer_v4.html",
+  "id": "1jVh8g6pKwoXPEi9Tp3T1IQnMfrAVE-re",
+  "mime": "text/html",
+  "bytes": 313299,
+  "sha256": "9dda67f1ec2e4562c0cc78b48627f60a9484b5a8fcd49a5545294919a09cf9b4",
+  "text": "../../results/corpus/grassmannian_mixer_v4.html"
+ },
+ {
+  "name": "iqgt_grassmannian_v6.pdf",
+  "id": "17qw9ugbMTkQ-kpGkj0bwX5vVcd5fEBfJ",
+  "mime": "application/pdf",
+  "bytes": 3422685,
+  "sha256": "7ba53673810b2cc21c5eef21f6c25ab90b0c65600086e9ecbb5356e6cd2a9e14",
+  "text": "../../results/corpus/iqgt_grassmannian_v6.txt"
+ },
+ {
+  "name": "iqgt_grassmannian_v6_code_and_proofs (1).zip",
+  "id": "1GXMPBMiA6O06l9r07npGX8Sp4afDRjzd",
+  "mime": "application/x-zip-compressed",
+  "skipped": "zip package, not fetched"
+ },
+ {
+  "name": "iqgt_grassmannian_v7_2.pdf",
+  "id": "1XDs03D4TKj7XubZv0_tR-OBwD-eVz7Zp",
+  "mime": "application/pdf",
+  "bytes": 4417031,
+  "sha256": "797101c211565a4ca8ebb2d4ed689ac5829c02f37e8a84d74a28e378723e6caa",
+  "text": "../../results/corpus/iqgt_grassmannian_v7_2.txt"
+ },
+ {
+  "name": "iqgt_grassmannian_v7_2_code_and_proofs.zip",
+  "id": "1dkor9LCQCW-LSEExyU8PwH1vItc4fZKx",
+  "mime": "application/zip",
+  "skipped": "zip package, not fetched"
+ },
+ {
+  "name": "iqgt_grassmannian_v7_3_1.html",
+  "id": "1yQeqVAXQwICNl4Ey26Qd50YVJSHk9AoV",
+  "mime": "text/html",
+  "bytes": 3528735,
+  "sha256": "5e6cbd9a1a779b03f3b9a09ed56e0d1e09da6fbe954d454e755721f7e104424c",
+  "text": "../../results/corpus/iqgt_grassmannian_v7_3_1.html"
+ },
+ {
+  "name": "ladder_v4.pdf",
+  "id": "18JIlXFlAtZYFmLOoRR5eSgK7fjzmgMGc",
+  "mime": "application/pdf",
+  "bytes": 524452,
+  "sha256": "89506212d32b8e992518055d26f256dbc97683a169247f2478b874d752e33856",
+  "text": "../../results/corpus/ladder_v4.txt"
+ },
+ {
+  "name": "matter_at_a_scale_v5.pdf",
+  "id": "1YfcbljeEO4j0kr1CX93s3pDtgm2ccZSE",
+  "mime": "application/pdf",
+  "bytes": 365378,
+  "sha256": "1f5ce90f0b854e9b4cc9cf51c0bc8ad2b3eb99ad78df41e0ed3bd8208532e6ed",
+  "text": "../../results/corpus/matter_at_a_scale_v5.txt"
+ },
+ {
+  "name": "nonnormality_is_connection_energy_v7.pdf",
+  "id": "15mbSx7rU9G7rjeRs3y1v5n8pltehs-z8",
+  "mime": "application/pdf",
+  "bytes": 144491,
+  "sha256": "d7a369a61007d0f209777725d1a4841cfb6fabe6db55e9b1aac3e95aefbdfbbb",
+  "text": "../../results/corpus/nonnormality_is_connection_energy_v7.txt"
+ },
+ {
+  "name": "obs (14).pdf",
+  "id": "1z6tg_Y7s4pYzmKiBou8WZ_wArLy1kgP5",
+  "mime": "application/pdf",
+  "bytes": 886403,
+  "sha256": "133c407f5e9c57a97f92b3673d2b562265bd8180501150c73bb6722169c54cb3",
+  "text": "../../results/corpus/obs.txt"
+ },
+ {
+  "name": "paper_XI_v21_final.pdf",
+  "id": "1bpYn_I81k3cN0i7z8_cdulmaW-ucH9Uc",
+  "mime": "application/pdf",
+  "bytes": 1859747,
+  "sha256": "b3a51951fab8436ab354df5f52e97643e1f1a8f3868b3517545ee35c3fb36207",
+  "text": "../../results/corpus/paper_XI_v21_final.txt"
+ },
+ {
+  "name": "paper_v7.pdf",
+  "id": "12Eq0ieDYKi0-2G4k2GcyMCTxyLRSYmhQ",
+  "mime": "application/pdf",
+  "bytes": 638326,
+  "sha256": "fc20294c3b5602d4fef9269ccd9a8745eb7bedd1f2e6c80a14a25d43a4620248",
+  "text": "../../results/corpus/paper_v7.txt"
+ },
+ {
+  "name": "price_of_a_direction_v4.pdf",
+  "id": "10EYgIrdm8sslP7iNFt-mzqwm0drSf5Ok",
+  "mime": "application/pdf",
+  "bytes": 375485,
+  "sha256": "6198e381b0348ff5b9d08d9e2cbba5a861cad078ed6e1fba48ccfa2183f18c30",
+  "text": "../../results/corpus/price_of_a_direction_v4.txt"
+ },
+ {
+  "name": "projector_calibration_merged (3).pdf",
+  "id": "1mjwGZjxuRTQex09FbfDvm_3Rqw3qvnVK",
+  "mime": "application/pdf",
+  "bytes": 15669868,
+  "sha256": "769948136f8f99465c4b84bf7e09decc84462a7d4c6453643f809dc72646af9e",
+  "text": "../../results/corpus/projector_calibration_merged.txt"
+ },
+ {
+  "name": "screening-SCREEN-PROG-03.pdf",
+  "id": "1v1WfH4W1Im02YO-D-jAekgcr4Mk8zvHA",
+  "mime": "application/pdf",
+  "bytes": 113621,
+  "sha256": "5751fc7bff86095045a170b386dd7afd84730691b61bce82117ddf0f8a43ad2a",
+  "text": "../../results/corpus/screening-SCREEN-PROG-03.txt"
+ },
+ {
+  "name": "suns_v1_5.pdf",
+  "id": "11tfRbge9OkokcxGsSBa2OxpF7OSB58tk",
+  "mime": "application/pdf",
+  "bytes": 670390,
+  "sha256": "aceba918903bd512b648ae30a6fe8f36df377deae7604b2a2e010d78c509d5e3",
+  "text": "../../results/corpus/suns_v1_5.txt"
+ },
+ {
+  "name": "the_offset_belongs_to_the_boundary_v31.pdf",
+  "id": "1m6BQbDAK7h1FjPeLWYSf_w0IoAEKS5ut",
+  "mime": "application/pdf",
+  "bytes": 919098,
+  "sha256": "98f16ef86cf9c3854b0f6b2a2b128b9d7f62b86a7329f2abafb8a14aefe5206c",
+  "text": "../../results/corpus/the_offset_belongs_to_the_boundary_v31.txt"
+ },
+ {
+  "name": "three_body_operator_first_v3.pdf",
+  "id": "1ki75S4LaJw3LyAlx7desUq3uzsVzhlmk",
+  "mime": "application/pdf",
+  "bytes": 278545,
+  "sha256": "dd4a3d0868ed053299f05a358dad730fb4b9478002b321738fedae356bd31656",
+  "text": "../../results/corpus/three_body_operator_first_v3.txt"
+ },
+ {
+  "name": "upg_final_v3_2.pdf",
+  "id": "1Tsps6NmIgF9XNBOImfr0Cjk40pdIvJq9",
+  "mime": "application/pdf",
+  "bytes": 2217908,
+  "sha256": "5252c1f43df24411c4e55320fba867f03569eda1dbecdaf12d8f3fdd7c318e9b",
+  "text": "../../results/corpus/upg_final_v3_2.txt"
+ },
+ {
+  "name": "what_russell_saw_v1.pdf",
+  "id": "1aVuupvysGPPEy7T_Y9yQd6o7YypnJrme",
+  "mime": "application/pdf",
+  "bytes": 1911996,
+  "sha256": "3437d7644532b5a1d4c88ad681fc12311ce42a3b6c587a00f370434c75adcb27",
+  "text": "../../results/corpus/what_russell_saw_v1.txt"
+ }
+]

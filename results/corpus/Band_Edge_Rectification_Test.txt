@@ -1,0 +1,323 @@
+Untitled
+
+
+
+
+  Band-Edge Rectification Test
+     Oct 13, 2026   · ​@Jeromie
+
+  A nonlinear Hall rectifier placed on a gyromorph photonic layer may show a feature in its
+  rectified current per watt absorbed in the film near the photonic band edge. A forward
+  calculation frozen on 13 October 2026 puts it inside the gap: the film-averaged response
+  sits about 0.05 below random packings at the same density. A set of test devices can kill
+  it.
+
+
+  The prediction
+  The rectified output should not only peak at the band edge. Its ratio to the power
+  absorbed in the film should show a feature there, with a size set jointly by the polarization
+  state the film averages over and how differently the film rectifies and absorbs along it.
+
+  The straw man is ordinary field enhancement. Near any photonic band edge light slows,
+  the local field grows, and a square-law detector reads more. That alone makes the raw DC
+  output peak at the edge, and it proves nothing new.
+
+  So the measured quantity is the normalized response R(ω) = I_DC / P_abs, with P_abs the
+  power absorbed in the active film only. Field enhancement scales numerator and
+  denominator together. A feature in R(ω) near the edge, at the place and size computed in
+  advance, is what the geometry has to deliver.
+
+
+  Why the geometry predicts it
+  The feature in R is the projector speed of the local polarization times the film's contrast
+  along the direction it turns. Neither alone is enough.
+
+  Write the field in the film as E = A e, with e the unit polarization. The rectified current and
+  the absorbed power in the film are quadratic forms, I_DC = |A|² e†Me and P_abs = |A|²
+  e†Le. M carries the nonlinear response and contact collection; L carries absorption in the
+  film only. The amplitude cancels, leaving R = e†Me ÷ e†Le.
+
+  Along frequency, with P = ee† and its metric g_ω = ½ Tr(Ṗ²), the exact law and its bound
+  are:
+
+
+
+
+                                                                                             Page 1 of 8
+Untitled
+
+
+
+
+     \frac{dR}{d\omega} = \frac{2\,\mathrm{Re}\,[\,e^\dagger (M - R L)\,\dot e\,]}
+     {e^\dagger L e}, \qquad \Big|\frac{dR}{d\omega}\Big| \le \frac{2\,|e^\dagger
+     (M - R L)\,u|\,\sqrt{g_\omega}}{e^\dagger L e}
+
+
+  Here u is the direction the polarization is turning into. Only rotation counts, because e†(M
+  − RL)e = 0. If M is proportional to L, R stays flat however fast the polarization turns.
+  Checked on 300 random cases: the law matched finite differences to 3×10⁻¹⁰, the bound
+  never failed, and M = cL gave zero to 7×10⁻¹⁰.
+
+  The forward calculation below tested this at single points and found speckle: the local
+  polarization turns fast everywhere, not only at the band edge. A real film averages over
+  many wavelengths, so what it reads is a partly polarized state, and the feature that
+  survives is in how mixed that state is, not in how fast a pure one turns.
+
+  The framework behind each factor, flagged as structural mappings not yet checked on a
+  device:
+
+           The projector index. The intrinsic quantum geometry defines an index as the rate the
+           mode subspace turns, n = √g∥, with g∥ the metric per unit of the propagation
+           parameter. It is a geometric index, not assumed equal to the electromagnetic refractive
+           index. Where the local polarization turns fastest near the band edge is to be computed
+           for the specified pattern, not assumed.
+           Two records of one device. Linear response is even in a symmetric perturbation, G(b)
+           = G₀ + g₂b², while the structure moves at first order. The linear record agrees across
+           the change; the second-order record differs.
+           Two geometries, kept apart. The photonic structure sets e and its speed √g_ω. The
+           film's electronic Berry curvature dipole sets M. They meet only through the law above.
+           In a two-band model det g = (B/2)² exactly, so the metric holds size and only the Berry
+           side holds direction.
+           Response is curvature. For H = δI + δσx + caσz with occupation r, the susceptibility is χ
+           = 2c²/δ = 8δ g_aa(0) (VOTKP Theorem 4.1, proof in its Appendix A.2). A gate sweep
+           across charge neutrality is the opposite run; neutrality does not by itself predict a sign
+           reversal, so the chosen film's gate dependence is predicted first.
+
+
+  The test
+  Run it at terahertz frequencies. Zero-bias nonlinear Hall rectification has been reported
+  up to 1 THz in SnTe, and a terahertz gyromorph has features of tens to hundreds of
+  micrometres (approximate, from half a wavelength in silicon), which ordinary patterning
+
+
+
+                                                                                                 Page 2 of 8
+Untitled
+
+
+
+
+  can make.
+
+    1. Predict first. Generate a gyromorph point pattern and verify it by its structure factor:
+       one ring of sharp peaks, not a ring-like look in real space. Solve the modes across the
+       band edge, take the local field e(ω) at the film, and feed it with the film's measured M
+       and L into the law above. Freeze the predicted R(ω) with its uncertainty, and date it
+       before any measurement.
+    2. Build. A high-resistivity silicon gyromorph slab with a nonlinear Hall film (SnTe or
+       another inversion-broken material) at the chosen site, with contacts. Make several
+       devices and more than one pattern realization.
+    3. Measure. Sweep the terahertz source through the band edge. Record I_DC and the
+           power absorbed in the film at each frequency, and form R(ω) with error bars.
+    4. Controls, same film each time.
+             On unpatterned silicon: no geometry, only the film.
+             On a periodic photonic crystal with a matched gap: the gyromorph must do
+             something an ordinary crystal does not.
+             With the input polarization rotated by 90 degrees.
+             Contact rectification and thermal signals checked separately (reversed contacts,
+             chopped and unchopped heating).
+             A gate sweep across charge neutrality, if the film can be gated, against the film's
+             predicted gate dependence.
+
+
+  Kill conditions
+  Written before the run. Any one of these ends the claim it names.
+
+
+     Result                              What dies                 What survives
+
+     R(ω) flat across the band           This prediction           Ordinary field enhancement;
+     edge, when the predicted                                      geometry in other setups
+     feature is larger than the
+     measured uncertainty
+
+     Feature present, but not at         The forward calculation   A real effect with another
+     the predicted place or size         as built                  cause
+
+
+
+
+                                                                                                Page 3 of 8
+Untitled
+
+
+
+
+     Result                           What dies                   What survives
+
+     Same feature on the periodic     The gyromorph               The band-edge effect itself
+     crystal, under matched           advantage
+     conditions
+
+     Same feature on unpatterned      Any photonic role           The film's own response
+     silicon
+
+     Feature follows contact          The rectification           A contact or thermal artefact
+     reversal or heating              reading
+
+     Gate sweep departs from the      The charge neutrality       The optical part of the claim
+     film's predicted gate            role as modelled
+     dependence
+
+
+
+
+  Forward calculation
+  Frozen ​Oct 13, 2026 . In a two-dimensional model, three gyromorph patterns hold a film-
+  averaged R of 0.193–0.229 inside their gap, against 0.251–0.274 for three random packings
+  at the same density: about 0.05 lower, with no overlap. A point-sized film reads only
+  speckle.
+
+  Model. 600 resonant point scatterers at density 1 per a² (a = mean spacing), in-plane
+  electric field, solved by coupled dipoles. The Green tensor matches finite differences to
+  10⁻⁹ and a single scatterer conserves energy. Scatterer resonance ω₀ = 3.4 c/a, width 0.3
+  c/a. Light enters along x with its field along y. The film is a dipole film along x with isotropic
+  absorption, so R = Σ|E_x|² ÷ Σ|E|² over a 3a × 16a strip just inside the input face (600
+  sample points).
+
+  The pattern. Built by spectral optimization and accepted on its structure factor: one ring
+  of 22 peaks at 0.149–0.150 N each, the next highest peak anywhere at 0.056 N (checked in
+  full on the first pattern), closest pair 0.80a. Three independent patterns.
+
+
+
+
+                                                                                                  Page 4 of 8
+Untitled
+
+
+
+
+     Quantity                          Gyromorph (3          Random packing    Triangular
+                                       patterns)             (3)               lattice
+
+     Gap centre, k a                   3.715–3.730           no dip in 3.66–   3.94
+                                                             3.80
+
+     Interior intensity at the gap ÷   0.07–0.12             —                 0.02
+     median
+
+     Film R inside the gap (k a        0.193, 0.215, 0.229   0.251, 0.263,     0.293
+     3.66–3.80)                                              0.274
+
+     Film R above the gap (k a         0.196, 0.278, 0.285   0.176, 0.202,     0.476
+     3.90–4.05)                                              0.213
+
+
+  What died in this model.
+
+
+
+
+                                                                                            Page 5 of 8
+Untitled
+
+
+
+
+           The single-point reading. At any one point the local polarization is speckle: R swings by
+           a median of 0.85–0.98 inside a 0.3-wide frequency window, at the edge and away from
+           it, in every structure. The rotation law still holds point by point, checked on 2,400
+           computed curves.
+           The step into the gap as a gyromorph mark. Random packings step down by 0.10–0.15,
+           gyromorphs by 0.15–0.25; the ranges overlap.
+
+  What survived. The level inside the gap. A film many wavelengths wide reads the
+  averaged polarization, a partly polarized state Π = ½(I + s·σ) with |s| < 1. Inside the gap less
+  diffuse, depolarized light returns to the face, so the state stays closer to the input and R
+  stays lower. This is the projector picture with mixing, not rotation speed.
+
+  Scale. k a = 3.72 means a wavelength of 1.69a. At 0.3 THz (1 mm) the spacing is about 0.59
+  mm; at 10 GHz (3 cm) about 18 mm.
+
+  Limits. Point resonant scatterers, not holes in silicon; a hole design needs a full-wave
+  solver. Two dimensions, 600 scatterers, one film position. The scatterer resonance was
+  chosen, not fitted to a material, and the numbers depend on it.
+
+
+  Status
+  Nothing here has been built or measured. The work so far is laptop computation checked
+  against published results, by an independent researcher with no fab.
+
+  Not claimed: a new way to fabricate chips, energy gain, or a quantum heat engine on the
+  chip. Superconducting heat engines run at millikelvin and are left out of this test.
+
+
+  The open parts, worked
+  Which film. Three room-temperature, zero-bias nonlinear Hall rectifiers cover the band.
+  SnTe suits placement on patterned silicon because it grows wafer-scale; TaIrTe4 has the
+  best published sensitivity and a gate.
+
+
+     Film           Form            Range      Figures reported            Source
+
+     SnTe           Wafer-scale     23 MHz–    Zero bias, room             Hu et al., Nat.
+     (001)          thin film       1 THz      temperature, down to        Nanotechnol. 20, 1588–
+                                               −60 dBm                     1595 (2025)
+
+
+
+
+                                                                                                Page 6 of 8
+Untitled
+
+
+
+
+     Film           Form           Range       Figures reported           Source
+
+     TaIrTe4        Few-layer      0.1–10      ~0.3 A/W and NEP ~1        Xi et al., Nat. Electron. 8,
+                    device         THz         pW/√Hz at zero bias; ~18   578–586 (2025)
+                                               A/W and ~0.05 pW/√Hz
+                                               gate-tuned
+
+     NbIrTe4        Rectenna       20–820      Room temperature, no       Nature Electronics, Mar
+                                   GHz         bias or magnetic field     2026 (SITP report)
+
+
+  How large the feature is. For a dipole film with isotropic absorption, the Sodemann–Fu
+  current on the transverse contacts gives M = x̂ x̂ ᵀ and L = I, so R = |e_x|². For linear
+  polarization at angle θ the bound becomes an equality, |dR/dω| = |sin 2θ| √g_ω (checked
+  on 200 cases to 5×10⁻¹⁰; elliptical cases stay under √g_ω). At a single point the feature
+  would be the swing of cos²θ, up to full scale for a 90-degree turn. Noise is not the limit: at
+  ~1 µW absorbed and NEP ~1 pW/√Hz, one second gives a signal-to-noise near 10⁶
+  (estimate, untested). Drift, standing waves and contacts are the limit. The forward
+  calculation is now run (section above): a point-sized film reads speckle, and a film many
+  wavelengths wide shows about 0.05 lower R inside the gyromorph gap than over random
+  packings.
+
+  Fabrication. No fabricated, measured gyromorph was found. The founding paper
+  (Casiulis, Shih and Martiniani, Phys. Rev. Lett. 135, 196101, 6 Nov 2025) is numerical, and
+  Topological gyromorphs is theory. This test would be among the first builds; a microwave
+  version at centimetre scale is the cheapest first step.
+
+
+  Sources
+           Casiulis, Shih and Martiniani, Gyromorphs: a new class of functional disordered
+           materials, arXiv 2410.09023 (numerical; gyromorphs defined by a ring of structure-
+           factor peaks) and APS 2025 abstract
+           Gyromorphs should block light in all directions (Optica OPN, Nov 2025)
+           Topological Gyromorphs, arXiv 2603.02167
+           Ultrabroadband nonlinear Hall rectifier using SnTe, Nature Nanotechnology, 11 Aug
+           2025
+           Terahertz detection based on nonlinear Hall effect, arXiv 2101.05842
+           Bleu, Solnyshkov and Malpuech, Measuring the quantum geometric tensor in 2D
+           photonic and polaritonic systems, Phys. Rev. B 97, 195422 (2018)
+
+
+
+                                                                                                  Page 7 of 8
+Untitled
+
+
+
+
+           Prior art, different mechanism (second-harmonic generation then absorption): On-chip
+           quadratically nonlinear photodetector, arXiv 2512.21718
+
+
+
+
+                                                                                          Page 8 of 8
+

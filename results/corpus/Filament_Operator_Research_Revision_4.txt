@@ -1,0 +1,615 @@
+           A Five-Dimensional Non-Normal Stability Operator
+                    with a Verified Interface Block:
+       Transient Amplification and a Testable Filament Hypothesis
+                                          Jeromie Beasley
+                            Operator-First Persistent Geometry Initiative
+
+                               Research revision 4 · 25 September 2026
+
+
+                                                   Abstract
+         The Galactic Centre Snake (G359.1−0.2) is a radio filament about 70 pc long and less than 1
+     pc wide, with a major and a minor kink. At the major kink lies a compact radio source with an
+     X-ray counterpart, a pulsar candidate. Its discoverers propose, and a 2025 Chandra release restates,
+     that this object struck the filament at roughly 500–1000 km s−1 and distorted its magnetic field;
+     neither the speed nor the pulsar nature has been measured. The confirmed millisecond pulsar PSR
+     J1744−2946 lies in the separate Sunfish filament, about one arcminute to the west, and its localization
+     rules out an association with the Snake. On the current account the Snake is an externally forced
+     disruption, not an observed spontaneous rupture. We study whether a finite non-normal operator can
+     offer a conditional mechanism by which such a disturbance is transiently amplified without unstable
+     eigenvalues. An explicit five-coordinate family has a proved invariant two-dimensional subspace
+     carrying the block J = bI + µN , N 2 = 0, at a stated one-way-coupling condition. The full operator is
+     spectrally stable under transparent block conditions and its semigroup norm is bounded below by the
+     exactly computed reduced norm. For the reduced block the amplification threshold is |µ|/b > 2 for an
+     optimally chosen initial state, while an input confined to the interface coordinate, the natural model
+     of an impulsive hit, needs |µ|/b
+                                  p > 2.48527 . . . to rise above its starting norm. Its ε-pseudospectrum
+     is exactly a disk of radius ε|µ| + ε2 . We distinguish linear eigenvector collapse under diagonal
+     detuning from square-root collapse under a reverse-coupling unfolding. Five dimensions are sufficient
+     for a chosen 2 + 2 + 1 sector profile, not necessary for the transient mechanism. Riesz-projector,
+     heat-kernel and fluid-projection statements are specified with their missing physical assumptions.
+     The application to the Snake is a falsifiable hypothesis about how a stable filament answers an
+     impact; no coupling has been measured and no astrophysical mechanism is demonstrated.
+
+Evidence grades. [T] follows from stated mathematical assumptions in this manuscript; [C] is a claim
+taken from cited observational or mathematical work; [V] is a finite check supplied in the accompanying
+scripts; [H] is a modelling choice or proposed physical interpretation. In particular, a mathematical
+deduction from a chosen matrix is not an empirical validation of that matrix.
+
+
+1    Observational motivation and its boundary
+The non-thermal Galactic Centre filament G359.1−0.2, called the Snake, extends about 30′ , roughly
+70 pc at the adopted 8 kpc distance, and is less than 1 pc wide [4, 5]. It has a major and a minor
+kink [6, 4] and is prominent in the 1.28 GHz MeerKAT Galactic Centre mosaic [8]. At the major kink
+Yusef-Zadeh et al. report a compact, steep-spectrum radio source, G359.13142−0.20005, with an X-ray
+counterpart. They interpret it as a possible fast-moving pulsar and propose that an object moving at
+500–1000 km s−1 punched into the Snake [C,H] [4]. A 2025 NASA Chandra release, combining Chandra
+X-ray and MeerKAT radio images, restates this reading: the researchers think the likely pulsar caused
+
+                                                       1
+the fracture by striking the filament at one to two million miles per hour (about 450–900 km s−1 ), and
+that the collision distorted the filament’s magnetic field and warped its radio signal [C] [13]. The source
+has not thereby been confirmed as a pulsar: no radio pulses have been detected from it [5], and the
+speed is a scenario estimate, not a measured proper motion.
+    A separate pulsar search found PSR J1744−2946, a confirmed millisecond-pulsar binary. Its
+MeerKAT localization places it in a different filament, the Sunfish, about one arcminute west of the
+Snake, and the discovery paper states that this localization rules out an association between the pulsar
+and the Snake [C] [5]. The pulsar’s position is consistent with the point source G359.12460−0.18823 [5],
+which lies 49′′ due west of the kink candidate, about 1.9 pc in projection (Figure 1; offsets computed
+from the coordinates in the two source names).
+
+
+    (a) The Snake (schematic)                          (b) Around the major kink: source offsets to scale
+                                                                                                              Pulsar candidate
+     ≈ 300 long                                   60                                                          G359.13142−0.20005
+     (≈ 70 pc)                                                                                                radio + X-ray source
+     < 1 pc wide                                                                                              at the major kink;
+                                                  40                                                          no radio pulses
+                                                                                                              detected
+
+                                                  20
+                                                                                        4900 ≈ 1.9 pc
+
+
+                                   ∆b (arcsec)
+     major kink                                                                                               Proposed impact
+                                                                                        (projected)
+                                                   0                                                          500–1000 km s−1 ;
+                                                                                                              speed and direction
+                                                                                                              not measured
+                                                 −20
+                                                                                                              PSR J1744−2946
+     minor kink                                                                               N
+                                                                                                              confirmed MSP binary
+                                                 −40
+                                                                                                              in the Sunfish;
+                                                            3000 ≈ 1.2 pc                                     association with
+                                                                                                              the Snake ruled out
+                                                 −60                                              E
+                    50 ≈ 11.6 pc
+                                                       60        40         20   0      −20       −40   −60
+                                                                 ∆l (arcsec), increasing to the left
+
+
+
+Figure 1: Sky positions near the Snake. (a) Schematic of the whole filament with its two kinks; shape
+and kink placement are drawn by hand, not traced from an image. (b) Offsets around the major kink in
+Galactic coordinates, with l increasing to the left and north and east marked. The two source positions
+are to scale, from the coordinates in their names: the pulsar candidate G359.13142−0.20005 at the kink,
+from which no radio pulses have been detected [4, 5], and PSR J1744−2946 in the Sunfish, 49′′ due
+west, whose localization rules out an association with the Snake [5]. The filament traces are schematic.
+The dashed ring marks the proposed impact: its 500–1000 km s−1 speed is a scenario estimate and no
+direction is given [4, 13]. Scale bars assume 8 kpc.
+
+    Taken together, the present account makes the Snake an example of a forced disruption. Its kink
+is attributed to an outside object whose nature and speed are unconfirmed; it is not an observed
+spontaneous rupture of a quiet filament, and archival radio and X-ray morphology cannot show whether
+an earlier modal, thermal or radiative signal existed. Other readings remain open. Filaments may
+be magnetic flux tubes lit by relativistic electrons from a nearby source [9], and a stellar-trail model
+was proposed for the Snake itself [7]. Magnetized filaments can also bend on their own: in a Z-pinch
+picture of Galactic Centre filaments, one with aspect ratio 100 needs an axial field at least ten times its
+azimuthal field to avoid sausage and kink instabilities [C] [14].
+    The operator model below asks a narrower question. If a stable filament is struck, can its linear
+response grow for a while before it decays, although no eigenvalue is unstable? In the model, an impact
+
+
+                                                                       2
+that deposits its disturbance in the interface coordinate is the prescribed input e5 of Section 4, whose
+growth threshold is κr = 2.485 . . .; the lower threshold κ = 2 applies only if the disturbance happens
+to align with the most amplified direction [H]. This five-dimensional linear surrogate tests whether a
+stable point spectrum can coexist with transient amplification. It neither derives the source of the kink
+nor replaces a magnetohydrodynamic calculation.
+
+
+2    An explicit five-dimensional operator and a justified reduced block
+Use orthonormal coordinates (x1 , x2 , s1 , s2 , r), interpreted provisionally as a two-coordinate shape sector,
+two-coordinate shear sector, and one interface coordinate. Let a, b, di , qi , h, ci , µ, γ be real parameters,
+with b > 0, and define
+                                                            
+                                          a    0 0 0 0
+                                        h     b c1 c2 µ                            !
+                                                                           d1 q1
+                                                        
+                               K5 (γ) =  0    0 d1 q1 0  ,         B=            .                      (2.1)
+                                                                           q2 d2
+                                        0     0 q2 d2 0 
+                                          0    γ 0 0 b
+
+The one-way point is γ = 0. One may interpret µ as a gradient-sensitive interface-to-shape coupling, but
+that interpretation is an input [H]; µ is not an independently measured Snake parameter. The entries
+h, c1 , c2 allow the shape response to receive other-sector signals. Other physical coupling patterns need
+separate analysis. The two shear coordinates are retained to track two chosen modes; their existence is
+a sector choice, not a theorem forced by non-normality.
+
+           One admissible five-coordinate family; blue entries form the reduced block
+
+               x1         x2          s1         s2          r
+
+
+      x1       a          0           0          0           0
+
+
+      x2       h          b          c1          c2          µ      V = span{x2 , r}
+
+                                                                    Exact invariant subspace
+      s1       0          0          d1          q1          0
+                                                                    K|V = Jγ : entries (b, µ; γ, b)
+
+      s2       0          0          q2          d2          0
+                                                                    γ = 0: exact Jordan block
+
+                                                                    γ 6= 0: controlled unfolding
+       r       0          γ           0          0           b
+
+
+Figure 2: The declared coordinate family. At γ = 0 the subspace V = span{x2 , r} is exactly invariant
+and its restriction is a Jordan block. The shaded entries show the restriction, not an arbitrary block
+extracted by deleting rows and columns.
+
+
+
+
+                                                         3
+Theorem 2.1 (Exact interface embedding and global spectral condition). For all parameters in (2.1),
+V = span{e2 , e5 } is invariant and in the orthonormal basis (e2 , e5 ),
+                                                                         !
+                                                                   b µ
+                                          K5 (γ)|V = Jγ =              .                                        (2.2)
+                                                                   γ b
+
+The characteristic polynomial is
+                                                                  
+                        det(λI − K5 (γ)) = (λ − b)2 − µγ (λ − a) det(λI2 − B).                                  (2.3)
+
+At γ = 0 and µ ̸= 0, V carries a length-two Jordan chain at b. If a > 0 and every eigenvalue of B has
+positive real part, the full five-dimensional operator has ℜσ(K5 (0)) > 0 even though it is non-normal.
+For all t ≥ 0,                                                        !
+                                                                b   µ
+                                    e−K5 (0)t ≥ e−Jt , J =              .                          (2.4)
+                                             2         2        0 b
+
+Proof. The second and fifth columns of (2.1) have no entries outside rows two and five. Explicitly,
+K5 e2 = be2 + γe5 and K5 e5 = µe2 + be5 . In the reordered basis (e2 , e5 , e1 , e3 , e4 ), K5 is block upper
+triangular, with diagonal blocks Jγ , (a), and B, proving (2.3). For γ = 0, (K5 − bI)e5 = µe2 and
+(K5 − bI)e2 = 0, yielding the claimed chain. The spectral condition follows from the factorization. The
+power series for the exponential restricts to the invariant subspace, so e−K5 t |V = e−Jt . Taking the
+norm on a subspace gives (2.4). The equality is a restriction statement, not an assertion that the full
+semigroup norm equals the reduced one.
+
+Remark 2.2 (What five-dimensional “minimality” means). The chosen profile has dimension 2 + 2 + 1 = 5
+by construction. It is smallest among models required independently to represent two shape modes, two
+shear modes, and one interface mode. This does not prove five dimensions necessary for an exceptional
+point or for transient growth. For example, the four-coordinate family
+                                                                       
+                                                   a       0   0       0
+                                                 h        b   c       µ
+                                                                        
+                                            K4 =                        
+                                                 0        0   d       0
+                                                   0       0   0       b
+
+has a shape doublet, one shear mode and one interface mode; span{e2 , e4 } carries the same Jordan
+block. Thus no general five-dimensional lower bound follows from “independent baseline variations”
+alone. Neither the four- nor five-coordinate family is a unique finite reduction of an unspecified
+infinite-dimensional system.
+    An invariant embedding has to be shown rather than assumed. A 5 × 5 coupling pattern can contain
+a defective 2 × 2 sub-block while the full matrix has only a simple eigenvalue there, so that no Jordan
+chain survives; Appendix A gives an explicit example. Equation (2.1) is built so that the invariant
+columns are visible in the matrix itself.
+
+
+3    Resolvent and exact pseudospectrum of the reduced block
+For µ ̸= 0, let z = λ − b. Direct inversion gives
+                                             !                                       p
+                                    z −1 µz −2                                           4|z|2 + |µ|2 + |µ|
+                (λI − J)   −1
+                                =              ,       (λI − J)        −1
+                                                                                 =                          .   (3.1)
+                                      0  z −1                                2                 2|z|2
+
+
+
+                                                       4
+With the standard definition [1] σε (J) = σ(J) ∪ {λ : (λI − J)−1 2 > 1/ε} and the Euclidean norm,
+rearranging (3.1) yields the exact open disk
+                                                                                q
+                              σε (J) = λ : |λ − b| < rε ,                 rε =     ε|µ| + ε2 .           (3.2)
+                 p
+At small ε, rε ∼ ε|µ| [T]; the bulge is radially symmetric in the complex plane, not specifically vertical.
+By invariance, the resolvent of the full K5 (0) restricted to V equals the reduced resolvent away from
+the full spectrum. Consequently σε (J) ⊆ σε (K5 (0)). Other full-matrix couplings may enlarge this set.
+    The growth generator is −K, so the right-half-plane test must apply to σε (−J), whose center is −b.
+It reaches {ℜz > 0} precisely when
+                                                  p
+                                                   |µ|2 + 4b2 − |µ|
+                                  ε > εcrit =                       = σmin (J).                          (3.3)
+                                                         2
+                                                                                         √
+The threshold is not automatically “much smaller” than b: at |µ|/b = 2, it equals ( 2 − 1)b. A
+pseudospectral incursion and actual transient amplification are related but distinct tests; neither
+establishes an astronomical rupture. The approximate displacement of eigenvalues under an unstructured
+perturbation of norm ε is governed by (3.2), with the square-root scaling achieved by suitable reverse-
+coupling perturbations.
+
+
+4    Exact transient growth and the specified initial state
+Theorem 4.1 (Operator norm of the Jordan semigroup). If b > 0 and κ = |µ|/b, then
+                                                                   p
+                                                                       4 + |µ|2 t2 + |µ|t
+                                 M (t) := e  −Jt
+                                                          =e −bt
+                                                                                          .              (4.1)
+                                                      2                      2
+There exists t > 0 with M (t) > 1 if and only if κ > 2. When κ > 2,
+                           √                           √          " √        #
+                             κ2 − 4                κ + κ2 − 4         κ2 − 4
+                      t∗ =          ,     Mmax =              exp −            .                         (4.2)
+                              |µ|                       2              κ
+
+The full system has e−K5 (0)t∗        ≥ Mmax and thus can amplify a suitable state whenever κ > 2.
+                                  2
+                                                                                                   p
+Proof. Since N 2 = 0, e−Jt = e−bt (I − µtN ). The top singular value of 10 −µt
+                                                                            1    is ( 4 + |µ|2 t2 + |µ|t)/2.
+                                        √
+With s √= |µ|t, d log M/ds = −1/κ + 1/ 4 + s2 . This is positive near zero exactly for κ > 2 and vanishes
+at s = κ2 − 4, yielding (4.2). The full lower bound is Theorem 2.1. A corresponding initial state is
+the right singular vector of the restricted exponential embedded into V .
+
+    An interface disturbance is usually not freely aligned with that optimal singular vector. For the
+specified unit input e5 , the reduced response is
+                                                                                           q
+                     e−Jt er = e−bt (−µt, 1)⊤ ,           Ar (t) = e−Jt er = e−bt 1 + |µ|2 t2 .          (4.3)
+
+This input overshoots its initial norm only for κ > κr = 2.48526751266 . . . [T,V]. Indeed, at the tangency
+x = bt ∈ (0, 1) satisfies 1 − x = e−2x and κr = [x(1 − x)]−1/2 , giving x = 0.79681213002 . . .. In particular
+2 < κ < κr allows a carefully chosen initial state to grow while an interface-only impulse does not. For
+an energy threshold Emax , the exact criterion for this prescribed impulse is E0 maxt Ar (t)2 > Emax ;
+replacing Ar by M is justified only if the initial state can be optimized. An impulsive external hit that
+deposits its disturbance in the interface coordinate is the case this threshold describes [H].
+    For a general full K5 there may be additional growth even when κ ≤ 2 because h, ci create other
+non-normal channels. Hence κ > 2 is a sufficient amplification criterion for this full family, not a
+necessary and sufficient condition for its complete dynamics.
+
+                                                               5
+                                  Optimal initial state: growth iff κ > 2                Pure interface input: growth iff κ > 2.48527
+                     2.00
+                                                                                                                    κ = 1.5              κ=3
+                     1.75                                                                                           κ=2                  κ=5
+
+
+                     1.50
+
+
+
+
+    amplitude gain
+                     1.25
+
+                     1.00
+
+                     0.75
+
+                     0.50
+
+                     0.25
+
+                     0.00
+                            0.0   0.5    1.0   1.5     2.0   2.5   3.0   3.5   4.0 0.0     0.5   1.0   1.5     2.0   2.5      3.0       3.5     4.0
+                                                     time bt                                                 time bt
+
+
+Figure 3: Exact reduced responses for several κ at fixed b > 0. Left: operator norm, optimized over
+initial states. Right: the pure interface-coordinate response. All point spectra remain in the stable
+half-plane; the thresholds differ because the input classes differ.
+
+
+5                    Eigenvector coalescence: two distinct scaling paths
+The vanishing of an eigenvector angle is not the loss of a physical velocity component. We keep the
+exact eigenvector statement and separate the ways the exceptional point can be approached.
+                                                                                                                                               
+Proposition 5.1 (Detuning versus generic reverse coupling). For diagonal detuning Jδ =                                                  b+δ µ
+                                                                                                                                         0 b
+                                                                                                                                                    with
+µ ̸= 0, the unit eigenvector of the b eigenvalue makes an angle θδ with e1 satisfying
+
+                                                                        |δ|
+                                                           sin θδ = p 2         = O(|δ|/|µ|).                                                       (5.1)
+                                                                     |µ| + |δ|2
+                                                                                 √
+For Jγ = γb µb                        with µ, γ > 0, the eigenvalues are b ±           µγ and the unit eigenvectors make angles with
+e1 satisfying                                                            p
+                                                                        γ/µ       q
+                                                            sin θγ = p        = O( γ/µ).                                                            (5.2)
+                                                                      1 + γ/µ
+The square-root exponent therefore holds on this specified reverse-coupling path, while the diagonal-
+detuning path is linear.
+                                                                                                √
+Proof. For Jδ , the eigenvector of b is proportional
+                                         p           to (−µ, δ)⊤ . For Jγ , solve (Jγ − bI)v = ± µγ v
+to obtain vectors proportional to (1, ± γ/µ)⊤ . Normalize and read the second coordinate in each
+case.
+
+    At γ = 0 the eigenvector frame at eigenvalue b loses a direction; the invariant generalized eigenspace
+V remains two-dimensional. Neither (5.1) nor (5.2) implies that plasma streamlines turn into sheets,
+that a material boundary becomes inviscid, or that a radio or acoustic precursor is suppressed. Those
+are separate physical hypotheses requiring a field model and a measurement map. We retain the name
+conical rank collapse only as a visual name for eigenvector-frame coalescence, not for a rank change of
+the Riesz projector or a demonstrated kinetic collapse.
+
+
+                                                                               6
+                                                                                                  p
+                                                                Diagonal detuning: sin θ = |δ|/       µ2 + |δ|2
+                                                                                                        p
+                                               10   −1          Reverse-coupling unfolding: sin θ =          γ/(µ + γ)
+
+
+
+
+               eigenvector angle proxy sin θ
+                                               10−2
+
+
+
+                                               10−3
+
+
+
+                                               10−4
+
+
+
+                                               10−5
+
+                                                         10−5                    10−4                  10−3                  10−2        10−1
+                                                                                         control distance |δ| or γ (µ = 1)
+
+
+
+Figure 4: The two controlled paths approach the same defective block with different eigenvector-angle
+exponents. The statement concerns an eigenbasis, not a measured transverse fluid speed.
+
+6    A precise operational “trap snapshot”
+For u0 ∈ V let u(t) = e−K5 t u0 and E(t) = ∥u(t)∥2 . A model trap snapshot at tolerance Emax and
+window 0 < t < T means
+                                max ℜλ < 0,         sup E(t) > Emax .                       (6.1)
+                                                                     λ∈σ(−K5 )                               0<t<T
+This is a definition about the finite dynamics; a physical fracture would additionally require a calibrated
+map from E to magnetic stress, emission or morphology [H]. If u0 can be optimized, Theorem 4.1
+gives a lower bound. If u0 = e5 is forced, (4.3) is the relevant test. The pseudospectral crossing
+threshold in (3.3) is a diagnostic, not an independent requirement in (6.1). No statement of the form
+σε (K) ∩ {ℜz > 0} ̸= ∅ tests instability of u̇ = −Ku: the sign belongs on −K. An absence of unstable
+eigenvalues provides no direct evidence about whether an electromagnetic precursor was present or
+absent in the Snake.
+
+
+7    Riesz subspaces and the Grassmannian lift
+Consider a smooth family K(q) and a fixed rectifiable contour Γ disjoint from its spectrum that isolates
+k eigenvalues throughout the parameter range. The Riesz projector
+                                                                                                  I
+                                                                                    1
+                                                                            Π(q) =                     (zI − K(q))−1 dz                         (7.1)
+                                                                                   2πi            Γ
+
+is smooth, idempotent and has constant rank k [T,C] [2]. Its range is therefore a path in Gr(k, H). For
+non-normal K, Π need not be orthogonal; directly inserting it into a Hermitian quantum-geometric-
+tensor formula can fail to produce a positive metric. Choose a smooth local frame W (q) for Ran Π(q)
+and form instead the orthogonal range projector
+
+                                                                         P (q) = W (q)[W (q)† W (q)]−1 W (q)† .                                 (7.2)
+
+For real parameter coordinates q a define
+                                                                                              
+                                                         Qab = Tr P (∂a P )(∂b P ) ,                     gab = ℜQab ,    Ωab = 2ℑQab .          (7.3)
+
+                                                                                                         7
+The symmetric form g is nonnegative on real tangents and Ω is antisymmetric. A Berry-curvature
+interpretation uses the chosen Hermitian structure and an appropriate bundle connection [T,C] [2]. At
+an internal Jordan coalescence, the rank-two cluster can stay isolated from the other three eigenvalues,
+in which case its full Riesz subspace survives even though its two individual eigenlines merge.
+    For the fixed-coordinate model (2.1), if a and σ(B) stay separated from the Jγ cluster, Ran Π = V
+is constant and (7.3) has g = Ω = 0 in these coordinates. A nontrivial geometric response needs an
+explicitly varying physical embedding U (q)V or a different operator family. The mere presence of a
+contour projector does not establish an optical or gravitational geometric effect.
+
+
+8    A continuum projection that would justify the parameters
+A natural physical reading of µ is a background vorticity. A radial background azimuthal flow
+U0 = (0, V0 (r), 0) has
+                                                  dV0 V0
+                                         ωz (r) =     + .                                   (8.1)
+                                                   dr   r
+This is a kinematic identity. It does not alone fix a particular Galerkin entry of (2.1). For an
+incompressible linearized Navier–Stokes surrogate with Helmholtz projection P,
+                                                                             
+                   ∂t u = −Lu,    Lu = P (U0 · ∇)u + (u · ∇)U0 − ν∆u ,            ∇ · u = 0.         (8.2)
+Given five orthonormal localized trial modes ϕi , the projected matrix is
+                                  Kij = ⟨ϕi , Lϕj ⟩,       µ = ⟨ϕ2 , Lϕ5 ⟩.                          (8.3)
+To obtain the exact invariant block, it is necessary to verify
+                 Ki2 = Ki5 = 0 (i = 1, 3, 4),   K22 = K55 = b,        K52 = 0,      K25 = µ.         (8.4)
+These are measurable overlap constraints on a proposed reduction, not consequences of (8.1). A shear-
+layer approximation such as µ ≃ α ωz (r0 ) requires the modes, boundary conditions and dimensionless
+coefficient α to be derived or fitted independently [H]. If the reverse matrix element K52 = γ is nonzero,
+use (2.2) and recheck the stable spectrum; the exact Jordan formula of Theorem 4.1 applies only at
+γ = 0.
+    The Snake is a magnetized synchrotron filament. Incompressible hydrodynamics alone omits the
+magnetic field and particle-emission physics, so (8.2) is a mathematical example, not a derivation of a
+Galactic Centre plasma model. A physically defensible follow-up should start from a specified MHD or
+kinetic background, project it onto declared trial modes, then test (8.4), b, µ, and the actual forcing
+spectrum. Until this is done, the continuum bridge remains [H].
+
+
+9    Conditional heat trace and spectral ledger
+The log-determinant and Mellin construction is worth keeping with its operator class stated. For a
+positive self-adjoint elliptic L = −∆g + B on a compact smooth d-manifold without boundary, with B
+of differential order at most one and appropriate lower boundedness, the heat trace has the familiar
+short-time form                                                     Z
+                                                            
+                       Tr e−tL ∼ (4πt)−d/2 a0 + a1 t + · · · , a0 =   tr(I) dvolg ,            (9.1)
+                                                                          M
+with boundary terms added if there is a boundary [C] [3]. When the spectral zeta function is defined
+and regular at zero, log detζ L = −ζL′ (0). Extending this to a non-self-adjoint operator requires an
+admissible spectral cut. The finite determinant det K5 and the continuum zeta determinant are different
+objects. Neither the finite invariant subspace nor (9.1) proves that a fracture conserves global continuum
+invariants or that a finite-dimensional evolution converges in L2 to a Laplace–Beltrami heat flow. Those
+identifications require a separately constructed limit [H].
+
+                                                       8
+10     The color-shift analogy as a hypothesis
+Schrödinger’s 1920 colorimetry treated perceptual attributes geometrically [10]. More recently, a Los
+Alamos team found evidence for diminishing returns in perceived color differences, which challenges a
+simple Riemannian distance model [11]. Their subsequent work redefined hue, saturation, lightness and
+the neutral axis using non-Riemannian perceptual distances; in particular, shortest paths replace the
+straight stimulus-quality lines to accommodate the Bezold–Brücke effect [12]. These are concrete results
+about human color perception. They do not identify an exceptional point in visual processing, and a
+local Hermitian projector geometry from Section 7 is not automatically the finite-distance perceptual
+metric in those studies.
+    One may write down a Bezold–Brücke-named metric shift with intensity I, an auxiliary field Fα ,
+and a term proportional to (I − Ic )−1/2 :
+                                                                    
+                                                     ∂Fα      ∂Fβ
+                  geαβ (θ, I) = gαβ (θ) + χ(I)           θβ +     θα + σEP δαβ (I − Ic )−1/2 .      (10.1)
+                                                      ∂I       ∂I
+This expression is a hypothesis [H], on a domain I > Ic with compatible dimensions. It is not obtained
+from (2.1), from human color data, from the Los Alamos perceptual metric, or from a spectral theorem;
+it is not used in any proof or astrophysical prediction here. The square root in (10.1) must not be
+inferred merely from the separate eigenvector path (5.2). A meaningful optical bridge would require a
+defined observable, an independently measured intensity dependence and a quantitative comparison
+with perceptual data.
+
+
+11     What the Snake application can actually decide
+The model offers a mechanism for a stable linear generator to produce temporary amplification [T], and
+a possible interpretation of a filamentary interface [H]. No measurement yet sets b, µ, γ, the five trial
+modes, or a physical energy threshold for the Snake. The observational candidate at its kink is not
+PSR J1744−2946 [4, 5]. Claims of “inviscid confinement”, suppression of radiation, and a measured
+zero-precursor fracture are therefore outside the proved part of the paper.
+     The observers attribute the major kink to an impact [4, 13]. If that reading holds and the impact
+projects mainly onto the interface coordinate, the relevant model test is the prescribed-impulse threshold
+κ > κr of (4.3), not the optimal-state threshold κ > 2 [H]. An impact that also excites the shape or
+shear coordinates enters through h and ci and needs the full five-coordinate response. Either way the
+model describes the response to a forcing; it does not supply the forcing.
+     For orientation only, a hypothetical object moving at 700 km s−1 crosses 1 pc in roughly 1.4 × 103
+years. Because the filament is less than 1 pc wide, that is an illustrative upper distance-based timescale
+at the assumed speed, not a measured impulse duration or a value for t∗ . No observation in the cited
+papers supplies a value of b−1 to match this number.
+     A discriminating research program would: (i) measure or constrain the proper motion and nature of
+the candidate at the Snake kink; (ii) compare field, polarization and spectral-index morphology on both
+sides of the major and minor kinks, including the field distortion reported at the major kink [13], against
+a magnetized-flow simulation and alternative source, illumination or pinch-instability models [7, 9, 14];
+(iii) derive a physical linearized operator and compute the overlaps in (8.4); (iv) measure whether its
+finite forcing projects onto the optimal direction or only the interface coordinate; and (v) look for any
+archived time-resolved signal that could genuinely test a proposed precursor. A minor kink with a
+different source and morphology might already require a separate mechanism. These tests assess the
+physical application; their outcomes cannot change the algebraic identity (4.1).
+
+
+
+                                                          9
+12     Conclusion and remaining mathematical work
+The five-dimensional family makes a precise statement: it shows the invariant subspace inside the
+displayed full matrix, proves the spectral factorization, and transfers the exact Jordan semigroup as a
+lower bound. It also gives the exact circular pseudospectrum, distinguishes optimized amplification from
+an interface-only impulse, and identifies which eigenvector deformation has linear versus square-root
+scaling. The result is a conditional operator model, not a universal dimensional minimum or a completed
+theory of the Snake.
+    The main open bridge is concrete: construct a physical MHD/kinetic operator and trial modes for
+which (8.4) approximately holds with controlled error. If the invariant subspace is only approximate,
+quantify leakage into the other three modes and bound the discrepancy between e−K5 t e5 and the
+reduced evolution for a stated time window. Relate the measured field or emission to the norm ∥u(t)∥
+before using the latter as a fracture criterion. Independent observational work is essential: the proposed
+impactor at the major kink is still a candidate, and the confirmed millisecond pulsar nearby lies in the
+Sunfish.
+
+
+A     A coupling pattern without the invariant embedding
+Consider the coupling pattern
+                                                                     
+                                        K11 H12 0   0   0
+                                       K
+                                        21 K22 0   1   0 
+                                                          
+                                  Kc =  0   0  K1 ∂s1 ∂s1  .
+                                                          
+                                        0   0 ∂s2 K2 ∂s2 
+                                         1   1 ∂s1 ∂s2 µ
+                                                         
+Here µ occupies a diagonal entry, whereas in J = 0b µb it is off-diagonal, and in general no invariant
+subspace or similarity makes J a restriction of Kc . Substituting
+              K11 = K22 = 1, H12 = 4, K21 = 0, K1 = 2, K2 = 3, ∂s1 = ∂s2 = 1, µ = 1
+makes the shape block ( 10 41 ) a Jordan block at b = 1 whose Hermitian part has eigenvalues −1 and 3,
+so that block both coalesces and has lost coercivity. Exact rational arithmetic gives
+                           det(λI − Kc ) = λ5 − 8λ4 + 21λ3 − 25λ2 + 10λ + 1.
+This polynomial vanishes at 1 but has derivative −4 there: the full matrix has a simple eigenvalue at b,
+so the defect of the sub-block does not survive the coupling and no length-two Jordan chain exists at
+that eigenvalue. Special tunings of the pattern may still carry a chain; the example shows only that the
+pattern does not supply one in general. Both supplementary scripts check the displayed polynomial,
+the first with exact fractions.
+
+
+B     Reproduction
+Run python verify_results_v4.py from the supplement directory; it uses only the Python standard
+library. It checks the invariant columns, the exact characteristic factorization, the example of Appendix A,
+singular-value samples against the closed envelope, the exact pseudospectral crossing equation, the pure-
+interface threshold, and the two eigenvector-angle rates. A second script, independent_check_v4.py
+(NumPy, SciPy and SymPy), repeats every numbered result with symbolic algebra, matrix exponentials
+and random draws. Run python build_figures_v4.py (Matplotlib with a TEX installation) to rebuild
+the four PDF figures, then latexmk -pdf filament_operator_v4.tex.
+
+                                                    10
+References
+ [1] L. N. Trefethen and M. Embree, Spectra and Pseudospectra, Princeton University Press (2005).
+ [2] T. Kato, Perturbation Theory for Linear Operators, 2nd ed., Springer (1995).
+ [3] P. B. Gilkey, Invariance Theory, the Heat Equation, and the Atiyah–Singer Index Theorem, 2nd ed., CRC
+     Press (1995).
+ [4] F. Yusef-Zadeh et al., “G359.13142−0.20005: A steep spectrum radio pulsar candidate with an X-ray
+     counterpart running into the Galactic Center Snake (G359.1−0.2),” MNRAS 530, 254 (2024). https:
+     //doi.org/10.1093/mnras/stae549; https://arxiv.org/abs/2402.12441.
+ [5] M. E. Lower, S. Dai, S. Johnston and E. D. Barr, “A Millisecond Pulsar Binary Embedded in a Galactic Center
+     Radio Filament,” Astrophys. J. Lett. 967, L16 (2024). https://doi.org/10.3847/2041-8213/ad4866;
+     https://arxiv.org/abs/2404.09098.
+ [6] A. D. Gray, J. Nicholls, R. D. Ekers and L. E. Cram, “Multifrequency Radio Studies of G359.1−00.2,”
+     Astrophys. J. 448, 164 (1995). https://ui.adsabs.harvard.edu/abs/1995ApJ...448..164G/abstract.
+ [7] J. Nicholls and E. T. Le Strange, “A star trail model of the Galactic Center Snake,” Astrophys. J. 443, 638
+     (1995).
+ [8] I. Heywood et al., “The 1.28 GHz MeerKAT Galactic Center mosaic,” Astrophys. J. 925, 165 (2022).
+ [9] T. Thomas, C. Pfrommer and T. A. Enßlin, “Probing cosmic-ray transport with radio synchrotron harps in
+     the Galactic Center,” Astrophys. J. Lett. 890, L18 (2020).
+[10] E. Schrödinger, “Grundlinien einer Theorie der Farbenmetrik im Tagessehen,” Annalen der Physik 368,
+     397–426 (1920). https://doi.org/10.1002/andp.19203682102.
+[11] R. Bujack, E. Teti, J. Miller, E. Caffrey and T. L. Turton, “The non-Riemannian nature of perceptual color
+     space,” Proc. Natl. Acad. Sci. USA 119, e2119753119 (2022). https://doi.org/10.1073/pnas.2119753119.
+[12] R. Bujack, E. N. Stark, T. L. Turton, J. M. Miller and D. H. Rogers, “The Geometry of Color in the Light of
+     a Non-Riemannian Space,” Computer Graphics Forum 44(3), e70136 (2025). https://doi.org/10.1111/
+     cgf.70136.
+[13] NASA Chandra X-ray Center, “NASA’s Chandra Diagnoses Cause of Fracture in Galactic ‘Bone’,” press
+     release, 1 May 2025. https://chandra.harvard.edu/photo/2025/bone/.
+[14] F. Zhang, “Radio filaments as Z-pinched Galactic center wind,” preprint (2024). https://arxiv.org/abs/
+     2412.15575.
+
+
+
+
+                                                      11
+
