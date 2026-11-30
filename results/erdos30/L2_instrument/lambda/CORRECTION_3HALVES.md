@@ -109,3 +109,37 @@ review asserted and did not prove.
 **What is still not verified:** `ε = 10⁻⁶⁰`, any effective threshold in `q`, and the review's other six
 "repairs". The record should say **"strict improvement, non-effective"** and should not quote `10⁻⁶⁰` as a
 checked constant.
+
+## The improvement is effective, not just asymptotic (swarm m5)
+
+The record said "strict improvement, non-effective". That is now superseded: a finite-cycle version of the
+`h = 5` contradiction eliminates compactness entirely and produces an **explicit threshold**.
+
+**Statement.** For every prime power `q` and proper divisor `d` with `n = v/d`,
+
+$$M_d \;>\; \Big(\tfrac32 + \delta\Big)\frac{d}{s}, \qquad \delta = 10^{-71}, \qquad\text{whenever } q \ge 24n/\delta,$$
+
+hence `M_d > (3/2 + δ/2)·d/q` and, for `n = 3`, `q ≥ 72·10⁷¹`.
+
+**Why the exponent is 71, and it is forced.** The recursion
+`η_r ≈ (2r+1)((35r+1)δ + 2√(2H_r))` composes **five square roots**, so `R ≈ 528·δ^{1/16}`; at `δ = 10⁻⁷¹`
+that is `0.0193`, exactly the certified limit `7/363`. Two facts follow:
+
+* **`h = 5` cannot be reduced.** The six-term functional `E|Σ_{j=0}^{5}Z_j|² = (m+1)(1+mc)` with
+  `c = −2/(3π)` is negative only for `m ≥ 3π/2 = 4.712`, i.e. at least six terms. The 16th root is intrinsic
+  to the method, not an artifact.
+* **The constant is tight but the margin was half-used.** I probed the boundary: `δ = 10⁻⁷¹` gives
+  `R = 0.019249 < 0.019284 = 7/363` (margin `3.5×10⁻⁶`) and passes; `δ = 2×10⁻⁷¹` gives `0.020101` and
+  fails. So `10⁻⁷¹` is essentially the exact breaking point of the chain. But `7/363` is a 20× safety factor
+  on the true margin `4/11 = 0.3636`, and with the full margin `δ ~ 10⁻⁵¹` is available, i.e.
+  **`ε ~ 5×10⁻⁵²` and a threshold near `5×10⁵²n`**. The honest statement of the method's strength is
+  `δ ~ 10⁻⁵¹`, not `10⁻⁷¹`; the smaller figure is what the safe certificate proves.
+
+**Status of the review's `10⁻⁶⁰`.** With this chain, `δ = 10⁻⁶⁰` gives `R ≈ 0.094 > 0.0193` and fails the
+*conservative* certificate; it would pass the full-margin one. So the review's figure is consistent with
+using nearly the entire margin and is not something this certificate can reproduce directly — which is why
+it stays unverified.
+
+**Useless numerically, and that is not the point.** `q ≥ 10⁷²` is not a range any census will reach. What the
+effective version buys is that the improvement over `3/2` is no longer a pure existence statement: it has a
+formula, a threshold, and a rational certificate that can be replayed in seconds.
