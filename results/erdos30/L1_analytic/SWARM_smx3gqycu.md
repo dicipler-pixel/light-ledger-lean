@@ -50,3 +50,57 @@ exact witness or dual in the report; they are upper-bound candidates only. The r
 **A constraint on any scaling law.** The values are **not monotone in `m`**: `0.926` (`m=4`), `0.8963` (`m=5`),
 `0.9075` (`m=6`), `0.8929` (`m=7`). Any claimed `inf ab(m) = 8/9 + c/m²` must explain a rise from `m=5` to
 `m=6`, and the earlier `8/(9m²)` conjecture is already dead at `m=4`.
+
+## Second and third accepted: `b > 0` is a theorem, and the infima are pinned to 4 digits
+
+**m6 (d8) — the `b = 0` refutation route is dead.** With `D := N − S`, the single multiplier `y ≡ 1` is dual
+feasible and gives `z_j = F_j` (the prefix sums of the kernel), so
+
+```text
+D ≤ Σ_r λ_r Σ_{j<m} (1 − F^r_j)²  ≤  max over symmetric-kernel vertices  =  (m−1)/2 (m odd),  (2m−3)/4 (m even),
+```
+
+with **no dependence on `L`**. `Σ_j (1−F_j)²` is convex in the kernel, so its maximum over the symmetric
+simplex is at a vertex; the vertices are the centre delta (odd `m`, value `(m−1)/2`) and the two-point vectors
+`(e_t + e_{m−1−t})/2` (value `(m−1)/4 + t/2`, maximised at the two central points, giving `(2m−3)/4`). I
+verified the vertex maximum exactly for `m = 2..9` and derived the general formula; both agree with m6.
+
+Hence `D < m/2` **strictly**, `b = 1 − 2D/m ≥ 1/m`, and `m + 2S − 2N ≥ 1` for every system at every `m`.
+Consequence, and it is the point: **m2's refutation strategy cannot work.** That lane was trying to exhibit one
+admissible system with `D ≥ m/2` and then cross `b = 0` by continuity to get `ab < 8/9`; the set
+`{D = m/2}` is empty. Second consequence: `ab ≥ P` (odd `m`) or `≥ 3P/2` (even `m`), so **every system with
+`P ≥ 8/9` meets the floor** — the dangerous region is small `P` only.
+
+**m1 (d7) — better witnesses, and the L-axis confirmed a third time.** Verified bit-for-bit with my own exact
+solver: `inf_5 ≤ 0.8963115813392961` (`L=8`), `inf_6 ≤ 0.9074275562065741` (`L=3`), `inf_4 ≤ 0.9259277863150434`
+(`L=6`, matching the known `m=4` value). Also: `ab` nonincreasing in `L` (third independent confirmation, after
+its own proof, m8's tables and my own runs), and the identity
+
+```text
+Σ_r λ_r |1 − z^r(y)|²  =  |1 − z^{p̄}(y)|² + Σ_j v_j' Cov v_j
+```
+
+i.e. **mixture = mean kernel + a covariance surcharge**, which is the law of total variance in this notation and
+is the clean reason a single common multiplier cannot be sharp for a mixture.
+
+**The one number that would settle `m = 5, 6`.** m1's numerical minimum of the *order-2 moment relaxation* is
+`0.8963043` at `m=5` and `49/54` at `m=6`. That relaxation contains every measure on the kernel simplex, so its
+minimum is a **lower** bound; a *certified* relaxation optimum would give
+
+```text
+inf_5 ∈ [0.8963043, 0.8963116],    inf_6 ∈ [0.9074074, 0.9074276],
+```
+
+both above `8/9`, and would therefore **prove the floor at `m = 5` and `m = 6`**. That is now the single most
+valuable step on this board; witnesses alone cannot get there.
+
+## A checker bug of mine, recorded because the checkers are stored here
+
+My first test of m6's Theorem A said it failed at even `m`, `D = m/2` exactly at `m = 4, 6, 8`. That was my
+tool: the greedy active-set dropped coordinates with negative multipliers but never re-checked the KKT condition
+at the dropped ones, so it could return an `S` that was too small. Two independent `scipy` solves (primal SLSQP
+on the covering QP, dual L-BFGS-B on `D`) gave `D = 1.0` at `m=4` for the two-central delta against my
+tool's `2.0`. `verify_m8_clean.py` and `verify_m1_m6.py` are correct for *positive* matches (an exact rational
+agreement cannot be produced by a wrong optimum), and m8's witness was additionally checked primal-side
+(feasible `w`, energy exactly `S`, covering tight); but for **new** claims use `dcheck.py`'s two-solver
+agreement, not my active-set alone.
