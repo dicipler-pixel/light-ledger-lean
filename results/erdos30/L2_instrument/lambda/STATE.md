@@ -1224,3 +1224,37 @@ weakening — `Pr(N=0) > 0` is exactly "a gap exists".
 **The obstruction, reached independently of m4's.** Order three: the `(v,k,1)` axiom gives each difference
 one pair (so order two closes), while `(N)_3` needs the joint folded spans and cut signs of *triangles*,
 which neither the axiom nor the flat Fourier magnitudes `|D̂(s)|² = q` can see. Same wall, different door.
+
+### §24 addendum: the third prime-`v` companion, and S1 at `c = 1` for every prime `v < 500` (`smx33c7rz` m3, verified)
+
+**The reduction (elementary, exact).** For `uD` to miss the *initial* window `J_R = {1,…,R−1}` we need
+`u ∉ J_R·(D*)^{-1}`, since `ud = j ⟺ u = j d^{-1}`. So a good multiplier exists exactly when
+`J_R(D^*)^{-1} ≠ F_v^*` — criterion (NC) — and because `HD^* = D^*` for `H = ⟨p⟩` of order `3m`, the whole
+test lives in `G = F_v^*/H` of order `(v−1)/(3m)`, whose `N` elements are exactly the distinct unit images.
+(NC) is *sufficient*, not necessary: its failure would not exclude voids in other translated windows.
+
+**The prime-`q` orbit count.** If `q` is prime and `v` is prime, then `q ≡ 2 mod 3`, and
+`v − (q−1)(q+2) = 3` gives `gcd(q−1, v) = gcd(q−1, 3) = 1`, so no nonzero point is fixed by `q`; and
+`0 ∉ D` because `D*` would otherwise be `q` points split into 3-orbits with `3 ∤ q`. Hence `D` is exactly
+`(q+1)/3` free `H`-orbits. Verified at `q = 293`: `{3: 98}`, and `q = 383`: `{3: 128}`.
+
+**The finite result worth keeping.** At `R = q ln q` exactly, the *initial* window is already void for a
+positive number of distinct images at every prime-`v` case below 500:
+
+| `q` | `v` | images | `R/(q ln q)` | void initial-window cosets | `Γ_max` |
+|---:|---:|---:|---:|---:|---:|
+| 293 | 86143 | 28714 | 1.000 | **96** | 4648 |
+| 383 | 147073 | 49024 | 1.000 | **112** | 5627 |
+
+and the same pattern down the list (6 at `q = 17`, 14 at 41, 25 at 89, 59 at 167, 70 at 173). So **`S1` at
+`c ≈ 1` is now verified for every prime-`v` `q < 500` using the simplest possible window** — no translation
+search, no averaging over images. That is a stronger finite statement than "some window works", and it is
+what the prime-`v` class actually rests on empirically. `Γ_max/(q ln q)` is 2.79 at `q = 293` and 2.47 at
+`q = 383`, so the per-image maximum sits far above the per-image minimum (`0.6262`), as it must.
+
+**Three routes, one wall.** m4 (polynomial/Nullstellensatz), m7 (interval folds) and m3 (cyclotomic
+quotient, Bonferroni to order `O(log q)`) each reduce the prime-`v` companion to the same missing input:
+**joint third-order (triangle) data at logarithmic order**. No route supplies it, and the `(v,k,1)` axiom
+plus the flat Fourier magnitudes `|D̂(s)|² = q` provably cannot. That three-way agreement is now the
+strongest statement in the record about what is missing, and it should be quoted instead of the older,
+vaguer "the finite-field structure must be used".
