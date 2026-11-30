@@ -83,12 +83,64 @@ full Cartesian products repeat differences (`r_{A×B}(u,0) = |B|`), and the coll
 That is now a swarm target (`smx35lww8`), together with independent reproduction of the six pooled
 counts, the two price-shape counts, the carry lemma and the tensor controls.
 
-## Swarm `smx35lww8` verdicts so far (30 Nov)
+## Swarm `smx35lww8` closed, solved: 8 of 8 directions accepted (30 Nov)
 
-Three of eight directions have reported and all three were accepted after I re-checked their claims with my
-own code or by hand: **m5** (carry lemma — general proof plus 607,987/0 mismatches), **m6** (tensor ranks,
-the exact `Q_5` determinant, the 462-subset enumeration, the `E(q)` factorisation), **m7** (price shapes —
-2,867 and 891 reproduced, the 694-overlap correction, and the summation-by-parts converse). What changed in
-the record as a result is items 2, 3, 4 and 5 above: one retraction of mine ("891 more"), one scope
-downgrade of the package's graded-price counterexample, one exactness upgrade (prefix prices characterise
-the cone), and one confirmed negative (the tensor route is the ordered-difference count).
+Every direction reported and every report was accepted, each after I re-ran its checker and spot-checked a
+claim by hand. The board's net effect on the record:
+
+**What was confirmed exactly** (nothing in the package's finite arithmetic turned out to be wrong):
+the six pooled counts (2,319 per-fiber dyadic → 294 pooled; 3,166 AP → 659 pooled; 358 rows, 2,517
+excluded, 15,116 left); the carry lemma on 607,987 quadruples with 0 mismatches and the closed form
+`(2n³+n)/3`; `rank(T_k) = k(k−1)+1` over every field and the 164-digit `Q_5` determinant; no 5-mark Sidon
+set in `{0..10}` (max 9 distinct differences, all 462 subsets); `E(q) ≥ q+q^{-1} ≥ 2` exactly; 2,867 and
+891 price-shape witnesses; the 8/8 entry point in 15.4 s on a private copy.
+
+**What the swarm added that the record did not have:**
+
+1. **The survivor set is well defined, not path-dependent** (m1). If `U` is a saturated survivor and
+   `U ⊆ S` at some stage, any row eligible on the complete `S`-bucket is automatically eligible on the
+   smaller `U`-bucket, so it deletes nothing of `U`; induction gives `U ⊆ S_final` for every fair order, and
+   symmetry gives equality. So "the remaining 15,116 are byte-identical" is a property of the certificates,
+   not a coincidence of one traversal.
+2. **A literal witness for the conditioning collapse** (m1): the atom
+   `T = (0,3,5,12,20,28,58,62,72,107,110,118,131,149,150)` (event `(0,9)`, key 107, band `{1,2,3}`, score
+   `+1`) is deleted in the conditioned `(58,62,72)` run and survives pooled, because the `(63,70,83)` atom
+   `S = (0,2,11,17,25,29,63,70,83,107,115,119,129,145,150)` (same key, score `−2`) is in the pooled bucket at
+   every stage. I checked both by hand from the marks. This replaces the aggregate "222 vs 294" with the
+   mechanism.
+3. **Two files named `pooled_atoms.csv` are not interchangeable** (m2, confirmed by m1). Same 17,633-atom
+   multiset, different fiber order (`58,61,63,66` vs `58,61,66,63`). Breaker IDs in `[5151,11946)` map to
+   flexible IDs `+5687`; `[11946,17633)` map to `−6795`. Quoting an ID across the two files is an error of
+   exactly the kind this project keeps making.
+4. **The scope wall, stated once and for all** (m2): "complete bucket" means complete *inside the supplied
+   CSV*, and the enumeration program that produced the post-six pools is **not in the package**. Every
+   exclusion statement is therefore relative to a supplied finite pool. It cannot be quoted as an exclusion
+   over all 15-mark rulers, let alone as an `h(N)` statement.
+5. **An infinite all-size certificate, of exactly elementary content** (m3): the unit price on every row
+   `(e,h,d)` works for every `k ≥ 3` and every `k−1 ≤ D < K = C(k,2)`, with `a = |E|(K−s)`, `b = |E|(D−s)`,
+   `a−b = |E|(K−D) > 0` and `b ≤ ((D−1)/(K−1))a`. The same rule provably fails at `K ≤ D`. On the family
+   `D = K−1` this is the elementary counting bound and nothing more — but it does show the ledger formalism
+   can carry a proved infinite-family statement, and it pins where the unit rule stops.
+6. **`16,579` is a reduced row count, not the row count** (m4): the residual matrix has 16,605
+   non-identically-zero rows, of which **26 are supplier-only** (all coefficients `≤ 0`) and hence redundant
+   for `Rw ≤ 0, w ≥ 0`; 16,579 demand-bearing rows with 3,325,716 nonzeros is the report's number after
+   that unstated omission.
+7. **Exact cone criteria beyond the tested templates** (m8): nonnegative nondecreasing prices are
+   characterised by suffix sums `U_t ≤ 0`; nondecreasing convex prices by `T, L, H_h ≤ 0` with generators
+   `{1, d−1, (d−h)_+}`; nondecreasing concave prices by `T, G_h ≤ 0` with `G_h = Σ min(d−1,h)s_d`. Two
+   concrete gap-closers: the `(66,67,87)` atom with `N_75 = 2` and `N_74 = 0` is caught by the singleton band
+   `{75}`, which the 40-band dictionary does not contain; and the 4-mark `{0,4,8,12}` with `s = (−1,−1,−1,2)`
+   defeats the concave price `min(d−1,2)`. **And one closure:** every unit vector is weakly unimodal, so the
+   cone generated by nonnegative unimodal prices is the whole nonnegative orthant and its criterion degenerates
+   to `N_d ≤ 1` — unimodality as such cannot extend anything.
+
+**What was retracted or downgraded, all of it from my own side:** "891 more" is false (694 overlap; the
+union is 3,064, not 3,758); the graded-price counterexample is pair-labelled and under merged labels the
+residual is `q+q^{-1}+q^6+q^{-6} > 0`, so it does not contradict restriction monotonicity; `0.94349` was
+called "the published frontier" without its `k`-range when `0.94304` holds for `k ≥ 483`; and the pass-boundary
+repair covers the new traces only — the archived local arbitrary-price chains are still not replayed by
+anything active.
+
+**Never resolved, and correctly so:** `gap_transfer_of_nonuniform_tail` in `yang-mills-lean` remains an
+unverified citation in this environment. Every report restated that without being asked to, which is the
+behaviour the record wants.

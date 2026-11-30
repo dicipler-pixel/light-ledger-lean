@@ -16,12 +16,18 @@ Upper bounds of the form `h(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`; the prize needs
 | `< 0.998` | **O'Bryant**, arXiv:2207.07800 → Ukr. Math. J. 76 (2025) 1352–1368 | doi:10.1007/s11253-024-02392-x | ✓ zbMATH record |
 | `0.98183` | **Carter–Hunter–O'Bryant 2025** | Acta Math. Hung. 175 (2025) 108–126, doi:10.1007/s10474-024-01499-8 | ✓ zbMATH record; the value quoted as "current record" on erdosproblems.com |
 | **`0.94349…`** | **Hou–Zhao 2026**, arXiv:2607.01169v3 (v1 Jul 2026, v3 Sep 2026) | abstract read directly ✓ | "improves the previously published coefficient `0.98183`" |
-| `0.945` | **Carter–O'Bryant–Tao 2026**, arXiv:2610.36207 (Oct 2026) | zbMATH summary | `|A| ≤ N^{1/2} + 0.945N^{1/4} + 0.447` |
+| **`0.94304`** | **Carter–O'Bryant–Tao 2026**, arXiv:2610.36207, Corollary 1.2 | `k ≤ N^{1/2}+0.94304N^{1/4}+0.44466` **only for `k ≥ 483`** | ✓ read at the PDF; beats Hou–Zhao where it applies |
+| `0.945` | **Carter–O'Bryant–Tao 2026**, arXiv:2610.36207, Corollary 1.1 | `|A| ≤ N^{1/2} + 0.945N^{1/4} + 0.447`, all `k` | ✓ read at the PDF |
 | `0.9428095` | **this project**, `L1_analytic/` | unpublished; exact replay | a *supplied* certificate, replayed here; see §4 |
 
-So the published frontier is **`c = 0.94349` (Hou–Zhao, Sep 2026)**, and `erdosproblems.com` is stale — it
-still reports `0.98183` as the record and its status line is dated 2025-08-31. Any claim made from that page
-about "the current record" is out of date by two papers.
+**The frontier has to be stated with its `k`-range; there is no single number.** For **every** `k`, the best
+published coefficient is Hou–Zhao's `0.94349…`; for **`k ≥ 483`** it is Carter–O'Bryant–Tao's `0.94304`
+(their Corollary 1.2, from `b_∞ ≤ 1.88607` halved), which is *below* Hou–Zhao. So "the published frontier is
+`0.94349`" unqualified is wrong — COT's own introduction calls their result an asymptotic improvement of
+Hou–Zhao's `1.887` to `1.88607` in the `b_∞` normalisation. Corrected 30 Nov from a swarm review (m4); the
+error was mine, and it matters because a claimed improvement has to name which of the two it beats.
+`erdosproblems.com` is stale for both — it still reports `0.98183` as the record, and its status line is
+dated 2025-08-31.
 
 **The database can be cited for the statement, the prize, the tag set and the OEIS links; it should not be
 cited for the record.**
