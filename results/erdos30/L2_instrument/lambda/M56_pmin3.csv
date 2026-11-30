@@ -1,0 +1,54 @@
+q,M_q,M_over_qlnq,source
+4,3,0.541010640,stored proj_table.csv
+7,8,0.587312391,stored proj_table.csv
+13,20,0.599801916,stored proj_table.csv
+16,19,0.428300090,stored proj_table.csv
+19,28,0.500497453,stored proj_table.csv
+25,48,0.596481537,stored proj_table.csv
+31,62,0.582413352,stored proj_table.csv
+37,84,0.628723866,stored proj_table.csv
+43,111,0.686322256,stored proj_table.csv
+49,130,0.681701883,stored proj_table.csv
+61,177,0.705844898,stored proj_table.csv
+64,157,0.589851879,stored proj_table.csv
+67,181,0.642494656,stored proj_table.csv
+73,217,0.692840191,stored proj_table.csv
+79,285,0.825640918,stored proj_table.csv
+97,319,0.718878156,stored proj_table.csv
+103,346,0.724793900,stored proj_table.csv
+109,367,0.717698316,stored proj_table.csv
+121,352,0.606592569,stored proj_table.csv
+127,419,0.681066305,stored proj_table.csv
+139,544,0.793127924,stored proj_table.csv
+151,722,0.952997861,stored proj_table.csv
+157,575,0.724335905,stored proj_table.csv
+163,591,0.711806965,stored proj_table.csv
+169,596,0.687465273,stored proj_table.csv
+181,723,0.768390386,stored proj_table.csv
+193,719,0.707886740,stored proj_table.csv
+199,799,0.758519585,stored proj_table.csv
+211,805,0.712867528,stored proj_table.csv
+223,899,0.745563541,stored proj_table.csv
+229,934,0.750609365,stored proj_table.csv
+241,914,0.691462449,stored proj_table.csv
+256,899,0.633292403,stored proj_table.csv
+271,1329,0.875393614,stored proj_table.csv
+277,1612,1.034757552,stored proj_table.csv
+283,1385,0.866892032,stored proj_table.csv
+307,1357,0.771837429,recomputed 30 Nov
+313,1396,0.776175807,recomputed 30 Nov
+331,1597,0.831553771,recomputed 30 Nov
+337,1649,0.840739751,recomputed 30 Nov
+349,1779,0.870599246,recomputed 30 Nov
+367,1849,0.853147913,recomputed 30 Nov
+373,1731,0.783701632,recomputed 30 Nov
+379,1891,0.840322608,recomputed 30 Nov
+397,2051,0.863352584,recomputed 30 Nov
+409,2465,1.002191609,recomputed 30 Nov
+421,2039,0.801509960,recomputed 30 Nov
+433,2102,0.799656266,recomputed 30 Nov
+439,2380,0.891020268,recomputed 30 Nov
+457,2127,0.759919601,recomputed 30 Nov
+463,2337,0.822375475,recomputed 30 Nov
+487,2483,0.823908373,recomputed 30 Nov
+499,2618,0.844491491,recomputed 30 Nov

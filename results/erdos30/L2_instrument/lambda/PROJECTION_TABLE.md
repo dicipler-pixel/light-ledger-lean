@@ -233,3 +233,25 @@ outside the stored range.** So:
 The 20 missing `p_min = 3` cases (`q = 289, 307, 313, 331, 337, 343, 349, 361, 367, 373, 379, 397, 409, 421,
 433, 439, 457, 463, 487, 499`) are being recomputed; `289, 343, 361` are composite prime powers and need the
 two-layer `GF(p^m) → GF(q^3)` construction rather than the prime-field route.
+
+## The 56 recomputed: 53 of them, and the claims hold
+
+Full table: [`M56_pmin3.csv`](M56_pmin3.csv) (columns `q, M_q, M_over_qlnq, source`; 36 rows from the
+stored table, 17 recomputed from scratch on 30 Nov). `289, 343, 361` are still missing — composite prime
+powers needing the two-layer `GF(p^m) → GF(q^3)` route.
+
+| statistic | this recomputation (53 cases) | what this file claimed (56) |
+|---|---|---|
+| **minimum** `M/(q ln q)` | **`0.428300` at `q = 16`** — nothing in the 53 undercuts it | `0.428`, i.e. the `q = 16` case ✓ |
+| values `≥ 1` | `q = 277` (**`1.0348`**), `q = 409` (**`1.002192`**) | `1.0348`, `1.0022` ✓ |
+| mean | `0.7421` | `0.741` ✓ |
+| median | `0.7456` | `0.739` — will move with the 3 missing values |
+
+So the two `≥ 1` values are confirmed **exactly**, and `q = 409` in particular is now recomputed from
+scratch rather than inherited from a table that did not contain it. The minimum is confirmed to sit at the
+smallest member of the class, which is what makes the owner's proof strategy work: check small `q` directly,
+then prove a constant past a threshold.
+
+One caution for that strategy, recorded because the data shows it: the ratio is **not monotone**
+(`0.541, 0.587, 0.600, 0.428, 0.500` at `q = 4, 7, 13, 16, 19`), so a mean of `0.74` says nothing about the
+infimum past the threshold. What a proof needs is a lower bound on the infimum, not on the average.
