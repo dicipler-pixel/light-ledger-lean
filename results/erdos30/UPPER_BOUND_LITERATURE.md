@@ -110,7 +110,13 @@ Three live questions, in decreasing order of how much they could move:
 2. **Can the *diameter* constant `1.88607` be improved** (COT's `s_k ≤ 1.88607k^{3/2}` for `k ≥ 483`)?
    This is the formulation that maps onto the prize, and COT's convex-programming route is new.
 3. **COT's upper bound on the largest gap of a near-optimal ruler** — the one literature item that touches
-   this project's `S1` object from the opposite side. Reading it may say something about the gap lane.
+   this project's `S1` object from the opposite side. **Read 30 Nov.** It says two things: their
+   Theorem 2.5/Corollary 1.6 (`4k^{3/2}`) is the *weaker* of their two theorems on a cyclically perfect
+   ruler, because `diam = v − Γ` turns their *diameter* corollary into `Γ ≤ 1.89k^{3/2} − k + 1`; and the
+   constant `4` cannot be improved by a better WT-triple (Theorem 5.5). So the gap lane's ceiling is
+   `1.88607k^{3/2}`, not `4k^{3/2}`, and the lane's proved lower bound `q + √q − 1` is `k − 1 + √(k−1) − 1`
+   — the room between them is `Θ(k^{3/2})` versus `Θ(k)`, i.e. the lower bound is off by a factor `√k`.
+   Compute, not a reading matter any more: [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
 
 *Nothing here implies the prize is near. The best `c` is `0.9435` where the prize needs `0`; the best `s_k`
 is `1.89k^{3/2}` where the prize needs `k^{1+o(1)}`. The methods are closed at positive constants, and the
@@ -164,8 +170,10 @@ So the largest-gap constant has three values in play: **`4` proved** (COT Cor 1.
 framework by Theorem 5.5), **`2√2 ≈ 2.828` claimed with a faulty proof** (Cilleruelo) and **`√2`
 conjectural** (which is what `2√2` becomes when you impose the Singer self-consistency, since
 `Γ ≤ (2√2 − b)k^{3/2}` with `b = (k−1+Γ)/k^{3/2}` halves to `Γ ≤ √2 k^{3/2}`). Our Fejér cap sits exactly
-on the proved constant `2`. Details, the exact self-consistency arithmetic, and a Delsarte LP showing that
-no nonneg positive-definite test function can get below `2`: [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
+on the proved constant `2` — but `2` is **not** the state of the art on Singer sets either: COT's *diameter*
+corollary, read through `diam = v − Γ`, gives `1.89k^{3/2}` and beats it from `q = 97`. Details, the exact
+dictionary, the crossing table, and a Delsarte LP showing that no nonneg positive-definite test function can
+get below `2`: [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
 
 **Two different `2√2` in this project, not to be conflated.** `2√2/3 = 0.9428090…` is the smoothing floor
 of the `N^{1/4}` lane (§4, §8). `2√2 = 2.8284…` is Cilleruelo's largest-gap constant. They share an

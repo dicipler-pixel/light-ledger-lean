@@ -354,9 +354,9 @@ against Carter–O'Bryant–Tao's §1 at the PDF, it splits into three statement
 
 | claim | status |
 |---|---|
-| `Γ ≤ 2q^{3/2} + O(q)` for every unit image | **prior art.** COT Corollary 1.6 (`(4−b)k^{3/2}+2`) applied to a cut Singer set, `b = (k−1+Γ)/k^{3/2}`, gives `Γ ≤ 2k^{3/2} − k/2 + 3/2` |
-| the `O(q)` term, i.e. `Γ ≤ 2⌊T_q⌋+1` with `T_q = √q v/(k+√q)` | **ours**, sharper than COT's by `≈1.5q`, elementary proof |
-| `Γ ≤ √2 q^{3/2}` | **not proved by anyone.** That is Cilleruelo's `2√2` claim (COT: "an incorrect proof"; "we suspect that the latter result is still true") under the Singer self-consistency |
+| `Γ ≤ 2q^{3/2} + O(q)` for every unit image | **prior art, and not even the best.** COT's Corollary 1.4 (diameter `≥ k² − 1.89k^{3/2}`, `1.88607` for `k ≥ 483`) is a gap bound on a cyclically perfect ruler, because `diam = v − Γ` exactly: `Γ ≤ 1.89k^{3/2} − k + 1`. That beats the Fejér cap from **`q = 97`** on. COT's own Corollary 1.6 (`(4−b)k^{3/2}+2`) reproduces constant `2` and is the *weaker* of their two theorems here |
+| `Γ ≤ 2⌊T_q⌋+1`, `T_q = √q v/(k+√q)` | **ours, and best only for `2 ≤ q ≤ 96`**: sharper than COT's Cor 1.6 route by `≈1.5q`, sharper than their diameter route for `q ≤ 96`, elementary, and with no `k ≥ 9` or `k ≥ 483` threshold |
+| `Γ ≤ √2 q^{3/2}` | **not proved by anyone.** Cilleruelo's `2√2` claim (COT: "an incorrect proof"; "we suspect that the latter result is still true") under the Singer dictionary |
 
 I re-derived the cap from scratch (three lines: `|Ê(n)|²=q`, `Σψ̂=v`, triangle inequality), re-checked it
 against exact `Γ_max` over every unit image for 11 primes and the nine `q` the lane had already certified,
@@ -370,7 +370,11 @@ Singer regime. **A better kernel cannot beat `2`.** Going to `√2` needs third-
 second-order and no more.
 
 Nothing here touches the lower-bound target: the cap is `2q^{3/2}` and `S1` asks for `c q ln q`, a factor
-`2√q/ln q` of room. [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
+`2√q/ln q` of room. **But `S1`, even proved, buys only a logarithm**: `h(k²−s) ≥ k` and `√(k²−s) ≈
+k − s/(2k)` give `h(N) − √N ≈ Γ/(2k)`, so `Γ ≥ c q ln q` is `h(N) ≥ √N + (c/2)ln k`, and even the full cap
+`Γ = 1.88607k^{3/2}` gives only `h(N) ≥ √N + 0.943N^{1/4}`. A Singer-based refutation of the prize needs
+`Γ ≥ k^{1+2ε}`; the cap allows `ε ≤ 1/4`. **The construction side is capped at exactly the exponent the
+upper-bound side starts from.** [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
 
 ## Rules this board runs on
 

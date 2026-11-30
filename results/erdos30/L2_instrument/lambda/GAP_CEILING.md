@@ -45,36 +45,60 @@ $$T_q = m(m^2-m+1) = m^3-m^2+m
 (`q = 25, 49, 64, 81, 121, 169, 256` are the square cases in the table above; `T_q = 105, 301, 456, 657,
 1221, 2041, 3856` matches.)
 
-## 2. The correction: the constant `2` is not ours
+## 2. The correction: the constant `2` is not ours, and it is not the best known either
 
-This is the part the record had wrong. `SINGER_GAP_LITERATURE.md` §4 says the cap is "competitive with
-the published `O(n^{3/4} log n) = O(q^{3/2}\log q)` ... same order, no log, explicit constant. That is a
-small, checkable contribution". Two things are wrong with that.
+`SINGER_GAP_LITERATURE.md` §4 said the cap is "competitive with the published `O(n^{3/4} log n) =
+O(q^{3/2}\log q)` ... same order, no log, explicit constant. That is a small, checkable contribution".
+That undersells the literature on two counts and oversells the cap on one.
 
-**(a) COT's Corollary 1.6 already gives constant `2` for exactly this object.** Their Corollary 1.6: for
-`γ = 1` (Sidon), `k ≥ 9`, if `A` is a `γ`-Golomb ruler with `diam(A) ≤ k² − b k^{3/2}` then
-`max_ℓ (a_{ℓ+1}−a_ℓ) ≤ (4−b)k^{3/2} + 2`. A `(v,k,1)` difference set cut at its largest gap `Γ` is a
-Sidon set of diameter `v − Γ = k² − (k−1+Γ)`, so `b = (k−1+Γ)/k^{3/2}`, and substituting:
+**(a) The dictionary that makes the whole diameter literature apply.** For a `(v,k,1)` difference set cut
+at its largest gap, `diam = v − Γ` *exactly*. So a diameter bound **is** a gap bound on this family, and
+every diameter theorem in the literature is a theorem about `Γ`. This is not a trick, it is the identity
+`s_k = Γ + k − 1` read the other way, and it means the "largest gap" lane and the "diameter" lane are the
+same lane on cyclically perfect rulers.
 
-$$\Gamma \le (4-b)k^{3/2}+2 \iff 2\Gamma \le 4k^{3/2}-k+3 \iff \Gamma \le 2k^{3/2} - \tfrac{k}{2} + \tfrac32 .$$
+**(b) COT's diameter theorem, pushed through it, beats the Fejér cap.** Their Corollary 1.4:
+`diam(A) ≥ k² − 1.89k^{3/2}` for every `k`, improved to `k² − 1.88607k^{3/2}` for `k ≥ 483`. With
+`diam = k² − (k−1) − Γ`:
 
-So the published theorem gives `Γ = 2q^{3/2} + O(q)` for a cut Singer set with no work at all. The
-leading constant `2` is prior art; what the Fejér argument adds is the sharper lower-order term
-(`−2q` against `−q/2`), an elementary proof, and the log-free form. In numbers:
+$$\Gamma \le 1.89\,k^{3/2} - k + 1 \quad(\text{all } k), \qquad
+\Gamma \le 1.88607\,k^{3/2} - k + 1 \quad(k \ge 483).$$
 
-| `q` | Fejér `R_q` | COT §Cor 1.6 route | Cilleruelo's claim | Fejér advantage over COT |
-|---|---|---|---|---|
-| 16 | 105 | 133.2 | 99.1 | 28.2 |
-| 64 | 913 | 1017.1 | 741.1 | 104.1 |
-| 256 | 7713 | 8113.0 | 5826.6 | 400.0 |
-| 1024 | 63553 | 65121.0 | 46408.8 | 1568.0 |
-| 4096 | — | — | — | `≈ 1.5q` |
+Since `k = q+1`, the leading constant is **`1.89`**, not `2`. It crosses below the Fejér cap at
+**`q = 97`** and stays below it: at `q = 256` it gives `7531` against Fejér's `7713`; at `q = 1024`,
+`60 998` against `63 553`; at `q = 4096`, `491 538` against `516 225`.
 
-Both proved bounds have `Γ/q^{3/2} → 2` (Fejér from below: `1.64, 1.78, 1.88, 1.94, 1.97` at
-`q = 16, 64, 256, 1024, 4096`; COT from above: `2.08, 1.99, 1.98, 1.99`). So the honest description is:
-**constant `2`, sharpened in the `O(q)` term, by an independent elementary route.**
+**(c) Their largest-gap corollary is the weaker of their two theorems on this family.** Corollary 1.6
+(`max_ℓ(a_{ℓ+1}−a_ℓ) ≤ (4−b)k^{3/2}+2`, `k ≥ 9`) is self-consistent here with `b = (k−1+Γ)/k^{3/2}`:
 
-**(b) There is a claimed constant below both, and it has a broken proof.** COT's remark after
+$$\Gamma \le (4-b)k^{3/2}+2 \iff 2\Gamma \le 4k^{3/2}-k+3 \iff \Gamma \le 2k^{3/2} - \tfrac{k}{2} + \tfrac32,$$
+
+i.e. constant `2` again — the same as Fejér, and *worse* than their own diameter bound. So the ledger is:
+
+| route | cap on a Singer image's `Γ` | valid for |
+|---|---|---|
+| **Fejér (this project)** | `2⌊T_q⌋+1`, `T_q = √q v/(k+√q)`; `< 2q^{3/2}+2` | every `q ≥ 2` |
+| COT Cor 1.4 (diameter) | `1.89k^{3/2} − k + 1` | every `k`, so every `q` |
+| COT Cor 1.4 (diameter, sharp form) | `1.88607k^{3/2} − k + 1` | `k ≥ 483` |
+| COT Cor 1.6 (largest gap) + self-consistency | `2k^{3/2} − k/2 + 3/2` | `k ≥ 9` |
+| Cilleruelo, claimed, **unproved** | `√2 k^{3/2} + O(k)` | `γ = 1` |
+
+| `q` | Fejér | COT diameter | Cor 1.6 | Cilleruelo | best proved |
+|---|---|---|---|---|---|
+| 16 | 105 | 116 | 133 | 99 | **Fejér** |
+| 49 | 603 | 619 | 684 | 500 | **Fejér** |
+| 64 | 913 | 926 | 1 017 | 741 | **Fejér** |
+| 97 | 1 737 | 1 737 | 1 893 | 1 372 | **tie**, first crossing |
+| 256 | 7 713 | 7 531 | 8 113 | 5 827 | **COT** |
+| 1024 | 63 553 | 60 998 | 65 121 | 46 409 | **COT** |
+
+**So the honest statement of the Fejér cap is narrower than the record's.** It is the *best of the three
+proved routes for `2 ≤ q ≤ 96`* — which is where most of this lane's data lives, and it needs no `k ≥ 9` or
+`k ≥ 483` threshold — and it is superseded asymptotically by COT's diameter theorem. What it contributes
+is an elementary, threshold-free proof and a better `O(q)` term in the range where it wins; it does **not**
+own the constant `2`, and `2` is not the state of the art.
+
+**(d) There is a claimed constant below all of them, and it has a broken proof.** COT's remark after
 Corollary 1.6, read at the PDF:
 
 > "In the case of Sidon sets (that is, `γ = 1`), Cilleruelo [8] gave a result of this form without an
@@ -82,11 +106,11 @@ Corollary 1.6, read at the PDF:
 > b)k^{3/2} + O(k)` with an incorrect proof. We suspect that the latter result is still true, and that a
 > variant of our argument could extend that result to `γ`-Golomb rulers."
 
-Run the same self-consistency on `2√2`: a cut Singer set would then have `Γ ≤ √2\,q^{3/2} + O(q)` — a
-factor `√2` **below** the Fejér cap, and `1.4142·q^{3/2}` asymptotically. So the true ceiling for Singer
-sets is somewhere in `[Γ_max, √2 q^{3/2}]`, with `Γ_max` currently at `0.84q^{3/2}`: the *published
-proved* constant is `2`, the *conjectured* constant is `√2`, and the Fejér cap sits exactly on the proved
-one. Improving `2 → √2` for difference sets would prove Cilleruelo's disputed claim in a special case.
+Under the Singer dictionary, `(2√2 − b)k^{3/2}` with `b = (k−1+Γ)/k^{3/2}` halves to
+`Γ ≤ √2\,k^{3/2} + O(k)` — `1.4142·q^{3/2}`, **below every proved route** (Fejér `2`, COT diameter
+`1.89`, COT largest-gap `2`). So the true ceiling lies in `[Γ_max, √2q^{3/2}]` with `Γ_max = 0.84q^{3/2}`
+at `q = 256`, and proving `√2` for difference sets would settle Cilleruelo's disputed claim in a special
+case. §3 says how that cannot be done.
 
 **Not to be confused.** `2√2/3 = 0.9428090…` (the smoothing floor of the `N^{1/4}` lane, `L1_analytic/`)
 and `2√2 = 2.8284…` (Cilleruelo's largest-gap constant) are unrelated quantities that happen to share an
@@ -117,21 +141,38 @@ Computed with HiGHS (`scipy.linprog`, exact-structure LP, `.scratch/fejopt/psi_m
   (sum `ψ̂(n)(1−cos(2πnj/v)) ≥ 0`, which gives `v(1−ψ(j)) ≥ 0`), hence `Ψ ≤ 2R+1` — a factor `2` worse
   than the truth. So the LP is doing real work, and the triangle is not merely the obvious choice.
 
-**Conclusion, stated at its true strength.** No test function of this class can beat `Γ ≲ 2q^{3/2}` by
+**Conclusion, stated at its true strength.** No test function of *this class* can beat `Γ ≲ 2q^{3/2}` by
 more than an `o(1)` relative amount. *Measured*, not proved — `Ψ_max = R+1+O(R³/v²)` is a numerical
-statement I have not turned into a theorem. But it is enough to say that a swarm sent to improve the cap
-by a better kernel would be sent to a closed door, and that `2 → √2` needs third-order structure
-(`|Ê(n)|² = q` is only second-order data), not a better window.
+statement I have not turned into a theorem. Two things it does and does not say:
+
+* It says a swarm sent to improve the Fejér cap with a better kernel would be sent to a closed door, and
+  that reaching `√2` needs third-order structure (`|Ê(n)|² = q` is second-order data), not a better window.
+* It does **not** say `2` is a barrier for the problem. COT's WT-triple mechanism already reaches `1.89`
+  and `1.88607` (§2b) without any positive-definite test function at all. So `2` bounds *this* mechanism,
+  and the fact that another mechanism beats it is the honest measure of how much a Fejér-type argument can
+  ever be worth here.
+
+One corollary worth stating because it fixes the lane's ceiling in the `N`-language: since
+`h(k² − s) ≥ k` and `√(k²−s) = k − s/(2k) + O(s²/k³)`, a ruler of `k` marks with saving `s = Γ + k − 1`
+gives `h(N) − √N ≈ Γ/(2k)`. Against the cap `Γ ≤ 1.88607k^{3/2}` that is **excess `≤ 0.943k^{1/2} = 0.943N^{1/4}`**,
+so *even a perfect realisation of the cap* would only give `h(N) ≥ √N + 0.943N^{1/4}` — not `N^ε` for any
+`ε > 0`, and not a refutation of Erdős 30. To refute the prize a Singer-based argument needs
+`Γ ≥ k^{1+2ε}`, and the cap allows `2ε ≤ 1/2`. **The Singer route is capped at `N^{1/4}`, exactly where
+the upper-bound side starts.** A gap theorem `Γ ≥ c q\ln q` translates to `h(N) − √N ≈ (c/2)\ln k`,
+a logarithmic improvement and nothing more.
 
 ## 4. What this leaves the lane
 
 1. **The lower-bound target `Γ ≥ c q\ln q` is untouched.** The cap is `2q^{3/2}` and the target is
-   `c q\ln q`; there is a factor `2√q/\ln q` of room. Nothing here obstructs `S1`.
-2. **A new, clean, and *published*-adjacent open problem**: prove `Γ(uD) ≤ (√2+o(1))q^{3/2}` for some
-   image of every Singer set — Cilleruelo's disputed claim in the difference-set case. §3 says it cannot
-   come from a nonneg positive-definite test function.
+   `c q\ln q`; there is a factor `2√q/\ln q` of room. Nothing here obstructs `S1` — but see the corollary
+   above: `S1`, even proved, buys `h(N) − √N ≈ (c/2)\ln k`, a log and not a power.
+2. **A new, clean, and *published*-adjacent open problem**: prove `Γ(uD) ≤ (√2+o(1))q^{3/2}` for every
+   Singer set — Cilleruelo's disputed claim in the difference-set case, and the only route below the
+   current `1.88607`. §3 says it cannot come from a nonneg positive-definite test function.
 3. **The record's phrasing is corrected**: `SINGER_GAP_LITERATURE.md` §4 now credits COT's Corollary 1.6
-   for the constant and claims only the lower-order sharpening for this project.
+   for the constant `2`, and does *not* claim the cap is the state of the art — COT's own diameter
+   corollary beats it from `q = 97` onward. What the project keeps is the `2 ≤ q ≤ 96` range, an
+   elementary threshold-free proof, and the closure result in §3.
 
 *Provenance: the COT statements were read at the PDF (`.scratch/lit/cot.pdf`, 34 pp) on 30 Nov; the
 Cilleruelo quotation is COT's own sentence, verbatim. The Fejér derivation is this project's
