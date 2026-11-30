@@ -68,3 +68,40 @@ pigeonhole bound gives only `M ≥ d/k`, hence `M/(q ln q) ≥ 1/(3 ln q) → 0`
 
 **Not yet done, and not claimed:** the Ramanujan average has not been evaluated here. It is the concrete
 next object, and it is a finite computation per `(q,d,r)` plus a uniform bound in `r`.
+
+## Correction from the swarm: the orbit is not needed, and the phase frame answers the wrong question
+
+Swarm `smx3b57om` member m3 checked the reduction the frame above assumes, and it is wrong.
+
+**A single image already carries the `ln k`.** Computing `cyc_d(π_d(D))` for the identity multiplier `u = 1`
+only, from the certified sets, at `q = 7, 13, 16, 19, 25, 31, 49, 61, 64, 121, 169, 256`, the ratio to
+`(d/k)ln k` is `1.417, 1.044, 1.121, 1.157, 0.919, 0.893, 1.173, 0.989, 1.168, 0.919, 1.497, 1.083` —
+minimum `0.893`, no image below `0.64` in m3's 28-case sweep. So
+
+$$M(q) \;\ge\; \operatorname{cyc}_d(\pi_d(D)) \;\ge\; c'\,\frac dk\ln k \quad (c' \approx 0.9\ \text{measured})$$
+
+needs **no orbit at all**: proving a bound for one projection suffices, and gives `M/(q ln q) ≥ c'/3 ≈ 0.30`,
+a positive constant, which is the whole target.
+
+**Consequence for the frame above, stated plainly.** The phase-blindness argument ("`|P̂|` is constant on the
+orbit, so spectral instruments are blind") is correct *but it answers the wrong question*: it constrains only
+proofs of the **orbit maximum**. For a **single** projection there is no orbit, magnitudes are fully usable,
+and the Fejér/Delsarte machinery applies exactly as it does for the un-projected Singer set. So the wall is
+not "multiplier dependence" — it is the original single-set gap question, seen in a quotient. That also means
+lanes 1, 2 and 4 of the running swarm attack more than the target needs.
+
+**Two structural results that survive.**
+
+1. **The Gumbel sample size is `φ(d)/(3m)`, not `φ(d)`** (`|Stab(P)| = 3m` for `q = p^m`). Recomputing the
+   predictor over all 56 with the effective sample size raises the median `M/pred` from `0.793` to **`0.875`**
+   and, decisively, moves the outlier `q = 16` from `0.499` to **`0.767`** — into line with the rest. The
+   mechanism was right; the predictor was mis-specified.
+2. **Moment arguments are provably empty.** With `λ = 3` and `d = (q²+q+1)/3`, "all gaps `< r`" forces
+   `λ(1−1/r) + q/r ≥ q²/d`, whose slack is
+   `3(q+1)/(q²+q+1) + (q−3)/r > 0` for every `r > 0` and `q ≥ 3`. So the moment constraints are consistent
+   with "all gaps `< r`" for every `r`, and no energy / Paley–Zygmund / fixed-order-moment argument can bound
+   the gap. (Arithmetic checked here; the underlying proof is m3's.)
+
+**Not verified here:** m3's hard-core estimate that `Σ_u W_r` needs every order `j ≤ ln k` to relative
+accuracy `√(ln k)/k²`, because the largest term `dk/√(2π ln k)` dwarfs the answer `d/k`. Recorded as m3's
+claim.
