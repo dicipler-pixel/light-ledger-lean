@@ -1,0 +1,1492 @@
+The Ledger Outlives the Metric
+Full finite proofs, source-resolved response, Light connections, and conditional gravity
+Jeromie Beasley
+24 September 2026 · full research edition 6 · all finite proofs and companion-paper lineage
+   • Abstract
+   • 1. The objects and the contribution
+   • 2. What positivity actually requires
+   • 3. The full tangent form and the chosen probe space
+   • 4. A negative direction forces local overlap above the cap
+   • 5. Reciprocity: an exact obstruction with a specific scope
+   • 6. Metric walls, exceptional points, and the contour record
+   • 7. Two complementary wall experiments
+   • 8. Vanishing orders and the limits of a clock interpretation
+   • 9. Stress, scalar baselines, and logarithmic records
+   • 10. Relation to gravity and nearby work
+   • 11. Reproduction, formal coverage, and remaining work
+   • 12. The operator record and projector response
+   • 13. A conditional covariant completion
+   • 14. Screen model, Newton, MOND, and full response
+   • 15. The Light companion and the identification test
+   • 16. Exact Gravity–Light probe bridge
+   • 17. Three geometries and a horizon control
+   • 18. Information, entropy, and the boundary offset
+   • 19. Gravity recovery and assumptions
+   • 20. Source lineage and claim transfers
+   • 21. Proof and reproduction inventory
+   • 22. Next physical theorem
+   • 23. Conclusions and claim ledger
+   • References
+
+Abstract
+A finite spectral cluster may retain its Riesz projector and analytic trace-log as a specified real trace form of projector
+tangents loses positivity. The unrestricted tangent space of complex idempotents has neutral signature, a negative
+direction forces local algebraic overlap above the orthogonal rank cap, and an explicit moving chart crosses a metric
+wall without an exceptional point. We retain complete proofs of these statements and the exact finite-step and
+proxy controls. The selected log and projector geometry are independent. Extending the connection to Light Keeps
+the Ledger, we prove an exact source-insertion derivative of the selected trace-log: for positive self-adjoint operators,
+calibrated source derivatives form a positive spectral quadratic form and can determine the selected projector; an
+oblique two-level counterexample blocks this positivity inference in the nonnormal chart. We trace the relevant
+source lineage across twenty-five catalogued paper families, preserving later corrections and negative results. A
+separately assumed four-dimensional form-space action yields the Einstein–Hilbert leading coeﬀicient; a separately
+assumed areal screen with flat low-frequency continuum density yields Newtonian and deep-MOND acceleration
+limits. These are conditional reconstructions, not a single derived Einstein–MOND theory. Their full response and
+stability gates are reported. Formal sources, written proofs, code, and observed gate outcomes are separated from
+the physical assumptions. The finite hypotheses do not supply a spacetime metric, entropy–area law, source-derived
+gravitational coupling, universal MOND scale, lensing law, or viable covariant field equations.
+
+1. The objects and the contribution
+Let 𝐻(𝑡) ∈ 𝑀𝑛 (ℂ) depend on real parameters. A fixed positively oriented contour Γ isolates a cluster of algebraic
+multiplicity 𝑘. Its Riesz projector is
+
+
+
+
+                                                            1
+                                               1              −1
+                                    𝑃 (𝑡) =      ∮ (𝑧𝐼 − 𝐻(𝑡)) 𝑑𝑧,            𝑃2 = 𝑃.
+                                              2𝜋𝑖 Γ
+
+Write 𝐷𝑖 = 𝜕𝑖 𝑃 and define the real symmetric trace form
+
+                                                         1
+                                                 𝑔𝑖𝑗 =     Re Tr (𝐷𝑖 𝐷𝑗 ) .
+                                                         2
+
+The word metric below refers to this specified form; it is a positive metric only on a positive-definite restriction. The
+full biorthogonal tensor 𝑄𝑖𝑗 = Tr (𝑃 𝐷𝑖 𝐷𝑗 ) generally has complex entries and need not be Hermitian. Its symmetric
+real part is 𝑔. For the real curvature component used in the supplied gates, set
+
+
+                                                               ̂= (       𝑔11       𝑔12 + 𝑖𝜔/2
+                          𝜔 = Re{−𝑖 Tr (𝑃 [𝐷1 , 𝐷2 ])},        𝑄                               ).
+                                                                      𝑔12 − 𝑖𝜔/2        𝑔22
+
+The Hermitian matrix 𝑄   ̂ is a proxy assembled from selected real components. Away from the self-adjoint
+setting, it must not silently be substituted for the raw complex tensor 𝑄. The sign convention for 𝜔 does not affect
+any determinant inequality here.
+For an analytic function 𝑓 on a neighborhood of the enclosed spectrum and contour interior, the scalar record is
+
+                                   1
+                       𝐿𝑓 (𝐻) =      ∮ 𝑓(𝑧) Tr(𝑧𝐼 − 𝐻)−1 𝑑𝑧.          𝑁 = 𝐿1 (𝐻),     𝑍 = 𝐿log (𝐻).
+                                  2𝜋𝑖 Γ
+
+The logarithm requires an explicitly chosen analytic branch. These are ordinary finite matrix traces; no infinite-
+dimensional regularization is assumed. The record depends on the operator, cluster, and branch, although it does
+not require a positive tangent pairing.
+The contribution is a finite comparison of these objects, reinforced by an explicit moving example and reproducible
+algebra. Projector geometry, Riesz functional calculus, Gram positivity, and trace-log insensitivity to Jordan nilpo-
+tents are established mathematical tools. The claim here is their precise application to the wall question and the
+resolution of two previously open finite questions, not invention of those tools.
+Evidence notation. [T] denotes a written proof below; [L] identifies selected algebra formalized in Gravity.lean;
+[N] denotes numerical or symbolic reproduction; [C] denotes cited literature; [H] denotes a physical interpretation
+or proposed extension. A Lean lemma about coeﬀicients is not labeled as a formal proof of a differential or physical
+theorem.
+
+
+
+
+                                                              2
+Figure 1. The two layers, original illustration retained. The protection side requires the self-adjoint family or
+Gram hypotheses stated in Section 2. “Licence: none” on the contour side means no positivity hypothesis: a
+separated contour and, for a logarithm, an analytic branch are still required. The two displayed wall species have
+the stated codimensions only under transversality. A determinant zero and a curvature-bound boundary are different
+conditions.
+Scope correction to the retained illustration. Read the displayed rank-two count as an illustrative cluster,
+not the rank-one chart of Theorem 16. The contour needs a separated spectrum and an analytic log branch; it does
+not require tangent positivity. Codimension statements require transversality.
+
+2. What positivity actually requires
+Theorem 1 (orthogonal-projector cap) [T]. If 𝑃 and 𝑅 are orthogonal projectors and rank 𝑃 = 𝑘, then
+
+
+                                                   0 ≤ Tr(𝑃 𝑅) ≤ 𝑘.
+
+                                         𝑘
+If both have rank 𝑘, the trace equals ∑𝑎=1 cos2 𝜃𝑎 , with principal angles counted with multiplicity.
+Proof. Choose an orthonormal basis 𝑢1 , … , 𝑢𝑘 for the range of 𝑃 . Then Tr(𝑃 𝑅) = ∑𝑎 ⟨𝑢𝑎 , 𝑅𝑢𝑎 ⟩ = ∑𝑎 ∥ 𝑅𝑢𝑎 ∥2 .
+Each summand lies in [0, 1]. The singular values of the cross-basis overlap matrix are the cosines of the principal
+angles. This proves both statements. ▫
+For oblique projectors, this trace is an algebraic overlap, not automatically a transition probability or fidelity. The
+cap can fail. Losing a suﬀicient positivity hypothesis alone does not prove failure; Section 4 supplies the local
+implication from an actual negative direction.
+Theorem 2 (self-adjoint tangent positivity) [T]. Suppose 𝑃 (𝑡) is an orthogonal-projector family on a neigh-
+borhood, so 𝐷𝑖 = 𝐷𝑖† . For every real vector 𝑣,
+
+                                                         1            2
+                                             𝑔(𝑣, 𝑣) =     ∥ ∑ 𝑣𝑖 𝐷𝑖 ∥ ≥ 0.
+                                                         2   𝑖        𝐹
+
+Consequently 𝑔(𝑣, 𝑣) = 0 implies 𝜕𝑣 𝑃 = 0.
+
+
+
+                                                             3
+Proof. The real linear combination 𝐷 = ∑𝑖 𝑣𝑖 𝐷𝑖 is Hermitian. Thus Tr (𝐷2 ) = Tr (𝐷† 𝐷) =∥ 𝐷 ∥2𝐹 . ▫
+Self-adjointness of 𝑃 at one point does not ensure that every tangent through that point is self-adjoint. The exact
+example
+
+                                                 1   0                    0 1
+                                        𝑃0 = (         ),          𝐷=(         )
+                                                 0   0                    −1 0
+
+                                                                                  0 −1
+satisfies 𝑃0 𝐷 + 𝐷𝑃0 = 𝐷 and Tr (𝐷2 ) /2 = −1. It is integrable: with 𝐴 = (            ), 𝑃 (𝑡) = 𝑒𝑡𝐴 𝑃0 𝑒−𝑡𝐴 has
+                                                                                 −1 0
+derivative 𝐷 at zero. The point and tangent identities are certified by selfadjoint_point_negative_tangent [L].
+This distinction is essential to interpreting the original fixed-base gate.
+Theorem 3 (two-dimensional Hermitian proxy) [T]. For real 𝑎, 𝑏, 𝑐, 𝜔,
+
+                                𝑎    𝑏 + 𝑖𝜔/2
+                        (                     )≽0          ⇔       𝑎 ≥ 0, 𝑐 ≥ 0, 4 (𝑎𝑐 − 𝑏2 ) ≥ 𝜔2 .
+                            𝑏 − 𝑖𝜔/2     𝑐
+
+Proof. The principal minors of a 2 × 2 Hermitian matrix are 𝑎, 𝑐, and 𝑎𝑐 − 𝑏2 − 𝜔2 /4. Nonnegativity of all three
+is equivalent to positive semidefiniteness. For 𝑎 > 0, completing the square also gives the result directly, and the
+determinant condition forces 𝑐 ≥ 0. If 𝑎 = 0, the determinant condition forces the off-diagonal entry to vanish, but
+still leaves the independent condition 𝑐 ≥ 0. ▫
+The omitted-diagonal counterexample is diag(0, −1): its determinant is zero but it is not positive semidefinite [L].
+When 𝜔 ≠ 0, equality in the determinant bound implies det 𝑔 = 𝜔2 /4 > 0. It does not, without a diagonal sign,
+distinguish positive from negative definiteness. Equality is a boundary condition; failure occurs on the violating
+side. A path starting in the positive region can cross this boundary before a metric determinant zero, as measured
+below. There is no universal ordering along arbitrary paths and no claim that 𝑄 = 𝑄  ̂ in general.
+
+Proposition 4 (Hermitian round trip) [T]. For a Hermitian generator with distinct real eigenvalues and a
+self-adjoint probe 𝑉 ,
+
+                                                                                 2
+                                       ⟨𝑚|𝑉 |𝑛⟩⟨𝑛|𝑉 |𝑚⟩            |⟨𝑚| 𝑉 |𝑛⟩|
+                                                       2
+                                                               =              2
+                                                                                     ≥ 0.
+                                          (𝜆𝑚 − 𝜆𝑛 )               (𝜆𝑚 − 𝜆𝑛 )
+
+Proof. The two numerators are conjugates and the denominator is a positive real square. For several real probe
+coeﬀicients this becomes a Gram quadratic form. A single absolute-square transition strength contains no negative
+signature by itself; a general non-Hermitian round trip need not remain an absolute square. ▫
+
+
+
+
+                                                               4
+Figure 2. Round-trip phases on the original two-band examples, with a self-adjoint probe. Positivity at the
+Hermitian point uses both the real gap and the adjoint relation between transition legs. This is not a statement
+that arbitrary probes through a Hermitian base must give a positive form.
+
+3. The full tangent form and the chosen probe space
+Theorem 5 (off-diagonal tangent decomposition) [T, L]. For 𝑃 2 = 𝑃 and 𝑃 𝐷 + 𝐷𝑃 = 𝐷,
+
+
+                       𝑃 𝐷𝑃 = 0,     (1 − 𝑃 )𝐷(1 − 𝑃 ) = 0,     𝐷 = 𝑃 𝐷(1 − 𝑃 ) + (1 − 𝑃 )𝐷𝑃 .
+
+For 𝑋𝑖 = 𝑃 𝐷𝑖 (1 − 𝑃 ) and 𝑌𝑖 = (1 − 𝑃 )𝐷𝑖 𝑃 , same-side products vanish and
+
+                                                   1
+                                           𝑔𝑖𝑗 =     Re Tr (𝑋𝑖 𝑌𝑗 + 𝑌𝑖 𝑋𝑗 ) .
+                                                   2
+
+Proof. Multiply the tangent equation by 𝑃 and cancel to obtain 𝑃 𝐷𝑃 = 0; expansion gives the complementary
+identity and decomposition. The same-side products contain (1 − 𝑃 )𝑃 = 0 or 𝑃 (1 − 𝑃 ) = 0. Expanding 𝐷𝑖 𝐷𝑗
+leaves the two cross terms. If both 𝑃 and 𝐷𝑖 are self-adjoint, then 𝑌𝑖 = 𝑋𝑖† ; either hypothesis cannot simply be
+dropped. ▫
+The first three identities are ring theorems in Lean. The matrix trace interpretation is the written step just given.
+Theorem 6 (neutral signature of the unrestricted tangent space) [T; coordinate algebra L]. On the full
+real tangent space of rank-𝑘 idempotents in 𝑀𝑛 (ℂ), the form 𝑞(𝐷) = Re Tr (𝐷2 ) /2 is nondegenerate with signature
+
+
+                                        (𝑛+ , 𝑛− ) = (2𝑘(𝑛 − 𝑘), 2𝑘(𝑛 − 𝑘)) .
+
+
+
+                                                            5
+Proof. An idempotent has a direct sum of range and kernel, so an invertible change of basis puts it into diag (𝐼𝑘 , 0).
+Trace is invariant under this similarity. The tangent equation then says
+
+                                             0    𝑋
+                                      𝐷=(           ),      𝑞(𝐷) = Re Tr(𝑋𝑌 ),
+                                             𝑌    0
+
+with 𝑋 ∈ 𝑀𝑘,𝑛−𝑘 (ℂ) and 𝑌 ∈ 𝑀𝑛−𝑘,𝑘 (ℂ) independent. Put
+
+                      𝑈 = (𝑋 + 𝑌 † ) /2,   𝑉 = (𝑋 − 𝑌 † ) /2.     𝑋 =𝑈 +𝑉,       𝑌 = (𝑈 − 𝑉 )† .
+
+This is an invertible real linear coordinate change. The mixed trace terms have zero real part, leaving
+
+
+                                                 𝑞 =∥ 𝑈 ∥2𝐹 − ∥ 𝑉 ∥2𝐹 .
+
+Each of 𝑈 , 𝑉 has 2𝑘(𝑛 − 𝑘) real coordinates, proving the signature and nondegeneracy. Conversely every such
+                                                0 −𝑋
+off-diagonal 𝐷 is an actual tangent: take 𝐴 = (        ) and differentiate 𝑒𝑡𝐴 𝑃 𝑒−𝑡𝐴 . Thus the count concerns the
+                                                𝑌    0
+whole tangent space, not merely formal solutions to a necessary equation. ▫
+Lean proves the signed-square identity per complex entry, the inverse coordinate formulas, and their finite sum.
+The global tangent-space identification and dimension argument remain written proofs. Neutrality is an elementary
+consequence of this nondegenerate complex bilinear form; it is not claimed as a new general theorem of differential
+geometry.
+Corollary 7 (restrictions carry their own inertia) [T]. For a specified real perturbation space 𝐸 and derivative
+map 𝐽 ∶ 𝐸 → 𝑇𝑃 𝑀 , the measured form is 𝐽 ∗ 𝑞. Its inertia is unchanged by an invertible real change of basis in 𝐸,
+but need not equal the full tangent-space inertia.
+Proof. A basis change replaces a real symmetric matrix by a congruent matrix, so Sylvester’s law applies. Restriction
+and a nontrivial kernel of 𝐽 can change all three inertia counts. ▫
+This resolves the exact-half question for the unrestricted complex idempotent tangent space. It does not require
+an exactly half split in a restricted physical ansatz. In INERTIA-05, the phrase “full perturbation space” means
+the 194 specified potential-plus-damping directions, not all perturbations of a 194 × 194 complex generator.
+The latter have 75, 272 real coordinates. A rank-two projector in that matrix space has full real tangent dimension
+1, 536, with signature (768, 768); a 194-direction restriction is a different object.
+The reproduced restriction has inertia (96, 98, 0) at the reported reciprocal operating point, with nearby rows
+(97, 97, 0) or (96, 97, 1). These are useful ansatz-specific measurements, not a contradiction of Theorem 6. The
+Hermitian control uses its own 97 directions and returns (48, 0, 49). Replacing 𝑌 with 𝑋 † creates a Gram control
+and removes negative directions, but changes the form; it does not show that non-self-adjointness of 𝑃 alone caused
+every negative eigenvalue.
+
+
+
+
+                                                           6
+Figure 4. Original inertia and random-restriction census. “All 194 perturbation directions” refers to the specified
+potential-plus-damping ansatz, not the entire complex matrix perturbation space. The measured (96,98) split is
+nearly balanced; exact neutral signature is the separate unrestricted tangent theorem. The two controls use different
+stated direction spaces.
+Scope correction to the retained illustration. The “194 directions” in the original image are the specified
+restricted potential-plus-perturbation census. The neutral-signature theorem concerns the full abstract idempotent
+tangent space and has its own proof.
+
+4. A negative direction forces local overlap above the cap
+Theorem 8 (local overlap expansion) [T; coeﬀicient step L]. Let 𝑃 (𝑡) be a 𝐶 2 family of finite complex
+idempotents near 𝑡 = 0, with constant rank 𝑘, and put 𝐷 = 𝑃 ′(0). Then
+
+                                                            1
+                                 Re Tr (𝑃 (0)𝑃 (𝑡)) = 𝑘 −     Re Tr (𝐷2 ) 𝑡2 + 𝑜 (𝑡2 ) .
+                                                            2
+
+Proof. Write 𝐸 = 𝑃 ″ (0). Differentiating 𝑃 2 = 𝑃 once and twice gives
+
+
+                                    𝑃 𝐷 + 𝐷𝑃 = 𝐷,        𝑃 𝐸 + 𝐸𝑃 + 2𝐷2 = 𝐸.
+
+Constant rank gives Tr 𝐷 = Tr 𝐸 = 0. Cyclicity of the finite trace yields Tr(𝑃 𝐷) = 0 and Tr(𝑃 𝐸) = − Tr (𝐷2 ).
+Taylor expansion of 𝑃 (𝑡) in a finite matrix norm, followed by the continuous linear functional 𝐴 ↦ Re Tr (𝑃 (0)𝐴) ,
+proves the formula. ▫
+Corollary 9 (local cap violation) [T, L boundary stated]. If 𝑔(𝑣, 𝑣) < 0 at a point of a 𝐶 2 parameterized
+idempotent family, then along 𝑡 ↦ 𝑃 (𝑝 + 𝑡𝑣) the overlap is greater than 𝑘 for every suﬀiciently small nonzero 𝑡.
+Proof. Let 𝑔 = 𝑔(𝑣, 𝑣) < 0. The remainder 𝑟(𝑡) = 𝑜 (𝑡2 ) obeys |𝑟(𝑡)| ≤ (−𝑔/2)𝑡2 for suﬀiciently small nonzero 𝑡.
+Therefore
+
+
+                                        𝑘 − 𝑔𝑡2 + 𝑟(𝑡) ≥ 𝑘 + (−𝑔/2)𝑡2 > 𝑘.
+
+The implication from this explicit remainder bound is Lean theorem negative_metric_cap; the 𝐶 2 Taylor and
+small-o argument is the written proof above. ▫
+
+
+
+                                                            7
+In two real dimensions, det 𝑔 < 0 supplies a negative eigenvector. Thus the original open question “does negative
+determinant force some displacement above the cap?” has an aﬀirmative answer under these local smoothness and
+constant-rank hypotheses. Neither the converse nor finite displacement behavior at a null direction follows. Also,
+this determinant condition is different from failure of the Hermitian-proxy curvature bound.
+The original gate sampled four directions at three finite step lengths. Such a maximum is only a lower bound
+on the maximum over all displacements. Its late first detected violation does not prove a separate true onset.
+The new check aims along the negative eigenvector. At offset 𝜅 − 𝜅∗ = 0.01, step 10−3 gives an excess about
+2.2197 × 10−10 , compared with quadratic prediction 2.2191 × 10−10 . The closest-wall excess is about 10−13 and is
+reported as roundoff-sensitive. The explicit rational example in Section 7 avoids that limitation and checks both
+signs of displacement.
+
+5. Reciprocity: an exact obstruction with a specific scope
+Theorem 10 (normalized bilinear reciprocity) [T]. Let 𝐵 = 𝐵𝑇 be invertible, 𝐻 𝑇 𝐵 = 𝐵𝐻, and 𝑉𝑎𝑇 𝐵 = 𝐵𝑉𝑎 .
+Consider distinct simple eigenvalues 𝜆𝑚 , 𝜆𝑛 with eigenvectors normalized by 𝑅𝑗𝑇 𝐵𝑅𝑗 = 1. Define ℓ𝑗 = 𝐵𝑅𝑗 . Then
+
+                                               𝑇
+                                              ℓ𝑚 𝑉𝑎 𝑅𝑛 = ℓ𝑛𝑇 𝑉𝑎 𝑅𝑚 =∶ 𝑀𝑎 .
+
+                                                    𝑇
+Proof. 𝐵𝑉𝑎 is symmetric, so transposing the scalar 𝑅𝑚 𝐵𝑉𝑎 𝑅𝑛 interchanges 𝑚, 𝑛. The normalization makes ℓ𝑗𝑇 𝑅𝑗 = 1;
+                                                           𝑇
+distinct eigenvectors are 𝐵-orthogonal because (𝜆𝑚 − 𝜆𝑛 ) 𝑅𝑚 𝐵𝑅𝑛 = 0. A nonzero bilinear norm can be normalized
+using a complex square root. Nonisotropy and simplicity are part of the hypotheses. ▫
+Corollary 11 (single-partner determinant) [T, L]. For two probes and one fixed partner transition, let 𝑢𝑎 =
+𝑀𝑎 / (𝜆𝑚 − 𝜆𝑛 ). The real symmetric form 𝑔𝑎𝑏 = Re (𝑢𝑎 𝑢𝑏 ) obeys
+
+
+                                              det 𝑔 = −[Im (𝑢1 𝑢2 )]2 ≤ 0.
+
+Proof. Put 𝑢1 = 𝑎 + 𝑖𝑏 and 𝑢2 = 𝑐 + 𝑖𝑑. The determinant expands as
+
+
+                                   (𝑎2 − 𝑏2 ) (𝑐2 − 𝑑2 ) − (𝑎𝑐 − 𝑏𝑑)2 = −(𝑎𝑑 − 𝑏𝑐)2 .
+
+This polynomial identity and nonpositivity are certified in Lean. ▫
+This excludes a definite two-probe form for this single-partner construction. A sum over partners, a larger
+cluster metric, or probes that fail the same 𝐵-symmetry need not satisfy this determinant identity. Phase alignment
+gives determinant zero and rank at most one, not necessarily rank one: 𝑢 = (1 + 𝑖)(1, 2) gives the zero real form.
+The formalized rank-zero control protects this exception.
+A phase-related pair of general amplitudes can also produce a definite restriction. For instance, if 𝑄𝑎𝑏 = Re (𝑣𝑎 𝑢𝑏 ),
+𝑢 = (1, 𝑖) and 𝑣 = (1, −𝑖) give the identity real matrix. This algebraic possibility does not establish physical
+realization by arbitrary generator probes.
+The hyperboloidal Pöschl–Teller gate measures the restricted obstruction, a nonreciprocal control, and a rotation
+deformation. The original near-floor rank measurements and their controls are retained as numerical evidence.
+Rotation lifts the measured antisymmetry statistic approximately linearly, but the predicted metric wall does not
+appear in the tested planes. The isospectral check finds invariant traces and resolved eigenvalues stable to its reported
+residuals. It does not establish a physical rotation mechanism or prove a parameter-independent similarity.
+Under a parameter-dependent similarity 𝑃 ′ = 𝑆𝑃 𝑆 −1 ,
+
+
+                                          𝜕𝑖 𝑃 ′ = 𝑆(𝜕𝑖 𝑃 + [𝑆 −1 𝜕𝑖 𝑆, 𝑃 ])𝑆 −1 .
+
+This follows by differentiating 𝑆 −1 𝑆 = 𝐼. The extra commutator matters: invariance under constant similarity does
+not imply invariance of an ordinary derivative metric under a moving basis. A covariant derivative needs a stated
+connection. This is one reason to keep the rotation interpretation open.
+
+
+
+
+                                                             8
+Figure 3. The original reciprocity measurement and its nonreciprocal control. The illustrated obstruction applies to
+the normalized, single-partner, two-probe form of Section 5. The broad “no definite region” wording in the retained
+image is restricted to that form; phase alignment permits rank zero as well as rank one.
+Scope correction to the retained illustration. The strong “no definite region” sentence printed inside the
+retained original applies only to the normalized, single-partner two-probe bilinear model proved in Section 5. It is
+not a statement about every complex-symmetric horizon generator.
+
+6. Metric walls, exceptional points, and the contour record
+Proposition 12 (regular wall codimensions) [T]. If 𝑔 is smooth and 𝑑 (det 𝑔) ≠ 0 at a zero, its determinant-
+zero set is locally a real hypersurface. For a two-level complex generator, an exceptional degeneracy described by a
+complex discriminant is locally codimension two if the real and imaginary discriminant differentials are independent.
+Proof. Apply the real implicit-function theorem to one real equation in the first case and two independent real
+equations in the second. ▫
+The transversality conditions are essential. Symmetry can reduce an exceptional-point codimension, and the two loci
+can intersect. Different generic codimensions do not by themselves prove that a measured wall is not an exceptional
+point. The explicit model in Section 7 proves spectral separation directly. An idempotent itself cannot be defective:
+its minimal polynomial divides 𝑥(𝑥 − 1). A cluster generator may have a Jordan block while its Riesz projector
+stays regular.
+Theorem 13 (finite contour continuation) [T]. Suppose 𝑡 lies in a compact interval, 𝐻(𝑡) is continuous, and
+a fixed finite-length contour Γ remains in its resolvent set. Then 𝑃 (𝑡) and 𝐿𝑓 (𝐻(𝑡)) are continuous for analytic 𝑓
+on the enclosed domain. If 𝐻 is Lipschitz, so are these objects. If 𝐻 is 𝐶 𝑟 or analytic, they inherit that regularity.
+The count 𝑁 = 𝑘 is constant.
+Proof. Compactness gives a uniform resolvent bound 𝑀 . The resolvent identity gives
+
+
+                                    𝑅𝑡 (𝑧) − 𝑅𝑠 (𝑧) = 𝑅𝑡 (𝑧) (𝐻(𝑡) − 𝐻(𝑠)) 𝑅𝑠 (𝑧).
+
+Consequently
+
+
+
+
+                                                          9
+                                                        length Γ 2
+                                   ∥ 𝑃 (𝑡) − 𝑃 (𝑠) ∥≤           𝑀 ∥ 𝐻(𝑡) − 𝐻(𝑠) ∥,
+                                                           2𝜋
+
+and the scalar trace bound gains at most the factor 𝑛 supΓ |𝑓|. Differentiation under the finite contour integral
+proves the stronger regularity statements. The projector rank is integer-valued and continuous. ▫
+For 𝑓 = log, an analytic branch is required in addition to a separated contour. A spectral distance alone does
+not furnish a quantitatively small resolvent norm for a nonnormal matrix. Neither uniform numerical accuracy nor
+infinite-dimensional trace existence follows from a bare gap assertion.
+Proposition 14 (Jordan trace and its limit) [T]. For analytic 𝑓 and a Jordan block 𝐽 = 𝜆𝐼 + 𝑁 , with 𝑁
+nilpotent of size 𝑚,
+
+                                            𝑚−1
+                                                𝑓 (𝑟) (𝜆) 𝑟
+                                    𝑓(𝐽 ) = ∑            𝑁 ,      Tr 𝑓(𝐽 ) = 𝑚𝑓(𝜆).
+                                            𝑟=0
+                                                    𝑟!
+
+Proof. Taylor functional calculus terminates because 𝑁 𝑚 = 0; every positive power of the strictly upper triangular
+𝑁 has zero trace. Summing blocks proves the eigenvalue formula with algebraic multiplicity. ▫
+This established identity explains survival through internal defectiveness. It also states what the scalar record loses:
+                                                                                                                2 1
+the full matrix 𝑓(𝐽 ) generally retains nilpotent information even when its trace does not. For example, 𝐽𝑡 = (       )
+                                                                                                                 𝑡 2
+is defective at 𝑡 = 0, but a contour enclosing both eigenvalues near 2 gives count 2 and analytic trace-log log(4 − 𝑡)
+for small real 𝑡, with compatible local branches.
+                                   0 𝜇                                                                 √
+For the resolution example 𝐽 = (        ), adding a lower-left entry 𝜀 produces eigenvalue separation 2 𝜇𝜀 when
+                                   0 0
+𝜇, 𝜀 > 0. Resolving a separation 𝛿 therefore requires 𝜀 < 𝛿 2 /(4𝜇) in this model. This is an exact Jordan-block
+calculation, not a universal pseudospectral bound for every generator.
+
+7. Two complementary wall experiments
+7.1 Fixed operator, variable tangent probes
+The supplied GEOWALL-LEDGER-02 family is
+
+
+                                  𝐻𝜅 (𝑡1 , 𝑡2 ) = 𝐷0 + 𝑡1 (𝐵1 + 𝜅𝑆1 ) + 𝑡2 (𝐵2 + 𝜅𝑆2 ) ,
+
+where 𝐷0 = diag(2, 3, 20, −20, 35, −35), 𝐵𝑖† = 𝐵𝑖 , and 𝑆𝑖† = −𝑆𝑖 . Every wall row is evaluated at (𝑡1 , 𝑡2 ) = (0, 0).
+Hence 𝐻𝜅 (0, 0) = 𝐷0 and 𝑃𝜅 (0, 0) = diag(1, 1, 0, 0, 0, 0) are exactly constant. The scalar count and trace-log are
+constant by construction. This experiment isolates the dependence on tangent probes; it is not a moving-base
+spectral experiment.
+Proposition 15 (exact probe mixing) [T, N]. At this diagonal base, with occupancy indicators 𝑝𝑚 , the derivative
+generated by 𝑉 has entries
+
+                                           𝑝𝑚 − 𝑝𝑛
+                               (𝐷𝑉 )𝑚𝑛 =           𝑉        (𝑚 ≠ 𝑛),       (𝐷𝑉 )𝑚𝑚 = 0.
+                                           𝜆𝑚 − 𝜆𝑛 𝑚𝑛
+
+Thus 𝐷𝑖 = 𝐴𝑖 + 𝜅𝐶𝑖 with 𝐴𝑖 Hermitian and 𝐶𝑖 anti-Hermitian, and
+
+
+                                                  𝑔(𝜅) = 𝐺𝐻 − 𝜅2 𝐺𝐴 ,
+
+where (𝐺𝐻 )𝑖𝑗 = Re Tr (𝐴𝑖 𝐴𝑗 ) /2 and (𝐺𝐴 )𝑖𝑗 = − Re Tr (𝐶𝑖 𝐶𝑗 ) /2 are positive semidefinite.
+Proof. Differentiate the resolvent projector or the spectral commutator equation. The real coeﬀicient in the entry
+formula is symmetric in 𝑚, 𝑛, so it preserves the stated adjoint types. A Hermitian times anti-Hermitian product
+
+
+
+                                                           10
+has purely imaginary trace, making every real cross term vanish. The two diagonal sectors are Gram forms with
+the indicated sign. ▫
+The new script uses this formula instead of finite differences.          The first generalized-eigenvalue wall is
+𝜅∗ = 0.6271277514757786, agreeing with the supplied finite-difference value. The supplied step-size gate
+changes ℎ from 10−3 to 10−6 and reports wall spread 1.21 × 10−9 , with signs stable. The count residual is about
+4.4 × 10−16 and trace-log residual about 6.7 × 10−16 ; these are quadrature checks at the same fixed matrix.
+
+
+
+
+Figure 5. Original fixed-base probe-mixing experiment. The proxy determinant boundary precedes the metric wall
+on this particular scan. The base operator and projector are exactly constant, explaining the flat contour residuals.
+The image label “metric degenerate” applies at the determinant zero itself; to its right the displayed two-plane form
+is indefinite and nondegenerate. The genuinely moving experiment is Section 7.2.
+Scope correction to the retained illustration. The region right of the blue dashed metric-wall line is indefinite
+and nondegenerate, except at the wall itself. This is a fixed-base probe scan and does not show a moving spectrum.
+
+7.2 An explicit moving projector and moving spectrum
+Theorem 16 (analytic wall without an exceptional point) [T, N; chart algebra L]. On |𝑥|, |𝑦| < 1/4, set
+
+                                                                                1   1 𝑤
+                           𝑧 = 𝑥 + 𝑖𝑦,     𝑤 = 𝑥 + 𝑖𝑦2 ,        𝑃 (𝑥, 𝑦) =         (     ).
+                                                                             1 + 𝑧𝑤 𝑧 𝑧𝑤
+
+Then 𝑃 2 = 𝑃 , Tr 𝑃 = 1, and on 𝑥 = 0,
+
+
+
+
+                                                           11
+                                             1             1  0                              −2𝑦
+                             𝑔(0, 𝑦) =                 (         ),       det 𝑔(0, 𝑦) =                   .
+                                         (1 − 𝑦3 )
+                                                   2       0 −2𝑦                           (1 − 𝑦3 )
+                                                                                                      4
+
+
+
+The form is positive definite for 𝑦 < 0, has a null direction at zero, and is indefinite for 𝑦 > 0. Define
+
+
+                               𝐻(𝑥, 𝑦) = (2 + 𝑦/10)𝑃 (𝑥, 𝑦) + (5 + 𝑦/5) (𝐼 − 𝑃 (𝑥, 𝑦)) .
+
+Its eigenvalues stay separated by 3 + 𝑦/10, and the fixed circle centered at 2 with radius 0.4 encloses the first
+eigenvalue only. For the principal branch,
+
+
+                                              𝑁 = 1,           𝑍 = log(2 + 𝑦/10).
+
+Both 𝑃 and 𝑍 genuinely change as 𝑦 crosses zero.
+Proof. The numerator of 𝑃 is the column (1, 𝑧)𝑇 times row (1, 𝑤); their contraction is 1 + 𝑧𝑤. This proves
+idempotency and trace one. The denominator is nonzero on the stated box, since |𝑧𝑤| < 1. Direct differentiation
+gives 𝑔 = Re{𝑑𝑧 𝑑𝑤/(1 + 𝑧𝑤)2 }, interpreted as a symmetric bilinear differential product; on 𝑥 = 0 it reduces to
+the displayed diagonal expression. The eigenvalue statements follow from the complementary idempotents. The
+contour encloses 2 + 𝑦/10, excludes 5 + 𝑦/5, and lies wholly in the right half-plane. Functional calculus gives 𝑁 , 𝑍.
+▫
+At the wall,
+
+                                                       0 0                             2
+                                   𝜕𝑦 𝑃 (0, 0) = (         ) ≠ 0,        (𝜕𝑦 𝑃 (0, 0)) = 0.
+                                                       𝑖 0
+
+A null direction therefore need not freeze the projector outside the self-adjoint tangent class. Its resemblance to a
+null generator is geometric, not a proof of spacetime causality.
+The exact overlap for any two chart points is
+
+                                                                      (1 + 𝑤𝑍)(1 + 𝑊 𝑧)
+                                     Tr (𝑃 (𝑧, 𝑤)𝑃 (𝑍, 𝑊 )) =                           .
+                                                                      (1 + 𝑧𝑤)(1 + 𝑍𝑊 )
+
+This identity is formalized over ℂ. Substitution at 𝑥 = 0 gives a rational overlap in real 𝑦, ℎ. The reproduction
+script checks positive cap excess for 𝑦 = 1/100, 1/10 at several positive steps and at ℎ = −10−4 . At |ℎ| = 10−4
+the relative quadratic remainder is below 0.006. Exact rational arithmetic is used for the sign tests, independent of
+contour quadrature.
+An independent resolvent calculation with 32, 64, and 128 contour points verifies the projector, count, and trace-
+log across 𝑦 = −0.2, −0.1, 0, 0.1, 0.2. The varying trace-log separates this example from the fixed-base experiment.
+Exact formulas establish the theorem; quadrature tests the implementation.
+
+7.2.1 Exact finite-step overlap and the local cap
+Corollary 16A (closed overlap and a one-sided cubic at the wall) [T, N]. For the chart of Theorem 16 and
+points (0, 𝑦), (0, 𝑦 + ℎ) with both parameters inside its stated box,
+
+                                                                              ℎ2 (2𝑦 + ℎ)
+                               Re Tr(𝑃 (0, 𝑦)𝑃 (0, 𝑦 + ℎ)) − 1 =                                  .
+                                                                        (1 − 𝑦3 ) [1 − (𝑦 + ℎ)3 ]
+
+The denominator is positive. For ℎ ≠ 0 the excess over the rank cap has precisely the sign of 2𝑦 + ℎ; its local
+                                  2
+quadratic term is 2𝑦ℎ2 / (1 − 𝑦3 ) = −𝑔𝑦𝑦 (0, 𝑦)ℎ2 . At the wall 𝑦 = 0, the first nonzero term is cubic, ℎ3 / (1 − ℎ3 ),
+and changes sign with ℎ. Even on the locally positive side 𝑦 = −1/10, the permitted finite displacement ℎ = 1/4
+gives the positive exact rational excess 25000/7980973; local positivity does not impose a global overlap cap on an
+oblique family.
+
+
+                                                                 12
+Proof. The already displayed exact chart overlap simplifies by subtracting one:
+
+                                                                     (𝑧 − 𝑍)(𝑤 − 𝑊 )
+                                   Tr [𝑃 (𝑧, 𝑤)𝑃 (𝑍, 𝑊 )] − 1 = −                     .
+                                                                    (1 + 𝑧𝑤)(1 + 𝑍𝑊 )
+
+For the two points, 𝑧 = 𝑖𝑦, 𝑤 = 𝑖𝑦2 , 𝑍 = 𝑖(𝑦 + ℎ), 𝑊 = 𝑖(𝑦 + ℎ)2 , so the numerator has the stated ℎ2 (2𝑦 + ℎ) sign
+and both denominators are 1 − 𝑦3 and 1 − (𝑦 + ℎ)3 . The sign and special values follow by substitution. ▫
+
+7.2.2 The proxy wall is different from this metric wall
+Corollary 16B (the moving proxy remains indefinite) [T, N]. Under the exact curvature convention and
+Hermitian proxy of Section 1, the moving chart has on 𝑥 = 0
+
+                                    1 − 2𝑦                           (1 + 2𝑦)2
+                       𝜔(0, 𝑦) =               ,   det ̂
+                                                       𝑄(0, 𝑦) = −                 <0   (|𝑦| < 1/4) .
+                                         3 2
+                                   (1 − 𝑦 )
+                                                                               4
+                                                                     4 (1 − 𝑦3 )
+
+                                                                                   −2                              −2
+Proof. Differentiating the displayed rank-one chart gives 𝑔𝑥𝑥 = (1 − 𝑦3 ) , 𝑔𝑥𝑦 = 0, and 𝑔𝑦𝑦 = −2𝑦 (1 − 𝑦3 ) .
+                                                                                               −2
+                                                                                                            ̂=
+Substitution of the chart derivatives into 𝜔 = Re [−𝑖 Tr (𝑃 [𝐷 , 𝐷 ])] gives (1 − 2𝑦) (1 − 𝑦3 ) . Hence det 𝑄
+                                                                     𝑥    𝑦
+         2               2            3 4
+det 𝑔 − 𝜔 /4 = −(1 + 2𝑦) / [4 (1 − 𝑦 ) ]. ▫
+
+In particular, the metric changes signature at 𝑦 = 0, but this particular proxy is indefinite on both
+                ̂ = −1/4 at the wall. Section 7.1’s fixed-base scan has a distinct proxy boundary before its metric
+sides, with det 𝑄
+boundary. It is not the same two-sided proxy experiment. Equations (19)–(20) were independently checked by exact
+symbolic differentiation and rational substitution, as well as the original numerical gates; their proofs above do not
+depend on floating-point output.
+
+7.3 Multiple blocks and exterior spectral data
+The supplied SUBGRAV-04 gate tests two blocks of one finite generator. Its nineteen seeded instances place the
+blocks’ walls at different dial values while summed contour records remain at their numerical reference values. As
+in Section 7.1, the construction must be read at the actual base points specified by the script. Constancy of a base
+matrix explains flat scalar records; it is not additional evidence of varying spectral continuation.
+A block’s derivative also depends on the exterior spectrum. The spectral derivative formula contains denominators
+𝜆𝑚 − 𝜆𝑛 with one index outside the cluster. Moving an exterior eigenvalue can therefore change the block metric
+even if its enclosed eigenvalues stay fixed. A minimal example has 𝐻0 = diag(𝑎, 𝑏) and Hermitian off-diagonal probe
+       0 𝑣
+𝑉 =(         ): the rank-one metric coeﬀicient is |𝑣|2 /(𝑎 − 𝑏)2 . Fixing 𝑎 while changing 𝑏 changes the metric. This
+       𝑣̄ 0
+proves the dependency without implying any modified force law or violation of general relativity.
+
+
+
+
+                                                           13
+Figure 6. Original two-block gate. Each specified block restriction reaches its own boundary and determinant zero.
+The summed contour residual is measured against the script’s reference at its stated base; flatness alone does not
+prove a varying-base effect. No ordering along every possible path is inferred.
+
+8. Vanishing orders and the limits of a clock interpretation
+Proposition 17 (finite-order line-element exponent) [T]. Let a real eigenvalue branch satisfy 𝜆(𝑡) = 𝑐𝑡𝑚 +
+𝑜 (|𝑡|𝑚 ), 𝑐 ≠ 0, with finite integer order 𝑚 ≥ 1. Then
+
+                                           √|𝜆(𝑡)| = √|𝑐| |𝑡|𝑚/2 (1 + 𝑜(1)) .
+
+If the branch is nonnegative on both sides of zero, its first nonzero Taylor order is even and its coeﬀicient is positive.
+A transverse sign crossing has 𝑚 = 1; a minimal finite-order nonnegative touch has 𝑚 = 2.
+Proof. Divide the expansion by |𝑡|𝑚 and use continuity of the positive square root away from zero. An odd first
+order changes sign between the two sides, so two-sided nonnegativity requires even order. ▫
+The familiar exponents 1/2 and 1 describe these two generic cases. Higher finite orders, flat zeros, nonanalytic
+families, and singular reparameterizations are not excluded. A Hermitian positive-semidefinite family is not forced
+to have exactly a quadratic zero, and a non-Hermitian family is not forced to have a linear crossing. At nullity
+one, a separated nonzero remainder of the spectrum permits the soft branch to be followed; a multiple nullity needs
+additional analysis.
+The supplied CLOCK-EXPONENT-01 and CLOCK-WALL-01 gates measure the stated model behavior. They do not
+make √|𝑔(𝑣, 𝑣)| a physical clock in a general indefinite system. In a positive quantum-state metric, arc length
+can quantify distinguishability. Taking an absolute value after loss of positivity is a formal line-element magnitude
+whose operational interpretation must be derived separately.
+
+
+
+                                                           14
+                                                                  √
+For a static Schwarzschild coordinate, the lapse behaves as 𝑟 − 𝑟𝑠 near a nonextremal horizon; an extremal
+Reissner–Nordström lapse behaves linearly in 𝑟 − 𝑟+ . These powers depend on the radial parameter. Nonextremal
+                              √
+proper distance behaves as 𝑟 − 𝑟𝑠 , making that lapse linear in proper distance. Matching powers without a
+physically fixed parameter is therefore insuﬀicient to identify an operator wall with a horizon. The spacetime metric
+is nondegenerate at a regular horizon; the metric induced on the null hypersurface is degenerate.
+
+9. Stress, scalar baselines, and logarithmic records
+Proposition 18 (baseline invariance) [T; commutator algebra L]. For any complex scalar 𝑐,
+
+
+                                           [𝐾 + 𝑐𝐼, (𝐾 + 𝑐𝐼)† ] = [𝐾, 𝐾 † ] .
+
+Proof. Scalar multiples of the identity commute with every matrix, so all extra commutator terms vanish. Thus
+∥ [𝐾, 𝐾 † ] ∥2𝐹 /2 cannot distinguish scalar shifts. ▫
+This is a restriction on that particular diagnostic. It does not determine how a cosmological constant must enter a
+physical action.
+Proposition 19 (spectral-gradient Gram form) [T]. For complex differentiable spectral gradients 𝑎𝑛𝑖 = 𝜕𝑖 𝜆𝑛 ,
+
+
+                                                   Σ𝑖𝑗 = Re ∑ 𝑎𝑛𝑖 𝑎𝑛𝑗
+                                                             𝑛
+
+
+is positive semidefinite as a real form.
+                              2
+Proof. 𝑣𝑇 Σ𝑣 = ∑𝑛 ∣∑𝑖 𝑎𝑛𝑖 𝑣𝑖 ∣ ≥ 0 for real 𝑣. ▫
+Replacing the conjugated first factor by an unconjugated factor changes the form and removes this guarantee, but
+does not force indefiniteness in every complex-spectrum example. Also, 𝜆− = −𝜆+ alone does not force this real
+Gram matrix to have rank one: one complex gradient can supply two independent real gradients. The supplied
+stress gate’s rank observation is a model-specific measurement. Under two-sided smoothness and finite order, the
+Gram form has even-order zeros; it still need not have exactly order two.
+Proposition 20 (determinant and integer logarithmic wrap) [T, C]. Let 𝑈 , 𝑉 be unitary, 𝑅 = 𝑈 𝑉 𝑈 † 𝑉 † ,
+and suppose −1 ∉ 𝜎(𝑅). Then det 𝑅 = 1 and
+
+                                                      1
+                                                𝑤=      ∑ Arg 𝜆𝑗 (𝑅) ∈ ℤ.
+                                                     2𝜋 𝑗
+
+For the clock-shift convention satisfying 𝑈 𝑉 = 𝑒2𝜋𝑖/𝑑 𝑉 𝑈 , with 𝑑 ≥ 3, 𝑅 = 𝑒2𝜋𝑖/𝑑 𝐼, 𝑤 = 1, and
+
+                                                ∥ 𝑅 − 𝐼 ∥2𝐹
+                                           𝛿=               = 4 sin2 (𝜋/𝑑) → 0.
+                                                    𝑑
+
+Proof. Multiplicativity gives determinant one. The product of unit-modulus eigenvalues is the exponential of the
+sum of their arguments, so that sum is an integer multiple of 2𝜋. The clock-shift relation gives the remaining
+formulas directly. At 𝑑 = 2, the eigenvalue is on the principal branch cut and is excluded. ▫
+For a general such unitary 𝑅, let 𝑏 = min𝑗 ∣𝜆𝑗 + 1∣. Since |𝜆 − 1|2 + |𝜆 + 1|2 = 4 on the unit circle, averaging gives
+𝛿 + 𝑏2 ≤ 4, with equality for a scalar relator. Exponentiating a trace-log forgets all integer multiples of 2𝜋𝑖,
+not exactly one in every example. This is the established almost-commuting-unitary index mechanism of Exel and
+Loring [8], used here as an illustration rather than a new topological invariant.
+
+
+
+
+                                                            15
+Figure 7. Original clock-shift illustration, with the principal branch restricted to d at least 3. The determinant
+forgets integer multiples of 2 pi i; this example carries one wrap. “Discards exactly one wrap” is specific to the
+illustrated index-one sequence, not a universal trace-log rule.
+Scope correction to the retained illustration. “Exactly one wrap” describes this index-one clock-shift example
+for d at least 3. A determinant forgets arbitrary integer multiples of 2 pi i in general.
+The infinite-dimensional eta invariant and zeta-regularized determinant require elliptic, domain, spectral-cut, and
+regularity hypotheses beyond this paper. They are not consequences of Theorem 13 alone. A finite trace-log is not
+generally a relative entropy: the latter depends on two states or operators and additional structure. The logarithm
+is a shared mathematical ingredient, not an identification.
+
+10. Relation to gravity and nearby work
+The operator results offer a disciplined question for entropic-gravity research: can a specified physical operator
+support both a derived response geometry and a logarithmic entropy functional, and can their behavior be compared
+across the same physical regime? Nothing proved above makes an entropy action necessary or removes the Einstein–
+Hilbert action at a horizon.
+Dorau and Much [1] compute coherent-state relative entropy in a horizon quantum-field setting and connect it to
+energy flux, then use an area/thermodynamic relation in the semiclassical Einstein argument. Their construction
+includes spacetime geometry; it is not a replacement of an unavailable metric by our trace-log. Bianconi [2] proposes
+a covariant entropic action coupling spacetime and matter-induced metrics, with field equations. That programme
+is not confined to a horizon. These are more developed physical constructions than a finite matrix analogy.
+Pereira [3] explicitly distinguishes the eigenvalue dependence of a trace-log from the Jordan information retained by
+the matrix function and its variations. His vacuum analysis also computes propagating poles and a sign obstruction
+in the unrestricted analytic metric formulation. The trace identity agrees with the finite mathematics used here;
+that agreement does not transfer the field equations or stability analysis to this paper.
+
+
+
+                                                         16
+The closest technical comparison is non-Hermitian quantum geometry. Montag and Ozawa [4] use generally com-
+plex quantum geometric tensors and derive measurable response connections. Hu, Ostrovskaya, and Estrecho [5]
+distinguish left-right and right-right tensors and discuss their experimental reconstruction. Our specified real trace
+form is a projection of such complex geometric data; its determinant cannot substitute for every operational tensor.
+Oancea, Mieling, and Palumbo [6] develop a broader sub-bundle formulation with a compatible connection and
+generalized curvature identities. That work is an appropriate standard for any future covariant extension here.
+Jaramillo, Macedo, and Al Sheikh [7] supply the black-hole pseudospectral context, including the physical norm and
+boundary formulation. A finite Pöschl–Teller discretization is a useful test bed, but does not establish a continuum
+gravitational claim. Axisymmetric horizon relative entropy is already studied by Dorau, Much, and Verch [9], so
+rotation is not an untouched common frontier that can be claimed on the basis of this gate.
+The present paper is therefore best positioned as a finite operator-geometry contribution motivated by gravity. Its
+distinctive package is the local overlap theorem, the separation of full tangent neutrality from restricted inertia,
+the explicit moving wall with a changing record, and machine-audited algebra. Claims of first priority for these
+elementary identities require a dedicated literature determination and are not made. Formal verification strengthens
+correctness within stated assumptions; it does not establish novelty, experimental relevance, or journal rank.
+
+11. Reproduction, formal coverage, and remaining work
+The code supplement contains the fifteen runnable supplied gates, fresh execution logs, the new exact and numerical
+checks, and the Lean source and audit workflow. It contains no published manuscript versions. Numerical exit
+success is recorded separately from interpretation: several supplied print labels use the older shorthand “full space”
+or “same operator across the wall,” whose precise scope is given above.
+
+Result                        Written proof                   Lean coverage                 Computation
+Tangent block                 Full                            Ring identities               Exact matrix controls
+decomposition
+Full neutral signature        Full                            Signed squares, inverse       Random complex-block
+                                                              coordinates, finite sum       control
+Local overlap theorem         Full 𝐶 2 argument               Scalar second-jet             Rational remainder and
+                                                              consequence and               targeted direction
+                                                              bounded-remainder
+                                                              implication
+Reciprocity constraint        Full under normalized           Determinant identity, sign,   Supplied
+                              bilinear hypotheses             rank-zero control             reciprocal/rotation gates
+Moving wall and ledger        Explicit analytic               Complex chart                 Symbolic derivatives and
+                              construction                    idempotency, trace,           independent quadrature
+                                                              overlap; scalar metric
+                                                              signs
+Contour continuation and      Full finite-dimensional         Not formalized here           Supplied defect gate and
+Jordan trace                  proofs                                                        moving contour check
+Clock orders and gravity      Finite-order proof;             Not formalized here           Supplied model exponent
+interpretation                interpretation separate                                       gates
+
+
+The formal module contains 23 named finite algebraic theorems and an archived successful axiom/leanchecker
+audit. The code supplement's evidence/lean_report.json identifies the full Lean source SHA-256 (prefix
+02fce3de…); its README associates this supplied source revision with successful commit 2ded71b0… and archived
+run 34035655097. An earlier successful run at commit 39bb1ffc… is a different revision and is not substituted for
+the bundled source hash. A local Lean compiler was unavailable for this edition's independent audit; numerical
+and symbolic checks were rerun, but no new Lean compilation is claimed. Draft PR #8 is source context, not a
+manuscript publication or a substitute for the bundled proof files.
+Two finite questions are closed: unrestricted tangent neutrality and negative-direction local cap violation. The
+work remaining for a gravity claim is specific: (i) derive and physically justify the operator, allowed perturbations,
+and measured tensor; (ii) identify an actual relative entropy or action on the same model and prove the proposed
+
+
+
+                                                         17
+relation; (iii) establish continuum control, a covariant parameter interpretation, and a physical prediction or discrim-
+inating observation. These are future work, not prerequisites for the finite theorems stated here. A complete Lean
+formalization of the analytic continuation, Taylor argument, and tangent manifold would be a further verification
+project.
+
+12. The operator record is independent of the projector response
+The foregoing finite mathematics separates an admissible spectral record from one specified geometric response.
+Before considering a gravitational completion, it is useful to state exactly how much freedom remains in this
+separation.
+Proposition 21 (independent geometry and selected spectrum) [T]. Let 𝑃 (𝑞) be any smooth constant-rank
+idempotent of rank 𝑘; choose separated scalar functions 𝜆(𝑞) and 𝜇(𝑞), with 𝜆 inside a fixed admissible contour and
+an analytic logarithm branch. Define
+
+
+                                         𝐻(𝑞) = 𝜆(𝑞)𝑃 (𝑞) + 𝜇(𝑞) [𝐼 − 𝑃 (𝑞)] .
+
+Then 𝑃 is the Riesz projector for the selected eigenvalue, 𝑁 = 𝑘, and 𝑍 = 𝑘 log 𝜆, whereas 𝑔𝑖𝑗 = 12 Re Tr (𝜕𝑖 𝑃 𝜕𝑗 𝑃 )
+depends only on 𝑃 . Neither 𝑍 nor 𝑔 determines the other under these hypotheses.
+Proof. The complementary idempotents diagonalize 𝐻 algebraically: 𝐻𝑃 = 𝜆𝑃 and 𝐻(𝐼 − 𝑃 ) = 𝜇(𝐼 − 𝑃 ). Riesz
+functional calculus gives 𝑃 and Tr (𝑃 log 𝐻) = 𝑘 log 𝜆. Varying 𝑃 at fixed 𝜆 changes its tangent form and leaves 𝑍
+fixed; varying 𝜆 at fixed 𝑃 does the reverse. In the already proved moving chart, the 𝑦 = 0 line supplies an explicit
+                                     −1 1 𝑥                           −2
+first variation: 𝑃 (𝑥, 0) = (1 + 𝑥2 ) (      ), 𝑔𝑥𝑥 (𝑥, 0) = (1 + 𝑥2 ) > 0, and 𝑍(𝑥, 0) = log 2 for every permitted 𝑥.
+                                        𝑥 𝑥2
+▫
+This is a precise limit on an action made only of the selected scalar 𝑍. A fuller theory may constrain the
+operator, use derivatives of 𝑃 , vary a four-dimensional metric, or couple a matter state. The proposition does not
+exclude such a theory. It does exclude obtaining those structures by renaming the selected logarithm.
+Proposition 22 (a same-reference relative entropy cannot equal the moving-wall log increment) [T].
+Let 𝜌(𝑦) be a differentiable family of full-rank finite-dimensional density operators near 𝑦 = 0, and keep 𝜌(0) as
+reference. Where the relative entropy is twice differentiable,
+
+                                                                           𝑑
+                      𝐷 (𝜌(𝑦)‖𝜌(0)) ≥ 0,       𝐷 (𝜌(0)‖𝜌(0)) = 0,             𝐷 (𝜌(𝑦)‖𝜌(0))∣     = 0.
+                                                                           𝑑𝑦                𝑦=0
+
+
+But Theorem 16 has 𝑍(𝑦) − 𝑍(0) = log(1 + 𝑦/20) = 𝑦/20 + 𝑂 (𝑦2 ). No nonzero constant multiple of this ordinary,
+same-reference relative entropy equals that increment on a neighborhood of zero.
+Proof. Positivity of relative entropy makes the coincident states a local minimum of a differentiable real function
+of 𝑦, so its first derivative vanishes. Direct differentiation of the displayed 𝑍 gives 1/20. ▫
+One can check the distinction on the chart’s two positive eigenvalues, while keeping the qualification that an oblique
+operator does not thereby become a quantum density matrix. Their artificially normalized diagonal spectrum
+is 𝜌𝑒𝑖𝑔 (𝑦) = diag ((20 + 𝑦)/(70 + 3𝑦), (50 + 2𝑦)/(70 + 3𝑦)). For 𝑝1 (0) = 2/7 and 𝑝1 ′(0) = 1/490, direct classical
+relative-entropy expansion gives
+
+                                                         𝑦2                                1
+                             𝐷 (𝜌𝑒𝑖𝑔 (𝑦)‖𝜌𝑒𝑖𝑔 (0)) =         + 𝑂 (𝑦3 ) ,     𝐼𝑦𝑦 (0) =         .
+                                                       98000                             49000
+
+The Fisher coeﬀicient is strictly positive where the draft’s projector form has 𝑔𝑦𝑦 (0, 0) = 0. Dorau and Much [1]
+instead define relative entropy of a vacuum and coherent excitation on a horizon quantum-field algebra, derive its
+weighted energy flux, and then invoke an area relationship. Their pair of states, physical flux, and horizon area
+have no established identification with this finite 𝑍. A different state pair or reference may yet be constructed; it
+must be specified and proved.
+
+
+
+
+                                                             18
+13. A conditional covariant completion and its own stability gates
+There is a direct way to place the finite spectral technology on a gravitational operator. It starts with new physical
+assumptions and therefore gives a transparent comparison, not a derivation of spacetime from Theorems 1–20. On
+a four-dimensional Lorentzian manifold (𝑀 , ℎ), take the form space 𝒱 = Λ0 𝑇 ∗ 𝑀 ⊕ Λ1 𝑇 ∗ 𝑀 ⊕ Λ2 𝑇 ∗ 𝑀 of dimension
+1+4+6 = 11. Bianconi [2] specifies a metric-induced form-space operator and curvature/matter contribution. In the
+vacuum analytic branch discussed by Pereira [3], write the mixed operator 𝐾 = 𝐼 −𝛽ℝ[ℎ], where ℝ = 𝑅⊕𝑅𝜇 𝜈 ⊕ℛ𝜇𝜈 𝜌𝜎
+has the form-space conventions of [3]. The imported action reads
+
+                                                        √
+                                   𝑆𝐵 [ℎ] = −ℓ𝑃−4 ∫ 𝑑4 𝑥 −ℎ Tr11 log (𝐼 − 𝛽ℝ[ℎ]) .
+                                                  𝑀
+
+The pointwise trace requires an analytic branch; the covariant integral, variation, and form-space normalization are
+additional ingredients. In particular, ℎ𝜇𝜈 in (21) is not the two-parameter form 𝑔𝑖𝑗 of Section 1.
+Proposition 23 (Einstein term of the imported form-space action) [T, C]. On the stated branch, with
+small enough 𝛽ℝ for the logarithmic expansion,
+
+                                                  𝛽2 2
+                    − Tr11 log(𝐼 − 𝛽ℝ) = 3𝛽𝑅 +      (𝑅 + 𝑅𝜇𝜈 𝑅𝜇𝜈 + 𝑅𝜇𝜈𝜌𝜎 𝑅𝜇𝜈𝜌𝜎 ) + 𝑂 (𝛽 3 ℝ3 ) .
+                                                  2
+
+In four dimensions, the quadratic sum equals the Gauss–Bonnet density plus 5𝑅𝜇𝜈 𝑅𝜇𝜈 . If ℓ𝑃2 = 𝐺 with 𝑐 = ℏ = 1,
+the choice 𝛽 = ℓ𝑃2 /(48𝜋) matches the first-order coeﬀicient to 1/(16𝜋𝐺), the Einstein–Hilbert normalization. This
+is a recovery within the additional action (21), and it takes 𝐺 through ℓ𝑃 as an input.
+Proof. The Taylor series − log(𝐼 − 𝑋) = 𝑋 + 𝑋 2 /2 + ⋯ gives the first two traces. On Λ0 , the curvature trace is 𝑅;
+on Λ1 , Tr 𝑅𝜇 𝜈 = 𝑅; on Λ2 , the normalized Riemann endomorphism has trace 𝑅. Their sum is 3𝑅. Their squared
+traces are respectively 𝑅2 , 𝑅𝜇𝜈 𝑅𝜇𝜈 , and 𝑅𝜇𝜈𝜌𝜎 𝑅𝜇𝜈𝜌𝜎 with the two-form normalization of [3]. The Gauss–Bonnet
+identity 𝐺𝐵 = 𝑅2 − 4𝑅𝜇𝜈 𝑅𝜇𝜈 + 𝑅𝜇𝜈𝜌𝜎 𝑅𝜇𝜈𝜌𝜎 supplies the second statement, subject to the usual boundary treatment
+of the topological term. Coeﬀicient matching is immediate. ▫
+An independent constant-curvature check has eigenvalues 𝑅 once, 𝑅/4 four times, and 𝑅/6 six times on these form
+sectors. Consequently − log(1 − 𝛽𝑅) − 4 log(1 − 𝛽𝑅/4) − 6 log(1 − 𝛽𝑅/6) = 3𝛽𝑅 + 17𝛽 2 𝑅2 /24 + 𝑂 ((𝛽𝑅)3 ), matching
+(22). The check tests the coeﬀicients on that restricted background, not the full variation. A contour 𝐶 can now be
+put around a cluster of this physical 𝐾, and the paper’s 𝑃𝐶 (𝐾), selected 𝑍𝐶 (𝐾), and probe form can be studied.
+In this embedding their role is a new candidate diagnostic of the completed operator; no field equation follows
+from 𝑍𝐶 alone. If one instead simply declares the paper’s two-dimensional parameter form to be a spacetime metric,
+its Einstein tensor vanishes identically wherever that two-dimensional form is nondegenerate, and it degenerates at
+the modeled wall. Four-dimensional dynamics require the added construction.
+The two entropy-gravity derivations must also remain distinct. Jacobson [11] relates local horizon heat flux and
+Unruh temperature to area entropy, using null focusing and conservation to reach Einstein’s equation. Dorau and
+Much [1] replace a classical entropy step by horizon-field relative entropy proportional to flux but still assume
+the required area identification. Equation (21) instead starts from a spacetime action, curvature, and form-space
+matter. Neither Landauer erasure [12] nor a bare monotonicity slogan supplies the missing spacetime and source
+maps: erasure is a heat-accounting statement for physical resetting with a bath, not a local gravity field equation.
+Finally, an Einstein limit is not by itself a healthy complete theory. Pereira [3] finds, for the unrestricted analytic
+metric-only vacuum completion of (21), a massive spin-2 branch with opposite residue and 𝑚22 = −6/(5𝛽), alongside
+a scalar with 𝑚20 = 3/(5𝛽). For 𝛽 > 0 and standard Einstein normalization, the former is tachyonic in that
+branch. His September 2026 follow-up [16] finds a strict-principal tensor propagation obstruction on generic FLRW
+backgrounds for the vacuum, one symmetry-inheriting multiplet, and the tested perfect-fluid embedding; its paper
+explicitly qualifies what an effective-theory cutoff might change. These results constrain an imported Bianconi-
+style completion, not the validity of this paper’s finite lemmas. Any proposal to declare a full gravity recovery
+must test its tensor and constraint sectors as well as its background equations.
+
+
+
+
+                                                          19
+14. A spectral screen model: Newtonian branch, MOND asymptote, and full-curve
+test
+To examine whether the operator programme might also explain MOND-like weak acceleration, specify the screen
+assumptions rather than letting words such as entropy stand in for a force law. For a spherical areal radius 𝑟,
+take 𝑁𝐴 = 4𝜋𝑟2 𝑐3 /(𝐺ℏ) microscopic screen slots, 𝑀 𝑐2 = 21 𝑁𝐴 𝑘𝐵 𝑇 𝑓(𝑇 ), and an acceleration–temperature relation
+𝑘𝐵 𝑇 = ℏ𝑎/(2𝜋𝑐). These are postulates of a conditional physical model, as in the entropic-screen family of
+[13], not conclusions about the finite chart of Theorem 16. Algebra gives
+
+                                                                     𝐺𝑀
+                                                 𝑎𝑓(𝑎) = 𝑎𝑁 ∶=           .
+                                                                      𝑟2
+
+Taking 𝑓 = 1 yields the Newtonian inverse-square acceleration, assuming the usual inertial response of a test mass.
+The constant 𝐺 appears already in 𝑁𝐴 . Equation (23) alone neither yields a Lorentzian spacetime nor its light
+bending. A deep law 𝑓(𝑎) ∼ 𝑎/𝑎0 instead gives 𝑎 ∼ √𝐺𝑀 𝑎0 /𝑟 and 𝑣4 = 𝐺𝑀 𝑎0 for a circular orbit outside a
+compact baryonic source. This is the promising mathematical intersection of an information-scaled screen and the
+observed rotation phenomenology; its assumptions must be derived from a physical operator to become a prediction.
+Verlinde’s later de Sitter proposal [17] follows another route: a cosmological entropy displacement is related to an
+elastic response and an apparent dark component. Its physical elastic stress and constitutive equation are not the
+spectral-gradient Gram tensor Σ𝑖𝑗 of Proposition 19. Recovering its response from that finite Gram tensor would
+require a source-dependent normalization, spatial tensor map, and conservation law not present here.
+Proposition 24 (thermal spectral exponent) [T, H]. Suppose, in addition to (23), a positive physical mode
+                                                 𝑝+1
+density is postulated as 𝜌𝑝 (𝜔) = (𝑝 + 1)𝑁𝐴 𝜔𝑝 /𝜔𝐷   on 0 ≤ 𝜔 ≤ 𝜔𝐷 , with 𝑝 ≥ 0. For the response energy
+
+                                      𝜔
+                                   1   𝐷
+                                                     ℏ𝜔                                    2𝑈 (𝑇 )
+                        𝑈 (𝑇 ) =     ∫ 𝜌𝑝 (𝜔)                    𝑑𝜔,           𝑓𝑝 (𝑇 ) =           ,
+                                   2 0        exp (ℏ𝜔/𝑘𝐵 𝑇 ) − 1                           𝑁𝐴 𝑘𝐵 𝑇
+
+put 𝑡 = 𝑇 /𝑇𝐷 = 𝑎/𝑎𝐷 , 𝑇𝐷 = ℏ𝜔𝐷 /𝑘𝐵 , and 𝑎𝐷 = 2𝜋𝑐𝑘𝐵 𝑇𝐷 /ℏ. Then
+
+                                                            1/𝑡
+                                                                   𝑢𝑝+1
+                                    𝑓𝑝 (𝑡)= (𝑝 + 1)𝑡𝑝+1 ∫                𝑑𝑢,
+                                                       0          𝑒𝑢 − 1
+                                    𝑓𝑝 (𝑡) → 1   (𝑡 → ∞) ,
+                                    𝑓𝑝 (𝑡)∼ (𝑝 + 1)Γ(𝑝 + 2)𝜁(𝑝 + 2)𝑡𝑝+1        (𝑡 → 0) .
+
+Proof. Substitute 𝑢 = ℏ𝜔/ (𝑘𝐵 𝑇 ) in 𝑈 . For 𝑡 → ∞ , the Bose factor is 𝑢/ (𝑒𝑢 − 1) = 1 + 𝑂(𝑢) uniformly across
+𝑢 ∈ [0, 1/𝑡], and the normalized density integrates to one. For 𝑡 → 0 , extend the upper integration endpoint
+                                                                     −1
+to infinity; its tail is exponentially small, and expansion (𝑒𝑢 − 1) = ∑𝑛≥1 𝑒−𝑛𝑢 followed by termwise positive
+integration gives Γ(𝑝 + 2)𝜁(𝑝 + 2). ▫
+                                                                             √
+For 𝑝 = 0, 𝑓0 ∼ (𝜋2 /6) (𝑎/𝑎𝐷 ), so (23) has the exact deep asymptote 𝑎 ∼ 𝑎0 𝑎𝑁 if 𝑎0 = 6𝑎𝐷 /𝜋2 . A constant low-
+frequency screen density and universal cutoff would thus produce the MOND exponent and a universal assumed scale.
+                                                                    2
+For a two-dimensional Debye-like 𝑝 = 1 density, 𝑓1 ∼ 4𝜁(3) (𝑎/𝑎𝐷 ) ; the simple equation (23) then gives 𝑎 ∝ 𝑟−2/3
+           1/6
+and 𝑣 ∝ 𝑟 , not asymptotically flat speed. Rostami, Rezazadeh, and Rostampour [14] use a Debye factor within
+additional modified field equations and obtain a different weak-field metric solution. Their |𝑎| ≃ |𝐶𝐴 𝜖| 𝑟−1+𝜖 /2
+                                                                              2                                    √
+has 𝑣 ∝ 𝑟𝜖/2 , approximately flat for small 𝜖. Their Eq. 100 gives 𝑎0 = |𝐶𝐴 𝜖| /(4𝐺𝑀 ), which requires |𝐶𝐴 𝜖| ∝ 𝑀
+if the same 𝑎0 applies across different source masses; establishing that relation is a distinct multi-galaxy test.
+The full 𝑝 = 0 response does not equal an arbitrary MOND interpolating function. Expanding (24) for 𝑡 ≫ 1 gives
+𝑓0 (𝑡) = 1 − 1/(4𝑡) + 𝑂 (𝑡−2 ) and hence 𝑎 − 𝑎𝑁 → 𝑎𝐷 /4 = 𝜋2 𝑎0 /24 . With 𝑎0 = 1.2 × 10−10 𝑚 𝑠−2 stipulated, the
+offset is 4.93 × 10−11 𝑚 𝑠−2 and 𝑇𝐷 = 8.00 × 10−31 𝐾. Such figures are conversions of an assumed scale, not
+measurements or predictions of the present finite theorem.
+For a whole-curve numerical comparison, set 𝑎0 = 𝑔† and solve 𝑎𝑓0 (𝑎/𝑎𝐷 ) = 𝑎𝑁 by positive root finding. Compare
+with the empirical SPARC fit of McGaugh, Lelli, and Schombert [15], 𝑎𝑅𝐴𝑅 = 𝑎𝑁 / [1 − exp (−√𝑎𝑁 /𝑔† )]. The
+
+
+
+                                                             20
+deliberately fixed deep-limit normalization is the only calibration in this calculation. Figure 8 and the table give
+representative values; this is a comparison to a published fit function, not a fit to galaxy measurements.
+
+                     𝑎𝑁 /𝑎0             Flat-density 𝑎/𝑎0        Empirical-fit 𝑎𝑅𝐴𝑅 /𝑎0            log10 (𝑎/𝑎𝑅𝐴𝑅 ) dex
+                         −4
+                       10                        0.010000                      0.010050                       -0.00217
+                       10−2                      0.100000                      0.105083                       -0.02153
+                        0.1                      0.319738                      0.368859                       -0.06207
+                          1                      1.356625                      1.581977                       -0.06674
+                         10                      10.40401                      10.44200                       -0.00158
+                        100                      100.4105                      100.0045                      +0.00176
+
+
+On an 801-point logarithmic sweep over 10−4 ≤ 𝑎𝑁 /𝑎0 ≤ 104 , the largest sampled absolute deviation is 0.07954 dex
+near 𝑎𝑁 /𝑎0 = 0.372, where the screen predicts about 0.833 times the acceleration of the fit. The original SPARC
+analysis reports a measured residual width of 0.11 dex about its empirical fit, with observational uncertainty [15].
+The curve mismatch alone neither rules out this conditional model nor establishes agreement with the galaxy data.
+Other gravitational tests, including external fields, lenses, clusters, cosmology, and local high-acceleration dynamics,
+still need a covariant completion.
+
+
+
+
+Figure 8. Whole-curve comparison for the independently tested, stipulated flat-density screen and the published
+empirical RAR fit [15]. The lower panel is the base-ten log acceleration ratio. The continuum response and its scale
+are model assumptions; the plot shows no galaxy measurements.
+Proposition 25 (finite-mode order of limits) [T, N, H]. A direct sum of 𝑚 identical copies of the chart has
+count 𝑁𝑚 = 𝑚, selected log 𝑍𝑚 = 𝑚𝑍, and metric 𝑔𝑚 = 𝑚𝑔. Area scaling arises only if one separately assigns 𝑚
+as a function of area. In a different approximation to the postulated flat thermal spectrum, choose 𝑚 equal-weight
+midpoint frequencies 𝜔𝑗 = (𝑗 − 21 ) 𝜔𝐷 /𝑚. Then 𝑓𝑚 (𝑡) = 𝑚−1 ∑𝑗 𝑢𝑗 / (𝑒𝑢𝑗 − 1) with 𝑢𝑗 = (𝑗 − 12 ) /(𝑚𝑡). For fixed
+finite 𝑚, 𝑓𝑚 (𝑡)/𝑡 → 0 exponentially as 𝑡 → 0 , while 𝑓∞ (𝑡)/𝑡 → 𝜋2 /6 . The continuum limit and deep-temperature
+limit do not commute in the sense required for a strict MOND branch.
+
+
+                                                            21
+Proof. Direct sums make traces additive. In the thermal approximation, the lowest midpoint is 𝜔𝐷 /(2𝑚) > 0, so
+every term is exponentially suppressed as 𝑡 → 0 . At fixed 𝑡 > 0, the midpoint Riemann sum converges to the 𝑝 = 0
+integral of (24). ▫
+For 𝑡 = 0.01, numerical quadrature gives 𝑓10 /𝑓∞ ≃ 0.20623 and 𝑓100 /𝑓∞ ≃ 0.98734; for 𝑡 = 0.001, even 𝑚 = 100 has
+ratio 0.20623. A large, controlled, low-gap spectrum or a physically different zero-mode mechanism is indispensable.
+The original 2 × 2 chart establishes neither, although Light’s energy-resolved response methods suggest how one
+might test whether a proposed mode is visible to the intended probe.
+
+15. The Light companion and the physical identification test
+The two papers now form one mathematical question with two experimentally different entrances. The Gravity
+construction probes the real trace form of derivatives of a chosen Riesz projector and asks what remains when
+that form loses positivity. Light Keeps the Ledger studies spectral subspaces, boundary responses, and energy- or
+transition-resolved measurements; its optical examples demonstrate why a scalar record and a physically specified
+probe can separate. A shared idempotent formula may be reused, but the electromagnetic transition amplitudes of
+the Light examples do not automatically supply gravitational mass, an areal count, a horizon state, or an Unruh
+thermometer.
+The proposed interface can be stated as a testable sequence. First, choose one physical operator 𝐾[𝑔, Φ], fix
+its inner product or left/right pairing, and identify both its gravitational source response and an optical or matter
+probe on the same system. Next, compare the measured response tensor with the specific contour geometry of
+the finite theorem, including silent directions and any non-Hermitian changes of basis. Then prove a positive and
+approximately areal low-frequency spectral measure with universal normalization and a safe large-system limit.
+Finally, derive a four-dimensional conserved field equation and lensing response, and test its wave sector before
+identifying a chart wall with a physical horizon. A null direction of 𝑔𝑖𝑗 , a spacetime null generator, and a metric
+degeneracy are different objects until this map is made.
+This programme preserves the original physical intuition: one spectral system can retain a record after a chosen
+geometric response has lost a positivity guarantee. The currently finished mathematics supplies explicit counterex-
+amples to collapsing those layers prematurely and an exact analytic wall at which both the projector and its scalar
+record remain meaningful. It does not say that photons carry a universal gravity ledger, that an electron is literally
+the required screen degree of freedom, or that this formal wall is a black-hole horizon. Those are candidate physical
+identifications to be tested on a specified operator.
+
+16. The exact Gravity–Light probe bridge
+The wall example proves that a selected scalar trace-log can remain regular when a chosen tangent form changes
+sign. It also proves that the scalar alone is incomplete. The useful connection to Light Keeps the Ledger, especially
+its energy-resolved response and determinant insertion in §8.8, is to ask how a specified source changes that scalar.
+This gives a precise bridge between spectral records, accessible modes, and boundary measurements. It does not
+identify an optical source with mass or spacetime curvature.
+Theorem 26 (selected trace-log source derivative) [T]. Let 𝐾 ∈ 𝑀𝑛 (ℂ) be invertible. Let a positively oriented
+contour 𝐶 separate a spectral cluster from its complement, and assume an analytic logarithm on a neighborhood of
+the selected cluster. Put
+                           1                                    1
+               𝑃𝐶 (𝐾) =      ∮ (𝑧𝐼 − 𝐾)−1 𝑑𝑧,       𝑍𝐶 (𝐾) =      ∮ log 𝑧 Tr(𝑧𝐼 − 𝐾)−1 𝑑𝑧.       (26)
+                          2𝜋𝑖 𝐶                                2𝜋𝑖 𝐶
+
+For a fixed matrix 𝐵, let 𝐾(𝑡) = 𝐾 + 𝑡𝐵 and keep 𝐶 admissible for suﬀiciently small 𝑡. Then
+
+                                     𝑑𝑍𝐶 (𝐾(𝑡))
+                                                ∣ = Tr(𝑃𝐶 (𝐾)𝐾 −1 𝐵).        (27)
+                                         𝑑𝑡      0
+
+
+For 𝐵 = 𝑏𝑏† , the right side is 𝑏† 𝑃𝐶 (𝐾)𝐾 −1 𝑏. If 𝐶 encloses the whole spectrum, (27) is the usual derivative of
+log det 𝐾 on the specified branch. The identity also holds when the selected cluster has internal degeneracies and
+nontrivial Jordan blocks.
+
+
+
+                                                         22
+Proof. Write 𝑅(𝑧) = (𝑧𝐼 − 𝐾)−1 . Uniform resolvent bounds on the fixed contour justify differentiation under the
+finite contour integral. Since 𝑑𝑅𝑡 /𝑑𝑡 = 𝑅𝑡 𝐵𝑅𝑡 ,
+                                         1                               1
+                   𝜕𝑡 𝑍𝐶 (𝐾 + 𝑡𝐵)|0 =      ∮ log 𝑧 Tr(𝑅(𝑧)𝐵𝑅(𝑧)) 𝑑𝑧 = −    ∮ log 𝑧 𝜕𝑧 Tr (𝐵𝑅(𝑧)) 𝑑𝑧.
+                                        2𝜋𝑖 𝐶                           2𝜋𝑖 𝐶
+                                                       1
+Integration by parts around the closed contour gives 2𝜋𝑖  ∮𝐶 𝑧 −1 Tr (𝐵𝑅(𝑧)) 𝑑𝑧. The function 𝑧 −1 is analytic inside 𝐶
+because the selected spectrum is separated from zero and the logarithm exists there. Holomorphic functional calculus
+evaluates the latter integral as Tr (𝐵𝑃𝐶 𝐾 −1 ). Cyclicity of finite trace proves (27). This proof never differentiates
+individual eigenvectors. ▫
+Corollary 27 (positive spectral weight and silent probes) [T]. Suppose additionally that 𝐾 = 𝐾 † > 0 and
+𝐶 encloses an isolated subset 𝐽 of its spectrum. Write its orthogonal eigenprojectors as 𝑃𝜆 , including multiplicity.
+Then
+                           𝑞𝐶 (𝑏) ∶= 𝜕𝑡 𝑍𝐶 (𝐾 + 𝑡𝑏𝑏† )∣0 = ∑ 𝜆−1 ∥ 𝑃𝜆 𝑏 ∥2 ≥ 0.   (28)
+                                                                  𝜆∈𝐽
+
+The nullspace of the quadratic response 𝑞𝐶 is exactly ker 𝑃𝐶 . A source can be silent to a selected record even
+though that record and its cluster exist. A zero of a different, frequency-dependent response may instead be an
+interference or numerator cancellation, as Light §§4.9 and 8.8 demonstrate.
+Proof. For positive self-adjoint 𝐾, 𝑃𝐶 𝐾 −1 = ∑𝜆∈𝐽 𝜆−1 𝑃𝜆 is positive semidefinite and has range Ran 𝑃𝐶 . Its
+quadratic form is (28); strictly positive coeﬀicients on each selected eigenspace give the nullspace. ▫
+Corollary 28 (complete finite source tomography) [T]. Under the hypotheses of Corollary 27, suppose 𝑞𝐶 (𝑏)
+can be measured for all complex source vectors in a known orthonormal basis 𝑒1 , … , 𝑒𝑛 . Measurements at 𝑒𝑖 , 𝑒𝑖 + 𝑒𝑗 ,
+and 𝑒𝑖 + 𝑖𝑒𝑗 for 𝑖 < 𝑗 determine every entry of 𝐴 = 𝑃𝐶 𝐾 −1 :
+
+𝐴𝑖𝑖 = 𝑞𝐶 (𝑒𝑖 ) ,   2 Re 𝐴𝑖𝑗 = 𝑞𝐶 (𝑒𝑖 + 𝑒𝑗 ) − 𝑞𝐶 (𝑒𝑖 ) − 𝑞𝐶 (𝑒𝑗 ) ,     −2 Im 𝐴𝑖𝑗 = 𝑞𝐶 (𝑒𝑖 + 𝑖𝑒𝑗 ) − 𝑞𝐶 (𝑒𝑖 ) − 𝑞𝐶 (𝑒𝑗 ) .   (29)
+
+The support projection of the recovered positive 𝐴 equals 𝑃𝐶 . Consequently a family of source derivatives,
+unlike the unperturbed number 𝑍𝐶 , determines the selected subspace in this finite positive setting.
+Proof. Expand each Hermitian quadratic form in the stated basis. The two off-diagonal probe combinations
+determine the real and imaginary matrix entries as in (29). Positivity of the selected eigenvalues makes 𝐴 invertible
+on Ran 𝑃𝐶 and zero on its orthogonal complement; hence its support is 𝑃𝐶 . ▫
+This tomography assumes a known Hilbert inner product, calibrated complex sources, a physical means to vary
+𝐾 by 𝑡𝑏𝑏† , and suﬀicient source access. It does not say that a single optical frequency or galaxy rotation curve
+supplies those measurements. Light’s two-frequency silent-subspace result applies to its own positive transition-
+residue model; (28)–(29) concern a positive operator’s log insertion. Their shared logic is source completeness, not
+equality of the measured responses.
+Counterexample 29 (oblique response is not a positive measure) [T]. Put
+
+                         1 3                  2   0           2       9                1 0            1 −3
+                   𝑆=(      ),      𝐾 =𝑆(          ) 𝑆 −1 = (          ),   𝑃𝐶 = 𝑆 (       ) 𝑆 −1 = (      ).
+                         0 1                  0   5           0       5                0 0            0 0
+
+For 𝑏 = (1, 1)⊤ , (27) gives 𝑏† 𝑃𝐶 𝐾 −1 𝑏 = −1, despite the positive eigenvalues 2, 5. The selected eigenvalue of 𝐾 + 𝑡𝑏𝑏†
+has derivative −2 at zero, giving the same logarithmic derivative −1. This is not a thermodynamic negative energy:
+𝐾 is nonnormal and 𝑃𝐶 is oblique. Neither (28) nor the positive spectral measure used in §14 can be imported into
+this example without an additional physical metric, state, or positive response construction.
+A conditional common-instrument design [H]. To turn the theorem into a discriminating gravity experiment,
+specify a single 𝐾[𝑔, Φ], two physically available insertion families 𝐵𝑚𝑎𝑡𝑡𝑒𝑟 and 𝐵𝑙𝑖𝑔ℎ𝑡 , their calibrated response units,
+and the positive state from which the readouts arise. Compare the two induced bilinear forms and the selected
+projector on the same operating range. The theorem says what can be reconstructed if all these data exist; it does
+not provide their physical construction.
+
+17. Three geometries and a horizon control
+The Gravity and Light papers use related projector algebra but different geometric structures. For an orthogonal
+projector Π = Π† = Π2 and self-adjoint tangents 𝑉 , 𝑊 , Light’s intrinsic QGT is the positive Gram 𝑄Π (𝑉 , 𝑊 ) =
+
+
+                                                                23
+Tr (𝑋𝑉† 𝑋𝑊 ) with 𝑋𝑉 = (𝐼 − Π)𝑉 Π. Its real part is nonnegative. With the convention used there, 𝑔Π (𝑉 , 𝑊 ) =
+1
+2 Tr(𝑉 𝑊 ) and the curvature/metric inequality follows from Gram positivity. The full projector and projected
+connection can retain endomorphism-valued curvature; it is the scalar trace record that may discard its traceless
+component. This corrects a broader sentence in the August IQGT source, as the later Light and Dirac-Time editions
+already do.
+Gravity’s Theorem 6 instead works on the full real tangent space of complex idempotents, where 𝐷 need not
+equal 𝐷† . Its 𝑞(𝐷) = 12 Re Tr (𝐷2 ) has neutral signature. The moving chart’s negative direction therefore does
+not contradict Light’s positive theorem, and a change of notation cannot turn one class into the other. Light’s
+independently assembled Hermitian proxy ̂ 𝑄, the intrinsic positive QGT, and the Gravity trace form must be tested
+separately. The moving chart has an indefinite proxy on both sides of its metric wall (§7.2.2); the fixed-base probe
+scan has its own, different proxy boundary (§7.1).
+There is also a spacetime metric 𝑔𝜇𝜈 (𝑥) in general relativity. It has a Lorentzian signature, a connection, a
+curvature tensor, and a matter source. A two-parameter operator response form has none of these properties solely
+by having an indefinite eigenvalue. In two spacetime dimensions the ordinary Einstein tensor is identically zero, so
+four-dimensional Einstein dynamics cannot be read directly from the moving chart’s 2 × 2 parameter metric.
+The companion Dirac-Time review gives a negative control: in its specified local-symbol Schwarzschild construction
+the physical horizon is present while the local projector metric stays positive and its spectral gap stays open. Thus
+a horizon need not be a wall of this projector metric. Conversely Gravity’s finite analytic wall has no event horizon
+built into its hypotheses. A static clock-rate gradient also need not be curvature: for 𝑑𝑠2 = −𝑁 (𝑥)2 𝑑𝑡2 + 𝑑𝑥2 ,
+𝑅 = −2𝑁 ″ /𝑁 ; linear positive 𝑁 gives 𝑅 = 0 despite 𝑁 ′ ≠ 0. These are scope controls for any proposed spacetime
+map, not claims about global black-hole dynamics.
+Spectral Stress supplies a second control: an individual nonnormal eigenline can fail at an exceptional point while a
+larger isolated Riesz cluster remains defined. What Transport Keeps separates subspace survival, distinguishability
+by a pairing, and response to a specified instrument. Non-Normality Is Connection Energy shows an exact graph
+identity relating a nonnormal commutator norm to transported local blocks; its “connection energy” is an algebraic
+nonnormality measure, not gravitational or thermodynamic energy. These companions clarify why the contour,
+selected scalar, projector metric, physical response, and causal cone have separate failure conditions.
+
+18. Information, entropy, and the boundary offset
+For a positive normalized density matrix 𝜌, 𝑆(𝜌) = − Tr (𝜌 log 𝜌). For a reference state 𝜎, 𝐷 (𝜌‖𝜎) =
+Tr 𝜌 (log 𝜌 − log 𝜎), subject to its support condition. A selected analytic matrix trace-log 𝑍𝐶 (𝐾) is a third
+functional. The first two require physical states and a specified algebra; the third requires an operator, an isolated
+contour, and a logarithm branch. Theorem 26 supplies a directional derivative of the third. It is not an equality of
+these functionals.
+Gravity’s Proposition 22 gives a local obstruction to equating its moving-chart log increment with a same-reference
+relative entropy: 𝑍(0, 𝑦) − 𝑍(0, 0) = 𝑦/20 + 𝑂 (𝑦2 ), whereas smooth full-rank 𝐷 (𝜌(𝑦)‖𝜌(0)) is stationary at 𝑦 = 0.
+Dorau and Much’s 2026 horizon construction instead uses relative entropy of specified quantum-field states, relates
+it to energy flux, and assumes the entropy–area relation before recovering semiclassical Einstein dynamics. Its
+hypotheses are a route to study, not an equality furnished by the present 2 × 2 chart.
+The Offset Belongs to the Boundary v31 provides a more exact neighboring logarithm. For a finite number-conserving
+Gaussian region 𝐴 with 0 < 𝐶𝐴 < 𝐼, it sets
+
+                                                                               det (𝐼 − 𝐶𝐴 )
+                    𝐾𝐴 = log (𝐼 − 𝐶𝐴 ) − log 𝐶𝐴 ,           𝜏𝐴 = Tr 𝐾𝐴 = log                 .       (30)
+                                                                                  det 𝐶𝐴
+
+This 𝜏𝐴 is a log-odds of empty versus full regional outcomes under the stated Gaussian model. When an even
+protected interior 𝐵 obeys det 𝐶𝐵 = det (𝐼 − 𝐶𝐵 ), a block Schur complement gives
+                              𝑠0                                                           −1
+                   𝜏𝐴 = log      ,   𝑠1 = 𝐶𝑥𝑥 − 𝑐† 𝐶𝐵
+                                                    −1
+                                                       𝑐,    𝑠0 = 1 − 𝐶𝑥𝑥 − 𝑐† (𝐼 − 𝐶𝐵 )        𝑐.    (31)
+                              𝑠1
+
+The interior determinant cancels, but the inverse blocks still encode interior correlation in the boundary residual.
+Equation (31) is an exact finite boundary-information mechanism, more specific than calling every logarithm entropy.
+A present boundary state alone does not record a unique preparation history; different pasts leading to the same
+
+
+                                                              24
+𝐶𝐴 have the same 𝜏𝐴 . The source itself leaves its cosmological-constant interpretation dependent on physical units,
+a region rule, and a gravitational variation.
+Proposition 30 (uniform operator scale is invisible to projector geometry) [T]. Let 𝛼 > 0 be constant
+over the parameter patch and let 𝐾(𝑞) have a fixed selected cluster and analytic logarithm. Under 𝐾 ↦ 𝛼𝐾 and
+the corresponding rescaling of its contour,
+                                        𝑃          𝑃
+                  𝑃𝛼𝐶 (𝛼𝐾) = 𝑃𝐶 (𝐾),   𝑔𝑖𝑗 (𝛼𝐾) = 𝑔𝑖𝑗 (𝐾),       𝑍𝛼𝐶 (𝛼𝐾) = 𝑍𝐶 (𝐾) + 𝑘 log 𝛼.      (32)
+
+For a fixed source insertion 𝐵, its derivative in (27) scales as 𝛼−1 . Proof. The change of integration variable
+𝑧 = 𝛼𝑤 in the Riesz formula gives the first identity. Tangent derivatives are identical; functional calculus gives
+log(𝛼𝐾) = log 𝐾 + (log 𝛼) 𝐼 on the selected branch. Equation (27) and (𝛼𝐾)−1 = 𝛼−1 𝐾 −1 give the final statement.
+▫
+This explains why geometric projectors alone cannot fix a dimensionful 𝐺, 𝑎0 , or cosmological Λ. A known probe
+coupling and energy unit can break the scale ambiguity, as (27) indicates; simply naming a finite offset does not.
+The elemental thin-film work supplies a material warning: a computable boundary/optical threshold is not external
+validation without measured reflectance-versus-thickness data, and its failed Snell/film controls remain failures.
+
+19. What is recovered, and from which assumptions
+The existing §§13–14 prove two separate conditional reconstructions. They should be read beside their
+premises.
+
+Target                       Additional physical inputs         Derived step                 What remains
+Einstein leading dynamics    Four-dimensional                   §13 gives                    Source, full metric
+                             Lorentzian 𝑔; form-space           − Tr11 log(𝐼 − 𝛽ℝ) =         variation and
+                             curvature operator on              3𝛽𝑅 + 𝑂 (𝛽 2 ℝ2 ); with      higher-curvature sector,
+                             1 + 4 + 6 components; full         𝛽 = 𝐺/(48𝜋), ℓ𝑃2 = 𝐺, the    viable wave modes, and an
+                             spacetime trace-log action;        leading action is            operator derived from the
+                             𝐺-dependent                        𝑅/(16𝜋𝐺) in 𝑐 = ℏ = 1.       finite chart.
+                             normalization; matter
+                             action.
+Newtonian inverse square     A spherical screen                 Algebra gives                The count and
+                             𝐴 = 4𝜋𝑟2 ,                         𝑀 𝑐2 = (𝐴𝑐2 /(4𝜋𝐺)) 𝑎,       temperature/force laws
+                             𝑁𝐴 = 𝐴𝑐3 /(𝐺ℏ),                    hence 𝑎 = 𝐺𝑀 /𝑟2 .           are assumed; 𝐺 is in 𝑁𝐴 .
+                             𝑀 𝑐2 = 𝑁𝐴 𝑘𝐵 𝑇 /2,
+                             𝑘𝐵 𝑇 = ℏ𝑎/(2𝜋𝑐), and the
+                             force/inertia
+                             identification.
+Deep MOND scaling            The preceding screen               𝑎𝑓(𝑇 ) = 𝑎𝑁 ;                A single microscopic
+                             equation with                      𝑓(𝑇 ) ∼ (𝜋2 /6) 𝑇 /𝑇𝐷 and    operator producing this
+                             𝑀 𝑐2 = 𝑁𝐴 𝑘𝐵 𝑇 𝑓(𝑇 )/2,            𝑇 /𝑇𝐷 = 𝑎/𝑎𝐷 give            measure and cutoff, a
+                                                                    √
+                             plus a positive continuum          𝑎 ∼ 𝑎0 𝑎𝑁 with               relativistic field equation,
+                             flat low-frequency density         𝑎0 = 6𝑎𝐷 /𝜋2 , hence         lensing, and
+                             and universal cutoff 𝑇𝐷 .          𝑣4 ∼ 𝐺𝑀 𝑎0 for circular      source-independent 𝑎0 .
+                                                                motion.
+Gravity’s intrinsic finite   Isolated spectral cluster          The metric wall, rank        Any identification of those
+statement                    and specified idempotent           count, and selected record   parameter objects with
+                             tangent form.                      of §§2–9; new source         area, physical state
+                                                                derivative (27).             entropy, acceleration, or
+                                                                                             spacetime metric.
+
+
+The first row imports the curvature/action structure studied by Bianconi; the third is the stipulated screen model
+and is not derived by varying that imported action. Combining their desirable limits into one theory is an open con-
+sistency problem. Jacobson’s and Dorau–Much’s horizon arguments, Verlinde’s entropic-force argument, Bianconi’s
+covariant action, and Rostami–Rezazadeh–Rostampour’s modified entropic metric equations each supply different
+
+
+                                                           25
+additional premises. Similar logarithms or spectra do not make those premises interchangeable. Bianconi’s 2026
+thermodynamic follow-up studies entropy and effective dark energy within its already posited geometric-relative-
+entropy cosmology; its thermodynamic variables likewise do not arise from our finite selected trace-log.
+There are two quantitative stress tests already in §14. First, the sampled full flat-density screen response deviates
+from the published empirical fit function, with most negative sampled residual −0.07954 dex over the declared
+grid; this is not a fit to SPARC galaxy points. Its high-acceleration limit is 𝑎 = 𝑎𝑁 + 𝑎𝐷 /4 + 𝑜(1), so relative
+Newtonian recovery leaves an additive correction that must face local tests. Second, any fixed positive minimum
+mode frequency gives 𝑓𝑚 (𝑇 )/𝑇 → 0 , and a strict deep-MOND square-root law requires an appropriate continuum
+or zero-frequency mechanism with a controlled order of limits. Neither follows from a finite isolated 2 × 2 chart.
+The MOND dilemma has several distinct observational gates. Circular speeds constrain a nonrelativistic
+acceleration potential Φ. Weak lensing depends on the combination of metric potentials Φ+Ψ; the screen acceleration
+law by itself supplies no Ψ. Cluster dynamical and lensing masses, the external-field behavior, gravitational-wave
+propagation, cosmological perturbations, and precision local gravity likewise depend on a consistent relativistic
+completion. A 2026 cluster mass study estimates a large baryonic share under its stellar-remnant assumptions, while
+a separate cluster-lensing analysis retains a discrepancy; they are different samples and assumptions, not a solved
+universal cluster test. Pereira’s September 2026 wave analysis raises a strict-principal hyperbolicity obstruction for
+specified sectors of the imported Bianconi theory on generic FLRW backgrounds. It is a gate on that imported
+completion, not a refutation of Theorem 16.
+The physical proof that would join the two conditional rows must construct a positive state and source insertion for
+one microscopic/effective operator; establish an areal density of accessible modes, the scale 𝐺, the low-frequency
+law and 𝑎0 ; derive conserved covariant equations whose tensor modes propagate consistently; and calculate both
+matter motion and light deflection. Theorems 26–28 make the “accessible modes” question mathematically sharper.
+They do not establish its physical answer.
+
+20. Source lineage and claim-by-claim transfers
+The following is a provenance map of the author’s twenty-five catalogued public paper families from the
+September corpus intake, supplemented by the fuller editions directly inspected for this paper. A catalogue role is
+not a claim that all editions and every proof in a family were independently re-executed here. Duplicate downloads
+count as one intellectual source. Links give record identities; the governing corrections in the present Gravity and
+Light editions take precedence over broader older language.
+
+Family / record                         Relation to this gravity manuscript     Status of transfer
+Intrinsic Quantum Geometric             Orthogonal Grassmannian tangent         Exact positive comparison; its
+Tensor                                  Gram, transport, metric/curvature.      overbroad “traceless curvature
+                                        August PDF inspected.                   invisible” sentence is corrected in
+                                                                                Light §3 and here §17.
+Light Keeps the Ledger                  Selected subspaces, physical probes,    Direct theorem-level bridge
+                                        silent channels, energy weighting,      (26)–(29); its 91 archived Lean
+                                        Schur/Cayley response,                  declarations are not a certification
+                                        determinant insertion. Full Sept24      of this gravity paper or an
+                                        edition 7.2 inspected.                  optical-to-gravity law.
+The Ledger Outlives the Metric          Present paper’s v4 source and           Primary finite theorem lineage,
+                                        reproduced edition 5, retained in       original sources and failures
+                                        full in this edition.                   included in reproduction.
+Spectral Stress                         Fine eigenline versus coarser Riesz     Spectral survival control; no
+                                        block at a nonnormal collision.         continuum-gravity inference.
+                                        Sixteen-page recovered edition
+                                        inspected.
+What Transport Keeps                    Separates survival, conserved           Architecture of the source-response
+                                        pairing, distinguishability, and        test, with its own assumptions.
+                                        instrument response. HTML (3)
+                                        inspected.
+
+
+
+
+                                                         26
+Family / record                       Relation to this gravity manuscript    Status of transfer
+The Offset Belongs to the Boundary    Gaussian regional log-odds, Schur      Exact finite boundary comparison
+                                      residual, scalar-offset and units      (30)–(31); physical cosmological
+                                      controls. v31 inspected.               constant remains conditional.
+Non-Normality Is Connection           Transported block identity for         Algebraic analogy only; its “energy”
+Energy                                nonnormality. v7 inspected.            is not gravitational energy.
+Foundational Operator Field           Isospectral nonnormal relaxation       Timing/arrow control; no imported
+Theory                                and proposed field framework.          Einstein or MOND equations.
+Operator-First Relational Atlas       Overall dependency map from            Organizational provenance, not a
+                                      measurement and operator to            new field equation.
+                                      observables.
+Matter at a Scale                     Eigenspaces persist under uniform      Scale non-identifiability made
+                                      positive scale change.                 explicit in (32).
+Universal Projector Geometry from     Operational projector response and     Context for calibration; no
+Electrical Measurements               measurement lineage.                   gravitational area law imported.
+Three-Body Problem,                   Degeneracy does not alone make a       Negative control for metric-wall
+Operator-First                        phase or history memory.               interpretation.
+Beyond the Event Horizon              Horizon and record questions.          Physical horizon/projector wall
+                                                                             equivalence is not retained.
+The Square Case                       Corrected Gram and shape-wall          Use later corrected geometric scope.
+                                      bookkeeping.
+The Price of a Direction              Directional resolution and projector   Instrument-design context; older
+                                      distance.                              capacity numbers are not gravity
+                                                                             inputs.
+Companion-Matrix Projector            Early spectral selection and dual      Historical method; later What
+Diagnostic                            pairing.                               Transport Keeps governs corrections.
+Intrinsic Emergent Transport          Earlier refraction and persistence     Historical synthesis under later
+Geometry                              ideas.                                 IQGT/Light corrections.
+Spectral Stability Across             Early elimination/gluing               Historical Schur skeleton; later
+Obstruction Interfaces                architecture.                          exact boundary identities govern.
+5D Spectral Anatomy of Four-Body      Early quotient and rank                Superseded where the Square Case
+Obstructions                          experiments.                           repairs claims.
+Solar Rigidity Interfaces             Nonnormal branch-history               Case study, not evidence for a
+                                      application.                           universal gravitational response.
+Electron Screening in Metal           Measurement histories change           Operational acquisition control
+Deuterides                            targeted material states.              only.
+Permutation Coboundary Constant       Exact convention and certificate       Auxiliary entropy characterization
+                                      discipline.                            has a recorded correction; not used
+                                                                             to prove gravity.
+Certified Obstructions and Exact      Exact target-sensitive certificates    Methodological provenance only.
+Forcing                               and negative-result practice.
+Five-Dimensional Non-Normal           Jordan/transient-growth finite         No fracture-to-spacetime
+Stability Operator                    control.                               identification.
+Subgraph Density Obstruction to       Separate combinatorial obstruction     No active gravitational theorem
+Biplanarity                           programme.                             imported.
+
+
+The September continuation adds Dirac Time of the Gigantefermion as a later manuscript family with a direct
+§17 horizon negative control, and VOTKP: Elemental Peeling research edition 0.8 as a material measurement check.
+Those are separately inspected recent versions, not silently counted among the earlier twenty-five public record
+identities. Light’s later corrected text controls the optical claims in this edition. The Atlas dependency order—
+measurement, operator, spectral selection, subspaces, relations, geometry, observables—is a research construction
+order; none of its arrows is a proof of a gravitational equation.
+
+
+
+
+                                                       27
+21. Reproduction, source boundaries, and proof inventory
+The complete original §§1–15, all eight figures and their scope corrections, the full finite proofs, and the earlier
+negative results are retained. The companion reproduction ZIP contains the original fifteen gate scripts and their
+individual logs, 31 symbolic/numerical checks, the 23 named finite Lean theorems with source, toolchain pin, audit
+workflow, the exact wall and imported-action checks, Figure 8, and checksums. Its archived successful Lean job
+has source hash 02𝑓𝑐𝑒3𝑑𝑒 …, tied to the bundled module and commit 2𝑑𝑒𝑑71𝑏0 …; that is an archived report, not a
+fresh compiler execution for this edition. Light 7.2’s separate package preserves its inherited 91-declaration source
+and checker record; those declarations support their own finite statements only.
+
+                                                               Formal/computational
+Result                        Proof location                   status                      Scope
+Orthogonal cap, tangent       §§2–3                            Written; selected finite    Finite
+positivity, neutral full                                       algebra in 23-declaration   projectors/idempotents
+tangent signature                                              Gravity Lean module
+Negative direction and        §4; exact chart §7.2.1           Written 𝐶 2 argument;       Local, algebraic overlap
+local cap excess                                               Lean covers coeﬀicient
+                                                               algebra, independent
+                                                               exact symbolic script
+Reciprocity obstruction       §5                               Written and selected        Real normalized bilinear,
+                                                               formal algebra              two probes, one partner
+Contour count and             §§6–7                            Written finite resolvent    Contour stays in resolvent;
+analytic trace-log through                                     proof, numerical contour    chosen log branch
+wall                                                           controls
+Proxy remains indefinite      §7.2.2                           Exact written formula,      That chart only
+in moving chart                                                independent symbolic
+                                                               recheck
+Independence and entropy      §12                              Constructive written        Selected log and
+no-go                                                          proofs, finite check        same-reference relative
+                                                                                           entropy
+Conditional Einstein          §§13–14                          Written algebra,            Imported action and
+coeﬀicient, screen                                             independent                 explicitly postulated
+exponent and order of                                          numeric/symbolic checks     screen
+limits
+Source insertion,             §§16 and 18                      Written proofs; edition 6   Finite analytic cluster;
+tomography, oblique                                            independent matrix script   positive corollaries need
+counterexample, scale                                                                      self-adjoint 𝐾 > 0
+theorem
+Physical Einstein–MOND        §§15, 19                         Open                        No source-derived area,
+unification and                                                                            continuum, field
+Light-to-gravity coupling                                                                  equations, lensing or
+                                                                                           stable wave sector yet
+
+
+The gate GEOWALL-ROT-01 executes and fails its predicted sign change; the two-block gate admits a wall in 19
+of its 20 seeded instances. Those outcomes remain in the ledger. The new script tests exact finite identities and
+numerical derivatives; it cannot certify a physical gravitational field. New analytic propositions are not described
+as Lean-certified. All links to original manuscripts in §20 identify provenance; only the explicitly named current
+editions and checks above were directly inspected for this revision.
+
+22. A bounded next theorem for physical gravity
+The mathematical bridge now suggests a falsifiable target more specific than “information becomes gravity.” Start
+from a local or controlled effective physical 𝐾[𝑔, Φ] with a positive Hilbert-space state and a declared set of source
+insertions. Establish an identity relating the same source-resolved spectral measure in (28) to a covariantly conserved
+metric variation and to a horizon or screen state-relative entropy. Derive the area normalization and low-frequency
+density from a controlled large-system limit, with their order of limits stated. Then calculate the two weak-field
+
+
+                                                          28
+potentials, wave characteristics, and at least one prediction fixed before galaxy fitting. The completed operator
+would have to explain why an oblique parameter-space wall, if one appears, is relevant rather than merely allowed.
+There are immediate outcomes that would defeat the simplest route: a gapped positive source spectrum with no
+zero-mode/continuum mechanism defeats strict deep-MOND scaling; a source-resolved response with uncontrolled
+sign cannot be treated as a positive thermal density; a viable rotation law without Ψ does not determine lensing;
+and a completed log action with pathological tensor characteristics is not a stable gravitational completion. These
+are testable admission conditions of a future model. The present finite theorems, proofs, and negative controls stand
+independently of how those physical tests turn out.
+
+23. Conclusions and claim ledger
+The finite theorems answer three precise questions. The unrestricted real tangent form of complex idempotents is
+neutral, although the self-adjoint tangent slice is nonnegative. A negative direction forces a local algebraic overlap
+above the orthogonal rank cap. An analytic two-parameter family crosses a metric wall while its rank-one projector
+and varying trace-log remain regular, with the stronger exact overlap and proxy formulas given after Theorem
+16. The fixed-base experiment has a separate Hermitian-proxy boundary and a documented failed rotation sign
+prediction. Formal Lean coverage and computation support selected finite steps with the boundaries reported in
+Section 11.
+The gravity comparison has a different status. An Einstein–Hilbert leading term follows from the additional
+four-dimensional form-space action (21), not from the finite projector data. A Newtonian inverse-square branch and
+MOND’s deep square-root branch follow from additional screen, energy, temperature, and positive spectral-density
+assumptions (23)–(24). Their full response and finite-mode controls expose further tests, including an intermediate-
+acceleration mismatch and an additive high-acceleration term. The same-reference relative-entropy equality and
+selected-log-only dynamics fail on the actual moving example. No complete Einstein–MOND field theory, physical
+horizon identification, universal scale, or observational validation is asserted here.
+The next decisive mathematical result would start with a physically derived operator and prove both the Einstein
+normalization of its covariant action and the low-frequency scaling of its measured modes from one set of hypotheses,
+while retaining viable tensor propagation. The projector-wall theorem would then make a discriminating prediction
+about what those physical probes can and cannot see. Until then, this paper is a complete and reproducible finite
+operator-geometry research manuscript with explicitly conditional gravity bridges.
+The additional exact bridge in Theorem 26 shows that inserting a declared source can make an otherwise incomplete
+spectral scalar sensitive to probe direction. Corollaries 27–28 give the positivity and tomography theorems under
+a self-adjoint positive hypothesis; Counterexample 29 shows why oblique spectral projectors do not inherit them.
+Proposition 30 identifies the scale ambiguity that the Offset and Matter-at-a-Scale papers make operational. The
+twenty-five-family provenance map records which companion results are active inputs, scope controls, or historical
+context. These additions sharpen the physical construction required for gravity while keeping the finite proofs
+independent of that construction.
+
+References
+  1. P. Dorau and A. Much, From Quantum Relative Entropy to the Semiclassical Einstein Equations, Physical
+     Review Letters 136, 091602 (2026). Paper, DOI.
+  2. G. Bianconi, Gravity from entropy, Physical Review D 111, 066001 (2025). Paper, DOI.
+  3. D. S. Pereira, Vacuum Gravity from Entropy: Stability, Spectra, and Exact Waves, arXiv:2607.18518 (2026).
+     Paper.
+  4. A. Montag and T. Ozawa, Quantum geometrical effects in non-Hermitian systems, Physical Review Research
+     8, 013181 (2026). Paper, DOI.
+  5. Y.-M. R. Hu, E. A. Ostrovskaya, and E. Estrecho, Generalized Quantum Geometric Tensor in a Non-Hermitian
+     Exciton-Polariton System, arXiv:2306.00351v3 (2024). Paper.
+  6. M. A. Oancea, T. B. Mieling, and G. Palumbo, Quantum geometric tensors from sub-bundle geometry, Quan-
+     tum 10, 1965 (2026). Paper, Journal.
+  7. J. L. Jaramillo, R. Panosso Macedo, and L. Al Sheikh, Pseudospectrum and Black Hole Quasinormal Mode
+     Instability, Physical Review X 11, 031003 (2021). DOI.
+  8. R. Exel and T. A. Loring, Invariants of almost commuting unitaries, Journal of Functional Analysis 95,
+     364–376 (1991). DOI.
+
+
+                                                         29
+  9. P. Dorau, A. Much, and R. Verch, Noncommutative QFT and Relative Entropy on Axisymmetric Bifurcate
+     Killing Horizons, arXiv:2603.13029 (2026). Paper.
+ 10. T. Ozawa and H. Schomerus, Geometric contribution to adiabatic amplification in non-Hermitian systems,
+     Physical Review Research 7, 013173 (2025). DOI.
+ 11. T. Jacobson, Thermodynamics of Spacetime: The Einstein Equation of State, Physical Review Letters 75,
+     1260–1263 (1995). Paper.
+ 12. R. Landauer, Irreversibility and Heat Generation in the Computing Process, IBM Journal of Research and
+     Development 5, 183–191 (1961). DOI.
+ 13. E. Verlinde, On the Origin of Gravity and the Laws of Newton, Journal of High Energy Physics 04, 029 (2011).
+     Paper.
+ 14. A. Rostami, K. Rezazadeh, and M. Rostampour, Relativistic MOND Theory from Modified Entropic Gravity,
+     International Journal of Geometric Methods in Modern Physics (2026), arXiv:2511.05632v2. Paper.
+ 15. S. S. McGaugh, F. Lelli, and J. M. Schombert, The Radial Acceleration Relation in Rotationally Supported
+     Galaxies, Physical Review Letters 117, 201101 (2016). Paper.
+ 16. D. S. Pereira, Gravitational Waves and Matter Constraints in Gravity from Entropy, arXiv:2609.03082v1
+     (2026). Paper.
+ 17. E. Verlinde, Emergent Gravity and the Dark Universe, SciPost Physics 2, 016 (2017), arXiv:1611.02269. Paper.
+ 18. J. N. Beasley, Light Keeps the Ledger, research edition 7.2 (24 September 2026), full text and source supplement
+     accompanying the present edition. Paper lineage.
+ 19. J. N. Beasley, Intrinsic Quantum Geometric Tensor on the Grassmannian (5 August 2026). Record; corrected
+     trace-curvature interpretation in the later Light edition.
+ 20. J. N. Beasley, What Transport Keeps (2026). Record.
+ 21. J. N. Beasley, The Offset Belongs to the Boundary, v31 (September 2026). Record.
+ 22. J. N. Beasley, Spectral Stress on a Conservative Matrix Field (August 2026). Record.
+ 23. J. N. Beasley, Non-Normality Is Connection Energy, v7 (September 2026). Record.
+ 24. G. Bianconi, Thermodynamics of the Gravity from Entropy theory, Physical Review D 114, 024042 (2026),
+     arXiv:2510.22545v5. Paper.
+ 25. D. Zhang et al., Revisiting the missing mass problem in MOND for nearby galaxy clusters, arXiv:2602.06082
+     (2026). Paper.
+ 26. B. Famaey, L. Pizzuti, and I. D. Saltas, On the nature of the missing mass of galaxy clusters in MOND: the
+     view from gravitational lensing, arXiv:2410.02612v2 (2025). Paper.
+Companion context. Light Keeps the Ledger supplies the earlier finite projector and boundary-response pro-
+gramme and its separate Lean audit. Shared identities are reusable infrastructure; the new source-insertion theorem
+states its additional hypotheses and is not counted as independent optical physics. This gravity paper has its own
+hypotheses, examples, and verification scope.
+
+
+
+
+                                                        30
+

@@ -1,0 +1,55 @@
+                       Non-normality is connection energy
+                                             Jeromie Beasley
+                                            17 September 2026
+
+   Let G = (V, E) be a finite graph and r ≥ 1. Let
+
+                                D = diag(Di ),          Di = Di∗ ∈ Cr×r .
+
+Let A∗ = −A be block-supported on E: Aii = 0, Aij = 0 for {i, j} ∈
+                                                                 / E, and Aij unitary for
+{i, j} ∈ E, so Aji = −A∗ij . Set H = D + A. Then
+                             1           2
+                                                   X                        2
+                               [H, H ∗ ] F =               Di − Aij Dj A∗ij F .                  (1)
+                             8
+                                                 {i,j}∈E
+
+Indeed, H ∗ = D − A, hence
+
+             [H, H ∗ ] = −2[D, A],       [D, A]ij = Di Aij − Aij Dj = (Di − Aij Dj A∗ij )Aij .
+
+Unitary invariance of the Frobenius norm and the two orientations of each edge give (1). Write
+Uij (X) := Aij XA∗ij for the induced edge transport on End(E); since Aji = −A∗ij the central sign
+cancels and Uji = Uij−1 , so U is a connection on End(E) in the ordinary sense.
+   Thus H is normal exactly when
+
+                                     Di = Aij Dj A∗ij      ({i, j} ∈ E),                         (2)
+
+i.e. exactly when D is parallel for the induced connection on End(E).
+   If G is connected, fix a base vertex i0 . Equation (2) transports Di0 along every path by U. Path
+independence holds exactly when
+                                             [Di0 , WC ] = 0
+for every loop C based at i0 , where WC is the product of the Ae along C (defined up to a central
+sign that the adjoint action ignores) and UC = AdWC is its holonomy in End(E). Consequently, by
+the classical correspondence between parallel sections of End(E) and endomorphisms fixed by the
+holonomy,
+       ker EA ∼= FixHerm(r) HolAdA (i0 ) = {X ∈ Herm(r) : WC XWC∗ = X for every loop C},
+                                        
+
+                              2                                                               (3)
+       EA (D) := 81 [H, H ∗ ] F .
+
+   Hence the Frobenius self-commutator energy of D +A is exactly the connection energy measuring
+the failure of its Hermitian obstruction field to be parallel under the induced transport.
+    The underlying self-commutator identity and graph-connection framework are classical; the scalar
+specialization reduces to the weighted Dirichlet identity. The present observation is the exact
+identification of the self-commutator energy of this block transport operator with the induced
+endomorphism-connection energy. It arose from the author’s June 18, 2026 block transport con-
+struction HN = D + A, whose self-commutator contains the edge term JBn+1 − Bn J.
+
+References. R. A. Horn and C. R. Johnson, Matrix Analysis, 2nd ed., Cambridge, 2013. A. Singer
+and H.-T. Wu, “Vector diffusion maps and the connection Laplacian,” Comm. Pure Appl. Math. 65
+(2012), 1067–1144. S. Kobayashi and K. Nomizu, Foundations of Differential Geometry, Vol. I,
+Wiley, 1963.
+
