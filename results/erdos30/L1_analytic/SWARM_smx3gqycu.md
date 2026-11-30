@@ -166,3 +166,35 @@ boxes.
 
 **Certified upper bounds from this lane** (all reproduced here): `m=5, L=6`: `0.9055139907338292`;
 `m=6, L=6`: `0.9074074091178163`; `m=4, L=6`: `0.9259259523920224`.
+
+## Sixth accepted (m5, d1) — the best certified bounds, and a correction to something I reported
+
+Seven values verified exactly by my solver (energy `= S`, every covering row `≥ 1` with minimum exactly `1`):
+
+| | `L=3` | `L=4` | `L=6` | conjectured `L→∞` limit |
+|---|---|---|---|---|
+| `m=5` | 0.8963051270 | 0.8962967343 | **0.8962964637** | `121/135 = 8/9 + 1/135` |
+| `m=6` | 0.9074271185 | 0.9074080504 | **0.9074074399** | `49/54 = 8/9 + 1/54` |
+
+So the best certified upper bounds in the run are now **`inf_5 ≤ 0.8962964637`** and **`inf_6 ≤ 0.9074074399`**.
+`ab` decreases in `L` and saturates (a boundary-layer constant in `S − N`) — the fourth independent confirmation
+of the `L` direction. For `m=6` the conjectured limit is no longer a numerical guess: m7's explicit family
+attains exactly `49/54` as `L → ∞`, and the two lanes agree to seven digits at finite `L`. For `m=5` there is no
+closed form yet, so `121/135` rests on m5's limit alone and stays marked as a conjecture.
+
+### Correction: the "pin" I reported from m1's relaxation was void
+
+I told the person that m1's order-2 relaxation minimum (`0.8963043` at `m=5`) pinned
+`inf_5 ∈ [0.8963043, 0.8963116]`. **That was wrong.** m5's *certified* system at `m=5` gives `0.8962964637`,
+which is **below** m1's relaxation number; since the relaxation contains every system, its minimum must be at
+most m5's value. So m1's number was an unconverged search output, not a lower bound, and the interval is void.
+The general lesson is the one this project keeps relearning: a relaxation is only a lower bound once its own
+optimum is certified, and a numerical minimisation of it is a guess like any other.
+
+**What survives, and the target.** The relaxation route is still the only route to a lower bound, and it needs
+a *correct* solve — its true minimum at `m=5` is at most `0.8962965` and at `m=6` at most `0.90740744`. If it can
+be computed and **certified** above `8/9 = 0.8888889`, the floor is proved at `m = 5` and `m = 6`; the room is
+0.83% at `m=5` and 1.85% at `m=6`. m5's obstruction analysis — per-cell multipliers give a convex–concave
+quartic in the kernel coordinates, interval bounding loses `O(h)` and needs ~`10^9` cells in
+`(a₁,b₁,a₂,b₂,λ)`, `P` is quadratic at `m=5,6` so the `m=4` moment trick needs second moments and `S` is still
+not a moment function — is the clearest statement of why a whole-class certificate is not a search problem.
