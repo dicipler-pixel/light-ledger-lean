@@ -1339,3 +1339,49 @@ should know the device throws away two thirds of the object it certifies.
 
 *Wording to keep: `ESTG_c` **suffices** for Target 1 (`Γ(U) ≤ Γ(E)`), and it is *exactly* the projection
 bound when `d | v` — it is not an equivalent reformulation of Target 1.*
+
+## 26. `smx33c7rz` closed: 7 accepted, 1 abandoned, 0 rejected — and the answer to the two questions asked
+
+Asked for: (Target 1) prove `M(q) ≥ c q ln q` uniformly on `q ≡ 1 mod 3`; (Target 2) sketch a companion for
+prime `v`.
+
+**Target 1 was not proved. Nothing came close to a uniform constant, and the reason is now documented
+rather than suspected.** What was produced instead:
+
+* **m8 proved the axioms are insufficient.** With the correct support size, one double class, the exact
+  Lemma A moment `Σn² = q+3`, and invariance under *every* unit — strictly more than a Singer projection
+  satisfies — a support can still have `cyc_d = O(q)`. Verified at `q = 1369` (gap 938) and `q = 2557`
+  (gap 1261 < q/2). Only the flat off-diagonal autocorrelation fails.
+* **m8 also isolated the input that does the work**: `A_n(t) = 3` for every `t ≠ 0 mod d`, equivalently
+  `|n̂(b)|² = q`, which the real Singer projections satisfy unconditionally (verified on six cases, off-
+  diagonal value set literally `{3}`). This makes the lane's open problem self-contained — a `q`-element
+  subset of `Z_d` with one double class and flat autocorrelation: must it have a gap `≥ c q ln q`? No
+  difference sets, no prime powers, no fields.
+* **m2 explained why the projection quantity is the right one**: for `U = E ∪ (E+d) ∪ (E+2d)`,
+  `Γ(U) = cyc_d(π_d(E))` exactly, verified on all 252 units at `q = 19`. `U` is `π_d`-saturated.
+* **Three lanes were abandoned with quantitative reasons**, which is worth as much: m5 found that the
+  Rédei/polynomial-method certificate is the general Shakan linear-gap argument and that at
+  `L = Θ(q log q)` its remainder degrees lose all leverage; m1 (d6) found a concrete counterexample at
+  `q = 19, L = 27` to the inference "small variance ratio implies vacancy"; m2 (d1) found no distributional
+  bound from the multiplicative energies.
+
+**Target 2 was delivered four times over, by four different devices.** All are sketches with named
+sub-problems and proved first obstructions, none claims a bound:
+
+| member | device | reduction | obstruction |
+|---|---|---|---|
+| m4 | trace products | `∏_{j<r} Tr(zU^j) ≢ 0` mod the Nullstellensatz ideal | generic pencils and the first two incidence moments give `O(q)` |
+| m7 | interval folds, `n ∤ v` | `Pr(N=0) > 0` at `L ≈ η n log q/k` | third factorial moment; measured price 36 vs 91 at `q = 17` |
+| m3 | cyclotomic quotient `F_v*/⟨p⟩` | `π(J_R)A⁻¹ ≠ G` / Bonferroni at odd `T = O(log q)` | joint moments to order `log q` |
+| m2 | 3-AP development | `Γ(E) ≥ Γ(U)` with `t = ⌊v/3⌋`, **no divisor needed** | measured price 0.644 vs 1.89 `q ln q` at `q = 17` |
+| m1 | blocking sets / Bézout | covering number `τ = O(log q)` | **proved**: blocking sets of size `mq − C(m,2)` exist (12 points block all 31 lines of `PG(2,5)`) |
+
+**And the prime-`v` class is now empirically settled at `c = 1` even though it is not proved:** the initial
+window `[0, q ln q)` is void for a positive number of images at **every** prime-`v` `q < 500` (6 at `q = 17`,
+96 at `293`, 112 at `383`), verified by me at the two largest. So for exactly the class the divisor method
+cannot reach, the statement holds at constant 1 with the crudest possible witness.
+
+**The honest total.** No uniform `c`; five independent routes agreeing on one missing input (third-order
+joint data at logarithmic order); one clean self-contained open question; the prime case verified but not
+proved; and a measured price on every device that does work. That is a map, not a theorem — and it is a
+better map than the lane had.
