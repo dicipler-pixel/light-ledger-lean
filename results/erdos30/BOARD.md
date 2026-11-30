@@ -412,6 +412,34 @@ k − s/(2k)` give `h(N) − √N ≈ Γ/(2k)`, so `Γ ≥ c q ln q` is `h(N) �
 `Γ ≥ k^{1+2ε}`; the cap allows `ε ≤ 1/4`. **The construction side is capped at exactly the exponent the
 upper-bound side starts from.** [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
 
+## 30 Nov: `smx34t3pt` closed solved — 8 of 8 directions accepted, and the floor is now one inequality in three forms
+
+The upper-bound swarm ran 8 members on the floor of the vector-valued smoothing method and on COT's diameter
+constant. Everything it produced was re-checked here; all eight lanes were accepted. The state it leaves:
+
+| form | statement | where |
+|---|---|---|
+| energy | `ab ≥ 8/9 ⟺ Φ ≥ Lm − m/2 + 4m/(9a)`, `Φ = Σ_rλ_rΣ_j(w_j^(r))²` | m7, verified at the certificate: margin `+3.26×10⁻⁴` |
+| scalar | `9(m+2S−2N)P ≥ 8` | m2, equivalent to the above |
+| **linear family** | `t·a + b ≥ 2√(8t/9)` for all `t>0`, tangent at `t=1/2`, `(a,b)=(4/3,2/3)` | m4, from convexity of the achievable `(a,b)` set |
+
+And what is now known *about* it, each item checked here:
+
+* **`2√2/3` is the exact limit of the certificate's own family**, `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`, with
+  `a = (4n²−1)/(3n²)`, `b = (2n²+1)/(3n²)` — closed forms re-solved by QP at `n = 2,3,4`.
+* **The certificate's boundary vectors are exactly optimal** for its kernels, so no `w` improves it. A
+  refutation must change the kernels or the weights.
+* **The floor is a symmetric-kernel statement.** Drop symmetry and `γ = √(2/3) = 0.8165` is reachable — but
+  symmetry is a hypothesis of Theorem 2.1, so that construction carries no theorem.
+* **A single centred box gives exactly `γ² = 1`** — three independent proofs (m2, m5, m8). The gain is a
+  mixture effect, not a single-kernel effect. A single *non-box* symmetric kernel does beat `1` (`γ² = 0.9538`).
+* **Nothing computed anywhere goes below `8/9`**, and nothing proves it either.
+* **`L = 12` is load-bearing**; truncation to `L' ≤ 11` breaks a covering inequality.
+
+Two side-products worth keeping: COT's `1.88607` improves to `1.8860636` with an exact certificate
+(`L1_analytic/cot_wt/`), and the project now owns a *self-built* certificate at `γ = 0.9432684` with only 129
+covering inequalities, beating Hou–Zhao's certified `0.9434926` (`L1_analytic/small_cert/`).
+
 ## Rules this board runs on
 
 Every report ends with **(a) what it needs from whom**, **(b) one plain sentence for the owner**, **(c) how

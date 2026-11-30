@@ -90,6 +90,19 @@ an inequality in `Φ` alone at fixed `(m, {p^(r)}, λ)`. At the certificate the 
 `ab − 8/9 = +8.477×10⁻⁷`. Note `L` enters only as `Lm`, so `inf γ` is a function of `(m, {p^(r)}, λ)`;
 this is the same invariance as m2's exact `L → L+1` lemma.
 
+**Third form, and the one to attack: a family of *linear* inequalities.** Since `a` and `b` are linear
+functionals of the joint measure `μ = Σ_r λ_r δ_{(p^(r), w^(r))}`, and the covering condition
+`E_μ[Σ_i p_i w_{q+i}] ≥ 1` is linear in `μ` as well, the set of achievable `(a,b)` is the image of a simplex
+under a linear map — it is **convex**. For a convex set, `ab ≥ 8/9` throughout is equivalent to
+
+$$t\,a + b \;\ge\; 2\sqrt{8t/9}\qquad\text{for every } t>0,$$
+
+and the tangency is exactly at `t = 1/2`, where the bound is `4/3` and is attained at `(a,b) = (4/3, 2/3)` —
+the limit point of the extremal family. I checked the tangency (`(ta+b)² = 16/9 = 4·8t/9` at `t = 1/2`, strict
+at `t = 1/4, 1, 2`). So the floor claim is a family of linear inequalities whose supporting line is tight at
+the known point: that is the right shape for an LP-duality attack, and `t a + b` is linear in `Φ` too, so this
+form and the `Φ`-form above are the same statement read two ways. (From swarm member m4.)
+
 **Where the room is not.** For the certificate's own kernels the boundary vectors are not merely
 near-optimal, they are *exactly* optimal: `Φ* = 24n − n/3 + 1/(3n) = 12117.3335` at `n = 512` (§2). So no
 choice of `w` improves the certificate — a refutation of the floor must change the kernels or the weights
