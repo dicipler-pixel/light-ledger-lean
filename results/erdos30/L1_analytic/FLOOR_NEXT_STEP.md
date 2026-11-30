@@ -252,3 +252,44 @@ near `0.926`. Not a defect (only `> 8/9` is needed), but do not read `0.8927` as
 large `m`, where mixtures drive the excess toward `8/(9m²)`. But an induction or a scaling argument in `m`
 now has an honest starting point, and `m ≤ 4` is settled in the strongest available sense — every system, not
 a family.
+
+## Correction, same day: my `8/(9m²)` target was wrong, and it was wrong at `m = 4`
+
+The addendum above proposed the sharpened target "`inf ab ≥ 8/9 + (8/9)/m²` for every `m`, saturated by the
+certificate's family". **That is false, and one of my own earlier numbers already refuted it.** At `m = 4` a
+random search over mixtures finds `ab = 0.9276`, while the proposal demands `≥ 8/9 + 8/(9·16) = 0.9444`. So
+`0.9276 < 0.9444`: general mixtures beat the box family's law at small `m`, the universal constant is **not**
+`8/9`, and the certificate's family does **not** saturate the optimum in `m`.
+
+Measured, random search over general symmetric mixtures (Dirichlet on the mirrored half, `R ≤ m/2` weights, my
+own NNLS inner solve; these are *upper* bounds on the infimum, not lower):
+
+| `m` | `L` | best `ab` found | excess over `8/9` | `excess·m²` |
+|---|---|---|---|---|
+| 4 | 4 | `0.927594` | `+0.038705` | `0.619` |
+| 6 | 4 | `0.908515` | `+0.019626` | `0.707` |
+| 8 | 4 | `0.907710` | `+0.018822` | `1.205` |
+| 10 | 4 | `0.914305` | `+0.025416` | `2.542` |
+| 12 | 2 | `0.922601` | `+0.033712` | `4.855` |
+| 16 | 2 | `0.920406` | `+0.031517` | `8.068` |
+
+Two things to read off, and one to refuse to read off.
+
+1. **`excess·m²` is not constant.** It rises from `0.62` to `8.07`, so there is no clean `c/m²` law with a
+   universal `c` visible from this data.
+2. **The excess is non-monotone in `m`** (`0.0387, 0.0196, 0.0188, 0.0254, 0.0337, 0.0315`). The tidy
+   `Θ(1/m²)` story came from looking at **boxes only**; the box family does obey it, but boxes are not optimal
+   at small `m`.
+3. **Refuse to read a trend here.** For `m ≥ 8` the random search is dimension-limited: at `m = 8` it finds
+   `0.9077` while the plain box mixture already gives `0.9023`, and at `m = 16` it finds `0.9204` while boxes
+   give `0.8923`. So above `m = 6` these numbers say more about the sampler than about the infimum. Only the
+   `m = 4` and `m = 6` rows are anywhere near informative, and `m = 4` is the one that already decides against
+   my conjecture.
+
+**What this changes.** The only statement that survives is the one I wrote before the conjecture: the true
+`inf ab` at fixed `m` over all symmetric mixtures is **unknown for every `m ≥ 5`**, the box law is not the
+truth, and a search cannot settle it because search quality dominates. That is precisely why Step 1 must
+produce a *certified lower bound over the whole simplex* rather than any minimum, and it is now the clearest
+open item in the lane. The correct target is not "`8/(9m²)` with a universal constant" but
+"**is `inf ab(m)` bounded below by `8/9`, and if so with what uniformity in `m`**" — and the answer at `m = 4`
+(0.9276) is compatible with the floor while being incompatible with every clean scaling law tried so far.
