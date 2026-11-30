@@ -118,3 +118,29 @@ them: every counting/structural class in this family either caps at 2 or passes 
 successful gap argument has to use **genuine positional information** about the ruler — which is the same place
 the exact data pointed, since optimal rulers at `k = 24, 26, 28` cover all differences up to `⌊k^{3/2}⌋` and are
 therefore nowhere near "random".
+
+**m1 — the largest improvement of the session: gamma = 1.885868 for k >= 1000, from a NEW certificate.**
+Not a refinement of COT's: m = 64, L = 4, R = 8, **257 covering inequalities**, stored as integer arrays plus one
+exact repair. I ran the verifier: 257 inequalities with **minimum slack exactly 0**, ab = 0.8891009527400958,
+G = (5a/7)+(7b/5) = 1.8858676672225143, G < 1885868/1000000 asserted exactly, 64b < 44, and the margin at
+k = 20000 at least 84.6.
+
+    gamma = 1.8859     for k >= 20000
+    gamma = 1.885868   for k >= 1000   (with the explicit -44)
+
+Two observations the record carries. (i) **It respects the floor**: sqrt(ab) = 0.9429215 > 2 sqrt(2)/3 =
+0.9428090, as any feasible Hou-Zhao certificate must be — a sanity check that the construction is inside the
+admissible class. (ii) **The 7/5 split is not the optimal lambda**: minimising lambda*a + b/lambda gives
+2 sqrt(ab) = 1.8858430, which is 2.5e-5 better than the 7/5 choice; presumably 7/5 was taken to align with the
+H = 64*ceil((7/5)k^{3/2}/64) grid, so the same certificate may yield 1.885843 if any lambda is admissible. Worth
+one check by whoever picks this up.
+
+**The ordering after this lane closed, written out rather than ranked:**
+
+    1.8856180972  starred frontier equivalent
+    1.8858430     m1's certificate at optimal lambda (not proved)
+    1.885868      m1's certificate as proved, k >= 1000
+    1.88606       m5's WT refinement, k >= 483
+    1.8860636456  this tree's WT-triple
+    1.88606965    m6's exact un-rounding of COT
+    1.88607       COT printed

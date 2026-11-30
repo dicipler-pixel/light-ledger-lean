@@ -20,10 +20,14 @@ Two facts, both exact on the data:
 * **the value is `M(q) ~ (d*/k)(ln k + ln phi(d*))`**, the Gumbel max of the projected `k = q+1` points
   over the `phi(d*)` multipliers: Pearson `r = 0.993` against that predictor, median `M/pred = 0.814`.
 
-Since `d*/k ~ q/p_min` and `ln k + ln phi(d*) ~ 2 ln q`, this is `M(q) ~ (2/p_min) q ln q`. Measured
+Since `d*/k ~ q/p_min` and `ln k + ln phi(d*) ~ 2 ln q`, this is `M(q) ~ (2/p_min) q ln q`. **The column
+labelled "measured median" is the mean** — corrected 30 Nov (swarm `smx3m35vq` m8; checked here class by class:
+`p_min=3` table `0.741` vs mean `0.7414` and median `0.7389`; `p_min=19` table `0.109` vs mean `0.1090` and median
+`0.1153`; `p_min=7` table `0.301` vs mean `0.3008` and median `0.3070`. Medians are used correctly elsewhere in
+this file). Measured
 medians against that prediction:
 
-| `p_min(v)` | cases | `2/p_min` | measured median `M/(q ln q)` |
+| `p_min(v)` | cases | `2/p_min` | measured ~~median~~ **mean** `M/(q ln q)` |
 |---|---|---|---|
 | 3 | 56 | 0.667 | **0.741** |
 | 7 | 21 | 0.286 | **0.301** |
@@ -87,8 +91,14 @@ alone can never prove `S1`**: it needs a companion for prime `v`.
 ## 4. What also needs help, though it is not vacuous
 
 `M(q) > 0` for every composite `v`, so `S1` is proved at every one of the 98 — but with a constant
-`2/p_min` that degrades as `p_min` grows. The 25 composite cases with `M/(q ln q) < 0.25` all have
-`p_min >= 13`, and the worst (`q = 461`, `p_min = 373`) gives `0.005`. So the honest count of `q <= 500`
+`2/p_min` that degrades as `p_min` grows. ~~The 25 composite cases with `M/(q ln q) < 0.25` all have
+`p_min >= 13`~~, and the worst (`q = 461`, `p_min = 373`) gives `0.005`.
+
+> **Corrected 30 Nov (swarm `smx3m35vq` m8; verified here against this file's own table).** The struck claim is
+> **false** and is contradicted by the table below it: `q = 11` has `p_min = 7` and ratio `0.2275` (line 106),
+> `q = 23` `p_min = 7` `0.2080`, `q = 32` `p_min = 7` `0.2164`, `q = 53` `p_min = 7` `0.2424` — four cases below
+> `0.25` with `p_min = 7 < 13`. The prose and the table disagreed; the table is right. So the low-ratio cases are
+> **not** confined to large `p_min`, and "the method degrades as `p_min` grows" is a trend, not a dichotomy. So the honest count of `q <= 500`
 that need something better than this method for a *uniform* `c`:
 
 * **16 vacuous** (prime `v`), plus
