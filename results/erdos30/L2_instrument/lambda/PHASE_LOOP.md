@@ -105,3 +105,44 @@ lanes 1, 2 and 4 of the running swarm attack more than the target needs.
 **Not verified here:** m3's hard-core estimate that `Σ_u W_r` needs every order `j ≤ ln k` to relative
 accuracy `√(ln k)/k²`, because the largest term `dk/√(2π ln k)` dwarfs the answer `d/k`. Recorded as m3's
 claim.
+
+## Where the lane now stands after three reports (m3, m2, m1)
+
+The question has moved twice and is now a single inequality. State, each item checked here unless marked:
+
+**Proved.**
+* `M(q) ≥ √2·(d*/k)(1+o(1))` — m1's Thm 2, from `(√(1+8d*/p_min) − 1)/2`. Beats the pigeonhole `d*/k` by
+  `√2` and is **optimal for order-2 data**, which is exactly why the residual factor is `ln k`.
+* **Order-2 invariance is exact** (m1 Lemma 1): the projected *multiset* correlation is `v/d` off zero and
+  `v/d − 1` at zero, so every functional of `uP` of order ≤ 2 is `u`-invariant. Order-2 methods cannot see
+  the multiplier at all.
+* **Moment arguments are empty** (m3; m1 Thm 4 independently): the constraints from order ≤ m collision data
+  cannot bound the gap; reaching `λ ~ ln k` needs order `(1.6–2.5) ln k` (Bonferroni thresholds
+  `1, 1.596, 2.181, 2.759, 3.334, 3.905`; LP values `1, 2.000, 3.117`).
+* The **single image suffices** (m3): `cyc_d(π_d(D))` alone is `[0.893, 1.497]·(d/k)ln k` on 12 certified
+  cases, so **the multiplier orbit is not needed** for a positive constant, and the phase-blindness argument
+  answers the wrong question.
+
+**Certified on a finite range.** m2's Thm E: for **all 98** prime powers `q ≤ 500` with `v` composite,
+`T_{d*}(⌈(d*/k)ln k⌉) ≥ φ(d*)`, hence `M(q) ≥ ⌈(d*/k)ln k⌉`. I re-verified the mechanism at
+`q = 7, 13, 16, 19, 25, 31, 49`, where `T/φ = 2.67, 3.40, 2.67, 2.71, 5.40, 8.76, 16.44`. The true crossing
+is at `r* ≈ 1.6 (d*/k)ln k`, i.e. `M ≥ 1.22 (d*/k)ln k`.
+
+**The remaining target, in one line.** A coarse Poisson bound
+
+$$T_d(r) \;\ge\; \phi(d)\, d\,\Big(1-\frac kd\Big)^{r}, \qquad\text{with}\qquad (1+\varepsilon) \le \frac{\ln d}{\ln k},$$
+
+would give the `ln k` and hence `M(q)/(q ln q) ≥ c > 0`. Equivalently (m2's Thm D) the Ramanujan expansion
+needs every order `s ≤ ln k` because the largest term `≈ dk/√(2π ln k)` dwarfs the answer `d/k`; the `ln k`
+lives in the tail of an alternating sum, not in a leading term. **That is the wall, stated exactly.**
+
+**Standing check, from m1's trap report.** An implementation that produced `|D| = 243` instead of `272` at
+`q = 271`, i.e. exactly in the `q ≡ 1 (mod 3)` class this lane lives on, would contaminate every `M(q)`
+computed from it without ever failing loudly. Every script must assert `|D| = q+1` **and** the `λ = 1`
+certificate before using a set. (`singergap.singer_set` passes both at `q = 271`; the table's values are
+safe.)
+
+**Correction to this file's own earlier claim.** The paragraph above that derived the wall from "the phases
+wind freely, so average over the orbit" is superseded: the orbit average is unnecessary (m3), order-2
+arguments are exhausted (m1), and the difficulty is a tail-of-an-alternating-sum problem (m2, Thm D), not a
+dependence problem.
