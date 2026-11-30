@@ -104,3 +104,24 @@ tool's `2.0`. `verify_m8_clean.py` and `verify_m1_m6.py` are correct for *positi
 agreement cannot be produced by a wrong optimum), and m8's witness was additionally checked primal-side
 (feasible `w`, energy exactly `S`, covering tight); but for **new** claims use `dcheck.py`'s two-solver
 agreement, not my active-set alone.
+
+## Fourth accepted (m3, d4): a fifth witness family check, and a trap worth naming
+
+* **`m=5, R=2, L=1` witness**, exact: `ab = 0.9036085356321245` (my exact solver; all six covering rows exactly
+  `1`, energy exactly `S = 4.0703974323`). Not the best `m=5` value — `L=1` is the easy end — but it is the best
+  `L=1` value in the run, which is a useful point on the `L` axis.
+* **The reflected lift is confirmed optimal**: `S = 34k/9` at `L=1`, `ab = 80/81` exactly for `k = 1,2,3`, then
+  `0.9869281` at `L=2` and `0.9869203` for `L ≥ 3` — the record's guard rail, reproduced, and another clean
+  instance of `ab` falling in `L`.
+* **The method warning, which I hit myself the same day.** A *non-optimal* dual multiplier gives a `w` that does
+  not cover, so `|w|²` is not an upper bound on `S`; one float run of this kind reported `0.8736 < 8/9` at `m=5`,
+  i.e. a false refutation. The matrix must be the **truncated Gram** `A D⁻¹ Aᵀ` (`j < N`), not the
+  autocorrelation `c_{q'−q}`. My own version of this mistake — rebuilding `w` from `M⁻¹b` instead of the
+  maximiser `2M⁻¹b` — put the coverage at exactly `0.5` and looked like a gap. **Any claimed value below `8/9`
+  from this lane must come with a primal `w` exhibited and every covering row checked; a dual value alone
+  cannot refute the floor.**
+
+Two scope corrections applied to m3's report: its "a whole-class `m=5` proof must be sharp to 1.6%" uses its own
+`0.9036` rather than the run's best `0.8963116`, so the real window is `[8/9, 0.8963116]` = 0.8% relative; and its
+centred-box profile comparison does not name its `L`, while family (v)'s values are at `L=12` with an *optimised*
+boundary — so that negative result is recorded about box profiles at the stated `L`, not about family (v).
