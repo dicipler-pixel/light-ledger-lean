@@ -1186,3 +1186,41 @@ tracked — rather than an undefined "use the finite-field structure".
 *A wording caution for the write-up: "the anchored projective arc is not line-blocking" is only correct when
 read as "quantified over some anchor", i.e. "some projective point lies on none of the `r` trace-lines".
 Stated without that, it looks dilation-invariant and therefore `a`-independent, which is false.*
+
+### §24 addendum: the second prime-`v` companion — interval folds (`smx33c7rz` m7, verified)
+
+A route that uses no divisor and no polynomial: fold the **integer representatives** modulo an arbitrary
+`n` (not necessarily dividing `v`). `F_n(A) = {x mod n : x ∈ ρ(A)}` with `ρ(A) ⊂ [0,v)`.
+
+**Fold certificate (proved, two lines).** If `b < c` are consecutive residues of `F_n(A)` in sorted order
+on `[0,n)`, then `Γ(A) ≥ c−b`: any integer `x ∈ (b,c)` is below `n`, so it folds to itself, and a mark
+there would be a residue strictly between `b` and `c`. A *wrapping* folded void interval of length `L`
+leaves two empty pieces at the cut whose lengths add to `L`, so `Γ(A) ≥ ⌈L/2⌉`. Hence folding is a
+certificate, not a new source of trials: a folded void interval forces avoidance of *every* lift `I + ℓn`.
+
+**Exact identities (verified by brute force at `q = 17`).** With `N = |A_t ∩ B_{n,I_a}|` over cuts `t` and
+folded starts `a`:
+
+$$\mathbb{E}N = \frac{kL}{n}, \qquad
+\mathbb{E}(N)_2 = \frac{2}{n}\sum_{h=1}^{v-1}\Big(1-\frac hv\Big)K_{n,L}(h),
+\quad K_{n,L}(h) = \big(L - \operatorname{dist}_n(h)\big)_+ ,$$
+
+both reproduced **exactly as fractions** (`9/5`, `22877/7675` at `(n,L) = (100,10)`; `306/103`,
+`259282/31621` at `(103,17)`). The second moment has no Singer-dependent term — the same
+"order two is exhausted" wall as everywhere else, appearing here because each modular difference has a
+unique ordered pair. The collision count `C₂(A,n) = Σ_a m_a(m_a−1) = Σ_{1≤|j|≤m} ε_{jn} ≤ 2m` is also exact
+(verified on two different images), but it is **representative-dependent** — it counts *ordinary*
+differences divisible by `n` — so it is not a function of the image alone.
+
+**The conditional, with its constant.** FVE(η): some unit `u` and some `n ∈ [v/4, v/3]` have `Pr(N=0)>0`
+at `L = ⌈η n log q / k⌉`. That gives `Γ ≥ ⌈L/2⌉ ≈ (η/8) q log q`, so `c = η/16` conservatively.
+**No `η` is claimed.** And FVE is a *reformulation* of the target with an explicit constant, not a
+weakening — `Pr(N=0) > 0` is exactly "a gap exists".
+
+**The calibration, which is why this is worth recording.** At `q = 17` (`v = 307` prime, `Γ_max = 91` at
+`u = 15`), with the cut fixed and no start averaging, the best fold certificate over `90 ≤ n ≤ 115` is
+**36** — a factor 2.5 short at the first prime period where the route can be tested at all.
+
+**The obstruction, reached independently of m4's.** Order three: the `(v,k,1)` axiom gives each difference
+one pair (so order two closes), while `(N)_3` needs the joint folded spans and cut signs of *triangles*,
+which neither the axiom nor the flat Fourier magnitudes `|D̂(s)|² = q` can see. Same wall, different door.
