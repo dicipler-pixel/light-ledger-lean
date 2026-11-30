@@ -292,3 +292,35 @@ then prove a constant past a threshold.
 One caution for that strategy, recorded because the data shows it: the ratio is **not monotone**
 (`0.541, 0.587, 0.600, 0.428, 0.500` at `q = 4, 7, 13, 16, 19`), so a mean of `0.74` says nothing about the
 infimum past the threshold. What a proof needs is a lower bound on the infimum, not on the average.
+
+## The mechanism, tested on all 56 — and what a proof would have to supply
+
+This file claims `M(q) ≈ (d*/k)(ln k + ln φ(d*))` with Pearson `r = 0.993` and median `M/pred = 0.814`.
+Recomputed on all 56 cases: **`r = 0.9904`**, **median `M/pred = 0.793`**, mean `0.805`, range `[0.499, 1.121]`
+— so the predictor is confirmed in substance, with the two summary numbers differing slightly (`0.9904` vs
+`0.993`, `0.793` vs `0.814`), most likely a different convention for the `φ` or the log in the original. The
+smallest ratio `M/pred = 0.499` is again `q = 16`.
+
+**What that says structurally.** `M` is a Gumbel maximum: the projected set has `k` points in `ℤ/d*`, so a
+typical gap is `d*/k`, a *single* projection's largest gap is `≈ (d*/k) ln k`, and maximising over the
+`φ(d*)` multipliers adds `ln φ(d*)`. The two `ln`s and the `d*/k` prefactor are exactly the observed form.
+
+**What is provable, and how far short it falls.** Pigeonhole alone gives, for every projection,
+`cyc_d(u π(D)) ≥ d/k`, hence
+
+$$M(q) \;\ge\; \frac{d^*}{k} \;=\; \frac{q^2+q+1}{3(q+1)} \;=\; \frac q3\big(1+o(1)\big),
+\qquad\text{so}\qquad
+\frac{M(q)}{q\ln q}\;\ge\;\frac{1}{3\ln q}\;\longrightarrow\;0 .$$
+
+At `q = 500` that is `0.054` — about **eight times weaker** than the observed minimum `0.428` and twelve
+times weaker than the tail minimum `0.607` past `q = 100`. **The entire content of any proof is the factor
+`ln k`**: it is the difference between `1/(3 ln q) → 0` and a positive constant.
+
+**And getting `ln k` is the known wall.** A first-moment argument over the multiplier family would give it —
+count the multipliers `u` for which `u π(D)` has a gap `≥ r`, and show the expected count exceeds 1 at
+`r ≈ (d*/k) ln(φ k)`. That is a statement about the dependence between the `φ(d*)` projections of *one*
+difference set, and it is the same obstruction this lane already recorded for the Singer gap itself
+("the obstacle is dependence: the multipliers are not independent, the second-moment extreme argument is
+blocked outright", `BOARD.md`). So the §24 plan "check small `q`, prove a constant past a threshold" is
+sound in shape, and its difficult half is not new work — it is the existing dependence problem, seen through
+a projection.
