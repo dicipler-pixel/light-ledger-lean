@@ -10,7 +10,7 @@ The independent checks are in this directory: `mycheck_m1m8.py`, `mycheck_m3.py`
 replayable files are in `m1/`, `m3/`, `m8/` and all three re-run clean from here. The two Lean lanes (m4, m6)
 are not kept here: their files were re-checked from independent copies and now build as
 `results/formal/SingerSelection.lean`, `SingerFourier.lean` and `SingerFibre.lean` — see §6 of
-[`../../formal/VERIFICATION_LOG.md`](../../formal/VERIFICATION_LOG.md), and `./build.sh` there compiles them
+[`../../../formal/VERIFICATION_LOG.md`](../../../formal/VERIFICATION_LOG.md), and `./build.sh` there compiles them
 (exit 0, 75 axiom lines, 0 `sorryAx`, nothing beyond `[propext, Classical.choice, Quot.sound]`).
 
 ## Accepted
