@@ -145,3 +145,13 @@ settling the floor near `0.9428` would extend that conjecture.
 `SINGER_GAP_LITERATURE.md`, all three of which carried the short form. So `Γ ≥ c q ln q` gives
 `s_k ≥ c k ln k + k − 1`, and the gap between the two literatures' `4k^{3/2}` (largest gap, COT) and
 `1.886k^{3/2}` (diameter, COT) is a factor `2.12` — the largest-gap statement is the weaker of the two.
+
+## 8. Standing constraint from the owner (30 Nov)
+
+> **Exact rational certification is MANDATORY for any quantitative claim below `2√2/3 = 0.9428090416`.**
+
+Why it is not pedantry: the project's own certificate sits `4.5×10⁻⁷` above that value, so any claim of a
+system below it turns on digits far below floating-point verification. Every such claim must come with the
+covering inequalities checked in exact integer/rational arithmetic and a replayable checker; a float-based
+claim of `γ < 2√2/3` is not evidence and will be rejected. The same discipline applies to `γ < 0.94349`
+(beating Hou–Zhao) and to `s_k < 1.88607 k^{3/2}` (beating Carter–O'Bryant–Tao).
