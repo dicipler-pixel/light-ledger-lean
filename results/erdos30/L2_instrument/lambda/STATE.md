@@ -1153,3 +1153,36 @@ with mean `0.741`, median `0.739`, 55 of 56 above `0.5`, and the single case bel
 (`M = 19`). All 16 prime-`v` cases lie outside the class (`q ≢ 1 mod 3`), so the two obstructions are disjoint:
 on the `p_min = 3` half the method is already uniform with a real constant, and the residue classes
 `q ≡ 0, 2 (mod 3)` are where a different argument is owed.
+
+### §24 addendum: the prime-`v` companion, reduced exactly (`smx33c7rz` m4, verified)
+
+The companion argument for prime `v` is no longer a wish. Put `h = u^{-1} mod v`, `U = θ^h`, and
+
+$$F_{h,r}(z) \;=\; \prod_{0 \le j < r} \operatorname{Tr}(zU^{j}) \qquad (z \in \mathbb{F}_{q^3},\ \operatorname{Tr} = \operatorname{Tr}_{\mathbb{F}_{q^3}/\mathbb{F}_q}).$$
+
+Then a window at `a` of `uD` is void **iff** `Tr(U^{a+j}) ≠ 0` for all `j < r`, and at `z = U^a` that is
+exactly `F_{h,r}(z) ≠ 0`. Conversely, if `F_{h,r}` is not identically zero as a **function** on
+`F_{q³}` then some witness `z` exists, and scaling by `λ ∈ F_q^*` (which multiplies every `Tr(zU^j)` by `λ`)
+brings a projective witness into `μ_v = ⟨U⟩` — this is where `gcd(v, q−1) = 1` is needed, and for prime
+`v > 3` it holds because then `q ≢ 1 mod 3`. Hence
+
+$$\max_u \Gamma(uD) \ge r+1 \iff F_{h,r} \not\equiv 0 \text{ on } \mathbb{F}_{q^3}
+\iff F_{h,r} \not\equiv 0 \bmod (X^q-X,\;Y^q-Y,\;Z^q-Z).$$
+
+So the prime-`v` companion becomes: **for some unit `h`, the `r` trace-linear forms `Tr(·U^j)`, `j < r`,
+have no common projective zero** — dually, the `r` lines `{[w] : Tr(wU^j) = 0}` fail to cover `PG(2,q)`.
+
+**Verified.** The equivalence (both directions, against **all** of `F_{q³}`, not just `μ_v`) holds with
+0 mismatches at `q = 5` (`v = 31` prime) and `q = 17` (`v = 307` prime), over several images and several `r`.
+`max_u Γ(uD) = 14` at `q = 5` and `91` at `q = 17`, matching the recorded tables, and `M(19) = 28` at
+`d* = 127` with all 380 differences and the one-collision law `Σ n_a(n_a−1) = 2` re-derived.
+
+**The obstruction, as m4 states it and as the record supports.** The first two incidence moments and generic
+pencils give only `O(q)`; the `O(q)` wall in this route is the *same* wall the void-count routes hit, and
+secant/third-order data is what a proof must consume. What has changed is that the missing ingredient is now
+a specific finite computation — the reduction of those products using the order-3 recurrence with scalars
+tracked — rather than an undefined "use the finite-field structure".
+
+*A wording caution for the write-up: "the anchored projective arc is not line-blocking" is only correct when
+read as "quantified over some anchor", i.e. "some projective point lies on none of the `r` trace-lines".
+Stated without that, it looks dilation-invariant and therefore `a`-independent, which is false.*
