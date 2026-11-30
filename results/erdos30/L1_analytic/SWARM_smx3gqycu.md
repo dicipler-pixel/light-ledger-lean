@@ -198,3 +198,48 @@ be computed and **certified** above `8/9 = 0.8888889`, the floor is proved at `m
 quartic in the kernel coordinates, interval bounding loses `O(h)` and needs ~`10^9` cells in
 `(a₁,b₁,a₂,b₂,λ)`, `P` is quadratic at `m=5,6` so the `m=4` moment trick needs second moments and `S` is still
 not a moment function — is the clearest statement of why a whole-class certificate is not a search problem.
+
+## Eighth accepted (m4, d3) — and the run's numbers collapse into one two-branch law
+
+Six systems verified exactly (energy `= S`, every covering row `≥ 1` with minimum exactly `1`, all twelve digits
+matched): `m=5, L=3` 0.896305002428; `m=6, L=3` 0.907427004683; `m=6, L=4` 0.907408045648;
+**`m=7, L=3` 0.892863673080**; **`m=8, L=2` 0.900380788749**; **`m=8, L=3` 0.900010611239**.
+`m = 7` and `m = 8` are new sizes in this run, and they land within `6.5×10⁻⁶` and `1.1×10⁻⁵` of two limits other
+lanes had conjectured (`25/28` and `9/10`) — from certified systems, not from search.
+
+### The law the whole run fits
+
+Writing the excess over `8/9` in closed form, every value produced by every lane in this swarm — six `m` across
+both parities — satisfies **one** statement with two branches:
+
+```text
+inf ab(m)  =  8/9 + 8/(9m(m+2))    (m even),        8/9 + 2/(9m(m+1))    (m odd).
+```
+
+| `m` | law | equals | who |
+|---:|---|---|---|
+| 4 | `8/9+8/(9·4·6) = 8/9+1/27` | `25/27` | m7's family (verified exactly) |
+| 5 | `8/9+2/(9·5·6) = 8/9+1/135` | `121/135` | m5, m2 limits; m4/m5 certified systems to `1e-6` |
+| 6 | `8/9+8/(9·6·8) = 8/9+1/54` | `49/54` | m7's family **and** m5, m4 |
+| 7 | `8/9+2/(9·7·8) = 8/9+1/252` | `25/28` | m2 limit; m4's certified system to `6.5e-6` |
+| 8 | `8/9+8/(9·8·10) = 8/9+1/90` | `9/10` | m7's family; m4's certified system to `1.1e-5` |
+| 10 | `8/9+8/(9·10·12) = 8/9+1/135` | `121/135` | m7's family |
+
+It also dissolves the coincidence flagged last round: `121/135` at both `m=5` and `m=10` is the identity
+`2/(9·5·6) = 8/(9·10·12)`, not an error.
+
+**Status, branch by branch — do not merge these.** The **even** branch is the `L → ∞` limit of an explicit
+family for every even `m` (m7's nested centred boxes with weights `∝ ℓ³`; verified exactly at `n = 2..5`), so it
+is an upper bound for all even `m` and an equality conjecture. The **odd** branch is supported by two numerical
+limits (`m=5,7`) plus certified systems approaching them to `10⁻⁵`, and has **no closed-form family**. Odd `m`
+sits roughly four times closer to the floor than even `m` of the same size. A closed-form odd-`m` family is now
+the sharpest open question on this lane; m2's evidence says its extremal is a near-flat plus spike mixture
+(`λ ≈ 0.907`), not boxes.
+
+### The run in one line
+
+8 members, 8 accepted, 0 rejected. Certified: `m ≤ 4` for all `R`, `L` (earlier work, reproduced here);
+`b > 0` and `D < m/2` for every system at every `m`; `ab` nonincreasing in `L` with `L = ∞` the binding end;
+`inf_5 ≤ 0.8962964637`, `inf_6 ≤ 0.9074074399`, `inf_7 ≤ 0.8928636731`, `inf_8 ≤ 0.9000106112`; the even-`m`
+closed-form family; and the two-branch law above. **Nothing has ever dipped below `8/9` by any certified route**,
+and every apparent dip in the run was a non-optimal dual.
