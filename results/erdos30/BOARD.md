@@ -276,6 +276,16 @@ vector-valued smoothing method. Before it: `0.9434925907` (Hou–Zhao), `0.94304
 **Closed because `2√2/3 > 0`:** a positive coefficient cannot express `√N + O(N^ε)`. Tuning constants in
 this family is over. Evidence in [`L1_analytic/`](L1_analytic/README.md).
 
+**The one comparable statement the project owns.** With the certificate, `h(N) ≤ N^{1/2} +
+0.9428094912N^{1/4} + 0.4483` for **all** `N ≥ 35^4 = 1 500 625`, and `0.4455` / `0.4446` at `10^8` / `10^12`
+— an *effective* bound with an explicit additive constant, which is what makes it comparable term by term
+with the published rows (`0.945N^{1/4}+0.447`, `N^{1/4}+1`). It beats both, including COT's sharper
+large-`k` row `0.94304N^{1/4}+0.44466` on its whole range (crossover at `N ≈ 6.2×10^4`, margin `0.0044` at
+`N₀`). Proved by three Bernstein-certified bootstrap rounds from the repo's own finite Erdős–Turán lemma,
+every constant rational; I re-derived the certificates independently and confirmed the boundary is sharp
+(`0.4482` fails at `N₀`). [`L1_analytic/effective/`](L1_analytic/effective/README.md). Also established there:
+`L = 12` is load-bearing — truncating to any `L' ≤ 11` breaks a covering inequality.
+
 **30 Nov — and then the number stopped being a mystery.** The certificate is the `n = 512` member of an
 explicit family (centred uniform boxes, weights `λ_ℓ = 4ℓ³/n⁴`, `m = 2n`, `L = 12`) whose optimum is closed
 form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so `a+b = 2` always and
