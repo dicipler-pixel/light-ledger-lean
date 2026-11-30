@@ -88,3 +88,33 @@ obvious small-difference density idea.
 **A trap for anyone rechecking m7's formula.** Allowing `s` with `q_s > ks` makes both factors negative and their
 product spuriously large — a first check of mine "broke" the bound at `k=10` for that reason. The constraint
 `q_s <= ks` is part of the statement.
+
+**m8 — the third no-go, and a different KIND of obstruction: transmission, not a ceiling.** For the
+ordered-gap/contiguous-window method — a ruler's windows `x_{r,i} = a_{i+r} - a_i` are distinct integers, and
+discarding all further geometry leaves a rank relaxation — the exact optimum is
+
+```text
+B = max_{2 <= j <= k-1} ( b_{k-j+1} + j(j+1)/2 - 2 ),
+```
+
+attained by release-sorted greedy assignment. For any nondecreasing integer lower bounds `b_m <= d(m)` of the
+form `m² − γm^{3/2} ± O(m)`, the resulting diameter bound differs from `k² − γk^{3/2}` by `O(k)` — so **the
+class transmits γ unchanged and cannot improve it**. Verified here numerically: with
+`b_m = round(m² − γm^{3/2})`, `(Z − target)/k` runs `−1.256, −1.538, −1.680, −1.819, −1.903, −1.944` at
+`k = 20, 50, 100, 300, 1000, 3000` for `γ = 2`, and stays bounded for `γ = 1.88607` and `1.5` likewise. m8's
+verifier passes (exact symbolic identities; integer checks through `k=28`; exhaustive monotone-release tests
+through `k=12`).
+
+**The three no-gos together, stated so the difference is not lost.**
+
+| result | class | what it says |
+|---|---|---|
+| m3 | Cartesian packing, `B = A^d`, nonneg weights | **ceiling** at `γ = 2` |
+| m7 | weighted first-moment short-order certificates | **ceiling** at `γ = 2`, envelopes crossing m3's |
+| m8 | ordered-gap / contiguous-window | **transmits** any γ it is given — no gain, no ceiling |
+
+Ceilings and transmissions are different obstructions, and the combined statement is stronger than any one of
+them: every counting/structural class in this family either caps at 2 or passes γ through unchanged. So a
+successful gap argument has to use **genuine positional information** about the ruler — which is the same place
+the exact data pointed, since optimal rulers at `k = 24, 26, 28` cover all differences up to `⌊k^{3/2}⌋` and are
+therefore nowhere near "random".

@@ -62,3 +62,27 @@ Swarm `smx3m6grc` m3 proved the sharper fact `Σ_y f_y² = |D| + Σ_{h ∈ K∖{
 count `|K| − 1` is needed — errors may cancel across `h`. Countermodels: a `Z₁₀` example with counts `2,0,0,2`
 satisfies the conclusion while the pointwise hypothesis fails. That is a real weakening of a formalised
 hypothesis; the file itself still compiles as shipped (re-elaborated, Lean 4.35.0, exit 0, expected axioms).
+
+## Knot plate, second pass (swarm `smx3m35vq` m6) — and one discrepancy to investigate
+
+Verified against KnotInfo `2026.11.2` (12,966 rows = 12,965 prime knots + unknot; no composite knots anywhere):
+
+* **B10** — `find determinant=3` returns **64 of 12,966** rows ✅ checked here. The card's "the determinant does
+  not identify a knot" holds with room to spare.
+* **B107** — **better than an inference**: KnotInfo's own `geometric_type` field for `8_19` reads
+  `torus knot T(3,4)` ✅ checked here. The card is verified by a database *field*, not by matching three
+  invariants.
+* **B51** — `Δ(t) = Δ(1/t)` verified in **all 12,966 rows**, with the root correspondence under `u = t + 1/t`
+  (unit-circle roots ↔ real roots). Stronger than the single-knot check in Part 1.
+* **B7** — the square knot done properly: `Δ = (1−t+t²)²` with double roots at `e^{±iπ/3}`, and `σ_w ≡ 0`
+  computed from the Seifert matrices of `3_1` and its mirror at 71 phases.
+* **B163** — all eight torus knots satisfy `(p−1)(q−1)/2 = genus = |σ|/2 = #root pairs`.
+
+**DEFECT CANDIDATE, not yet a refutation.** The corpus's 13-crossing counts do not reproduce from the tables:
+the corpus says `2,525 / 84` and `3,085 / 1,960`; the recount gives `2,384 / 26` and `2,918 / 1,793`. Everything
+below 13 crossings reproduces exactly (5 of 5 blind pairs with Table 7 volumes, `354 / 253 / 101`, 11,283 thin
+knots, 17,360 signature-function jumps) and the equal-volume count `1,125` matches. A count of this kind depends
+on **which class is being counted and under what convention**, so this is recorded with both sets of figures and
+flagged for a definition check: either the corpus is wrong at 13 crossings, which is a defect in a paper, or the
+two readings use different statistics, which is a defect in the reading. It should not be smoothed over either
+way.
