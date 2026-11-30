@@ -92,3 +92,47 @@ could yield a *complete* proof of the floor, and Step 3 is what tells us whether
   theorem; without it that system proves nothing. It is a scope fact, already recorded.
 * Do not treat a dual bound as a certificate, or an infeasible primal as a witness. This has already cost one
   member at `m = 2048`.
+
+## Addendum, same day: my own probe corrects Step 1's framing
+
+I ran a quick version of Step 1 myself, with an NNLS implementation validated against a known value
+(the `m = 32` box family returns `ab = 0.889755278` against the expected `0.8897553`). Two results, one of
+which changes how Step 1 should be stated.
+
+**The clean numbers.** Single uniform kernel and the certificate's own box profile, `L = 4`:
+
+| `m` | uniform kernel | box family, `λ ∝ ℓ³` | `ab − 8/9` |
+|---|---|---|---|
+| 8 | `a=1, Φ*=32, b=1`, `ab = 1.000000` | `ab = 0.902344` | `+1.345×10⁻²` |
+| 16 | `ab = 1.000000` | `ab = 0.892334` | `+3.445×10⁻³` |
+| 32 | `ab = 1.000000` | `ab = 0.889755` | `+8.664×10⁻⁴` |
+
+The uniform kernel gives exactly `ab = 1` with `Φ* = n` and `b = 1`, as it must. The box excess falls by
+factors `3.90, 3.98` per doubling of `m` — i.e. `Θ(1/m²)`, consistent with the closed form's `2/(9n²)`.
+
+**What my naive grid did.** Before that, I swept the symmetric simplex on a grid (`m = 4, 6, 8`,
+denominator `12` or `20`) and got a minimum `ab ≈ 3.68` at `m = 8` — while the box mixture at the same `m`
+gives `0.9023`. My grid was not merely coarse, it was *uninformative*: with denominator `12` and `m = 8` it
+did not even contain the uniform kernel. **A minimum over a grid is an upper bound on the infimum and is
+worthless for this question.** Step 1 must therefore produce a *certified lower bound over the whole
+simplex* (interval or Lipschitz arguments on `ab` as a function of the kernels), never a grid minimum. This
+is the mirror image of this project's recurring error: searching a favourable family overstates what one
+has found; searching a poor grid understates it. Both are answers about the search, not about the floor.
+
+**The correction to Step 1's purpose.** Because `ab − 8/9` is `Θ(1/m²)` and comfortably positive at small
+`m` (`1.3×10⁻²` at `m = 8`), a certified small-`m` lower bound is *not* decisive evidence for the floor —
+small `m` is nowhere near the binding regime. What small-`m` certification does buy is narrower and
+sharper:
+
+1. it excludes small-`m` counterexamples outright, and
+2. it lets one ask the question that actually decides the matter: **is `inf ab − 8/9` of the form
+   `c/m²` with a universal `c > 0`?** If some `m` (or some family in `m`) drives the excess negative, the
+   floor is false. If the excess is uniformly `Θ(1/m²)` with `c > 0` independent of the family, the floor
+   reduces to a one-parameter scaling statement, which is a far better target than the product inequality.
+
+So the operative question for the search is not "what is the minimum at `m = 8`" but "**what is the largest
+`c` with `inf ab ≥ 8/9 + c/m²` for all `m`, and does the certificate's family saturate it?**" The
+certificate's family has `c = 8/9`: its excess is `2/(9n²) − 1/(9n⁴)` with `n = m/2`, i.e.
+`8/(9m²) − 16/(9m⁴)`, and the measured values bear that out (`1.345, 3.445, 8.664 ×10⁻²` against the
+formula's `1.389, 3.472, 8.681 ×10⁻²` at `m = 8, 16, 32` — the gap is the `1/m⁴` term). If `8/(9m²)` is the
+true universal constant, the floor follows for every `m` at once.
