@@ -1,0 +1,113 @@
+# State of the work — 30 November 2026
+
+One document, self-contained, for the whole session's findings. Everything below was either verified in this
+workspace or is marked as unverified. The full tree, with every certificate and script, is on branch
+`handoff/erdos30` of `dicipler-pixel/light-ledger-lean`.
+
+---
+
+## 1. Erdős 30 — the upper-bound lane (the floor)
+
+**The claim.** `√(ab) ≥ 2√2/3` for every admissible Hou–Zhao kernel–boundary system — the floor of the
+vector-valued smoothing method. Unrefereed, second-hand, previously untested.
+
+**What is now known.**
+
+* **The number is not a mystery.** The project's certificate is the `n = 512` member of an explicit family
+  whose optimum is closed-form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`,
+  `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`. Hence `2√2/3 = lim γ(n)` exactly, and the certificate's `4.5×10⁻⁷` excess
+  **is** that formula. Re-solved by QP at `n = 2, 3, 4`.
+* **The certificate's boundary vectors are exactly optimal** for its kernels, so a refutation must change the
+  kernels or the weights, not tune `w`.
+* **The floor is a symmetric-kernel statement.** Drop symmetry and `γ = √(2/3) = 0.8165` is reachable — but
+  symmetry is a hypothesis of Theorem 2.1, so that construction carries no theorem. Not a refutation.
+* **Subclasses closed:** `m ≤ 4` with every `R` and `L` (certified `ab ≥ 0.8927`); `m = 5, L = 1` (certified
+  `ab ≥ 0.8921`); `R = 1, m = 4`, all `L`; the fully-tight spectral-factor class.
+* **Two construction routes closed with exact numbers:** proportional boundary lifts give `ab ≥ 1`; the
+  reflected lift has exact optimum `80/81`, flat in `L` (`0.98692` for every `L ≥ 3`).
+* **One route killed as a matter of principle:** per-component arguments. An exact `m = 4, L = 2, R = 2`
+  witness has an admissible mixture at `ab = 0.949` whose components do not individually cover, one of which
+  would score `0.631` alone, and `ab < Σλ a_r b_r` — positive covariance, so "bound each component, then
+  average" points the wrong way.
+* **The claim's three equivalent forms:** `9(m+2S−2N)P ≥ 8`; `Φ ≥ Lm − m/2 + 4m/(9a)`; and the linear family
+  `t·a + b ≥ 2√(8t/9)` for all `t`, tangent at `(a,b) = (4/3, 2/3)`.
+* **A certified improvement of a published constant:** COT's `1.88607` improves to `1.8860636` by an explicit
+  strong WT-triple (`4αβ = 3.5572360752 < 1.88607²`, `k₀ = 482.35 ≤ 483`), verified here in exact rationals.
+* **The first effective version of the project's coefficient:** `h(N) ≤ N^{1/2} + 0.9428094912N^{1/4} + 0.4483`
+  for all `N ≥ 35⁴ = 1 500 625`, by three Bernstein-certified rounds; `0.4455` at `10^8`, `0.4446` at `10^12`.
+  Beats every published row that carries an additive constant, including COT's large-`k` `0.94304N^{1/4}+0.44466`.
+* **A certificate the project built itself:** 16 kernels, 129 covering inequalities, `γ = 0.9432684`, beating
+  Hou–Zhao's certified `0.9434926`; verified from the stored boundary matrix alone.
+
+**What is not known.** The floor itself. Every route tried terminates at `3/2` or at `2` in the relevant
+normalisations; nothing has ever gone below `8/9`; and nothing proves it.
+
+**Retracted in this session.** A `√2 q^{3/2}` gap bound I derived for Singer sets — the substitution was
+invalid (a bound on the largest *linear* gap does not bound the circular gap, which is the complement of the
+cut). A `8/(9m²)` scaling conjecture, refuted by my own `m = 4` number. The claim that the certificate's
+family saturates the optimum in `m`. And a statement that the multiplier orbit is where the difficulty lies.
+
+---
+
+## 2. Erdős 30 — the gap lane and the projection bound
+
+**The `M(q)` quantity.** For the Singer `(v,k,1)` set `D ⊂ ℤ/v`, `M(q) = max_{d|v} max_{u∈(ℤ/d)*}
+cyc_d(u·π_d(D))`, and every unit image of the Singer ruler has largest gap `≥ M(q)`.
+
+* **Computed for all 56 `p_min = 3` cases**, verified three times independently. Minimum `0.42830009` at
+  **`q = 16`**; mean `0.7414`; median `0.7389`; `q = 277` gives `1.0348` and `q = 409` gives `1.0022`. The
+  tail minima rise with the threshold: `0.590` past `q > 50`, `0.607` past `q > 100`, `0.633` past `q > 200`.
+* **The split `p_min = 3 ⟺ q ≡ 1 (mod 3)` is a theorem**, not a pattern: `v = Φ₃(q)`, so any prime `p ≠ 3`
+  dividing it has `ord_p(q) = 3`, hence `p ≡ 1 (mod 3)`; and `3 ‖ v` exactly when `q ≡ 1 (mod 3)`.
+* **`M(q) ≥ (3/2 − O(1/k))·d*/k`, proved twice** by unrelated mechanisms: `λ = 1` multiplicity packing, and
+  the line-free blocking-set bound (Blokhuis 1994, `3(p+1)/2` for prime `p`). `λ = 1` alone **caps at `3/2`**
+  with an explicit extremal gap multiset, so this route is finished.
+* **Order-2 information is exhausted:** every coverage second moment of every dilate is identical,
+  `Σ_a C_u(a)² = (k+c_d)r + λr(r−1)` for every unit `u` (verified cell by cell). No second-order statistic can
+  distinguish multipliers.
+* **`M(q) ≥ ⌈(d*/k)ln k⌉` is certified for all 98 composite `q ≤ 500`**, with the crossing at
+  `≈1.6(d*/k)ln k`; the predictor `M ≈ (d*/k)(ln k + ln n_eff)`, `n_eff = φ(d*)/|Stab|`, is drift-free with
+  ratio `[0.655, 1.006]`.
+* **The target has moved to finite geometry:** `cyc_d(uπ_d(D)) ≥ r+1` iff `S_u`, an `m`-fold thickening of an
+  arithmetic progression, is **not a blocking set of `PG(2,q)`**. The `ln k` needs three-point data at
+  multiplicative ratios — `Sing(l)` information — which `λ = 1` does not determine.
+
+**Citations used and their status.** Blokhuis 1994 (Combinatorica 14, `3(p+1)/2`, prime `p`) — verified from
+the zbMATH review. Bruen 1971 (`q+√q+1`, **square `q` only**) and Blokhuis–Brouwer 1986 (`q+√(2q)+1` general)
+— verified from the same review. **None of the three papers was opened**; quote them with attribution.
+
+---
+
+## 3. What was checked against the literature, and what the record had wrong
+
+* **Carter–O'Bryant–Tao, read at the PDF.** Their *largest-gap* corollary is not the right tool for a cyclic
+  ruler (it bounds a linear gap, and cutting at the largest gap makes that gap the complement). Their
+  *diameter* corollary, read through `diam = v − Γ`, gives `Γ ≤ 1.89k^{3/2} − k + 1`, which beats the project's
+  Fejér cap from `q = 97` onward. So the Fejér constant `2` is prior art and not the state of the art; it is
+  best only for `2 ≤ q ≤ 96`.
+* **The frontier has a `k`-range.** `0.94349` for all `k` (Hou–Zhao); **`0.94304` for `k ≥ 483`**
+  (COT Corollary 1.2). The record previously called `0.94349` "the frontier" without qualification.
+* **`yang-mills-lean` is public and readable.** `CrossTheorem.gap_transfer_of_nonuniform_tail` exists
+  (`TailGapTransfer.lean:55`), compiles here with axioms `[propext, Classical.choice, Quot.sound]`, and is a
+  three-line real inequality with no Sidon content. The `6/79` citation is discharged and downgraded.
+* **The corpus blocker is lifted.** The owner's 28 concept records are fetched from his public Drive and their
+  text committed under `results/corpus/`. `Connection Energy` is **v15, 94 pages** (Zenodo 23787997), not the
+  one-page `v7` I first read. Neither book and not the 94-page paper mentions the Sidon problem or `2√2/3`.
+* **The transfer-tests package** reproduces exactly (2,319→294 dyadic, 3,166→659 AP, 358/2,517/15,116), with
+  four corrections to how it was described: the `2,867` and `891` sets **overlap in 694** (union 3,064, not
+  3,758); the graded-price counterexample is **pair-labelled**; `16,579` is the row count *after* dropping 26
+  supplier-only rows; and the pass-boundary repair covers the new traces only.
+
+---
+
+## 4. The open items, in priority order
+
+1. **The floor.** The `ln k` cannot come from `λ = 1` (caps at `3/2`), nor from any second-order statistic, nor
+   from a truncated Ramanujan expansion (the `|S| ≥ 3` terms *are* collinearity). It needs three-point data at
+   multiplicative ratios. A first-moment inequality `Σ_u W_r ≥ 1` at `r = (d*/k)ln k` would give `c = 1`.
+2. **The multiplicative-covering dual**, now correctly stated, needs overlap control — the only multiplicative
+   attack available.
+3. **The three 14-mark files** arrived on 30 Nov and are read; the arity-4 bound there does **not** give a
+   four-mark ledger (4-locality is about the decision problem, and the arity-4 counting relaxation is vacuous).
+4. **Attribution** is still blocked for the ~17 papers the Atlas names and the workspace cannot read; the
+   Drive fetch closed most of that gap, not all of it.
