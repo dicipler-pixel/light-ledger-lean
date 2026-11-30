@@ -136,3 +136,28 @@ certificate's family has `c = 8/9`: its excess is `2/(9n²) − 1/(9n⁴)` with 
 `8/(9m²) − 16/(9m⁴)`, and the measured values bear that out (`1.345, 3.445, 8.664 ×10⁻²` against the
 formula's `1.389, 3.472, 8.681 ×10⁻²` at `m = 8, 16, 32` — the gap is the `1/m⁴` term). If `8/(9m²)` is the
 true universal constant, the floor follows for every `m` at once.
+
+## Step 3, first blood: the per-component route is dead (with a scope caveat)
+
+Swarm `smx37s2hz` member m2 produced an exact rational admissible system at `m = 4`, `L = 2`, `R = 2` where
+the mixture satisfies every covering inequality (`min_q C(q) = 1`), has `b = 13283/17496 > 0` and
+`ab = 66415/69984 = 0.949003`, and yet:
+
+* neither component satisfies the covering on its own (component 1 fails at `q = 2, 3`; component 2 at
+  `q = 0, 1, 4, 5`), so no admissible mixture can be reduced to an admissible component;
+* component 2 alone has `a₂b₂ = 4141/6561 = 0.6312 < 8/9`, and violates the tangent form at `t = 1/2`
+  (`a₂/2 + b₂ − 4/3 = −2653/13122 < 0`);
+* and — the sharp part — `ab − Σ_r λ_r a_r b_r = −6721/69984 < 0`. Since `ab = (Σλa_r)(Σλb_r)` and
+  `Σλ a_r b_r = ab + Cov_λ(a_r, b_r)`, this exhibits **positive covariance** between the components'
+  `a` and `b`, which is exactly what makes "prove it componentwise, then average" invalid.
+
+I verified every number independently, in exact rationals, from the raw witness. The obstruction is real:
+per-component product or tangent certificates plus a product-averaging step cannot prove the floor, and the
+mixed covering slack is essential.
+
+**The caveat that keeps this honest.** The witness is `7%` above the floor (`ab − 8/9 = +0.060`) at `L = 2`,
+not near the boundary. A procedure that fails `7%` away is not yet known to fail at `ab → 8/9`; the strong
+version of this no-go would carry positive covariance along a family with `ab → 8/9`. Until that exists, the
+per-component route is dead *as a general strategy* but not proved dead *near the boundary*. And the scope
+m2 states is the right one: joint dual and cross-term arguments are untouched, and nothing here bears on
+whether the floor is true — the witness satisfies it comfortably.
