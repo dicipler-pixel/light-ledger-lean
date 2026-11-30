@@ -2,8 +2,8 @@
 
 Eight members, `moonshotai/kimi-k3.1-pro`, max effort. The brief was to break, confirm or exploit the
 external review's `3/2 + ε` claim, with exact rational certification for anything claiming to beat `2√2/3`.
-Five submissions accepted, three directions abandoned by their own members with reasons that agree with the
-accepted work, two Lean lanes still open when the record was made.
+**The run closed with 8 of 8 members accepted** (one direction each of d1, d2, d3, d4, d5, d8, d9, d11), and
+three directions abandoned by their own members with reasons that agree with the accepted work (d6, d7, d10).
 
 Every submission below was checked here against **independent code**, not against the member's own checker.
 The independent checks are in this directory: `mycheck_m1m8.py`, `mycheck_m3.py`. The members' own
@@ -22,6 +22,7 @@ are not kept here: their files were re-checked from independent copies and now b
 | **m1** | the exponential test's **global optimum**: `λ = 2x*`, `tan x* = x*`, `c_min = cos x* = −0.21723362821122166`; energies `(h+1)(1+h c_min)`; **`h ≤ 4` cannot contradict, `h = 5` (six terms) is the minimum**; and `L_* ≤ 2` for the abstract relaxation | quadrature vs `sinc`; direct double sum vs `(h+1)(1+hc)` at `h = 4,5,8,12`; triangular-hat tiling over 20 001 points; global-min argument checked against `|C(x)| ≤ 1/(2π)` for `x ≥ 2π` |
 | **m8** | the support-level degree-two route **cannot reach `3/2`**: exact unit average, `M(q) ≥ m+2 = (q+5)/3` for `q = 3m+1` prime power, and a **ceiling** — the basic binary quadratic certifies at most `d/s + 1 + o(1)` | re-derived `(avg)` and matched it in 240 random exact cases; reproduced every q=7 number (F,Q)=(14,18)/(14,20), threshold 27 vs Q=35, and the `r = m+2` collapse: threshold 64 = ceiling 64, actual max 58 |
 | **m3** | **the exact residual is gap excess**: `L_0 := #{lines disjoint from S_u(r)} = n·E_u(r)`, `b(S_u(r)) = nr(q+1) − v + n·E_u(r)`, `χ_A(q) = (q−1)nE_u(r)` | built Singer sets by backtracking (**not** via GF(q³)), counted all `v` line intersections by brute force: 328 cases at q=7 and 40 at q=4, every identity holds; m3's three q=7 table rows reproduce exactly |
+| **m7** | the repair audit: (i) the review's support formula `s = k−(n−1)/2` **fails** — `q=32, d=151` gives `s=31` against `30` with a triple fibre, `q=243, d=4561` gives `s=241` against `238` with a quadruple fibre; (iv) the support stabiliser is not `3m`, and not `⟨q⟩` either — at `q=9, d=13` it is `⟨4⟩` of order 6 against `ord_13(9)=3`; (vi) `|B_t| = (φ(d)/φ(d/g))|P_g|` derived and verified exhaustively; (**vii**) `M(q) = max_{p|v} M_{v/p}`; and a **scope counterexample**: the review's headline as literally worded over "any cyclic sets" is false | took m7's five printed Singer sets and certified each myself by exhaustive ordered-difference check (so the sets are certificates, not claims); supports, stabilisers and both fibre histograms reproduce exactly; the AP example `P = sZ` in `Z/s²` verified for `s = 2,3,5,10,100` (all gaps `s`, `G/μ = 1`, `n d/s² = 1`, capacity fails with multiplicity `s`); `M_91 = 19` at `q=16` cross-checks the lane's independent census |
 
 ## What these change
 
@@ -47,6 +48,21 @@ are not kept here: their files were re-checked from independent copies and now b
    The support *coverage* moments are unit-dependent (m8, `18` vs `20`). Both are true; they are moments of
    different statistics. Every past error in this lane came from treating a computed quantity of one chosen
    object as intrinsic.
+5. **The review's headline, as literally worded, is false; the capacity hypothesis is doing the work (m7).**
+   "Any cyclic sets with `s→∞`, `μ→∞`, `n d/s²→1`" admits `P = {0,s,2s,…,(s−1)s}` in `Z/s²`, where every
+   gap is `s`, so `G/μ = 1` while `μ = s → ∞`. It fails the ordered-difference capacity: `P` is a subgroup,
+   so each nonzero multiple of `s` has `s` ordered representations. Both m7 (combinatorial lane) and m4
+   (analytic lane) found this independently. Any future citation of the theorem must carry the capacity
+   hypothesis.
+6. **The census statement is now a consequence, not an observation (m7).** `M_d` is monotone along
+   divisibility (`d₁ | d₂ ⟹ M_{d₁} ≤ M_{d₂}`, because a coarse gap `g` lifts to `(g−1)(d₂/d₁)` fine empty
+   positions and reductions on units are onto), hence `M(q) = max_{p|v} M_{v/p}`. Monotonicity cannot rank
+   the *incomparable* top divisors: at `q=16`, `M_21 = 6`, `M_39 = 7`, `M_91 = 19`, which matches the lane's
+   independently computed census value `M(16) = 19` at `d* = 91`.
+7. **The stabiliser is not determined by `q` (m7).** `ord_d(q) | 3` is all that `q·D = D` gives, and the
+   support stabiliser can be strictly larger than `⟨q⟩`: at `q=9, d=13`, `P = {0,1,3,4,9,10,12}` has
+   `Stab(P) = ⟨4⟩` of order 6 while `ord_13(9) = 3`. So every count of distinct images that used `3m` — or
+   `|⟨q⟩|` — needs recomputing from the actual stabiliser.
 
 ## Abandoned by their own members, with reasons that agree
 

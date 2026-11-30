@@ -201,3 +201,52 @@ geometry can only act on it through coarse size or blocking bounds — which is 
 Szönyi–Weiner Thm 3.5 requires `|B| ≤ 3(q+1)/2 − β`, and a projective triangle attains `3(q+1)/2`): **every
 known size-only blocking or stability theorem stops exactly where the question starts.** The improvement
 beyond `3/2` therefore cannot come from that direction either.
+
+## The repairs, audited (swarm m7): one formula fails, one hypothesis is essential, one count was wrong
+
+m7 rebuilt Singer sets at `q = 4, 7, 9, 16, 32, 243` as trace hyperplanes in verified primitive cubic
+extensions and certified each by the full ordered-difference property. **I did not re-run that construction:
+I took the five printed sets and certified each one myself** with an exhaustive difference check (`k(k−1) =
+v−1`, every nonzero residue exactly once), so each set is a certificate independent of how it was found, and
+recomputed the fibres, supports and stabilisers from them. Files and both checkers:
+[`SWARM_smx3fol7a.md`](SWARM_smx3fol7a.md), `swarm_smx3fol7a/m7/`, `swarm_smx3fol7a/mycheck_m7.py`.
+
+**1. The review's support formula `s = k − (n−1)/2` fails, and not only by a triple fibre.**
+
+| `q, d, n` | fibre histogram | `s` | `k − (n−1)/2` |
+|---|---|---:|---:|
+| `32, 151, 7` | `{0:120, 1:30, 3:1}` | **31** | 30 |
+| `243, 4561, 13` | `{0:4320, 1:240, 4:1}` | **241** | 238 |
+
+Both reproduce exactly on my recount, as do `Σf = k`, `Σf² = k+n−1` and `2(k−s)+1 ≤ n`. The inequality
+`0 ≤ k−s ≤ (n−1)/2` survives — it is what the applicability argument actually needs, and it is now in Lean
+(`results/formal/SingerFibre.lean`) — but the *equality* the review quotes does not, and at `q=243` the
+obstruction is a quadruple fibre, so "triple fibres are the exception" would be the wrong repair.
+
+**2. The headline theorem, as literally worded, is false — the ordered-difference capacity is essential.**
+`P = {0, s, 2s, …, (s−1)s} ⊂ Z/s²` has `|P| = s`, `μ = d/s = s → ∞`, `n d/s² = 1`, and every cyclic gap equal
+to `s`, so `G/μ = 1` for every `s` (verified at `s = 2, 3, 5, 10, 100`). What fails is the capacity: `P` is a
+subgroup, so each nonzero multiple of `s` has exactly `s` ordered representations, against `n = 1`. So the
+theorem needs "every nonzero ordered support difference occurs at most `n` times" as a hypothesis, not as a
+consequence of the parameter asymptotics. m4 reached the same conclusion independently from the analytic lane.
+Cite it with the hypothesis attached.
+
+**3. The stabiliser is not `3m`, and not `⟨q⟩` either.** `q·D = D` gives `ord_d(q) | 3` and nothing more. At
+`q = 9, d = 13` the support `P = {0,1,3,4,9,10,12}` has `Stab(P) = ⟨4⟩` of order **6**, while
+`ord_13(9) = 3`. So counts of distinct images built on `3m`, or on `|⟨q⟩|`, are both wrong in general and must
+come from the actual stabiliser. At `q = 4, d = 7` the stabiliser is `{1,2,4}`, order 3, the case that
+originally refuted `3m = 6`.
+
+**4. Two structures that survive and are now better than they were.**
+
+* `|B_t| = (φ(d)/φ(d/g))|P_g|` for `g = (t,d)`, `t ≠ 0`, verified exhaustively over every subset
+  `P ⊂ Z/d` for `2 ≤ d ≤ 12`; `B_0 = U(d)` if `0 ∈ P` and empty otherwise. Unit multiplication preserves
+  `(p,d)`, which is what makes the gcd strata disjoint.
+* `M_d` is monotone along divisibility: a coarse gap of length `g` lifts to `(g−1)(d₂/d₁)` consecutive empty
+  fine positions, so `G` cannot decrease, and reductions `U(d₂) → U(d₁)` are onto, so
+  `d₁ | d₂ ⟹ M_{d₁} ≤ M_{d₂}`. Hence `M(q) = max_{p|v} M_{v/p}` — the census argmax is a **consequence**.
+  Monotonicity cannot rank *incomparable* top divisors, and it does not need to: at `q = 16` the three top
+  values are `M_21 = 6`, `M_39 = 7`, `M_91 = 19`, and `19` is the lane's independently computed `M(16)`.
+
+**Still not verified anywhere:** the 35-page review itself (only the claims reproduced in the swarm brief were
+available), `ε = 10⁻⁶⁰`, and any reversal of the `d*` argmax. The record says so in the same words m7 used.

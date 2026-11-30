@@ -293,6 +293,10 @@ What the swarm added on top, each checked here against my own code, not the memb
 | **the residual is gap excess, exactly** | lines disjoint from `S_u(r)` number `n·E_u(r)`, `b(S_u(r)) = nr(q+1) − v + n·E_u(r)`, `χ_A(q) = (q−1)nE_u(r)`. So `b > nr(q+1) − v` ⟺ some gap exceeds `r`: the blocking-set form is a **restatement**, not a reduction. |
 | **the support second moment is closed** | unit-dependent (`18` vs `20` at `q=7,d=19`) but capacity-only quadratics certify at most `d/s + 1 + o(1)`, ratio `→ 1 < 3/2`. Not a route to the wall. |
 | **size-only geometry stops where the question starts** | Blokhuis–Brouwer–Szönyi–Weiner Thm 3.5 needs `|B| ≤ 3(q+1)/2 − β`, verified verbatim from the survey; a projective triangle attains `3(q+1)/2`. |
+| **the review's support formula fails** | `s = k−(n−1)/2` gives **31 vs 30** at `q=32, d=151` (triple fibre) and **241 vs 238** at `q=243, d=4561` (quadruple fibre); `0 ≤ k−s ≤ (n−1)/2` survives and is now in Lean |
+| **the headline needs its capacity hypothesis** | "any cyclic sets" is false: `P = sZ ⊂ Z/s²` has `μ = s → ∞`, `n d/s² = 1`, and `G/μ = 1`; it fails ordered-difference capacity with multiplicity `s` |
+| **the stabiliser is not `3m` and not `⟨q⟩`** | at `q=9, d=13`, `Stab(P) = ⟨4⟩` of order 6 against `ord_13(9) = 3`; image counts must use the actual stabiliser |
+| **the census argmax is a consequence** | `d₁ | d₂ ⟹ M_{d₁} ≤ M_{d₂}` (a coarse gap lifts to `(g−1)(d₂/d₁)` empty fine positions), so `M(q) = max_{p|v} M_{v/p}`; at `q=16` the top values are `6, 7, 19`, matching `M(16)=19` |
 
 Abandoned by their own members, with reasons that agree: a direct combinatorial counterexample (d6), a search
 over actual Singer sets for prime `q ≤ 31` (d7), and finite-geometry stability theorems (d10). Record, replays
