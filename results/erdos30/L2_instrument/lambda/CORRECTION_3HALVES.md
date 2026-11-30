@@ -1,0 +1,85 @@
+# Withdrawal: `3/2` is NOT the wall. The block-sum capacity forces a strict improvement
+
+Received 30 Nov: an external review, *Singer-gap proof audit and exact census* (35 pp), prepared for the
+owner. Its headline contradicts the conclusion this lane reached three times over. **It is right.** This file
+records the withdrawal and what survives.
+
+## What we said, and what is true
+
+**We said:** `3/2` is the wall for all pair-difference information — the multiplicity-only packing bound caps
+there, the extremal gap multiset attains it, and three independent routes (multiplicity packing, LP duality
+for order-2 data, moment counting) agreed.
+
+**What is true:** the *gap-multiplicity-only relaxation* does cap at `3/2`, and that statement — including its
+explicit extremiser and its role in explaining the binding divisor — stands. But that relaxation throws away
+most of the available information. **Sums of two, three, four and five consecutive gaps are also ordered
+differences of support points, and they compete for the same per-distance capacity `n`.** Imposing them forces
+a **strict** improvement: there is an absolute `ε > 0` with `lim inf G(P_j)/μ_j ≥ 3/2 + ε` along any sequence
+with `s_j → ∞`, `μ_j = d_j/s_j → ∞`, `n_j d_j/s_j² → 1`.
+
+So our three "confirmations" were three confirmations of the *same* relaxation's ceiling, not independent
+evidence about the problem. That is the propagation failure this project keeps producing, in its most
+expensive form: agreeing routes were agreeing about a weakened object.
+
+## The argument, which I checked
+
+I verified the arithmetic of the final step and the logic of the induction; the numerics and the census below
+are the review's, spot-checked here.
+
+1. Rescale gaps by `μ_j` and pass to a stationary limit process `X_i ∈ [0, 3/2]`, `EX_i = 1` (compactness).
+2. Each `r`-step block sum, `r ≤ 5`, is an ordered difference of support points, so the laws `ν_r` of `S_r`
+   satisfy `ν_1 + ⋯ + ν_h ≤ Lebesgue` for `1 ≤ h ≤ 5`.
+3. Hence `ν_1 = Unif[1/2, 3/2]` — the largest mean of a density `≤ 1` on `[0,3/2]` is `1` — and inductively
+   `ν_r = Unif[r−1/2, r+1/2]` for `r ≤ 5`. (Each gap is `≥ 1/2` a.s. by stationarity, so `S_r ≥ r/2`; the
+   earlier laws saturate Lebesgue on `[1/2, r−1/2]`, so `ν_r` has no mass there; the minimum mean of a
+   density `≤ 1` above `r−1/2` is `r`, attained only by the uniform law.)
+4. With `Z_j = exp(3πi(S_j − j))`, `0 ≤ E|Σ_{j=0}^{5} Z_j|² = 6 + 30·(−2/(3π)) = 6 − 20/π < 0`,
+   since `20/π ≈ 6.366 > 6`. Contradiction.
+
+The positive-definite contradiction is genuine: `6 − 20/π` is negative, and the off-diagonal value
+`∫_{−1/2}^{1/2} e^{3πit} dt = −2/(3π)` is exactly what the uniform comparison gives.
+
+**Strength and weakness of it.** Qualitative and asymptotic: an absolute `ε` exists, the quantitative addendum
+gives `ε = 10⁻⁶⁰`, and **no effective threshold in `q`** is supplied. So this is a correction to a claimed
+barrier, not a useful estimate — and emphatically not a logarithmic bound.
+
+## Where the logarithm still is not
+
+The review is explicit, and I agree: the limiting aggregate capacity conditions admit
+
+$$X_i = 1 + U_{i+1} - U_i,\qquad U_i \text{ i.i.d. uniform on } [0,1],$$
+
+a stationary mean-one process with gaps in `[0,2]` whose block-sum densities sum to at most Lebesgue. So the
+block-sum relaxation **by itself cannot force an unbounded, hence cannot force a logarithmic, gap**. The `ε` is
+real but bounded; the logarithm needs finite incidence or algebraic information, exactly as the review says.
+
+## Four things we had wrong, beyond the ceiling
+
+1. **Support-level second moments are NOT unit-invariant.** We recorded (from m7's identity) that every
+   coverage second moment of every dilate is identical. That is true for the **multiset** `f` — and false for
+   the **support** `1_P`. Verified here at `q = 7`, `d = 19`, `P = {0,8,10,12,13,15,18}`:
+   `Σ_a N_1(a)² = 18` but `Σ_a N_4(a)² = 20` for `N_u(a) = |uP ∩ {a,a+1}|`. So the level-2 route is **open
+   for the support**, and the review shows a degree-2 argument already works: at `q = 7, d = 19, r = 3` the
+   multiset has `ΣC = 24`, `ΣC² = 48`, `C ≤ 4`, and `Σ_a (C−1)(4−C) = −48 + 5·24 − 4·19 = −4 < 0` forces an
+   empty three-window, well beyond the first-moment pigeonhole radius.
+2. **"No moment argument can ever work" is false in general.** It holds for the specific truncated relaxation
+   m3 and m1 analysed. With the finite upper support bound, degree 2 suffices.
+3. **My Ramanujan bound was wrong.** I recorded `|c_d(n)| ≤ τ(d)`; the truth is `|c_d(n)| ≤ (d,n)`, and
+   `c_91(13) = −12` against `τ(91) = 4` refutes the former outright.
+4. **The stabiliser is not `3m`, and `t = ln k` not `2 ln k`.** `q·D = D` gives `ord_d(q) | 3`, not `3m`; at
+   `q = 4, d* = 7` the support stabiliser is `{1,2,4}`, order 3, against `3m = 6` (verified). So the
+   `n_eff = φ(d*)/|Stab|` predictor's *basis* was wrong even where its fit was good. And `t = rk/d = ln k` at
+   `r = (d/k)\ln k`; the factor 2 belongs to the different scale `(d/k)\ln d`.
+
+## What survives unchanged
+
+* `M(q) ≥ (3/2 − O(1/k))·d*/k` — proved, and now understood as the ceiling of the *weaker* relaxation.
+* `M(q) ≥ ⌈β(q)/p_min⌉` from line-free blocking sets (Blokhuis 1994, `3(p+1)/2` for prime `p`), with a much
+  better line-freeness proof than we had: `S_u(r)` contains no line whenever `2r−1 < d`, since a line inside
+  would force `ℤ/d = u(P−P) ⊆ J_r − J_r` while `|J_r − J_r| ≤ 2r−1`.
+* `M(q) ≥ ⌈(d*/k)\ln k⌉` for all 98 composite `q ≤ 500`; the census agrees with ours row for row where they
+  overlap (`M/L ∈ [1.2196, 3.1022]` over the 98, minimum at `q = 47`; within the 56, minimum `1.2528` at
+  `q = 16` — which reproduces our `0.4283` under `L ≈ (q/3)\ln q`).
+* The exact finite-geometry reduction and the cubic characteristic polynomial
+  `χ_A(t) = t³ − Nt² + b(S)t + N − 1 − b(S)`, with the number of missing lines `= χ_A(q)/(q−1)`. This makes the
+  residual target exact: there must be a unit `u` with `b(S_u(r)) > nr(q+1) − v` at `r ≈ c(d*/k)\ln k`.
