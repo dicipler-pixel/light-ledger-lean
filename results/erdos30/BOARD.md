@@ -298,6 +298,17 @@ Abandoned by their own members, with reasons that agree: a direct combinatorial 
 over actual Singer sets for prime `q ≤ 31` (d7), and finite-geometry stability theorems (d10). Record, replays
 and the independent checks: [`L2_instrument/lambda/SWARM_smx3fol7a.md`](L2_instrument/lambda/SWARM_smx3fol7a.md).
 
+## Live: swarm `smx3gqycu` on the floor's next step (started 30 Nov, results pending)
+
+8 members, `deepseek/deepseek-v4.1-flash`, max effort, 150 min, running when this record was written.
+Question: extend the certified `m <= 4` theorem to `m = 5` and `m = 6` over the **whole** class
+(`R <= floor(m/2)`, `L in {1,2,3}`, all symmetric kernels, all weights, all covering-feasible `w`) — either a
+certified lower bound `ab >= c_m > 8/9`, or an exact rational refutation `ab < 8/9`, which would be the
+highest-value result in the tree. The template it must extend is the `m=4` moment argument (`P = 4ν − 2μ + 1/2`,
+affine in `(μ,ν)`, exact rational rectangles); at `m = 5, 6` `P` is quadratic in the kernel parameters, so the
+template does not transfer for free. Two live traps it was told about: `inf ab(m) != 8/9 + 8/(9m²)` (refuted at
+`m=4` by `0.9276 < 0.9444`), and a search over a family or a grid bounds the infimum from **above** only.
+
 ## Closed: L1 — the analytic bound, at its own ceiling
 
 `F(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`. State of the art **`c ≤ 0.9428095`**, a November certificate I
