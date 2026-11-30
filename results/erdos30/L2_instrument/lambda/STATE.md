@@ -761,7 +761,7 @@ already read 55/56. Corrected in place.
 ### The prize-facing status of this lane, stated once
 
 With `h(N) = max{k : G(k) ≤ N−1}` and `G(k) = k² − s_k`, cutting `Z_v` at a gap of length `Γ` leaves
-`k` marks in an interval of length `v − Γ`, so `s_k ≥ Γ + k − 2`. Therefore:
+`k` marks of diameter `v − Γ`, so `s_k ≥ Γ + k − 1`. Therefore:
 
 * `Γ ≥ c q ln q` gives `s_k ≥ c k ln k` — a **lower** bound on the saving, which is the
   prize-*consistent* side (`k ln k = k^{1+o(1)}`);

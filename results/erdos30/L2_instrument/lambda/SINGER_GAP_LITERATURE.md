@@ -38,7 +38,7 @@ most `O(n^{3/4} log n)`, the log removable "with a little more care"; and the re
    strong form. Nothing in the lane is a re-derivation of a known theorem, and nothing in it can be
    dismissed as classical.
 3. **The bridge to the saving is a citable statement, not only our construction.** Cutting at a gap of
-   length `Γ` leaves `k` marks in an interval of length `v − Γ + 1`, so `s_k ≥ Γ + k − 2`. With the
+   length `Γ` leaves `k` marks of diameter `v − Γ`, so `s_k ≥ Γ + k − 1`. With the
    literature's `Γ ≥ q + √q − 1` this already gives `s_k ≥ q + √q + k − 3 ≈ 2k`, i.e. the known
    `h(N) ≥ (1−o(1))√N` with an explicit linear saving. Every improvement of the *proved* gap is an
    improvement of the *proved* saving, and a proof of `Γ ≥ c q ln q` gives `s_k ≥ c k ln k`.

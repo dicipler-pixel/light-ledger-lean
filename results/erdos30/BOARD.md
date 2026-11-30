@@ -306,7 +306,7 @@ at two orders beyond the window, `q = 167` and `q = 419`
 holds** and none of that touches `c ≤ 1`.
 
 **But the lane is not prize-facing, and that is now written down.** With `s_k = k² − G(k)`, cutting
-`Z_v` at a gap of length `Γ` gives `s_k ≥ Γ + k − 2`. Everything this lane can prove is a **lower**
+`Z_v` at a gap of length `Γ` gives `s_k ≥ Γ + k − 1`. Everything this lane can prove is a **lower**
 bound on the saving — the prize-consistent side. Erdős 30 needs the **upper** bound
 `s_k ≤ k^{1+o(1)}`, and the best known is `O(k^{3/2})` (Erdős–Turán/Lindström, `k ≤ √L + L^{1/4} + 1`,
 constant down to 0.98183). So: the lane can produce a theorem about Singer rulers (a gap

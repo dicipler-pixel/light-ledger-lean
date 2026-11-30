@@ -109,3 +109,39 @@ Three live questions, in decreasing order of how much they could move:
 *Nothing here implies the prize is near. The best `c` is `0.9435` where the prize needs `0`; the best `s_k`
 is `1.89k^{3/2}` where the prize needs `k^{1+o(1)}`. The methods are closed at positive constants, and the
 honest reading of §4 is that the current family is finished at `2√2/3` if the unrefereed floor holds.*
+
+## 7. What the Carter–O'Bryant–Tao paper actually says (read from the PDF, 34 pp, 26 Oct 2026)
+
+Downloaded and read, because a member quoted it second-hand. The framework is **WT-triples** (Definition
+2.1: `υσ α β` with random window/table functions `w,t`, `∫w = 1`, `E[w*~w] ≥ 0`, `E‖t‖² ≤ σ+α`,
+`E‖w‖² ≤ β`, `E[w*t] ≥ 1`, and "strong" = both nonnegative).
+
+* **Theorem 2.3** (diameter, any `γ`): `diam(A) ≥ (k²/γ)(1/(1 + (k−γ)k^{−3/2}√(αβ)) − √(αβ)/√k) − 1`, so the
+  `N^{1/4}` coefficient is `2√(αβ)`. Lemma 2.2 gives three strong WT-triples: `(1,1,1)`,
+  `(3, 1.630563, 0.547610)`, `(10, 0.944814, 0.941259)` — with `2√(αβ) = 2`, `1.88989`, `1.88607`.
+* **Corollary 1.1/1.2**: `k ≤ N^{1/2} + 0.945N^{1/4} + 0.447` for all `k`, and
+  `k ≤ N^{1/2} + 0.94304N^{1/4} + 0.44466` for `k ≥ 483` — the latter because `1.88607/2 = 0.943035`.
+* **Theorem 2.5** (largest gap, not "Theorem 1.6"): for a strong WT-triple and `k ≥ 4(1+υ√(β/(2(α+υ))))²`,
+  `max_i (a_{i+1}−a_i) ≤ (√(8β(α+υ)) − b)k^{3/2}/γ + 2`. **Corollary 1.6** is the `(1,1,1)` case: `(4−b)k^{3/2}/γ+2`
+  for `k ≥ max{9, 2γ+2}`. The authors note the constant 4 can be "slightly improved" (they compute 1.954 at
+  `b = 2` versus the theorem's 2) and that **Conjecture 4.1** would give a `√2` saving.
+* **Theorem 5.5**: `(α+2υ)β ≥ 3` and `(α+υ)β ≥ 2`, both tight, whence `√(8β(α+υ)) ≥ 4` — so **Corollary 1.6
+  cannot be improved by a better WT-triple than `(1,1,1)`.** That is a proved no-go inside their family, and it
+  is what m1 re-derived; credit Theorem 5.5.
+* **Theorem 5.4**: `αβ > 1/2`, so `2√(αβ) > √2` — the framework provably cannot give `b_∞ = 0`.
+* **Conjecture 5.2/5.3**: every WT-triple has `2√(αβ) ≳ 1.886`, and the authors write that "obtaining
+  significantly better bounds on the diameter of Sidon sets must probably be done by another method".
+
+**Why this matters for this project.** `2√(αβ)` is the same quantity as Hou–Zhao's `γ` (both are the
+`N^{1/4}` coefficient), the two frameworks reach the same value `≈ 0.9430–0.9435`, and the authors *conjecture*
+their family floors at `1.886/2 = 0.943`. So the independent literature expectation is that this whole
+direction bottoms out near **0.943**, not at the project's claimed `2√2/3 = 0.9428`. The project's floor claim
+is therefore not just unverified — it is *below* what the paper's own conjecture suggests is reachable, which
+makes the swarm's Target A sharper: a certified system below `0.943` would contradict Conjecture 5.3, and
+settling the floor near `0.9428` would extend that conjecture.
+
+**And the bridge, corrected.** Since `diam = v − Γ` for the cut circle, `s_k = k² − G(k) ≥ Γ + k − 1` (not
+`Γ + k − 2`: `q = 2` gives `Γ = 4`, `s_3 = 6 = 4+3−1`). Fixed in `BOARD.md`, `STATE.md` §20 and
+`SINGER_GAP_LITERATURE.md`, all three of which carried the short form. So `Γ ≥ c q ln q` gives
+`s_k ≥ c k ln k + k − 1`, and the gap between the two literatures' `4k^{3/2}` (largest gap, COT) and
+`1.886k^{3/2}` (diameter, COT) is a factor `2.12` — the largest-gap statement is the weaker of the two.
