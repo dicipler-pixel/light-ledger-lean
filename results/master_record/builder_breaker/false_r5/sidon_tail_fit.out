@@ -1,0 +1,36 @@
+orbit law against the dilate null (seed means, round-4 break), x = 8..20:
+  S 2048: law/dilate-null [1.003 0.998 1.003 0.939]
+  B 2048: law/dilate-null [1.001 0.997 0.99  0.941]
+  S 4096: law/dilate-null [0.991 0.985 0.973 0.967]
+  B 4096: law/dilate-null [0.999 0.993 0.966 1.032]
+fit on Singer 2048 (x = 8..20, weights = counts): alpha = +0.0736, beta = 7.585e-04 per squared mean gap
+H0 beta fixed: chi-square over 5 test sets x 4 points (x = 8..20) = 183.8 (20 points; null with no Sidon term: see below)
+    B 2048: predicted [5410.8, 908.0, 132.3, 17.6, 2.1] observed [5281, 921, 139, 17, 1] z [-1.8, 0.4, 0.6, -0.2, -0.8]
+    S 4096: predicted [12866.9, 2214.8, 335.3, 46.4, 5.7] observed [12572, 2199, 357, 42, 9] z [-2.6, -0.3, 1.2, -0.6, 1.4]
+    B 4096: predicted [12705.0, 2190.2, 332.5, 46.2, 5.7] observed [12629, 2341, 351, 48, 6] z [-0.7, 3.2, 1.0, 0.3, 0.1]
+    S 8192: predicted [67667.7, 11834.7, 1835.2, 261.1, 33.3] observed [65877, 12203, 2017, 315, 52] z [-6.9, 3.4, 4.2, 3.3, 3.2]
+    B 8192: predicted [79879.4, 13979.3, 2170.5, 309.4, 39.6] observed [78215, 14536, 2309, 352, 51] z [-5.9, 4.7, 3.0, 2.4, 1.8]
+H1 beta*q fixed: chi-square over 5 test sets x 4 points (x = 8..20) = 662.7 (20 points; null with no Sidon term: see below)
+    B 2048: predicted [5410.8, 908.0, 132.3, 17.6, 2.1] observed [5281, 921, 139, 17, 1] z [-1.8, 0.4, 0.6, -0.2, -0.8]
+    S 4096: predicted [13183.1, 2339.1, 369.5, 54.0, 7.1] observed [12572, 2199, 357, 42, 9] z [-5.3, -2.9, -0.7, -1.6, 0.7]
+    B 4096: predicted [13017.2, 2313.1, 366.4, 53.8, 7.1] observed [12629, 2341, 351, 48, 6] z [-3.4, 0.6, -0.8, -0.8, -0.4]
+    S 8192: predicted [70176.7, 12845.0, 2122.9, 327.8, 46.2] observed [65877, 12203, 2017, 315, 52] z [-16.2, -5.7, -2.3, -0.7, 0.8]
+    B 8192: predicted [82841.3, 15172.7, 2510.8, 388.5, 55.0] observed [78215, 14536, 2309, 352, 51] z [-16.1, -5.2, -4.0, -1.9, -0.5]
+H2 beta*q/m fixed: chi-square over 5 test sets x 4 points (x = 8..20) = 601.3 (20 points; null with no Sidon term: see below)
+    B 2048: predicted [5410.8, 908.0, 132.3, 17.6, 2.1] observed [5281, 921, 139, 17, 1] z [-1.8, 0.4, 0.6, -0.2, -0.8]
+    S 4096: predicted [13154.0, 2327.5, 366.3, 53.3, 7.0] observed [12572, 2199, 357, 42, 9] z [-5.1, -2.7, -0.5, -1.5, 0.8]
+    B 4096: predicted [12988.5, 2301.7, 363.2, 53.1, 7.0] observed [12629, 2341, 351, 48, 6] z [-3.2, 0.8, -0.6, -0.7, -0.4]
+    S 8192: predicted [70022.0, 12781.3, 2104.3, 323.4, 45.3] observed [65877, 12203, 2017, 315, 52] z [-15.7, -5.1, -1.9, -0.5, 1.0]
+    B 8192: predicted [82658.7, 15097.5, 2488.8, 383.2, 53.9] observed [78215, 14536, 2309, 352, 51] z [-15.5, -4.6, -3.6, -1.6, -0.4]
+no Sidon term (pure orbit law), same 20 points: chi-square 37.8
+
+alpha = 0 fit on Singer 2048 (x = 12..20): beta = 3.185e-04
+  H0 beta fixed: chi-square (20 points) 179.7 | B2048 [1.5, 0.7, 0.1, -0.6] ; S4096 [2.5, 0.1, 0.4, -1.3] ; B4096 [4.4, 3.7, 0.3, -0.5] ; S8192 [4.8, 4.5, 2.5, 1.5] ; B8192 [6.8, 5.9, 1.1, 0.5]
+  H1 beta*q fixed: chi-square (20 points) 43.6 | B2048 [1.5, 0.7, 0.1, -0.6] ; S4096 [1.3, -0.9, -0.3, -1.7] ; B4096 [3.3, 2.6, -0.5, -0.9] ; S8192 [0.8, 0.7, -0.3, -0.2] ; B8192 [2.5, 1.8, -1.8, -1.3]
+pooled real/null at x = 16 and 20 (counts summed):
+  S 2048: 0.821  (Poisson sd 0.080)
+  B 2048: 0.910  (Poisson sd 0.076)
+  S 4096: 0.914  (Poisson sd 0.048)
+  B 4096: 0.921  (Poisson sd 0.048)
+  S 8192: 0.972  (Poisson sd 0.020)
+  B 8192: 0.938  (Poisson sd 0.019)
