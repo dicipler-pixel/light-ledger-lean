@@ -1,0 +1,17 @@
+k=   10 N^3/4   u=    20  old floor/u 0.0687  joint floor/u 0.0958  ratio 1.39
+k=   10 2N^3/4  u=    41  old floor/u 0.0731  joint floor/u 0.1226  ratio 1.68
+k=   20 N^3/4   u=    69  old floor/u 0.0395  joint floor/u 0.0648  ratio 1.64
+k=   20 2N^3/4  u=   138  old floor/u 0.0513  joint floor/u 0.0875  ratio 1.71
+k=   28 N^3/4   u=   119  old floor/u 0.0339  joint floor/u 0.0575  ratio 1.70
+k=   28 2N^3/4  u=   238  old floor/u 0.0477  joint floor/u 0.0792  ratio 1.66
+k=   29 N^3/4   u=   125  old floor/u 0.0343  joint floor/u 0.0584  ratio 1.70
+k=   29 2N^3/4  u=   250  old floor/u 0.0485  joint floor/u 0.0804  ratio 1.66
+k=  138 N^3/4   u=  1497  old floor/u 0.0162  joint floor/u 0.0259  ratio 1.60
+k=  138 2N^3/4  u=  2994  old floor/u 0.0296  joint floor/u 0.0424  ratio 1.43
+k=  606 N^3/4   u= 14462  old floor/u 0.0091  joint floor/u 0.0126  ratio 1.39
+k=  606 2N^3/4  u= 28924  old floor/u 0.0166  joint floor/u 0.0229  ratio 1.39
+k= 2046 N^3/4   u= 91415  old floor/u 0.0051  joint floor/u 0.0070  ratio 1.38
+k= 2046 2N^3/4  u=182831  old floor/u 0.0098  joint floor/u 0.0133  ratio 1.35
+k= 3792 N^3/4   u=231963  old floor/u 0.0037  joint floor/u 0.0052  ratio 1.39
+k= 3792 2N^3/4  u=463926  old floor/u 0.0076  joint floor/u 0.0099  ratio 1.30
+ratio joint/old over 64 readings: min 1.28 median 1.64 max 1.72; largest joint floor/u 0.1226

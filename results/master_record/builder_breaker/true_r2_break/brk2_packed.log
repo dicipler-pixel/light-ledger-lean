@@ -1,0 +1,7 @@
+k=10 Nmax=  72 | optimum theta 0.255 (c=0.92) | packed seeds 0, min theta - | best found theta 0.255 at u=24, N=56, c=0.92, Sidon=True; EDGE/u 0.255 LAG/u 0.000 INT/u 0.104; end gaps [1, 5, 2, 12] (mean gap 6.1)
+k=12 Nmax= 107 | optimum theta 0.306 (c=0.90) | packed seeds 0, min theta - | best found theta 0.306 at u=32, N=86, c=0.90, Sidon=True; EDGE/u 0.306 LAG/u 0.000 INT/u 0.107; end gaps [2, 4, 9, 1] (mean gap 7.7)
+k=14 Nmax= 150 | optimum theta 0.296 (c=0.80) | packed seeds 0, min theta - | best found theta 0.296 at u=38, N=128, c=0.80, Sidon=True; EDGE/u 0.296 LAG/u 0.000 INT/u 0.374; end gaps [4, 2, 5, 23] (mean gap 9.8)
+k=16 Nmax= 199 | optimum theta 0.600 (c=0.73) | packed seeds 0, min theta - | best found theta 0.600 at u=53, N=178, c=0.73, Sidon=True; EDGE/u 0.371 LAG/u 0.229 INT/u 0.138; end gaps [1, 3, 9, 5] (mean gap 11.8)
+k=18 Nmax= 256 | optimum theta 0.282 (c=0.85) | packed seeds 0, min theta - | best found theta 0.282 at u=57, N=217, c=0.85, Sidon=True; EDGE/u 0.282 LAG/u 0.000 INT/u 0.251; end gaps [2, 8, 11, 13] (mean gap 12.7)
+k=20 Nmax= 319 | optimum theta 0.311 (c=0.77) | packed seeds 0, min theta - | best found theta 0.311 at u=75, N=284, c=0.77, Sidon=True; EDGE/u 0.311 LAG/u 0.000 INT/u 0.339; end gaps [1, 7, 24, 6] (mean gap 14.9)
+k=24 Nmax= 469 | optimum theta 0.403 (c=0.74) | packed seeds 0, min theta - | best found theta 0.403 at u=101, N=426, c=0.74, Sidon=True; EDGE/u 0.403 LAG/u 0.000 INT/u 0.288; end gaps [9, 24, 22, 19] (mean gap 18.5)

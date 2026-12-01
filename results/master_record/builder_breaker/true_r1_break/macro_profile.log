@@ -1,0 +1,11 @@
+optima 6-28       n= 22 outer10% share mean 0.379 (min 0.250 max 0.571) | outer25% mean 0.593
+records 29-300    n= 89 outer10% share mean 0.239 (min 0.200 max 0.379) | outer25% mean 0.525
+records 301-3999  n= 52 outer10% share mean 0.204 (min 0.193 max 0.220) | outer25% mean 0.504
+Singer q=61 largest-gap cut: outer10% 0.219 outer25% 0.509 | shortest 0.8k window: outer10% 0.256 outer25% 0.539
+Singer q=101 largest-gap cut: outer10% 0.212 outer25% 0.505 | shortest 0.8k window: outer10% 0.242 outer25% 0.528
+interior marks only, optima 6-28       outer10% share mean 0.275 (flat 0.200)
+interior marks only, records 29-300    outer10% share mean 0.221 (flat 0.200)
+interior marks only, records 301-3999  outer10% share mean 0.202 (flat 0.200)
+k=9 interior outer10%: optimum 0.286, all rulers to G+extra mean 0.300
+k=10 interior outer10%: optimum 0.250, all rulers to G+extra mean 0.312
+k=11 interior outer10%: optimum 0.278, all rulers to G+extra mean 0.316

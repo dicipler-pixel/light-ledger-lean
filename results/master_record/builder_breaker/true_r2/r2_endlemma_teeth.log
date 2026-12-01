@@ -1,0 +1,10 @@
+non-Sidon packed ends N=3000 k=54 u=405: EDGE_L=4.16  bound=3.05
+non-Sidon packed ends N=20000 k=141 u=1681: EDGE_L=2.96  bound=10.54
+non-Sidon packed ends N=60000 k=244 u=3833: EDGE_L=6.11  bound=20.49
+packed non-Sidon sets below the Sidon end bound: 2 of 3
+rec28    u=N^3/4=    119  Sidon end bound per wall 2.0  (x2 = 0.0339 u, 0.17 sqrtN)   measured EDGE 50.3 (0.423 u)
+rec89    u=N^3/4=    747  Sidon end bound per wall 7.6  (x2 = 0.0204 u, 0.18 sqrtN)   measured EDGE 215.6 (0.289 u)
+rec293   u=N^3/4=   4785  Sidon end bound per wall 28.5  (x2 = 0.0119 u, 0.20 sqrtN)   measured EDGE 1694.0 (0.354 u)
+rec833   u=N^3/4=  23479  Sidon end bound per wall 93.6  (x2 = 0.0080 u, 0.23 sqrtN)   measured EDGE 11183.0 (0.476 u)
+rec2046  u=N^3/4=  91415  Sidon end bound per wall 231.4  (x2 = 0.0051 u, 0.23 sqrtN)   measured EDGE 55039.6 (0.602 u)
+rec3792  u=N^3/4= 231963  Sidon end bound per wall 431.9  (x2 = 0.0037 u, 0.23 sqrtN)   measured EDGE 119285.6 (0.514 u)

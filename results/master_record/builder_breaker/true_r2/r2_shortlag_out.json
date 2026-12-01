@@ -1,0 +1,1706 @@
+[
+{
+"name": "opt6",
+"kind": "optimal",
+"k": 6,
+"N": 18,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.4316666666666668
+},
+{
+"name": "opt7",
+"kind": "optimal",
+"k": 7,
+"N": 26,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.46153846153846156
+},
+{
+"name": "opt8",
+"kind": "optimal",
+"k": 8,
+"N": 35,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.4389233954451344
+},
+{
+"name": "opt9",
+"kind": "optimal",
+"k": 9,
+"N": 45,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.3928181108508976
+},
+{
+"name": "opt10",
+"kind": "optimal",
+"k": 10,
+"N": 56,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.36904761904761874
+},
+{
+"name": "opt11",
+"kind": "optimal",
+"k": 11,
+"N": 73,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.4623287671232877
+},
+{
+"name": "opt12",
+"kind": "optimal",
+"k": 12,
+"N": 86,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.3990402362495384
+},
+{
+"name": "opt13",
+"kind": "optimal",
+"k": 13,
+"N": 107,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5117647058823526
+},
+{
+"name": "opt14",
+"kind": "optimal",
+"k": 14,
+"N": 128,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.546413352272727
+},
+{
+"name": "opt15",
+"kind": "optimal",
+"k": 15,
+"N": 152,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5973531757200491
+},
+{
+"name": "opt16",
+"kind": "optimal",
+"k": 16,
+"N": 178,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6386247959281666
+},
+{
+"name": "opt17",
+"kind": "optimal",
+"k": 17,
+"N": 200,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.580794309425015
+},
+{
+"name": "opt18",
+"kind": "optimal",
+"k": 18,
+"N": 217,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.43559510567297
+},
+{
+"name": "opt19",
+"kind": "optimal",
+"k": 19,
+"N": 247,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.46812773692472903
+},
+{
+"name": "opt20",
+"kind": "optimal",
+"k": 20,
+"N": 284,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5544007263021593
+},
+{
+"name": "opt21",
+"kind": "optimal",
+"k": 21,
+"N": 334,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7277537947361093
+},
+{
+"name": "opt22",
+"kind": "optimal",
+"k": 22,
+"N": 357,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6192485914972591
+},
+{
+"name": "opt23",
+"kind": "optimal",
+"k": 23,
+"N": 373,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.4718610056961228
+},
+{
+"name": "opt24",
+"kind": "optimal",
+"k": 24,
+"N": 426,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5802758261774658
+},
+{
+"name": "opt25",
+"kind": "optimal",
+"k": 25,
+"N": 481,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6855203009049164
+},
+{
+"name": "opt26",
+"kind": "optimal",
+"k": 26,
+"N": 493,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5232065265145844
+},
+{
+"name": "opt27",
+"kind": "optimal",
+"k": 27,
+"N": 554,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6083843561973529
+},
+{
+"name": "opt28",
+"kind": "optimal",
+"k": 28,
+"N": 586,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5664856935808128
+},
+{
+"name": "rec29",
+"kind": "record",
+"k": 29,
+"N": 624,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5149212233549582
+},
+{
+"name": "rec36",
+"kind": "record",
+"k": 36,
+"N": 1006,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5478970330378244
+},
+{
+"name": "rec38",
+"kind": "record",
+"k": 38,
+"N": 1147,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6192305707829145
+},
+{
+"name": "rec40",
+"kind": "record",
+"k": 40,
+"N": 1283,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6280553621510238
+},
+{
+"name": "rec41",
+"kind": "record",
+"k": 41,
+"N": 1306,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.46326975729732184
+},
+{
+"name": "rec42",
+"kind": "record",
+"k": 42,
+"N": 1398,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5466092778182113
+},
+{
+"name": "rec43",
+"kind": "record",
+"k": 43,
+"N": 1508,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6613334744749801
+},
+{
+"name": "rec44",
+"kind": "record",
+"k": 44,
+"N": 1597,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7019792121363411
+},
+{
+"name": "rec46",
+"kind": "record",
+"k": 46,
+"N": 1704,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5654567928441269
+},
+{
+"name": "rec47",
+"kind": "record",
+"k": 47,
+"N": 1805,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.625008426046038
+},
+{
+"name": "rec48",
+"kind": "record",
+"k": 48,
+"N": 1888,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6261546523441648
+},
+{
+"name": "rec49",
+"kind": "record",
+"k": 49,
+"N": 1959,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5916799439004646
+},
+{
+"name": "rec50",
+"kind": "record",
+"k": 50,
+"N": 2095,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7013070143274888
+},
+{
+"name": "rec51",
+"kind": "record",
+"k": 51,
+"N": 2191,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7156594771587973
+},
+{
+"name": "rec52",
+"kind": "record",
+"k": 52,
+"N": 2271,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6900370775813521
+},
+{
+"name": "rec53",
+"kind": "record",
+"k": 53,
+"N": 2348,
+"lag_over_N": 0.033646395277304564,
+"best_bound_over_N": 0.6673613585114233
+},
+{
+"name": "rec54",
+"kind": "record",
+"k": 54,
+"N": 2374,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5228580824992936
+},
+{
+"name": "rec59",
+"kind": "record",
+"k": 59,
+"N": 2912,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6134905193279134
+},
+{
+"name": "rec60",
+"kind": "record",
+"k": 60,
+"N": 3020,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6191223273885307
+},
+{
+"name": "rec61",
+"kind": "record",
+"k": 61,
+"N": 3135,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6327182925092459
+},
+{
+"name": "rec62",
+"kind": "record",
+"k": 62,
+"N": 3216,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5888245489345256
+},
+{
+"name": "rec65",
+"kind": "record",
+"k": 65,
+"N": 3594,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.650770968901323
+},
+{
+"name": "rec67",
+"kind": "record",
+"k": 67,
+"N": 3820,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6386126809973032
+},
+{
+"name": "rec68",
+"kind": "record",
+"k": 68,
+"N": 3957,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6604281397393043
+},
+{
+"name": "rec70",
+"kind": "record",
+"k": 70,
+"N": 4218,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6775660422882838
+},
+{
+"name": "rec71",
+"kind": "record",
+"k": 71,
+"N": 4331,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6615901614420132
+},
+{
+"name": "rec72",
+"kind": "record",
+"k": 72,
+"N": 4474,
+"lag_over_N": 0.01220686179388687,
+"best_bound_over_N": 0.6785509140434849
+},
+{
+"name": "rec73",
+"kind": "record",
+"k": 73,
+"N": 4514,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5870050320653781
+},
+{
+"name": "rec74",
+"kind": "record",
+"k": 74,
+"N": 4754,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.697067461356278
+},
+{
+"name": "rec78",
+"kind": "record",
+"k": 78,
+"N": 5300,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6933243162732013
+},
+{
+"name": "rec79",
+"kind": "record",
+"k": 79,
+"N": 5409,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6622146411092836
+},
+{
+"name": "rec80",
+"kind": "record",
+"k": 80,
+"N": 5564,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6731486870842145
+},
+{
+"name": "rec81",
+"kind": "record",
+"k": 81,
+"N": 5718,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6809323712986766
+},
+{
+"name": "rec82",
+"kind": "record",
+"k": 82,
+"N": 5815,
+"lag_over_N": 0.0066638005159071366,
+"best_bound_over_N": 0.6461842389842216
+},
+{
+"name": "rec83",
+"kind": "record",
+"k": 83,
+"N": 6021,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6863132455874553
+},
+{
+"name": "rec84",
+"kind": "record",
+"k": 84,
+"N": 6160,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6854833239367133
+},
+{
+"name": "rec86",
+"kind": "record",
+"k": 86,
+"N": 6538,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7312268626418235
+},
+{
+"name": "rec87",
+"kind": "record",
+"k": 87,
+"N": 6709,
+"lag_over_N": 0.0319095102435052,
+"best_bound_over_N": 0.7408154304977573
+},
+{
+"name": "rec88",
+"kind": "record",
+"k": 88,
+"N": 6746,
+"lag_over_N": 0.028897288242549002,
+"best_bound_over_N": 0.6571724547122765
+},
+{
+"name": "rec89",
+"kind": "record",
+"k": 89,
+"N": 6779,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5556530921656461
+},
+{
+"name": "rec90",
+"kind": "record",
+"k": 90,
+"N": 6968,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5874431496495147
+},
+{
+"name": "rec98",
+"kind": "record",
+"k": 98,
+"N": 8463,
+"lag_over_N": 0.018629184706384538,
+"best_bound_over_N": 0.6793739079292885
+},
+{
+"name": "rec99",
+"kind": "record",
+"k": 99,
+"N": 8541,
+"lag_over_N": 0.013373499869084716,
+"best_bound_over_N": 0.6189612135398576
+},
+{
+"name": "rec100",
+"kind": "record",
+"k": 100,
+"N": 8832,
+"lag_over_N": 0.013266349863207825,
+"best_bound_over_N": 0.6845586589784839
+},
+{
+"name": "rec101",
+"kind": "record",
+"k": 101,
+"N": 8898,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6125012961773064
+},
+{
+"name": "rec104",
+"kind": "record",
+"k": 104,
+"N": 9582,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6880418594851523
+},
+{
+"name": "rec109",
+"kind": "record",
+"k": 109,
+"N": 10584,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7024827631259141
+},
+{
+"name": "rec110",
+"kind": "record",
+"k": 110,
+"N": 10768,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6945083720088333
+},
+{
+"name": "rec113",
+"kind": "record",
+"k": 113,
+"N": 11424,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7141912952686249
+},
+{
+"name": "rec125",
+"kind": "record",
+"k": 125,
+"N": 14056,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7152064686201092
+},
+{
+"name": "rec126",
+"kind": "record",
+"k": 126,
+"N": 14349,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7373217544502811
+},
+{
+"name": "rec127",
+"kind": "record",
+"k": 127,
+"N": 14461,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6877795826531417
+},
+{
+"name": "rec128",
+"kind": "record",
+"k": 128,
+"N": 14822,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7381668801794093
+},
+{
+"name": "rec129",
+"kind": "record",
+"k": 129,
+"N": 15076,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.743559965546079
+},
+{
+"name": "rec130",
+"kind": "record",
+"k": 130,
+"N": 15276,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7300164601844881
+},
+{
+"name": "rec131",
+"kind": "record",
+"k": 131,
+"N": 15549,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7404105521423396
+},
+{
+"name": "rec134",
+"kind": "record",
+"k": 134,
+"N": 16297,
+"lag_over_N": 0.011194964468153648,
+"best_bound_over_N": 0.7436793854098649
+},
+{
+"name": "rec135",
+"kind": "record",
+"k": 135,
+"N": 16623,
+"lag_over_N": 0.009567731961073148,
+"best_bound_over_N": 0.7672144604625912
+},
+{
+"name": "rec136",
+"kind": "record",
+"k": 136,
+"N": 16767,
+"lag_over_N": 0.011504745398806988,
+"best_bound_over_N": 0.7383624970670808
+},
+{
+"name": "rec137",
+"kind": "record",
+"k": 137,
+"N": 17032,
+"lag_over_N": 0.009864360594134477,
+"best_bound_over_N": 0.7375806447011531
+},
+{
+"name": "rec138",
+"kind": "record",
+"k": 138,
+"N": 17125,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6669389779167445
+},
+{
+"name": "rec152",
+"kind": "record",
+"k": 152,
+"N": 20893,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6642829938689635
+},
+{
+"name": "rec164",
+"kind": "record",
+"k": 164,
+"N": 24517,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6936968087373857
+},
+{
+"name": "rec173",
+"kind": "record",
+"k": 173,
+"N": 27444,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7184473502777753
+},
+{
+"name": "rec174",
+"kind": "record",
+"k": 174,
+"N": 27809,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7295241322951405
+},
+{
+"name": "rec178",
+"kind": "record",
+"k": 178,
+"N": 29075,
+"lag_over_N": 0.003027069231023249,
+"best_bound_over_N": 0.7128402607559636
+},
+{
+"name": "rec179",
+"kind": "record",
+"k": 179,
+"N": 29202,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6595260300351862
+},
+{
+"name": "rec194",
+"kind": "record",
+"k": 194,
+"N": 34592,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.696094976090522
+},
+{
+"name": "rec197",
+"kind": "record",
+"k": 197,
+"N": 35709,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.699161883999113
+},
+{
+"name": "rec211",
+"kind": "record",
+"k": 211,
+"N": 41094,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7000556503987959
+},
+{
+"name": "rec223",
+"kind": "record",
+"k": 223,
+"N": 46183,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7308059254240733
+},
+{
+"name": "rec224",
+"kind": "record",
+"k": 224,
+"N": 46647,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7377809731486709
+},
+{
+"name": "rec228",
+"kind": "record",
+"k": 228,
+"N": 48250,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7191243082924295
+},
+{
+"name": "rec239",
+"kind": "record",
+"k": 239,
+"N": 53353,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7551385947676855
+},
+{
+"name": "rec240",
+"kind": "record",
+"k": 240,
+"N": 53622,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7271465872128894
+},
+{
+"name": "rec241",
+"kind": "record",
+"k": 241,
+"N": 53901,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7038901173942992
+},
+{
+"name": "rec242",
+"kind": "record",
+"k": 242,
+"N": 54622,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7397815245817697
+},
+{
+"name": "rec255",
+"kind": "record",
+"k": 255,
+"N": 60988,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7694360548842974
+},
+{
+"name": "rec263",
+"kind": "record",
+"k": 263,
+"N": 64995,
+"lag_over_N": 0.014697737935597862,
+"best_bound_over_N": 0.7756744366650514
+},
+{
+"name": "rec266",
+"kind": "record",
+"k": 266,
+"N": 66476,
+"lag_over_N": 0.00570069962016733,
+"best_bound_over_N": 0.7713299263729919
+},
+{
+"name": "rec267",
+"kind": "record",
+"k": 267,
+"N": 67040,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7778930707739041
+},
+{
+"name": "rec274",
+"kind": "record",
+"k": 274,
+"N": 70713,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7836622807502904
+},
+{
+"name": "rec277",
+"kind": "record",
+"k": 277,
+"N": 72057,
+"lag_over_N": 0.009502668633414897,
+"best_bound_over_N": 0.7599879458049896
+},
+{
+"name": "rec280",
+"kind": "record",
+"k": 280,
+"N": 73622,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7566779041549296
+},
+{
+"name": "rec281",
+"kind": "record",
+"k": 281,
+"N": 74217,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7631548450577792
+},
+{
+"name": "rec282",
+"kind": "record",
+"k": 282,
+"N": 74844,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7698654790758198
+},
+{
+"name": "rec291",
+"kind": "record",
+"k": 291,
+"N": 80062,
+"lag_over_N": 0.005638539894470571,
+"best_bound_over_N": 0.7985917156827546
+},
+{
+"name": "rec292",
+"kind": "record",
+"k": 292,
+"N": 80495,
+"lag_over_N": 0.003533506149012842,
+"best_bound_over_N": 0.7859496021910509
+},
+{
+"name": "rec293",
+"kind": "record",
+"k": 293,
+"N": 80637,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7469970370674686
+},
+{
+"name": "rec336",
+"kind": "record",
+"k": 336,
+"N": 106878,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7781943682603454
+},
+{
+"name": "rec346",
+"kind": "record",
+"k": 346,
+"N": 113269,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7671689136701239
+},
+{
+"name": "rec347",
+"kind": "record",
+"k": 347,
+"N": 114000,
+"lag_over_N": 0.0024054653413408175,
+"best_bound_over_N": 0.771897152909978
+},
+{
+"name": "rec360",
+"kind": "record",
+"k": 360,
+"N": 122873,
+"lag_over_N": 0.007000346456764791,
+"best_bound_over_N": 0.775472060139389
+},
+{
+"name": "rec361",
+"kind": "record",
+"k": 361,
+"N": 122993,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7402375606021627
+},
+{
+"name": "rec438",
+"kind": "record",
+"k": 438,
+"N": 183159,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7972657672374901
+},
+{
+"name": "rec444",
+"kind": "record",
+"k": 444,
+"N": 188269,
+"lag_over_N": 0.0020965945383506234,
+"best_bound_over_N": 0.797428918149462
+},
+{
+"name": "rec452",
+"kind": "record",
+"k": 452,
+"N": 195317,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8028315892045741
+},
+{
+"name": "rec458",
+"kind": "record",
+"k": 458,
+"N": 200640,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8048214935281205
+},
+{
+"name": "rec462",
+"kind": "record",
+"k": 462,
+"N": 204293,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8086755189205913
+},
+{
+"name": "rec499",
+"kind": "record",
+"k": 499,
+"N": 239060,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8215363042345597
+},
+{
+"name": "rec510",
+"kind": "record",
+"k": 510,
+"N": 249942,
+"lag_over_N": 0.0022765359643437274,
+"best_bound_over_N": 0.825615705348443
+},
+{
+"name": "rec513",
+"kind": "record",
+"k": 513,
+"N": 252690,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8183254704596472
+},
+{
+"name": "rec522",
+"kind": "record",
+"k": 522,
+"N": 261579,
+"lag_over_N": 0.0006906795914669118,
+"best_bound_over_N": 0.8145375518403968
+},
+{
+"name": "rec524",
+"kind": "record",
+"k": 524,
+"N": 263694,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8168291570618605
+},
+{
+"name": "rec536",
+"kind": "record",
+"k": 536,
+"N": 276593,
+"lag_over_N": 0.003780528892897759,
+"best_bound_over_N": 0.8336183308628737
+},
+{
+"name": "rec537",
+"kind": "record",
+"k": 537,
+"N": 276877,
+"lag_over_N": 0.0009994482249182249,
+"best_bound_over_N": 0.8072433797989811
+},
+{
+"name": "rec538",
+"kind": "record",
+"k": 538,
+"N": 277265,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7766114907443302
+},
+{
+"name": "rec604",
+"kind": "record",
+"k": 604,
+"N": 351475,
+"lag_over_N": 0.0046089289219117405,
+"best_bound_over_N": 0.8143561693286394
+},
+{
+"name": "rec605",
+"kind": "record",
+"k": 605,
+"N": 352147,
+"lag_over_N": 0.005241286776500523,
+"best_bound_over_N": 0.7969920016719998
+},
+{
+"name": "rec606",
+"kind": "record",
+"k": 606,
+"N": 352354,
+"lag_over_N": 0.001555743364271209,
+"best_bound_over_N": 0.761259736023759
+},
+{
+"name": "rec607",
+"kind": "record",
+"k": 607,
+"N": 353953,
+"lag_over_N": 0.0015561697730432822,
+"best_bound_over_N": 0.7767443345248862
+},
+{
+"name": "rec608",
+"kind": "record",
+"k": 608,
+"N": 355189,
+"lag_over_N": 0.0015565872336787193,
+"best_bound_over_N": 0.7787686126343615
+},
+{
+"name": "rec810",
+"kind": "record",
+"k": 810,
+"N": 635993,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8200415965997926
+},
+{
+"name": "rec832",
+"kind": "record",
+"k": 832,
+"N": 672022,
+"lag_over_N": 0.002596855190983725,
+"best_bound_over_N": 0.8327049895524876
+},
+{
+"name": "rec833",
+"kind": "record",
+"k": 833,
+"N": 672328,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8081082760149388
+},
+{
+"name": "rec834",
+"kind": "record",
+"k": 834,
+"N": 673727,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8036686628911865
+},
+{
+"name": "rec1045",
+"kind": "record",
+"k": 1045,
+"N": 1064925,
+"lag_over_N": 0.0004172956249095189,
+"best_bound_over_N": 0.8474671501656755
+},
+{
+"name": "rec1046",
+"kind": "record",
+"k": 1046,
+"N": 1065735,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8331138911086462
+},
+{
+"name": "rec1047",
+"kind": "record",
+"k": 1047,
+"N": 1068439,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8402380146680767
+},
+{
+"name": "rec1311",
+"kind": "record",
+"k": 1311,
+"N": 1683953,
+"lag_over_N": 0.0028072345623848557,
+"best_bound_over_N": 0.8731393168904031
+},
+{
+"name": "rec1312",
+"kind": "record",
+"k": 1312,
+"N": 1684485,
+"lag_over_N": 0.0014374748179678736,
+"best_bound_over_N": 0.8579633770374524
+},
+{
+"name": "rec1313",
+"kind": "record",
+"k": 1313,
+"N": 1684980,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8424956195816983
+},
+{
+"name": "rec1314",
+"kind": "record",
+"k": 1314,
+"N": 1688332,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8484507390279219
+},
+{
+"name": "rec1598",
+"kind": "record",
+"k": 1598,
+"N": 2509023,
+"lag_over_N": 0.0003780697261773996,
+"best_bound_over_N": 0.8854778020637702
+},
+{
+"name": "rec1599",
+"kind": "record",
+"k": 1599,
+"N": 2512046,
+"lag_over_N": 0.0003783892898193524,
+"best_bound_over_N": 0.8847932564969424
+},
+{
+"name": "rec1600",
+"kind": "record",
+"k": 1600,
+"N": 2513156,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8747538458791736
+},
+{
+"name": "rec1601",
+"kind": "record",
+"k": 1601,
+"N": 2514887,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8673658848166647
+},
+{
+"name": "rec1603",
+"kind": "record",
+"k": 1603,
+"N": 2520376,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8630911481005756
+},
+{
+"name": "rec2043",
+"kind": "record",
+"k": 2043,
+"N": 4111736,
+"lag_over_N": 0.003200383398038621,
+"best_bound_over_N": 0.8950343444079188
+},
+{
+"name": "rec2044",
+"kind": "record",
+"k": 2044,
+"N": 4114690,
+"lag_over_N": 0.0009132133647221021,
+"best_bound_over_N": 0.8920489456514177
+},
+{
+"name": "rec2045",
+"kind": "record",
+"k": 2045,
+"N": 4117740,
+"lag_over_N": 0.0023743476505318577,
+"best_bound_over_N": 0.8889106877580697
+},
+{
+"name": "rec2046",
+"kind": "record",
+"k": 2046,
+"N": 4118064,
+"lag_over_N": 0.000878289874788584,
+"best_bound_over_N": 0.8761921088649591
+},
+{
+"name": "rec3076",
+"kind": "record",
+"k": 3076,
+"N": 9362014,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9222638157859515
+},
+{
+"name": "rec3077",
+"kind": "record",
+"k": 3077,
+"N": 9369153,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.923705880903136
+},
+{
+"name": "rec3078",
+"kind": "record",
+"k": 3078,
+"N": 9372780,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9205476207192702
+},
+{
+"name": "rec3245",
+"kind": "record",
+"k": 3245,
+"N": 10423035,
+"lag_over_N": 0.0019073111040157449,
+"best_bound_over_N": 0.9243261575930011
+},
+{
+"name": "rec3246",
+"kind": "record",
+"k": 3246,
+"N": 10429627,
+"lag_over_N": 0.0019068972509427653,
+"best_bound_over_N": 0.9246062028970213
+},
+{
+"name": "rec3247",
+"kind": "record",
+"k": 3247,
+"N": 10438385,
+"lag_over_N": 0.0019060702353191818,
+"best_bound_over_N": 0.9272522675220691
+},
+{
+"name": "rec3248",
+"kind": "record",
+"k": 3248,
+"N": 10444586,
+"lag_over_N": 0.0019056568445664725,
+"best_bound_over_N": 0.9269483350781051
+},
+{
+"name": "rec3444",
+"kind": "record",
+"k": 3444,
+"N": 11747290,
+"lag_over_N": 0.00047917942152193784,
+"best_bound_over_N": 0.9282507921294634
+},
+{
+"name": "rec3792",
+"kind": "record",
+"k": 3792,
+"N": 14252536,
+"lag_over_N": 0.00030364601574232793,
+"best_bound_over_N": 0.9329766338492115
+},
+{
+"name": "big4091",
+"kind": "big",
+"k": 4091,
+"N": 16583410,
+"lag_over_N": 0.00043988355030112353,
+"best_bound_over_N": 0.9189182092212964
+},
+{
+"name": "singer31_x1",
+"kind": "singer",
+"k": 32,
+"N": 910,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9491270030279318
+},
+{
+"name": "singer31_x863",
+"kind": "singer",
+"k": 32,
+"N": 871,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8588570793674307
+},
+{
+"name": "singer31_x502",
+"kind": "singer",
+"k": 32,
+"N": 882,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8851008038119014
+},
+{
+"name": "singer31_x143",
+"kind": "singer",
+"k": 32,
+"N": 856,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8342430070755441
+},
+{
+"name": "singer31_x464",
+"kind": "singer",
+"k": 32,
+"N": 813,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.6742848073642025
+},
+{
+"name": "singer31_x814",
+"kind": "singer",
+"k": 32,
+"N": 787,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.5958732106083462
+},
+{
+"name": "singer31_x934",
+"kind": "singer",
+"k": 32,
+"N": 866,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8693011966274128
+},
+{
+"name": "singer31_x247",
+"kind": "singer",
+"k": 32,
+"N": 891,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9061058932403963
+},
+{
+"name": "singer31_x310",
+"kind": "singer",
+"k": 32,
+"N": 827,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7280773315198305
+},
+{
+"name": "singer31_x938",
+"kind": "singer",
+"k": 32,
+"N": 869,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8796706521452338
+},
+{
+"name": "singer31_x742",
+"kind": "singer",
+"k": 32,
+"N": 851,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8164236264284421
+},
+{
+"name": "singer31_x35",
+"kind": "singer",
+"k": 32,
+"N": 886,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8944874413271706
+},
+{
+"name": "singer61_x1",
+"kind": "singer",
+"k": 62,
+"N": 3540,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.945807869610898
+},
+{
+"name": "singer61_x1246",
+"kind": "singer",
+"k": 62,
+"N": 3514,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9236934346905376
+},
+{
+"name": "singer61_x470",
+"kind": "singer",
+"k": 62,
+"N": 3521,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9296784353826832
+},
+{
+"name": "singer61_x2839",
+"kind": "singer",
+"k": 62,
+"N": 3403,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8407423021316871
+},
+{
+"name": "singer61_x1711",
+"kind": "singer",
+"k": 62,
+"N": 3552,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9377360552291601
+},
+{
+"name": "singer61_x2030",
+"kind": "singer",
+"k": 62,
+"N": 3495,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9073314236755358
+},
+{
+"name": "singer61_x472",
+"kind": "singer",
+"k": 62,
+"N": 3464,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8802625262552062
+},
+{
+"name": "singer61_x2975",
+"kind": "singer",
+"k": 62,
+"N": 3493,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9055990813301182
+},
+{
+"name": "singer61_x1148",
+"kind": "singer",
+"k": 62,
+"N": 3547,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9348538240517679
+},
+{
+"name": "singer61_x3083",
+"kind": "singer",
+"k": 62,
+"N": 3462,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8785000328169943
+},
+{
+"name": "singer61_x3158",
+"kind": "singer",
+"k": 62,
+"N": 3503,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9142416389689155
+},
+{
+"name": "singer61_x1717",
+"kind": "singer",
+"k": 62,
+"N": 3472,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8872928438338878
+},
+{
+"name": "singer101_x1",
+"kind": "singer",
+"k": 102,
+"N": 9588,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8771466264512814
+},
+{
+"name": "singer101_x950",
+"kind": "singer",
+"k": 102,
+"N": 9557,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8610837414880381
+},
+{
+"name": "singer101_x640",
+"kind": "singer",
+"k": 102,
+"N": 9749,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9221621050485118
+},
+{
+"name": "singer101_x4996",
+"kind": "singer",
+"k": 102,
+"N": 9557,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8610837414880381
+},
+{
+"name": "singer101_x9905",
+"kind": "singer",
+"k": 102,
+"N": 9708,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9093378151937671
+},
+{
+"name": "singer101_x1205",
+"kind": "singer",
+"k": 102,
+"N": 9844,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9514743573350143
+},
+{
+"name": "singer101_x7715",
+"kind": "singer",
+"k": 102,
+"N": 9802,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9385839624566416
+},
+{
+"name": "singer101_x2887",
+"kind": "singer",
+"k": 102,
+"N": 9729,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9159195920832687
+},
+{
+"name": "singer101_x3021",
+"kind": "singer",
+"k": 102,
+"N": 9553,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8590038114962714
+},
+{
+"name": "singer101_x5130",
+"kind": "singer",
+"k": 102,
+"N": 9875,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9609197224331342
+},
+{
+"name": "singer101_x7467",
+"kind": "singer",
+"k": 102,
+"N": 9636,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8960231113128968
+},
+{
+"name": "singer101_x10099",
+"kind": "singer",
+"k": 102,
+"N": 9930,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9652285955285578
+},
+{
+"name": "bose31_x1",
+"kind": "bose",
+"k": 31,
+"N": 770,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.7158433510887035
+},
+{
+"name": "bose31_x113",
+"kind": "bose",
+"k": 31,
+"N": 806,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.8562112893456556
+},
+{
+"name": "bose31_x599",
+"kind": "bose",
+"k": 31,
+"N": 766,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.699484858110272
+},
+{
+"name": "bose31_x407",
+"kind": "bose",
+"k": 31,
+"N": 853,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9526727547425289
+},
+{
+"name": "bose61_x1",
+"kind": "bose",
+"k": 61,
+"N": 3427,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9325827655290216
+},
+{
+"name": "bose61_x2281",
+"kind": "bose",
+"k": 61,
+"N": 3440,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9403281033063762
+},
+{
+"name": "bose61_x1351",
+"kind": "bose",
+"k": 61,
+"N": 3445,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9432917697930527
+},
+{
+"name": "bose61_x2879",
+"kind": "bose",
+"k": 61,
+"N": 3410,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9342976590813908
+},
+{
+"name": "bose101_x1",
+"kind": "bose",
+"k": 101,
+"N": 9662,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9557745240263285
+},
+{
+"name": "bose101_x7321",
+"kind": "bose",
+"k": 101,
+"N": 9753,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9692914820439245
+},
+{
+"name": "bose101_x409",
+"kind": "bose",
+"k": 101,
+"N": 9688,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9638371699771755
+},
+{
+"name": "bose101_x5393",
+"kind": "bose",
+"k": 101,
+"N": 9581,
+"lag_over_N": 0.0,
+"best_bound_over_N": 0.9303812924922921
+}
+]

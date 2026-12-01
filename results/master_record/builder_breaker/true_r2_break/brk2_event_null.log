@@ -1,0 +1,6 @@
+nested steps: 40  rises (floor-excess goes up): 11
+median g/(2k+1): all steps 0.581, rising steps 0.243, non-rising 0.946
+room/(2k+1) median over steps 0.410; rising steps g/room median 0.455
+null (shuffled gaps): median g/(2k+1) on rising steps: mean 0.079, 5-95% [0.036, 0.154]; rise fraction 0.38 (actual 0.28)
+steps with g < 2k+1 (E rises): 27 of 40
+null (shuffled scaled gaps): median g/(2k+1) on rising steps: mean 0.290, 5-95% [0.243, 0.356]; rise fraction 0.31

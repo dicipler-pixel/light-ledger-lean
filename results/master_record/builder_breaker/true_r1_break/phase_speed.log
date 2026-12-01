@@ -1,0 +1,8 @@
+(1) absolute-phase quadratic separates the homometric pair at 28 of 30 u: [3, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    window-anchored quadratic separates it at 0 of 30 u
+    example u=12: Q_abs(R)=34.411543 Q_abs(S)=33.205771
+(2) Theorem D: 320 of 320 exact matches (Singer cuts, records, a non-Sidon set; r = 2..6; random u incl. u > N)
+(3) 544 steps; 12 reach ratio > 0.999
+    of those: E_B = 0 in 12; theta = pi/4 in 5; spread = 2 in 5; first-order term b1 = 0 in 7
+    steps with E_B > 0: 306, max ratio 0.612, median 0.306; share of the bound carried by the first-order term (median) 0.40
+    median theta over all steps: 0.785 rad (small-step regime would be << 1)

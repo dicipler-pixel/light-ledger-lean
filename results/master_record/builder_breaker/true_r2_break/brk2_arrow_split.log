@@ -1,0 +1,8 @@
+check against r2_lib depth-1 sums: max abs difference 0
+rulers8              n=150  O_1 median -0.4828 (sd 0.101)   triple-only O_1 median -0.3416 (sd 0.123)   pair share of pull 0.287
+rulers9              n=150  O_1 median -0.4800 (sd 0.090)   triple-only O_1 median -0.3512 (sd 0.106)   pair share of pull 0.261
+rulers10             n= 36  O_1 median -0.4310 (sd 0.065)   triple-only O_1 median -0.3170 (sd 0.076)   pair share of pull 0.235
+random_matched9      n=150  O_1 median -0.4717 (sd 0.121)   triple-only O_1 median -0.3623 (sd 0.141)   pair share of pull 0.219
+records29_140        n= 11  O_1 median -0.3523 (sd 0.011)   triple-only O_1 median -0.3274 (sd 0.016)   pair share of pull 0.060
+random_matched_rec   n= 11  O_1 median -0.3706 (sd 0.030)   triple-only O_1 median -0.3506 (sd 0.027)   pair share of pull 0.053
+singer31             n= 12  O_1 median -0.3934 (sd 0.030)   triple-only O_1 median -0.3511 (sd 0.032)   pair share of pull 0.093

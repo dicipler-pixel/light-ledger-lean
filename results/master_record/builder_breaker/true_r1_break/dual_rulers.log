@@ -1,0 +1,25 @@
+optimal         k=  10 u=   24 | s=u: orient +0.265 rho2_fb 0.00 rho2_F2 0.01 plus_share 0.103 (fb 0.109) edge_flow +1.14 | s=u/2: orient -0.236 rho2_fb 0.02
+optimal         k=  14 u=   42 | s=u: orient +0.247 rho2_fb 0.09 rho2_F2 0.01 plus_share 0.153 (fb 0.124) edge_flow +0.94 | s=u/2: orient -0.107 rho2_fb 0.01
+optimal         k=  18 u=   62 | s=u: orient -0.031 rho2_fb 0.00 rho2_F2 0.01 plus_share 0.161 (fb 0.150) edge_flow -1.83 | s=u/2: orient +0.194 rho2_fb 0.36
+optimal         k=  24 u=  101 | s=u: orient +0.143 rho2_fb 0.11 rho2_F2 0.02 plus_share 0.180 (fb 0.149) edge_flow +0.77 | s=u/2: orient -0.132 rho2_fb 0.07
+optimal         k=  28 u=  128 | s=u: orient +0.032 rho2_fb 0.06 rho2_F2 0.00 plus_share 0.204 (fb 0.173) edge_flow +2.40 | s=u/2: orient +0.041 rho2_fb 0.17
+optimal_mirror  k=  28 u=  128 | s=u: orient -0.032 rho2_fb 0.06 rho2_F2 0.00 plus_share 0.204 (fb 0.174) edge_flow +2.40 | s=u/2: orient -0.041 rho2_fb 0.18
+singer_cut      k=  32 u=  171 | s=u: orient +0.078 rho2_fb 0.42 rho2_F2 0.12 plus_share 0.165 (fb 0.135) edge_flow -0.16 | s=u/2: orient +0.055 rho2_fb 0.10
+singer_cut      k=  62 u=  468 | s=u: orient -0.092 rho2_fb 0.52 rho2_F2 0.17 plus_share 0.189 (fb 0.150) edge_flow +0.71 | s=u/2: orient +0.118 rho2_fb 0.08
+record          k=  54 u=  358 | s=u: orient -0.056 rho2_fb 0.17 rho2_F2 0.01 plus_share 0.205 (fb 0.180) edge_flow +0.66 | s=u/2: orient +0.176 rho2_fb 0.01
+record          k=  89 u=  777 | s=u: orient -0.054 rho2_fb 0.06 rho2_F2 0.03 plus_share 0.216 (fb 0.199) edge_flow +1.56 | s=u/2: orient -0.136 rho2_fb 0.12
+record          k= 138 u= 1537 | s=u: orient -0.164 rho2_fb 0.15 rho2_F2 0.00 plus_share 0.218 (fb 0.197) edge_flow +0.99 | s=u/2: orient +0.000 rho2_fb 0.06
+record          k= 293 u= 4861 | s=u: orient +0.015 rho2_fb 0.39 rho2_F2 0.00 plus_share 0.223 (fb 0.205) edge_flow +0.80 | s=u/2: orient +0.009 rho2_fb 0.00
+
+record events (u* each; stride so that ~2500 windows; feedback is a coarse slide at that stride)
+  k=  605        N=  352147 | orient +0.015 rho2_fb 0.01 rho2_F2 0.06 edge_flow +0.98 | ruler is a sub-window of ruler k+1: True
+  k=  606 RECORD N=  352354 | orient +0.020 rho2_fb 0.02 rho2_F2 0.06 edge_flow +0.92 | ruler is a sub-window of ruler k+1: True
+  k=  607        N=  353953 | orient +0.024 rho2_fb 0.01 rho2_F2 0.05 edge_flow +1.10 | ruler is a sub-window of ruler k+1: True
+  k=  608        N=  355189 | orient +0.032 rho2_fb 0.00 rho2_F2 0.04 edge_flow +1.07 | ruler is a sub-window of ruler k+1: None
+  k= 1311        N= 1683953 | orient +0.007 rho2_fb 0.00 rho2_F2 0.04 edge_flow +2.91 | ruler is a sub-window of ruler k+1: False
+  k= 1312 RECORD N= 1684485 | orient +0.006 rho2_fb 0.00 rho2_F2 0.04 edge_flow +3.06 | ruler is a sub-window of ruler k+1: True
+  k= 1313        N= 1684980 | orient +0.006 rho2_fb 0.00 rho2_F2 0.04 edge_flow +2.81 | ruler is a sub-window of ruler k+1: True
+  k= 2043        N= 4111736 | orient -0.015 rho2_fb 0.09 rho2_F2 0.00 edge_flow +1.63 | ruler is a sub-window of ruler k+1: False
+  k= 2044        N= 4114690 | orient -0.000 rho2_fb 0.03 rho2_F2 0.02 edge_flow +55.31 | ruler is a sub-window of ruler k+1: False
+  k= 2045        N= 4117740 | orient -0.016 rho2_fb 0.09 rho2_F2 0.00 edge_flow +1.54 | ruler is a sub-window of ruler k+1: True
+  k= 2046 RECORD N= 4118064 | orient -0.016 rho2_fb 0.08 rho2_F2 0.00 edge_flow +1.48 | ruler is a sub-window of ruler k+1: None

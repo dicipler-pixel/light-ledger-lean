@@ -1,0 +1,16 @@
+triple formula: 168/168 match; sum_t F = 0 in all: True; T3 nonzero 111, flips under mirror 111
+record event law: 107 consecutive pairs, 40 nested, law holds 40/40
+shortest-window end law: 2190 inequalities, 0 violations
+end lemma: 411 readings, 0 violations, min wall/bound 2.02
+  bose       q= 31 N=   845 u=  30  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x1   q= 31 N=   769 u=  28  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x7   q= 31 N=   794 u=  29  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x11  q= 31 N=   845 u=  30  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  bose       q= 61 N=  3448 u=  59  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x1   q= 61 N=  3349 u=  58  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x7   q= 61 N=  3424 u=  59  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x11  q= 61 N=  3431 u=  59  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  bose       q=101 N=  9716 u=  99  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x1   q=101 N=  9713 u=  99  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x7   q=101 N=  9590 u=  98  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)
+  ruzsa_x11  q=101 N=  9600 u=  98  unused-lag weight Delta(u)=0  (LAG=2T*Delta/u^2=0.0, /N=0.0000)

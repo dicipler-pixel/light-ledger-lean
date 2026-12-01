@@ -1,0 +1,109 @@
+{
+ "triple": {
+  "cases": 168,
+  "match": 168,
+  "sumF_zero_all": true,
+  "nonzero": 111,
+  "mirror_flip": 111
+ },
+ "event_law": {
+  "consecutive_pairs": 107,
+  "nested": 40,
+  "law_holds": 40
+ },
+ "end_law": {
+  "inequalities": 2190,
+  "violations": 0
+ },
+ "end_lemma": {
+  "readings": 411,
+  "violations": 0,
+  "min_ratio": 2.019208422585297
+ },
+ "short_lags": [
+  [
+   "bose",
+   31,
+   845,
+   30,
+   0
+  ],
+  [
+   "ruzsa_x1",
+   31,
+   769,
+   28,
+   0
+  ],
+  [
+   "ruzsa_x7",
+   31,
+   794,
+   29,
+   0
+  ],
+  [
+   "ruzsa_x11",
+   31,
+   845,
+   30,
+   0
+  ],
+  [
+   "bose",
+   61,
+   3448,
+   59,
+   0
+  ],
+  [
+   "ruzsa_x1",
+   61,
+   3349,
+   58,
+   0
+  ],
+  [
+   "ruzsa_x7",
+   61,
+   3424,
+   59,
+   0
+  ],
+  [
+   "ruzsa_x11",
+   61,
+   3431,
+   59,
+   0
+  ],
+  [
+   "bose",
+   101,
+   9716,
+   99,
+   0
+  ],
+  [
+   "ruzsa_x1",
+   101,
+   9713,
+   99,
+   0
+  ],
+  [
+   "ruzsa_x7",
+   101,
+   9590,
+   98,
+   0
+  ],
+  [
+   "ruzsa_x11",
+   101,
+   9600,
+   98,
+   0
+  ]
+ ]
+}

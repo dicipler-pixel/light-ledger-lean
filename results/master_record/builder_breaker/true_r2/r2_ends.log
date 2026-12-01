@@ -1,0 +1,19 @@
+(1) shortest-window end law: 11680 inequalities checked, 0 violations
+    end gaps / mean gap, shortest windows: median 0.60 mean 0.69 (n=360)
+    end gaps / mean gap, random   windows: median 0.89 mean 1.00 (n=360)
+(2) record event law E_{k+1}-E_k = 2k+1-g_new: holds on 38 of 38 nested consecutive pairs (pairs nested: 38 of 102)
+    g_new/(2k+1) over all nested steps: median 0.59, share below 1 (excess grows) 0.66
+    excess-record events (k >= 29) and the step INTO each event (ruler k-1 -> k):
+      k=   29 excess  5: ruler k-1 is not a sub-window of ruler k (a different window / construction)
+      k=   54 excess  6: step from k-1 nested, mark added at right end, g_new/(2k-1) = 0.24, dE = +81
+      k=   89 excess  7: step from k-1 nested, mark added at right end, g_new/(2k-1) = 0.19, dE = +144
+      k=  138 excess  8: ruler k-1 is not a sub-window of ruler k (a different window / construction)
+      k=  179 excess  9: step from k-1 nested, mark added at left  end, g_new/(2k-1) = 0.36, dE = +230
+      k=  293 excess 10: step from k-1 nested, mark added at left  end, g_new/(2k-1) = 0.24, dE = +443
+      k=  361 excess 11: step from k-1 nested, mark added at right end, g_new/(2k-1) = 0.17, dE = +601
+      k=  538 excess 12: step from k-1 nested, mark added at right end, g_new/(2k-1) = 0.36, dE = +687
+      k=  606 excess 13: step from k-1 nested, mark added at left  end, g_new/(2k-1) = 0.17, dE = +1004
+      k=  833 excess 14: step from k-1 nested, mark added at right end, g_new/(2k-1) = 0.18, dE = +1359
+      k= 1312 excess 15: ruler k-1 is not a sub-window of ruler k (a different window / construction)
+      k= 1601 excess 16: step from k-1 nested, mark added at left  end, g_new/(2k-1) = 0.54, dE = +1470
+      k= 2046 excess 17: step from k-1 nested, mark added at right end, g_new/(2k-1) = 0.08, dE = +3767

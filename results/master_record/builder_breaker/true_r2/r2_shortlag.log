@@ -1,0 +1,6 @@
+(a) violated 0 of 2261;  (b) violated 0 of 2261
+optimal  n= 23  measured LAG(sqrtN)/N max 0.0000 | best second-order bound /N: min 0.369 median 0.523
+record   n=141  measured LAG(sqrtN)/N max 0.0336 | best second-order bound /N: min 0.463 median 0.740
+big      n=  1  measured LAG(sqrtN)/N max 0.0004 | best second-order bound /N: min 0.919 median 0.919
+singer   n= 36  measured LAG(sqrtN)/N max 0.0000 | best second-order bound /N: min 0.596 median 0.895
+bose     n= 12  measured LAG(sqrtN)/N max 0.0000 | best second-order bound /N: min 0.699 median 0.937

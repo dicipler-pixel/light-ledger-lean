@@ -1,0 +1,19 @@
+   u=8 reach=full  R: sumEm=16 sumEp=0 sum_aF=6 | S: sumEm=8 sumEp=1 sum_aF=2
+   u=12 reach=full  R: sumEm=22.5 sumEp=3.5 sum_aF=14 | S: sumEm=35 sumEp=4 sum_aF=8
+   u=20 reach=full  R: sumEm=136 sumEp=11 sum_aF=30 | S: sumEm=128.2 sumEp=14.75 sum_aF=-3
+P1 max |sum_t F| over u=2..31 on both sets: 0
+budget identity max error: 4.44e-16
+  sumF      separates R from S at  0 of 30 u: []
+  sumWL     separates R from S at  0 of 30 u: []
+  sumWR     separates R from S at  0 of 30 u: []
+  sum_aF    separates R from S at 26 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumF2     separates R from S at 25 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumWLWR   separates R from S at 18 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumEm     separates R from S at 26 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumEp     separates R from S at 19 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumEm_fb  separates R from S at 26 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumEp_fb  separates R from S at 24 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumFF     separates R from S at 26 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  sumFLFR   separates R from S at 26 of 30 u: [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+P3 mirror: sum a_t F flips sign under reflection at 26 of 26 u where nonzero
+P1 on 200 random sets / u / s: max |sum_t F| = 0

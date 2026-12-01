@@ -1,0 +1,20 @@
+C1 two-wall ledger: 140 readings, 0 failures
+C2 triple formula: 153 cases, 0 mismatches; signed sum nonzero in 111, flips sign under mirror in 111
+C3 Sidon end lemma: 84 Sidon readings, 0 violations, smallest EDGE-per-wall / bound = 2.02; non-Sidon sets below the bound: 5 of 300
+C4 feedback event-driven = per-step (exact Fractions): 24 of 24
+C5 homometric pair, reach s = u, beta = 1/u: separations out of 30 window lengths
+   R+L d0            0  []
+   R+L d1           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R+L d2           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R+L d3           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R+L d4           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R-L d0            0  []
+   R-L d1           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R-L d2           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R-L d3           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   R-L d4           26  [6, 7, 8, 9, 10, 11, 12, 13]
+   fwd+bwd even d0   0  []
+   fwd+bwd even d1  26  [6, 7, 8, 9, 10, 11, 12, 13]
+   fwd+bwd even d2  26  [6, 7, 8, 9, 10, 11, 12, 13]
+   fwd+bwd even d3  26  [6, 7, 8, 9, 10, 11, 12, 13]
+   fwd+bwd even d4  26  [6, 7, 8, 9, 10, 11, 12, 13]
