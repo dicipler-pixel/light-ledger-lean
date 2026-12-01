@@ -1,0 +1,14 @@
+S 2048 M=54498 k=2049 orbit length 33 N=62.1 | LAW: one-sided y=8,12: 1.71e-02 2.16e-03 | G0 tail x=8,12,16,20 (expected counts): 4550 805 126.5 18.4 | push-pull s=6,8: 0.912 0.867
+   real   one-sided y=8,12: 1.76e-02 2.16e-03 | G0 tail counts: 4910 840 110 17 | push-pull s=6,8: 0.828 0.590  | wall law O_b = min(b, 2 O_A): 0 violations in 54498 right walls
+   rinv0  one-sided y=8,12: 1.72e-02 1.89e-03 | G0 tail counts: 4859 782 125 20 | push-pull s=6,8: 0.804 1.236
+   rinv1  one-sided y=8,12: 1.69e-02 2.35e-03 | G0 tail counts: 4751 880 129 23 | push-pull s=6,8: 0.960 0.451
+   rinv2  one-sided y=8,12: 1.73e-02 2.10e-03 | G0 tail counts: 4744 855 127 21 | push-pull s=6,8: 0.834 0.862
+   rinv3  one-sided y=8,12: 1.64e-02 2.10e-03 | G0 tail counts: 4706 836 138 19 | push-pull s=6,8: 0.913 0.683
+   rinv4  one-sided y=8,12: 1.72e-02 2.21e-03 | G0 tail counts: 4814 847 139 23 | push-pull s=6,8: 0.832 1.176
+B 2048 M=60016 k=2048 orbit length 22 N=93.1 | LAW: one-sided y=8,12: 1.71e-02 2.16e-03 | G0 tail x=8,12,16,20 (expected counts): 5004 888 140.2 20.5 | push-pull s=6,8: 0.930 0.897
+   real   one-sided y=8,12: 1.72e-02 2.04e-03 | G0 tail counts: 5281 921 139 17 | push-pull s=6,8: 0.868 0.563  | wall law O_b = min(b, 2 O_A): 0 violations in 60016 right walls
+   rinv0  one-sided y=8,12: 1.75e-02 2.22e-03 | G0 tail counts: 5300 985 150 27 | push-pull s=6,8: 1.002 1.307
+   rinv1  one-sided y=8,12: 1.64e-02 2.16e-03 | G0 tail counts: 5233 897 143 23 | push-pull s=6,8: 0.875 1.121
+   rinv2  one-sided y=8,12: 1.62e-02 2.18e-03 | G0 tail counts: 5210 921 155 28 | push-pull s=6,8: 1.019 1.401
+   rinv3  one-sided y=8,12: 1.74e-02 2.26e-03 | G0 tail counts: 5302 948 154 22 | push-pull s=6,8: 0.812 0.603
+   rinv4  one-sided y=8,12: 1.75e-02 2.22e-03 | G0 tail counts: 5337 920 152 22 | push-pull s=6,8: 0.910 0.818

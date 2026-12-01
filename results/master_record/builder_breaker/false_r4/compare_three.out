@@ -1,0 +1,6 @@
+S 2048 | real 16.70 (m=3) | compound-Poisson best 19.94 (18.99-20.42), t_real/t_model 0.827 | orbit model best 18.19 (16.89-19.97), t_real/t_model 0.880
+B 2048 | real 15.04 (m=2) | compound-Poisson best 19.68 (19.21-19.93), t_real/t_model 0.823 | orbit model best 19.83 (17.81-22.98), t_real/t_model 0.843
+S 4096 | real 18.73 (m=6) | compound-Poisson best 20.68 (20.05-21.74), t_real/t_model 0.886 | orbit model best 21.19 (18.97-23.87), t_real/t_model 0.895
+B 4096 | real 19.87 (m=12) | compound-Poisson best 20.19 (19.55-21.24), t_real/t_model 0.915 | orbit model best 20.94 (20.23-21.46), t_real/t_model 0.905
+S 8192 | real 22.13 (m=16) | compound-Poisson best 24.89 (22.54-27.33), t_real/t_model 0.891 | orbit model best 23.98 (22.72-26.17), t_real/t_model 0.919
+B 8192 | real 21.05 (m=10) | compound-Poisson best 24.39 (22.04-26.84), t_real/t_model 0.913 | orbit model best 23.62 (22.42-24.85), t_real/t_model 0.951

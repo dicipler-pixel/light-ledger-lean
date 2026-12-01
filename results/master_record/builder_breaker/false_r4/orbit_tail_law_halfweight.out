@@ -1,0 +1,2 @@
+S 2048 M=54498 LAW (half-weight diagonal): one-sided y=8,12: 1.71e-02 2.16e-03 | G0 tail x=8,12,16,20 (expected counts): 4797 853 134.5 19.6 | push-pull s=6,8: 0.912 0.867
+B 2048 M=60016 LAW (half-weight diagonal): one-sided y=8,12: 1.71e-02 2.16e-03 | G0 tail x=8,12,16,20 (expected counts): 5277 941 149.0 21.9 | push-pull s=6,8: 0.930 0.897
