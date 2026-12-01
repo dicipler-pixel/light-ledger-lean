@@ -9,6 +9,7 @@ one document, with every retraction named.
 
 | file | what it answers |
 |---|---|
+| [`results/master_record/ERDOS30_MASTER_RECORD_v1.md`](results/master_record/ERDOS30_MASTER_RECORD_v1.md) | **1 Dec 2026: the cross-referenced master record** of all Erdős 30 work (this branch, the Drive workbench, the Open Math ledger): credit, graded results, walls, Jeromie's instruments, the false and true sides, housekeeping |
 | [`results/STATE_OF_WORK.md`](results/STATE_OF_WORK.md) | the session's findings in one document: the Erdős 30 floor, the gap lane, the literature corrections, the open items |
 | [`results/INDEX.md`](results/INDEX.md) | the earlier fit audit: do *Light 7.2* and the gravity papers fit, statement by statement |
 | [`results/erdos30/BOARD.md`](results/erdos30/BOARD.md) | the Erdős 30 board: every lane, what closed it, and why |

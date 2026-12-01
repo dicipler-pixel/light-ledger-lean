@@ -262,7 +262,7 @@ difference sets) but the multiplier stabiliser was recorded here as `⟨p⟩` of
 distinct images.**That order is wrong**: `q·D = D` gives `ord_d(q) | 3` only, and at `q = 4, d* = 7` the
 support stabiliser is `{1,2,4}`, order 3 against `3m = 6` (verified; [`L2_instrument/lambda/CORRECTION_3HALVES.md`](L2_instrument/lambda/CORRECTION_3HALVES.md)
 item 4). The distinct-image counts that rested on `3m` — including the Gumbel shift — need recomputing, so
-treat the "best of `4096` multipliers" correction as **unverified in its size**. The rest of (e) stands. And
+treat the "best of `4096` multipliers" correction as **unverified in its size**. **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** this correction mixes two objects. The stabiliser of the Singer set `D` in `Z/v` is `⟨p⟩` of order `3m` (verified on all 57 sets in `STATE.md` and all 70 in `structure/REPORT.md`; at `q = 4`, `2⁶ = 64 ≡ 1 mod 21`), so `φ(v)/(3m)` image counts **in `Z/v` stand**. The order-3 and order-6 examples concern the stabiliser of the *projected support* in `Z/d`; only counts of projected images need recomputing. The rest of (e) stands. And
 the right null model is the **hypergeometric** (uniform `k`-subset), not the binomial:
 `k(k−1) = v−1` forces `F_1 = kr/v` and `F_2 = r(r−1)/v` exactly, and that model's `m*` is exactly `2t−1`
 on all 211 cells, while the binomial drifts.
@@ -302,7 +302,7 @@ Abandoned by their own members, with reasons that agree: a direct combinatorial 
 over actual Singer sets for prime `q ≤ 31` (d7), and finite-geometry stability theorems (d10). Record, replays
 and the independent checks: [`L2_instrument/lambda/SWARM_smx3fol7a.md`](L2_instrument/lambda/SWARM_smx3fol7a.md).
 
-## Live: swarm `smx3gqycu` on the floor's next step (started 30 Nov, results pending)
+## ~~Live~~ Finished: swarm `smx3gqycu` on the floor's next step (started 30 Nov; **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** closed 8/8 — two-branch law, `b > 0` theorem, `L` settled; record in `L1_analytic/SWARM_smx3gqycu.md`. Also closed since: swarm `smx3lznub` 6/6 — three diameter no-go theorems, `1.88606` (k ≥ 483) and `1.885868` (k ≥ 1000); record in `results/swarm_smx3lznub/NOTES.md`)
 
 8 members, `deepseek/deepseek-v4.1-flash`, max effort, 150 min, running when this record was written.
 Question: extend the certified `m <= 4` theorem to `m = 5` and `m = 6` over the **whole** class
@@ -350,7 +350,7 @@ every constant rational; I re-derived the certificates independently and confirm
 
 **30 Nov — and then the number stopped being a mystery.** The certificate is the `n = 512` member of an
 explicit family (centred uniform boxes, weights `λ_ℓ = 4ℓ³/n⁴`, `m = 2n`, `L = 12`) whose optimum is closed
-form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so `a+b = 2` always and
+form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so ~~`a+b = 2` always~~ `a + b = 2` up to order `10⁻²³` (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** `S*` is asymptotic, not exact; `FLOOR_STRUCTURE.md`) and
 
 $$\gamma^2(n) = \tfrac89 + \tfrac{2}{9n^2} - \tfrac{1}{9n^4} \;\longrightarrow\; \tfrac89,
 \qquad\text{i.e.}\qquad \lim_n \gamma(n) = \tfrac{2\sqrt2}{3}.$$
@@ -481,7 +481,7 @@ And what is now known *about* it, each item checked here:
 
 * **`2√2/3` is the exact limit of the certificate's own family**, `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`, with
   `a = (4n²−1)/(3n²)`, `b = (2n²+1)/(3n²)` — closed forms re-solved by QP at `n = 2,3,4`.
-* **The certificate's boundary vectors are exactly optimal** for its kernels, so no `w` improves it. A
+* ~~**The certificate's boundary vectors are exactly optimal** for its kernels, so no `w` improves it.~~ **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** exact optimality is unproved; no `w` change gains anything of size. A
   refutation must change the kernels or the weights.
 * **The floor is a symmetric-kernel statement.** Drop symmetry and `γ = √(2/3) = 0.8165` is reachable — but
   symmetry is a hypothesis of Theorem 2.1, so that construction carries no theorem.

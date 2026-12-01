@@ -9,8 +9,8 @@ The claim is `√(ab) ≥ 2√2/3` for every admissible Hou–Zhao system — sy
 real boundary vectors `w^(r)` with `w_j = 1` for `j ≥ Lm`, covering (2), `b > 0`. It is unproved and
 unrefuted, and it is now known to be *sharp*: the project's certificate is the `n = 512` member of a family
 whose optimum is closed-form, `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`, so the limit is exactly `2√2/3` and the
-certificate's `4.5×10⁻⁷` excess **is** that formula. The certificate's boundary vectors are exactly optimal,
-so `w` is exhausted; a refutation must move the kernels or the weights. The claim has three equivalent forms
+certificate's `4.5×10⁻⁷` excess **is** that formula. ~~The certificate's boundary vectors are exactly optimal,~~ (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** exact optimality unproved; `S*` asymptotic, not exact — `FLOOR_STRUCTURE.md`)
+so `w` is exhausted in practice; a refutation must move the kernels or the weights. The claim has three equivalent forms
 (`9(m+2S−2N)P ≥ 8`; `Φ ≥ Lm − m/2 + 4m/(9a)`; and the linear family `t·a + b ≥ 2√(8t/9) ∀t`, tangent at
 `(a,b) = (4/3, 2/3)`), the third being the one an LP-duality proof would use. Nothing anywhere has ever gone
 below `8/9`; the excess falls like `c/m²` from above along every family tried.
@@ -85,9 +85,9 @@ could yield a *complete* proof of the floor, and Step 3 is what tells us whether
 
 ## What not to do
 
-* Do not search another box mixture. The certificate's family is exactly optimal and its limit is `2√2/3`;
+* Do not search another box mixture. The certificate's family is ~~exactly optimal~~ beaten inside its own class by the swarm `smx3gqycu` even-`m` family (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** `L1_analytic/SWARM_smx3gqycu.md`), and its limit is `2√2/3`;
   any further box computation will reproduce `8/9 + c/n²` and teach nothing.
-* Do not re-optimise `w`. It is exactly optimal for the certificate's kernels.
+* Do not re-optimise `w`. ~~It is exactly optimal for the certificate's kernels.~~ Any gain is below `10⁻²⁴` (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** exact optimality unproved).
 * Do not report the asymmetric `0.8165` construction as a refutation. Symmetry is a hypothesis of the
   theorem; without it that system proves nothing. It is a scope fact, already recorded.
 * Do not treat a dual bound as a certificate, or an infeasible primal as a witness. This has already cost one

@@ -75,7 +75,9 @@ real but bounded; the logarithm needs finite incidence or algebraic information,
    `c_91(13) = −12` against `τ(91) = 4` refutes the former outright.
 4. **The stabiliser is not `3m`, and `t = ln k` not `2 ln k`.** `q·D = D` gives `ord_d(q) | 3`, not `3m`; at
    `q = 4, d* = 7` the support stabiliser is `{1,2,4}`, order 3, against `3m = 6` (verified). So the
-   `n_eff = φ(d*)/|Stab|` predictor's *basis* was wrong even where its fit was good. And `t = rk/d = ln k` at
+   `n_eff = φ(d*)/|Stab|` predictor's *basis* was wrong even where its fit was good. **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** this applies to the stabiliser of the *projected support* in `Z/d` only. The stabiliser of `D` itself in `Z/v` is `⟨p⟩` of order `3m` (verified, `STATE.md`, `structure/REPORT.md`), so image counts `φ(v)/(3m)` in `Z/v` stand.
+
+   **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** **what 3/2 + ε does and does not give.** With `d = v/3` it yields a projected gap of about `(1/2 + δ/3)·q`, below the trivial bound `⌈v/k⌉ ≈ q` and below Banakh's `q + √q − 1`. It improves a relaxation (the 3/2 barrier was a barrier of one method); it gives no new bound on the Singer gap `Γ` or on `h(N)`. And `t = rk/d = ln k` at
    `r = (d/k)\ln k`; the factor 2 belongs to the different scale `(d/k)\ln d`.
 
 ## What survives unchanged

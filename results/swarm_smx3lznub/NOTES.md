@@ -2,7 +2,7 @@
 
 8 members, `moonshotai/kimi-k3.1-pro`, max effort, 150 min, briefed to improve the constant in
 `d(k) >= k^2 - gamma k^{3/2}` below `1.88607`. The exact-data target is `gamma` near `1.47`
-(see `results/erdos30/L1_analytic/SWARM_smx3gqycu.md`, two-branch law).
+~~(see `results/erdos30/L1_analytic/SWARM_smx3gqycu.md`, two-branch law)~~ (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** that file contains no 1.47; its law concerns `inf ab(m) → 8/9`, a diameter constant ≥ `1.8856`. The `1.47` is the empirical value `2 × (h(N) − √N)/N^{1/4}` at the exact optima `k ≤ 28` (ratio `0.64–0.86`). Along the best constructions the same ratio falls: `0.74` at `k = 89`, `0.54` at `293`, `0.37` at `2,046`, `0.23` at `3,999` — constructions are lower bounds, so this neither proves nor refutes).
 
 ## Accepted
 
@@ -119,7 +119,7 @@ successful gap argument has to use **genuine positional information** about the 
 the exact data pointed, since optimal rulers at `k = 24, 26, 28` cover all differences up to `⌊k^{3/2}⌋` and are
 therefore nowhere near "random".
 
-**m1 — the largest improvement of the session: gamma = 1.885868 for k >= 1000, from a NEW certificate.**
+**m1 — the largest improvement of the session ~~:~~ among certificates with an explicit diameter threshold: gamma = 1.885868 for k >= 1000, from a NEW certificate.** (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** the replayed `n = 512` certificate is `2 × 0.9428094912 = 1.8856190` in diameter form, better than `1.885868` but with no stated diameter threshold.)
 Not a refinement of COT's: m = 64, L = 4, R = 8, **257 covering inequalities**, stored as integer arrays plus one
 exact repair. I ran the verifier: 257 inequalities with **minimum slack exactly 0**, ab = 0.8891009527400958,
 G = (5a/7)+(7b/5) = 1.8858676672225143, G < 1885868/1000000 asserted exactly, 64b < 44, and the margin at
@@ -138,6 +138,7 @@ one check by whoever picks this up.
 **The ordering after this lane closed, written out rather than ranked:**
 
     1.8856180972  starred frontier equivalent
+    1.8856190     this tree's replayed n = 512 certificate, doubled (no explicit k threshold) [added 1 Dec]
     1.8858430     m1's certificate at optimal lambda (not proved)
     1.885868      m1's certificate as proved, k >= 1000
     1.88606       m5's WT refinement, k >= 483

@@ -21,15 +21,15 @@ vector-valued smoothing method. Unrefereed, second-hand, previously untested.
   best. Likewise this project's own `0.9432684` certificate is beaten by [Mad26]'s `0.943260253` on the same
   `m=32, L=4` grid.
 * **The number is not a mystery.** The project's certificate is the `n = 512` member of an explicit family
-  whose optimum is closed-form: `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`,
+  whose optimum is ~~closed-form~~ asymptotically closed-form (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** `S*(n)` is not exact: at `n = 2` the true optimum is `95/2 + Δ`, `Δ ≈ 1.9948×10⁻²³`, so `a + b = 2` fails at order `10⁻²³`; the limit `2√2/3` and every constant survive — `erdos30/L1_analytic/FLOOR_STRUCTURE.md`): `a = (4n²−1)/(3n²)`, `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`,
   `γ² = 8/9 + 2/(9n²) − 1/(9n⁴)`. Hence `2√2/3 = lim γ(n)` exactly, and the certificate's `4.5×10⁻⁷` excess
   **is** that formula. Re-solved by QP at `n = 2, 3, 4`.
-* **The certificate's boundary vectors are exactly optimal** for its kernels, so a refutation must change the
-  kernels or the weights, not tune `w`.
+* ~~**The certificate's boundary vectors are exactly optimal** for its kernels, so a refutation must change the
+  kernels or the weights, not tune `w`.~~ **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** exact optimality of `w` is **unproved** (the review reports unused positive entries whose removal lowers the energy by about `1.98×10⁻²⁵`; not verified here). The practical advice — tuning `w` gains nothing of size — stands.
 * **The floor is a symmetric-kernel statement.** Drop symmetry and `γ = √(2/3) = 0.8165` is reachable — but
   symmetry is a hypothesis of Theorem 2.1, so that construction carries no theorem. Not a refutation.
-* **Subclasses closed:** `m ≤ 4` with every `R` and `L` (certified `ab ≥ 0.8927`); `m = 5, L = 1` (certified
-  `ab ≥ 0.8921`); `R = 1, m = 4`, all `L`; the fully-tight spectral-factor class.
+* **Subclasses closed:** `m ≤ 4` with every `R` and `L` (certified `ab ≥ 0.8927`); ~~`m = 5, L = 1` (certified
+  `ab ≥ 0.8921`)~~; `R = 1, m = 4`, all `L`; ~~the fully-tight spectral-factor class~~. **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** no file in this tree backs `ab ≥ 0.8921` at `m = 5, L = 1` or a spectral-factor certificate; the only stored `m = 5, L = 1` numbers are *upper* bounds (`0.9036085`, m3; `0.919923`, m8). Treat both as unbacked until a certificate file is added.
 * **Two construction routes closed with exact numbers:** proportional boundary lifts give `ab ≥ 1`; the
   reflected lift has exact optimum `80/81`, flat in `L` (`0.98692` for every `L ≥ 3`).
 * **One route killed as a matter of principle:** per-component arguments. An exact `m = 4, L = 2, R = 2`
@@ -70,7 +70,7 @@ statement was an existence claim; this summary had turned it into a universal on
   tail minima rise with the threshold: `0.590` past `q > 50`, `0.607` past `q > 100`, `0.633` past `q > 200`.
 * **The split `p_min = 3 ⟺ q ≡ 1 (mod 3)` is a theorem**, not a pattern: `v = Φ₃(q)`, so any prime `p ≠ 3`
   dividing it has `ord_p(q) = 3`, hence `p ≡ 1 (mod 3)`; and `3 ‖ v` exactly when `q ≡ 1 (mod 3)`.
-* **`M(q) ≥ (3/2 − O(1/k))·d*/k`, proved twice** by unrelated mechanisms: `λ = 1` multiplicity packing, and
+* **`M(q) ≥ (3/2 − O(1/k))·d*/k`, proved ~~twice~~ once for all prime powers and a second time for prime `q` only** (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** the blocking-set route gives `3(p+1)/2` only for prime `p`; for non-prime `q`, Bruen and Blokhuis–Brouwer give ratio → 1) by unrelated mechanisms: `λ = 1` multiplicity packing, and
   the line-free blocking-set bound (Blokhuis 1994, `3(p+1)/2` for prime `p`). `λ = 1` alone **caps at `3/2`**
   with an explicit extremal gap multiset, so that relaxation is finished.
 

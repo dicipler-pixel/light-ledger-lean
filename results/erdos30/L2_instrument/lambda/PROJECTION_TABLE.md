@@ -102,7 +102,7 @@ alone can never prove `S1`**: it needs a companion for prime `v`.
 that need something better than this method for a *uniform* `c`:
 
 * **16 vacuous** (prime `v`), plus
-* **25 weak** (composite `v` with `p_min >= 13`), i.e. `M/(q ln q) < 0.25`;
+* **25 weak** (composite `v` ~~with `p_min >= 13`~~ — **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** 21 with `p_min >= 13` and 4 with `p_min = 7`, namely `q = 11, 23, 32, 53`), i.e. `M/(q ln q) < 0.25`;
 * leaving **73 of 114** where the projection bound alone gives a constant above
   `0.25` — and 2 where it exceeds `1`.
 

@@ -19,6 +19,8 @@ Upper bounds of the form `h(N) ≤ N^{1/2} + c·N^{1/4} + O(1)`; the prize needs
 | **`0.94304`** | **Carter–O'Bryant–Tao 2026**, arXiv:2610.36207, Corollary 1.2 | `k ≤ N^{1/2}+0.94304N^{1/4}+0.44466` **only for `k ≥ 483`** | ✓ read at the PDF; beats Hou–Zhao where it applies |
 | `0.945` | **Carter–O'Bryant–Tao 2026**, arXiv:2610.36207, Corollary 1.1 | `|A| ≤ N^{1/2} + 0.945N^{1/4} + 0.447`, all `k` | ✓ read at the PDF |
 | `0.9428095` | **this project**, `L1_analytic/` | unpublished; exact replay | a *supplied* certificate, replayed here; see §4 |
+| `0.942809048611`* | **Nutz 2026** (27 Nov), optimisation-constants table entry 5a, `n = 4096` member of the same family | starred = minimal verification | **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** row added; best listed value |
+| `0.943260253` | **[Mad26]**, optimisation-constants table, `m = 32, L = 4` grid | table entry | **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** row added; beats this project's self-built `0.9432684` on the same grid |
 
 **The frontier has to be stated with its `k`-range; there is no single number.** For **every** `k`, the best
 published coefficient is Hou–Zhao's `0.94349…`; for **`k ≥ 483`** it is Carter–O'Bryant–Tao's `0.94304`
@@ -99,7 +101,7 @@ text, the COT PDF, zbMATH records for BFR/O'Bryant/CHO), which is what this file
   **unrefereed** report (Akwei, quoted second-hand). **30 Nov: this is no longer a mystery number.** The
   certificate is the `n = 512` member of an explicit family — kernels the centred uniform boxes with weights
   `λ_ℓ = 4ℓ³/n⁴`, `m = 2n`, `L = 12` — whose optimum has the closed form `a = (4n²−1)/(3n²)`,
-  `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so `a + b = 2` and
+  `S* = 24n − n/3 + 1/(3n)`, `b* = (2n²+1)/(3n²)`, so ~~`a + b = 2`~~ `a + b = 2` up to order `10⁻²³` (**Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** asymptotic, not exact) and
   `γ² = 8/9 + 2/(9n²) − 1/(9n⁴) → 8/9`. Hence **`2√2/3` is exactly `lim_n γ(n)`**, and `γ² − 8/9 = +8.477e−7`
   at `n = 512` is that formula, not a coincidence. I verified the algebra and re-solved the underlying
   quadratic program independently at `n = 2, 3, 4` (values `47.5`, `71.111…`, `94.75`; the closed form
@@ -140,7 +142,7 @@ Three live questions, in decreasing order of how much they could move:
    — the room between them is `Θ(k^{3/2})` versus `Θ(k)`, i.e. the lower bound is off by a factor `√k`.
    Compute, not a reading matter any more: [`L2_instrument/lambda/GAP_CEILING.md`](L2_instrument/lambda/GAP_CEILING.md).
 
-*Nothing here implies the prize is near. The best `c` is `0.9435` where the prize needs `0`; the best `s_k`
+*Nothing here implies the prize is near. The best `c` is ~~`0.9435`~~ `0.942809048611` (Nutz 2026, starred; **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):**) where the prize needs `0`; the best `s_k`
 is `1.89k^{3/2}` where the prize needs `k^{1+o(1)}`. The methods are closed at positive constants, and the
 honest reading of §4 is that the current family is finished at `2√2/3` if the unrefereed floor holds.*
 
@@ -261,5 +263,5 @@ WT-triple) is untouched — m6's value sits *above* it. Nor is there a lower bou
 **Record-keeping.** The certificate is `.ultramath/smx34t3pt/m6/cert_400.json` — a scratch path, so it is
 not durable. To keep it, the tables must be lifted into `results/`; I have not done that, and until it is
 done the claim rests on a file under `.ultramath/`, which this project's rules do not treat as a durable
-artefact. **Action for the next session: copy `cert_400.json` and `verify_cert.py` into
-`results/erdos30/L1_analytic/` and re-run there.**
+artefact. ~~**Action for the next session: copy `cert_400.json` and `verify_cert.py` into
+`results/erdos30/L1_analytic/` and re-run there.**~~ **Corrected 1 Dec 2026 (housekeeping, see ERDOS30_MASTER_RECORD_v1 §8):** done: `L1_analytic/cot_wt/cert_400.json` with `verify_cert.py` and `check_wt_independent.py`.

@@ -52,7 +52,7 @@ member's, kept here so the whole thing reruns:
 python3 replay.py ../../varlamov_certificate.json        # 12 289 inequalities, a, b, gamma
 T1=35 C1=4733 C2=4486 C3=4483 python3 chain_check.py     # C = 0.4483, N0 = 1500625
 python3 check_bernstein_independent.py 35 4483 9428 4486 # my independent re-derivation
-python3 check_bernstein_independent.py 35 4482 9428 4486 # fails, as it must
+python3 check_bernstein_independent.py 35 4480 9428 4486 # fails, as it must  (corrected 1 Dec 2026: 4482 passes; the true crossing is C* = 0.4481963)
 ```
 
 ## The two things to remember about it
