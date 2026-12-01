@@ -1,0 +1,5 @@
+x [mean gaps],observed count [images],orbit-law count [images],predicted R_3 [images],predicted R_2 [images],predicted R_1 [images],predicted R_0 [images],predicted R_pow [images],predicted R_quad [images]
+8,12572,12549.1,12471.7,12394.8,12242.5,11943.3,12496.6,12355.5
+12,2199,2295.2,2247.8,2201.4,2111.4,1942.2,2257.4,2216.3
+16,357,378.3,360.0,342.7,310.4,254.6,362.0,355.5
+20,42,58.4,53.0,48.1,39.7,27.0,53.2,53.0

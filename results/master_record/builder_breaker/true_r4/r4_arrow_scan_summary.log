@@ -1,0 +1,33 @@
+singer 31 j=0 n= 220 | Spearman(O3,c) +0.214  partial (given F, end gaps) +0.370 | best image O3 percentile 0.94 | top-10% c in top-10% O3: 0.36 | competitors: Spearman(-F,c) +0.481  Spearman(-end3,c) +0.177
+singer 31 j=1 n= 220 | Spearman(O3,c) +0.279  partial (given F, end gaps) +0.321 | best image O3 percentile 0.75 | top-10% c in top-10% O3: 0.36 | competitors: Spearman(-F,c) +0.545  Spearman(-end3,c) +0.211
+singer 31 j=2 n= 220 | Spearman(O3,c) +0.285  partial (given F, end gaps) +0.084 | best image O3 percentile 0.76 | top-10% c in top-10% O3: 0.29 | competitors: Spearman(-F,c) +0.656  Spearman(-end3,c) +0.249
+singer 37 j=0 n= 264 | Spearman(O3,c) +0.227  partial (given F, end gaps) +0.379 | best image O3 percentile 0.35 | top-10% c in top-10% O3: 0.18 | competitors: Spearman(-F,c) +0.448  Spearman(-end3,c) +0.130
+singer 37 j=1 n= 264 | Spearman(O3,c) +0.335  partial (given F, end gaps) +0.283 | best image O3 percentile 0.24 | top-10% c in top-10% O3: 0.23 | competitors: Spearman(-F,c) +0.645  Spearman(-end3,c) +0.131
+singer 37 j=2 n= 264 | Spearman(O3,c) +0.286  partial (given F, end gaps) +0.081 | best image O3 percentile 0.57 | top-10% c in top-10% O3: 0.18 | competitors: Spearman(-F,c) +0.693  Spearman(-end3,c) +0.298
+singer 41 j=0 n= 574 | Spearman(O3,c) +0.283  partial (given F, end gaps) +0.378 | best image O3 percentile 0.90 | top-10% c in top-10% O3: 0.29 | competitors: Spearman(-F,c) +0.455  Spearman(-end3,c) +0.094
+singer 41 j=1 n= 574 | Spearman(O3,c) +0.330  partial (given F, end gaps) +0.226 | best image O3 percentile 0.61 | top-10% c in top-10% O3: 0.33 | competitors: Spearman(-F,c) +0.620  Spearman(-end3,c) +0.077
+singer 41 j=2 n= 574 | Spearman(O3,c) +0.304  partial (given F, end gaps) +0.189 | best image O3 percentile 0.73 | top-10% c in top-10% O3: 0.21 | competitors: Spearman(-F,c) +0.691  Spearman(-end3,c) +0.096
+singer 43 j=0 n= 420 | Spearman(O3,c) +0.265  partial (given F, end gaps) +0.225 | best image O3 percentile 0.99 | top-10% c in top-10% O3: 0.23 | competitors: Spearman(-F,c) +0.509  Spearman(-end3,c) -0.011
+singer 43 j=1 n= 420 | Spearman(O3,c) +0.331  partial (given F, end gaps) +0.263 | best image O3 percentile 0.96 | top-10% c in top-10% O3: 0.29 | competitors: Spearman(-F,c) +0.572  Spearman(-end3,c) +0.163
+singer 43 j=2 n= 420 | Spearman(O3,c) +0.292  partial (given F, end gaps) +0.225 | best image O3 percentile 1.00 | top-10% c in top-10% O3: 0.32 | competitors: Spearman(-F,c) +0.687  Spearman(-end3,c) -0.042
+singer 47 j=0 n= 720 | Spearman(O3,c) +0.267  partial (given F, end gaps) +0.378 | best image O3 percentile 0.88 | top-10% c in top-10% O3: 0.26 | competitors: Spearman(-F,c) +0.390  Spearman(-end3,c) +0.076
+singer 47 j=1 n= 720 | Spearman(O3,c) +0.361  partial (given F, end gaps) +0.351 | best image O3 percentile 0.39 | top-10% c in top-10% O3: 0.24 | competitors: Spearman(-F,c) +0.593  Spearman(-end3,c) +0.093
+singer 47 j=2 n= 720 | Spearman(O3,c) +0.334  partial (given F, end gaps) +0.161 | best image O3 percentile 0.82 | top-10% c in top-10% O3: 0.23 | competitors: Spearman(-F,c) +0.727  Spearman(-end3,c) +0.184
+bose   31 j=0 n= 128 | Spearman(O3,c) +0.400  partial (given F, end gaps) +0.461 | best image O3 percentile 0.95 | top-10% c in top-10% O3: 0.21 | competitors: Spearman(-F,c) +0.603  Spearman(-end3,c) +0.039
+bose   31 j=1 n= 128 | Spearman(O3,c) +0.445  partial (given F, end gaps) +0.186 | best image O3 percentile 0.83 | top-10% c in top-10% O3: 0.36 | competitors: Spearman(-F,c) +0.654  Spearman(-end3,c) +0.360
+bose   31 j=2 n= 128 | Spearman(O3,c) +0.405  partial (given F, end gaps) +0.072 | best image O3 percentile 0.50 | top-10% c in top-10% O3: 0.21 | competitors: Spearman(-F,c) +0.777  Spearman(-end3,c) +0.268
+bose   37 j=0 n= 216 | Spearman(O3,c) +0.283  partial (given F, end gaps) +0.251 | best image O3 percentile 0.94 | top-10% c in top-10% O3: 0.23 | competitors: Spearman(-F,c) +0.520  Spearman(-end3,c) +0.154
+bose   37 j=1 n= 216 | Spearman(O3,c) +0.396  partial (given F, end gaps) +0.200 | best image O3 percentile 0.76 | top-10% c in top-10% O3: 0.14 | competitors: Spearman(-F,c) +0.715  Spearman(-end3,c) +0.184
+bose   37 j=2 n= 216 | Spearman(O3,c) +0.341  partial (given F, end gaps) +0.102 | best image O3 percentile 0.81 | top-10% c in top-10% O3: 0.14 | competitors: Spearman(-F,c) +0.675  Spearman(-end3,c) +0.448
+bose   41 j=0 n= 192 | Spearman(O3,c) +0.301  partial (given F, end gaps) +0.326 | best image O3 percentile 0.99 | top-10% c in top-10% O3: 0.20 | competitors: Spearman(-F,c) +0.535  Spearman(-end3,c) +0.148
+bose   41 j=1 n= 192 | Spearman(O3,c) +0.420  partial (given F, end gaps) +0.318 | best image O3 percentile 0.86 | top-10% c in top-10% O3: 0.40 | competitors: Spearman(-F,c) +0.725  Spearman(-end3,c) +0.110
+bose   41 j=2 n= 192 | Spearman(O3,c) +0.387  partial (given F, end gaps) +0.231 | best image O3 percentile 0.94 | top-10% c in top-10% O3: 0.35 | competitors: Spearman(-F,c) +0.704  Spearman(-end3,c) +0.308
+bose   43 j=0 n= 240 | Spearman(O3,c) +0.314  partial (given F, end gaps) +0.449 | best image O3 percentile 1.00 | top-10% c in top-10% O3: 0.27 | competitors: Spearman(-F,c) +0.501  Spearman(-end3,c) +0.011
+bose   43 j=1 n= 240 | Spearman(O3,c) +0.304  partial (given F, end gaps) +0.262 | best image O3 percentile 0.50 | top-10% c in top-10% O3: 0.27 | competitors: Spearman(-F,c) +0.621  Spearman(-end3,c) +0.157
+bose   43 j=2 n= 240 | Spearman(O3,c) +0.285  partial (given F, end gaps) +0.175 | best image O3 percentile 0.99 | top-10% c in top-10% O3: 0.21 | competitors: Spearman(-F,c) +0.688  Spearman(-end3,c) +0.000
+ALL 27 families: rho_O3       median +0.304  positive in 27 of 27
+ALL 27 families: partial_O3   median +0.251  positive in 27 of 27
+ALL 27 families: prec10       median +0.236  positive in 27 of 27
+ALL 27 families: best_O3_pct  median +0.828  positive in 22 of 27
+ALL 27 families: rho_negF     median +0.621  positive in 27 of 27
+ALL 27 families: rho_negend3  median +0.148  positive in 25 of 27

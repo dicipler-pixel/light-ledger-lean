@@ -1,0 +1,41 @@
+(A) Lemma T measured inequality: 54004 (set, m) readings, 0 violations
+(B) LAG(ceil sqrtN)/N: Lemma T bound from (k, L) | Lemma S1 bound | measured
+   k= 6 L= 17 c=0.85  T: 0.000   S1: 0.098   measured max 0.000  (8 rulers)
+   k= 6 L= 19 c=0.72  T: 0.288   S1: 0.288   measured max 0.288  (40 rulers)
+   k= 6 L= 25 c=0.40  T: 0.795   S1: 0.596   measured max 0.596  (838 rulers)
+   k= 7 L= 25 c=0.84  T: 0.066   S1: 0.199   measured max 0.000  (10 rulers)
+   k= 7 L= 27 c=0.74  T: 0.327   S1: 0.327   measured max 0.131  (40 rulers)
+   k= 7 L= 35 c=0.41  T: 0.569   S1: 0.569   measured max 0.569  (4610 rulers)
+   k= 8 L= 34 c=0.86  T: 0.063   S1: 0.254   measured max 0.000  (2 rulers)
+   k= 8 L= 36 c=0.78  T: 0.285   S1: 0.285   measured max 0.000  (28 rulers)
+   k= 8 L= 42 c=0.56  T: 0.512   S1: 0.512   measured max 0.465  (2204 rulers)
+   k= 9 L= 44 c=0.88  T: 0.046   S1: 0.278   measured max 0.000  (2 rulers)
+   k= 9 L= 46 c=0.82  T: 0.276   S1: 0.276   measured max 0.000  (8 rulers)
+   k= 9 L= 52 c=0.64  T: 0.460   S1: 0.460   measured max 0.318  (1398 rulers)
+   k=10 L= 55 c=0.92  T: 0.000   S1: 0.246   measured max 0.000  (2 rulers)
+   k=10 L= 60 c=0.78  T: 0.244   S1: 0.348   measured max 0.209  (28 rulers)
+   k=11 L= 72 c=0.84  T: 0.219   S1: 0.329   measured max 0.000  (4 rulers)
+   k=11 L= 74 c=0.80  T: 0.219   S1: 0.383   measured max 0.000  (22 rulers)
+   k=11 L= 75 c=0.77  T: 0.273   S1: 0.409   measured max 0.191  (24 rulers)
+   record   29 c=0.80  T: 0.362   S1: 0.522   measured 0.0000
+   record   54 c=0.76  T: 0.402   S1: 0.594   measured 0.0000
+   record   89 c=0.73  T: 0.426   S1: 0.628   measured 0.0000
+   record  138 c=0.62  T: 0.530   S1: 0.674   measured 0.0000
+   record  293 c=0.54  T: 0.595   S1: 0.704   measured 0.0000
+   record  606 c=0.51  T: 0.608   S1: 0.719   measured 0.0016
+   record 1312 c=0.39  T: 0.670   S1: 0.734   measured 0.0014
+   record 2046 c=0.37  T: 0.678   S1: 0.738   measured 0.0009
+   record 3792 c=0.27  T: 0.712   S1: 0.743   measured 0.0003
+(C) the round-3 tight fake sets (distinct gaps, <= 2 marks per window):
+   fake u= 20: k=20 N=400 measured LAG/N 0.807 | Lemma T inequality violated at 0 of 18 ranks | (k,L)-bound: 0.885
+   fake u= 40: k=40 N=1600 measured LAG/N 0.780 | Lemma T inequality violated at 0 of 38 ranks | (k,L)-bound: 0.825
+   fake u= 80: k=80 N=6400 measured LAG/N 0.765 | Lemma T inequality violated at 0 of 60 ranks | (k,L)-bound: 0.789
+   fake u=160: k=160 N=25600 measured LAG/N 0.758 | Lemma T inequality violated at 0 of 60 ranks | (k,L)-bound: 0.770
+(D) asymptotic: t = (1-c^2)/2 (unused fraction of lags below sqrt N), LAG/N <= 2t - t^2:
+   c=0.3000  t=0.455  LAG/N <= 0.703
+   c=0.5000  t=0.375  LAG/N <= 0.609
+   c=0.6000  t=0.320  LAG/N <= 0.538
+   c=0.7000  t=0.255  LAG/N <= 0.445
+   c=0.8000  t=0.180  LAG/N <= 0.328
+   c=0.9000  t=0.095  LAG/N <= 0.181
+   c=0.9428  t=0.056  LAG/N <= 0.108

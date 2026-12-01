@@ -1,0 +1,8 @@
+generic-window Sidon part, Singer 2048 (t = 6..14): y_S = [0.031, 0.093, 0.199, 0.342, 0.57] ; c3 (t=8..12) = 0.396 ; c2 (t=8..12) = 3.98 ; free power law y_S = 0.155 t^3.40 / q
+  R_3 half-cost (count^3)    chi-square (24 points)    39.3 | per set S2048 B2048 S4096 B4096 S8192 B8192: [8.0, 1.5, 4.2, 14.8, 0.5, 10.3]
+  R_2 (count^2 x length)     chi-square (24 points)    77.7 | per set S2048 B2048 S4096 B4096 S8192 B8192: [16.0, 9.4, 3.9, 25.2, 6.4, 16.8]
+  R_1 (count x length^2)     chi-square (24 points)   289.2 | per set S2048 B2048 S4096 B4096 S8192 B8192: [55.9, 52.0, 19.6, 62.7, 41.7, 57.2]
+  R_0 no halving             chi-square (24 points)  1264.8 | per set S2048 B2048 S4096 B4096 S8192 B8192: [236.7, 250.3, 116.6, 206.3, 207.2, 247.8]
+  R_pow free power at x/2    chi-square (24 points)    33.6 | per set S2048 B2048 S4096 B4096 S8192 B8192: [6.6, 0.7, 4.4, 12.7, 0.2, 9.0]
+  R_quad quadratic at x/2    chi-square (24 points)    81.7 | per set S2048 B2048 S4096 B4096 S8192 B8192: [17.7, 8.0, 6.2, 25.7, 4.3, 19.8]
+  none (orbit law)           chi-square (24 points)    45.6 | per set S2048 B2048 S4096 B4096 S8192 B8192: [7.8, 2.4, 9.9, 10.1, 2.5, 13.0]

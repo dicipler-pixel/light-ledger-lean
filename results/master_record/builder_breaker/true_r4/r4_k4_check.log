@@ -1,0 +1,8 @@
+singer 41 j=1 n=287 K4        Spearman(eye, c) -0.622  partial given F -0.294 | matched random sets: Spearman(eye, c) +0.031
+singer 41 j=1 n=287 coherence Spearman(eye, c) -0.129  partial given F -0.135 | matched random sets: Spearman(eye, c) +0.053
+singer 47 j=0 n=240 K4        Spearman(eye, c) -0.475  partial given F -0.228 | matched random sets: Spearman(eye, c) -0.027
+singer 47 j=0 n=240 coherence Spearman(eye, c) -0.047  partial given F +0.084 | matched random sets: Spearman(eye, c) +0.119
+bose   41 j=1 n=192 K4        Spearman(eye, c) -0.639  partial given F -0.182 | matched random sets: Spearman(eye, c) -0.037
+bose   41 j=1 n=192 coherence Spearman(eye, c) -0.076  partial given F -0.161 | matched random sets: Spearman(eye, c) +0.012
+bose   43 j=2 n=240 K4        Spearman(eye, c) -0.621  partial given F -0.295 | matched random sets: Spearman(eye, c) -0.069
+bose   43 j=2 n=240 coherence Spearman(eye, c) -0.115  partial given F -0.036 | matched random sets: Spearman(eye, c) +0.031

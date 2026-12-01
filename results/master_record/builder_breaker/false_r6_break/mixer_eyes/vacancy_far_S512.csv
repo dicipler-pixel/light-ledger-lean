@@ -1,0 +1,4 @@
+t [mean gaps],P_far empty [probability],hypergeometric [probability],ratio P_far/hyp [ratio],c3 = -ln(ratio) q/t^3 [dimensionless],c2 = -ln(ratio) q/t^2 [dimensionless],c4 = -ln(ratio) q/t^4 [dimensionless]
+4,1.644000e-02,1.792488e-02,0.917161,0.69178,2.76712,0.172945
+6,1.809814e-03,2.373846e-03,0.762397,0.64305,3.85831,0.107175
+8,1.662842e-04,3.118711e-04,0.533182,0.62889,5.03113,0.078611

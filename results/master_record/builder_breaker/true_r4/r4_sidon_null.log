@@ -1,0 +1,42 @@
+bose 31 0 O3 +1.28 books +2.45 coherence -2.98 K4 -0.28
+bose 31 1 O3 +0.25 books -1.64 coherence +0.72 K4 -3.12
+bose 31 2 O3 -0.82 books -0.28 coherence -2.85 K4 -2.58
+bose 37 0 O3 +0.86 books -1.16 coherence +1.13 K4 -1.88
+bose 37 1 O3 -0.21 books +1.49 coherence -2.01 K4 -1.47
+bose 37 2 O3 +0.01 books -0.21 coherence -1.74 K4 -1.84
+bose 41 0 O3 +1.48 books -0.66 coherence -1.27 K4 -0.18
+bose 41 1 O3 -0.14 books -0.17 coherence -0.93 K4 -1.96
+bose 41 2 O3 +0.39 books -0.55 coherence -0.47 K4 -1.91
+bose 43 0 O3 +2.20 books +0.83 coherence -2.36 K4 -1.87
+bose 43 1 O3 -0.58 books -0.67 coherence +0.98 K4 -0.66
+bose 43 2 O3 +1.39 books -0.17 coherence -1.60 K4 -1.38
+singer 31 0 O3 +0.99 books +1.05 coherence -2.57 K4 +0.82
+singer 31 1 O3 -0.29 books -0.32 coherence -0.22 K4 +0.49
+singer 31 2 O3 +0.15 books +0.77 coherence +0.40 K4 -0.54
+singer 37 0 O3 -2.40 books -0.46 coherence -2.69 K4 -0.47
+singer 37 1 O3 -1.28 books -0.44 coherence -1.50 K4 -0.80
+singer 37 2 O3 +0.15 books +0.35 coherence -2.39 K4 +0.69
+singer 41 0 O3 -0.01 books -0.54 coherence -1.17 K4 -2.04
+singer 41 1 O3 -1.74 books +1.13 coherence -0.41 K4 -1.10
+singer 41 2 O3 -0.34 books -0.68 coherence +0.21 K4 -0.63
+singer 43 0 O3 +2.07 books +1.02 coherence +0.16 K4 +0.22
+singer 43 1 O3 +1.27 books +0.20 coherence -0.43 K4 -0.46
+singer 43 2 O3 +1.83 books +0.49 coherence -2.00 K4 -1.88
+singer 47 0 O3 +0.85 books +2.00 coherence -0.27 K4 -0.95
+singer 47 1 O3 -1.92 books -1.09 coherence -0.18 K4 -0.90
+singer 47 2 O3 -0.21 books -0.12 coherence +0.58 K4 -1.95
+optimal 8 O3 +0.50 books -0.25 coherence -0.87 K4 +0.25
+optimal 9 O3 +0.21 books -2.55 coherence +2.27 K4 -1.05
+optimal 10 O3 +1.14 books -1.87 coherence -0.61 K4 -0.39
+optimal 11 O3 +0.43 books +0.49 coherence -1.25 K4 -1.40
+
+Sidon-preserving matched-F null: median z (above 0)
+   O3         construction n=27 median z +0.15  above 0 in 15
+   O3         optimal      n= 4 median z +0.47  above 0 in 4
+   books      construction n=27 median z -0.17  above 0 in 11
+   books      optimal      n= 4 median z -1.06  above 0 in 1
+   coherence  construction n=27 median z -0.93  above 0 in 7
+   coherence  optimal      n= 4 median z -0.74  above 0 in 1
+   K4         construction n=27 median z -0.95  above 0 in 4
+   K4         optimal      n= 4 median z -0.72  above 0 in 1
+mechanical check (Singer 41, j=1, 192 images): Spearman(O3 of matched RANDOM sets, c of the image) = -0.059

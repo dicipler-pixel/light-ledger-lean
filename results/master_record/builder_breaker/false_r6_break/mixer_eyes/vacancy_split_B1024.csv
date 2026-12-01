@@ -1,0 +1,7 @@
+t [mean gaps],symmetric part -ln(P_rinv/hyp) [nats],Sidon part -ln(P_real/P_rinv) [nats],Sidon c3 [dimensionless],Sidon c2 [dimensionless],symmetric c3 [dimensionless],symmetric c2 [dimensionless],seed spread of symmetric part [nats]
+4,0.04064,-0.00448,-0.0717,-0.2867,0.6503,2.6010,0.00051
+6,0.07834,0.02680,0.1270,0.7622,0.3714,2.2284,0.01587
+8,0.10867,0.16144,0.3229,2.5831,0.2173,1.7388,0.04959
+10,0.11626,0.34079,0.3490,3.4897,0.1190,1.1905,0.11240
+12,-0.04919,0.83157,0.4928,5.9134,-0.0291,-0.3498,0.26234
+14,-0.18486,0.99376,0.3708,5.1919,-0.0690,-0.9658,0.40685

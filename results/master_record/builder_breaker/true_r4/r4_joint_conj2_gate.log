@@ -1,0 +1,17 @@
+(4) Lemma J: interior-conditioned edge floor per wall at u = N^(3/4)
+   k=  14 u=    38  unconditioned floor/wall 0.9  interior-conditioned 1.7 (x1.80)  measured EDGE/2 5.6  conditioned floor / u = 0.0437
+   k=  20 u=    69  unconditioned floor/wall 1.4  interior-conditioned 2.0 (x1.45)  measured EDGE/2 10.7  conditioned floor / u = 0.0286
+   k=  28 u=   119  unconditioned floor/wall 2.0  interior-conditioned 3.6 (x1.80)  measured EDGE/2 25.2  conditioned floor / u = 0.0301
+   k=  54 u=   340  unconditioned floor/wall 4.0  interior-conditioned 6.4 (x1.59)  measured EDGE/2 49.0  conditioned floor / u = 0.0188
+   k=  89 u=   747  unconditioned floor/wall 6.8  interior-conditioned 11.9 (x1.77)  measured EDGE/2 107.8  conditioned floor / u = 0.0160
+   k= 138 u=  1497  unconditioned floor/wall 10.4  interior-conditioned 20.2 (x1.94)  measured EDGE/2 358.7  conditioned floor / u = 0.0135
+   k= 293 u=  4785  unconditioned floor/wall 22.5  interior-conditioned 44.0 (x1.96)  measured EDGE/2 847.0  conditioned floor / u = 0.0092
+   k= 606 u= 14462  unconditioned floor/wall 47.5  interior-conditioned 94.5 (x1.99)  measured EDGE/2 2780.6  conditioned floor / u = 0.0065
+(5) Conjecture 2' fitted on 1442 training readings (c >= 0.5)
+   C=0.0  fitted theta0 = 0.138 | records 301-606: 42 readings, 0 violations, min margin 0.286 | enumerated 6-11: 40698 readings, 26 violations, min margin -0.117 | new constructions: 784 readings, 0 violations, min margin 0.085 |
+   C=0.5  fitted theta0 = 0.295 | records 301-606: 42 readings, 0 violations, min margin 0.185 | enumerated 6-11: 40698 readings, 0 violations, min margin 0.111 | new constructions: 784 readings, 0 violations, min margin 0.024 |
+   C=1.0  fitted theta0 = 0.396 | records 301-606: 42 readings, 0 violations, min margin 0.139 | enumerated 6-11: 40698 readings, 0 violations, min margin 0.130 | new constructions: 784 readings, 0 violations, min margin 0.018 |
+(6) B132 gate, two-wall short-difference ledger (280 probes) on 400 rulers, k=8, N=42:
+   (a) out-of-sample residual / spread: T1 0.000  T2 0.000  T3 0.000  T4 0.000
+   (c) share of SDL probe variance NOT explained by the pair probes: median 0.639, max 0.916 (0 = pure pair data)
+   (b) homometric pair: SDL probe vectors differ in 76 of 210 entries; scales J separating them: 17 of 30

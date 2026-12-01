@@ -1,0 +1,13 @@
+large-t constant alpha (alpha ln(alpha/e) = 1) = 3.5911
+t=  1  n(e^-t/2) =   3  n/t = 3.000   n(positive) =   3  n/t = 3.000
+t=  2  n(e^-t/2) =   7  n/t = 3.500   n(positive) =   5  n/t = 2.500
+t=  3  n(e^-t/2) =   9  n/t = 3.000   n(positive) =   9  n/t = 3.000
+t=  4  n(e^-t/2) =  13  n/t = 3.250   n(positive) =  13  n/t = 3.250
+t=  6  n(e^-t/2) =  19  n/t = 3.167   n(positive) =  19  n/t = 3.167
+t=  8  n(e^-t/2) =  27  n/t = 3.375   n(positive) =  27  n/t = 3.375
+t= 12  n(e^-t/2) =  41  n/t = 3.417   n(positive) =  41  n/t = 3.417
+t= 16  n(e^-t/2) =  55  n/t = 3.438   n(positive) =  55  n/t = 3.438
+t= 24  n(e^-t/2) =  85  n/t = 3.542   n(positive) =  83  n/t = 3.458
+t= 32  n(e^-t/2) = 113  n/t = 3.531   n(positive) = 113  n/t = 3.531
+t= 48  n(e^-t/2) = 169  n/t = 3.521   n(positive) = 169  n/t = 3.521
+t= 64  n(e^-t/2) = 227  n/t = 3.547   n(positive) = 227  n/t = 3.547
