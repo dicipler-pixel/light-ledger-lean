@@ -1,0 +1,3 @@
+greedy invariant Sidon set of size 275 (perfect difference set size would be 1025 )
+greedy Sidon (invariant) n=275 M=9900 mean G0 3.922 (pred 4): tail obs/indep x=4 3998/4019.5; x=8 781/906.6; x=12 121/171.8; x=16 16/29.9 ; push-pull s=4 0.74, s=6 0.62, s=8 0.47
+random invariant union   n=270 M=9900 mean G0 3.852 (pred 4): tail obs/indep x=4 3921/4019.5; x=8 720/906.6; x=12 86/171.8; x=16 9/29.9 ; push-pull s=4 0.72, s=6 0.29, s=8 0.00

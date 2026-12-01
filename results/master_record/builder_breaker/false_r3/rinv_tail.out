@@ -1,0 +1,4 @@
+rinv q=2^11 seed 1: 62 orbits, n=2046, M=54498, mean G0 3.975; tail obs/indep x=8 4742/4990.8; x=12 853/945.6; x=16 143/164.5; x=20 18/27.2; push-pull s=4 0.94, s=6 1.07, s=8 0.89
+rinv q=2^11 seed 2: 62 orbits, n=2046, M=54498, mean G0 3.982; tail obs/indep x=8 4857/4990.8; x=12 829/945.6; x=16 138/164.5; x=20 16/27.2; push-pull s=4 0.94, s=6 0.69, s=8 0.40
+rinv q=2^10 seed 1: 34 orbits, n=1020, M=9900, mean G0 3.940; tail obs/indep x=8 821/906.6; x=12 138/171.8; x=16 16/29.9; x=20 3/4.9; push-pull s=4 0.83, s=6 0.66, s=8 0.00
+rinv q=2^10 seed 2: 34 orbits, n=1020, M=9900, mean G0 3.907; tail obs/indep x=8 852/906.6; x=12 128/171.8; x=16 21/29.9; x=20 5/4.9; push-pull s=4 0.81, s=6 0.89, s=8 0.37

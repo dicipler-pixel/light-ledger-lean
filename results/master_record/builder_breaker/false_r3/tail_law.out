@@ -1,0 +1,29 @@
+generic Sidon thinning R(t) = P_real(empty t-window)/P_hypergeometric, per family:
+  S2048: R(4)=0.986 R(8)=0.960 R(12)=1.274 R(16)=3.890 R(20)=56.618 ; smooth log R = -0.1955 t +0.01943 t^2
+  B2048: R(4)=0.995 R(8)=0.980 R(12)=1.355 R(16)=5.099 R(20)=3.661 ; smooth log R = -0.0316 t +0.00617 t^2
+  S1024: R(4)=0.976 R(8)=0.915 R(12)=1.083 R(16)=2.344 R(20)=nan ; smooth log R = -0.0684 t +0.00708 t^2
+  B1024: R(4)=0.980 R(8)=0.950 R(12)=1.378 R(16)=3.933 R(20)=nan ; smooth log R = -0.0645 t +0.00839 t^2
+  B729: R(4)=0.991 R(8)=0.923 R(12)=0.487 R(16)=nan R(20)=nan ; smooth log R = 0.1201 t -0.01695 t^2
+  S625: R(4)=0.971 R(8)=0.853 R(12)=0.745 R(16)=nan R(20)=nan ; smooth log R = 0.0440 t -0.00742 t^2
+
+fixed-point tail: observed / independence / parameter-free model (own-family R)
+  S2048 (M=54498): x=8 4910/4990.8/3215.9; x=12 840/945.6/570.0; x=16 110/164.5/107.2; x=20 17/27.2/22.2; x=24 2/4.4/5.1
+     push-pull joint/product: s=4 obs 0.93 model 1.17; s=6 obs 0.83 model 1.42; s=8 obs 0.59 model 1.86; s=10 obs 0.44 model 2.64
+  B2048 (M=60016): x=8 5281/5496.2/5270.3; x=12 921/1041.4/1036.7; x=16 139/181.2/196.4; x=20 17/30.0/37.1; x=24 1/4.8/7.1
+     push-pull joint/product: s=4 obs 0.92 model 1.05; s=6 obs 0.87 model 1.12; s=8 obs 0.56 model 1.22; s=10 obs 0.00 model 1.36
+  S1024 (M=9900): x=8 859/906.6/779.6; x=12 113/171.8/145.0; x=16 12/29.9/26.1; x=20 1/4.9/4.7; x=24 0/0.8/0.9
+     push-pull joint/product: s=4 obs 0.85 model 1.06; s=6 obs 0.92 model 1.14; s=8 obs 1.03 model 1.25; s=10 obs 0.00 model 1.42
+  B1024 (M=12000): x=8 1077/1098.9/969.1; x=12 155/208.2/185.4; x=16 20/36.2/34.7; x=20 2/6.0/6.6; x=24 0/1.0/1.3
+     push-pull joint/product: s=4 obs 0.98 model 1.07; s=6 obs 0.73 model 1.16; s=8 obs 0.88 model 1.31; s=10 obs 0.00 model 1.52
+  B729 (M=6912): x=8 193/211.3/260.3; x=12 7/20.9/20.9; x=16 0/1.9/1.2; x=20 0/0.2/0.1; x=24 0/0.0/0.0
+     push-pull joint/product: s=4 obs 0.71 model 0.79; s=6 obs 0.47 model 0.58; s=8 obs 0.00 model 0.38; s=10 obs 0.00 model 0.22
+  S625 (M=9000): x=8 79/110.7/113.0; x=12 2/6.5/5.4; x=16 0/0.3/0.2; x=20 0/0.0/0.0; x=24 0/0.0/0.0
+     push-pull joint/product: s=4 obs 0.47 model 0.86; s=6 obs 0.00 model 0.71; s=8 obs 0.00 model 0.54; s=10 obs nan model 0.39
+
+one-parameter law fitted on S2048 only: R(t)=exp(-0.00440 t^2); tested on the others:
+  S2048 (fit): x=8 4910/4782.5; x=12 840/843.6; x=16 110/131.9; x=20 17/18.9; x=24 2/2.5
+  B2048: x=8 5281/5266.8; x=12 921/929.0; x=16 139/145.3; x=20 17/20.8; x=24 1/2.8
+  S1024: x=8 859/868.8; x=12 113/153.2; x=16 12/24.0; x=20 1/3.4; x=24 0/0.5
+  B1024: x=8 1077/1053.1; x=12 155/185.8; x=16 20/29.0; x=20 2/4.2; x=24 0/0.6
+  B729: x=8 193/193.9; x=12 7/16.7; x=16 0/1.2; x=20 0/0.1; x=24 0/0.0
+  S625: x=8 79/96.9; x=12 2/4.6; x=16 0/0.2; x=20 0/0.0; x=24 0/0.0

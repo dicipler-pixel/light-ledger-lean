@@ -1,0 +1,9 @@
+q=41 m=1 v=1723: imag/real 2.7e-15; rms/(sqrt(3m) q^1.5)=0.968; M4 3.01 M6 15.45 M8 112.8 M10 1043 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.950; max|S|/q^2=0.961
+q=59 m=1 v=3541: imag/real 6.2e-15; rms/(sqrt(3m) q^1.5)=1.016; M4 2.91 M6 13.47 M8 82.0 M10 591 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.815; max|S|/q^2=0.755
+q=71 m=1 v=5113: imag/real 5.3e-15; rms/(sqrt(3m) q^1.5)=1.005; M4 3.08 M6 15.85 M8 110.4 M10 938 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.877; max|S|/q^2=0.749
+q=89 m=1 v=8011: imag/real 9.8e-15; rms/(sqrt(3m) q^1.5)=1.026; M4 3.08 M6 16.12 M8 116.4 M10 1026 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.873; max|S|/q^2=0.697
+q=101 m=1 v=10303: imag/real 5.9e-15; rms/(sqrt(3m) q^1.5)=1.010; M4 3.02 M6 15.62 M8 114.0 M10 1033 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.850; max|S|/q^2=0.636
+q=131 m=1 v=17293: imag/real 1.6e-14; rms/(sqrt(3m) q^1.5)=1.014; M4 3.00 M6 15.01 M8 106.1 M10 965 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.916; max|S|/q^2=0.621
+q=167 m=1 v=28057: imag/real 1.0e-14; rms/(sqrt(3m) q^1.5)=0.992; M4 2.97 M6 14.20 M8 90.6 M10 697 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.843; max|S|/q^2=0.507
+q=173 m=1 v=30103: imag/real 1.5e-14; rms/(sqrt(3m) q^1.5)=1.009; M4 3.00 M6 14.86 M8 101.1 M10 855 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.867; max|S|/q^2=0.523
+q=293 m=1 v=86143: imag/real 3.3e-14; rms/(sqrt(3m) q^1.5)=1.003; M4 3.00 M6 15.05 M8 108.0 M10 1023 (Gaussian 3, 15, 105, 945); max|Y|/sqrt(2 ln v)=0.974; max|S|/q^2=0.471

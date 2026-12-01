@@ -1,0 +1,9 @@
+S q=2048 p=2 M=54498: kappa_marg=0.0044 (x=[8, 10, 12, 14, 16, 18, 20]) ; push-pull ratios s=4 0.93, s=6 0.83, s=8 0.59 ; kappa_joint per s = 0.0084, 0.0105, 0.0165
+B q=2048 p=2 M=60016: kappa_marg=0.0050 (x=[8, 10, 12, 14, 16, 18, 20]) ; push-pull ratios s=4 0.92, s=6 0.87, s=8 0.56 ; kappa_joint per s = 0.0101, 0.0079, 0.0179
+S q=1024 p=2 M=9900: kappa_marg=0.0108 (x=[8, 10, 12, 14, 16, 18]) ; push-pull ratios s=4 0.85, s=6 0.92, s=8 1.03 ; kappa_joint per s = 0.0204, 0.0045, -0.0010
+B q=1024 p=2 M=12000: kappa_marg=0.0074 (x=[8, 10, 12, 14, 16, 18]) ; push-pull ratios s=4 0.98, s=6 0.73, s=8 0.88 ; kappa_joint per s = 0.0020, 0.0172, 0.0039
+S q=512 p=2 M=4864: kappa_marg=0.0176 (x=[8, 10, 12, 14, 16]) ; push-pull ratios s=4 0.85, s=6 1.07, s=8 1.37 ; kappa_joint per s = 0.0197, -0.0038, -0.0098
+B q=512 p=2 M=3888: kappa_marg=0.0168 (x=[8, 10, 12, 14, 16]) ; push-pull ratios s=4 0.76, s=6 0.58 ; kappa_joint per s = 0.0337, 0.0306
+B q=729 p=3 M=6912: kappa_marg=0.0090 (x=[8, 10, 12]) ; push-pull ratios s=4 0.71, s=6 0.47 ; kappa_joint per s = 0.0246, 0.0235
+S q=625 p=5 M=9000: kappa_marg=0.0108 (x=[8, 10]) ; push-pull ratios s=4 0.47 ; kappa_joint per s = 0.0368
+S q=343 p=7 M=4248: kappa_marg=0.0110 (x=[8, 10]) ; push-pull ratios s=4 0.69, s=6 7.72 ; kappa_joint per s = 0.0160, -0.0386
