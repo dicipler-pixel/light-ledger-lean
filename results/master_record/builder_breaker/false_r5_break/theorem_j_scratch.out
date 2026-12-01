@@ -1,0 +1,2 @@
+q=8 (p=2, m=3, v=73): T equals the Singer ratio count at every residue: True ; v*Var 3972.328767 vs (1/v) sum K 3972.328767 ; max over all (lambda,x) of | |K+q-2| - q^1.5 | = 1.78e-14 ; Var 54.4155 <= bound 194.94 ; mean K 7.9911
+q=27 (p=3, m=3, v=757): T equals the Singer ratio count at every residue: True ; v*Var 177795.107001 vs (1/v) sum K 177795.107001 ; max over all (lambda,x) of | |K+q-2| - q^1.5 | = 3.41e-13 ; Var 234.8680 <= bound 4286.35 ; mean K 9.0573

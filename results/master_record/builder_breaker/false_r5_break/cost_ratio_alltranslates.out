@@ -1,0 +1,9 @@
+S 2048 real l=8: centre 1.730e-02, off (all far translates) 2.850e-04, cost ratio 0.497 | builder's 8 centres: off 2.82e-04 -> ratio 0.496, resting on 122.9 empty windows
+S 2048 real l=10: centre 6.220e-03, off (all far translates) 3.405e-05, cost ratio 0.494 | builder's 8 centres: off 4.13e-05 -> ratio 0.503, resting on 18.0 empty windows
+S 2048 real l=12: centre 1.930e-03, off (all far translates) 3.757e-06, cost ratio 0.500 | builder's 8 centres: off 6.88e-06 -> ratio 0.526, resting on 3.0 empty windows
+S 2048 1    l=8: centre 1.570e-02, off (all far translates) 3.119e-04, cost ratio 0.515
+S 2048 1    l=10: centre 5.500e-03, off (all far translates) 4.084e-05, cost ratio 0.515
+S 2048 1    l=12: centre 1.960e-03, off (all far translates) 5.135e-06, cost ratio 0.512
+S 2048 2    l=8: centre 1.770e-02, off (all far translates) 3.139e-04, cost ratio 0.500
+S 2048 2    l=10: centre 6.020e-03, off (all far translates) 4.229e-05, cost ratio 0.508
+S 2048 2    l=12: centre 2.310e-03, off (all far translates) 5.445e-06, cost ratio 0.501
