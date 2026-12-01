@@ -1,0 +1,12 @@
+N=4 orbits (96 marks, 0.37 k) restart 0: least energy 0; contained in a Singer image: False
+N=4 orbits (96 marks, 0.37 k) restart 1: least energy 0; contained in a Singer image: False
+N=4 orbits (96 marks, 0.37 k) restart 2: least energy 0; contained in a Singer image: False
+N=6 orbits (144 marks, 0.56 k) restart 0: least energy 1008
+N=6 orbits (144 marks, 0.56 k) restart 1: least energy 1056
+N=6 orbits (144 marks, 0.56 k) restart 2: least energy 1056
+N=8 orbits (192 marks, 0.75 k) restart 0: least energy 5040
+N=8 orbits (192 marks, 0.75 k) restart 1: least energy 5184
+N=8 orbits (192 marks, 0.75 k) restart 2: least energy 5304
+N=10 orbits (240 marks, 0.93 k) restart 0: least energy 14664
+N=10 orbits (240 marks, 0.93 k) restart 1: least energy 15384
+N=10 orbits (240 marks, 0.93 k) restart 2: least energy 15396

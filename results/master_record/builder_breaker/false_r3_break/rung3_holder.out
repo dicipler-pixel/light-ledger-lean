@@ -1,0 +1,15 @@
+q=41 t=1 L=41 | actual 2.06e-02 | Cauchy-Schwarz (order 2) 0.462 | order 4 0.468 | order 6 0.531 | sup x L1 1.132 | sum_h|Rhat|^2/(v L^5) 0.062
+q=41 t=2 L=82 | actual 8.76e-03 | Cauchy-Schwarz (order 2) 0.198 | order 4 0.203 | order 6 0.231 | sup x L1 0.495 | sum_h|Rhat|^2/(v L^5) 0.025
+q=41 t=4 L=164 | actual 2.83e-03 | Cauchy-Schwarz (order 2) 0.074 | order 4 0.081 | order 6 0.093 | sup x L1 0.202 | sum_h|Rhat|^2/(v L^5) 0.007
+q=89 t=1 L=89 | actual 1.92e-02 | Cauchy-Schwarz (order 2) 0.384 | order 4 0.367 | order 6 0.412 | sup x L1 0.868 | sum_h|Rhat|^2/(v L^5) 0.043
+q=89 t=2 L=178 | actual 8.94e-03 | Cauchy-Schwarz (order 2) 0.174 | order 4 0.166 | order 6 0.187 | sup x L1 0.394 | sum_h|Rhat|^2/(v L^5) 0.018
+q=89 t=4 L=356 | actual 4.15e-03 | Cauchy-Schwarz (order 2) 0.072 | order 4 0.072 | order 6 0.082 | sup x L1 0.175 | sum_h|Rhat|^2/(v L^5) 0.006
+q=131 t=1 L=131 | actual 6.17e-03 | Cauchy-Schwarz (order 2) 0.334 | order 4 0.307 | order 6 0.341 | sup x L1 0.791 | sum_h|Rhat|^2/(v L^5) 0.034
+q=131 t=2 L=262 | actual 2.74e-03 | Cauchy-Schwarz (order 2) 0.154 | order 4 0.141 | order 6 0.157 | sup x L1 0.364 | sum_h|Rhat|^2/(v L^5) 0.015
+q=131 t=4 L=524 | actual 1.73e-03 | Cauchy-Schwarz (order 2) 0.066 | order 4 0.063 | order 6 0.071 | sup x L1 0.165 | sum_h|Rhat|^2/(v L^5) 0.005
+q=173 t=1 L=173 | actual 1.34e-02 | Cauchy-Schwarz (order 2) 0.302 | order 4 0.272 | order 6 0.301 | sup x L1 0.678 | sum_h|Rhat|^2/(v L^5) 0.029
+q=173 t=2 L=346 | actual 6.27e-03 | Cauchy-Schwarz (order 2) 0.141 | order 4 0.126 | order 6 0.139 | sup x L1 0.314 | sum_h|Rhat|^2/(v L^5) 0.013
+q=173 t=4 L=692 | actual 2.81e-03 | Cauchy-Schwarz (order 2) 0.061 | order 4 0.057 | order 6 0.063 | sup x L1 0.144 | sum_h|Rhat|^2/(v L^5) 0.005
+q=293 t=1 L=293 | actual 6.62e-03 | Cauchy-Schwarz (order 2) 0.249 | order 4 0.216 | order 6 0.239 | sup x L1 0.627 | sum_h|Rhat|^2/(v L^5) 0.020
+q=293 t=2 L=586 | actual 3.07e-03 | Cauchy-Schwarz (order 2) 0.118 | order 4 0.101 | order 6 0.112 | sup x L1 0.293 | sum_h|Rhat|^2/(v L^5) 0.009
+q=293 t=4 L=1172 | actual 1.39e-03 | Cauchy-Schwarz (order 2) 0.052 | order 4 0.047 | order 6 0.051 | sup x L1 0.136 | sum_h|Rhat|^2/(v L^5) 0.004

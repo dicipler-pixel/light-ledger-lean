@@ -1,0 +1,6 @@
+S 2048 | real best 16.70 at m=3 | model best 19.94 (range 18.99-20.42) at m=[11, 8, 15] | t_real/t_model over m=4..60: mean 0.827 (min 0.785 max 0.898)
+B 2048 | real best 15.04 at m=2 | model best 19.68 (range 19.21-19.93) at m=[26, 8, 15] | t_real/t_model over m=4..60: mean 0.823 (min 0.796 max 0.875)
+S 4096 | real best 18.73 at m=6 | model best 20.68 (range 20.05-21.74) at m=[16, 14, 15] | t_real/t_model over m=4..60: mean 0.886 (min 0.842 max 1.016)
+B 4096 | real best 19.87 at m=12 | model best 20.19 (range 19.55-21.24) at m=[16, 14, 15] | t_real/t_model over m=4..60: mean 0.915 (min 0.867 max 1.039)
+S 8192 | real best 22.13 at m=16 | model best 24.89 (range 22.54-27.33) at m=[24, 27, 8] | t_real/t_model over m=4..60: mean 0.891 (min 0.841 max 0.982)
+B 8192 | real best 21.05 at m=10 | model best 24.39 (range 22.04-26.84) at m=[24, 27, 8] | t_real/t_model over m=4..60: mean 0.913 (min 0.875 max 0.992)

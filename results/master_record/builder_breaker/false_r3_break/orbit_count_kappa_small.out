@@ -1,0 +1,7 @@
+S 1024 real    n=1025 N=34.2 l=30 sides=19800 | kappa_1 fit 0.0131 | hypergeometric kappa 0.0167 (1/(2N)=0.0146, l/(4k)=0.0073) | y=8: emp 1.72e-02 hyp 1.41e-02 indep 1.83e-02 | y=12: emp 1.26e-03 hyp 1.35e-03 indep 2.48e-03
+B 1024 real    n=1024 N=51.2 l=20 sides=24000 | kappa_1 fit 0.0106 | hypergeometric kappa 0.0108 (1/(2N)=0.0098, l/(4k)=0.0049) | y=8: emp 1.68e-02 hyp 1.54e-02 indep 1.83e-02 | y=12: emp 1.42e-03 hyp 1.68e-03 indep 2.48e-03
+S 512 real    n=513 N=19.0 l=27 sides=9728 | kappa_1 fit 0.0212 | hypergeometric kappa 0.0327 (1/(2N)=0.0263, l/(4k)=0.0132) | y=8: emp 1.24e-02 hyp 1.12e-02 indep 1.83e-02 | y=12: emp 9.25e-04 hyp 7.33e-04 indep 2.48e-03
+B 512 real    n=512 N=28.4 l=18 sides=7776 | kappa_1 fit 0.0317 | hypergeometric kappa 0.0208 (1/(2N)=0.0176, l/(4k)=0.0088) | y=8: emp 1.41e-02 hyp 1.32e-02 indep 1.83e-02 | y=12: emp 6.43e-04 hyp 1.16e-03 indep 2.48e-03
+B 729 real    n=729 N=60.8 l=12 sides=13824 | kappa_1 fit 0.0195 | hypergeometric kappa 0.0093 (1/(2N)=0.0082, l/(4k)=0.0041) | y=8: emp 3.83e-03 hyp 3.72e-03 indep 4.83e-03 | y=12: emp 7.23e-05 hyp 1.84e-04 indep 3.35e-04
+S 625 real    n=626 N=52.2 l=12 sides=18000 | kappa_1 fit 0.0106 | hypergeometric kappa 0.0110 (1/(2N)=0.0096, l/(4k)=0.0048) | y=8: emp 1.39e-03 hyp 1.06e-03 indep 1.66e-03 | y=12: emp 0.00e+00 hyp 2.40e-05 indep 6.77e-05
+S 343 real    n=344 N=38.2 l=9 sides=8496 | kappa_1 fit 0.0087 | hypergeometric kappa 0.0151 (1/(2N)=0.0131, l/(4k)=0.0065) | y=8: emp 7.06e-04 hyp 5.16e-04 indep 1.05e-03 | y=12: emp 0.00e+00 hyp 6.13e-06 indep 3.41e-05

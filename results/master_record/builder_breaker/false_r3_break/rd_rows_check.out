@@ -1,0 +1,17 @@
+g=2^15 aff   # rulers 8910000  exact M 8910000  equal: True   n - sqrt(d) = 25.15  listed b = 25.15
+g=2^15 proj  # rulers 11748240  exact M 11748240  equal: True   n - sqrt(d) = 28.74  listed b = 28.74
+g=2^16 aff   # rulers 33554432  exact M 33554432  equal: True   n - sqrt(d) = 31.23  listed b = 31.23
+g=2^16 proj  # rulers 23224320  exact M 23224320  equal: True   n - sqrt(d) = 30.20  listed b = 30.20
+g=2^17 aff   # rulers 168424950  exact M 168424950  equal: True   n - sqrt(d) = 36.65  listed b = 36.65
+g=2^17 proj  # rulers 142888536  exact M 142888536  equal: True   n - sqrt(d) = 23.57  listed b = 33.57
+g=2^18 aff   # rulers 362797056  exact M 362797056  equal: True   n - sqrt(d) = 33.97  listed b = 33.97
+g=2^18 proj  # rulers 424189440  exact M 424189440  equal: True   n - sqrt(d) = 42.13  listed b = 32.13
+
+g=2^17 proj row: n=131033 d=17163471622 b=33.57
+  (a) n wrong: n should be 131043 (digits changed 1): m=30 t=126.1 alpha=0.238 I_rec/I_cp=0.919
+  (b) b wrong: b would be 23.57 (beats the listed best at this g? False): m=40 t=126.1 alpha=0.317 I_rec/I_cp=1.253
+  (c) d wrong: d should be about 17160850660 (digits changed 6): m=40 t=146.1 alpha=0.274 I_rec/I_cp=0.912
+g=2^18 proj row: n=262122 d=68685856466 b=32.13
+  (a) n wrong: n should be 262112 (digits changed 1): m=33 t=129.3 alpha=0.255 I_rec/I_cp=1.005
+  (b) b wrong: b would be 42.13 (beats the listed best at this g? True): m=23 t=129.3 alpha=0.178 I_rec/I_cp=0.744
+  (c) d wrong: d should be about 68691099957 (digits changed 8): m=23 t=109.2 alpha=0.211 I_rec/I_cp=0.999
