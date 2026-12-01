@@ -1,0 +1,13 @@
+mirror check u=9: Re 0.111630 vs 0.111630, Im 0.049011 vs 0.049011, sum|Z| 0.121915 vs 0.121915
+mirror check u=20: Re 11.129233 vs 11.129233, Im 0.834505 vs 0.834505, sum|Z| 11.180258 vs 11.180258
+mirror check u=37: Re 102.497115 vs 102.497115, Im 5.482840 vs 5.482840, sum|Z| 102.732280 vs 102.732280
+homometric pair u=4..31: Re sum Z separates at 24 of 28, Im sum Z at 24 of 28
+B184 identity: E_minus - E_plus = -40.9446068354 ; 2 Tr((A_K H_K)^2) = -40.9446068354
+
+median z against 20 nulls (share z<-2 / z>+2), u = sqrt(kN)
+optimal  n=17 | ReZ/rand -0.4 (6%/0%) | ReZ/gaps -0.2 (6%/0%) | absImZ/rand +0.2 (0%/0%) | absImZ/gaps -0.3 (0%/0%) | signed_u/rand -0.8 (0%/0%) | signed_u/gaps -0.4 (0%/0%) | signed_2u/rand -1.2 (0%/0%) | signed_2u/gaps -1.0 (0%/0%)
+          median values: Re Z/sum|Z| 0.998, Im Z/sum|Z| +0.055, signed books share at s=u +0.677, s=2u +0.401
+record   n=30 | ReZ/rand -0.5 (0%/0%) | ReZ/gaps +0.1 (0%/0%) | absImZ/rand +0.4 (0%/0%) | absImZ/gaps -0.3 (0%/0%) | signed_u/rand -0.9 (0%/0%) | signed_u/gaps -0.9 (0%/0%) | signed_2u/rand -0.8 (0%/0%) | signed_2u/gaps -0.7 (0%/0%)
+          median values: Re Z/sum|Z| 0.999, Im Z/sum|Z| +0.048, signed books share at s=u +0.567, s=2u +0.165
+singer   n= 6 | ReZ/rand -0.1 (0%/0%) | ReZ/gaps +0.3 (0%/0%) | absImZ/rand +0.2 (0%/0%) | absImZ/gaps -0.2 (0%/0%) | signed_u/rand +0.2 (0%/0%) | signed_u/gaps +0.4 (0%/0%) | signed_2u/rand -0.7 (0%/17%) | signed_2u/gaps -0.6 (0%/33%)
+          median values: Re Z/sum|Z| 0.999, Im Z/sum|Z| +0.048, signed books share at s=u +0.658, s=2u +0.274

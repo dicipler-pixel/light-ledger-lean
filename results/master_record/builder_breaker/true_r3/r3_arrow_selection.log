@@ -1,0 +1,5 @@
+optimal  z>0 in 18 of 19 sets; one-sided sign-test p = 3.8e-05
+record   z>0 in 55 of 56 sets; one-sided sign-test p = 7.9e-16
+singer   z>0 in 6 of 12 sets; one-sided sign-test p = 0.61
+shortest windows of Singer dilates (n=15): O3 median -0.3446, z vs random median +0.10, z>0 in 9
+random   windows of Singer dilates (n=15): O3 median -0.3592, z vs random median -0.46, z>0 in 4

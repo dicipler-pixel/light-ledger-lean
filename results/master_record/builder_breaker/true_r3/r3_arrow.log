@@ -1,0 +1,8 @@
+closed-form pair term against slow split: max abs difference 0
+optimal  n= 19  O1 median -0.3787 | triple-only O3 median -0.3073 | random-null mean -0.3758 | gap-shuffle mean -0.3444 | z vs random median +0.99 (z>2: 0%, z<-2: 0%) | z vs gap-shuffle median +0.71 (z>2: 0%)
+record   n= 56  O1 median -0.3458 | triple-only O3 median -0.3287 | random-null mean -0.3453 | gap-shuffle mean -0.3405 | z vs random median +1.10 (z>2: 4%, z<-2: 0%) | z vs gap-shuffle median +0.90 (z>2: 4%)
+singer   n= 12  O1 median -0.3786 | triple-only O3 median -0.3456 | random-null mean -0.3462 | gap-shuffle mean -0.3440 | z vs random median +0.05 (z>2: 0%, z<-2: 8%) | z vs gap-shuffle median -0.13 (z>2: 0%)
+bose     n=  3  O1 median -0.4019 | triple-only O3 median -0.3687 | random-null mean -0.3461 | gap-shuffle mean -0.3464 | z vs random median -0.18 (z>2: 0%, z<-2: 0%) | z vs gap-shuffle median -0.35 (z>2: 0%)
+  records 29-140 (n=31): O3 median -0.3257, random-null -0.3550, z median +1.09
+  records 141-300 (n=14): O3 median -0.3280, random-null -0.3421, z median +1.19
+  records 301-610 (n=11): O3 median -0.3332, random-null -0.3385, z median +1.08

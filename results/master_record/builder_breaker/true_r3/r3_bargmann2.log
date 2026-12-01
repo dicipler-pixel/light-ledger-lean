@@ -1,0 +1,16 @@
+quad  mirror u= 9: Re -0.000626 vs -0.000626 | Im -0.000656 vs -0.000656 | phase share Im/sum|Z| -0.724
+quad  mirror u=20: Re 1.718024 vs 1.718024 | Im +0.833986 vs +0.833986 | phase share Im/sum|Z| 0.422
+quad  mirror u=37: Re 23.199589 vs 23.199589 | Im +4.642107 vs +4.642107 | phase share Im/sum|Z| 0.194
+quad  homometric u=4..31: Re separates 24/28, |Im| separates 24/28
+cubic mirror u= 9: Re 0.012618 vs 0.012618 | Im +0.005945 vs -0.005945 | phase share Im/sum|Z| 0.338
+cubic mirror u=20: Re 6.101376 vs 6.101376 | Im +0.083892 vs -0.083892 | phase share Im/sum|Z| 0.014
+cubic mirror u=37: Re 63.438302 vs 63.438302 | Im -0.544401 vs +0.544401 | phase share Im/sum|Z| -0.009
+cubic homometric u=4..31: Re separates 24/28, |Im| separates 24/28
+
+median z against 20 nulls (share z<-2 / z>+2), u = sqrt(kN)
+optimal  n=17 | quad Re/rand -0.1 (0%/0%) | quad Re/gaps +0.1 (6%/0%) | quad absIm/rand -0.2 (0%/0%) | quad absIm/gaps -0.4 (6%/0%) | cubic Re/rand -0.8 (6%/0%) | cubic Re/gaps -0.5 (6%/6%) | cubic absIm/rand +0.3 (0%/0%) | cubic absIm/gaps +0.1 (0%/0%)
+          medians: quad Re 0.967 Im +0.179 | cubic Re 0.996 Im -0.001
+record   n=30 | quad Re/rand -0.5 (0%/0%) | quad Re/gaps +0.3 (0%/0%) | quad absIm/rand +0.2 (0%/0%) | quad absIm/gaps -0.4 (0%/0%) | cubic Re/rand -0.3 (3%/3%) | cubic Re/gaps -0.4 (0%/0%) | cubic absIm/rand +0.0 (0%/7%) | cubic absIm/gaps +0.2 (0%/10%)
+          medians: quad Re 0.985 Im +0.156 | cubic Re 0.999 Im -0.000
+singer   n= 6 | quad Re/rand +0.1 (0%/0%) | quad Re/gaps +0.3 (0%/0%) | quad absIm/rand -0.0 (0%/0%) | quad absIm/gaps +0.0 (0%/0%) | cubic Re/rand +0.5 (0%/0%) | cubic Re/gaps +0.5 (0%/0%) | cubic absIm/rand -0.2 (0%/17%) | cubic absIm/gaps -0.4 (0%/17%)
+          medians: quad Re 0.984 Im +0.156 | cubic Re 0.999 Im +0.001

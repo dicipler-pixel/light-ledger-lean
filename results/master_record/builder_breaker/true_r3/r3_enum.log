@@ -1,0 +1,20 @@
+floor per window length: N^(3/4)/2: 0.0213  N^(3/4): 0.2585  sqrt(kN): 0.2550  2N^(3/4): 0.4026
+short-lag eye: max LAG(ceil sqrt N)/N by c bin: c in [0.5,0.6): max 0.3757 (n=101) c in [0.6,0.7): max 0.3810 (n=121) c in [0.7,0.8): max 0.2880 (n=24) c in [0.8,0.9): max 0.0000 (n=4)
+explicit-constant Conjecture 2 at u=N^(3/4): floor (EDGE+LAG)/u = 0.2585 at N=18; allowed slack sqrt(N)/u = 0.4855
+histogram of min-over-u theta (bins of 0.05): [0.00,0.05):9 [0.05,0.10):2 [0.15,0.20):7 [0.25,0.30):3 [0.30,0.35):6 [0.35,0.40):14 [0.40,0.45):8 [0.45,0.50):16 [0.50,0.55):15 [0.55,0.60):14 [0.60,0.65):11 [0.65,0.70):23 [0.70,0.75):52 [0.75,0.80):70
+floor per window length: N^(3/4)/2: 0.0648  N^(3/4): 0.2879  sqrt(kN): 0.2977  2N^(3/4): 0.4413
+short-lag eye: max LAG(ceil sqrt N)/N by c bin: c in [0.5,0.6): max 0.5118 (n=1084) c in [0.6,0.7): max 0.3871 (n=397) c in [0.7,0.8): max 0.1317 (n=27) c in [0.8,0.9): max 0.0000 (n=5)
+explicit-constant Conjecture 2 at u=N^(3/4): floor (EDGE+LAG)/u = 0.2879 at N=26; allowed slack sqrt(N)/u = 0.4429
+histogram of min-over-u theta (bins of 0.05): [0.05,0.10):7 [0.10,0.15):9 [0.15,0.20):17 [0.20,0.25):18 [0.25,0.30):29 [0.30,0.35):33 [0.35,0.40):38 [0.40,0.45):46 [0.45,0.50):53 [0.50,0.55):46 [0.55,0.60):48 [0.60,0.65):65 [0.65,0.70):135 [0.70,0.75):183 [0.75,0.80):369 [0.80,0.85):417
+floor per window length: N^(3/4)/2: 0.1072  N^(3/4): 0.2619  sqrt(kN): 0.3294  2N^(3/4): 0.4333
+short-lag eye: max LAG(ceil sqrt N)/N by c bin: c in [0.5,0.6): max 0.5102 (n=4020) c in [0.6,0.7): max 0.3275 (n=571) c in [0.7,0.8): max 0.2355 (n=153) c in [0.8,0.9): max 0.0000 (n=10)
+explicit-constant Conjecture 2 at u=N^(3/4): floor (EDGE+LAG)/u = 0.2619 at N=36; allowed slack sqrt(N)/u = 0.4082
+histogram of min-over-u theta (bins of 0.05): [0.10,0.15):4 [0.15,0.20):37 [0.20,0.25):53 [0.25,0.30):55 [0.30,0.35):89 [0.35,0.40):67 [0.40,0.45):66 [0.45,0.50):114 [0.50,0.55):94 [0.55,0.60):159 [0.60,0.65):241 [0.65,0.70):354 [0.70,0.75):752 [0.75,0.80):1377 [0.80,0.85):1292
+floor per window length: N^(3/4)/2: 0.1571  N^(3/4): 0.2326  sqrt(kN): 0.2383  2N^(3/4): 0.4232
+short-lag eye: max LAG(ceil sqrt N)/N by c bin: c in [0.5,0.6): max 0.5253 (n=22715) c in [0.6,0.7): max 0.4236 (n=2689) c in [0.7,0.8): max 0.2494 (n=157) c in [0.8,0.9): max 0.0000 (n=9)
+explicit-constant Conjecture 2 at u=N^(3/4): floor (EDGE+LAG)/u = 0.2326 at N=46; allowed slack sqrt(N)/u = 0.3840
+histogram of min-over-u theta (bins of 0.05): [0.15,0.20):16 [0.20,0.25):155 [0.25,0.30):273 [0.30,0.35):190 [0.35,0.40):206 [0.40,0.45):205 [0.45,0.50):370 [0.50,0.55):366 [0.55,0.60):560 [0.60,0.65):789 [0.65,0.70):1444 [0.70,0.75):2552 [0.75,0.80):5525 [0.80,0.85):10157 [0.85,0.90):2762
+floor per window length: N^(3/4)/2: 0.2152  N^(3/4): 0.2446  sqrt(kN): 0.2553  2N^(3/4): 0.3660
+short-lag eye: max LAG(ceil sqrt N)/N by c bin: c in [0.5,0.6): max 0.5213 (n=38607) c in [0.6,0.7): max 0.4153 (n=4400) c in [0.7,0.8): max 0.2434 (n=308) c in [0.8,0.9): max 0.0000 (n=3) c in [0.9,1.0): max 0.0000 (n=1)
+explicit-constant Conjecture 2 at u=N^(3/4): floor (EDGE+LAG)/u = 0.2446 at N=71; allowed slack sqrt(N)/u = 0.3445
+histogram of min-over-u theta (bins of 0.05): [0.20,0.25):121 [0.25,0.30):349 [0.30,0.35):203 [0.35,0.40):361 [0.40,0.45):330 [0.45,0.50):505 [0.50,0.55):555 [0.55,0.60):886 [0.60,0.65):1469 [0.65,0.70):2455 [0.70,0.75):5446 [0.75,0.80):13178 [0.80,0.85):17460 [0.85,0.90):1

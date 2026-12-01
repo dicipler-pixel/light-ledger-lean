@@ -1,0 +1,41 @@
+u = ceil(sqrt N). Columns: measured LAG/N | Lemma S1 universal bound/N | S1 with the ruler's own gaps | rank-2 rung with own spans | Zmin/N
+optimal  k=    6 c=0.85  LAG/N 0.0000 | S1 0.098 | S1-own 0.098 | rank2-own 0.684 | Zmin/N 0.056
+optimal  k=    7 c=0.84  LAG/N 0.0000 | S1 0.199 | S1-own 0.132 | rank2-own 0.331 | Zmin/N 0.038
+optimal  k=    8 c=0.86  LAG/N 0.0000 | S1 0.254 | S1-own 0.127 | rank2-own 0.508 | Zmin/N 0.086
+optimal  k=    9 c=0.88  LAG/N 0.0000 | S1 0.278 | S1-own 0.093 | rank2-own 0.509 | Zmin/N 0.067
+optimal  k=   10 c=0.92  LAG/N 0.0000 | S1 0.246 | S1-own 0.070 | rank2-own 0.422 | Zmin/N 0.071
+optimal  k=   11 c=0.84  LAG/N 0.0000 | S1 0.329 | S1-own 0.164 | rank2-own 0.411 | Zmin/N 0.082
+optimal  k=   12 c=0.90  LAG/N 0.0000 | S1 0.309 | S1-own 0.133 | rank2-own 0.552 | Zmin/N 0.070
+optimal  k=   13 c=0.83  LAG/N 0.0000 | S1 0.343 | S1-own 0.181 | rank2-own 0.506 | Zmin/N 0.093
+optimal  k=   14 c=0.80  LAG/N 0.0000 | S1 0.407 | S1-own 0.151 | rank2-own 0.543 | Zmin/N 0.078
+optimal  k=   15 c=0.76  LAG/N 0.0000 | S1 0.421 | S1-own 0.230 | rank2-own 0.498 | Zmin/N 0.092
+optimal  k=   16 c=0.73  LAG/N 0.0000 | S1 0.471 | S1-own 0.186 | rank2-own 0.591 | Zmin/N 0.084
+optimal  k=   17 c=0.76  LAG/N 0.0000 | S1 0.466 | S1-own 0.171 | rank2-own 0.561 | Zmin/N 0.075
+optimal  k=   18 c=0.85  LAG/N 0.0000 | S1 0.426 | S1-own 0.123 | rank2-own 0.625 | Zmin/N 0.097
+optimal  k=   19 c=0.83  LAG/N 0.0000 | S1 0.447 | S1-own 0.157 | rank2-own 0.539 | Zmin/N 0.097
+optimal  k=   20 c=0.77  LAG/N 0.0000 | S1 0.497 | S1-own 0.161 | rank2-own 0.768 | Zmin/N 0.099
+optimal  k=   21 c=0.64  LAG/N 0.0000 | S1 0.543 | S1-own 0.193 | rank2-own 0.572 | Zmin/N 0.093
+optimal  k=   22 c=0.71  LAG/N 0.0000 | S1 0.535 | S1-own 0.239 | rank2-own 0.559 | Zmin/N 0.101
+optimal  k=   23 c=0.84  LAG/N 0.0000 | S1 0.452 | S1-own 0.126 | rank2-own 0.578 | Zmin/N 0.097
+optimal  k=   24 c=0.74  LAG/N 0.0000 | S1 0.508 | S1-own 0.195 | rank2-own 0.679 | Zmin/N 0.106
+optimal  k=   25 c=0.66  LAG/N 0.0000 | S1 0.552 | S1-own 0.280 | rank2-own 0.712 | Zmin/N 0.114
+optimal  k=   26 c=0.81  LAG/N 0.0000 | S1 0.494 | S1-own 0.126 | rank2-own 0.569 | Zmin/N 0.091
+optimal  k=   27 c=0.71  LAG/N 0.0000 | S1 0.542 | S1-own 0.181 | rank2-own 0.604 | Zmin/N 0.099
+optimal  k=   28 c=0.77  LAG/N 0.0000 | S1 0.516 | S1-own 0.190 | rank2-own 0.636 | Zmin/N 0.094
+record   k=   29 c=0.80  LAG/N 0.0000 | S1 0.522 | S1-own 0.126 | rank2-own 0.648 | Zmin/N 0.106
+record   k=   54 c=0.76  LAG/N 0.0000 | S1 0.594 | S1-own 0.229 | rank2-own 0.643 | Zmin/N 0.107
+record   k=   89 c=0.73  LAG/N 0.0000 | S1 0.628 | S1-own 0.165 | rank2-own 0.710 | Zmin/N 0.109
+record   k=  138 c=0.62  LAG/N 0.0000 | S1 0.674 | S1-own 0.224 | rank2-own 0.706 | Zmin/N 0.114
+record   k=  293 c=0.54  LAG/N 0.0000 | S1 0.704 | S1-own 0.263 | rank2-own 0.745 | Zmin/N 0.119
+record   k=  606 c=0.51  LAG/N 0.0016 | S1 0.719 | S1-own 0.268 | rank2-own 0.756 | Zmin/N 0.120
+record   k= 1312 c=0.39  LAG/N 0.0014 | S1 0.734 | S1-own 0.266 | rank2-own 0.774 | Zmin/N 0.123
+record   k= 2046 c=0.37  LAG/N 0.0009 | S1 0.738 | S1-own 0.257 | rank2-own 0.785 | Zmin/N 0.123
+record   k= 3792 c=0.27  LAG/N 0.0003 | S1 0.743 | S1-own 0.264 | rank2-own 0.784 | Zmin/N 0.124
+singer   k=   32 c=0.41  LAG/N 0.0000 | S1 0.654 | S1-own 0.271 | rank2-own 0.773 | Zmin/N 0.119
+singer   k=   62 c=0.30  LAG/N 0.0000 | S1 0.701 | S1-own 0.258 | rank2-own 0.834 | Zmin/N 0.121
+singer   k=  102 c=0.44  LAG/N 0.0000 | S1 0.687 | S1-own 0.267 | rank2-own 0.743 | Zmin/N 0.118
+singer   k=  152 c=0.37  LAG/N 0.0000 | S1 0.709 | S1-own 0.250 | rank2-own 0.782 | Zmin/N 0.118
+singer   k=  200 c=0.24  LAG/N 0.0000 | S1 0.728 | S1-own 0.267 | rank2-own 0.784 | Zmin/N 0.123
+optimal  n= 23: S1 bound/N median 0.447 (range 0.098-0.552); measured LAG/N max 0.0000; violations of S1: 0
+record   n=141: S1 bound/N median 0.694 (range 0.522-0.743); measured LAG/N max 0.0340; violations of S1: 0
+singer   n=  5: S1 bound/N median 0.701 (range 0.654-0.728); measured LAG/N max 0.0000; violations of S1: 0

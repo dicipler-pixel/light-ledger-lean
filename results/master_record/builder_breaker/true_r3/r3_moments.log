@@ -1,0 +1,20 @@
+Theorem D (r=2,3,4) exact on checks: True | mirror leaves every interior moment unchanged: True
+homometric pair, interior windows, u=2..31, separations: {'m2': 16, 'm3': 16, 'm4': 5, 'F': 16, 'K3': 17, 'K4': 8}
+
+median z-score of the set against its 20 nulls (and share of sets with z < -2 / z > +2)
+optimal  sqrtN   n= 19 | F/rand -1.0 (0%/0%) | F/gaps -1.2 (0%/5%) | K3/rand -0.4 (0%/5%) | K3/gaps -0.5 (0%/5%) | K4/rand -0.6 (0%/16%) | K4/gaps -0.5 (0%/21%)
+optimal  N34     n= 19 | F/rand -1.0 (0%/0%) | F/gaps -0.9 (0%/0%) | K3/rand -1.6 (5%/0%) | K3/gaps -1.4 (16%/0%) | K4/rand -1.7 (26%/0%) | K4/gaps -1.4 (21%/0%)
+optimal  sqrtkN  n= 19 | F/rand -0.9 (0%/0%) | F/gaps -0.9 (0%/0%) | K3/rand -1.5 (11%/0%) | K3/gaps -1.4 (16%/0%) | K4/rand -1.6 (26%/0%) | K4/gaps -1.6 (21%/0%)
+          at N^(3/4): median value F 0.223 K3 0.779 K4 0.727 ; random-null means F 0.619 K3 0.890 K4 0.842
+record   sqrtN   n=100 | F/rand -0.9 (1%/0%) | F/gaps -0.6 (8%/2%) | K3/rand -0.5 (3%/2%) | K3/gaps -0.4 (4%/2%) | K4/rand -0.3 (7%/5%) | K4/gaps -0.2 (5%/4%)
+record   N34     n=100 | F/rand -1.7 (27%/0%) | F/gaps -1.7 (28%/0%) | K3/rand -1.8 (39%/0%) | K3/gaps -1.7 (28%/0%) | K4/rand -1.8 (40%/0%) | K4/gaps -1.6 (26%/0%)
+record   sqrtkN  n=100 | F/rand -1.7 (25%/0%) | F/gaps -1.7 (28%/0%) | K3/rand -1.8 (40%/0%) | K3/gaps -1.7 (28%/0%) | K4/rand -1.8 (38%/0%) | K4/gaps -1.6 (26%/0%)
+          at N^(3/4): median value F 0.350 K3 0.937 K4 0.934 ; random-null means F 0.885 K3 0.987 K4 0.981
+singer   sqrtN   n= 16 | F/rand -0.3 (0%/0%) | F/gaps +0.0 (0%/0%) | K3/rand -0.1 (0%/0%) | K3/gaps -0.2 (0%/6%) | K4/rand +0.1 (0%/6%) | K4/gaps +0.2 (0%/0%)
+singer   N34     n= 16 | F/rand -0.5 (0%/0%) | F/gaps +0.1 (0%/0%) | K3/rand -0.3 (0%/0%) | K3/gaps +0.1 (0%/0%) | K4/rand -0.2 (0%/6%) | K4/gaps -0.0 (0%/6%)
+singer   sqrtkN  n= 16 | F/rand -0.4 (0%/0%) | F/gaps +0.1 (0%/0%) | K3/rand -0.3 (0%/0%) | K3/gaps +0.1 (0%/0%) | K4/rand -0.2 (0%/6%) | K4/gaps -0.0 (0%/6%)
+          at N^(3/4): median value F 0.746 K3 0.972 K4 0.969 ; random-null means F 0.857 K3 0.982 K4 0.970
+bose     sqrtN   n=  3 | F/rand +0.0 (0%/0%) | F/gaps +0.4 (0%/0%) | K3/rand +0.5 (0%/0%) | K3/gaps +0.6 (0%/0%) | K4/rand +0.1 (0%/0%) | K4/gaps -0.2 (0%/0%)
+bose     N34     n=  3 | F/rand +0.2 (0%/0%) | F/gaps +0.2 (0%/0%) | K3/rand -0.1 (0%/0%) | K3/gaps -0.2 (0%/0%) | K4/rand -0.1 (0%/0%) | K4/gaps -0.3 (0%/0%)
+bose     sqrtkN  n=  3 | F/rand +0.2 (0%/0%) | F/gaps +0.1 (0%/0%) | K3/rand -0.1 (0%/0%) | K3/gaps -0.2 (0%/0%) | K4/rand -0.1 (0%/0%) | K4/gaps -0.3 (0%/0%)
+          at N^(3/4): median value F 0.843 K3 0.971 K4 0.957 ; random-null means F 0.784 K3 0.965 K4 0.950
