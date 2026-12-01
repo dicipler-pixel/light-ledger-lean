@@ -1,0 +1,10 @@
+optimal  n=16 z_fit_K3  median -0.78  above 0 in  2  above +2 in 0  below -2 in 2
+optimal  n=16 z_fit_K4  median -0.90  above 0 in  3  above +2 in 0  below -2 in 2
+optimal  n=16 z_jl_F    median +0.03  above 0 in  8  above +2 in 0  below -2 in 0
+optimal  n=16 z_jl_K3   median -0.85  above 0 in  3  above +2 in 0  below -2 in 1
+optimal  n=16 z_jl_K4   median -0.48  above 0 in  5  above +2 in 0  below -2 in 0
+record   n=32 z_fit_K3  median -0.41  above 0 in  8  above +2 in 0  below -2 in 0
+record   n=32 z_fit_K4  median -0.53  above 0 in  8  above +2 in 0  below -2 in 0
+record   n=32 z_jl_F    median -0.29  above 0 in 13  above +2 in 0  below -2 in 0
+record   n=32 z_jl_K3   median -0.48  above 0 in  8  above +2 in 0  below -2 in 0
+record   n=32 z_jl_K4   median -0.52  above 0 in  9  above +2 in 0  below -2 in 0

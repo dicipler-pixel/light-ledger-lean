@@ -1,0 +1,12 @@
+population: 400 Golomb rulers, k = 8, N = 42 (same E); probes at u = 2..41
+target spreads (std): T1 LAG(sqrtN) 4.224, T2 EDGE+LAG @N^3/4 1.971, T3 INTERIOR @sqrt(kN) 1.527, T4 EDGE @N^3/4 1.822
+P0       40 probes, rank  40 | out-of-sample residual / spread: T1 0.000  T2 0.741  T3 0.770  T4 0.750  | probe-identical groups 57, with different targets 0
+P1      120 probes, rank 105 | out-of-sample residual / spread: T1 0.000  T2 0.020  T3 0.026  T4 0.403  | probe-identical groups 57, with different targets 0
+P2       80 probes, rank  80 | out-of-sample residual / spread: T1 0.491  T2 0.794  T3 0.769  T4 0.667  | probe-identical groups 0, with different targets 0
+P3      160 probes, rank 144 | out-of-sample residual / spread: T1 0.346  T2 0.647  T3 0.709  T4 0.594  | probe-identical groups 0, with different targets 0
+P4       80 probes, rank  78 | out-of-sample residual / spread: T1 0.298  T2 0.401  T3 0.458  T4 0.277  | probe-identical groups 57, with different targets 0
+P5       40 probes, rank  40 | out-of-sample residual / spread: T1 1.151  T2 1.257  T3 1.272  T4 1.191  | probe-identical groups 0, with different targets 0
+P0+P2   120 probes, rank 118 | out-of-sample residual / spread: T1 0.000  T2 0.545  T3 0.620  T4 0.552  | probe-identical groups 0, with different targets 0
+P0+P5    80 probes, rank  79 | out-of-sample residual / spread: T1 0.000  T2 0.864  T3 0.919  T4 0.875  | probe-identical groups 0, with different targets 0
+P0+P3   200 probes, rank 182 | out-of-sample residual / spread: T1 0.000  T2 0.666  T3 0.907  T4 0.674  | probe-identical groups 0, with different targets 0
+all     520 probes, rank 200 | out-of-sample residual / spread: T1 0.038  T2 0.058  T3 0.061  T4 0.046  | probe-identical groups 0, with different targets 0

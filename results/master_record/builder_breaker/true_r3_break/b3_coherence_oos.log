@@ -1,0 +1,11 @@
+k=438 coherence 0.9998  z: random +0.06 gapshuffle -0.86 lattice -2.24
+k=458 coherence 0.9998  z: random -0.26 gapshuffle -0.56 lattice -2.51
+k=510 coherence 0.9998  z: random +0.67 gapshuffle +0.42 lattice -0.21
+k=524 coherence 0.9999  z: random +0.72 gapshuffle +0.41 lattice -0.13
+k=538 coherence 0.9998  z: random -0.73 gapshuffle -1.47 lattice -5.22
+k=606 coherence 0.9998  z: random -1.55 gapshuffle -2.14 lattice -5.25
+k=810 coherence 0.9999  z: random -0.26 gapshuffle +0.51 lattice -3.45
+k=834 coherence 0.9999  z: random +0.16 gapshuffle -1.73 lattice -1.29
+random     median z -0.10, above 0 in 4 of 8
+gapshuffle median z -0.71, above 0 in 3 of 8
+lattice    median z -2.38, above 0 in 0 of 8

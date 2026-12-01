@@ -1,0 +1,15 @@
+(1) Conjecture 2' with theta0 = 0.12
+   optimal  sets with c>=0.5:  23 | non-trivial (0.12u > sqrtN somewhere):   8 (k up to 28) | max C_min -0.37 | floor min 0.263 | theta0 allowed at C=0: 0.263
+   record   sets with c>=0.5:  92 | non-trivial (0.12u > sqrtN somewhere):  92 (k up to 606) | max C_min -0.27 | floor min 0.193 | theta0 allowed at C=0: 0.193
+   singer   sets with c>=0.5:   2 | non-trivial (0.12u > sqrtN somewhere):   2 (k up to 32) | max C_min -0.88 | floor min 0.445 | theta0 allowed at C=0: 0.445
+   largest record with c >= 0.5: k = 606 (c = 0.509, N = 352354)
+(2) three-block end lemma: does an interior block bind?
+   enumerated rulers 6..11 marks: 248022 (ruler, j) readings; lemma violated: 0; third block binding (slack 0, b >= 2): 29890; with b >= 3: 3094
+   example with b >= 3: ruler [0, 2, 7, 8, 11, 21], j = 4, C = 2, C' = 1, interior block count b = 3
+   record 54: max interior block count over j <= L/3: 17; binding readings: 1 of 790
+   record 89: max interior block count over j <= L/3: 29; binding readings: 1 of 2258
+   record 293: max interior block count over j <= L/3: 82; binding readings: 1 of 26877
+(3) B123 oblique window, once
+   oblique Q_t idempotent: max |Q^2 - Q| = 0.0e+00; <1_A, Q_t 1_A> = a_t + g F_t checked
+   optimal  oblique gain at u = sqrt(kN): share of Erdos-Turan slack median 0.0114 max 0.1445 | gain/u median 0.0097 (matched random gain/u median 0.0161)
+   record   oblique gain at u = sqrt(kN): share of Erdos-Turan slack median 0.0076 max 0.0679 | gain/u median 0.0065 (matched random gain/u median 0.0019)

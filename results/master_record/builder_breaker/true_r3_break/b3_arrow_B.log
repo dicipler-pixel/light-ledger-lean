@@ -1,0 +1,52 @@
+(A) local-order nulls on 19 records (29..610 marks, every 4th), 12 draws each; median z and sets above
+
+(B) construction trace: Singer prime g, k = g+1-j; RD-best = shortest k-window over all multipliers
+   g=29 k=30  L_best=  680 (record file None)  c: best 0.76 one 0.46 | z vs random: RD-best +2.05  one-multiplier +0.84  random window -0.78
+   g=29 k=29  L_best=  623 (record file 623)  c: best 0.80 one 0.39 | z vs random: RD-best +1.49  one-multiplier -0.98  random window -0.35
+   g=29 k=28  L_best=  597 (record file 585)  c: best 0.72 one 0.43 | z vs random: RD-best +0.82  one-multiplier -2.18  random window -0.42
+   g=29 k=26  L_best=  540 (record file 492)  c: best 0.57 one 0.24 | z vs random: RD-best -0.58  one-multiplier +0.27  random window +0.94
+   g=29 k=22  L_best=  432 (record file 356)  c: best 0.26 one 0.11 | z vs random: RD-best -0.58  one-multiplier +0.15  random window +0.19
+   g=31 k=32  L_best=  784 (record file None)  c: best 0.75 one 0.53 | z vs random: RD-best +1.60  one-multiplier -0.61  random window -2.13
+   g=31 k=31  L_best=  747 (record file None)  c: best 0.70 one 0.47 | z vs random: RD-best +0.65  one-multiplier -0.14  random window -1.54
+   g=31 k=30  L_best=  698 (record file None)  c: best 0.69 one 0.30 | z vs random: RD-best +0.85  one-multiplier +1.44  random window -1.38
+   g=31 k=28  L_best=  643 (record file 585)  c: best 0.52 one 0.46 | z vs random: RD-best +1.49  one-multiplier -0.27  random window +0.04
+   g=31 k=24  L_best=  506 (record file 425)  c: best 0.31 one 0.03 | z vs random: RD-best +0.04  one-multiplier +0.37  random window +0.81
+   g=37 k=38  L_best= 1146 (record file 1146)  c: best 0.71 one 0.48 | z vs random: RD-best -0.88  one-multiplier +0.77  random window +1.17
+   g=37 k=37  L_best= 1099 (record file None)  c: best 0.67 one 0.45 | z vs random: RD-best -0.31  one-multiplier +0.45  random window -0.54
+   g=37 k=36  L_best= 1032 (record file 1005)  c: best 0.68 one 0.41 | z vs random: RD-best +0.45  one-multiplier +0.89  random window +0.62
+   g=37 k=34  L_best=  938 (record file None)  c: best 0.61 one 0.18 | z vs random: RD-best +0.47  one-multiplier +0.61  random window +0.97
+   g=37 k=30  L_best=  803 (record file None)  c: best 0.31 one 0.04 | z vs random: RD-best +0.23  one-multiplier +0.18  random window -0.19
+   g=41 k=42  L_best= 1397 (record file 1397)  c: best 0.75 one 0.45 | z vs random: RD-best +0.62  one-multiplier +1.98  random window -0.11
+   g=41 k=41  L_best= 1305 (record file 1305)  c: best 0.81 one 0.46 | z vs random: RD-best +0.67  one-multiplier +0.66  random window +0.06
+   g=41 k=40  L_best= 1288 (record file 1282)  c: best 0.68 one 0.37 | z vs random: RD-best +0.35  one-multiplier +0.66  random window +0.08
+   g=41 k=38  L_best= 1186 (record file 1146)  c: best 0.60 one 0.19 | z vs random: RD-best -0.31  one-multiplier -1.65  random window -1.71
+   g=41 k=34  L_best= 1037 (record file None)  c: best 0.31 one 0.21 | z vs random: RD-best +0.50  one-multiplier +1.07  random window +1.01
+   g=43 k=44  L_best= 1596 (record file 1596)  c: best 0.64 one 0.50 | z vs random: RD-best +1.27  one-multiplier -0.20  random window -1.29
+   g=43 k=43  L_best= 1513 (record file 1507)  c: best 0.66 one 0.42 | z vs random: RD-best +2.23  one-multiplier +0.87  random window +0.03
+   g=43 k=42  L_best= 1430 (record file 1397)  c: best 0.68 one 0.50 | z vs random: RD-best +2.16  one-multiplier +1.61  random window +0.04
+   g=43 k=40  L_best= 1337 (record file 1282)  c: best 0.57 one 0.11 | z vs random: RD-best +0.82  one-multiplier -1.09  random window -0.45
+   g=43 k=36  L_best= 1139 (record file 1005)  c: best 0.38 one -0.05 | z vs random: RD-best +0.43  one-multiplier +0.37  random window -0.17
+   g=47 k=48  L_best= 1915 (record file 1887)  c: best 0.64 one 0.34 | z vs random: RD-best +0.78  one-multiplier +0.24  random window -1.94
+   g=47 k=47  L_best= 1830 (record file 1804)  c: best 0.64 one 0.45 | z vs random: RD-best +0.65  one-multiplier -0.29  random window -0.31
+   g=47 k=46  L_best= 1703 (record file 1703)  c: best 0.73 one 0.49 | z vs random: RD-best +0.35  one-multiplier +0.09  random window -2.73
+   g=47 k=44  L_best= 1638 (record file 1596)  c: best 0.55 one 0.37 | z vs random: RD-best +1.45  one-multiplier +1.50  random window -0.08
+   g=47 k=40  L_best= 1429 (record file 1282)  c: best 0.36 one 0.04 | z vs random: RD-best +0.57  one-multiplier +0.05  random window -0.28
+   g=53 k=54  L_best= 2373 (record file 2373)  c: best 0.76 one 0.40 | z vs random: RD-best +1.39  one-multiplier -0.44  random window -0.93
+   g=53 k=53  L_best= 2347 (record file 2347)  c: best 0.65 one 0.36 | z vs random: RD-best +1.21  one-multiplier -0.16  random window +0.39
+   g=53 k=52  L_best= 2270 (record file 2270)  c: best 0.63 one 0.21 | z vs random: RD-best +0.58  one-multiplier -0.02  random window +0.73
+   g=53 k=50  L_best= 2139 (record file 2094)  c: best 0.55 one 0.23 | z vs random: RD-best -0.06  one-multiplier -1.12  random window +0.09
+   g=53 k=46  L_best= 1891 (record file 1703)  c: best 0.38 one 0.05 | z vs random: RD-best -0.70  one-multiplier -0.84  random window -0.26
+   g=59 k=60  L_best= 3019 (record file 3019)  c: best 0.68 one 0.44 | z vs random: RD-best +1.30  one-multiplier +0.73  random window +1.32
+   g=59 k=59  L_best= 2911 (record file 2911)  c: best 0.69 one 0.33 | z vs random: RD-best +0.55  one-multiplier -0.68  random window +0.92
+   g=59 k=58  L_best= 2851 (record file None)  c: best 0.63 one 0.29 | z vs random: RD-best +2.32  one-multiplier -0.06  random window +0.12
+   g=59 k=56  L_best= 2725 (record file None)  c: best 0.52 one 0.19 | z vs random: RD-best +0.60  one-multiplier +1.28  random window -0.01
+   g=59 k=52  L_best= 2446 (record file 2270)  c: best 0.36 one 0.01 | z vs random: RD-best +0.21  one-multiplier +0.90  random window +0.72
+   g=61 k=62  L_best= 3215 (record file 3215)  c: best 0.70 one 0.31 | z vs random: RD-best +1.52  one-multiplier -0.43  random window -0.20
+   g=61 k=61  L_best= 3184 (record file 3134)  c: best 0.61 one 0.35 | z vs random: RD-best +0.14  one-multiplier +0.79  random window +0.21
+   g=61 k=60  L_best= 3062 (record file 3019)  c: best 0.63 one 0.42 | z vs random: RD-best +1.49  one-multiplier +0.53  random window -0.11
+   g=61 k=58  L_best= 2899 (record file None)  c: best 0.57 one 0.20 | z vs random: RD-best +1.14  one-multiplier +0.14  random window +0.49
+   g=61 k=54  L_best= 2619 (record file 2373)  c: best 0.39 one 0.21 | z vs random: RD-best +0.49  one-multiplier -0.57  random window -1.61
+   RDbest   n=45 median z +0.62, z>0 in 38
+   onemult  n=45 median z +0.18, z>0 in 27
+   randwin  n=45 median z -0.08, z>0 in 21
+   corr(z, c) over RD-best rulers: +0.41

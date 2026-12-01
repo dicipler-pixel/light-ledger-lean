@@ -1,0 +1,20 @@
+(1) Bargmann: 40 configurations x 3 readings x 3 families = 360 median-z readings
+    largest |median z|:
+     u=2N34   quad  sigma=u*0.167 chirp x0.5 record   coh  median z -2.40 (above 0: 0 of 9)
+     u=2N34   quad  sigma=u*0.083 chirp x1.0 record   coh  median z -2.37 (above 0: 3 of 9)
+     u=2N34   cubic sigma=u*0.167 chirp x2.0 singer   arg  median z +2.34 (above 0: 2 of 2)
+     u=2N34   quad  sigma=u*0.167 chirp x1.0 record   coh  median z -2.34 (above 0: 0 of 9)
+     u=2N34   cubic sigma=u*0.167 chirp x1.0 singer   arg  median z +2.22 (above 0: 2 of 2)
+     u=2N34   cubic sigma=u*0.333 chirp x1.0 singer   arg  median z +2.18 (above 0: 2 of 2)
+     u=2N34   quad  sigma=u*0.167 chirp x2.0 record   coh  median z -2.11 (above 0: 0 of 9)
+     u=N34    quad  sigma=u*0.083 chirp x1.0 record   coh  median z -2.10 (above 0: 2 of 9)
+     u=2N34   cubic sigma=u*0.167 chirp x0.5 singer   arg  median z +2.06 (above 0: 2 of 2)
+     u=ustar  quad  sigma=u*0.167 chirp x0.5 record   coh  median z -2.01 (above 0: 1 of 9)
+    readings with |median z| > 1: 52 of 360; > 2: 10
+(2) Signed books share sum(E- - E+)/sum(E- + E+):
+    u=sqrtN reach 1u: optimal share 0.91 z median +1.01 (above 0: 7/9)  record share 0.88 z median +0.94 (above 0: 5/9)  singer share 0.80 z median -0.89 (above 0: 1/2)  
+    u=sqrtN reach 2u: optimal share 0.49 z median +0.51 (above 0: 6/9)  record share 0.53 z median +1.48 (above 0: 8/9)  singer share 0.50 z median -0.04 (above 0: 1/2)  
+    u=N34   reach 1u: optimal share 0.67 z median -0.76 (above 0: 2/9)  record share 0.57 z median -0.79 (above 0: 0/9)  singer share 0.65 z median +0.21 (above 0: 1/2)  
+    u=N34   reach 2u: optimal share 0.36 z median -1.01 (above 0: 0/9)  record share 0.16 z median -0.58 (above 0: 0/9)  singer share 0.25 z median -0.44 (above 0: 0/2)  
+    u=2N34  reach 1u: optimal share 0.72 z median -1.00 (above 0: 0/9)  record share 0.58 z median -1.03 (above 0: 0/9)  singer share 0.63 z median -0.84 (above 0: 0/2)  
+    u=2N34  reach 2u: optimal share 0.78 z median -0.82 (above 0: 2/9)  record share 0.30 z median -0.61 (above 0: 1/9)  singer share 0.50 z median +0.22 (above 0: 1/2)  
