@@ -1,0 +1,30 @@
+q 8 mean T 7.1 q^(1/3)(q+1)= 18.0
+   rho 67 T 18 family i None
+   rho 35 T 18 family i None
+   rho 53 T 18 family i None
+   rho 48 T 18 family i 5
+   rho 51 T 18 family i None
+   rho 54 T 18 family i None
+   rho 59 T 18 family i 7
+   rho 62 T 18 family i None
+   family values: [(5, 18), (6, 0), (7, 18), (8, 18)]
+q 27 mean T 26.03 q^(1/3)(q+1)= 84.0
+   rho 682 T 81 family i 7
+   rho 250 T 81 family i None
+   rho 324 T 81 family i 5
+   rho 434 T 81 family i None
+   rho 508 T 81 family i 8
+   rho 76 T 81 family i None
+   rho 356 T 72 family i None
+   rho 316 T 72 family i None
+   family values: [(5, 81), (6, 0), (7, 81), (8, 81)]
+q 512 mean T 511.0 q^(1/3)(q+1)= 4104.0
+   rho 229833 T 4104 family i 24
+   rho 4041 T 4104 family i None
+   rho 225794 T 4104 family i None
+   rho 36864 T 4104 family i 15
+   rho 258617 T 4104 family i 21
+   rho 32825 T 4104 family i None
+   rho 142024 T 1242 family i None
+   rho 62660 T 1242 family i None
+   family values: [(14, 486), (15, 4104), (16, 486), (17, 486), (18, 0), (19, 486), (20, 486), (21, 4104), (22, 486), (23, 486), (24, 4104), (25, 486), (26, 486)]
