@@ -1,0 +1,374 @@
+{
+ "number fields": [
+  [
+   "results/atlas_bridges.json",
+   2335,
+   "cyclotomic",
+   "\"eqsub\": \"a cyclotomic factor and an Alexander factor \\u00b7 the pole that ends the arc decides\","
+  ],
+  [
+   "results/atlas_bridges.json",
+   2341,
+   "cyclotomic",
+   "\"witness\": \"Trefoil: the arc ends at \\u03b1 = 0.0833 = 1/12, on \\u03b2 = 0, where \\u0394(e i\\u03c0/3 ) = 0. Figure-eight: it ends at \\u03b1 = 0.1667 ="
+  ],
+  [
+   "results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.md",
+   2071,
+   "cyclotomic",
+   "- K. Habiro, Geom. Topol. Monogr. 4 (2002) 55 (the cyclotomic form of the coloured Jones function, used for the figure-eight knot in \u00a711.1 and \u00a713.4)."
+  ],
+  [
+   "results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.txt",
+   5507,
+   "cyclotomic",
+   "K. Habiro, Geom. Topol. Monogr. 4 (2002) 55 (the cyclotomic form of the coloured Jones function, used for the"
+  ],
+  [
+   "results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.txt",
+   3764,
+   "cyclotomic",
+   "\u2022 K. Habiro, Geom. Topol. Monogr. 4 (2002) 55 (the cyclotomic form of the coloured Jones function,"
+  ],
+  [
+   "results/corpus/THE_OPERATOR_FIRST_ATLAS.txt",
+   1972,
+   "cyclotomic",
+   "is small. If it cannot, the cyclotomic factor stops the arc"
+  ],
+  [
+   "results/erdos30/L2_instrument/lambda/STATE.md",
+   1255,
+   "cyclotomic",
+   "**Three routes, one wall.** m4 (polynomial/Nullstellensatz), m7 (interval folds) and m3 (cyclotomic"
+  ],
+  [
+   "results/erdos30/L2_instrument/lambda/STATE.md",
+   1272,
+   "cyclotomic",
+   "| cyclotomic quotient | m3 | `\u03c0(J_R)A\u207b\u00b9 \u2260 G`, i.e. Bonferroni `B_T > 0` at odd `T = O(log q)`: joint moments to order `log q` |"
+  ],
+  [
+   "results/erdos30/L2_instrument/lambda/STATE.md",
+   1375,
+   "cyclotomic",
+   "| m3 | cyclotomic quotient `F_v*/\u27e8p\u27e9` | `\u03c0(J_R)A\u207b\u00b9 \u2260 G` / Bonferroni at odd `T = O(log q)` | joint moments to order `log q` |"
+  ],
+  [
+   "results/erdos30/L2_instrument/reports/05_fixed_primes.md",
+   98,
+   "number field",
+   "of rational primes in a number field.  The identity coordinate of the full"
+  ]
+ ],
+ "elliptic curves": [
+  [
+   "results/atlas_bridges.md",
+   1589,
+   "birch",
+   "CLOSED: U p is a representative of a conjugacy class, not a physical inner product or time evolution; nothing here bears on rank or on the Birch\u2013Swinn"
+  ],
+  [
+   "results/atlas_bridges.md",
+   1590,
+   "37a1",
+   "REF: Connection Energy v16 \u00b7 \u00a79 Theorems 5\u20136, Proposition 7; Hasse, Sato\u2013Tate, LMFDB 37a1 \u00b7 point counts at every good prime < 1000"
+  ],
+  [
+   "results/atlas_bridges.json",
+   8272,
+   "elliptic curve",
+   "\"cross\": \"1 Carry An elliptic curve over \\u211a and a prime of good reduction; for the twist, a nonsquare at p. 2 Check Good reduction; Hasse |a p | <"
+  ],
+  [
+   "results/atlas_bridges.json",
+   8273,
+   "birch",
+   "\"closed\": \"Closed when U p is a representative of a conjugacy class, not a physical inner product or time evolution; nothing here bears on rank or on "
+  ],
+  [
+   "results/atlas_bridges.json",
+   8275,
+   "37a1",
+   "\"witness\": \"Curve 37a1, every good prime below 1000 (167 primes): a p by the Legendre sum agrees with brute-force counts, the books hold to 2e-12, no "
+  ],
+  [
+   "results/atlas_bridges.json",
+   8276,
+   "37a1",
+   "\"ref\": \"Connection Energy v16 \\u00b7 \\u00a79 Theorems 5\\u20136, Proposition 7; Hasse, Sato\\u2013Tate, LMFDB 37a1 \\u00b7 point counts at every good pri"
+  ]
+ ],
+ "modular forms": [
+  [
+   "results/atlas_bridges.md",
+   1204,
+   "bianchi",
+   "Keep only the trace-free part of Einstein\u2019s equations and add conservation of matter. The contracted Bianchi identity then forces the combination R + "
+  ],
+  [
+   "results/atlas_bridges.json",
+   6402,
+   "bianchi",
+   "\"say\": \"Keep only the trace-free part of Einstein\\u2019s equations and add conservation of matter. The contracted Bianchi identity then forces the com"
+  ],
+  [
+   "results/atlas_bridges.json",
+   6405,
+   "bianchi",
+   "\"why\": \"Divergence of the trace-free equations: the left side gives \\u2207 \\u03bc R \\u03bc\\u03bd \\u2212 \\u00bc\\u2202 \\u03bd R = \\u00bd\\u2202 \\u03bd R "
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   818,
+   "maass form",
+   "the mock theta function\u2019s shadow, the modular correction that makes it a harmonic Maass form"
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   851,
+   "modular form",
+   "mock modular forms, Ramanujan\u2019s among them. So the pattern of this subsection has a black-hole"
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   2275,
+   "modular form",
+   "[28] A. Folsom, K. Ono, R. C. Rhoades, Mock theta functions and quantum modular forms, Forum Math. Pi 1, e2"
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   2280,
+   "modular form",
+   "[30] D. Zagier, Quantum modular forms, in Quanta of Maths, Clay Math. Proc. 11, 659 (2010)."
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   2354,
+   "modular form",
+   "[58] A. Dabholkar, S. Murthy, D. Zagier, Quantum black holes, wall crossing, and mock modular forms,"
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   2367,
+   "modular form",
+   "[63] K. Hikami, Quantum invariant for torus link and modular forms, arXiv:math-ph/0305039."
+  ],
+  [
+   "results/corpus/Two_Trees_in_One_Ball_v2_Jeromie_Beasley_2026-10-30.txt",
+   449,
+   "hecke operator",
+   "\u2022 A. Lubotzky, R. Phillips, P. Sarnak, \u201cHecke operators and distributing points on S 2 \u201d, Comm."
+  ],
+  [
+   "results/corpus/the_offset_belongs_to_the_boundary_v31.txt",
+   313,
+   "bianchi",
+   "Proof. The contracted Bianchi identity gives \u2207\ud835\udf07 \ud835\udc45\ud835\udf07\ud835\udf08 = 12 \ud835\udf15\ud835\udf08 \ud835\udc45. Taking the divergence of Eq. (3)"
+  ]
+ ],
+ "L-functions": [
+  [
+   "results/atlas_bridges.md",
+   1570,
+   "zeta zero",
+   "SAY: A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution."
+  ],
+  [
+   "results/atlas_bridges.json",
+   399,
+   "zeta zero",
+   "\"title\": \"A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.\""
+  ],
+  [
+   "results/atlas_bridges.json",
+   6390,
+   "zeta zero",
+   "\"title\": \"A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.\""
+  ],
+  [
+   "results/atlas_bridges.json",
+   8178,
+   "zeta zero",
+   "\"title\": \"A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.\""
+  ],
+  [
+   "results/atlas_bridges.json",
+   8191,
+   "zeta zero",
+   "\"hero\": \"A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.\","
+  ],
+  [
+   "results/corpus/bh_paper_v8_5_1.txt",
+   1410,
+   "analytic rank",
+   "happen with no exceptional point at all: the gravity edition gives an analytic rank-one projector"
+  ],
+  [
+   "results/corpus/price_of_a_direction_v4.txt",
+   95,
+   "l-function",
+   "Minkowski [1]; Assouad [3]); the maximal-function conjecture remains open even in three dimen-"
+  ],
+  [
+   "results/corpus/price_of_a_direction_v4.txt",
+   428,
+   "l-function",
+   "6. The frontier. The maximal-function conjecture (open in all dimensions) and the n \u2265 4 set"
+  ],
+  [
+   "results/corpus/What_Transport_Keeps.txt",
+   23,
+   "l-function",
+   "special-function realizations, exact initial data, and proofs of the target limits [1]. The earlier companion-matrix"
+  ],
+  [
+   "results/corpus/What_Transport_Keeps.txt",
+   65,
+   "l-function",
+   "A4 \u2014 Arithmetic inputs. The special-function representation, recessive-mode selection, and initial-vector"
+  ],
+  [
+   "results/corpus/What_Transport_Keeps.txt",
+   918,
+   "l-value",
+   "such a certificate. The positive integral and initial-value evaluation needed for the full Catalan limit are cited from"
+  ],
+  [
+   "results/corpus/the_offset_belongs_to_the_boundary_v31.txt",
+   3063,
+   "l-value",
+   "multiples track the nonconverged component offset. There is no exact transition from a real-valued"
+  ],
+  [
+   "results/erdos30/L1_analytic/FLOOR_STRUCTURE.md",
+   137,
+   "l-value",
+   "**Also settled, and it removes two shortcuts.** `w` is real-valued with no sign or bound in Theorem 2.1, so"
+  ],
+  [
+   "results/erdos30/F_lean/report.md",
+   103,
+   "l-value",
+   "* kernel values and all explicit witnesses: 27.48 s, peak process RSS about 8.04 GB (`results/kernel-values.log`);"
+  ]
+ ],
+ "p-adic / local": [
+  [
+   "results/atlas_bridges.md",
+   324,
+   "local field",
+   "The fastest-growing mode fixes the wavelength at fourteen half-widths, so the observed 65 km wavelength puts the lane width at 9 to 19 km, below what "
+  ],
+  [
+   "results/atlas_bridges.json",
+   1922,
+   "local field",
+   "\"say\": \"The fastest-growing mode fixes the wavelength at fourteen half-widths, so the observed 65 km wavelength puts the lane width at 9 to 19 km, bel"
+  ],
+  [
+   "results/corpus/Directional_Transport_Geometry_of_Admissible_Channels__Subspace_Persistence__Refraction__a.txt",
+   240,
+   "local field",
+   "Many physical theories are formulated in terms of trajectories, states, or local field variables."
+  ],
+  [
+   "results/corpus/Light_Research_Edition_7_2_Full.txt",
+   780,
+   "local field",
+   "wavefunctions, local fields, and detection probabilities have rigorous"
+  ],
+  [
+   "results/corpus/Band_Edge_Rectification_Test.txt",
+   22,
+   "local field",
+   "the local field grows, and a square-law detector reads more. That alone makes the raw DC"
+  ],
+  [
+   "results/corpus/Band_Edge_Rectification_Test.txt",
+   107,
+   "local field",
+   "band edge, take the local field e(\u03c9) at the film, and feed it with the film's measured M"
+  ],
+  [
+   "results/corpus/suns_v1_5.txt",
+   298,
+   "local field",
+   "The decisive test is a single analysis: bin the forty-seven vortices by local field inclination. The"
+  ],
+  [
+   "results/corpus/THE_OPERATOR_FIRST_ATLAS.txt",
+   1741,
+   "local field",
+   "untested: binning the vortices by local field angle separates"
+  ]
+ ],
+ "belyi / artin / grp": [
+  [
+   "results/corpus/iqgt_grassmannian_v7_2.txt",
+   1711,
+   "gap id",
+   "PROPOSITION 10.1        (Gap identity). Let       and             be self-adjoint, let     be a spectral projector of"
+  ],
+  [
+   "results/corpus/iqgt_grassmannian_v7_2.txt",
+   2079,
+   "gap id",
+   "Section 10.2 stated the gap identity and its consequence, the        theorem of Davis and Kahan."
+  ],
+  [
+   "results/corpus/iqgt_grassmannian_v7_2.txt",
+   2355,
+   "gap id",
+   "the gap identity (10.4) written as a measuring rule, with its tie case (Remark 10.2), both"
+  ],
+  [
+   "results/corpus/Two_Trees_in_One_Ball_v3_Jeromie_Beasley_2026-10-30.txt",
+   326,
+   "abstract group",
+   "word returns O to itself. Consequently 1 + 2u 7\u2192 boostu extends to an isomorphism of abstract groups"
+  ],
+  [
+   "results/corpus/Two_Trees_in_One_Ball_v2_Jeromie_Beasley_2026-10-30.txt",
+   310,
+   "abstract group",
+   "generator correspondence extends to an abstract group iso-"
+  ],
+  [
+   "results/corpus/iqgt_grassmannian_v6.txt",
+   1390,
+   "gap id",
+   "PROPOSITION 10.1       (Gap identity). Let   and                 be self-adjoint, let   be a spectral projector of"
+  ],
+  [
+   "results/corpus/iqgt_grassmannian_v6.txt",
+   1735,
+   "gap id",
+   "Section 10.2 stated the gap identity and its consequence, the        theorem of Davis and Kahan."
+  ],
+  [
+   "results/corpus/iqgt_grassmannian_v6.txt",
+   1973,
+   "gap id",
+   "the gap identity (10.4) written as a measuring rule, with its tie case (Remark 10.2), both"
+  ],
+  [
+   "results/erdos30/L2_instrument/lambda/multi_ratio_tensors.md",
+   114,
+   "gap id",
+   "**(c) How this lane could reach the prize.** It cannot reach $\\lambda_r\\ge\\lambda_0$ from pairwise return counts alone: those counts terminate at $F_2"
+  ],
+  [
+   "results/erdos30/L2_instrument/lambda/margin_and_nogo.md",
+   53,
+   "gap id",
+   "## 2. Why the local gap identities cannot supply the missing margin"
+  ],
+  [
+   "results/erdos30/L2_instrument/lambda/margin_and_nogo.md",
+   93,
+   "gap id",
+   "elementary distinct-gap identities alone cannot reach the required scale."
+  ]
+ ]
+}

@@ -1,0 +1,7 @@
+good primes < 1000 used by the card: 168
+max |a_p|/sqrt p = 1.9760  (card: 1.9760, Hasse ceiling 2)
+share of primes with a_p^2 > 2p (E^+ > E^-) = 0.1488  (card: 0.1497)
+Sato-Tate value 1/2 - 1/pi = 0.1817  (card: 0.1817)
+exact count: 25 of 168
+
+card's identity ||D -+ UDU*||^2 = 2p(1 -+ cos 2theta) vs 4p - a_p^2, a_p^2 with a_p = 2 sqrt p cos theta: identity is exact for every theta (4p - 4p cos^2 = 4p sin^2 = 2p(1-cos2theta))

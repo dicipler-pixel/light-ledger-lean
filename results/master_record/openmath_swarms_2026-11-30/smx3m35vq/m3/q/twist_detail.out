@@ -1,0 +1,7 @@
+333.d1   d= -3: fails at no prime < 400 (37 excluded)
+592.e1   d= -1: fails at [(2, -2, 0, 1)]
+925.e1   d=  5: fails at no prime < 400 (37 excluded)
+1369.e1  d= 37: fails at no prime < 400 (37 excluded)
+1813.a1  d= -7: fails at no prime < 400 (37 excluded)
+2368.b1  d= -2: fails at no prime < 400 (37 excluded)
+2368.q1  d=  2: fails at no prime < 400 (37 excluded)

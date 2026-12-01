@@ -1,0 +1,347 @@
+
+$ python3 .skill/tptp-query/scripts/tptp.py search perfect difference --all
+No TPTP v10.0.0 problem matches (words perfect difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search singer --all
+TPTP v10.0.0: 1 of its 27053 problems match (words singer).
+CSR112+1       FOF THM 0.60  FOF_THM_RFO_NEQ             10189  Who is the singer of the band U2?
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search singer difference --all
+No TPTP v10.0.0 problem matches (words singer difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search planar difference --all
+No TPTP v10.0.0 problem matches (words planar difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cyclic difference --all
+No TPTP v10.0.0 problem matches (words cyclic difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference family --all
+No TPTP v10.0.0 problem matches (words difference family). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sidon --all
+No TPTP v10.0.0 problem matches (words sidon). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sidon set --all
+No TPTP v10.0.0 problem matches (words sidon set). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search golomb --all
+No TPTP v10.0.0 problem matches (words golomb). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search golomb ruler --all
+No TPTP v10.0.0 problem matches (words golomb ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search ruler --all
+No TPTP v10.0.0 problem matches (words ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search distinct difference --all
+No TPTP v10.0.0 problem matches (words distinct difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search unique difference --all
+No TPTP v10.0.0 problem matches (words unique difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search perfect ruler --all
+No TPTP v10.0.0 problem matches (words perfect ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search costas --all
+No TPTP v10.0.0 problem matches (words costas). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search distinct sums --all
+No TPTP v10.0.0 problem matches (words distinct sums). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search block design --all
+No TPTP v10.0.0 problem matches (words block design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search balanced incomplete --all
+No TPTP v10.0.0 problem matches (words balanced incomplete). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search bibd --all
+No TPTP v10.0.0 problem matches (words bibd). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search steiner --all
+TPTP v10.0.0: 1 of its 27053 problems match (words steiner).
+GRP743-1       CNF SAT 0.33  CNF_SAT_RFO_PEQ_UEQ            10  Biassociative non-associative Steiner loop
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search steiner triple --all
+No TPTP v10.0.0 problem matches (words steiner triple). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search triple system --all
+No TPTP v10.0.0 problem matches (words triple system). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search symmetric design --all
+No TPTP v10.0.0 problem matches (words symmetric design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search kirkman --all
+No TPTP v10.0.0 problem matches (words kirkman). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search mendelsohn --all
+TPTP v10.0.0: 8 of its 27053 problems match (words mendelsohn).
+SYO565^7       THF CSA 0.33  TH0_CSA_EQU_NAR_NDT            74  Fitting and Mendelsohn problem
+SYO569^7       THF CSA 0.33  TH0_CSA_EQU_NAR_NDT            75  Fitting and Mendelsohn problem
+SYO887_22      TFF THM 0.00  TF0_THM_NEQ_NAR_NDT            10  Fitting and Mendelsohn problem
+SYO887^22      THF THM 0.00  TH0_THM_EQU_NAR_NDT            30  Fitting and Mendelsohn problem
+SYO889_16      TFF THM 0.00  TF0_THM_NEQ_NAR_NDT            11  Fitting and Mendelsohn problem
+SYO889^16      THF THM 0.17  TH0_THM_EQU_NAR_NDT            31  Fitting and Mendelsohn problem
+SYO891_16      TFF THM 0.00  TF0_THM_NEQ_NAR_NDT            15  Fitting and Mendelsohn problem
+SYO891^16      THF THM 0.08  TH0_THM_EQU_NAR_NDT            35  Fitting and Mendelsohn problem
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search room square --all
+No TPTP v10.0.0 problem matches (words room square). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search orthogonal array --all
+No TPTP v10.0.0 problem matches (words orthogonal array). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search transversal design --all
+No TPTP v10.0.0 problem matches (words transversal design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search packing design --all
+No TPTP v10.0.0 problem matches (words packing design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search covering design --all
+No TPTP v10.0.0 problem matches (words covering design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search incidence structure --all
+No TPTP v10.0.0 problem matches (words incidence structure). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search incidence --all
+TPTP v10.0.0: 28 of its 27053 problems match (words incidence).
+GEO127-1       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           102  Incidence on oriented curves can be defined using precedence
+GEO127+1       FOF THM 0.48  FOF_THM_RFO_SEQ                28  Incidence on oriented curves can be defined using precedence
+GEO135-1       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           133  Ordering can be determined by betweenness and incidence
+GEO135+1       FOF UNK 1.00  FOF_UNK_RFO_SEQ                28  Ordering can be determined by betweenness and incidence
+GEO187+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Symmetry of incidence
+GEO187+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Symmetry of incidence
+GEO187+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Symmetry of incidence
+GEO188+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Collary to symmetry of incidence
+GEO188+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Collary to symmetry of incidence
+GEO188+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Collary to symmetry of incidence
+GEO189+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Collary to symmetry of incidence
+GEO189+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Collary to symmetry of incidence
+GEO189+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Collary to symmetry of incidence
+GEO190+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Collary to symmetry of incidence
+GEO190+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Collary to symmetry of incidence
+GEO190+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Collary to symmetry of incidence
+GEO196+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Symmetry of incidence
+GEO196+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Symmetry of incidence
+GEO196+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Symmetry of incidence
+GEO197+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Corollary to symmetry of incidence
+GEO197+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Corollary to symmetry of incidence
+GEO197+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Corollary to symmetry of incidence
+GEO198+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Corollary to symmetry of incidence
+GEO198+2       FOF THM 0.20  FOF_THM_RFO_NEQ                13  Corollary to symmetry of incidence
+GEO198+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Corollary to symmetry of incidence
+GEO199+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Corollary to symmetry of incidence
+GEO199+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Corollary to symmetry of incidence
+GEO199+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Corollary to symmetry of incidence
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search projective --all
+No TPTP v10.0.0 problem matches (words projective). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search projective plane --all
+No TPTP v10.0.0 problem matches (words projective plane). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search projective geometry --all
+No TPTP v10.0.0 problem matches (words projective geometry). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search finite geometry --all
+No TPTP v10.0.0 problem matches (words finite geometry). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search fano --all
+No TPTP v10.0.0 problem matches (words fano). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search desargues --all
+No TPTP v10.0.0 problem matches (words desargues). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search design --all
+TPTP v10.0.0: 62 of its 27053 problems match (words design).
+HWC001-1       CNF UNS 0.00  CNF_UNS_RFO_SEQ_HRN             9  Design an OR gate using NAND gates
+               known as design_or.ver1.clauses [ANL]
+HWV009-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            92  Safelogic VHDL design verification obligation
+HWV009-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV009-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV009-4       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV010-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            92  Safelogic VHDL design verification obligation
+HWV010-2       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV010-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV011-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            92  Safelogic VHDL design verification obligation
+HWV011-2       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV011-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV012-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV012-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV013-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV013-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV014-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV014-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV015-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV015-2       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV016-1       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV016-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV017-1       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN            96  Safelogic VHDL design verification obligation
+HWV017-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           139  Safelogic VHDL design verification obligation
+HWV018-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV018-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV018-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV019-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV019-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV019-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV020-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV020-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV020-3       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV021-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV021-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV022-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV022-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV023-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV023-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV024-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV024-2       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV025-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV025-2       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV025-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV026-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV026-2       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV026-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV027-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV027-2       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV028-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV028-2       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV029-1       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV029-2       CNF UNS 0.47  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV030-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV030-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV031-1       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV031-2       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV032-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV032-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV033-1       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV033-2       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV037-1       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE            90  Axioms from a VHDL design description
+HWV038-1       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE           133  Axioms from a VHDL design description
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference set --all
+TPTP v10.0.0: 58 of its 27053 problems match (words difference set).
+ALG005-1       CNF UNS 0.06  CNF_UNS_RFO_PEQ_UEQ             5  Associativity of intersection in terms of set difference.
+ALG006-1       CNF UNS 0.06  CNF_UNS_RFO_PEQ_UEQ             4  Simplification of Kalman's set difference basis (part 1)
+ALG007-1       CNF UNS 0.17  CNF_UNS_RFO_PEQ_UEQ             4  Simplification of Kalman's set difference basis (part 2)
+SET602+3       FOF THM 0.04  FOF_THM_RFO_SEQ                 8  The difference of X and X is the empty set
+SET602+4       FOF THM 0.19  FOF_THM_RFO_SEQ                12  The difference of X and X is the empty set
+SET603^5       THF THM 0.08  TH0_THM_EQU_NAR_NDT             2  The difference of X and the empty set is X
+SET603+3       FOF THM 0.15  FOF_THM_RFO_SEQ                 9  The difference of X and the empty set is X
+SET603+4       FOF THM 0.22  FOF_THM_RFO_SEQ                12  The difference of X and the empty set is X
+SET604^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The difference of the empty set and X is the empty set
+SET604+3       FOF THM 0.04  FOF_THM_RFO_SEQ                 9  The difference of the empty set and X is the empty set
+SET605^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The difference of X and the union of X and Y is the empty set
+SET605+3       FOF THM 0.11  FOF_THM_RFO_SEQ                12  The difference of X and the union of X and Y is the empty set
+SET618^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The symmetric difference of X and X is the empty set
+SET618+3       FOF THM 0.04  FOF_THM_RFO_SEQ                12  The symmetric difference of X and X is the empty set
+SET780-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                12  Set theory membership and difference axioms
+SET880+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 7  difference(singleton(A),singleton(B)) = empty_set => A = B
+SET881+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 8  difference(singleton(A),unordered_pair(A,B)) = empty_set
+SET924^1       THF THM 0.00  TH0_THM_EQU_NAR_NDT            42  difference(singleton(A),B) = singleton(A) <=> ~ in(A,B)
+               known as SET924+1 [QMLTP]
+SET925^7       THF THM 0.25  TH0_THM_EQU_NAR_NDT            95  difference(singleton(A),B) = empty_set <=> in(A,B)
+SET925+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 6  difference(singleton(A),B) = empty_set <=> in(A,B)
+SET926^7       THF THM 0.17  TH0_THM_EQU_NAR_NDT            96  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as s4-cumul-SET926+1 [Ben12]
+SET926^8       THF THM 0.08  TH0_THM_EQU_NAR_NDT            48  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SET926^11      THF THM 0.08  TH0_THM_EQU_NAR_NDT            49  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SET926^12      THF THM 0.08  TH0_THM_EQU_NAR_NDT            48  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SET926^20      THF THM 0.08  TH0_THM_EQU_NAR_NDT            49  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SEU601^1       THF THM 0.25  TH0_THM_EQU_NAR_NDT           257  Preliminary Notions - Operations on Sets - Set Difference
+SEU601^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU602^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           259  Preliminary Notions - Operations on Sets - Set Difference
+SEU602^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU603^1       THF THM 0.25  TH0_THM_EQU_NAR_NDT           261  Preliminary Notions - Operations on Sets - Set Difference
+SEU603^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU604^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           262  Preliminary Notions - Operations on Sets - Set Difference
+SEU604^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT            15  Preliminary Notions - Operations on Sets - Set Difference
+SEU605^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           264  Preliminary Notions - Operations on Sets - Set Difference
+SEU605^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU606^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           266  Preliminary Notions - Operations on Sets - Set Difference
+SEU606^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU607^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           268  Preliminary Notions - Operations on Sets - Set Difference
+SEU607^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU608^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           270  Preliminary Notions - Operations on Sets - Set Difference
+SEU608^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU609^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           272  Preliminary Notions - Operations on Sets - Set Difference
+SEU609^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             8  Preliminary Notions - Operations on Sets - Set Difference
+SEU610_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT            13  Preliminary Notions - Operations on Sets - Set Difference
+SEU610^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           274  Preliminary Notions - Operations on Sets - Set Difference
+SEU610^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT            13  Preliminary Notions - Operations on Sets - Set Difference
+SEU611^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           278  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU611^2       THF THM 0.25  TH0_THM_EQU_NAR_NDT            12  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU612^1       THF THM 0.50  TH0_THM_EQU_NAR_NDT           280  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU612^2       THF THM 0.17  TH0_THM_EQU_NAR_NDT            10  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU613^1       THF THM 0.50  TH0_THM_EQU_NAR_NDT           282  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU613^2       THF THM 0.17  TH0_THM_EQU_NAR_NDT            10  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           283  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           285  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search latin square --all
+TPTP v10.0.0: 3 of its 27053 problems match (words latin square).
+MSC008-1.002   CNF UNS 0.00  CNF_UNS_EPR_NEQ_NHN            17  The (in)constructability of Graeco-Latin Squares
+MSC008-1.010   CNF SAT 1.00  CNF_SAT_EPR_NEQ                61  The (in)constructability of Graeco-Latin Squares
+MSC008-2.002   CNF UNS 0.00  CNF_UNS_EPR_NEQ_NHN            16  The (in)constructability of Graeco-Latin Squares
+               known as LATINSQ [SPRFN]
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search pappus --all
+TPTP v10.0.0: 2 of its 27053 problems match (words pappus).
+GEO167+1       FOF THM 0.80  FOF_THM_RFO_NEQ                24  Pappus1 implies Pappus2
+GEO168+1       FOF THM 0.80  FOF_THM_RFO_NEQ                27  Pappus2 implies Pappus1
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search hadamard --all
+No TPTP v10.0.0 problem matches (words hadamard). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search all interval --all
+No TPTP v10.0.0 problem matches (words all interval). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search distinct distance --all
+No TPTP v10.0.0 problem matches (words distinct distance). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sparse ruler --all
+No TPTP v10.0.0 problem matches (words sparse ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search optimal ruler --all
+No TPTP v10.0.0 problem matches (words optimal ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search modular ruler --all
+No TPTP v10.0.0 problem matches (words modular ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference triangle --all
+No TPTP v10.0.0 problem matches (words difference triangle). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search graceful permutation --all
+No TPTP v10.0.0 problem matches (words graceful permutation). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search singer cycle --all
+No TPTP v10.0.0 problem matches (words singer cycle). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cyclotomic --all
+No TPTP v10.0.0 problem matches (words cyclotomic). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search finite plane --all
+No TPTP v10.0.0 problem matches (words finite plane). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search desarguesian --all
+No TPTP v10.0.0 problem matches (words desarguesian). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search tactical configuration --all
+No TPTP v10.0.0 problem matches (words tactical configuration). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search balanced design --all
+No TPTP v10.0.0 problem matches (words balanced design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.

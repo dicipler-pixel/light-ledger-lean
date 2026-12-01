@@ -1,0 +1,35 @@
+files scanned: 367  bytes: 12444876
+  results/atlas_bridges.md: 1 file, 168165 bytes
+  results/atlas_bridges.json: 1 file, 527840 bytes
+  results/corpus/: 39 files, 4047961 bytes
+  results/erdos30/: 326 files, 7700910 bytes
+
+group                  atlas.md atlas.js   corpus  erdos30
+number fields                 0        2        4        4
+Galois groups                 0        0        0        0
+elliptic curves               2        4        0        0
+modular forms                 1        2        8        0
+L-functions                   1        4        7        2
+genus 2 / ab var              0        0        0        0
+p-adic / local                1        1        6        0
+belyi / artin / grp           0        0        8        3
+
+Atlas hits in full (line, matched term, text):
+  [number fields/cyclotomic] results/atlas_bridges.json:2335: "eqsub": "a cyclotomic factor and an Alexander factor \u00b7 the pole that ends the arc decides",
+  [number fields/cyclotomic] results/atlas_bridges.json:2341: "witness": "Trefoil: the arc ends at \u03b1 = 0.0833 = 1/12, on \u03b2 = 0, where \u0394(e i\u03c0/3 ) = 0. Figure-eight: it ends at \u03b1 = 0.1667 =
+  [elliptic curves/birch] results/atlas_bridges.md:1589: CLOSED: U p is a representative of a conjugacy class, not a physical inner product or time evolution; nothing here bears on rank or on the Birch–Swinn
+  [elliptic curves/37a1] results/atlas_bridges.md:1590: REF: Connection Energy v16 · §9 Theorems 5–6, Proposition 7; Hasse, Sato–Tate, LMFDB 37a1 · point counts at every good prime < 1000
+  [elliptic curves/elliptic curve] results/atlas_bridges.json:8272: "cross": "1 Carry An elliptic curve over \u211a and a prime of good reduction; for the twist, a nonsquare at p. 2 Check Good reduction; Hasse |a p | <
+  [elliptic curves/birch] results/atlas_bridges.json:8273: "closed": "Closed when U p is a representative of a conjugacy class, not a physical inner product or time evolution; nothing here bears on rank or on 
+  [elliptic curves/37a1] results/atlas_bridges.json:8275: "witness": "Curve 37a1, every good prime below 1000 (167 primes): a p by the Legendre sum agrees with brute-force counts, the books hold to 2e-12, no 
+  [elliptic curves/37a1] results/atlas_bridges.json:8276: "ref": "Connection Energy v16 \u00b7 \u00a79 Theorems 5\u20136, Proposition 7; Hasse, Sato\u2013Tate, LMFDB 37a1 \u00b7 point counts at every good pri
+  [modular forms/bianchi] results/atlas_bridges.md:1204: Keep only the trace-free part of Einstein’s equations and add conservation of matter. The contracted Bianchi identity then forces the combination R + 
+  [modular forms/bianchi] results/atlas_bridges.json:6402: "say": "Keep only the trace-free part of Einstein\u2019s equations and add conservation of matter. The contracted Bianchi identity then forces the com
+  [modular forms/bianchi] results/atlas_bridges.json:6405: "why": "Divergence of the trace-free equations: the left side gives \u2207 \u03bc R \u03bc\u03bd \u2212 \u00bc\u2202 \u03bd R = \u00bd\u2202 \u03bd R 
+  [L-functions/zeta zero] results/atlas_bridges.md:1570: SAY: A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.
+  [L-functions/zeta zero] results/atlas_bridges.json:399: "title": "A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution."
+  [L-functions/zeta zero] results/atlas_bridges.json:6390: "title": "A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution."
+  [L-functions/zeta zero] results/atlas_bridges.json:8178: "title": "A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution."
+  [L-functions/zeta zero] results/atlas_bridges.json:8191: "hero": "A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.",
+  [p-adic / local/local field] results/atlas_bridges.md:324: The fastest-growing mode fixes the wavelength at fourteen half-widths, so the observed 65 km wavelength puts the lane width at 9 to 19 km, below what 
+  [p-adic / local/local field] results/atlas_bridges.json:1922: "say": "The fastest-growing mode fixes the wavelength at fourteen half-widths, so the observed 65 km wavelength puts the lane width at 9 to 19 km, bel

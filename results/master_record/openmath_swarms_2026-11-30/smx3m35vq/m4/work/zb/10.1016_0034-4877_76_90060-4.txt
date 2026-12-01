@@ -1,0 +1,12 @@
+Zbl 0355.46040  https://zbmath.org/3553224  (zbMATH id 3553224)
+title:      The ''transition probability'' in the state space of a \(^*\)-algebra
+authors:    Uhlmann, A. [uhlmann.armin]
+source:     Rep. Math. Phys. 9, 273-279 (1976).
+year:       1976 | journal article | English | database Zbl
+MSC 2020:   46L05 (primary) General theory of \(C^*\)-algebras
+links:      doi 10.1016/0034-4877(76)90060-4 https://doi.org/10.1016/0034-4877(76)90060-4
+references: 6, 3 of them matched to zbMATH documents
+
+No review or summary in zbMATH Open for this document.
+
+zbMATH Open data, CC BY-SA 4.0 unless the record names another licence; a review is by the reviewer named above.

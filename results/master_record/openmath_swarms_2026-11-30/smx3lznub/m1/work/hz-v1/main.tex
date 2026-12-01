@@ -1,0 +1,527 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:#1}}
+
+\title[Vector-valued smoothing for Sidon sets]{Vector-valued smoothing for finite Sidon sets}
+\author{Jianfeng Hou}
+\address{Center for Discrete Mathematics, Fuzhou University,
+Fujian 350108, China}
+\email{jfhou@fzu.edu.cn}
+
+\author{Hongbin Zhao}
+\address{Center for Discrete Mathematics, Fuzhou University,
+Fujian 350108, China}
+\email{hbzhao2024@163.com}
+
+\subjclass[2020]{Primary 11B83; Secondary 05B10}
+\keywords{Sidon set, Golomb ruler, convolution, computer-assisted proof}
+
+\begin{document}
+
+\begin{abstract}
+Let $F(N)$ denote the largest cardinality of a Sidon subset of $\{0, 1, \dots, N - 1\}$. We prove
+\[
+    F(N) \le N^{1/2} + 0.94601 N^{1/4} + O(1).
+\]
+This improves the recently announced coefficient $0.97633$ obtained by Carter, Georgiev, G\'{o}mez-Serrano, Hunter, O'Bryant, Tao and Wagner. It is also very close to, and numerically below, the tentatively reported value of approximately $0.947$. The argument is based on a vector-valued convolution inequality: several smoothing kernels share the task of producing a boundary majorant, while their $L^2$ energies are averaged. The analytic reduction is elementary. The final constant is supplied by a finite rational certificate, verified by a short program using exact arithmetic only.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:introduction}
+
+A finite set $A\subset\Z$ is Sidon if every nonzero difference has at most one
+ordered representation; equivalently,
+\[
+a-b=c-d\ne0,\qquad a,b,c,d\in A,
+\]
+implies $(a,b)=(c,d)$. Write
+\[
+F(N):=\max\bigl\{|A|:A\subset\{0,1,\ldots,N-1\}\text{ is Sidon}\bigr\}.
+\]
+The classical construction of Singer gives the lower bound
+$F(N)\ge N^{1/2}+O(1)$ for infinitely many $N$~\cite{Singer}.
+Erd\H{o}s and Tur\'{a}n proved
+\[
+F(N)\le N^{1/2}+N^{1/4}+O(1),
+\]
+and Lindstr\"om later obtained the same secondary term by a different
+argument~\cite{ErdosTuran,Lindstrom}. The coefficient of $N^{1/4}$ was reduced
+to $0.998$ by Balogh, F\"uredi and Roy~\cite{BFR}, to $0.99703$ by
+O'Bryant~\cite{OBryantSize}, and then to the published value $0.98183$ by
+Carter, Hunter and O'Bryant~\cite{CHO}.
+
+More recently, Tao reported joint work with Carter, Georgiev, G\'omez-Serrano, Hunter, O'Bryant and Wagner on a computer-assisted refinement of the Carter--Hunter--O'Bryant argument, yielding the coefficient 0.97633~\cite{ErdosForum30}. This was the upper bound recorded in the \emph{Optimization Constants in Mathematics} repository at the time of writing~\cite{OptimizationConstants}. Tao subsequently reported a further tentative improvement to approximately 0.947, explicitly ``subject to confirmation.'' No complete public proof or certificate for this tentative value was available at the time of writing~\cite{ErdosForum30}. The theorem below provides a fully explicit rational certificate for 0.94601, which is very close to, and numerically below, the tentatively reported rounded value.
+
+Our main result is the following.
+
+\begin{theorem}\label{thm:main}
+There is an explicit constant
+\[
+\gamma_0=0.9460052022107825\ldots<0.94601
+\]
+such that
+\[
+F(N)\le N^{1/2}+\gamma_0N^{1/4}+O(1).
+\]
+In particular, $F(N)\le N^{1/2}+0.94601N^{1/4}+O(1).$
+\end{theorem}
+
+If $D(k)$ denotes the minimum diameter of a $k$-element Sidon set, the
+standard asymptotic inversion gives the equivalent estimate
+\[
+D(k)\ge k^2-2\gamma_0k^{3/2}-O(k)
+=k^2-1.892010404\ldots k^{3/2}-O(k).
+\]
+
+At the level of Lemma~\ref{lem:smoothing}, the scalar smoothing framework is recovered by taking $R=1$. The new feature is that we instead use a finite family of kernels and place their smoothed indicator functions in a
+weighted Hilbert direct sum. The covering requirement is imposed only on the
+weighted combination of the kernel--weight pairs, before the Cauchy--Schwarz step. In this sense the formulation convexifies the boundary covering problem: a wide kernel, with small diagonal energy, may cooperate
+with a more concentrated kernel, which is better adapted to the boundary.
+Neither pair is required to provide a valid scalar boundary majorant on its own. Thus the improvement is not obtained by merely averaging separately valid one-kernel bounds.
+
+The proof has two components. In Section~\ref{sec:smoothing} we prove a general
+multi-kernel lemma. In Section~\ref{sec:certificate} we give the explicit
+rational certificate. All numerical assertions in the certificate are exact;
+floating point arithmetic is used only to display decimal approximations.
+
+\section{A multi-kernel smoothing lemma}\label{sec:smoothing}
+
+Fix integers $m,L,R\ge1$. For $1\le r\le R$, let $p^{(r)}=\bigl(p_0^{(r)},\ldots,p_{m-1}^{(r)}\bigr)$ be a symmetric probability vector, so that
+\[
+p_i^{(r)}\ge0,\qquad
+\sum_{i=0}^{m-1}p_i^{(r)}=1,\qquad
+p_i^{(r)}=p_{m-1-i}^{(r)}.
+\]
+Let $\lambda_1,\ldots,\lambda_R\ge0$ with $\sum_r\lambda_r=1$. For every $r$,
+choose real numbers $w_0^{(r)},\ldots,w_{Lm-1}^{(r)},$ and extend the sequence by setting $w_j^{(r)}=1$ for $j\ge Lm$. We impose the finite covering inequalities
+\begin{equation}\label{eq:covering}
+\sum_{r=1}^R\lambda_r\sum_{i=0}^{m-1}p_i^{(r)}w_{q+i}^{(r)}\ge1
+\qquad (0\le q\le Lm).
+\end{equation}
+Define
+\begin{equation}\label{eq:a}
+a:=m\sum_{r=1}^R\lambda_r\sum_{i=0}^{m-1}\bigl(p_i^{(r)}\bigr)^2,
+\end{equation}
+\begin{equation}\label{eq:b}
+b:=1+2\left(\frac1m\sum_{r=1}^R\lambda_r
+\sum_{j=0}^{Lm-1}\bigl(w_j^{(r)}\bigr)^2-L\right).
+\end{equation}
+
+\begin{lemma}[Vector smoothing lemma]\label{lem:smoothing}
+If \eqref{eq:covering} holds and $b>0$, then
+\[
+F(N)\le N^{1/2}+\sqrt{ab}\,N^{1/4}+O(1).
+\]
+The implied constant may depend on the finite certificate, but not on $N$.
+\end{lemma}
+
+\begin{proof}
+Let $A\subset\{0,1,\ldots,N-1\}$ be Sidon and put $k=|A|$. Let $h$ be a
+positive integer and set $H=mh$. For each $r$ define a probability kernel on
+$\Z$ by
+\begin{equation}\label{eq:kernel}
+K_s^{(r)}=\frac{p_i^{(r)}}h
+\quad\text{if } ih\le s<(i+1)h,\quad 0\le i<m,
+\end{equation}
+and $K_s^{(r)}=0$ otherwise. The symmetry of $p^{(r)}$ gives
+$K_s^{(r)}=K_{H-1-s}^{(r)}$.
+
+For $u_r:=\1_A*K^{(r)}$, consider the weighted energy
+\[
+\mathcal E:=\sum_{r=1}^R\lambda_r\|u_r\|_2^2.
+\]
+We first obtain an upper bound from the Sidon property. Let
+\[
+C_r(d):=\sum_{s\in\Z}K_s^{(r)}K_{s+d}^{(r)}
+\]
+be the autocorrelation of $K^{(r)}$. It is nonnegative and even, and
+$\sum_d C_r(d)=1$. If $\Delta(A)=\{a-b:a,b\in A,\ a>b\}$, then all elements of $\Delta(A)$ are distinct.
+Hence
+\begin{align*}
+\|u_r\|_2^2
+&=kC_r(0)+2\sum_{d\in\Delta(A)}C_r(d)\\
+&\le kC_r(0)+2\sum_{d\ge1}C_r(d)
+=1+(k-1)C_r(0).
+\end{align*}
+By \eqref{eq:kernel},
+\[
+C_r(0)=\sum_s\bigl(K_s^{(r)}\bigr)^2
+=\frac mH\sum_{i=0}^{m-1}\bigl(p_i^{(r)}\bigr)^2.
+\]
+Averaging in $r$ yields the exact estimate
+\begin{equation}\label{eq:energy-upper}
+\mathcal E\le1+\frac{a(k-1)}H.
+\end{equation}
+
+We next derive a lower bound. The support of every $u_r$ is contained in
+\[
+J:=\{0,1,\ldots,N+H-2\},\qquad |J|=N+H-1.
+\]
+The proof only concerns sufficiently large $N$, since the finitely many
+remaining values can be absorbed into the final $O(1)$ term. We shall later
+choose $H=\sqrt{a/b}\,N^{3/4}+O(1)$. For this choice, $N\ge 2LH$ holds for
+all sufficiently large $N$, so we may and do assume that
+\[
+N\ge 2LH.
+\]
+Let
+\[
+B_{\mathrm L}:=\{0,\ldots,LH-1\},\qquad
+B_{\mathrm R}:=\{N+H-1-LH,\ldots,N+H-2\}.
+\]
+These two boundary regions are disjoint, and every interval
+$[x,x+H-1]$, $0\le x<N$, meets at most one of them. Define a weight
+$Q_r:J\to\mathbb R$ as follows. At the left boundary, put
+\[
+Q_r(n)=w_j^{(r)}
+\quad\text{if }jh\le n<(j+1)h,\qquad 0\le j<Lm.
+\]
+At the right boundary use the reflected values, namely
+\[
+Q_r(n)=w_j^{(r)}
+\quad\text{if }jh\le N+H-2-n<(j+1)h,\qquad 0\le j<Lm.
+\]
+Set $Q_r(n)=1$ at all remaining points of $J$.
+
+We claim that, for every $x\in\{0,\ldots,N-1\}$,
+\begin{equation}\label{eq:boundary-claim}
+\sum_{r=1}^R\lambda_r\sum_{s=0}^{H-1}K_s^{(r)}Q_r(x+s)\ge1.
+\end{equation}
+There are three ranges. First suppose that $0\le x\le LH-1$, and write
+$x=qh+t$ with $0\le q<Lm$ and $0\le t<h$. For the $i$th block of the
+kernel, exactly $h-t$ points meet the weight $w_{q+i}^{(r)}$ and exactly $t$
+points meet $w_{q+i+1}^{(r)}$. Consequently the left-hand side of
+\eqref{eq:boundary-claim} equals
+\[
+\begin{aligned}
+\left(1-\frac th\right)
+\sum_{r=1}^R\lambda_r\sum_{i=0}^{m-1}p_i^{(r)}w_{q+i}^{(r)} +\frac th
+\sum_{r=1}^R\lambda_r\sum_{i=0}^{m-1}p_i^{(r)}w_{q+i+1}^{(r)}.
+\end{aligned}
+\]
+This is a convex combination of the covering constraints with indices $q$
+and $q+1$, and hence is at least $1$ by \eqref{eq:covering}. Notice that the
+case $q=Lm-1$ uses the final constraint with index $Lm$.
+
+Next suppose that $N-LH\le x\le N-1$, and write
+$x=N-1-(qh+t)$ with $0\le q<Lm$ and $0\le t<h$. Set
+$s'=H-1-s$. The symmetry of the kernel gives
+$K_s^{(r)}=K_{s'}^{(r)}$, while
+\[
+N+H-2-(x+s)=qh+t+s'.
+\]
+The reflected definition of $Q_r$ therefore reduces the right boundary case
+to the preceding left boundary calculation. Finally, if
+$LH\le x\le N-LH-1$, then $x+s$ lies in neither boundary region for every
+$0\le s<H$. All the relevant weights are $1$, so equality holds in
+\eqref{eq:boundary-claim}. This proves the claim.
+
+Summing \eqref{eq:boundary-claim} over $x\in A$ and interchanging sums gives
+\[
+k\le\sum_{r=1}^R\lambda_r
+\sum_{x\in A}\sum_{s=0}^{H-1}K_s^{(r)}Q_r(x+s).
+\]
+For each $r$,
+\[
+\langle Q_r,u_r\rangle
+=\sum_{n\in J}Q_r(n)\sum_{x\in A}K_{n-x}^{(r)}
+=\sum_{x\in A}\sum_{s=0}^{H-1}K_s^{(r)}Q_r(x+s),
+\]
+and hence
+\[
+k\le\sum_{r=1}^R\lambda_r\langle Q_r,u_r\rangle.
+\]
+Indeed, in $\bigoplus_{r=1}^R\ell^2(J)$,
+\[
+\sum_{r=1}^R\lambda_r\langle Q_r,u_r\rangle
+=
+\left\langle
+\bigl(\sqrt{\lambda_r}\,Q_r\bigr)_{r=1}^R,
+\bigl(\sqrt{\lambda_r}\,u_r\bigr)_{r=1}^R
+\right\rangle.
+\]
+Cauchy--Schwarz in this Hilbert direct sum yields
+\begin{equation}\label{eq:cauchy}
+k^2\le
+\left(\sum_{r=1}^R\lambda_r\|Q_r\|_2^2\right)
+\left(\sum_{r=1}^R\lambda_r\|u_r\|_2^2\right).
+\end{equation}
+The first factor is explicit. Starting from the constant weight $1$ on $J$,
+the two boundary regions contribute
+\[
+2h\sum_{r=1}^R\lambda_r\sum_{j=0}^{Lm-1}
+\left(\bigl(w_j^{(r)}\bigr)^2-1\right).
+\]
+Thus, by \eqref{eq:b},
+\begin{equation}\label{eq:weight-energy}
+\sum_{r=1}^R\lambda_r\|Q_r\|_2^2=N+bH-1.
+\end{equation}
+Combining \eqref{eq:energy-upper}, \eqref{eq:cauchy} and
+\eqref{eq:weight-energy}, we obtain the exact inequality
+\begin{equation}\label{eq:master}
+k^2\le(N+bH-1)\left(1+\frac{a(k-1)}H\right).
+\end{equation}
+The elementary difference count $\binom{k}{2}\le N-1$ gives
+$k=O(N^{1/2})$. Choose
+\[
+H:=m\left\lfloor
+\frac1m\sqrt{\frac ab}\,N^{3/4}+\frac12
+\right\rfloor.
+\]
+Then $H$ is a multiple of $m$ and
+$H=\sqrt{a/b}\,N^{3/4}+O(1)$.
+Expanding \eqref{eq:master} gives
+\[
+\begin{aligned}
+k^2\le{}N+bH-1+\frac{aN(k-1)}H +ab(k-1)-\frac{a(k-1)}H.
+\end{aligned}
+\]
+The estimate $k=O(N^{1/2})$ first gives
+\[
+k^2\le N+O(N^{3/4}),
+\]
+and hence
+\[
+k\le N^{1/2}+O(N^{1/4}).
+\]
+Using this one-sided estimate together with
+\[
+H=\sqrt{\frac ab}\,N^{3/4}+O(1),
+\]
+we obtain
+\begin{align*}
+bH&=\sqrt{ab}\,N^{3/4}+O(1),\\
+\frac{aN(k-1)}H
+&\le \sqrt{ab}\,N^{3/4}+O(N^{1/2}).
+\end{align*}
+Moreover, $ab(k-1)=O(N^{1/2})$, while
+$-a(k-1)/H\le0$. Therefore \eqref{eq:master} gives
+\[
+k^2\le N+2\sqrt{ab}\,N^{3/4}+O(N^{1/2}).
+\]
+Taking square roots yields
+\[
+k\le N^{1/2}+\sqrt{ab}\,N^{1/4}+O(1),
+\]
+as required.
+\end{proof}
+
+\section{The rational certificate}\label{sec:certificate}
+
+We apply Lemma~\ref{lem:smoothing} with
+\[
+R=2,\qquad m=32,\qquad L=4,\qquad
+\lambda_1=\frac{283}{1000},\qquad \lambda_2=\frac{717}{1000}.
+\]
+The second kernel is uniform:
+\[
+p_i^{(2)}=\frac1{32}\qquad(0\le i<32).
+\]
+The first kernel is symmetric. Its first sixteen entries are $10^{-10}$ times
+\[
+\begin{aligned}
+(&28968428, 51751920, 74723226, 99735224, 125402983, 153605108,\\
+ &183190707, 216173705, 251799203, 292487097, 338329439, 392967245,\\
+ &458879397, 544053990, 660112082, 1127820246),
+\end{aligned}
+\]
+and the remaining entries occur in reverse order. The displayed integers sum
+to $5\cdot10^9$, so $p^{(1)}$ is an exact symmetric probability vector.
+
+The two boundary vectors $w^{(1)},w^{(2)}\in\Q^{128}$ are listed in the
+ancillary file \texttt{sidon\_certificate.py}. They have the form
+\[
+w_j^{(r)}=\frac{1000000000517}{10^{12}}\frac{q_j^{(r)}}{10^8},
+\]
+where the integers $q_j^{(r)}$ are stored explicitly in that file. As in
+Section~\ref{sec:smoothing}, we extend them by $w_j^{(r)}=1$ for $j\ge128$.
+
+For completeness, we briefly describe how the certificate was obtained. Once
+$m,L,R$, the mixing weights $\lambda_r$, and the kernels $p^{(r)}$ are fixed,
+minimizing $b$ over the boundary vectors is a convex quadratic program: the
+objective is a weighted sum of squares of the $w_j^{(r)}$, and the covering
+conditions \eqref{eq:covering} are linear. Since $a$ is then fixed, this also
+minimizes $ab$ for those kernels. We numerically explored small values of
+$R,m,L$ and kernel parameters, solving this quadratic subproblem for each
+candidate. The choice $R=2$, $m=32$, $L=4$ gave the data above. The numerical
+candidate was rounded to the displayed rational grids, after which both
+boundary vectors were multiplied by the safety factor
+$1000000000517/10^{12}>1$. The numerical search is not part of the proof; only
+the exact verification below is used.
+
+The cooperation between the two kernels can be seen directly. Put
+\[
+M_r(q):=\sum_{i=0}^{31}p_i^{(r)}w_{q+i}^{(r)},\qquad
+M(q):=\lambda_1M_1(q)+\lambda_2M_2(q).
+\]
+The exact verifier gives the following minima; the decimals are included only
+for readability.
+\begin{center}
+\begin{tabular}{c|c|c}
+quantity & minimum over $0\le q\le128$ & minimizing index \\
+\hline
+$M_1(q)$ & $0.9331048394609874\ldots$ & $q=19$ \\
+$M_2(q)$ & $0.8929962257741790\ldots$ & $q=0$ \\
+$M(q)$   & $1$                         & $q=128$
+\end{tabular}
+\end{center}
+Thus neither kernel--weight pair satisfies the scalar covering condition on
+its own, whereas their weighted combination does.
+
+\begin{lemma}[Exact certificate]\label{lem:certificate}
+The rational data above satisfy all $129$ covering inequalities
+\eqref{eq:covering}. Moreover,
+\begin{equation}\label{eq:exact-a}
+a=\frac{238055814227338220901}{195312500000000000000},
+\end{equation}
+\begin{equation}\label{eq:exact-b}
+b=\frac{367120215488242758713926928814854508645651}
+{500000000000000000000000000000000000000000},
+\end{equation}
+and
+\begin{equation}\label{eq:constant-check}
+ab<\left(\frac{94601}{100000}\right)^2.
+\end{equation}
+The exact reduced fraction for $ab$ is printed by the ancillary verifier.
+\end{lemma}
+
+\begin{proof}
+This is a finite exact calculation. The ancillary verifier uses only the
+standard-library class \texttt{fractions.Fraction} for the mathematical
+checks. It verifies that the mixing weights are nonnegative and sum to $1$, that
+the kernels are nonnegative symmetric probability vectors, and checks \eqref{eq:covering} for $q=0,1,\ldots,128$. It also checks
+directly that the computed values of $a$ and $b$ agree with the fractions in
+\eqref{eq:exact-a} and \eqref{eq:exact-b}, verifies $b>0$, and compares the two
+rational numbers in \eqref{eq:constant-check}. These checks are implemented
+with explicit exceptions rather than Python's \texttt{assert}, so they remain
+active even when the program is run with optimization enabled. No floating
+point number enters any mathematical assertion.
+
+The final constraint $q=128$ is an equality, as forced by the extension
+$w_j^{(r)}=1$. The verifier separately computes the least positive slack,
+which occurs at $q=4$ and equals
+\[
+\frac{246379229716253078971}
+{125000000000000000000000000000000}>0.
+\]
+It also computes the individual minima displayed above. The SHA-256 hash of
+the verifier supplied with this manuscript is
+\begin{equation*}
+\small\texttt{51a67f6ac3444dfd15711c7e2710590ab348ed63a2c71732c4fa60c65dcba4e9} \qedhere
+\end{equation*}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Apply Lemma~\ref{lem:smoothing} and~\ref{lem:certificate}. With
+$\gamma_0:=\sqrt{ab}$, we obtain
+\[
+F(N)\le N^{1/2}+\gamma_0N^{1/4}+O(1).
+\]
+Equation~\eqref{eq:constant-check} gives $\gamma_0<0.94601$, while direct
+decimal evaluation gives
+$\gamma_0=0.9460052022107825\ldots$.
+\end{proof}
+
+\section{Concluding remarks}
+
+The certificate was found numerically, but the optimization procedure is
+not part of the proof. Once the rational vectors are fixed, the argument
+reduces to the general analytic lemma and a finite list of exact inequalities.
+The multi-kernel formulation is strictly more flexible than averaging scalar
+bounds: neither kernel is required to satisfy a boundary covering inequality
+on its own; only their weighted combination is constrained.
+
+It would be interesting to optimize the finite problem systematically, to
+allow more kernels, or to replace the diagonal direct-sum energy by a positive
+semidefinite matrix of cross-correlations. The latter would lead naturally to
+a semidefinite certificate and may produce a larger numerical improvement.
+
+\section*{Data and code availability}
+
+The exact certificate and a standard-library Python verifier are available in
+the GitHub repository
+\[
+\texttt{https://github.com/HbZhao1/sidon-vector-smoothing/tree/main}.
+\]
+The verifier requires Python~3.9 or later and uses only the Python standard
+library. Running
+\[
+\texttt{python3 sidon\_certificate.py}
+\]
+reproduces all rational checks used in Lemma~\ref{lem:certificate}.
+
+\section*{Declaration on the use of AI}
+The authors used generative AI tools to assist in discussing proof strategies, checking proofs, and improving exposition. All mathematical arguments, results, and conclusions were reviewed and verified by the authors.
+
+\begin{thebibliography}{9}
+
+\bibitem{BFR}
+J. Balogh, Z. F\"uredi and S. Roy,
+\emph{An upper bound on the size of Sidon sets},
+Amer. Math. Monthly \textbf{130} (2023), no.~5, 437--445.
+\doi{10.1080/00029890.2023.2176667}.
+
+\bibitem{CHO}
+D. Carter, Z. Hunter and K. O'Bryant,
+\emph{On the diameter of finite Sidon sets},
+Acta Math. Hungar. \textbf{175} (2025), no.~1, 108--126.
+\doi{10.1007/s10474-024-01499-8}.
+
+\bibitem{OptimizationConstants}
+D. Davis, P. Ivanisvili, T. Tao and contributors,
+\emph{Optimization Constants in Mathematics},
+entry \(C_{5a}\), ``Sidon set size constant,''
+online repository, 2026.
+\url{https://teorth.github.io/optimizationproblems/}
+Accessed July 1, 2026.
+
+\bibitem{ErdosTuran}
+P. Erd\H{o}s and P. Tur\'{a}n,
+\emph{On a problem of Sidon in additive number theory, and on some related
+problems},
+J. London Math. Soc. \textbf{16} (1941), no.~4, 212--215.
+\doi{10.1112/jlms/s1-16.4.212}.
+
+\bibitem{Lindstrom}
+B. Lindstr\"om,
+\emph{An inequality for $B_2$-sequences},
+J. Combin. Theory \textbf{6} (1969), no.~2, 211--212.
+\doi{10.1016/S0021-9800(69)80124-9}.
+
+\bibitem{OBryantSize}
+K. O'Bryant,
+\emph{On the size of finite Sidon sets},
+Ukrainian Math. J. \textbf{76} (2025), 1352--1368.
+\doi{10.1007/s11253-024-02392-x}.
+
+\bibitem{Singer}
+J. Singer,
+\emph{A theorem in finite projective geometry and some applications to number
+theory},
+Trans. Amer. Math. Soc. \textbf{43} (1938), no.~3, 377--385.
+\doi{10.1090/S0002-9947-1938-1501951-4}.
+
+\bibitem{ErdosForum30}
+T. Tao,
+Comment in the discussion thread for Erd\H{o}s Problem \#30,
+\emph{Erd\H{o}s Problems}, February 17, 2026.
+\url{https://www.erdosproblems.com/forum/thread/30}
+Accessed July 1, 2026.
+
+\end{thebibliography}
+
+\end{document}

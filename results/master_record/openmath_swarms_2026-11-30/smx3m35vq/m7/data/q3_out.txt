@@ -1,0 +1,16 @@
+### SELECT count(*) AS n_quadratic_disc3 FROM nf_fields WHERE degree = 2 AND disc_abs = 3
+  n=1
+   {'n_quadratic_disc3': 1}
+### SELECT label, modulus, "order" FROM char_dirichlet WHERE modulus IN (5, 11, 17, 23) AND "order" = 3 ORDER BY modulus
+  n=0
+### SELECT modulus, "order", count(*) AS orbits FROM char_dirichlet WHERE modulus IN (3, 7, 13, 19, 91, 151, 4561) GROUP BY modulus, "order" ORDER BY modulus, "order"
+  n=76
+   {'modulus': 3, 'order': 1, 'orbits': 1}
+   {'modulus': 3, 'order': 2, 'orbits': 1}
+   {'modulus': 7, 'order': 1, 'orbits': 1}
+   {'modulus': 7, 'order': 2, 'orbits': 1}
+   {'modulus': 7, 'order': 3, 'orbits': 1}
+   {'modulus': 7, 'order': 6, 'orbits': 1}
+   {'modulus': 13, 'order': 1, 'orbits': 1}
+   {'modulus': 13, 'order': 2, 'orbits': 1}
+   ... (68 more)

@@ -1,0 +1,1 @@
+zbmath.py: zbMATH Open returned no document for DOI 10.1090/S0002-9947-1969-0236719-2. Search by title and author (zbmath.py search 'ti:... au:...') and verify the DOI on the result.

@@ -1,0 +1,12 @@
+import Mathlib
+#check Finset.filter_product
+#check Finset.product_filter
+#check Finset.filter_product_filter
+#check Finset.filter_and
+#check Finset.filter_filter
+#check Finset.card_product
+#check Finset.sum_card_fiberwise_eq_card_filter
+#check Finset.filter_congr
+#check Finset.card_subtype
+#check Fintype.card_sigma
+#check Finset.sum_congr

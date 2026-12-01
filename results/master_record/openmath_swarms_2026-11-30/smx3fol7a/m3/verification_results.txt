@@ -1,0 +1,1 @@
+PASS: abstract cyclic-set tests and 191 Singer cases (107 with E>0, 84 with E=0); all line counts, moments, cubic evaluations and unit lifts agree.

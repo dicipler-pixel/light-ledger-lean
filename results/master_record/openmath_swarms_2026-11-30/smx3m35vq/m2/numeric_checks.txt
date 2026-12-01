@@ -1,0 +1,24 @@
+numpy 2.5.3
+
+[B1,B32,B54] random 2x2 PSD Gram matrices: check |Omega|^2 <= 4 det g, equality iff det Q = 0
+  violations: 0 of 2000
+
+[B85] det Re(u u^T) = -(Im(conj(u1) u2))^2, random complex u
+  max |lhs-rhs| = 1.4210854715202004e-14
+
+[B22] sum_{n in Pi, m notin Pi} |<m|E|n>|^2 = Tr(Pi E (1-Pi) E) ; Hermitian E: also = 1/2 ||[E,Pi]||_F^2
+  max |sum - Tr| = 17.306700398288825   max |sum - 1/2||[E,Pi]||^2| = 17.306700398288818
+
+[B206] D^(1/k) <= F <= rho with random c_a in (0,1]
+  violations: 0 of 3000
+
+[B51] quadratic at^2+bt+a has both roots on unit circle iff |b| <= 2|a| (a != 0): spot checks
+   a=1.00 b=2.00 roots modulus [1. 1.] |b|<=2|a|: True
+   a=1.00 b=2.10 roots modulus [1.370156 0.729844] |b|<=2|a|: False
+   a=2.00 b=-3.90 roots modulus [1. 1.] |b|<=2|a|: True
+   a=0.50 b=1.00 roots modulus [1. 1.] |b|<=2|a|: True
+
+[B22, corrected] Pi = U diag(1,1,0,0,0) U^dagger; E Hermitian
+  max |sum - Tr(Pi E Q E)|      = 1.0658141036401503e-14
+  max |sum - 1/2||[E,Pi]||_F^2|  = 1.0658141036401503e-14
+  max |sum - Tr(Pi E Q E^dag)|   = 1.0658141036401503e-14  (card says this is a different number)

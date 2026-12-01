@@ -1,0 +1,20 @@
+### SELECT lmfdb_label, iso_nlabel, ainvs, conductor, rank, analytic_rank, torsion, torsion_structure, cm, jinv, "signD", bad_primes FROM ec_curvedata WHERE lmfdb_label = '37.a1'
+  n=1
+   {'lmfdb_label': '37.a1', 'iso_nlabel': 0, 'ainvs': ['0', '0', '1', '-1', '0'], 'conductor': 37, 'rank': 1, 'analytic_rank': 1, 'torsion': 1, 'torsion_structure': [], 'cm': 0, 'jinv': ['110592', '37'], 'signD': 1, 'bad_primes': [37]}
+### SELECT label, modulus, orbit, conductor, "order", is_primitive, is_real FROM char_dirichlet WHERE modulus IN (7,19,13,151,4561) AND "order" = 3 ORDER BY modulus, orbit
+  n=5
+   {'label': '7.c', 'modulus': 7, 'orbit': 3, 'conductor': 7, 'order': 3, 'is_primitive': True, 'is_real': False}
+   {'label': '13.c', 'modulus': 13, 'orbit': 3, 'conductor': 13, 'order': 3, 'is_primitive': True, 'is_real': False}
+   {'label': '19.c', 'modulus': 19, 'orbit': 3, 'conductor': 19, 'order': 3, 'is_primitive': True, 'is_real': False}
+   {'label': '151.c', 'modulus': 151, 'orbit': 3, 'conductor': 151, 'order': 3, 'is_primitive': True, 'is_real': False}
+   {'label': '4561.c', 'modulus': 4561, 'orbit': 3, 'conductor': 4561, 'order': 3, 'is_primitive': True, 'is_real': False}
+### SELECT label, level, weight, char_orbit_label, hecke_orbit_code, dim, trace_display FROM mf_newforms WHERE level = 37 AND weight = 2
+  n=8
+   {'label': '37.2.b.a', 'level': 37, 'weight': 2, 'char_orbit_label': 'b', 'hecke_orbit_code': 68753031205, 'dim': 2, 'trace_display': ['0', '-2', '0', '6']}
+   {'label': '37.2.a.a', 'level': 37, 'weight': 2, 'char_orbit_label': 'a', 'hecke_orbit_code': 33554469, 'dim': 1, 'trace_display': ['-2', '-3', '-2', '-1']}
+   {'label': '37.2.a.b', 'level': 37, 'weight': 2, 'char_orbit_label': 'a', 'hecke_orbit_code': 4503599660924965, 'dim': 1, 'trace_display': ['0', '1', '0', '-1']}
+   {'label': '37.2.c.a', 'level': 37, 'weight': 2, 'char_orbit_label': 'c', 'hecke_orbit_code': 137472507941, 'dim': 2, 'trace_display': ['-1', '0', '-1', '-2']}
+   {'label': '37.2.e.a', 'level': 37, 'weight': 2, 'char_orbit_label': 'e', 'hecke_orbit_code': 274911461413, 'dim': 4, 'trace_display': ['0', '2', '-6', '0']}
+   {'label': '37.2.h.a', 'level': 37, 'weight': 2, 'char_orbit_label': 'h', 'hecke_orbit_code': 481069891621, 'dim': 18, 'trace_display': ['-9', '-9', '-3', '-3']}
+   {'label': '37.2.f.a', 'level': 37, 'weight': 2, 'char_orbit_label': 'f', 'hecke_orbit_code': 343630938149, 'dim': 6, 'trace_display': ['-6', '3', '-6', '3']}
+   {'label': '37.2.f.b', 'level': 37, 'weight': 2, 'char_orbit_label': 'f', 'hecke_orbit_code': 4503943258308645, 'dim': 6, 'trace_display': ['3', '-6', '6', '-12']}

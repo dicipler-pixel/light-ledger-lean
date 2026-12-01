@@ -1,0 +1,8 @@
+### SELECT label, "order", nclasses, name, tex_name FROM gps_transitive WHERE label IN ('24T7418')
+  ERROR: column "nclasses" does not exist
+LINE 1: SELECT label, "order", nclasses, name, tex_name FROM gps_tra...
+                               ^
+
+### SELECT count(*) AS n_fields, min(degree) AS deg FROM nf_fields WHERE galois_label = '24T7418'
+  n=1
+   {'n_fields': 11, 'deg': 24}

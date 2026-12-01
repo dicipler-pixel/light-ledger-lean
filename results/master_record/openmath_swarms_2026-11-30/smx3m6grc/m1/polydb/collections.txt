@@ -1,0 +1,25 @@
+Manifolds.DIM2_3                                     This is a collection of  combinatorial 2-  and  3-manifolds with up to 10 vertices.
+Matroids.SelfDual                                    This is a collection of identically self-dual (ISD) matroids of rank 2 to 5.
+Matroids.Small                                       This is a collection of small matroids based on the census by Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi I…
+Polytopes.Combinatorial.01Polytopes                  0/1-Polytopes up to combinatorial equivalence
+Polytopes.Combinatorial.CombinatorialTypes           Combinatorial types of polytopes of small dimension and number of vertices, see [[http://www-imai.is.s.u-toky…
+Polytopes.Combinatorial.FacesBirkhoffPolytope        Combinatorial types of faces up to dimension  8 of a Birkhoff polytope in any dimension.
+Polytopes.Combinatorial.SmallSpheresDim4             All combinatorial 3-spheres with up to 9 vertices together with information about their realizability.
+Polytopes.Geometric.01Polytopes                      0/1-Polytopes up to rotation and reflection
+Polytopes.Geometric.NonHirschPolytopesAndSpheres     Counter examples to the Hirsch conjecture and their building blocks, prismatoids
+Polytopes.Lattice.01Polytopes                        0/1-Polytopes up to lattice equivalence
+Polytopes.Lattice.ExceptionalMaximalHollow           The finite list of exceptional maximal hollow lattice polytopes up to dimension 3.
+Polytopes.Lattice.FewLatticePoints3D                 The finite list of 3-dimensional lattice polytopes of width at least 2 and up to 15 lattice points.
+Polytopes.Lattice.HannerPolytopes                    The collection contains all Hanner Polytopes in dimension 1 to 8.
+Polytopes.Lattice.NonSpanning3D                      The finite list of non-spanning 3-dimensional lattice polytopes of width at least 2 and up to 200 lattice poi…
+Polytopes.Lattice.Panoptigons                        Non-hyperelliptic Panoptigons of lattice diameter at least 3
+Polytopes.Lattice.Reflexive                          Reflexive Polytopes in dimension 4
+Polytopes.Lattice.SmallVolume                        This collection contains all lattice polytopes of low volume in dimensions up to 6.<br/>Specifically, it cont…
+Polytopes.Lattice.SmoothReflexive                    Smooth reflexive lattice polytopes in dimensions up to 9, up to lattice equivalence.
+Tropical.Cubics                                      Regular unimodular triangulations of the triple tetrahedron and their motifs.
+Tropical.Polytropes                                  Representatives for all combinatorial tropical types of full-dimensional polytropes in TP3, computed by Ngoc …
+Tropical.QuarticCurves                               Regular unimodular triangulations of the fourth dilation of the standard 2-dimensional simplex and their dual…
+Tropical.SchlaefliFan                                Regular unimodular triangulations of the triple tetrahedron and their motifs.
+Tropical.TOM                                         All known non-realisable tropical oriented matroids with parameters n=6, d=3 or n=d=4.
+Various.MichaelJoswigCollectionOfPolyhedralObjects   The Michael Joswig Collection of Polyhedral Objects.
+(24 collections)

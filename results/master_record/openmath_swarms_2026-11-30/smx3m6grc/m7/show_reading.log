@@ -1,0 +1,1735 @@
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GRP743-1 --all
+==> GRP743-1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GRP/GRP743-1.p
+%------------------------------------------------------------------------------
+% File     : GRP743-1 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Group Theory (Quasigroups)
+% Problem  : Biassociative non-associative Steiner loop
+% Version  : Especial.
+% English  :
+
+% Refs     : [Sta08] Stanovsky (2008), Email to G. Sutcliffe
+% Source   : [Sta08]
+% Names    :
+
+% Status   : Satisfiable
+% Rating   : 0.33 v10.0.0, 0.50 v9.3.0, 0.80 v9.1.0, 0.86 v9.0.0, 0.89 v8.2.0, 0.80 v8.1.0, 0.75 v7.5.0, 0.50 v7.1.0, 0.67 v7.0.0, 0.33 v6.4.0, 0.50 v6.3.0, 0.33 v6.2.0, 0.83 v6.1.0, 0.80 v5.5.0, 1.00 v5.2.0, 0.67 v4.0.1, 1.00 v4.0.0
+% Syntax   : Number of clauses     :   10 (  10 unt;   0 nHn;   1 RR)
+%            Number of literals    :   10 (  10 equ;   1 neg)
+%            Maximal clause size   :    1 (   1 avg)
+%            Maximal term depth    :    5 (   2 avg)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    7 (   7 usr;   4 con; 0-2 aty)
+%            Number of variables   :   17 (   0 sgn)
+% SPC      : CNF_SAT_RFO_PEQ_UEQ
+
+% Comments : Size 16
+%------------------------------------------------------------------------------
+cnf(c01,axiom,
+    mult(A,ld(A,B)) = B ).
+
+cnf(c02,axiom,
+    ld(A,mult(A,B)) = B ).
+
+cnf(c03,axiom,
+    mult(rd(A,B),B) = A ).
+
+cnf(c04,axiom,
+    rd(mult(A,B),B) = A ).
+
+cnf(c05,axiom,
+    mult(A,unit) = A ).
+
+cnf(c06,axiom,
+    mult(unit,A) = A ).
+
+cnf(c07,axiom,
+    mult(A,mult(A,B)) = B ).
+
+cnf(c08,axiom,
+    mult(A,B) = mult(B,A) ).
+
+cnf(c09,axiom,
+    mult(A,mult(mult(A,mult(B,C)),C)) = mult(mult(A,mult(mult(A,B),C)),C) ).
+
+cnf(sos,axiom,
+    mult(mult(a,b),c) != mult(a,mult(b,c)) ).
+
+%------------------------------------------------------------------------------
+<== GRP743-1.p (lines 1-55 of 55)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC008-1.002 --all
+==> MSC008-1.002.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC008-1.002.p
+%--------------------------------------------------------------------------
+% File     : MSC008-1.002 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Miscellaneous
+% Problem  : The (in)constructability of Graeco-Latin Squares
+% Version  : [Rob63] axioms : Especial.
+% English  : The constructibility of Graeco-Latin squares of order 4t+2.
+%            This is impossible for t=0,1, but possible for all other
+%            cases. The size is the size of the squares.
+
+% Refs     : [Rob63] Robinson (1963), Theorem Proving on the Computer
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Unsatisfiable
+% Rating   : 0.00 v9.3.0, 0.12 v9.1.0, 0.14 v9.0.0, 0.00 v6.2.0, 0.12 v6.1.0, 0.00 v2.7.0, 0.17 v2.6.0, 0.11 v2.5.0, 0.00 v2.4.0, 0.00 v2.1.0
+% Syntax   : Number of clauses     :   17 (   2 unt;   6 nHn;  10 RR)
+%            Number of literals    :   44 (   0 equ;  22 neg)
+%            Maximal clause size   :    5 (   2 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-3 aty)
+%            Number of functors    :    2 (   2 usr;   2 con; 0-0 aty)
+%            Number of variables   :   51 (   0 sgn)
+% SPC      : CNF_UNS_EPR_NEQ_NHN
+
+% Comments :
+%          : tptp2X: -f tptp -s2 MSC008-1.g
+%--------------------------------------------------------------------------
+cnf(p_1_is_not_p_2,axiom,
+    ~ eq(p_1,p_2) ).
+
+cnf(reflexivity,axiom,
+    eq(X,X) ).
+
+cnf(symmetry,axiom,
+    ( ~ eq(X,Y)
+    | eq(Y,X) ) ).
+
+cnf(latin_element_is_unique,axiom,
+    ( ~ latin(Row,Column,Label1)
+    | ~ latin(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(latin_column_is_unique,axiom,
+    ( ~ latin(Row,Column1,Label)
+    | ~ latin(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(latin_row_is_unique,axiom,
+    ( ~ latin(Row1,Column,Label)
+    | ~ latin(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(greek_element_is_unique,axiom,
+    ( ~ greek(Row,Column,Label1)
+    | ~ greek(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(greek_column_is_unique,axiom,
+    ( ~ greek(Row,Column1,Label)
+    | ~ greek(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(greek_row_is_unique,axiom,
+    ( ~ greek(Row1,Column,Label)
+    | ~ greek(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(latin_cell_element,axiom,
+    ( latin(Row,Column,p_1)
+    | latin(Row,Column,p_2) ) ).
+
+cnf(latin_column_required,axiom,
+    ( latin(Row,p_1,Label)
+    | latin(Row,p_2,Label) ) ).
+
+cnf(latin_row_required,axiom,
+    ( latin(p_1,Column,Label)
+    | latin(p_2,Column,Label) ) ).
+
+cnf(greek_cell_element,axiom,
+    ( greek(Row,Column,p_1)
+    | greek(Row,Column,p_2) ) ).
+
+cnf(greek_column_required,axiom,
+    ( greek(Row,p_1,Label)
+    | greek(Row,p_2,Label) ) ).
+
+cnf(greek_row_required,axiom,
+    ( greek(p_1,Column,Label)
+    | greek(p_2,Column,Label) ) ).
+
+cnf(no_two_same1,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Column1,Column2) ) ).
+
+cnf(no_two_same2,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Row1,Row2) ) ).
+
+%--------------------------------------------------------------------------
+<== MSC008-1.002.p (lines 1-106 of 106)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC008-1.010 --all
+==> MSC008-1.010.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC008-1.010.p
+%--------------------------------------------------------------------------
+% File     : MSC008-1.010 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Miscellaneous
+% Problem  : The (in)constructability of Graeco-Latin Squares
+% Version  : [Rob63] axioms : Especial.
+% English  : The constructibility of Graeco-Latin squares of order 4t+2.
+%            This is impossible for t=0,1, but possible for all other
+%            cases. The size is the size of the squares.
+
+% Refs     : [Rob63] Robinson (1963), Theorem Proving on the Computer
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Satisfiable
+% Rating   : 1.00 v2.1.0
+% Syntax   : Number of clauses     :   61 (  46 unt;   6 nHn;  54 RR)
+%            Number of literals    :  136 (   0 equ;  66 neg)
+%            Maximal clause size   :   10 (   2 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-3 aty)
+%            Number of functors    :   10 (  10 usr;  10 con; 0-0 aty)
+%            Number of variables   :   51 (   0 sgn)
+% SPC      : CNF_SAT_EPR_NEQ
+
+% Comments :
+%          : tptp2X: -f tptp -s10 MSC008-1.g
+%--------------------------------------------------------------------------
+cnf(p_1_is_not_p_2,axiom,
+    ~ eq(p_1,p_2) ).
+
+cnf(p_1_is_not_p_3,axiom,
+    ~ eq(p_1,p_3) ).
+
+cnf(p_1_is_not_p_4,axiom,
+    ~ eq(p_1,p_4) ).
+
+cnf(p_1_is_not_p_5,axiom,
+    ~ eq(p_1,p_5) ).
+
+cnf(p_1_is_not_p_6,axiom,
+    ~ eq(p_1,p_6) ).
+
+cnf(p_1_is_not_p_7,axiom,
+    ~ eq(p_1,p_7) ).
+
+cnf(p_1_is_not_p_8,axiom,
+    ~ eq(p_1,p_8) ).
+
+cnf(p_1_is_not_p_9,axiom,
+    ~ eq(p_1,p_9) ).
+
+cnf(p_1_is_not_p_10,axiom,
+    ~ eq(p_1,p_10) ).
+
+cnf(p_2_is_not_p_3,axiom,
+    ~ eq(p_2,p_3) ).
+
+cnf(p_2_is_not_p_4,axiom,
+    ~ eq(p_2,p_4) ).
+
+cnf(p_2_is_not_p_5,axiom,
+    ~ eq(p_2,p_5) ).
+
+cnf(p_2_is_not_p_6,axiom,
+    ~ eq(p_2,p_6) ).
+
+cnf(p_2_is_not_p_7,axiom,
+    ~ eq(p_2,p_7) ).
+
+cnf(p_2_is_not_p_8,axiom,
+    ~ eq(p_2,p_8) ).
+
+cnf(p_2_is_not_p_9,axiom,
+    ~ eq(p_2,p_9) ).
+
+cnf(p_2_is_not_p_10,axiom,
+    ~ eq(p_2,p_10) ).
+
+cnf(p_3_is_not_p_4,axiom,
+    ~ eq(p_3,p_4) ).
+
+cnf(p_3_is_not_p_5,axiom,
+    ~ eq(p_3,p_5) ).
+
+cnf(p_3_is_not_p_6,axiom,
+    ~ eq(p_3,p_6) ).
+
+cnf(p_3_is_not_p_7,axiom,
+    ~ eq(p_3,p_7) ).
+
+cnf(p_3_is_not_p_8,axiom,
+    ~ eq(p_3,p_8) ).
+
+cnf(p_3_is_not_p_9,axiom,
+    ~ eq(p_3,p_9) ).
+
+cnf(p_3_is_not_p_10,axiom,
+    ~ eq(p_3,p_10) ).
+
+cnf(p_4_is_not_p_5,axiom,
+    ~ eq(p_4,p_5) ).
+
+cnf(p_4_is_not_p_6,axiom,
+    ~ eq(p_4,p_6) ).
+
+cnf(p_4_is_not_p_7,axiom,
+    ~ eq(p_4,p_7) ).
+
+cnf(p_4_is_not_p_8,axiom,
+    ~ eq(p_4,p_8) ).
+
+cnf(p_4_is_not_p_9,axiom,
+    ~ eq(p_4,p_9) ).
+
+cnf(p_4_is_not_p_10,axiom,
+    ~ eq(p_4,p_10) ).
+
+cnf(p_5_is_not_p_6,axiom,
+    ~ eq(p_5,p_6) ).
+
+cnf(p_5_is_not_p_7,axiom,
+    ~ eq(p_5,p_7) ).
+
+cnf(p_5_is_not_p_8,axiom,
+    ~ eq(p_5,p_8) ).
+
+cnf(p_5_is_not_p_9,axiom,
+    ~ eq(p_5,p_9) ).
+
+cnf(p_5_is_not_p_10,axiom,
+    ~ eq(p_5,p_10) ).
+
+cnf(p_6_is_not_p_7,axiom,
+    ~ eq(p_6,p_7) ).
+
+cnf(p_6_is_not_p_8,axiom,
+    ~ eq(p_6,p_8) ).
+
+cnf(p_6_is_not_p_9,axiom,
+    ~ eq(p_6,p_9) ).
+
+cnf(p_6_is_not_p_10,axiom,
+    ~ eq(p_6,p_10) ).
+
+cnf(p_7_is_not_p_8,axiom,
+    ~ eq(p_7,p_8) ).
+
+cnf(p_7_is_not_p_9,axiom,
+    ~ eq(p_7,p_9) ).
+
+cnf(p_7_is_not_p_10,axiom,
+    ~ eq(p_7,p_10) ).
+
+cnf(p_8_is_not_p_9,axiom,
+    ~ eq(p_8,p_9) ).
+
+cnf(p_8_is_not_p_10,axiom,
+    ~ eq(p_8,p_10) ).
+
+cnf(p_9_is_not_p_10,axiom,
+    ~ eq(p_9,p_10) ).
+
+cnf(reflexivity,axiom,
+    eq(X,X) ).
+
+cnf(symmetry,axiom,
+    ( ~ eq(X,Y)
+    | eq(Y,X) ) ).
+
+cnf(latin_element_is_unique,axiom,
+    ( ~ latin(Row,Column,Label1)
+    | ~ latin(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(latin_column_is_unique,axiom,
+    ( ~ latin(Row,Column1,Label)
+    | ~ latin(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(latin_row_is_unique,axiom,
+    ( ~ latin(Row1,Column,Label)
+    | ~ latin(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(greek_element_is_unique,axiom,
+    ( ~ greek(Row,Column,Label1)
+    | ~ greek(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(greek_column_is_unique,axiom,
+    ( ~ greek(Row,Column1,Label)
+    | ~ greek(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(greek_row_is_unique,axiom,
+    ( ~ greek(Row1,Column,Label)
+    | ~ greek(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(latin_cell_element,axiom,
+    ( latin(Row,Column,p_1)
+    | latin(Row,Column,p_2)
+    | latin(Row,Column,p_3)
+    | latin(Row,Column,p_4)
+    | latin(Row,Column,p_5)
+    | latin(Row,Column,p_6)
+    | latin(Row,Column,p_7)
+    | latin(Row,Column,p_8)
+    | latin(Row,Column,p_9)
+    | latin(Row,Column,p_10) ) ).
+
+cnf(latin_column_required,axiom,
+    ( latin(Row,p_1,Label)
+    | latin(Row,p_2,Label)
+    | latin(Row,p_3,Label)
+    | latin(Row,p_4,Label)
+    | latin(Row,p_5,Label)
+    | latin(Row,p_6,Label)
+    | latin(Row,p_7,Label)
+    | latin(Row,p_8,Label)
+    | latin(Row,p_9,Label)
+    | latin(Row,p_10,Label) ) ).
+
+cnf(latin_row_required,axiom,
+    ( latin(p_1,Column,Label)
+    | latin(p_2,Column,Label)
+    | latin(p_3,Column,Label)
+    | latin(p_4,Column,Label)
+    | latin(p_5,Column,Label)
+    | latin(p_6,Column,Label)
+    | latin(p_7,Column,Label)
+    | latin(p_8,Column,Label)
+    | latin(p_9,Column,Label)
+    | latin(p_10,Column,Label) ) ).
+
+cnf(greek_cell_element,axiom,
+    ( greek(Row,Column,p_1)
+    | greek(Row,Column,p_2)
+    | greek(Row,Column,p_3)
+    | greek(Row,Column,p_4)
+    | greek(Row,Column,p_5)
+    | greek(Row,Column,p_6)
+    | greek(Row,Column,p_7)
+    | greek(Row,Column,p_8)
+    | greek(Row,Column,p_9)
+    | greek(Row,Column,p_10) ) ).
+
+cnf(greek_column_required,axiom,
+    ( greek(Row,p_1,Label)
+    | greek(Row,p_2,Label)
+    | greek(Row,p_3,Label)
+    | greek(Row,p_4,Label)
+    | greek(Row,p_5,Label)
+    | greek(Row,p_6,Label)
+    | greek(Row,p_7,Label)
+    | greek(Row,p_8,Label)
+    | greek(Row,p_9,Label)
+    | greek(Row,p_10,Label) ) ).
+
+cnf(greek_row_required,axiom,
+    ( greek(p_1,Column,Label)
+    | greek(p_2,Column,Label)
+    | greek(p_3,Column,Label)
+    | greek(p_4,Column,Label)
+    | greek(p_5,Column,Label)
+    | greek(p_6,Column,Label)
+    | greek(p_7,Column,Label)
+    | greek(p_8,Column,Label)
+    | greek(p_9,Column,Label)
+    | greek(p_10,Column,Label) ) ).
+
+cnf(no_two_same1,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Column1,Column2) ) ).
+
+cnf(no_two_same2,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Row1,Row2) ) ).
+
+%--------------------------------------------------------------------------
+<== MSC008-1.010.p (lines 1-286 of 286)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC008-2.002 --all
+==> MSC008-2.002.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC008-2.002.p
+%--------------------------------------------------------------------------
+% File     : MSC008-2.002 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Miscellaneous
+% Problem  : The inconstructability of a Graeco-Latin Square
+% Version  : Especial.
+%            Theorem formulation : Buggy; A 2x2 square.
+% English  : The constructibility of Graeco-Latin squares of order 4t+2.
+%            This is impossible for t=0,1, but possible for all other
+%            cases.
+
+% Refs     : [Rob63] Robinson (1963), Theorem Proving on the Computer
+% Source   : [SPRFN]
+% Names    : LATINSQ [SPRFN]
+%          : - [Rob63]
+
+% Status   : Unsatisfiable
+% Rating   : 0.00 v9.3.0, 0.12 v9.1.0, 0.14 v9.0.0, 0.00 v6.2.0, 0.12 v6.1.0, 0.00 v2.7.0, 0.17 v2.6.0, 0.11 v2.5.0, 0.00 v2.4.0, 0.00 v2.1.0, 0.00 v2.0.0
+% Syntax   : Number of clauses     :   16 (   2 unt;   7 nHn;   9 RR)
+%            Number of literals    :   40 (   0 equ;  18 neg)
+%            Maximal clause size   :    6 (   2 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-3 aty)
+%            Number of functors    :    2 (   2 usr;   2 con; 0-0 aty)
+%            Number of variables   :   45 (   0 sgn)
+% SPC      : CNF_UNS_EPR_NEQ_NHN
+
+% Comments : This uses the form of the theorem given in [Rob63], which fails
+%            to capture the intended semantics. The error is that the clauses
+%            with type "theorem" insist that two squares with the same Greek
+%            and Latin elements be in the same row OR the same column. What
+%            is required that the two squares be the same (i.e., there cannot
+%            be two such squares) so that they are in the same row AND the
+%            same column.
+%--------------------------------------------------------------------------
+cnf(p1_is_not_p2,axiom,
+    ~ eq(p1,p2) ).
+
+cnf(reflexivity,axiom,
+    eq(A,A) ).
+
+cnf(symmetry,axiom,
+    ( ~ eq(A,B)
+    | eq(B,A) ) ).
+
+cnf(latin_element_is_unique,axiom,
+    ( ~ latin(A,B,C)
+    | ~ latin(A,B,D)
+    | eq(D,C) ) ).
+
+cnf(latin_column_is_unique,axiom,
+    ( ~ latin(A,B,C)
+    | ~ latin(A,D,C)
+    | eq(D,B) ) ).
+
+cnf(latin_row_is_unique,axiom,
+    ( ~ latin(A,B,C)
+    | ~ latin(D,B,C)
+    | eq(D,A) ) ).
+
+cnf(greek_element_is_unique,axiom,
+    ( ~ greek(A,B,C)
+    | ~ greek(A,B,D)
+    | eq(D,C) ) ).
+
+cnf(greek_column_is_unique,axiom,
+    ( ~ greek(A,B,C)
+    | ~ greek(A,D,C)
+    | eq(D,B) ) ).
+
+cnf(greek_row_is_unique,axiom,
+    ( ~ greek(A,B,C)
+    | ~ greek(D,B,C)
+    | eq(D,A) ) ).
+
+cnf(latin_cell_element,axiom,
+    ( latin(E,F,p1)
+    | latin(E,F,p2) ) ).
+
+cnf(latin_column_required,axiom,
+    ( latin(G,p1,H)
+    | latin(G,p2,H) ) ).
+
+cnf(latin_row_required,axiom,
+    ( latin(p1,I,J)
+    | latin(p2,I,J) ) ).
+
+cnf(greek_cell_element,axiom,
+    ( greek(K,L,p1)
+    | greek(K,L,p2) ) ).
+
+cnf(greek_column_required,axiom,
+    ( greek(M,p1,N)
+    | greek(M,p2,N) ) ).
+
+cnf(greek_row_required,axiom,
+    ( greek(p1,O,P)
+    | greek(p2,O,P) ) ).
+
+cnf(no_two_same,negated_conjecture,
+    ( ~ greek(A,B,C)
+    | ~ latin(A,B,D)
+    | ~ greek(E,F,C)
+    | ~ latin(E,F,D)
+    | eq(F,B)
+    | eq(E,A) ) ).
+
+%----This is the fixed version. Original is wrong I think
+%input_clause(no_two_same1,hypothesis,
+%    [--greek(A,B,C),
+%     --latin(A,B,D),
+%     --greek(E,F,C),
+%     --latin(E,F,D),
+%     ++eq(F,B)]).
+%input_clause(no_two_same2,negated_conjecture,
+%    [--greek(A,B,C),
+%     --latin(A,B,D),
+%     --greek(E,F,C),
+%     --latin(E,F,D),
+%     ++eq(E,A)]).
+%--------------------------------------------------------------------------
+<== MSC008-2.002.p (lines 1-120 of 120)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO167+1 --all
+==> GEO167+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO167%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO167+1 : TPTP v10.0.0. Released v3.2.0.
+% Domain   : Geometry
+% Problem  : Pappus1 implies Pappus2
+% Version  : Especial.
+% English  :
+
+% Refs     : [Bez05] Bezem (2005), Email to Geoff Sutcliffe
+% Source   : [Bez05]
+% Names    : p1p2 [Bez05]
+
+% Status   : Theorem
+% Rating   : 0.80 v10.0.0, 0.00 v9.3.0, 0.90 v9.1.0, 0.87 v9.0.0, 0.81 v8.2.0, 0.87 v8.1.0, 0.79 v7.5.0, 0.95 v7.4.0, 0.81 v7.3.0, 0.86 v7.2.0, 0.83 v7.1.0, 0.75 v7.0.0, 0.86 v6.4.0, 0.79 v6.3.0, 0.85 v6.2.0, 0.91 v6.1.0, 1.00 v6.0.0, 0.75 v5.5.0, 1.00 v3.2.0
+% Syntax   : Number of formulae    :   24 (   1 unt;   0 def)
+%            Number of atoms       :   75 (   0 equ)
+%            Maximal formula atoms :   15 (   3 avg)
+%            Number of connectives :   51 (   0   ~;   7   |;  25   &)
+%                                         (   0 <=>;  19  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   26 (   5 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    5 (   5 usr;   1 prp; 0-4 aty)
+%            Number of functors    :   17 (  17 usr;  17 con; 0-0 aty)
+%            Number of variables   :   62 (  59   !;   3   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(assumption1,axiom,
+    ( colinear(a,b,c,l)
+    & colinear(d,e,f,m) ) ).
+
+fof(assumption2,axiom,
+    ( colinear(b,f,g,n)
+    & colinear(c,e,g,o) ) ).
+
+fof(assumption3,axiom,
+    ( colinear(b,d,h,p)
+    & colinear(a,e,h,q) ) ).
+
+fof(assumption4,axiom,
+    ( colinear(c,d,i,r)
+    & colinear(a,f,i,s) ) ).
+
+fof(goal1,axiom,
+    ( line_equal(n,o)
+   => goal ) ).
+
+fof(goal2,axiom,
+    ( line_equal(p,q)
+   => goal ) ).
+
+fof(goal3,axiom,
+    ( line_equal(s,r)
+   => goal ) ).
+
+fof(goal4,axiom,
+    ! [A] :
+      ( ( line_equal(A,A)
+        & incident(g,A)
+        & incident(h,A)
+        & incident(i,A) )
+     => goal ) ).
+
+fof(colinearity_elimination1,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(A,D) ) ).
+
+fof(colinearity_elimination2,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(B,D) ) ).
+
+fof(colinearity_elimination3,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(C,D) ) ).
+
+fof(reflexivity_of_point_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => point_equal(A,A) ) ).
+
+fof(symmetry_of_point_equal,axiom,
+    ! [A,B] :
+      ( point_equal(A,B)
+     => point_equal(B,A) ) ).
+
+fof(transitivity_of_point_equal,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & point_equal(B,C) )
+     => point_equal(A,C) ) ).
+
+fof(reflexivity_of_line_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => line_equal(B,B) ) ).
+
+fof(symmetry_of_line_equal,axiom,
+    ! [A,B] :
+      ( line_equal(A,B)
+     => line_equal(B,A) ) ).
+
+fof(transitivity_of_line_equal,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(A,B)
+        & line_equal(B,C) )
+     => line_equal(A,C) ) ).
+
+fof(pcon,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & incident(B,C) )
+     => incident(A,C) ) ).
+
+fof(lcon,axiom,
+    ! [A,B,C] :
+      ( ( incident(A,B)
+        & line_equal(B,C) )
+     => incident(A,C) ) ).
+
+fof(pappus1,axiom,
+    ! [A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q] :
+      ( ( colinear(A,B,C,J)
+        & colinear(D,E,F,K)
+        & colinear(B,F,G,L)
+        & colinear(C,E,G,M)
+        & colinear(B,D,H,N)
+        & colinear(A,E,H,O)
+        & colinear(C,D,I,P)
+        & colinear(A,F,I,Q) )
+     => ( ? [R] : colinear(G,H,I,R)
+        | incident(A,K)
+        | incident(B,K)
+        | incident(C,K)
+        | incident(D,J)
+        | incident(E,J)
+        | incident(F,J) ) ) ).
+
+fof(unique,axiom,
+    ! [A,B,C,D] :
+      ( ( incident(C,A)
+        & incident(C,B)
+        & incident(D,A)
+        & incident(D,B) )
+     => ( point_equal(C,D)
+        | line_equal(A,B) ) ) ).
+
+fof(line,axiom,
+    ! [A,B] :
+      ( ( point_equal(A,A)
+        & point_equal(B,B) )
+     => ? [C] :
+          ( incident(A,C)
+          & incident(B,C) ) ) ).
+
+fof(point,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(C,C)
+        & line_equal(B,B) )
+     => ? [A] :
+          ( incident(A,B)
+          & incident(A,C) ) ) ).
+
+fof(goal_to_be_proved,conjecture,
+    goal ).
+
+%------------------------------------------------------------------------------
+<== GEO167+1.p (lines 1-169 of 169)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO168+1 --all
+==> GEO168+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO168%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO168+1 : TPTP v10.0.0. Released v3.2.0.
+% Domain   : Geometry
+% Problem  : Pappus2 implies Pappus1
+% Version  : Especial.
+% English  :
+
+% Refs     : [Bez05] Bezem (2005), Email to Geoff Sutcliffe
+% Source   : [Bez05]
+% Names    : p2p1 [Bez05]
+
+% Status   : Theorem
+% Rating   : 0.80 v10.0.0, 0.00 v9.3.0, 0.70 v9.1.0, 0.60 v9.0.0, 0.56 v8.2.0, 0.53 v8.1.0, 0.64 v7.5.0, 0.86 v7.4.0, 0.75 v7.3.0, 0.86 v7.2.0, 0.67 v7.1.0, 0.75 v7.0.0, 0.79 v6.4.0, 0.71 v6.3.0, 0.69 v6.2.0, 0.91 v6.1.0, 0.96 v6.0.0, 0.75 v5.5.0, 0.96 v5.2.0, 1.00 v4.0.1, 0.95 v4.0.0, 1.00 v3.3.0, 0.89 v3.2.0
+% Syntax   : Number of formulae    :   27 (   1 unt;   0 def)
+%            Number of atoms       :   77 (   0 equ)
+%            Maximal formula atoms :   12 (   2 avg)
+%            Number of connectives :   50 (   0   ~;   4   |;  24   &)
+%                                         (   0 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   26 (   5 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    5 (   5 usr;   1 prp; 0-4 aty)
+%            Number of functors    :   17 (  17 usr;  17 con; 0-0 aty)
+%            Number of variables   :   62 (  59   !;   3   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(assumption1,axiom,
+    ( colinear(a,b,c,l)
+    & colinear(d,e,f,m) ) ).
+
+fof(assumption2,axiom,
+    ( colinear(b,f,g,n)
+    & colinear(c,e,g,o) ) ).
+
+fof(assumption3,axiom,
+    ( colinear(b,d,h,p)
+    & colinear(a,e,h,q) ) ).
+
+fof(assumption4,axiom,
+    ( colinear(c,d,i,r)
+    & colinear(a,f,i,s) ) ).
+
+fof(goalam,axiom,
+    ( incident(a,m)
+   => goal ) ).
+
+fof(goalbm,axiom,
+    ( incident(b,m)
+   => goal ) ).
+
+fof(goalcm,axiom,
+    ( incident(c,m)
+   => goal ) ).
+
+fof(goaldl,axiom,
+    ( incident(d,l)
+   => goal ) ).
+
+fof(goalel,axiom,
+    ( incident(e,l)
+   => goal ) ).
+
+fof(goalfl,axiom,
+    ( incident(f,l)
+   => goal ) ).
+
+fof(goal4,axiom,
+    ! [A] :
+      ( ( incident(g,A)
+        & incident(h,A)
+        & incident(i,A) )
+     => goal ) ).
+
+fof(colinearity_elimination1,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(A,D) ) ).
+
+fof(colinearity_elimination2,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(B,D) ) ).
+
+fof(colinearity_elimination3,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(C,D) ) ).
+
+fof(reflexivity_of_point_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => point_equal(A,A) ) ).
+
+fof(symmetry_of_point_equal,axiom,
+    ! [A,B] :
+      ( point_equal(A,B)
+     => point_equal(B,A) ) ).
+
+fof(transitivity_of_point_equal,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & point_equal(B,C) )
+     => point_equal(A,C) ) ).
+
+fof(reflexivity_of_line_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => line_equal(B,B) ) ).
+
+fof(symmetry_of_line_equal,axiom,
+    ! [A,B] :
+      ( line_equal(A,B)
+     => line_equal(B,A) ) ).
+
+fof(transitivity_of_line_equal,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(A,B)
+        & line_equal(B,C) )
+     => line_equal(A,C) ) ).
+
+fof(pcon,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & incident(B,C) )
+     => incident(A,C) ) ).
+
+fof(lcon,axiom,
+    ! [A,B,C] :
+      ( ( incident(A,B)
+        & line_equal(B,C) )
+     => incident(A,C) ) ).
+
+fof(pappus1,axiom,
+    ! [A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q] :
+      ( ( colinear(A,B,C,J)
+        & colinear(D,E,F,K)
+        & colinear(B,F,G,L)
+        & colinear(C,E,G,M)
+        & colinear(B,D,H,N)
+        & colinear(A,E,H,O)
+        & colinear(C,D,I,P)
+        & colinear(A,F,I,Q) )
+     => ( ? [R] : colinear(G,H,I,R)
+        | line_equal(L,M)
+        | line_equal(N,O)
+        | line_equal(P,Q) ) ) ).
+
+fof(unique,axiom,
+    ! [A,B,C,D] :
+      ( ( incident(C,A)
+        & incident(C,B)
+        & incident(D,A)
+        & incident(D,B) )
+     => ( point_equal(C,D)
+        | line_equal(A,B) ) ) ).
+
+fof(line,axiom,
+    ! [A,B] :
+      ( ( point_equal(A,A)
+        & point_equal(B,B) )
+     => ? [C] :
+          ( incident(A,C)
+          & incident(B,C) ) ) ).
+
+fof(point,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(C,C)
+        & line_equal(B,B) )
+     => ? [A] :
+          ( incident(A,B)
+          & incident(A,C) ) ) ).
+
+fof(goal_to_be_proved,conjecture,
+    goal ).
+
+%------------------------------------------------------------------------------
+<== GEO168+1.p (lines 1-177 of 177)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SYO887_22 --all
+==> SYO887_22.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SYO/SYO887_22.p
+%------------------------------------------------------------------------------
+% File     : SYO887_22 : TPTP v10.0.0. Released v8.2.0.
+% Domain   : Syntactic
+% Problem  : Fitting and Mendelsohn problem
+% Version  : Especial.
+% English  :
+
+% Refs     : [FM98]  Fitting & Mendelsohn (1998), First-Order Modal Logic
+%          : [RO12]  Raths & Otten (2012), The QMLTP Problem Library for Fi
+% Source   : [QMLTP]
+% Names    : SYM008+1 [QMLTP]
+
+% Status   : Theorem
+% Rating   : 0.00 v8.2.0
+% Syntax   : Number of formulae    :   10 (   2 unt;   5 typ;   0 def)
+%            Number of atoms       :   14 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :    9 (   0   ~;   0   |;   5   &)
+%                                         (   0 <=>;   4  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    6 (   5 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of types       :    3 (   1 usr)
+%            Number of type conns  :    6 (   3   >;   3   *;   0   +;   0  <<)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    1 (   1 usr;   1 con; 0-0 aty)
+%            Number of variables   :   13 (   9   !;   4   ?;  13   :)
+% SPC      : TF0_THM_NEQ_NAR_NDT
+
+% Comments : Generated by embedproblem, version 1.7.14, rigid constant, 
+%            modal_system_S4, TFF embedding.
+%------------------------------------------------------------------------------
+tff('$ki_world_type',type,
+    '$ki_world': $tType ).
+
+tff('$ki_local_world_decl',type,
+    '$ki_local_world': '$ki_world' ).
+
+tff('$ki_accessible_decl',type,
+    '$ki_accessible': ( '$ki_world' * '$ki_world' ) > $o ).
+
+tff(mrel_reflexive,axiom,
+    ! [W: '$ki_world'] : '$ki_accessible'(W,W) ).
+
+tff(mrel_transitive,axiom,
+    ! [W: '$ki_world',V: '$ki_world',U: '$ki_world'] :
+      ( ( '$ki_accessible'(W,V)
+        & '$ki_accessible'(V,U) )
+     => '$ki_accessible'(W,U) ) ).
+
+tff(f_decl,type,
+    f: ( '$ki_world' * $i ) > $o ).
+
+tff('$ki_exists_in_world_$i_decl',type,
+    '$ki_exists_in_world_$i': ( '$ki_world' * $i ) > $o ).
+
+tff('$ki_exists_in_world_$i_decr',axiom,
+    ! [W: '$ki_world',V: '$ki_world',X: $i] :
+      ( ( '$ki_exists_in_world_$i'(W,X)
+        & '$ki_accessible'(V,W) )
+     => '$ki_exists_in_world_$i'(V,X) ) ).
+
+tff('$ki_exists_in_world_$i_nonempty',axiom,
+    ! [W: '$ki_world'] :
+    ? [X: $i] : '$ki_exists_in_world_$i'(W,X) ).
+
+tff(verify,conjecture,
+    ( ! [W: '$ki_world'] :
+        ( '$ki_accessible'('$ki_local_world',W)
+       => ? [X: $i] :
+            ( '$ki_exists_in_world_$i'(W,X)
+            & f(W,X) ) )
+   => ? [X: $i] :
+        ( '$ki_exists_in_world_$i'('$ki_local_world',X)
+        & ? [W: '$ki_world'] :
+            ( '$ki_accessible'('$ki_local_world',W)
+            & f(W,X) ) ) ) ).
+
+%------------------------------------------------------------------------------
+<== SYO887_22.p (lines 1-78 of 78)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SET707+4 --all
+==> SET707+4.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SET/SET707%2B4.p
+%--------------------------------------------------------------------------
+% File     : SET707+4 : TPTP v10.0.0. Released v2.2.0.
+% Domain   : Set Theory (Naive)
+% Problem  : Components of equal ordered pairs are equal
+% Version  : [Pas99] axioms.
+% English  : If {{A},{A,B}} = {{U},{U,V}} then A = U and B = V.
+
+% Refs     : [Pas99] Pastre (1999), Email to G. Sutcliffe
+% Source   : [Pas99]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.48 v10.0.0, 0.39 v9.3.0, 0.48 v9.0.0, 0.47 v7.5.0, 0.53 v7.4.0, 0.43 v7.3.0, 0.52 v7.1.0, 0.48 v7.0.0, 0.50 v6.4.0, 0.58 v6.3.0, 0.54 v6.2.0, 0.68 v6.1.0, 0.80 v6.0.0, 0.78 v5.4.0, 0.79 v5.3.0, 0.81 v5.2.0, 0.70 v5.1.0, 0.71 v5.0.0, 0.67 v4.1.0, 0.65 v4.0.1, 0.70 v4.0.0, 0.71 v3.7.0, 0.75 v3.5.0, 0.74 v3.3.0, 0.71 v3.2.0, 0.64 v3.1.0, 0.78 v2.7.0, 0.83 v2.6.0, 0.86 v2.5.0, 0.88 v2.4.0, 0.75 v2.3.0, 0.67 v2.2.1
+% Syntax   : Number of formulae    :   12 (   1 unt;   0 def)
+%            Number of atoms       :   32 (   5 equ)
+%            Maximal formula atoms :    3 (   2 avg)
+%            Number of connectives :   22 (   2   ~;   2   |;   5   &)
+%                                         (  10 <=>;   3  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    7 (   6 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :    4 (   3 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    9 (   9 usr;   1 con; 0-2 aty)
+%            Number of variables   :   32 (  31   !;   1   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+%--------------------------------------------------------------------------
+%----Include set theory definitions
+include('Axioms/SET006+0.ax').
+%--------------------------------------------------------------------------
+fof(thI50,conjecture,
+    ! [A,B,U,V] :
+      ( equal_set(unordered_pair(singleton(A),unordered_pair(A,B)),unordered_pair(singleton(U),unordered_pair(U,V)))
+     => ( A = U
+        & B = V ) ) ).
+
+%--------------------------------------------------------------------------
+<== SET707+4.p (lines 1-37 of 37)
+It includes Axioms/SET006+0.ax: tptp.py show FILE prints one, tptp.py get saves them all.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show Axioms/SET006+0.ax --all
+==> SET006+0.ax (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Axioms/SET006%2B0.ax
+%------------------------------------------------------------------------------
+% File     : SET006+0 : TPTP v10.0.0. Released v2.2.0.
+% Domain   : Set Theory
+% Axioms   : Naive set theory based on Goedel's set theory
+% Version  : [Pas99] axioms.
+% English  :
+
+% Refs     : [Pas99] Pastre (1999), Email to G. Sutcliffe
+% Source   : [Pas99]
+% Names    :
+
+% Status   : Satisfiable
+% Syntax   : Number of formulae    :   11 (   1 unt;   0 def)
+%            Number of atoms       :   29 (   3 equ)
+%            Maximal formula atoms :    3 (   2 avg)
+%            Number of connectives :   20 (   2   ~;   2   |;   4   &)
+%                                         (  10 <=>;   2  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    7 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   3 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    9 (   9 usr;   1 con; 0-2 aty)
+%            Number of variables   :   28 (  27   !;   1   ?)
+% SPC      : FOF_SAT_RFO_SEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+%----Axioms of operations on sets
+fof(subset,axiom,
+    ! [A,B] :
+      ( subset(A,B)
+    <=> ! [X] :
+          ( member(X,A)
+         => member(X,B) ) ) ).
+
+fof(equal_set,axiom,
+    ! [A,B] :
+      ( equal_set(A,B)
+    <=> ( subset(A,B)
+        & subset(B,A) ) ) ).
+
+fof(power_set,axiom,
+    ! [X,A] :
+      ( member(X,power_set(A))
+    <=> subset(X,A) ) ).
+
+fof(intersection,axiom,
+    ! [X,A,B] :
+      ( member(X,intersection(A,B))
+    <=> ( member(X,A)
+        & member(X,B) ) ) ).
+
+fof(union,axiom,
+    ! [X,A,B] :
+      ( member(X,union(A,B))
+    <=> ( member(X,A)
+        | member(X,B) ) ) ).
+
+fof(empty_set,axiom,
+    ! [X] : ~ member(X,empty_set) ).
+
+fof(difference,axiom,
+    ! [B,A,E] :
+      ( member(B,difference(E,A))
+    <=> ( member(B,E)
+        & ~ member(B,A) ) ) ).
+
+fof(singleton,axiom,
+    ! [X,A] :
+      ( member(X,singleton(A))
+    <=> X = A ) ).
+
+fof(unordered_pair,axiom,
+    ! [X,A,B] :
+      ( member(X,unordered_pair(A,B))
+    <=> ( X = A
+        | X = B ) ) ).
+
+fof(sum,axiom,
+    ! [X,A] :
+      ( member(X,sum(A))
+    <=> ? [Y] :
+          ( member(Y,A)
+          & member(X,Y) ) ) ).
+
+fof(product,axiom,
+    ! [X,A] :
+      ( member(X,product(A))
+    <=> ! [Y] :
+          ( member(Y,A)
+         => member(X,Y) ) ) ).
+
+%------------------------------------------------------------------------------
+<== SET006+0.ax (lines 1-92 of 92)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SWX033+1 --all
+==> SWX033+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SWX/SWX033%2B1.p
+%------------------------------------------------------------------------------
+% File     : SWX033+1 : TPTP v10.0.0. Released v9.1.0.
+% Domain   : Software Verification
+% Problem  : The plus function is injective wrt its 2nd argument
+% Version  : Especial.
+% English  :
+
+% Refs     : [MMP24] Mesnard et al. (2024), ATP for Prolog Verification
+% Source   : [Mes24] Mesnard (2024), Email to Geoff Sutcliffe
+% Names    : nat21 [Mes24]
+
+% Status   : Theorem
+% Rating   : 0.74 v10.0.0, 0.65 v9.3.0, 0.76 v9.1.0
+% Syntax   : Number of formulae    :   53 (   3 unt;   0 def)
+%            Number of atoms       :  193 (  65 equ)
+%            Maximal formula atoms :   10 (   3 avg)
+%            Number of connectives :  173 (  33   ~;  35   |;  53   &)
+%                                         (  18 <=>;  34  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   13 (   6 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :   18 (  16 usr;   1 prp; 0-3 aty)
+%            Number of functors    :    4 (   4 usr;   1 con; 0-2 aty)
+%            Number of variables   :  156 ( 144   !;  12   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(id1,axiom,
+    ! [Xx3] : '0' != s(Xx3) ).
+
+fof(id2,axiom,
+    ! [Xx4,Xx5] :
+      ( s(Xx4) = s(Xx5)
+     => Xx4 = Xx5 ) ).
+
+fof(id3,axiom,
+    gr('0') ).
+
+fof(id4,axiom,
+    ! [Xx6] :
+      ( gr(Xx6)
+    <=> gr(s(Xx6)) ) ).
+
+fof(id5,axiom,
+    ! [Xx7,Xx8,Xx9] :
+      ~ ( times_succeeds(Xx7,Xx8,Xx9)
+        & times_fails(Xx7,Xx8,Xx9) ) ).
+
+fof(id6,axiom,
+    ! [Xx7,Xx8,Xx9] :
+      ( times_terminates(Xx7,Xx8,Xx9)
+     => ( times_succeeds(Xx7,Xx8,Xx9)
+        | times_fails(Xx7,Xx8,Xx9) ) ) ).
+
+fof(id7,axiom,
+    ! [Xx10,Xx11,Xx12] :
+      ~ ( plus_succeeds(Xx10,Xx11,Xx12)
+        & plus_fails(Xx10,Xx11,Xx12) ) ).
+
+fof(id8,axiom,
+    ! [Xx10,Xx11,Xx12] :
+      ( plus_terminates(Xx10,Xx11,Xx12)
+     => ( plus_succeeds(Xx10,Xx11,Xx12)
+        | plus_fails(Xx10,Xx11,Xx12) ) ) ).
+
+fof(id9,axiom,
+    ! [Xx13,Xx14] :
+      ~ ( '@=<_succeeds'(Xx13,Xx14)
+        & '@=<_fails'(Xx13,Xx14) ) ).
+
+fof(id10,axiom,
+    ! [Xx13,Xx14] :
+      ( '@=<_terminates'(Xx13,Xx14)
+     => ( '@=<_succeeds'(Xx13,Xx14)
+        | '@=<_fails'(Xx13,Xx14) ) ) ).
+
+fof(id11,axiom,
+    ! [Xx15,Xx16] :
+      ~ ( '@<_succeeds'(Xx15,Xx16)
+        & '@<_fails'(Xx15,Xx16) ) ).
+
+fof(id12,axiom,
+    ! [Xx15,Xx16] :
+      ( '@<_terminates'(Xx15,Xx16)
+     => ( '@<_succeeds'(Xx15,Xx16)
+        | '@<_fails'(Xx15,Xx16) ) ) ).
+
+fof(id13,axiom,
+    ! [Xx17] :
+      ~ ( nat_succeeds(Xx17)
+        & nat_fails(Xx17) ) ).
+
+fof(id14,axiom,
+    ! [Xx17] :
+      ( nat_terminates(Xx17)
+     => ( nat_succeeds(Xx17)
+        | nat_fails(Xx17) ) ) ).
+
+fof(id15,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( times_succeeds(Xx1,Xx2,Xx3)
+    <=> ( ? [Xx4,Xx5] :
+            ( Xx1 = s(Xx4)
+            & times_succeeds(Xx4,Xx2,Xx5)
+            & plus_succeeds(Xx2,Xx5,Xx3) )
+        | ( Xx1 = '0'
+          & Xx3 = '0' ) ) ) ).
+
+fof(id16,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( times_fails(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( Xx1 != s(Xx4)
+            | times_fails(Xx4,Xx2,Xx5)
+            | plus_fails(Xx2,Xx5,Xx3) )
+        & ( Xx1 != '0'
+          | Xx3 != '0' ) ) ) ).
+
+fof(id17,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( times_terminates(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( $true
+            & ( Xx1 != s(Xx4)
+              | ( times_terminates(Xx4,Xx2,Xx5)
+                & ( times_fails(Xx4,Xx2,Xx5)
+                  | plus_terminates(Xx2,Xx5,Xx3) ) ) ) )
+        & $true
+        & ( Xx1 != '0'
+          | $true ) ) ) ).
+
+fof(id18,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( plus_succeeds(Xx1,Xx2,Xx3)
+    <=> ( ? [Xx4,Xx5] :
+            ( Xx1 = s(Xx4)
+            & Xx3 = s(Xx5)
+            & plus_succeeds(Xx4,Xx2,Xx5) )
+        | ( Xx1 = '0'
+          & Xx3 = Xx2 ) ) ) ).
+
+fof(id19,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( plus_fails(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( Xx1 != s(Xx4)
+            | Xx3 != s(Xx5)
+            | plus_fails(Xx4,Xx2,Xx5) )
+        & ( Xx1 != '0'
+          | Xx3 != Xx2 ) ) ) ).
+
+fof(id20,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( plus_terminates(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( $true
+            & ( Xx1 != s(Xx4)
+              | ( $true
+                & ( Xx3 != s(Xx5)
+                  | plus_terminates(Xx4,Xx2,Xx5) ) ) ) )
+        & $true
+        & ( Xx1 != '0'
+          | $true ) ) ) ).
+
+fof(id21,axiom,
+    ! [Xx1,Xx2] :
+      ( '@=<_succeeds'(Xx1,Xx2)
+    <=> ( ? [Xx3,Xx4] :
+            ( Xx1 = s(Xx3)
+            & Xx2 = s(Xx4)
+            & '@=<_succeeds'(Xx3,Xx4) )
+        | Xx1 = '0' ) ) ).
+
+fof(id22,axiom,
+    ! [Xx1,Xx2] :
+      ( '@=<_fails'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( Xx1 != s(Xx3)
+            | Xx2 != s(Xx4)
+            | '@=<_fails'(Xx3,Xx4) )
+        & Xx1 != '0' ) ) ).
+
+fof(id23,axiom,
+    ! [Xx1,Xx2] :
+      ( '@=<_terminates'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( $true
+            & ( Xx1 != s(Xx3)
+              | ( $true
+                & ( Xx2 != s(Xx4)
+                  | '@=<_terminates'(Xx3,Xx4) ) ) ) )
+        & $true ) ) ).
+
+fof(id24,axiom,
+    ! [Xx1,Xx2] :
+      ( '@<_succeeds'(Xx1,Xx2)
+    <=> ( ? [Xx3,Xx4] :
+            ( Xx1 = s(Xx3)
+            & Xx2 = s(Xx4)
+            & '@<_succeeds'(Xx3,Xx4) )
+        | ? [Xx5] :
+            ( Xx1 = '0'
+            & Xx2 = s(Xx5) ) ) ) ).
+
+fof(id25,axiom,
+    ! [Xx1,Xx2] :
+      ( '@<_fails'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( Xx1 != s(Xx3)
+            | Xx2 != s(Xx4)
+            | '@<_fails'(Xx3,Xx4) )
+        & ! [Xx5] :
+            ( Xx1 != '0'
+            | Xx2 != s(Xx5) ) ) ) ).
+
+fof(id26,axiom,
+    ! [Xx1,Xx2] :
+      ( '@<_terminates'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( $true
+            & ( Xx1 != s(Xx3)
+              | ( $true
+                & ( Xx2 != s(Xx4)
+                  | '@<_terminates'(Xx3,Xx4) ) ) ) )
+        & ! [Xx5] :
+            ( $true
+            & ( Xx1 != '0'
+              | $true ) ) ) ) ).
+
+fof(id27,axiom,
+    ! [Xx1] :
+      ( nat_succeeds(Xx1)
+    <=> ( ? [Xx2] :
+            ( Xx1 = s(Xx2)
+            & nat_succeeds(Xx2) )
+        | Xx1 = '0' ) ) ).
+
+fof(id28,axiom,
+    ! [Xx1] :
+      ( nat_fails(Xx1)
+    <=> ( ! [Xx2] :
+            ( Xx1 != s(Xx2)
+            | nat_fails(Xx2) )
+        & Xx1 != '0' ) ) ).
+
+fof(id29,axiom,
+    ! [Xx1] :
+      ( nat_terminates(Xx1)
+    <=> ( ! [Xx2] :
+            ( $true
+            & ( Xx1 != s(Xx2)
+              | nat_terminates(Xx2) ) )
+        & $true ) ) ).
+
+fof('(@+)/2',axiom,
+    ! [Xx,Xy,Xz] :
+      ( nat_succeeds(Xx)
+     => ( '@+'(Xx,Xy) = Xz
+      <=> plus_succeeds(Xx,Xy,Xz) ) ) ).
+
+fof('(@*)/2',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => ( '@*'(Xx,Xy) = Xz
+      <=> times_succeeds(Xx,Xy,Xz) ) ) ).
+
+fof('lemma-(nat:termination)',axiom,
+    ! [Xx] :
+      ( nat_succeeds(Xx)
+     => nat_terminates(Xx) ) ).
+
+fof('lemma-(nat:ground)',axiom,
+    ! [Xx] :
+      ( nat_succeeds(Xx)
+     => gr(Xx) ) ).
+
+fof('lemma-(plus:termination:1)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( nat_succeeds(Xx)
+     => plus_terminates(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:termination:2)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( nat_succeeds(Xz)
+     => plus_terminates(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:types:1)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( plus_succeeds(Xx,Xy,Xz)
+     => nat_succeeds(Xx) ) ).
+
+fof('lemma-(plus:types:2)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & nat_succeeds(Xy) )
+     => nat_succeeds(Xz) ) ).
+
+fof('lemma-(plus:types:3)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & nat_succeeds(Xz) )
+     => nat_succeeds(Xy) ) ).
+
+fof('lemma-(plus:termination:3)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( plus_succeeds(Xx,Xy,Xz)
+     => plus_terminates(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:ground:1)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( plus_succeeds(Xx,Xy,Xz)
+     => gr(Xx) ) ).
+
+fof('lemma-(plus:ground:2)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & gr(Xy) )
+     => gr(Xz) ) ).
+
+fof('lemma-(plus:ground:3)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & gr(Xz) )
+     => gr(Xy) ) ).
+
+fof('lemma-(plus:existence)',axiom,
+    ! [Xx,Xy] :
+      ( nat_succeeds(Xx)
+     => ? [Xz] : plus_succeeds(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:uniqueness)',axiom,
+    ! [Xx,Xy,Xz1,Xz2] :
+      ( ( plus_succeeds(Xx,Xy,Xz1)
+        & plus_succeeds(Xx,Xy,Xz2) )
+     => Xz1 = Xz2 ) ).
+
+fof('corollary-(plus:zero)',axiom,
+    ! [Xy] : '@+'('0',Xy) = Xy ).
+
+fof('corollary-(plus:successor)',axiom,
+    ! [Xx,Xy] :
+      ( nat_succeeds(Xx)
+     => '@+'(s(Xx),Xy) = s('@+'(Xx,Xy)) ) ).
+
+fof('corollary-(plus:types)',axiom,
+    ! [Xx,Xy] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => nat_succeeds('@+'(Xx,Xy)) ) ).
+
+fof('theorem-(plus:associative)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy)
+        & nat_succeeds(Xz) )
+     => '@+'('@+'(Xx,Xy),Xz) = '@+'(Xx,'@+'(Xy,Xz)) ) ).
+
+fof('lemma-(plus:zero)',axiom,
+    ! [Xx] :
+      ( nat_succeeds(Xx)
+     => '@+'(Xx,'0') = Xx ) ).
+
+fof('lemma-(plus:successor)',axiom,
+    ! [Xx,Xy] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => '@+'(Xx,s(Xy)) = '@+'(s(Xx),Xy) ) ).
+
+fof('theorem-(plus:commutative)',axiom,
+    ! [Xx,Xy] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => '@+'(Xx,Xy) = '@+'(Xy,Xx) ) ).
+
+fof(induction,axiom,
+    ( ! [Xx] :
+        ( ( ? [Xx2] :
+              ( Xx = s(Xx2)
+              & nat_succeeds(Xx2)
+              & ! [Xy,Xz] :
+                  ( '@+'(Xx2,Xy) = '@+'(Xx2,Xz)
+                 => Xy = Xz ) )
+          | Xx = '0' )
+       => ! [Xy,Xz] :
+            ( '@+'(Xx,Xy) = '@+'(Xx,Xz)
+           => Xy = Xz ) )
+   => ! [Xx] :
+        ( nat_succeeds(Xx)
+       => ! [Xy,Xz] :
+            ( '@+'(Xx,Xy) = '@+'(Xx,Xz)
+           => Xy = Xz ) ) ) ).
+
+fof('lemma-(plus:injective:second)',conjecture,
+    ! [Xx,Xy,Xz] :
+      ( ( nat_succeeds(Xx)
+        & '@+'(Xx,Xy) = '@+'(Xx,Xz) )
+     => Xy = Xz ) ).
+
+%------------------------------------------------------------------------------
+<== SWX033+1.p (lines 1-400 of 400)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show NUM877_1 --all
+==> NUM877_1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/NUM/NUM877_1.p
+%------------------------------------------------------------------------------
+% File     : NUM877_1 : TPTP v10.0.0. Released v5.0.0.
+% Domain   : Number Theory
+% Problem  : Difference identity
+% Version  : Especial.
+% English  :
+
+% Refs     :
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.3.0, 0.12 v7.5.0, 0.10 v7.4.0, 0.12 v7.3.0, 0.17 v7.0.0, 0.00 v6.3.0, 0.14 v6.2.0, 0.25 v6.1.0, 0.33 v6.0.0, 0.29 v5.5.0, 0.22 v5.4.0, 0.38 v5.3.0, 0.30 v5.2.0, 0.50 v5.1.0, 0.60 v5.0.0
+% Syntax   : Number of formulae    :    1 (   0 unt;   0 typ;   0 def)
+%            Number of atoms       :    2 (   2 equ)
+%            Maximal formula atoms :    2 (   2 avg)
+%            Number of connectives :    1 (   0   ~;   0   |;   0   &)
+%                                         (   0 <=>;   1  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    4 (   4 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number arithmetic     :    4 (   0 atm;   1 fun;   1 num;   2 var)
+%            Number of types       :    1 (   0 usr;   1 ari;   0 dat;   0 cdt)
+%            Number of type conns  :    0 (   0   >;   0   *;   0   +;   0  <<)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   0 usr;   1 con; 0-2 aty)
+%            Number of variables   :    2 (   2   !;   0   ?;   2   :)
+% SPC      : TF0_THM_EQU_ARI_NDT
+
+% Comments :
+%------------------------------------------------------------------------------
+tff(diff_identity,conjecture,
+    ! [X: $int,Y: $int] :
+      ( ( $difference(X,Y) = 0 )
+     => ( X = Y ) ) ).
+
+%------------------------------------------------------------------------------
+<== NUM877_1.p (lines 1-36 of 36)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show NUN134-1 --all
+==> NUN134-1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/NUN/NUN134-1.p
+%------------------------------------------------------------------------------
+% File     : NUN134-1 : TPTP v10.0.0. Released v8.1.0.
+% Domain   : Number Theory
+% Problem  : Sum of first n natural numbers is n(n+1)/2 - step case
+% Version  : Especial.
+% English  :
+
+% Refs     : [Sma21] Smallbone (2021), Email to Geoff Sutcliffe
+% Source   : [Sma21]
+% Names    : squares.p [Sma21]
+
+% Status   : Unsatisfiable
+% Rating   : 0.11 v9.3.0, 0.22 v9.1.0, 0.32 v9.0.0, 0.27 v8.2.0, 0.29 v8.1.0
+% Syntax   : Number of clauses     :   15 (  15 unt;   0 nHn;   3 RR)
+%            Number of literals    :   15 (  15 equ;   1 neg)
+%            Maximal clause size   :    1 (   1 avg)
+%            Maximal term depth    :    4 (   2 avg)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    7 (   7 usr;   3 con; 0-2 aty)
+%            Number of variables   :   24 (   1 sgn)
+% SPC      : CNF_UNS_RFO_PEQ_UEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+cnf(plus_comm,axiom,
+    '+'(X,Y) = '+'(Y,X) ).
+
+cnf(plus_assoc,axiom,
+    '+'(X,'+'(Y,Z)) = '+'('+'(X,Y),Z) ).
+
+cnf(times_comm,axiom,
+    times(X,Y) = times(Y,X) ).
+
+cnf(times_assoc,axiom,
+    times(X,times(Y,Z)) = times(times(X,Y),Z) ).
+
+cnf(plus_zero,axiom,
+    '+'(X,zero) = X ).
+
+cnf(times_zero,axiom,
+    times(X,zero) = zero ).
+
+cnf(times_one,axiom,
+    times(X,one) = X ).
+
+cnf(distr,axiom,
+    times(X,'+'(Y,Z)) = '+'(times(X,Y),times(X,Z)) ).
+
+cnf(distr_001,axiom,
+    times('+'(X,Y),Z) = '+'(times(X,Z),times(Y,Z)) ).
+
+cnf(plus_s,axiom,
+    '+'(s(X),Y) = s('+'(X,Y)) ).
+
+cnf(times_s,axiom,
+    times(s(X),Y) = '+'(Y,times(X,Y)) ).
+
+cnf(sum_zero,axiom,
+    sum(zero) = zero ).
+
+cnf(sum_s,axiom,
+    sum(s(N)) = '+'(s(N),sum(N)) ).
+
+cnf(induction_hypothesis,axiom,
+    '+'(sum(a),sum(a)) = times(a,s(a)) ).
+
+cnf(goal,negated_conjecture,
+    '+'(sum(s(a)),sum(s(a))) != times(s(a),s(s(a))) ).
+
+%------------------------------------------------------------------------------
+<== NUN134-1.p (lines 1-70 of 70)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show CSR112+1 --header
+==> CSR112+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/CSR/CSR112%2B1.p
+%------------------------------------------------------------------------------
+% File     : CSR112+1 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Commonsense Reasoning
+% Problem  : Who is the singer of the band U2?
+% Version  : [Pel09] axioms.
+% English  :
+
+% Refs     : [Glo07] Gloeckner (2007), University of Hagen at CLEF 2007: An
+%          : [PW07]  Pelzer & Wernhard (2007), System Description: E-KRHype
+%          : [FG+08] Furbach et al. (2008), LogAnswer - A Deduction-Based Q
+%          : [Pel09] Pelzer (2009), Email to Geoff Sutcliffe
+% Source   : [Pel09]
+% Names    : synth_qa07_001_qapn_4_tptp [Pel09]
+
+% Status   : Theorem
+% Rating   : 0.60 v10.0.0, 0.40 v9.3.0, 0.35 v9.1.0, 0.40 v9.0.0, 0.25 v8.2.0, 0.27 v8.1.0, 0.36 v7.5.0, 0.43 v7.4.0, 0.31 v7.3.0, 0.43 v7.2.0, 0.33 v7.1.0, 0.25 v7.0.0, 0.57 v6.4.0, 0.43 v6.3.0, 0.46 v6.2.0, 0.64 v6.1.0, 0.68 v6.0.0, 0.75 v5.5.0, 0.71 v5.4.0, 0.74 v5.3.0, 0.78 v5.2.0, 0.64 v5.0.0, 0.60 v4.1.0, 0.67 v4.0.1, 0.68 v4.0.0
+% Syntax   : Number of formulae    : 10189 (10061 unt;   0 def)
+%            Number of atoms       : 10873 (   0 equ)
+%            Maximal formula atoms :  166 (   1 avg)
+%            Number of connectives :  684 (   0   ~;  18   |; 540   &)
+%                                         (   0 <=>; 126  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :  166 (   1 avg)
+%            Maximal term depth    :    5 (   1 avg)
+%            Number of predicates  :   87 (  87 usr;   0 prp; 2-9 aty)
+%            Number of functors    : 16655 (16655 usr;16654 con; 0-2 aty)
+%            Number of variables   :  476 ( 405   !;  71   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : The different versions of this problem stem from the use of
+%            different text snippet retrieval modules, and different snippets
+%            being found. The problem tries to prove the questions from the
+%            snippet and the background knowledge.
+%------------------------------------------------------------------------------
+<== CSR112+1.p (lines 1-33 of 217)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.

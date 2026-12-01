@@ -1,0 +1,2255 @@
+                                                               On the diameter and distribution of Sidon sets
+                                                                          Daniel Carter∗, Kevin O’Bryant†, Terence Tao‡
+                                                                                                       2026
+
+
+
+
+arXiv:2610.36207v1 [math.CO] 26 Oct 2026
+                                                                                                     Abstract
+                                                      A Sidon set is a set A of integers with the property that if 0 ̸= a − b = c − d and a, b, c, d ∈ A, then
+                                                  (a, b) = (c, d). Our main result is an improved and explicit bound on the diameter of a Sidon set: if A
+                                                  is a Sidon set with k ≥ 1 elements, then
+                                                                                                                         
+                                                                                                           1      0.945
+                                                                                  diam(A) ≥ k2                 √ − √          − 1;
+                                                                                                     1 + 0.945/ k    k
+
+                                                  in particular, diam(A) ≥ k2 − 1.89k3/2 . This implies that if A ⊆ [1, N ] is a Sidon set, then |A| ≤
+                                                  N 1/2 + 0.945 N 1/4 + 0.447. Our technique also gives an improved bound for the case of large k, namely
+                                                  diam(A) ≥ k2 − 1.88607k3/2 for k ≥ 483. A γ-Golomb ruler is a set A of integers with the property
+                                                  that there are not γ + 1 distinct pairs (ai , bi ) ∈ A2 with 0 ̸= a1 − b1 = · · · = aγ+1 − bγ+1 . Our diameter
+                                                  bounds extend in a natural way to the case of Golomb rulers. Our techniques can also be adapted to
+                                                  address a number of questions on the distribution of Golomb rulers: we provide upper bounds on the two
+                                                                        ℓ−1
+                                                  quantities |aℓ − a1 − k−1 (ak − a1 )| and max1≤i<k (ai+1 − ai ), where A = {a1 < · · · < ak } is a γ-Golomb
+                                                  ruler with diam(A) ≤ (k2 − bk3/2 )/γ (where b ∈ R is a free parameter).
+
+
+                                           1      Introduction
+                                           1.1      Sidon sets
+                                           A Sidon set is a set A of integers with the property that if a, b, c, d ∈ A and a + b = c + d, then {a, b} = {c, d}.
+                                           An equivalent condition is that if a, b, c, d ∈ A and a−b = c−d, then either a−b = c−d = 0 or (a, b) = (c, d).
+                                           Sidon sets (also known as Golomb rulers, 1-Golomb rulers, B2 -sets, and Babcock sets) have a vast literature:
+                                           the annotated bibliography [23] has almost 200 works, and a new version will appear shortly with over 400.
+                                              The fundamental problem is to bound the diameter in terms of the cardinality of finite Sidon sets. Our
+                                           headline result is the following explicit bound:
+                                           Corollary 1.1 (The minimum diameter of a Sidon set). If A is a Sidon set with k ≥ 2 elements, then
+                                                                                                   
+                                                                           2         1        0.945
+                                                               diam(A) ≥ k               √ − √        − 1 ≥ k 2 − 1.89 k 3/2 .
+                                                                               1 + 0.945/ k      k
+
+                                           If A ⊆ [1, N ] is a Sidon set, then
+
+                                                                                       |A| ≤ N 1/2 + 0.945 N 1/4 + 0.447.
+
+                                                In the case where k is sufficiently large, we improve our numbers slightly:
+
+                                           Corollary 1.2. If A ⊆ [1, N ] is a Sidon set with k ≥ 483 elements, then diam(A) ≥ k 2 − 1.88607 k 3/2 and
+                                           k ≤ N 1/2 + 0.94304 N 1/4 + 0.44466.
+                                               ∗ Princeton University, dc65@princeton.edu.
+                                               † City University of New York, College of Staten Island and The Graduate Center, kevin.obryant@csi.cuny.edu.
+                                               ‡ University of California, Los Angeles, tao@math.ucla.edu.
+
+
+
+
+                                                                                                             1
+       bk
+ 2.0
+
+
+ 1.5
+
+
+ 1.0
+
+
+ 0.5
+
+
+ 0.0                                                                                                             k
+       0                 20                   40                  60                   80                  100
+
+Figure 1: The known bounds on bk for k ≤ 100. Restricting to k ≤ 100 may give a false impression: the
+lower bound depends on the distribution of prime powers, and it is possible that lim inf k bk = −∞ and
+lim supk bk = 0.
+
+
+The previous asymptotically best lower bound on the diameter was the non-explicit
+
+                                     diam(A) ≥ k 2 − 1.98183 k 3/2 − O(k)
+
+found in [7]. While this paper was in preparation, Hou and Zhao [19] announced an improvement to
+
+                                       |A| ≤ N 1/2 + 0.9435 N 1/4 + O(1).
+
+    Define bk to be the largest number such that there is a Sidon set A with k elements and diam(A) =
+k 2 − bk k 3/2 , and let
+                                            b∞ = lim sup bk .
+                                                        k→∞
+
+An inequality in the work of Erdős and Turán [15] in 1941 establishes that bk ≤ 2 for all k ≥ 1, and Singer [28]
+proved in 1938 that b∞ ≥ 0. The aforementioned asymptotic results imply b∞ ≤ 1.98183 and b∞ ≤ 1.887,
+respectively, and our work improves this slightly to b∞ ≤ 1.88607, while also providing explicit bounds on
+bk for finite k.
+    The value of bk has been computed exactly for 1 ≤ k ≤ 28, with b28 = 56199     √ ≈ 1.343 alone taking tens
+                                                                                     7
+of thousands of machines more than 8 years to complete [11]. Figure 1 shows the exact values, the upper
+bounds proved in this work, and the lower bounds computed by Shearer [26].
+    We note that Shearer’s technique (recently extended to k ≤ 40 200 by Dogon and Rokicki [12]) happened
+to find the actual bk value for 17 ≤ k ≤ 28, suggesting that the lower bounds for k ≥ 29 may be the truth.
+Eberhard and Manners [13] give a plausible argument that the lower bound is the truth. On the other hand,
+Shearer’s search relies on having a prime power near k, and as prime powers become scarcer perhaps other
+as-yet-unknown opportunities for dense Sidon sets arise.
+    In addition to providing explicit bounds, our approach is also flexible enough to address a number of
+variations, as we discuss in the rest of the introduction. In particular, it naturally handles the generalization
+from Sidon sets to γ-Golomb rulers. Also, we are able to give quantitative results on the distribution of
+nearly densest-possible γ-Golomb rulers (including Sidon sets), as well an explicit upper bound on the largest
+gap between elements that can occur in a dense Golomb ruler.
+
+1.2         γ-Golomb rulers
+Definition 1.3 (γ-Golomb ruler). For γ ≥ 1, a γ-Golomb ruler is a set A of integers with the property that
+for each nonzero n, the equation n = a − b has at most γ solutions (a, b) ∈ A × A.                      ♢
+
+
+                                                        2
+    Trivially, 1-Golomb rulers are Sidon sets. The interval {1, 2, . . . , k} is a minimum-diameter γ-Golomb
+ruler if k ≤ γ + 1. Some work, e.g. [7, 5], refer to γ-Golomb rulers as γ-thin Sidon sets.
+    Despite the naturalness of the definition, analysis of the γ > 1 case has been relatively sparse. Atkin-
+son and Hassenklover [4] introduced γ-Golomb rulers in 1984, with more computational work presented in
+1986 [3]. Interest was dormant until the 2015 work [6] of Caicedo–Martos–Trujillo, who proved
+                                                             1 2
+                                               diam(G) ≥       k + o(k 2 )
+                                                             γ
+
+for a γ-Golomb ruler G (we give essentially the same result and proof, but in our language, as Theorem 2.6
+below). They also proved that there are γ-Golomb rulers G with k arbitrarily large and
+                                                           1 2
+                                               diam(G) =     k + O(1).
+                                                           γ
+
+More constructions of dense rulers were given in [24] in 2021 and by Gupta–O’Bryant in [18] in 2026.
+   Balogh–Füredi–Roy [5] note that their technique gives diam(A) ≥ γ1 (k 2 − (2 − ϵ)k 3/2 ) + O(1), for some
+                                                                 1
+ϵ = ϵ(γ) > 0 depending on γ. In [7], the explicit value ϵ(g) ≥ 50γ 2 is given. In this work, we give ϵ > 0.11,
+
+the first value independent of γ.
+
+Corollary 1.4 (The minimum diameter of a γ-Golomb ruler). Suppose that k ≥ max{483, γ + 1}, and that
+A is a γ-Golomb ruler with k elements. Then
+
+                                   k2
+                                                                        
+                                                  1              0.94304
+                       diam(A) ≥                               −   √       −1
+                                   γ 1 + 0.94304 (k − γ)k −3/2       k
+                                   1 2                
+                                ≥     k − 1.88607 k 3/2 .
+                                   γ
+
+If A ⊆ [1, N ], then                       p                p
+                                      k≤       γN + 0.94304 4 γN + 0.44466.
+
+1.3    On the distribution of γ-Golomb rulers
+The method that gives Corollary 1.4 can be modified to reveal some distribution information on γ-Golomb
+rulers that are within O(k 3/2 ) of optimal. One should expect that Golomb rulers are uniformly distributed,
+i.e., if {a1 < · · · < ak } is a γ-Golomb ruler with a1 = 0, then one expects that aℓ ≈ kℓ ak . Erdős and
+Freud [14] proved that roughly optimal Sidon sets are indeed uniformly distributed in this sense, and S. W.
+Graham [17] gave a more quantitative, though still not explicit, version. In 2000, Cilleruelo [8] gave the
+following fully explicit theorem:
+
+Theorem (Cilleruelo). Let A ⊆ [N ] be a Sidon set with N 1/2 − L elements. Then any interval I of length
+δN contains δ|A| + EI elements of A, with
+                                                                1/2
+                       |EI | ≤ 52N 1/4 (1 + δ 1/2 N 1/8 )(1 + L+ N −1/8 ),   L+ = max{0, L}.
+
+   Note that as the Sidon set because more sparse, i.e., as L increases, the control weakens. Also, as the
+length of the interval shrinks, i.e., as δ shrinks, the control strengthens.
+   We give a result along these lines in Corollary 1.5. Our result is not fully explicit, in that we have a
+O(|A|3/2 ) term, but there is no theoretical barrier to making our bound explicit. In that regime, however,
+our asymptotic constant is much sharper that Cilleruelo’s. Further, we express the property as a bound on
+
+                                                               ℓ
+                                                      aℓ −       ak
+                                                               k
+
+                                                           λ(I)
+(assuming a1 = 0), rather than as bounds on |A ∩ I| − diam(A)   |A| , where λ(I) is the length of the interval
+I. And finally, our result applies to γ-Golomb rulers, not only Sidon sets.
+
+
+                                                           3
+Corollary 1.5. Let b ∈ R, γ ∈ N, δ ∈ (0, 12 ] be fixed, and let A = {0 = a1 < a2 < · · · < ak } be a
+γ-Golomb ruler with k elements and diam(A) ≤ (k 2 − bk 3/2 )/γ. Let ℓ be an integer with 1 ≤ ℓ ≤ k and
+min{ℓ, k − ℓ} ≤ δk. Then
+                                 ℓ       p                     k 7/4
+                            aℓ −   ak < δ(1 − δ)(2.668 − b)          + Oγ,b,δ (k 3/2 ).
+                                 k                               γ
+                               √
+   The constant 2.668 here is 2 times our bound 1.88607 on b∞ .
+   Another distribution problem that we can address is that of the largest gap in a Golomb ruler. While aℓ
+could possibly be Ω(k 7/4 ) away from its expected position, the largest size of aℓ+1 − aℓ must actually be at
+most O(k 3/2 ):
+Corollary 1.6. Let b ∈ R, and suppose that k ≥ max{9, 2γ + 2}. If A = {a1 < · · · < ak } is a γ-Golomb
+ruler with diam(A) ≤ (k 2 − bk 3/2 )/γ then
+                                                                   k 3/2
+                                      max (aℓ+1 − aℓ ) ≤ (4 − b)         + 2.
+                                     1≤ℓ<k                           γ
+     The constant 4 − b can be slightly improved with our methods, though doing so involves quite a bit more
+calculation, so we do not write out a full proof. In the case of Sidon sets (that is, γ = 1), Cilleruelo [8] gave
+         of this form without an explicit constant, and later [9] claimed the stronger bound max1≤ℓ<k (aℓ+1 −
+a result √
+aℓ ) ≤ (2 2 − b)k 3/2 + O(k) with an incorrect proof. We suspect that the latter result is still true, and that
+a variant of our argument could extend that result to γ-Golomb rulers. This is discussed further at the end
+of Section 4.
+
+1.4    Structure of the paper
+In Section 2, we explain the framework we used to obtain our main theorems, which are stated in terms of
+“WT-triples”. Plugging explicit WT-triple values into our main theorems gives the various corollaries listed
+earlier in the introduction. In that section, we also give some preliminary results that will be required for
+the proofs.
+    In Section 3, we prove our first main result, on the diameter of Golomb rulers. Then, in Section 4, we
+modify our method to prove our results about the distribution of Golomb rulers.
+    In Section 5, we prove some lower bounds on WT-triples, which represent limits to what our methods
+can prove. In Section 6, we then turn to the computational problem of finding good WT-triples. Finally, in
+Section 7, we give some open questions.
+
+1.5    Tool and computational resource disclosure
+This work grew out of efforts to use AlphaEvolve [22] to improve the solution of the optimization problem
+arising in [7]. Under the pressure of reformulating the problem in a manner appealing to AlphaEvolve, and
+while interacting with AlphaEvolve, we were led to the new theoretical framework that underpins this work.
+This framework then resulted in an optimization problem that can be solved with standard optimization
+software. Our final optimization and verification code is in Python, and it as well as all data relevant to this
+paper is available at https://github.com/dcartermath/sidon-error. This code is completely human-
+written, and the relevant details are described in length in Section 6.
+    Section 6, describing the computation in detail, was also given to Claude Opus 4.8, initiating a vibe coding
+implementation in Julia, whose output was checked with human-coded verification in Mathematica 15. The
+results were roughly the same quality, both in terms of computational speed and the consequent bounds.
+    Mathematica 15 was used to generate some images in this paper, and Claude Sonnet was used to draw
+Figure 1 in TikZ.
+
+
+2     Statements of Theorems
+All of our theorems are stated in terms of WT-triples (“WT” stands for “Window and Table”), and all
+of our results rely upon their accurate computation. We define WT-triples in Subsection 2.2, and discuss
+
+
+                                                       4
+the rigorous computation of them in Section 6. Each of the corollaries given in Section 1 is obtained by
+straightforward substitution of a particular WT-triple into one of our theorems, except Corollary 1.1, which
+uses some additional computation.
+
+2.1     Notation and results from the literature
+First, we fix some notation. A random   P function f consists of deterministic functions f1 , . . . , fK and nonneg-
+ative real numbers p1 , . . . , pK with  pi = 1, where the probability that f = fi is pi . If K = 1 we say that
+f is deterministic. The functions fi are called the atoms of f . We have
+                                            K
+                                            X                                                 K        Z              
+                                                                                            X
+                                                                                   E ∥f ∥22 =                fi (x)2 dx .
+                                                                                    
+                 E[f (x)] = E[f ] (x) =           pi fi (x),        and                         pi
+                                            i=1                                                i=1       R
+
+
+Different random functions are not assumed to be independent. That is, by “random functions w, t”, we
+mean that there are two finite lists of functions w1 , . . . , wK , t1 , . . . , tK , and a list of probabilities p1 , . . . , pK ,
+so that P[w = wi and t = ti ] = pi .
+    All of our functions will be bounded with compact support, so issues of convergence are not relevant.
+We denote the reverse of a function with a tilde, i.e., fe(x) := f (−x). For any pair of functions, we have the
+inner product                                         Z
+                                            ⟨f, g⟩ :=      f (x)g(x) dx.
+                                                                    R
+We denote convolution with an asterisk:
+                                                                Z
+                                                  f ∗ g(x) :=           f (y)g(x − y) dy.
+                                                                    R
+
+which is commutative, associative, and satisfies the Adjoint Formula
+
+                                                        ⟨f ∗ ge, h⟩ = ⟨f, h ∗ g⟩.
+
+Further, by Fubini’s Theorem
+                                      Z                        Z                   Z           
+                                           f ∗ g(x) dx =                f (x) dx           g(x) dx ,
+                                       R                         R                     R
+
+and in particular
+                                              Z                          Z             2
+                                                      g ∗ ge(x) dx =             g(x) dx .
+                                                  R                          R
+
+Moreover, for all x the autocorrelation w ∗ w
+                                            e is majorized by the value at 0. To see this, let h(t) = g(x + t)
+and use Cauchy–Schwarz–Bunyakovsky Inequality1 (hereafter CSB) as follows:
+
+                                  |g ∗ ge(x)| = |⟨g, h⟩| ≤ ∥g∥2 · ∥h∥2 = ∥g∥22 = g ∗ ge(0).
+
+2.2     WT-triples
+                                                                                                 √
+WT-triples are defined below.
+                           p As a rule, we want WT-triples for which                                 αβ is as small as possible. For
+explicit results, we want υ α/β to also be sufficiently small.
+Definition 2.1 (WT-triple). We call a triple of positive real numbers (υ, α, β) a WT-triple if there is a real
+number σ ≥ 2υ and a pair of random integrable functions w, t, supported on [0, υ] and [−υ, σ] respectively,
+and
+  (i) t(x)
+      R    = 1 for x ∈ (0, σ − υ).
+ (ii) w = 1.
+   1 Cauchy gave the inequality for finite sums in 1821, and this was extended to integrals by his former student Bunyakovsky
+
+in 1859. Schwarz extended the inequality to inner product spaces in 1888.
+
+
+                                                                        5
+                                         √                q
+                                                             β 2
+      υ        α          β             2 αβ      4(1 + υ α   )    Comment
+       1       1          1               2             16         Erdős–Turán’s result, for Corollary 1.6
+       3   1.630563   0.547610         1.88989        29.999       k0 < 30, for
+                                                                             √ Corollary 1.1
+      10   0.944814   0.941259         1.88607        482.4        smallest 2 αβ, for Corollaries 1.2 and 1.5
+
+                                       Table 1: Examples of strong WT-triples.
+
+            
+(iii) E∥t∥22 ≤ σ + α.
+(iv) E ∥w∥22 ≤ β.
+
+ (v) E[w ∗ e
+           w(x)] ≥ 0 for x ∈ R.
+(vi) E[w ∗ t(x)] ≥ 1 for x ∈ (0, σ).
+
+We say that (σ; w, t) witnesses the WT-triple (υ, α, β).
+    If (υ, α, β) is a WT-triple with witness (σ, w, t) whose window w and table t are nonnegative, we call
+(υ, α, β) a strong WT-triple.                                                                           ♢
+    The computation of WT-triples is a substantive problem that we address with care in Section 6. The WT-
+triples that we actually use are stated in Lemma 2.2 and in a table in Table 1 for the readers’ convenience.
+They are proved by simply exhibiting a witness (σ; w, t) that satisfies the definition, and so Lemma 2.2
+is logically independent of the theorems. The actual witnesses are depicted in Appendix A, and they are
+available in the GitHub repo https://github.com/dcartermath/sidon-error in infinite precision.
+Lemma 2.2 (WT-triples). The following are strong WT-triples:
+
+                          (1, 1, 1),    (3, 1.630563, 0.547610),   (10, 0.944814, 0.941259).
+
+
+2.3    The theorems
+We are now positioned to state our main theorem, which gives a lower bound on the diameter of a γ-Golomb
+ruler (equivalently, an upper bound on the density).
+Theorem 2.3 (Bound on γ-Golomb rulers). Fix a positive integer γ. If A is a γ-Golomb ruler with k ≥ γ +1
+                                                        p     2
+elements, and (υ, α, β) is a WT-triple, and k ≥ 4 1 + υ β/α , then
+                                                                    √ 
+                                        k2
+                                           
+                                                      1               αβ
+                            diam(A) ≥                   −3/2
+                                                             √    −   1/2
+                                                                          − 1.                        (1)
+                                        γ 1 + (k − γ)k         αβ   k
+
+In particular, if αβ ≤ 1 also, then
+                                              √
+                                     1 2 2 αβ 3/2 αβ
+                            diam(A) ≥ · k −        ·k   +    ·k
+                                     γ         γ          γ
+                                         √                                                                      (2)
+                                           αβ(γ − αβ) √     αβ(αβ − 2γ) − γ
+                                       +              · k+                  .
+                                              γ                   γ
+
+If A ⊆ [1, N ] (so N ≥ diam(A) − 1), we have
+                                            p    p p        αβ
+                                       k≤    γN + αβ 4 γN +    + O(N −1/4 ).                                    (3)
+                                                             2
+    For the reader who wants the shortest route to Corollaries 1.1 and 1.2, our headline results, we quickly
+give its derivation from Theorem 2.3 using specific WT-triples.
+Proof of Corollary 1.1. Invoke Theorem 2.3 with γ = 1 and the WT-triple
+
+                                                 (3, 1.630563, 0.547610)
+
+
+                                                            6
+from Lemma 2.2. This gives
+                                                                               
+                                           2               1        0.944941
+                             diam(A) ≥ k                        √ −    √            −1                      (4)
+                                                   1 + 0.944941/ k       k
+                p
+for k ≥ 4(1 + 3 0.547610/1.630563)2 ≈ 29.999. This gives the first inequality of Corollary 1.1 for k ≥ 30.
+For 1 ≤ k ≤ 28, we appeal to the explicit and massive computation of optimal Golomb rulers performed
+by Distributed.net [11], whose values are archived on Wikipedia [31]. That dataset contains the minimum-
+diameter Sidon set with 28 elements, and its diameter is 585. From this, we know that every 29 element
+Sidon set has diameter at least 586, so (4) holds.
+    For the second inequality, observe for c > 0 that
+
+                                                                     c2 k
+                                         
+                             1         c
+                    k2         √ −√         − 1 = k 2 − 2ck 3/2 +        √ ≥ k 2 − 2ck 3/2 .
+                         1 + c/ k       k                         1 + c/ k
+
+    To verify that |A| ≤ N 1/2 + 0.945N 1/4 + 0.447, where N = diam(A) + 1, from Line (4), observe that
+Line (4) implies an upper bound on k in terms of N , and that replacing k with N 1/2 + 0.945N 1/4 + 0.447
+                                                                                                      √
+gives an inequality that is polynomial in N 1/4 (after some rearranging and squaring to get rid of the k
+terms), and can be algorithmically verified to have no solutions with N ≥ 4. That the claimed inequality
+holds with N = 1, 2, 3 is trivial, as for these N , we have N 1/2 + 0.945N 1/4 + 0.447 > N .
+
+Proofs of Corollaries 1.2 and 1.4. The reasoning for these corollaries is much the same as the proof of Corol-
+lary 1.1, except that we use the WT-triple (10, 0.944814, 0.941259) from Lemma 2.2 instead.
+    For the last inequality of Corollary 1.2, we note that k ≥ 483 implies that
+                                                                                   
+                                              2             1               0.94304
+                  γN ≥ γ(1 + diam(A)) ≥ k                                  − √        ≥ 2 · 105 .
+                                                  1 + 0.94304 · k · k −3/2      k
+                                                                                          √            √
+As in the proof of Corollary 1.1, replacing diam(A) with N −1, k−γ with k, and k with γN +0.94304 4 γN +
+0.44466
+     √ yields an inequality
+                     √          that is rational in (γN )1/4 and is not valid for any γN ≥ 2 · 105 . Thus
+                     4
+k < γN + 0.94304 γN + 0.44466.
+    Our uniform distribution result is next. Note in what follows that the condition diam(A) ≤ (k 2 −bk 3/2 )/γ
+is not satisfiable for large k if b > 1.88607 by Corollary 1.4. There is no requirement for b to be nonnegative.
+Theorem 2.4 (Dense γ-Golomb rulers are uniformly distributed). Let (υ, α, β) be a strong WT-triple. Let
+b ∈ R, γ ∈ N, δ ∈ (0, 21 ] be fixed, and let A be a γ-Golomb ruler with
+
+                          A = {0 = a1 < · · · < ak },         diam(A) ≤ (k 2 − bk 3/2 )/γ.
+
+Let ℓ = ℓ(k) be an integer with 1 ≤ ℓ ≤ k and min{ℓ, k − ℓ} ≤ δ(k + 1). Then (as k → ∞)
+                                             p
+                                ℓ             δ(1 − δ) p
+                                                      q
+                                         7/4
+                           aℓ − ak < k                     8αβ − b + Oγ,b,δ (k 3/2 ).                       (5)
+                                k               γ
+
+   Our final application is to bound the largest gap in a dense γ-Golomb ruler.
+
+Theorem 2.5 (The Largest Gap in a Dense γ-Golomb ruler). Let A = {a1 < · · · < ak } be a γ-Golomb ruler,
+                                                                                                 q       2
+                                                                                                      β
+and let (υ, α, β) be a strong WT-triple. Set b so that diam(A) ≤ (k 2 − bk 3/2 )/γ. If k ≥ 4 1 + υ 2(α+υ)    ,
+then
+                                                   p                 k 3/2
+                                max (ai+1 − ai ) ≤     8β(α + υ) − b         + 2.
+                               1≤i<k                                     γ
+   Corollaries 1.5 and 1.6 follow immediately from these theorems by plugging in the two WT-triples
+(10, 0.944814, 0.941259) and (1, 1, 1), respectively.
+
+
+
+                                                          7
+2.4     The Caicedo–Martos–Trujillo Bound
+We begin by proving a fully explicit bound motivated by the seminal work of Erdős–Turán [15]. This
+preliminary result will be used when proving the stronger claim of Theorem 2.3. While our exposition here
+appears more complicated than necessary, it foreshadows our more powerful technique. Neither the result
+nor its proof are essentially different from that given in [6].
+Theorem 2.6 (Caicedo–Martos–Trujillo [6]). If A is a γ-Golomb ruler with k > γ elements, then
+
+                                       1 2             √        k 2 − 2k 3/2
+                           diam(A) ≥     k − 2k 3/2 + k + k − 2 >              .
+                                       γ                               γ
+Proof. If k ≤ 3, the result is trivial. Let A = {0 = a1 < a2 < · · · < ak } be a γ-Golomb ruler with k > γ and
+k ≥ 4. We define the fattened indicator function of A as
+                                                      X
+                                             F (x) :=   1[a,a+1) (x),
+                                                      a∈A
+
+and note that F ∗ Fe is piecewise linear, with vertices at the integers, and F ∗ Fe(n) = d(n), where d(n) is the
+number of ways to write n as a difference of two elements of A. Thus, as A is a γ-Golomb ruler, we have
+
+                                         F ∗ Fe(x) ≤ (k − γ)Λ(x) + γ,
+
+where
+                                  Λ(x) := 1[0,1) ∗ e
+                                                   1[0,1) (x) = max{0, 1 − |x|}
+is the tent function.
+    Set υ := (k 3/2 − k)/γ, which is larger than 1 since k ≥ 4 and k > γ, and let W := 1[0,υ) , which we call
+“the window”. We note that W ∗ W  f (x) = υΛ(x/υ), which is supported on (−υ, υ). Our control of F ∗ Fe and
+the Adjoint Formula allows us to control F ∗ W f as follows:
+
+                                   f ∥22 = ⟨F ∗ W
+                              ∥F ∗ W            f, F ∗ Wf⟩
+                                         = ⟨F ∗ F , W ∗ W ⟩
+                                                e       f
+                                           Z υ
+                                         ≤     ((k − γ)Λ(x) + γ) (υΛ(x/υ)) dx
+                                             −υ
+                                         ≤ (k − γ)υ + γυ 2 .
+
+   Set T := 1[−υ,ak +1) , which we call “the table”. We observe that
+
+                                                 ∥T ∥22 = ak + 1 + υ
+
+and that T ∗ W (x) = υ for 0 ≤ x ≤ ak + 1. As supp(F ) ⊆ [0, ak + 1], we find that
+                                                           Z ak +1
+                            ⟨F ∗ W
+                                 f , T ⟩ = ⟨F, T ∗ W ⟩ = υ         F (x) dx = υk.
+                                                                 0
+
+   Using CSB, we now have
+
+                                   υ 2 k 2 = ⟨F ∗ W
+                                                  f , T ⟩2
+                                                  f ∥22 · ∥T ∥22
+                                           ≤ ∥F ∗ W
+                                           ≤ (k − γ)υ + γυ 2 · (ak + 1 + υ) ,
+                                                                
+
+and we arrive at
+                                                υk 2
+                          diam(A) = ak ≥                −1−υ
+                                             γυ + k − γ
+                                                                                    √      
+                                             2
+                                             k − 2k   3/2
+                                                            +k       √          γ        k−1
+                                         =                       +       k−2+                   .
+                                                  γ                                 k 3/2 − γ
+
+
+                                                            8
+As k 3/2 ≥ k > γ,                                      √      
+                                                   γ        k−1
+                                                                   > 0,
+                                                       k 3/2 − γ
+and so the first inequality of Theorem 2.6 is proved. The second inequality is algebraic, following from γ ≥ 1
+and k ≥ 4.
+    The introduction of W, T in the above proof seems unnecessarily complicated, and is done for the sake
+of foreshadowing our stronger result in the sequel. We have used very little about the window W and table
+T , and one of the main innovations in this work is that we can conduct an efficient search through pairs of
+functions with the needed properties, which are enumerated in Definition 2.1 above.
+
+2.5    Making WT-triples easier to use
+We also prove two lemmas that make WT-triples and their witnesses easier to use, which will be applied at
+various points in the paper.
+Lemma 2.7. If (υ, α, β) is a WT-triple with witness (σ; w, t), and σ ′ ≥ 2υ, then (σ ′ ; w, j) is also a witness
+to (υ, α, β), where
+                                      
+                                      
+                                       t(x),            −υ ≤ x ≤ 0;
+                                                         0 ≤ x ≤ σ ′ − υ;
+                                      
+                                      1,
+                              j(x) :=
+                                      
+                                      
+                                       t(x − σ ′ + σ), σ ′ − υ ≤ x ≤ σ ′ ;
+                                        0                x ̸∈ [−υ, σ ′ ].
+                                      
+
+    Loosely speaking, we stretch the middle part of the table t, where it is identically 1, to be whichever
+size we want, while keeping the edges of t. A consequence of this lemma, which is crucial for the proofs of
+Theorem 2.4 and Theorem 2.5, is that we can take witnesses with the same window w and different σ’s.
+
+Proof. Let (σ; w, t) be a witness to (υ, α, β). Since σ ′ ≥ 2υ > 0, the function j is properly defined. We
+claim that (σ ′ ; w, j) witnesses (υ, α, β). We need to verify that j has the correct support, and satisfies
+Conditions (i), (iii), and (vi) of Definition 2.1.
+    First, note that j is supported on [−υ, σ ′ ], as required by Definition 2.1.
+                                                                                Condition   (i), that j(x) = 1 for
+x ∈ [0, σ ′ −υ], is immediate from the definition of j. Condition (iii), that E ∥j∥22 ≤ σ ′ +α, is straightforward:
+                                                                                     
+
+as t(x) = 1 for x ∈ [0, σ − υ] and j(x) = 1 for x ∈ [0, σ ′ − υ], we have
+
+                                      E ∥j∥22 = E ∥t∥22 − σ + σ ′ ≤ σ ′ + α.
+                                                      
+
+
+   Now, consider Condition (vi), which requires that E[w ∗ j(x)] ≥ 1 for x ∈ (0, σ ′ ). Since σ ≥ 2υ, the
+functions j and t are identical for inputs in [−υ, υ]. Thus, if 0 ≤ x ≤ υ and 0 ≤ y ≤ υ, then x − y ∈ [−υ, υ],
+and so j(x − y) = t(x − y). Then, as w is supported on [0, υ], we have
+               Z                       Z υ
+  w ∗ j(x) =       w(y)j(x − y) dy =         w(y)j(x − y) dy
+               R                        0
+                                                                                  Z υ
+                                                                              =         w(y)t(x − y) dy = w ∗ t(x).
+                                                                                   0
+
+Likewise, for υ < x < σ ′ − υ and 0 ≤ y ≤ υ, we have j(x) = 1, and so
+                                       Z υ                   Z υ
+                            w ∗ j(x) =     w(y)j(x − y) dy =     w(y) · 1 dy = 1,
+                                             0                            0
+
+using condition (ii) of Definition 2.1. The x ≥ σ ′ − υ ≤ x < σ ′ case is symmetric with the 0 < x ≤ υ case
+handled above.
+
+Lemma 2.8. If (υ, α, β) is a WT-triple and τ > 0, then (υ/τ, α/τ, βτ ) is also a WT-triple.
+
+
+
+                                                             9
+Proof. Let (σ; w, t) be a witness to (υ, α, β). Let g(x) = τ w(τ x) and h(x) = t(τ x). Then (σ/τ ; g, h) witnesses
+(υ/τ, α/τ, βτ ).
+                                                       √            p
+   We note that Lemma 2.8 leaves the quantities αβ and υ α/β unchanged. Both of these invariants
+play an important role below.
+
+
+3     Proof of Theorem 2.3
+In this section, we restate and prove our main result, Theorem 2.3.
+Theorem 2.3 (Bound on γ-Golomb rulers). Fix a positive integer γ. If A is a γ-Golomb ruler with k ≥ γ +1
+                                                        p   2
+elements, and (υ, α, β) is a WT-triple, and k ≥ 4 1 + υ β/α , then
+                                                                  √ 
+                                        k2
+                                           
+                                                      1             αβ
+                            diam(A) ≥                      √   −          − 1.                        (1)
+                                        γ 1 + (k − γ)k −3/2 αβ    k 1/2
+
+In particular, if αβ ≤ 1 also, then
+                                               √
+                                      1 2 2 αβ 3/2 αβ
+                             diam(A) ≥ · k −        ·k   +    ·k
+                                      γ         γ          γ
+                                          √                                                                   (2)
+                                            αβ(γ − αβ) √     αβ(αβ − 2γ) − γ
+                                        +              · k+                  .
+                                               γ                   γ
+
+If A ⊆ [1, N ] (so N ≥ diam(A) − 1), we have
+                                     p     p p          αβ
+                                    k≤γN + αβ 4 γN +        + O(N −1/4 ).                                     (3)
+                                                         2
+                                                            p
+Proof. Let (υ, α, β) be a WT-triple. By Lemma 2.8 with τ = γ α/β,
+
+                                                    υ α                    √             !
+                                                                   υ         αβ p
+                               (υ ′ , α′ , β ′ ) :=   , , βτ =     p    ,       , γ αβ
+                                                     τ τ          γ α/β       γ
+
+is also a WT-triple. This value of τ has been chosen to optimize
+
+                                                            β′    p
+                                                    γα′ +      = 2 αβ.
+                                                            γ
+
+   Let A ⊆ [0, diam(A)] ∩ Z be a γ-Golomb ruler with k > γ elements. By Theorem 2.6, we know that
+diam(A) ≥ (k 2 − 2k 3/2 )/γ. We assume also that
+                                                                  p   2
+                                         k ≥ (2γυ ′ + 2)2 = 4 1 + υ β/α ,
+
+and set
+                                                 diam(A) + 1   k 1/2 − 2
+                                        σ ′ :=         3/2
+                                                             ≥           ≥ 2υ ′ .
+                                                     k             γ
+As (υ ′ , α′ , β ′ ) is a WT-triple, by Lemma 2.7 we can take a witness (σ ′ ; w, t).
+   We consider the fat indicator function of A (scaled to match (w, t))
+                                          X                            X
+                           f (x) := k 3/2   1[n,n+1) (xk 3/2 ) = k 3/2   1[n/k3/2 ,(n+1)/k3/2 ) (x).
+                                       n∈A                           n∈A
+
+Note that w, t are random functions, while f is deterministic. We first observe that f is supported on
+                                                             
+                                                 diam(A) + 1
+                                 supp(f ) ⊆ 0,                  = [0, σ ′ ).
+                                                     k 3/2
+
+                                                             10
+We note that ∥f ∥1 = |A| = k, and that f ∗ fe is piecewise linear with vertices at the points (n/k 3/2 , d(n)·k 3/2 ),
+where d(n) is the number of ways to write n as a difference of two elements of A. Because A is a γ-Golomb
+ruler, we have
+                                 f ∗ fe(x) ≤ γk 3/2 + (k − γ)k 3/2 Λ(xk 3/2 ),                                    (6)
+where Λ(x) is the “tent at 0” given by Λ(x) = max{0, 1 − |x|}.
+  By CSB, we have
+                                        ⟨f ∗ w,
+                                             e t⟩ ≤ ∥f ∗ w∥
+                                                         e 2 · ∥t∥2 .
+Taking expected values and using CSB again, we arrive at
+                                                                             1/2           1/2
+                                                                        w∥22      · E ∥t∥22
+                                                                                    
+                           E[⟨f ∗ e
+                                  w, t⟩] ≤ E[∥f ∗ e
+                                                  w∥2 · ∥t∥2 ] ≤ E ∥f ∗ e                        ,
+
+which we will use in the form
+                                                     2
+                                                               e 22 · E ∥t∥22 .
+                                                                          
+                                         E[⟨f ∗ w,
+                                                e t⟩] ≤ E ∥f ∗ w∥                                                 (7)
+We will bound each of these three terms, and then return to this inequality.
+                 e 22 ≤ γk 3/2 + (k − γ)β ′ .
+                    
+Claim 1. E ∥f ∗ w∥
+   Having a good bound on f ∗ fe allows us to get a good bound on f ∗ w    e using the Adjoint Formula. In
+particular,
+
+                                     w∥22 = E[⟨f ∗ e
+                                        
+                            E ∥f ∗ e               w, f ∗ e
+                                                          w⟩]
+                                           = E[⟨w ∗ e
+                                                    w, f ∗ fe⟩]
+                                              Z                            
+                                           =E     (w ∗ e
+                                                       w(x))(f ∗ f (x)) dx
+                                                                   e
+                                             Z R
+                                           =    E[w ∗ e
+                                                      w(x)] (f ∗ fe(x)) dx.
+                                                            R
+
+Using Condition (v) of being a witness to a WT-triple, we can replace f ∗ fe with its upper bound from (6).
+  Z                                     Z                                             
+        E[w ∗ e
+              w(x)] (f ∗ fe(x)) dx ≤             w(x)] γk 3/2 + (k − γ)k 3/2 Λ(xk 3/2 ) dx
+                                           E[w ∗ e
+    R                                    R
+                                                 Z                                 Z
+                                         = γk 3/2 E[w ∗ e w(x)] dx + (k − γ)k 3/2 E[w ∗ e  w(x)] Λ(xk 3/2 ) dx    (8)
+                                                    R                                              R
+
+Now, using Condition (ii),
+                                                              "Z  #
+                     Z                       Z                   2
+                                                                      = E 12 = 1,
+                                                                          
+                           E[w ∗ e
+                                 w(x)] dx = E   w∗ e
+                                                   w(x) dx = E   w
+                       R                           R                                    R
+
+
+which is where we need w = 1 and not merely E w = 1. Since Λ(xk 3/2 ) = 0 for x ̸∈ (−k −3/2 , k −3/2 ),
+                       R                           R 
+              R
+we can bound R E[w ∗ ew(x)] Λ(xk 3/2 ) dx quite sharply. By Condition (iv),
+                                                            Z         
+                           E[w ∗ ew(x)] ≤ E[w ∗ e w(0)] = E    w(t) dt ≤ β ′ .
+                                                                    2
+                                                                                  R
+
+Thus,                         Z                                            Z
+                                                                       ′
+                                   E[w ∗ e
+                                         w(x)] Λ(xk   3/2
+                                                            ) dx ≤ β           Λ(xk 3/2 ) dx = β ′ k −3/2 .
+                               R                                           R
+
+Line (8) now (using that k > γ) gives the claimed expression.
+Claim 2. E ∥t∥22 ≤ (diam(A) + 1) · k −3/2 + α′ .
+                
+
+
+
+
+                                                                11
+   From Condition (iii) and our definition of σ ′ , we have
+
+                                                         diam(A) + 1
+                                    E ∥t∥22 ≤ σ ′ + α′ =             + α′ ,
+                                          
+                                                             k 3/2
+as claimed.
+Claim 3. E[⟨f ∗ e
+                w, t⟩] ≥ k
+   The Adjoint Formula gives ⟨f ∗ e w, t⟩ = ⟨f, t ∗ w⟩, and f is supported [0, σ ′ ), where E[t ∗ w(x)] ≥ 1. Thus
+we have (noting that E[t ∗ w] is a function)
+                                                                          Z
+                           E[⟨f ∗ e
+                                  w, t⟩] = E[⟨f, t ∗ w⟩] = ⟨f, E[t ∗ w]⟩ ≥ f = k,
+
+as claimed.
+    Now, returning to (7), we have
+                                                                                       
+                                                                       diam(A) + 1
+                                 k2 ≤       γk 3/2 + (k − γ)β ′                    + α′
+                                                                           k 3/2
+
+hence
+                                                 k 7/2
+                             diam(A) ≥                        − α′ k 3/2 − 1
+                                          γk 3/2 + (k − γ)β ′
+                                          k2                                 α′ γ
+                                                                                 
+                                                          1
+                                        =                                 − 1/2 − 1
+                                          γ 1 + (k − γ)k −3/2 β ′ γ −1       k
+                                                                           √ 
+                                          k2
+                                             
+                                                          1                   αβ
+                                        =                    −3/2
+                                                                  √      − 1/2 − 1,                          (9)
+                                          γ 1 + (k − γ)k            αβ     k
+
+using the fact k > γ so γk 3/2 + (k − γ)β ′ > 0. This proves (1).
+   Middle school algebra tells us that the expression on Line (9) is equal to
+                                                      √                         c2 E(γ, c, k)
+                                                                                              
+                 1
+                     k 2 − 2ck 3/2 + c2 k + c(γ − c2 ) k + c2 (c2 − 2γ) − γ +
+                 γ                                                            c(k − γ) + k 3/2
+           √
+where c := αβ and                                                 √
+                          E(γ, c, k) := cγ c2 − 2γ + γ γ − c2        k + c 3γ − c2 k.
+                                                                                   
+
+For 0 < c ≤ 1 and 1 ≤ γ < k, we have E(γ, c, k) ≥ 0. This proves (2).
+   Let                                                              √ 
+                                      x2
+                                         
+                                                     1                 αβ
+                              h(x) :=                  −3/2
+                                                            √    − 1/2 .
+                                      γ 1 + (x − γ)x          αβ     x
+Verifying (3) is slightly more involved, as h−1 (y) does not seem to admit a simple closed form (note that
+                                                                                                             √
+h−1 (y) is well-defined for sufficiently large y). From the series expansion of h, it is clear that h−1 (y) ∼ γy,
+so we may write
+                                                        √
+                                               h−1 (y) = γy(1 + z1 )
+with z1 = z1 (y) → 0 as y → ∞. Substitute this expression for h−1 (y) for x in the definition of h and expand
+as a series in z1 to obtain
+
+                y = h(h−1 (y))
+                                    3  1          1            1 3
+                                                                                              !
+                     (αβ)2    (αβ) 2 y 4     αβy 2    2(αβ) 2 y 4                    1  1   1
+                  =        −        3    +      1   −        1     − 2αβ + y + (αβ) 2 γ 4 y 4
+                       γ           γ4         γ2           γ4                                               (10)
+                              3   1        1            1  3
+                                                                                   !
+                         (αβ) 2 y 4   αβy 2      3(αβ) 2 y 4         1    1  1   1
+                    + −       3     +    1    −       1      + 2y + (αβ) 2 γ 4 y 4 z1 + O(z12 ).
+                           2γ 4         γ2           γ4              2
+
+
+                                                             12
+Using the fact z1 (y) → 0, if we drop the O(z12 ) term, solve for z1 , and expand as a series in y, we obtain
+
+                                                                 (αβ)1/2
+                                                     z1 (y) ∼            ,
+                                                                 (γy)1/4
+so
+                                                     √          p
+                                       h−1 (y) =         γy +    αβ(γy)1/4 (1 + z2 )
+                                                                                                       1/2
+                                                                                       (αβ)
+with z2 = z2 (y) → 0 as y → ∞. Repeating a similar process gives the estimate z2 (y) ∼ 2(γy) 1/4 , so
+
+
+
+                                                √          p                  αβ
+                                    h−1 (y) =       γy +       αβ(γy)1/4 +       (1 + z3 )
+                                                                               2
+                                 5αβ−4γ
+with z3 → 0. We find z3 (y) ∼ 4(αβ) 1/2 (γy)1/4 similarly, which completes the justification for (3).
+
+
+
+
+4     On the distribution of γ-Golomb rulers
+In the section, we consider two applications of the method of proof of Theorem 2.3. We have proven in
+Corollary 1.4 that if k is sufficiently large, then every γ-Golomb ruler A with k elements satisfies diam(A) ≥
+γ −1 (k 2 − 1.88607k 3/2 ). The theorems in this section apply to γ-Golomb rulers that are not much wider;
+we assume diam(A) ≤ γ −1 (k 2 − bk 3/2 ), where b ∈ R can be chosen. Of course, if b > 1.88607, then the
+hypothesis is vacuous.
+    We first give Theorem 2.4, quantifying the uniform distribution of nearly optimal γ-Golomb rulers. Then,
+we give Theorem 2.5, bounding the largest gap in a nearly optimal γ-Golomb ruler. Unlike Theorem 2.3,
+these results require a strong WT-triple.
+Theorem 2.4 (Dense γ-Golomb rulers are uniformly distributed). Let (υ, α, β) be a strong WT-triple. Let
+b ∈ R, γ ∈ N, δ ∈ (0, 12 ] be fixed, and let A be a γ-Golomb ruler with
+
+                            A = {0 = a1 < · · · < ak },              diam(A) ≤ (k 2 − bk 3/2 )/γ.
+
+Let ℓ = ℓ(k) be an integer with 1 ≤ ℓ ≤ k and min{ℓ, k − ℓ} ≤ δ(k + 1). Then (as k → ∞)
+                                             p
+                                ℓ             δ(1 − δ) p
+                                                      q
+                                         7/4
+                           aℓ − ak < k                     8αβ − b + Oγ,b,δ (k 3/2 ).                                (5)
+                                k               γ
+
+Proof.pBy Lemma 2.8, for each τ > 0, the triple (υ ′ , α′ , β ′ ) = (υ/τ, α/τ, βτ ) is a WT-triple; we will choose
+τ = γ 2α/β at the end to optimize a constant. Set
+                                      
+                            ′   aℓ + 1                                    aℓ + 1
+           m1 := max 0, 2υ − 3/2 ,                                  σ1 := 3/2 + m1 ≥ 2υ ′ ,
+                                 k                                         k
+                                             
+                                ak + 1 − aℓ+1                             ak + 1 − aℓ+1
+           m2 := max 0, 2υ ′ −                  ,                   σ2 :=                 + m2 ≥ 2υ ′ .
+                                     k 3/2                                     k 3/2
+
+Let (σ1 ; w, t1 ) and (σ2 ; w, t2 ) be witnesses to (υ ′ , α′ , β ′ ) with the same nonnegative window and the prescribed
+σ1 , σ2 .
+     We define f = f1 + f2 , where
+                                X                                                          X
+                f1 (x) := k 3/2       1[n,n+1) (k 3/2 x),                  f2 (x) := k 3/2    1[n,n+1) (k 3/2 x).
+                             n∈A                                                        n∈A
+                             n≤aℓ                                                      n≥aℓ+1
+
+
+Note that f1 is supported on [0, (aℓ + 1)k −3/2 ), which has length at most σ1 , and ∥f1 ∥1 = ℓ. Similarly, f2 is
+supported on [(aℓ+1 k −3/2 , (ak + 1)k −3/2 ), which has length at most σ2 , and ∥f2 ∥1 = k − ℓ.
+   As in Claim 1 in the proof of Theorem 2.3, we have
+
+                                        w∥22 ≤ γk 3/2 + (k − γ)β ′ ≤ γk 3/2 + β ′ k.
+                                            
+                                E ∥f ∗ e                                                                    (11)
+
+
+                                                                13
+                                                                                      
+To get access to distributional information, we write a lower bound on E ∥f ∗ e    w∥22 , which requires that
+e ≥ 0 (instead of merely w ∗ w
+w                              e ≥ 0). For any nonnegative functions g, h, one has ∥g + h∥22 ≥ ∥g∥22 + ∥h∥22 .
+As (f1 + f2 ) ∗ w
+                e = f1 ∗ w
+                         e + f2 ∗ e      e ≥ 0 so that f1 ∗ e
+                                  w, and w                  w, f2 ∗ we are both nonnegative, we have
+
+                                        e 22 = E ∥(f1 + f2 ) ∗ w∥
+                                                               e 22
+                                                                 
+                                 E ∥f ∗ w∥
+                                                        e 22 + ∥f2 ∗ w∥
+                                                                      e 22
+                                                                          
+                                              ≥ E ∥f1 ∗ w∥
+                                                        w∥22 + E ∥f2 ∗ e  w∥22 .
+                                                                           
+                                              = E ∥f1 ∗ e
+
+Now, CSB gives
+                                       ⟨f1 ∗ e
+                                             w, t1 ⟩ ≤ ∥f1 ∗ e
+                                                             w∥2 · ∥t1 ∥2 .
+Take expected values, square both sides, and use CSB again to find
+                                                2                             2
+                                 E[⟨f1 ∗ e
+                                         w, t1 ⟩] ≤ E[∥f1 ∗ e
+                                                            w∥2 · ∥t1 ∥2 ]
+                                                            w∥22 · E ∥t1 ∥22
+                                                                          
+                                                  ≤ E ∥f1 ∗ e
+                                                            w∥22 · (σ1 + α′ ).
+                                                               
+                                                  ≤ E ∥f1 ∗ e
+
+Here we use the condition t1 ≥ 0 from (υ, α, β) being a strong WT-triple. Using the Adjoint Formula and
+Condition (vi) of Definition 2.1, we have
+
+                                     E[⟨f1 ∗ e
+                                             w, t1 ⟩] = E[⟨f1 , t1 ∗ w⟩] ≥ ℓ,
+
+and so
+                                                 ℓ2              ℓ2 k 3/2
+                                     w∥22 ≥
+                                        
+                             E ∥f1 ∗ e                 =                          .
+                                              σ1 + α ′   aℓ + 1 + (m1 + α′ )k 3/2
+The same argument works for f2 (though with t2 shifted to match the support of f2 ), and we thus get
+
+                                          ℓ2 k 3/2                    (k − ℓ)2 k 3/2
+                        w∥22 ≥
+                           
+                 E ∥f ∗ e                                  +                                 .           (12)
+                                  aℓ + 1 + (m1 + α′ )k 3/2   ak + 1 − aℓ+1 + (m2 + α′ )k 3/2
+
+   Comparing the upper bound in (11) and the lower bound in (12) gives
+
+                           ℓ2 k 1/2                   (k − ℓ)2 k 1/2
+                                    ′
+                                           +                                 ≤ γk 1/2 + β ′ .            (13)
+                   aℓ + 1 + (m1 + α )k 3/2   ak + 1 − aℓ+1 + (m2 + α′ )k 3/2
+
+Since aℓ+1 ≥ aℓ + 1, we can replace 1 − aℓ+1 with −aℓ , and both denominators are positive, so we can clear
+them. We can write inequality (13) in the form
+                                      ℓ 2 B     ℓ  C
+                                 A aℓ − ak +   aℓ − ak + 2 ≤ 0,                                          (14)
+                                       k     γ     k    γ
+with
+                                                A = γk 1/2 + β ′ .
+As A is obviously positive, inequality (14) implies that
+                                                        s           
+                                                                2
+                                       ℓ       1 |B|        |B|     C
+                                 aℓ − ak ≤            +           − .                                  (15)
+                                       k      γ 2A          2A      A
+
+   Without loss of generality, we may assume that ℓ ≤ (k + 1)/2, and we set d := ℓ/k ≤ δ. Define c so that
+ak = (k 2 − ck 3/2 )/γ; we have 1.88607 ≥ c ≥ b and
+
+                           B = (2d − 1)(β ′ − cγ) + γ 2 (m1 − m2 ) k 2
+                                                                  
+
+                                + (γ(m1 − m2 ) − c(2d − 1)) β ′ k 3/2 + γ 2 k 1/2 + β ′ γ.
+
+
+                                                       14
+As m1 , m2 , d, β ′ , c, γ are all constants or bounded between constants as k → ∞, we see immediately that
+B = O(k 2 ) and so
+                                            |B|      O(k 2 )
+                                                =                  = O(k 3/2 ).
+                                            2A    2(γk 1/2 + β ′ )
+     It remains to consider −C/A. We have
+
+               −C = d(1 − d) β ′ + γ(2α′ γ − c) + γ 2 (m1 + m2 ) k 4
+                                                                
+                     
+                   + α′ γ α′ γ 2 + β ′ − γc + d(1 − d)c (γc − 2β ′ ) + γm2 α′ γ 2 + d(β ′ − cγ)
+                                                                                              
+
+                                                                        
+                                            ′           ′ 2
+                         + γm1 (1 − d)(β − cγ) + α γ + γ m1 m2 k 7/2
+                                                                3
+                                                            
+
+
+                     + β ′ (α′ γ − cd + γm1 ) (α′ γ − c(1 − d) + γm2 ) k 3
+                     + γ 2 d(1 − d)k 5/2
+                     + γ β ′ + γ(α′ γ − c(1 − d)) − β ′ d + γ 2 m2 k 2
+                                                                  
+
+                     + β ′ γ (α′ γ − c(1 − d) + γm2 ) k 3/2 .
+                                            p
+The bound on Line (15) is dominatedp   by     −C/A, and in particular by the k 4 term of −C and the k 1/2
+                                       4
+term of A, giving a growth of order k /k    1/2 = k 7/4 . Hence
+                            s
+                     ℓ         d(1 − d) (β ′ + γ(2α′ γ − c) + γ 2 (m1 + m2 )) k 7/4
+                aℓ − ak ≤                                                    ·      + O(k 3/2 ).
+                     k                                γ                         γ
+
+     By the monotonicity of this bound in c, we can replace c with b. We have
+
+                                        β′             βτ
+                                           + 2α′ γ =       + 2γα/τ,
+                                        γ               γ
+                                                                p
+and we choose τ > 0 to force βτ /γ = 2γα/τ , i.e., we set τ := γ 2α/β. With this, we have
+
+                                                β′          p
+                                                   + 2α′ γ = 8αβ,
+                                                γ
+so                                 r
+                         ℓ             ℓ(k − ℓ) p                         k 7/4
+                     aℓ − ak ≤                     8αβ − b + γ(m1 + m 2 )  ·      + O(k 3/2 ).                 (16)
+                         k                k2                                  γ
+    We now split into two cases: first, when one of ℓ or k − ℓ is at most k 7/8 ; and second, when both are at
+least k 7/8 . In the first case, ℓ(k−ℓ)
+                                   k2   = o(1) and the right-hand side of (16) is o(k 7/4 ), and so is stronger than
+the claimed result (5).
+    In the second case, from the definitions of m1 , m2 , if
+
+                                  2υ ′ k 3/2 − 1 ≤ aℓ < aℓ+1 ≤ ak + 1 − 2υ ′ k 3/2 ,                           (17)
+
+then m1 = m2 = 0 and the result (5) holds. Since ℓ ≥ k 7/8 , we have aℓ ≥ γ1 (ℓ2 − 1.89ℓ3/2 ) = Ω(k 7/4 ) by
+Theorem 2.3 applied to the Golomb ruler Ak ∩ [0, aℓ ], and similarly since k − ℓ ≥ k 7/8 we have ak − aℓ+1 =
+Ω(k 7/4 ). Therefore (17) holds in this case for sufficiently large k.
+   Thus (5) holds in all cases, and Theorem 2.4 is proved.
+    If we choose ℓ in the previous proof so that the largest gap occurs between aℓ and aℓ+1 , then we can
+solve the resulting inequality for the size of this gap. Surprisingly, while aℓ can be up to O(k 7/4 ) away from
+its expected location, the size of the gap can be only O(k 3/2 ).
+
+
+
+
+                                                          15
+Theorem 2.5 (The Largest Gap in a Dense γ-Golomb ruler). Let A = {a1 < · · · < ak } be a γ-Golomb ruler,
+                                                                                                 q       2
+                                                                                                      β
+and let (υ, α, β) be a strong WT-triple. Set b so that diam(A) ≤ (k 2 − bk 3/2 )/γ. If k ≥ 4 1 + υ 2(α+υ)    ,
+then
+                                                   p                 k 3/2
+                                max (ai+1 − ai ) ≤     8β(α + υ) − b         + 2.
+                               1≤i<k                                     γ
+Proof of Theorem 2.5. Let
+                                               g := max (aℓ+1 − aℓ ),
+                                                      1≤ℓ<k
+
+and set ℓ so that g = aℓ+1 − aℓ .
+   We proceed as in the proof of Theorem 2.4, but use aℓ+1 = aℓ + g instead of aℓ+1 ≥ aℓ + 1. We start
+with line (13), which guarantees
+
+                            ℓ2 k 1/2                   (k − ℓ)2 k 1/2
+                                     ′
+                                            +                                 ≤ γk 1/2 + β ′ .                (18)
+                    aℓ + 1 + (m1 + α )k 3/2   ak + 1 − aℓ+1 + (m2 + α′ )k 3/2
+
+   Set D1 , D2 , x, y to be the positive quantities
+
+                  D1 := aℓ + 1 + (m1 + α′ )k 3/2 ,                                      x := ℓk 1/4 ,
+                  D2 := ak + 1 − (aℓ + g) + (m2 + α′ )k 3/2 ,                           y := (k − ℓ)k 1/4 .
+
+From Cauchy’s Inequality
+                                                                2
+                                           √           √                       x2   y2
+                                                                                        
+                                      x           y
+                    (x + y)2 =       √    · D1 + √    · D2             ≤          +           (D1 + D2 )
+                                       D1          D2                          D1   D2
+
+with
+                       x + y = k 5/4 ,     D1 + D2 = ak + 2 − g + (m1 + m2 + 2α′ )k 3/2
+we have
+                                       k 5/2                  x2   y2
+                                                            ≤    +    ≤ γk 1/2 + β ′ .
+                         ak + 2 − g + (m1 + m2 + 2α′ )k 3/2   D1   D2
+   Solving this linear inequality for g yields
+
+                                                                         k 5/2
+                                 g ≤ ak + 2 + (m1 + m2 + 2α′ )k 3/2 − 1/2
+                                                                      γk     + β′
+                                                              ′
+                                                                    3/2
+                                                           β         k
+                                   ≤ (m1 + m2 )γ + 2α′ γ +      −b         + 2,
+                                                           γ           γ
+
+where we have used the elementary ak − k 5/2 /(γk 1/2 + β ′ ) ≤ (β ′ /γ − b)k 3/2 /γ.
+  If m1 + m2 ≤ 2υ ′ , then we have
+
+                                                       β′
+                                                                3/2
+                                          ′       ′               k
+                                 g ≤ 2υ γ + 2α γ +           −b          + 2.                                 (19)
+                                                        γ             γ
+            p
+We set τ = γ 2(α + υ)/β, and this becomes
+                                               p                    k 3/2
+                                         g≤         8β(α + υ) − b             + 2,                            (20)
+                                                                       γ
+
+proving Theorem 2.5 in the case m1 + m2 ≤ 2υ ′ .
+   On the other hand, if m1 + m2 > 2υ ′ , then m1 > 0 and m2 > 0 since mi ≤ 2υ ′ . Thus
+                                 aℓ + 1                                              ak + 1 − aℓ+1
+                   m1 = 2υ ′ −          > 0,                    m2 = 2υ ′ −                        > 0,
+                                  k 3/2                                                  k 3/2
+
+
+                                                          16
+and
+                                                  2 + ak + g
+                                       m1 + m2 = 4υ ′ −       > 2υ ′ .
+                                                     k 3/2
+From Theorem 2.6 we get an upper bound on ak , and that yields
+
+                                        k 2 − 2k 3/2
+                                                     < 2 + ak + g < 2υ ′ k 3/2 .
+                                             γ
+This implies that
+                                                                  s              !2
+                                                ′   2                    β
+                                   k < 4(1 + υ γ) = 4 1 + υ                           ,
+                                                                      2(α + υ)
+contradicting the hypothesis.
+
+     Being more careful, one can improve (19) to
+                                                         p√            !
+                                          ′       2
+                                        β       2c  + 3c    8α ′β′ − b   k 3/2
+                            g≤   α′ γ +     −b+                                + o(k 3/2 )
+                                        γ                 4                γ
+
+where c satisfies                                             qp           
+                                  0 = 4c3 − γ(α′ + 2υ ′ ) 2c +   8α′ β ′ − b ,
+
+but this calculation is much more involved, so we omit the details. For comparison, for α′ = β ′ = υ ′ = γ = 1
+and b = 2, this gives g ≤ 1.954k 3/2 + o(k 3/2 ), compared to g ≤ 2k 3/2 + o(k 3/2 ) from Theorem 2.5. The
+main idea is that one can split into cases based on whether or not m1 vanishes, and in each
+                                                                                          √ case get
+                                                                                                  √ a better
+bound than was obtained in Theorem 2.5. The worst case occurs when m1 > 0 and ℓ = ck ± o( k) with c
+defined above.                                                      √
+    Cilleruelo [9] (Corollary 6) claims the even better bound (2 2 − b)k 3/2 + O(k) in the case γ = 1.
+Cilleruelo’s result stems from a more careful treatment of Sidon sets contained in a union of intervals (or
+more generally disjoint arithmetic progressions). However, his Theorem 2, from which Corollary 6 is derived,
+is incorrect. For example, considering the trivial arithmetic progressions Pi = {ai } (where A = {a1 , . . . , ak }
+is a Sidon set), the theorem reads k < k 1/2 + k 3/4 + 1/2, which is evidently false for k ≥ 9. Nevertheless,
+we think that the conclusion of Theorem 2 is probably still true in the case of two arithmetic progressions,
+just not with that proof, and similarly√the claim in Corollary 6 is probably true. We suspect a variant of
+our argument could save this factor of 2, in both Theorems 2.4 and 2.5:
+Conjecture 4.1. With the hypotheses of Theorem 2.4, we have
+                                         p
+                            ℓ             δ(1 − δ)
+                                                   q p
+                                     7/4
+                       aℓ − ak < k                  2 αβ − b + Oγ,b,δ (k 3/2 ).
+                            k               γ
+
+With the hypotheses of Theorem 2.5, we have
+                                                 p              k 3/2
+                              max (ai+1 − ai ) ≤ 2 β(α + υ) − b         + Oγ,b (k).
+                             1≤i<k                                  γ
+
+5       Lower bounds on WT-triples
+In this section we prove lower bounds on various quantities related to WT-triples. These represent limits
+to what we can prove with our methods. We start with a lower bound on α + β, which informs part of our
+optimization procedure for finding WT-triples.
+
+Theorem 5.1. Let f be a nonnegative function. Suppose:
+    (i) ⟨f, 1(0,σ) ⟩ ≥ µ.
+
+
+                                                          17
+                                                                   R
+           f ∥22 ≤ ν + ∥W ∥22 for all W supported on [0, υ] with
+ (ii) ∥f ∗ W                                                           W = 1.
+Then α + β ≥ 2µ − ν − σ for all WT-triples (υ, α, β) with witness (σ; w, t).
+Proof. Let (σ; w, t) be a witness for the WT-triple (υ, α, β). By (ii),
+
+                                            e 22 ≤ ν + E ∥w∥22 ≤ ν + β.
+                                                             
+                                     E ∥f ∗ w∥
+
+Therefore by CSB we have
+                                        2
+                                                  w∥22 E ∥t∥22 ≤ (ν + β)(σ + α).
+                                                           
+                           E[⟨f ∗ e
+                                  w, t⟩] ≤ E ∥f ∗ e
+
+By the adjoint formula and (i) we have
+
+                                 E[⟨f ∗ e
+                                        w, t⟩] = E[⟨f, t ∗ w⟩] ≥ ⟨f, 1(0,σ) ⟩ ≥ µ.
+
+Hence
+                                                         (σ + ν + α + β)2
+                                  µ2 ≤ (ν + β)(σ + α) ≤                   ,
+                                                                 4
+which implies the desired result. Here, we used the inequality
+
+                                            (x + y)2 − (x − y)2   (x + y)2
+                                     xy =                       ≤
+                                                     4               4
+with x = ν + β, y = σ + α.
+    A natural choice for f witnessing a good lower bound on α + β is one that makes the CSB bound (7)
+an equality (or close to an equality), i.e., one naturally guesses that f satisfying f ∗ w
+                                                                                         e ≈ t witnesses a good
+lower bound on α + β in Theorem 5.1. This turns out to be true, experimentally, at least in the case that υ
+is sufficiently large. In particular, our computational experiments suggest:
+Conjecture 5.2. If (υ, α, β) is a WT-triple, then α + β ≳ 1.886.
+   The meaning of “≳” is not made precise; there might be WT-triples with α + β < 1.886, but probably
+                                                                                              ′  ′   ′
+      ′
+               √ one can apply Lemma 2.8 to convert any WT-triple (υ, α, β) to a WT-triple (υ , α , β )
+not by much. Since
+          ′
+with α + β = 2 αβ, this conjecture is equivalent to:
+                                                   √
+Conjecture 5.3. If (υ, α, β) is a WT-triple, then 2 αβ ≳ 1.886.
+    Thus, we believe our optimization procedure obtains WT-triples that are very close to the best possible.
+The f that suggests these conjectures is pictured in Figure 2, and it is discussed further in Section 6.4.
+    Next, we give a lower bound on αβ itself, which shows that our framework cannot be used to prove
+b∞ = 0. Morally speaking, this is just done by plugging a particular f into Theorem 5.1 for which we can
+compute µ and ν. This f is the indicator of an interval plus a scaled Dirac delta placed at each endpoint.
+This specific f was inspired by the shape of the experimentally determined f in Figure 2.
+    For this result, we will make the very mild technical assumption that E[t ∗ w] is continuous. This
+assumption holds if, for instance, w and t are uniformly bounded, as is the case with our witnesses. Without
+this assumption,
+        √      √ the result nearly still holds, but we must replace the strict inequality with a weak inequality
+(i.e., 2 αβ ≥ 2); this may be proved by approximating a general witness (σ; w, t) by a sequence of uniformly
+bounded witnesses. There are a few additional technicalities compared to Theorem 5.1.
+Theorem
+    √     √ If (υ, α, β) is a WT-triple with witness (σ; w, t) and E[t ∗ w] is continuous, then αβ > 1/2,
+         5.4.
+so 2 αβ > 2 ≈ 1.414.
+
+Proof. By Lemma 2.7 we may assume σ = 2υ. Let f (x) := 1(0,2υ) + αδ(x) + αδ(x − 2υ), where δ is the Dirac
+delta. Fix ε1 > 0 and let ε2 be such that E[t ∗ w] ≥ (1 − ε2 )1(−ε1 ,2υ+ε1 ) pointwise; as E[t ∗ w] is continuous
+
+
+
+
+                                                        18
+           15
+
+
+
+           10
+
+
+
+            5
+
+
+
+
+                 0                 5                        10                 15                 20
+           1.2
+
+           1.0
+
+           0.8
+
+           0.6
+
+           0.4
+
+           0.2
+
+                 0                 5                        10                 15                 20
+
+Figure 2: Top: The function f that suggests Conjecture 5.3. This function satisfies f ∗ w
+                                                                                        e ≈ t for our best
+witness (σ; w, t). Bottom: Zoomed-in view to show more detail.
+
+
+and at least 1 on (0, 2υ), we may take ε2 → 0 as ε1 → 0. Then
+
+             (2υ + 2α)2 = ⟨f, 1(−ε1 ,2υ+ε1 ) ⟩2
+                                                        2
+                         ≤ (1 − ε2 )−2 E[⟨f, w ∗ t⟩]                                              (vi)
+                                       −2               2
+                         = (1 − ε2 )        E[⟨f ∗ e
+                                                   w, t⟩]                           (Adjoint Formula)
+                                       −2
+                                                   w∥22 E ∥t∥22
+                                                             
+                         ≤ (1 − ε2 )        E ∥f ∗ e                                           (CSB)
+                                       −2
+                         ≤ (1 − ε2 )        E[⟨f ∗ e
+                                                   w, f ∗ ew⟩] (α + 2υ)                           (iii)
+                                       −2
+                         = (1 − ε2 )        E[⟨f ∗ fe, w ∗ e
+                                                           w⟩] (α + 2υ)             (Adjoint Formula).
+
+Now, for x ∈ (−υ, υ), we have
+                                        f ∗ fe(x) = 2υ + 2α − |x| + 2α2 δ(x)
+by a direct computation. Let c ∈ [0, 1] be such that
+                                      Z υ                         
+                                   E        (cυ − |x|)(w ∗ e
+                                                           w(x)) dx = 0.
+                                               −υ
+
+Note that c exists, as this integral is clearly nonpositive when c = 0 and nonnegative when c = 1, and it is
+
+
+
+
+                                                            19
+continuous (in fact, affine) in c. Then, using conditions (ii) and (iv),
+                           Z υ                                                         
+                                  (2υ + 2α − cυ) + (cυ − |x|) + (2α2 δ(x)) (w ∗ e
+                                                                          
+    E[⟨f ∗ fe, w ∗ e
+                   w⟩] = E                                                      w(x)) dx
+                              −υ
+                                                   
+                                         Z  2    Z υ                        
+                       = E(2υ + 2α − cυ)    w +E                       w(x)) dx +2α2 E[w ∗ e
+                                                          (cυ − |x|)(w ∗ e                   w(0)]
+                                                
+                                                     −υ
+                                          | {z }   |              {z             }
+                                                =1 by (ii)         =0 by definition of c
+
+                       ≤ (2 − c)υ + 2α + 2α2 β.
+Thus, taking ε1 , ε2 → 0, we have
+                                 4(α + υ)2 ≤ (α + 2υ)((2 − c)υ + 2α + 2α2 β).
+Solving for αβ gives
+                                     4(α + υ)2 − (2 − c)υ(α + 2υ) − 2α(α + 2υ)
+                               αβ ≥
+                                                     2α(α + 2υ)
+                                     cυ    α+υ
+                                   =     +
+                                     2α α + 2υ
+                                   > 1/2
+since α, υ > 0 and c ≥ 0, as desired.
+    We remark that this bound is unoptimized. A different choice of f could give a better bound. Additionally,
+the extreme case for this argument is when c = 0, but this cannot happen for any witness, so the bound can
+be improved there with more careful analysis.
+    Finally, we handle the quantity (α + υ)β occurring in Theorem 2.5.
+Theorem 5.5. Let (υ, α, β) be a WT-triple. Then (α + 2υ)β ≥ 3 and (α + υ)β ≥ 2, and both of these
+inequalities are tight.
+Proof. Let (σ; w, t) be a witness to (υ, α, β). We may approximate (σ; w, t) by a sequence of uniformly
+bounded witnesses whose associated WT-triples approach (υ, α, β), so for the rest of the proof, we will just
+assume E[t ∗ w] is continuous.
+    By Lemma 2.7, we may assume σ = 2υ. Choose ε1 > 0. Define ε2 > 0 so that E[t ∗ w] ≥ (1 −
+ε2 )1[−ε1 ,2υ+ε1 ] pointwise; since E[t ∗ w] is continuous and at least 1 on [0, 2υ], ε2 → 0 as ε1 → 0. Let
+f (x) := δ(x + ε1 ) + δ(x − υ) + δ(x − 2υ − ε1 ) where δ is the Dirac delta. Then
+                  9 = ⟨f, 1(−2ε1 ,2υ+2ε1 ) ⟩2
+                                                   2
+                    ≤ (1 − ε2 )−2 E[⟨f, t ∗ w⟩]                                               (vi)
+                                                   2
+                    = (1 − ε2 )−2 E[⟨f ∗ e
+                                         w, t⟩]                               (Adjoint Formula)
+                               −2
+                                         w∥22 E ∥t∥22
+                                                   
+                    ≤ (1 − ε2 ) E ∥f ∗ e                                                   (CSB)
+                    = 3(1 − ε2 )−2 E ∥w∥22 E ∥t∥22
+                                                
+
+                    ≤ 3(1 − ε2 )−2 β(α + 2υ)                                        (iii) and (iv).
+Sending ε1 , ε2 → 0, we find β(α + 2υ) ≥ 3, the first inequality we needed to show.
+   Let                                            (
+                                         ′          t(x)       x<0
+                                        t (x) :=
+                                                    t(x + υ) x ≥ 0,
+which is formed from t by cutting out the interval (0, υ) (which is constant 1). Note for x ∈ (0, υ) that
+                                          2 ≤ E[w ∗ t(x) + w ∗ t(x + υ)]
+                                            = E w ∗ t′ (x) + w ∗ 1(0,υ)
+                                                                       
+
+                                            = E[w ∗ t′ (x)] + 1,
+
+
+                                                             20
+so E[w ∗ t′ (x)] ≥ 1 for x ∈ (0, υ). Let now f ′ (x) := δ(x + ε1 ) + δ(x − υ − ε1 ). Then
+
+                  4 = ⟨f ′ , 1(−2ε1 ,υ+2ε1 ) ⟩2
+                    ≤ ...                                                          (similar steps to before)
+                    ≤ 2(1 − ε′2 )−2 E ∥w∥22 E ∥t′ ∥22
+                                                          
+
+                    ≤ 2(1 − ε′2 )−2 β(α + υ)
+
+where ε′2 is defined analogously to ε2 . Hence β(α + υ) ≥ 2.
+  Both of these inequalities are tight since (1, 1, 1) is a WT-triple.
+   Thus, Corollary 1.6 cannot be improved by finding a better WT-triple than (1, 1, 1). However, we have
+noted that the statement of Theorem 2.5 is not the best possible that can be obtained with our methods.
+
+
+6     The optimization problem
+We turn now to the practical problem of computing WT-triples (υ, α, β). In light of Lemma 2.8, two scale-
+invariant quantities organize the search:
+                                       p  2                               p
+                         k0 := 4 1 + υ β/α ,                         b := 2 αβ.
+
+We are primarily interested in the Pareto frontier of minimal (k0 , b). In the setting of Corollary 1.1, where
+we aim to find an explicit bound, we need k0 < 30, since the cases k ≤ 29 are handled by the exhaustive
+computation of Distributed.net [11] for k ≤ 28.
+    Our basic strategy is as follows. For each of several values of υ we  search
+                                                                                                       w, t
+                                                                                   for (random) functions
+                                                                                                 
+satisfying the constraints of Definition 2.1, and then read off α = E ∥t∥22 − 2υ and β = E ∥w∥22 . The
+challenge is, for fixed υ, to find w, t making b small. This will be done by writing the relevant optimization
+problem as (essentially) a biconvex optimization problem, which is then solved by a modified proximal
+alternating minimization scheme.
+
+6.1    Setup
+Our functions w and t will be random step functions. For a particular rational number υ, we set σ := 2υ.
+The width of the steps in w and t is δ := υ/N , where N is another chosen parameter. The heights of the
+steps of w and t are determined by vectors ⃗g and ⃗h, respectively, which are to be optimized. Finally, w and
+t are probabilistically chosen, so there are actually K different ⃗g (i) and ⃗h(i) vectors which are chosen with
+probabilities collected in another vector p⃗ of length K. We index vectors starting from 0.
+                              (i)          (i)
+    Specifically, let ⃗gi = ⟨g0 , . . . , gN −1 ⟩; then
+                                                           N −1
+                                                                   (i)
+                                                           X
+                                             wi (x) :=            gj 1[jδ,(j+1)δ) (x).
+                                                           j=0
+
+                                                         (i)          (i)
+Note that wi is supported on [0, υ). Next, let ⃗h(i) = ⟨h0 , . . . , h3N −1 ⟩ and
+                                                   3N −1
+                                                            (i)
+                                                    X
+                                       ti (x) :=           h3N −1−j 1[jδ,(j+1)δ) (x + υ),
+                                                   j=0
+
+
+which is supported on [−υ, 2υ) = [−υ, σ). Note that the vector ⃗h(i) is mirrored compared to ti . This is
+because we care about the convolution w ∗ t; it is helpful to mirror either w or t so that this convolution may
+be computed as a dot product of the associated vectors.
+    We define w and t so that w = wi and t = ti with probability pi , where p⃗ = ⟨p0 , . . . , pK−1 ⟩. Finally, we
+may gather all of the ⃗g (i) and ⃗h(i) vectors into matrices G and H of size K × N and K × 3N , respectively,
+                 (i)                (i)
+so that Gij := ⃗gj and Hij := ⃗hj , where again we index starting from 0; this is useful for the purposes of
+vectorizing some of the constraints for faster solving.
+
+
+                                                                  21
+6.2    Constraints
+Let us now convert the conditions in Definition 2.1 on w, t into conditions on G, H. Note that w and t are
+supported on [0, υ] and [−υ, σ], as required.
+
+  (i) The condition t(x) = 1 for x ∈ (0, σ − υ) means that we must enforce
+
+                                       Hij = 1         for N ≤ j ≤ 2N − 1 and all i.                             (21)
+                      R
+ (ii) The condition       w = 1 translates to the condition
+                                               N −1
+                                                        (i)
+                                               X
+                                                       gj · δ = 1           for all i.                           (22)
+                                                 j=0
+
+                          
+(iii) The condition E ∥t∥22 ≤ σ + α is what defines the value α, which contributes to the objective function.
+      We define
+                                                      K−1
+                                                      X
+                                          A := −σ +        pi ∥⃗h(i) ∥22 · δ.
+                                                                i=0
+                                    
+(iv) Similarly, the condition E ∥w∥22 ≤ β is what defines the value β, which also contributes to the objective
+     function. We define
+                                                   K−1
+                                                   X
+                                             B :=      pi ∥⃗g (i) ∥22 · δ.
+                                                              i=0
+
+ (v) Instead of the condition E[w ∗ e w(x)] ≥ 0 for x ∈ R, we instead use the stronger condition w(x) ≥ 0;
+     that is, we will only find strong WT-triples with our optimization. The condition translates to
+
+                                                  Gij ≥ 0             for all i, j.                              (23)
+
+(vi) Finally, the condition E[w ∗ t(x)] ≥ 1 for x ∈ (0, σ) is translated as follows. Note that w ∗ t is piecewise
+     linear and continuous with knuckles at δj where j is an integer. Thus, if E[w ∗ t(x)] ≥ 1 at just the
+     points x = 0, δ, 2δ, . . . , σ, then E[w ∗ t(x)] ≥ 1 for all x ∈ (0, σ). Therefore this condition translates to
+
+                                       p)G · H[j, j + N − 1]T ) · δ ≥ 1
+                               tr(diag(⃗                                              for 0 ≤ j ≤ 2N ,           (24)
+
+       where H[a, b] is the submatrix of H between and including columns a and b and diag(⃗            p) is the K × K
+       matrix whose diagonal entries are the entries of p⃗ and whose off-diagonal entries are 0. To see that the
+       left-hand side of (24) computes E[w ∗ t(x)], note that the (i, i) entry of G · H[j, j + N − 1]T is equal to
+      ⃗g (i) · ⃗h(i) [j, j + N − 1], which is wi ∗ ti (jδ)/δ (recalling that ⃗h(i) is mirrored compared to ti ).
+
+Finally, we have the additional constraints
+
+                                                  pi ≥ 0            for all i                                    (25)
+
+and
+                                                       K−1
+                                                       X
+                                                              pi = 1,                                            (26)
+                                                        i=0
+
+so that p⃗ defines a probability
+                           √     distribution.                                    √
+    We do not optimize 2 AB (as might be most natural, as the quantity   √ b := 2 αβ is what we are most
+interested in), or similar, but instead the sum A + B. This is because AB (or AB) is not convex in the
+variables p⃗ if one holds G and H constant, but A + B is. Lemma 2.8 makes this an inexpensive decision,
+                                                                                                    √   as
+we can rescale our witnesses after the fact; optimizing A + B is almost just as good as optimizing 2 AB.
+
+
+
+                                                              22
+6.3    Biconvex formulation
+As it stands, the objective function A + B and the constraints are actually triconvex in the variable sets
+{⃗
+ p, G, H}, meaning that if one holds two of these three variable sets constant, the optimization problem is
+a convex program in the third variable set. We found much more success by modifying the constraints so
+that one may optimize p⃗ and G holding H constant, or optimize p⃗ and H holding G constant, rather than
+the natural triconvex formulation. This reformulation may be done as follows.
+    Define the matrix G′ so that G′ij := p⃗i Gij and H ′ so that Hij′ :=
+                                                                         p⃗i Hij . Then all of the conditions (21)
+through (24) may be straightforwardly rewritten either in the variable sets {G′ , H} or {G, H ′ }; in particular,
+condition (24) becomes either
+                                       tr(G′ · H[j, j + N − 1]T ) · δ ≥ 1
+or
+                                         tr(G · H ′ [j, j + N − 1]T ) · δ ≥ 1
+which are biconvex in {G′ , H} and {G, H ′ }, respectively.
+   The definition of A using H ′ instead of H becomes a sum of quadratic-over-linear expressions:
+                                                          K−1
+                                                          X   ∥Hi′ ∥22
+                                              A := −σ +                ·δ
+                                                          i=0
+                                                               pi
+
+where Hi′ is the ith row of H ′ . Likewise,
+                                                       K−1
+                                                       X   ∥G′i ∥22
+                                                B :=                ·δ
+                                                       i=0
+                                                            pi
+
+is a sum of quadratic-over-linear expressions. These are convex expressions in the variable sets {⃗   p, H ′ } and
+      ′
+{⃗p, G }, respectively, while the original definitions are convex in p⃗ if one holds either H or G constant.
+     With this reformulation, a convex solver may be used to optimize {⃗       p, G′ } holding H constant, or op-
+              ′
+timize {⃗ p, H } holding G constant. Alternating between these two convex programs forms the bulk of our
+optimization procedure, but there are a few additional complications.
+
+6.4    Growing and shrinking K
+ As described so far, our optimization procedure is relatively sensitive to the initial choice of G and H, and
+ different choices lead to better or worse resulting bounds on b. However, there is a way to guess new vectors
+⃗g and ⃗h such that adding them to the ensemble with positive probability improves the objective value. With
+ this ability, one may start with some G and H with a small value of K (K = 1 for instance), and after the
+ biconvex optimization stalls, increase the value of K by 1 by adding a new row to G and H according to
+ the rule we will describe. In this way, we obtain consistently good results without having to come up with a
+ good initial choice of G or H; we just used a scaled indicator of an interval for the initial value of each row
+ of G.
+     To do this, we compute                                  "            #
+                                                 K−1             ⃗ (i)
+                                                           −1 F[h ]
+                                                  X
+                                            f :=
+                                             e        pi F                                                  (27)
+                                                  i=0
+                                                               F[⃗g (i) ]
+where F is the discrete Fourier transform, computed using SciPy’s implementation [29]. Here, the division
+is done pointwise; one might worry that this could lead to a division by 0, but this never occurs in practice.
+This vector fe is approximately zero outside of an interval of length 2N + 1; we truncate to this interval to
+obtain vector f⃗.
+    Next, we find ⃗g that maximizes ∥f⃗ ∗ ⃗g · δ∥22 · δ − ∥⃗g ∥22 · δ (where the convolution outputs a new vector of
+length 3N ) and append ⃗g as a new row in G, and increment K. The problem of maximizing this quantity is
+not a convex problem, but is instead convex-concave. This means we are not able to find a global solution
+efficiently, so we just find a good local solution. Finally, we continue the biconvex optimization by first
+optimizing {⃗  p, H ′ } holding G constant, noting that this optimization step will add a new row to H and a
+new entry in p⃗ as well.
+
+
+                                                          23
+    The reason that this works was explained previously in Section 5. This f is one such that the CSB
+bound (7) nearly an equality, i.e., this choice makes f ∗ w
+                                                          e ≈ t.
+    Finally, it frequently occurs that some window-table pairs in the ensemble are chosen with extremely low
+probability. We may delete the corresponding entry of p⃗ and rows of G and H before continuing with the
+optimization. This has little effect on the reported bound, and it keeps the problems small, which helps the
+performance of the convex solvers. Through these growing and shrinking processes, the value of K tended
+to fluctuate between 6 and 11; our final witness happened to use an ensemble of size 6.
+
+6.5    Rounding and further technical details
+We employed two convex solvers for different stages of the optimization procedure. First, we used the solver
+CLARABEL [16] for fast, low-precision solves for both the alternating minimization procedure described in
+Section 6.3 and solving the convex-concave program in Section 6.4. The relevant convex and convex-concave
+programs were modeled using CVXPY [10, 2] and its extension DCCP [27].
+    However, this only gives functions w, t that approximately satisfy the required conditions. In order to
+find an exact solution, we used the high-precision solver SDPA-GMP [21] in the last step. Specifically, if we
+have a high-quality approximate solution G (in floating point), we first round every entry of G to a rational
+number with fixed denominator, then nudge the values slightly so that condition (ii) is satisfied. Next, we
+formulate the relevant convex program that optimizes {⃗   p, H ′ } as a semidefinite program (SDP), using the
+following conversion for quadratic-over-linear expressions to a semidefinite cone constraint:
+
+                           ∥⃗a∥22                  c ⃗aT
+                                                        
+                                  ≤c      ⇔                is positive semidefinite.
+                              b                   ⃗a bI
+
+A similar conversion is found in the MOSEK cookbook [20], Section 6.2.5. The other constraints are straight-
+forward to convert to linear and semidefinite cone constraints.
+    Before solving with SDPA-GMP, we make one more modification. Let ε be the chosen solver tolerance;
+we used ε = 10−30 . Then we replace each inequality constraint X ≥ Y with the constraint X ≥ (1 + ε)Y
+before solving with SDPA-GMP. This makes the solution obtained be extremely close to an exact solution;
+due to the solver tolerance, the obtained solution will be guaranteed to actually satisfy X ≥ Y , which is
+what we require. The cost of this trick is that SDPA-GMP will emit an error status as it (rightfully) is
+unable to determine whether or not the program has a feasible point, and the obtained solution will have
+a relatively large duality gap compared to the solver tolerance, indicating that the solver failed to optimize
+to completion. However, the duality gap is still much smaller than what is required for our purposes, and
+solving all the way to optimality would not visibly affect the reported numbers.
+    In the obtained (floating point) solution, we convert everything to rational numbers (now with quite
+                                            ′
+large denominators),Pcompute Hij = Hij        /pi , and finally replace p⃗ by p⃗/∥p∥1 to normalize it, since the
+equality constraint      pi = 1 was not modified to counteract the solver tolerance. The resulting rational
+triple {⃗p, G, H} is then checked to make sure it satisfies all of the requirements exactly.
+    A flowchart outlining the complete optimization process is drawn in Figure 3. The complete technical de-
+tails, code, and instructions are available in the GitHub https://github.com/dcartermath/sidon-error.
+    We also mention here that the (nonconvex) solver IPOPT [30] was very helpful in earlier attempts at
+optimizing WT-triples, though it does not feature in the final procedure.
+
+
+7     Unresolved Questions
+7.1    The nature of WT-triples
+Our best WT-triples are witnessed by random asymmetric functions, and experimentally, restricting to de-
+terministic witnesses or symmetric witnesses yields worse bounds. There is strong evidence for the following,
+though we lack an intuitive explanation:
+                                              √
+Conjecture 7.1. Let x1 be the infimum of 2 αβ over all WT-triples (υ, α, β), x2 be the infimum over those
+triples with deterministic witnesses, and x3 be the infimum over those triples with symmetric witnesses. Then
+x1 < x2 and x1 < x3 .
+
+
+                                                      24
+                            Start
+
+
+                                                                                                End
+                     Choose parameters
+                       υ, N , Kmin , ε.
+                                                         Delete that entry from
+                                                       p⃗ and the corresponding           Output p⃗, G, H.
+                                                          rows from G and H,
+                      Set K ← Kmin
+                                                         and set K ← K − 1.
+                      and initialize G.
+                                                                                    Verify p⃗, G, H satisfy the
+                                                                   Yes
+                                                                                     necessary constraints.
+
+                                 p, H ′ }
+                       Optimize {⃗                No
+                    given G using CVXPY                   Is any pi < ε/K?
+                       and CLARABEL.                                                     Round p⃗ and H.
+
+
+                                                       Set K ← K + 1. Compute
+                                p, G′ }
+                      Optimize {⃗                                                                 p, H ′ } to
+                                                                                        Optimize {⃗
+                                                       new row ⃗g using CVXPY,
+                   given H using CVXPY                                                  very high precision
+                                                        DCCP, and CLARABEL
+                      and CLARABEL.                                                     using SDPA-GMP.
+                                                          and append it to G.
+
+                                                                   No
+                                                                                             Round G.
+                          √
+                     Did 2 αβ decrease                        √
+          Yes                                No           Is 2 αβ below the       Yes
+                      compared to the
+                                                            desired bound?
+                       last iteration?
+
+
+
+
+Figure 3: The optimization process for finding WT-triples. The processes in the first column are described
+in greater detail in Sections 6.1 through 6.3, the processes in the second column is described in Section 6.4,
+and those in the third column are described in Section 6.5.
+
+
+
+
+                                                          25
+   Note that there are multiple interpretations for what “symmetric” should mean; for instance, it could
+mean that every atom of w, t is symmetric, or√that w and t are symmetric in expectation.
+   Though we obtained a lower bound on 2 αβ, there remains a gap between this lower bound and our
+best known WT-triple. We suspect our examples are close to best-possible:
+                                                    √
+Conjecture 5.3. If (υ, α, β) is a WT-triple, then 2 αβ ≳ 1.886.
+
+   Thus, obtaining significantly better bounds on the diameter of Sidon sets must probably be done by
+another method. Perhaps further improvements will have to come by studying the algebraic properties of
+dense Sidon sets, instead of the purely analytic approach taken in this paper.
+
+7.2    The nature of Sidon sets and Golomb rulers
+The shape of the function f in Figure 2 suggests that extremely high-quality Sidon sets ought to be signifi-
+cantly denser near their ends than in the middle. The best-known constructions do not have this property.
+Question 7.2. Are there better constructions of Sidon sets (or Golomb rulers) that put a much higher
+density of elements near the ends compared to the middle?
+
+    We suspect that similar methods to our work in the proof of Theorem 2.4 could give explicit bounds
+for the maximum size of a γ-Golomb ruler in a union of intervals, or more generally address the following
+question:
+Question 7.3. Let X ⊆ [0, 1] be a measurable set, and denote by N · X the dilation of X by a factor N .
+How large is the largest γ-Golomb ruler contained in (N · X) ∩ Z, as N → ∞?
+
+   The literature contains results under the assumption that X is a union of two intervals [1, 25] or an
+arbitrary number of intervals [9], though as we noted in Section 4, the latter result is not correct. We
+suspect that extending our techniques to the case√that X is a union of two intervals would improve some
+constants in Theorems 2.4 and 2.5 by a factor of 2:
+Conjecture 4.1. With the hypotheses of Theorem 2.4, we have
+                                         p
+                            ℓ             δ(1 − δ)
+                                                   q p
+                                     7/4
+                       aℓ − ak < k                  2 αβ − b + Oγ,b,δ (k 3/2 ).
+                            k               γ
+
+With the hypotheses of Theorem 2.5, we have
+                                              p              k 3/2
+                           max (ai+1 − ai ) ≤ 2 β(α + υ) − b         + Oγ,b (k).
+                          1≤i<k                                  γ
+   In Theorem 2.5 we gave an upper bound on the size of the largest gap in a Sidon set. There is no known
+superlinear lower bound on this quantity, and it may be that the shape of the bound in Theorem 2.5 is
+optimal:
+Conjecture 7.4. Let A = {a1 < · · · < ak } be a γ-Golomb ruler with diam(A) ≤ (k 2 − bk 3/2 )/γ. Then there
+is a constant c = c(b) > 0 such that
+
+                                                           k 3/2
+                                    max (ai+1 − ai ) ≥ c         − o(k 3/2 ).
+                                    1≤i<k                    γ
+    Our methods seem ill-equipped to address questions about algebraic properties of dense Sidon sets. For
+instance, it ought to be the case that approximately half of the elements in a dense Sidon set are odd and
+half are even, but our method “smears out” the set, so that any information about such detailed features is
+destroyed.
+Problem 7.5. Develop methods which may be used to study algebraic properties of dense Sidon sets.
+
+
+
+                                                    26
+8      Acknowledgments
+The first author is supported by NSF grant DGE-2444107. We thank Bogdan Georgiev, Javier Gomez
+Serrano, and Adam Zsolt Wagner for their work on AlphaEvolve, and we thank those three as well as Zach
+Hunter for discussions early on in this research project.
+
+
+References
+ [1]   H. L. Abbott. “Sidon sets”. In: Canadian Mathematical Bulletin 33.4 (Nov. 2018), pp. 335–341. doi:
+       10.4153/CMB-1990-056-6.
+ [2]   A. Agrawal, R. Verschueren, S. Diamond, and S. Boyd. “A rewriting system for convex optimization
+       problems”. In: Journal of Control and Decision 5.1 (2018), pp. 42–60. doi: 10.1080/23307706.2017.
+       1397554.
+ [3]   M. Atkinson, N. Santoro, and J. Urrutia. “Integer Sets with Distinct Sums and Differences and Carrier
+       Frequency Assignments for Nonlinear Repeaters”. In: IEEE Transactions on Communications 34.6
+       (July 1986), pp. 614–617. doi: 10.1109/TCOM.1986.1096587.
+ [4]   M. D. Atkinson and A. Hassenklover. “Sets of integers with distinct differences”. In: Carleton Univer-
+       sity, Technical Report Series TR-63 (1984). url: https://carleton.ca/scs/?p=12574.
+ [5]   J. Balogh, Z. Füredi, and S. Roy. “An Upper Bound on the Size of Sidon Sets”. In: American Mathe-
+       matical Monthly 130.5 (2023), pp. 437–445. doi: 10.1080/00029890.2023.2176667.
+ [6]   Y. Caicedo, C. A. Martos, and C. A. Trujillo. “g-Golomb rulers”. In: Revista Integración 33.2 (2015),
+       pp. 161–172. doi: 10.18273/revint.v33n2-2015006.
+ [7]   D. Carter, Z. Hunter, and K. O’Bryant. “On the diameter of finite Sidon sets”. In: Acta Mathematica
+       Hungarica 175.1 (2025), pp. 108–126. doi: 10.1007/s10474-024-01499-8.
+ [8]   J. Cilleruelo. “Gaps in dense Sidon sets”. In: Integers 0, A11 (2000). doi: 10.5281/zenodo.7554449.
+       eprint: http://www.integers-ejcnt.org/vol0.html.
+ [9]   J. Cilleruelo. “Sidon sets in Nd ”. In: Journal of Combinatorial Theory, Series A 117.7 (2010), pp. 857–
+       871.
+[10]   S. Diamond and S. Boyd. “CVXPY: A Python-embedded modeling language for convex optimization”.
+       In: Journal of Machine Learning Research 17.83 (2016), pp. 1–5.
+[11]   Distributed.net contributors. Completion of OGR-28 project. 2022. url: https://blogs.distributed.
+       net/2022/11/23/03/28/bovine/ (visited on 03/22/2026).
+[12]   G. Dogon and T. Rokicki. “Larger Golomb Rulers”. In: Gathering4Gardner 12 Exchange Book. Vol. 1.
+       Associated website with data: https://cube20.org/golomb/. 2016, pp. 155–166.
+[13]   S. Eberhard and F. Manners. “The apparent structure of dense Sidon sets”. In: Electronic Journal of
+       Combinatorics 30.1, P1.33 (2023). doi: 10.37236/11191.
+[14]   P. Erdős and R. Freud. “On Sums of a Sidon-Sequence”. In: Journal of Number Theory 38.2 (1991),
+       pp. 196–205. doi: 10.1016/0022-314X(91)90083-N.
+[15]   P. Erdős and P. Turán. “On a problem of Sidon in additive number theory, and on some related
+       problems”. In: Journal of the London Mathematical Society 16 (1941), pp. 212–215. doi: 10.1112/
+       jlms/s1-16.4.212.
+[16]   P. J. Goulart and Y. Chen. Clarabel: An interior-point solver for conic programs with quadratic objec-
+       tives. 2024. arXiv: 2405.12762.
+[17]   S. W. Graham. “Bh sequences”. In: Analytic number theory. Vol. 1. Boston, MA: Birkhäuser Boston,
+       1996, pp. 431–449. doi: 10.1007/978-1-4612-4086-0_23.
+[18]   A. Gupta and K. O’Bryant. Optimal Diameters of High Multiplicity g-Golomb Rulers. 2026. arXiv:
+       2605.14229.
+
+
+
+                                                      27
+[19]   J. Hou and H. Zhao. An Improved Upper Bound for Finite Sidon Sets via Vector-Valued Smoothing.
+       2026. arXiv: 2607.01169.
+[20]   MOSEK ApS. MOSEK Modeling Cookbook. Release 3.4.0. 2025. url: https://docs.mosek.com/
+       MOSEKModelingCookbook-a4paper.pdf.
+[21]   M. Nakata. “A numerical evaluation of highly accurate multiple-precision arithmetic version of semidef-
+       inite programming solver: SDPA-GMP, -QD and -DD.” In: 2010 IEEE International Symposium on
+       Computer-Aided Control System Design. 2010, pp. 29–34. doi: 10.1109/CACSD.2010.5612693.
+[22]   A. Novikov, N. Vũ, M. Eisenberger, E. Dupont, P.-S. Huang, A. Z. Wagner, S. Shirobokov, B. Ko-
+       zlovskii, F. J. R. Ruiz, A. Mehrabian, M. P. Kumar, A. See, S. Chaudhuri, G. Holland, A. Davies, S.
+       Nowozin, P. Kohli, and M. Balog. AlphaEvolve: A coding agent for scientific and algorithmic discovery.
+       2025. arXiv: 2506.13131.
+[23]   K. O’Bryant. “A Complete Annotated Bibliography of Work Related to Sidon Sequences”. In: Elec-
+       tronic Journal of Combinatorics, DS11 (2004). doi: https://doi.org/10.37236/32.
+[24]   C. A. M. Ojeda, D. F. D. Urbano, and C. A. T. Solarte. “Near-Optimal g-Golomb Rulers”. In: IEEE
+       Access 9 (2021), pp. 65482–65489. doi: 10.1109/ACCESS.2021.3075877.
+[25]   R. Riblet. “Sidon sets in a union of intervals”. In: Acta Mathematica Hungarica 167.2 (2022), pp. 533–
+       547. doi: 10.1007/s10474-022-01246-x.
+[26]   J. B. Shearer. Table of Golomb rulers. Archived at Internet Archive Wayback Machine. url: https:
+       //web.archive.org/web/20070114173336/http://www.research.ibm.com/people/s/shearer/
+       grtab.html (visited on 03/22/2026).
+[27]   X. Shen, S. Diamond, Y. Gu, and S. Boyd. “Disciplined Convex-Concave Programming”. In: 2016 IEEE
+       55th Conference on Decision and Control (2016), pp. 1009–1014. doi: 10.1109/CDC.2016.779840.
+[28]   J. Singer. “A theorem in finite projective geometry and some applications to number theory”. In:
+       Transactions of the American Mathematical Society 43.3 (1938), pp. 377–385. doi: 10.2307/1990067.
+[29]   P. Virtanen, R. Gommers, T. E. Oliphant, M. Haberland, T. Reddy, D. Cournapeau, E. Burovski,
+       P. Peterson, W. Weckesser, J. Bright, S. J. van der Walt, M. Brett, J. Wilson, K. J. Millman, N.
+       Mayorov, A. R. J. Nelson, E. Jones, R. Kern, E. Larson, C. J. Carey, İ. Polat, Y. Feng, E. W. Moore,
+       J. VanderPlas, D. Laxalde, J. Perktold, R. Cimrman, I. Henriksen, E. A. Quintero, C. R. Harris, A. M.
+       Archibald, A. H. Ribeiro, F. Pedregosa, P. van Mulbregt, and SciPy 1.0 Contributors. “SciPy 1.0:
+       fundamental algorithms for scientific computing in Python”. In: Nature Methods 17 (2020), pp. 261–
+       272. doi: 10.1038/s41592-019-0686-2.
+[30]   A. Wächter and L. T. Biegler. “On the implementation of an interior-point filter line-search algorithm
+       for large-scale nonlinear programming”. In: Mathematical Programming 106 (2006), pp. 25–57. doi:
+       10.1007/s10107-004-0559-y.
+[31]   Wikipedia contributors. Golomb ruler. 2006. url: https://en.wikipedia.org/w/index.php?title=
+       Golomb_ruler&oldid=1338324738 (visited on 03/22/2026).
+
+
+
+
+                                                      28
+A     Special WT-triples and witnesses
+In this appendix, we only use σ = 2υ, and we describe a witness for a WT-triple (υ, α, β) by giving the pair
+(w, t) explicitly, following the convections from Section 6.1. Specifically, w and t are random step functions
+on the uniform grid of width δ = υ/N . The heights of the steps of w, t are given by K vectors ⃗g (i) (of
+length N , indexed from 0) and ⃗h(i) (of length 3N , indexed from 0). Additionally, if there are K options for
+w, t, then we give a vector p⃗ of probabilities. The exact data, given as rational numbers, is available on the
+GitHub repository https://github.com/dcartermath/sidon-error.
+    Note that the verification a witness (σ; w, t) actually satisfies the properties needed to witness (υ, α, β) is
+a straightforward check; code for this check is also available in the GitHub repository. The verification code
+is a straightforward translation from the definition of WT-triple witnesses.
+    Recall also the derived quantities
+                                 p                        p      2
+                           b := 2 αβ,       k0 := 4 1 + υ β/α ,           ∆ := β(υ + α),
+
+which are invariant under the transformation of Lemma 2.8.
+
+A.1     The Classic WT-triple
+The methods developed in this work began by reformulating the Erdős-Turán argument with the following
+WT-triple, which witnesses ∆ = 2, the best possible by Theorem 5.5.
+
+Claim 4 (Erdős-Turán). The triple (υ, α, β) = (1, 1, 1) is a WT-triple.
+Proof. Let (υ, α, β) = (1, 1, 1), so that σ = 2υ = 2, andR consider the (deterministic) functions w = 1[0,1]
+and t = 1[−1,2] . Then w is supported on [0, υ], and w = 1, and ∥w∥22 = 1 ≤ β. Further, w ∗ w          e is
+nonnegative because w ≥ 0. We also have that t is supported on [−υ, σ], and t(x) = 1 for x ∈ [0, σ − υ].
+Also ∥t∥22 = 3 = σ + α.
+   Finally,                                      
+                                                 
+                                                 
+                                                  0,      x ≤ −1;
+                                                   x,      −1 ≤x≤0
+                                                 
+                                                 
+                                                 
+                                                 
+                                       w ∗ t(x) = 1,       0≤x≤2
+                                                 
+                                                   4 − x, 2 ≤ x ≤ 3
+                                                 
+                                                 
+                                                 
+                                                 
+                                                 
+                                                 0        x ≥ 4;
+and in particular w ∗ t(x) = 1 for x ∈ [0, σ]. Thus, (w, t) witnesses the WT-triple (1, 1, 1).
+   This witness is strong, and it has b = 2, k0 = 16 and ∆ = 2. Every improvement recorded below is an
+improvement in b; the interest of the remaining two subsections is that one keeps k0 below 30 while the other
+pushes b as low as we can manage without regard to k0 .
+
+A.2     A WT-triple with small b and k0 < 30
+We give a witness to a WT-triple with υ = 3 whose k0 is just under 30, and whose b is nevertheless within
+0.004 of the best we know.
+Claim 5. The triple
+                                                                                                    
+                                  193779720907921494583047135253 12202340518338097915331656565
+           (υ, α, β) =       3,                                 ,
+                                              3 · 295                        9 · 291
+                    ≈ (3, 1.6305627, 0.5476096)
+
+is a strong WT-triple, witnessed by a random witness with K = 5 atoms.
+
+    Consequently b ≤ 1.8898801 and k0 ≤ 29.9986982 < 30.
+
+
+
+                                                         29
+Proof. The witness (3, w, t) is depicted in Figures 4 (for w) and 5 (for t). The exact values are available in
+https://github.com/dcartermath/sidon-error/tree/main/explicit, and the fact that these functions
+witness the relevant WT-triple is verified by https://github.com/dcartermath/sidon-error/blob/main/
+verify.py. The most interesting property, that E[w ∗ t] is at least 1 on the interval [0, σ], is shown visually
+in Figure 6.
+
+
+                             p ≈ 0.844                                               p ≈ 0.0941
+      1.2                                                        1.2
+
+      1.0                                                        1.0
+
+      0.8                                                        0.8
+
+      0.6                                                        0.6
+
+      0.4                                                        0.4
+
+      0.2                                                        0.2
+
+      0.0                                                        0.0
+        0.0    0.5    1.0       1.5       2.0   2.5   3.0          0.0   0.5   1.0      1.5       2.0   2.5   3.0
+
+
+                            p ≈ 0.0349                                               p ≈ 0.0200
+      1.2                                                        1.2
+
+      1.0                                                        1.0
+
+      0.8                                                        0.8
+
+      0.6                                                        0.6
+
+      0.4                                                        0.4
+
+      0.2                                                        0.2
+
+      0.0                                                        0.0
+        0.0    0.5    1.0       1.5       2.0   2.5   3.0          0.0   0.5   1.0      1.5       2.0   2.5   3.0
+
+
+                            p ≈ 0.00660
+      1.2
+
+      1.0
+
+      0.8
+
+      0.6
+
+      0.4
+
+      0.2
+
+      0.0
+        0.0    0.5    1.0       1.5       2.0   2.5   3.0
+
+
+
+              Figure 4: The window for the five atoms of a witness of (3, 1.6305627, 0.5476096).
+
+
+
+A.3     The WT-triple with smallest b
+Allowing k0 to grow, we can do better in b. The best triple we have found is the following; note that the
+gain over Claim 5 in b is small, and is paid for with a much larger k0 .
+Claim 6. The triple
+                                (υ, α, β) = (10, α0 , β0 ) ≈ (10, 0.944814, 0.941259)
+
+
+                                                            30
+                     p ≈ 0.844                                                  p ≈ 0.0941
+         2.0                                                      2.0
+
+
+
+         1.5                                                      1.5
+
+
+
+         1.0                                                      1.0
+
+
+
+         0.5                                                      0.5
+
+
+
+
+-2             0            2         4        6         -2             0              2         4   6
+
+
+                    p ≈ 0.0349                                                  p ≈ 0.0200
+         2.0                                                      2.0
+
+
+
+         1.5                                                      1.5
+
+
+
+         1.0                                                      1.0
+
+
+
+         0.5                                                      0.5
+
+
+
+
+-2             0            2         4        6         -2             0              2         4   6
+
+
+                    p ≈ 0.00660
+         2.0
+
+
+
+         1.5
+
+
+
+         1.0
+
+
+
+         0.5
+
+
+
+
+-2             0            2         4        6
+
+
+
+     Figure 5: The table for the five atoms of a witness of (3, 1.6305627, 0.5476096).
+
+
+                            1.0
+
+                            0.8
+
+                            0.6
+
+                            0.4
+
+                            0.2
+
+
+          -2                      0        2             4                  6                8
+
+
+                   Figure 6: E[w ∗ t] for the witness to (3, 1.6305627, 0.5476096).
+
+
+                                                   31
+is a WT-triple, where
+
+                     24534927811575735074232072732714727979451900637084863352122
+                     68095831410090107899954872437715855867237470270581061955550
+                     70756187862800085525830942972173964247560024026270654818106
+                     70864505766255992189006831208767880323636547985259235591445
+                     13867197246825055699735993342348910137052272035579462663787
+                α0 =
+                     25968024015819018585255749413962888050874260032839104696162
+                     07527338283601181039792274031559691376644227380078582776222
+                     47583366127645288213594143153013277322919052741726652238862
+                     15485406618227891413397956115521280961039716282295125506672
+                     24642669840915160749996375246335775289250052685000000000000
+
+and
+                       1772130384572488116897712811968136530510904755768535954960651
+                β0 =                                                                 .
+                       1882725390027397260273972602940280969126497650532485399838720
+   Consequently b ≤ 1.88607.
+
+Proof. The witness (10, w, t) is depicted in Figures 7 (for w) and 8 (for t). The exact values are available in
+https://github.com/dcartermath/sidon-error/tree/main/asymptotic, and the fact that these func-
+tions witness the relevant WT-triple is verified by https://github.com/dcartermath/sidon-error/blob/
+main/verify.py. The most interesting property, that E[w ∗ t] is at least 1 on the interval [0, σ], is shown
+visually in Figure 9.
+
+
+
+
+                                                      32
+                         p ≈ 0.609                                            p ≈ 0.197
+
+2.0                                                     2.0
+
+
+1.5                                                     1.5
+
+
+1.0                                                     1.0
+
+
+0.5                                                     0.5
+
+
+0.0                                                     0.0
+      0     2        4               6   8    10              0   2       4               6   8   10
+
+
+                         p ≈ 0.173                                         p ≈ 0.0219
+
+2.0                                                     2.0
+
+
+1.5                                                     1.5
+
+
+1.0                                                     1.0
+
+
+0.5                                                     0.5
+
+
+0.0                                                     0.0
+      0     2        4               6   8    10              0   2       4               6   8   10
+
+
+                  p ≈ 0.0000000777                                    p ≈ 0.00000000000260
+
+2.0                                                     2.0
+
+
+1.5                                                     1.5
+
+
+1.0                                                     1.0
+
+
+0.5                                                     0.5
+
+
+0.0                                                     0.0
+      0     2        4               6   8    10              0   2       4               6   8   10
+
+
+
+          Figure 7: The window for the six atoms of a witness of (10, 0.944814, 0.941259).
+
+
+
+
+                                                   33
+                        p ≈ 0.609                                                      p ≈ 0.197
+
+            2.0                                                         2.0
+
+
+            1.5                                                         1.5
+
+
+            1.0                                                         1.0
+
+
+            0.5                                                         0.5
+
+
+
+-10    -5         0        5             10   15   20        -10   -5         0            5        10   15   20
+
+
+                        p ≈ 0.173                                                      p ≈ 0.0219
+
+            2.0                                                         2.0
+
+
+            1.5                                                         1.5
+
+
+            1.0                                                         1.0
+
+
+            0.5                                                         0.5
+
+
+
+-10    -5         0        5             10   15   20        -10   -5         0            5        10   15   20
+
+
+                  p ≈ 0.0000000777                                      p ≈ 0.00000000000260
+
+            2.0                                                         2.0
+
+
+            1.5                                                         1.5
+
+
+            1.0                                                         1.0
+
+
+            0.5                                                         0.5
+
+
+
+-10    -5         0        5             10   15   20        -10   -5         0            5        10   15   20
+
+
+
+        Figure 8: The table for the six atoms of a witness of (10, 0.944814, 0.941259).
+
+
+
+                               1.0
+
+                               0.8
+
+                               0.6
+
+                               0.4
+
+                               0.2
+
+
+      -10                            0                  10                        20                     30
+
+
+                      Figure 9: E[w ∗ t] for the witness to (10, 0.944814, 0.941259).
+
+
+
+                                                        34
+

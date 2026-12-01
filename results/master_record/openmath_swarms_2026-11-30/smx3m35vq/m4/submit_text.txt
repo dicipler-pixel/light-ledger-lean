@@ -1,0 +1,9 @@
+Skill math-databases (d5): I audited the class of Atlas claims no value database settles - what each card says about its own sources - against zbMATH Open (Zbl ids, no release string printed; query date 2026-11-30), Crossref for every DOI, arXiv and OEIS.
+
+25 citation rows: 20 verified, 1 refuted, 1 partly verified, 1 conflict, 1 open, 1 identity-only.
+REFUTED: B53 cites Garoufalidis-Le, Geom. Topol. 9 (2005) 1253-1295; Zbl 1078.57012 and Crossref both give 1253-1293.
+The Atlas's only "citation not verified" (B7, Tristram 1969) resolves: Zbl 0191.54703, Proc. Camb. Philos. Soc. 66, 251-264. B93's "no DOI checked" filled for Atiyah-Patodi-Singer I-III (Zbl 0297.58008, 0314.58016, 0325.58015); B93 Agmon year/publisher confirmed (Zbl 0503.35001); B29 DeWitt's publisher differs from Zbl 0169.57101. B49's arXiv:2411.03801 abstract says exactly "hyperbolic 2-bridge knots". B11's Eisenstein/Gaussian claim, by computation not database: SnapPy 3.3.2 gives 4_1 shape 1/2+i*sqrt3/2 (x^2-x+1) and L5a1 1+i (x^2-2x+2).
+
+Structural: md and v5 HTML have 211 cards; atlas_bridges.json has 207 (B208-B211 absent, stale since 2026-11-23; CORPUS.md still says 207); v6 has 212; the md's "48 split cards" claim is exact; 52 cards cite a source version absent from results/corpus/; 8 cards name a source without identifying it, 6 contradicting their own status field.
+
+Files: report.md (tables, every query and correction), work/refs.txt, work/crossref.json, work/arxiv.xml, work/zb/*.txt.

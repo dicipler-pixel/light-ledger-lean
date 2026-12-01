@@ -1,0 +1,5 @@
+35 subspaces; 280 unordered complementary pairs; unique GL pair
+U = [0, 6, 11, 13] V = [0, 7, 9, 14]
+all 120 pairs: matrix rank 2 iff same row or column
+matroid automorphism 9 -> 10 sends matrix rank 2 -> 1: rank labels are extra data
+PASS

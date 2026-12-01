@@ -1,0 +1,996 @@
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO127-1 --header
+==> GEO127-1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO127-1.p
+%--------------------------------------------------------------------------
+% File     : GEO127-1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Incidence on oriented curves can be defined using precedence
+% Version  : [EHK99] axioms.
+% English  :
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Unsatisfiable
+% Rating   : 0.33 v10.0.0, 0.25 v9.3.0, 0.18 v9.1.0, 0.20 v9.0.0, 0.25 v8.2.0, 0.19 v8.1.0, 0.21 v7.4.0, 0.29 v7.3.0, 0.25 v7.1.0, 0.17 v7.0.0, 0.27 v6.4.0, 0.33 v6.3.0, 0.36 v6.2.0, 0.20 v6.1.0, 0.29 v6.0.0, 0.40 v5.5.0, 0.45 v5.4.0, 0.50 v5.3.0, 0.56 v5.2.0, 0.44 v5.1.0, 0.59 v5.0.0, 0.43 v4.1.0, 0.54 v4.0.1, 0.55 v4.0.0, 0.45 v3.7.0, 0.20 v3.5.0, 0.27 v3.4.0, 0.42 v3.3.0, 0.50 v3.2.0, 0.46 v3.1.0, 0.36 v2.7.0, 0.33 v2.6.0, 0.44 v2.4.0
+% Syntax   : Number of clauses     :  102 (   3 unt;  45 nHn;  92 RR)
+%            Number of literals    :  314 (  40 equ; 159 neg)
+%            Maximal clause size   :   12 (   3 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :   14 (  13 usr;   0 prp; 1-4 aty)
+%            Number of functors    :   29 (  29 usr;   3 con; 0-5 aty)
+%            Number of variables   :  280 (  21 sgn)
+% SPC      : CNF_UNS_RFO_SEQ_NHN
+
+% Comments : Created by tptp2X -f tptp -t clausify:otter GEO127+1.p
+%--------------------------------------------------------------------------
+<== GEO127-1.p (lines 1-25 of 60)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO127+1 --header
+==> GEO127+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO127%2B1.p
+%--------------------------------------------------------------------------
+% File     : GEO127+1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Incidence on oriented curves can be defined using precedence
+% Version  : [EHK99] axioms.
+% English  :
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [KE99]
+% Names    : Theorem 4.12 [KE99]
+%          : T9 [EHK99]
+
+% Status   : Theorem
+% Rating   : 0.48 v9.3.0, 0.45 v9.1.0, 0.48 v9.0.0, 0.50 v8.2.0, 0.47 v8.1.0, 0.44 v7.5.0, 0.50 v7.4.0, 0.40 v7.3.0, 0.48 v7.0.0, 0.37 v6.4.0, 0.50 v6.2.0, 0.52 v6.1.0, 0.57 v6.0.0, 0.52 v5.5.0, 0.56 v5.4.0, 0.54 v5.3.0, 0.59 v5.2.0, 0.50 v5.1.0, 0.52 v5.0.0, 0.50 v4.1.0, 0.52 v4.0.0, 0.54 v3.7.0, 0.50 v3.5.0, 0.42 v3.4.0, 0.53 v3.3.0, 0.50 v3.2.0, 0.45 v3.1.0, 0.56 v2.7.0, 0.50 v2.5.0, 0.33 v2.4.0
+% Syntax   : Number of formulae    :   28 (   2 unt;   0 def)
+%            Number of atoms       :  115 (  16 equ)
+%            Maximal formula atoms :   12 (   4 avg)
+%            Number of connectives :   95 (   8   ~;  11   |;  38   &)
+%                                         (  21 <=>;  17  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   12 (   7 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   14 (  13 usr;   0 prp; 1-4 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 1-2 aty)
+%            Number of variables   :   97 (  82   !;  15   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+%--------------------------------------------------------------------------
+<== GEO127+1.p (lines 1-29 of 44)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO135-1 --header
+==> GEO135-1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO135-1.p
+%--------------------------------------------------------------------------
+% File     : GEO135-1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Ordering can be determined by betweenness and incidence
+% Version  : [EHK99] axioms.
+% English  : The ordering of any pair of points R and S on an oriented line
+%            o can be determined on the basis of a given pair of points P and
+%            Q using betweenness and incidence only.
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Unsatisfiable
+% Rating   : 1.00 v2.4.0
+% Syntax   : Number of clauses     :  133 (   4 unt;  72 nHn; 123 RR)
+%            Number of literals    :  475 (  83 equ; 233 neg)
+%            Maximal clause size   :   12 (   3 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :   15 (  14 usr;   0 prp; 1-4 aty)
+%            Number of functors    :   31 (  31 usr;   5 con; 0-5 aty)
+%            Number of variables   :  276 (  17 sgn)
+% SPC      : CNF_UNS_RFO_SEQ_NHN
+
+% Comments : Created by tptp2X -f tptp -t clausify:otter GEO135+1.p
+%--------------------------------------------------------------------------
+<== GEO135-1.p (lines 1-27 of 285)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO135+1 --header
+==> GEO135+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO135%2B1.p
+%--------------------------------------------------------------------------
+% File     : GEO135+1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Ordering can be determined by betweenness and incidence
+% Version  : [EHK99] axioms.
+% English  : The ordering of any pair of points R and S on an oriented line
+%            o can be determined on the basis of a given pair of points P and
+%            Q using betweenness and incidence only.
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [KE99]
+% Names    : Corollary 4.18 [KE99]
+%          : T10 [EHK99]
+
+% Status   : Unknown
+% Rating   : 1.00 v2.4.0
+% Syntax   : Number of formulae    :   28 (   2 unt;   0 def)
+%            Number of atoms       :  121 (  18 equ)
+%            Maximal formula atoms :   12 (   4 avg)
+%            Number of connectives :  104 (  11   ~;  12   |;  42   &)
+%                                         (  21 <=>;  18  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   13 (   7 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   15 (  14 usr;   0 prp; 1-4 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 1-2 aty)
+%            Number of variables   :   99 (  85   !;  14   ?)
+% SPC      : FOF_UNK_RFO_SEQ
+
+% Comments :
+%--------------------------------------------------------------------------
+<== GEO135+1.p (lines 1-31 of 52)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO187+1 --header
+==> GEO187+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO187%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO187+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X and Y are distinct points, U and V are distinct points,
+%            X and Y are incident with the line connecting U and V, then
+%            U and V are incident with the line connecting X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Theorem 4.6 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.3.0, 0.14 v7.2.0, 0.17 v7.1.0, 0.25 v7.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   41 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   37 (  11   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   37 (  37   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO187+1.p (lines 1-30 of 42)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO187+2 --header
+==> GEO187+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO187%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO187+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X and Y are distinct points, U and V are distinct points,
+%            X and Y are incident with the line connecting U and V, then
+%            U and V are incident with the line connecting X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.3.0, 0.05 v9.1.0, 0.07 v9.0.0, 0.00 v8.1.0, 0.07 v7.5.0, 0.05 v7.4.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   34 (   7   ~;   9   |;   6   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   34 (  34   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO187+2.p (lines 1-32 of 44)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO187+3 --header
+==> GEO187+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO187%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO187+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X and Y are distinct points, U and V are distinct points,
+%            X and Y are incident with the line connecting U and V, then
+%            U and V are incident with the line connecting X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Theorem 4.6 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   99 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   91 (  28   ~;  19   |;  17   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   85 (  85   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO187+3.p (lines 1-31 of 49)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO188+1 --header
+==> GEO188+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO188%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO188+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then X is incident with the line
+%            connecting Z and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.7.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.17 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO188+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO188+2 --header
+==> GEO188+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO188%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO188+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then X is incident with the line
+%            connecting Z and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.00 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO188+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO188+3 --header
+==> GEO188+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO188%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO188+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then X is incident with the line
+%            connecting Z and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Collary 4.7.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO188+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO189+1 --header
+==> GEO189+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO189%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO189+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Y is incident with the line
+%            connecting X and Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Collary 4.7.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO189+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO189+2 --header
+==> GEO189+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO189%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO189+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Y is incident with the line
+%            connecting X and Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.5.0, 0.17 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO189+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO189+3 --header
+==> GEO189+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO189%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO189+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Y is incident with the line
+%            connecting X and Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Collary 4.7.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO189+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO190+1 --header
+==> GEO190+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO190%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO190+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Z is incident with the line
+%            connecting Y and X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Collary 4.7.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.26 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO190+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO190+2 --header
+==> GEO190+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO190%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO190+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Z is incident with the line
+%            connecting Y and X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.00 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO190+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO190+3 --header
+==> GEO190+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO190%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO190+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Z is incident with the line
+%            connecting Y and X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Collary 4.7.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO190+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO196+1 --header
+==> GEO196+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO196%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO196+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X and Y are convergent, U and V are convergent,
+%            and the intersection point of X and Y is incident with U and V,
+%            then the intersection point of U and V is incident with X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Theorem 4.11 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.3.0, 0.14 v7.2.0, 0.17 v7.1.0, 0.00 v6.1.0, 0.12 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.26 v5.3.0, 0.35 v5.2.0, 0.29 v5.0.0, 0.25 v4.1.0, 0.28 v4.0.1, 0.32 v4.0.0, 0.35 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   41 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   37 (  11   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   37 (  37   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO196+1.p (lines 1-30 of 42)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO196+2 --header
+==> GEO196+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO196%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO196+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X and Y are convergent, U and V are convergent,
+%            and the intersection point of X and Y is incident with U and V,
+%            then the intersection point of U and V is incident with X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.00 v5.5.0, 0.21 v5.4.0, 0.17 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   34 (   7   ~;   9   |;   6   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   34 (  34   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO196+2.p (lines 1-32 of 44)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO196+3 --header
+==> GEO196+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO196%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO196+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X and Y are convergent, U and V are convergent,
+%            and the intersection point of X and Y is incident with U and V,
+%            then the intersection point of U and V is incident with X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Theorem 4.11 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.4.0, 0.06 v7.3.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.00 v5.5.0, 0.17 v5.4.0, 0.22 v5.2.0, 0.36 v5.0.0, 0.30 v4.1.0, 0.39 v4.0.1, 0.37 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   99 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   91 (  28   ~;  19   |;  17   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   85 (  85   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO196+3.p (lines 1-31 of 49)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO197+1 --header
+==> GEO197+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO197%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO197+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Z and Y is incident with X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.12.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.0.0, 0.07 v6.3.0, 0.00 v6.1.0, 0.12 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.30 v5.3.0, 0.39 v5.2.0, 0.29 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.26 v4.0.0, 0.30 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO197+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO197+2 --header
+==> GEO197+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO197%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO197+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Z and Y is incident with X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.21 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.16 v4.0.0, 0.20 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO197+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO197+3 --header
+==> GEO197+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO197%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO197+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Z and Y is incident with X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Corollary 4.12.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.4.0, 0.07 v6.3.0, 0.08 v6.2.0, 0.09 v6.1.0, 0.12 v6.0.0, 0.50 v5.5.0, 0.17 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.1, 0.16 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO197+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO198+1 --header
+==> GEO198+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO198%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO198+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of X and Z is incident with Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.12.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.26 v4.0.0, 0.30 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO198+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO198+2 --header
+==> GEO198+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO198%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO198+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of X and Z is incident with Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.20 v10.0.0, 0.00 v9.3.0, 0.05 v9.1.0, 0.13 v9.0.0, 0.06 v8.2.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.21 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.16 v4.0.0, 0.20 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO198+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO198+3 --header
+==> GEO198+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO198%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO198+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of X and Z is incident with Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Corollary 4.12.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.5.0, 0.17 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.1, 0.21 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO198+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO199+1 --header
+==> GEO199+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO199%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO199+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Y and X is incident with Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.12.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.4.0, 0.07 v6.3.0, 0.08 v6.2.0, 0.09 v6.1.0, 0.12 v6.0.0, 0.25 v5.4.0, 0.26 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.26 v4.0.0, 0.30 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO199+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO199+2 --header
+==> GEO199+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO199%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO199+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Y and X is incident with Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.16 v4.0.0, 0.20 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO199+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO199+3 --header
+==> GEO199+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO199%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO199+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Y and X is incident with Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Corollary 4.12.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.17 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.1, 0.16 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO199+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.

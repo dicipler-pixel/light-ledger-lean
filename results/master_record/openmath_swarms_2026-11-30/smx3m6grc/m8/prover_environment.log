@@ -1,0 +1,8 @@
+UTC 2026-11-30T18:57:27Z
+PATH=/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.local/bin:/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.cargo/bin:/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.elan/bin:/opt/lean/bin:/opt/math/bin:/usr/local/bin:/usr/bin:/bin
+python3: Python 3.12.14
+
+command -v results (only found programs would print):
+(none found)
+
+No program was installed. No prover was run; there is no local SZS result.

@@ -1,0 +1,20 @@
+### SELECT label, coeffs, disc_abs, disc_sign, galois_label, class_number, class_group, r2, degree, is_galois, gal_is_cyclic, ramps, used_grh, "index" FROM nf_fields WHERE label = '2.0.3.1'
+  n=1
+   {'label': '2.0.3.1', 'coeffs': ['1', '-1', '1'], 'disc_abs': '3', 'disc_sign': -1, 'galois_label': '2T1', 'class_number': '1', 'class_group': [], 'r2': 1, 'degree': 2, 'is_galois': True, 'gal_is_cyclic': True, 'ramps': ['3'], 'used_grh': False, 'index': 1}
+### SELECT lmfdb_label, iso_nlabel, ainvs, conductor, rank, analytic_rank, torsion, torsion_structure, cm, jinv, signD FROM ec_curvedata WHERE lmfdb_label = '37.a1'
+  ERROR: column "signd" does not exist
+LINE 1: ...lytic_rank, torsion, torsion_structure, cm, jinv, signD FROM...
+                                                             ^
+HINT:  Perhaps you meant to reference the column "ec_curvedata.signD".
+
+### SELECT label, modulus, orbit, conductor, "order", is_even, is_primitive, is_real FROM char_dirichlet WHERE modulus IN (3, 7, 13) ORDER BY modulus, orbit
+  n=12
+   {'label': '3.a', 'modulus': 3, 'orbit': 1, 'conductor': 1, 'order': 1, 'is_even': True, 'is_primitive': False, 'is_real': True}
+   {'label': '3.b', 'modulus': 3, 'orbit': 2, 'conductor': 3, 'order': 2, 'is_even': False, 'is_primitive': True, 'is_real': True}
+   {'label': '7.a', 'modulus': 7, 'orbit': 1, 'conductor': 1, 'order': 1, 'is_even': True, 'is_primitive': False, 'is_real': True}
+   {'label': '7.b', 'modulus': 7, 'orbit': 2, 'conductor': 7, 'order': 2, 'is_even': False, 'is_primitive': True, 'is_real': True}
+   {'label': '7.c', 'modulus': 7, 'orbit': 3, 'conductor': 7, 'order': 3, 'is_even': True, 'is_primitive': True, 'is_real': False}
+   {'label': '7.d', 'modulus': 7, 'orbit': 4, 'conductor': 7, 'order': 6, 'is_even': False, 'is_primitive': True, 'is_real': False}
+   {'label': '13.a', 'modulus': 13, 'orbit': 1, 'conductor': 1, 'order': 1, 'is_even': True, 'is_primitive': False, 'is_real': True}
+   {'label': '13.b', 'modulus': 13, 'orbit': 2, 'conductor': 13, 'order': 2, 'is_even': True, 'is_primitive': True, 'is_real': True}
+   ... (4 more)

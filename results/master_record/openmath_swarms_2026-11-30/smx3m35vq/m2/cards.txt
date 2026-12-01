@@ -1,0 +1,207 @@
+B1|L1 → L2|theorem|Curvature cannot exceed what the metric affords.|EQ: 4 det g ≥ |Ω|²
+B2|L2 → L2|theorem|Normality is exactly commutation.|EQ: HHᵀ − HᵀH = −2[S, K]
+B3|L2 → L3|measured|Rigidity diverges as the fourth power.|EQ: σ min ∼ cos²θ ⇒ R = σ min ⁻² ∼ 1/cos⁴θ
+B4|L1 → L3|conjecture|One metric, or five coincidences.|EQ: R₁ sin²θ₁ = R₂ sin²θ₂ · ½‖Π₁ − Π₂‖² F = Σ sin²θ i
+B5|L3 → L4|reading|Without a boundary there is no list to count.|EQ: Π ↦ {ν k } requires ∂
+B6|L4 → L5|theorem|Entropy is membership ambiguity, counted.|EQ: S = Σ k H(ν k )
+B7|L5 → L5|theorem|Unit-circle roots are where the integer may step.|EQ: σ K (ω) steps ⇒ Δ K (ω) = 0 and |ω| = 1
+B8|L5 → L2|measured|A spectral question becomes a lattice question.|EQ: λ min (α, β) = 2π · dist((α, β), ℤ²)
+B9|L1 → L5|theorem|Around a defect, the winding is what survives.|EQ: wind = (1/2π) ∮ d arg Φ
+B10|L5 → L6|measured|Memory is stored in the moduli space.|EQ: R K (s, 0) = unit · Δ K (s²)
+B11|L6 → L6|theorem|Volume is a sum of dilogarithms.|EQ: Vol(M) = Σ j D(z j )
+B12|L3 → L7|theorem|Entropy production is exported misalignment.|EQ: d‖K‖² F /dt = −8Φ
+B13|L2 → L7|measured|Going around swaps the pair; twice restores it.|EQ: (1/2π) Δ arg(λ₁ − λ₂)² = +1 per loop
+B14|L4 → L7|reading|The budget is written on horizons.|EQ: S horizon ≫ S matter
+B15|L1 → L7|measured|More does not buy proportionally more.|EQ: √S → d R /(2√2) locally · S(a ∪ b) ≤ S(a) + S(b) globally
+B16|L1 → L4|theorem|A direction costs one channel.|EQ: ½‖P u − P v ‖² F = sin²θ · distinct ⟺ sin²θ ≥ ε
+B17|L4 → L3|measured|Overflow builds the wall it overflows.|EQ: overflow = forced coarse-graining: rank-one channels lost, the coarse subspace kept
+B18|L4 → L6|theorem|A capped capacity forces full dimension.|EQ: n − d ≤ log C₀ / log(1/a)
+B19|L3 → L2|theorem|The wall stiffens as fast as it is stressed.|EQ: ε* ∼ ΔI/|∂I|, independent of g
+B20|L0 → L7|theorem|Some questions are closed to their own instrument.|EQ: corr(U₀, ΔU) independent of a uniform precision
+B21|L1 → L4|conjecture|The census is the third face.|EQ: V² + P² + E² = 1
+B22|L1 → L2|theorem|Leakage out of a channel is the capacity.|EQ: Σ n∈Π, m∉Π |⟨m|E|n⟩|² = Tr(Π E † Q E)
+B23|L1 → L2|measured|The bound breaks at any non-Hermiticity.|EQ: 4 det g − |Ω|² < 0
+B24|L1 → L6|measured|The gaps cancel in the ledger.|EQ: c₂ = −½ Tr(RERE) = −½ Σ n,m |E nm |²/((λ n + η)(λ m + η))
+B25|L1 → L2|theorem|The gaps belong to the susceptibility.|EQ: χ = Σ m≠n |⟨m|∂H|n⟩|²/(E n − E m )²
+B26|L3 → L2|theorem|Coalescence alone is not enough.|EQ: λ i = λ j and the eigenvectors coalesce with them
+B27|L1 → L7|theorem|Turning costs, and the geometry says how much.|EQ: W diss ≈ ∫ λ̇ μ g μν λ̇ ν dt ≥ L²/τ
+B28|L1 → L1|theorem|It does not need pure states.|EQ: Q SLD ij = ¼Tr(ρL i L j ) = ¼F ij − (i/8)Tr(ρ[L i , L j ])
+B29|L2 → L6|theorem|The coefficients meet the classical ones.|EQ: Tr e −tΔ ∼ Σ k a k t (k−d)/2
+B30|L3 → L3|theorem|Refraction is kinematics, not force.|EQ: R₁ sin²θ₁ = R₂ sin²θ₂
+B31|L1 → L1|theorem|Change has only one place to go.|EQ: F(W, Π) = ΠW(1 − Π) + (1 − Π)WΠ
+B32|L1 → L2|theorem|The two-band case sits hard against the bound.|EQ: |Ω| = 2√det g
+B33|L1 → L7|measured|It returns a measured topological number.|EQ: C = (1/4π) ∫ n̂ · (∂ x n̂ × ∂ y n̂) d²q
+B34|L3 → L6|derived|A shape space carries a state-space metric.|EQ: d B (ψ, φ) = arccos|⟨ψ|φ⟩| = ½Θ
+B35|L3 → L5|measured|Phase crosses what amplitude cannot.|EQ: Tr Π blk = 2 exactly while ‖Π b ‖ diverges
+B36|L3 → L3|theorem|One fold, read three ways.|EQ: ds² = dw₃²/(4w₃) = dσ₃²
+B37|L4 → L7|theorem|A finite count makes it finite.|EQ: N ∼ (M P R)² ⇒ master operator in the trace class
+B38|L2 → L7|theorem|Stress relaxes without touching the spectrum.|EQ: K̇ = −2[[K, K † ], K] = [K, 2C]
+B39|L3 → L7|theorem|Past the critical angle nothing gets through.|EQ: θ crit = arcsin√(1/κ) · θ₂ = π/2 + i arccosh(√κ sin θ₁)
+B40|L3 → L7|measured|A prediction placed on the resolution floor.|EQ: λ/d = 13.96 and quench between 30° and 32.5°
+B41|L2 → L7|measured|A wave born at a defective collision.|EQ: α₀* = 3.8717, κ√δ → 1.853
+B42|L2 → L3|theorem|Interlacing keeps the interior real.|EQ: t (k) < λ k < t (k+1) ⇒ σ(A) ⊂ ℝ on the regular stratum
+B43|L6 → L1|theorem|The last metric choice is removed.|EQ: tr A(H) = (2 − c) tr(TH) ⇒ c = 2 forced
+B44|L2 → L2|theorem|Five keeps the sectors apart; the small block drives the large one.|EQ: e tA | V = e tJ ⇒ max t ‖e tA ‖ ≥ max t ‖e tJ ‖
+B45|L1 → L6|theorem|Curvature over a provably flat connection.|EQ: Σ b F b = 0 exactly
+B46|L1 → L3|theorem|The failure to close is the mechanism.|EQ: (Π + hV)² − (Π + hV) = h²V²
+B47|L3 → L7|measured|The same operator rebuilds the choreography.|EQ: A intr → figure-eight orbit, five explicit steps
+B48|L3 → L2|derived|The seam is a Schur complement.|EQ: det M = det D · det(A − BD⁻¹C)
+B49|L5 → L5|conjecture|One locus, three names.|EQ: det Hess(potential) = adjoint torsion
+B50|L5 → L6|measured|Which factor stops the arc sets the class.|EQ: τ = 2/√((t + 1/t + 1)(t + 1/t − 3))
+B51|L5 → L5|theorem|The whole classification is one comparison.|EQ: at⁴ + bt³ + ct² + bt + a ↦ au² + bu + (c − 2a), u = t + 1/t
+B52|L5 → L5|measured|The endpoint decides, not the size.|EQ: class ⟺ an arc end on β = 0
+B53|L5 → L6|conjecture|Two curves, one source.|EQ: J N → 1/Δ K (Melvin–Morton) and A(L, M) (AJ)
+B54|L1 → L2|measured|Three ways for the bound to fail, and they are nested.|EQ: 4 det g = |Ω|² · det g = 0 · coalescence
+B55|L1 → L3|theorem|Where the geometry fails is a wall of its own.|EQ: det g = (1/16) Re(1/s)[Re(1/s) − k² Re(1/s²)]
+B56|L1 → L3|theorem|A curve and a point do not meet.|EQ: det g = 0: one real equation · coalescence: two
+B57|L1 → L1|theorem|Zero length, and still moving.|EQ: g(t, t) = 0 while ∂ t Π ≠ 0
+B58|L3 → L7|conjecture|A collective cone exceeds its parts.|EQ: O(A ∪ Σ B) = O(A) + O(B) + Σ k log(1 − μ k ) ≤ O(A) + O(B)
+B59|L3 → L3|reading|Two cones, deliberately not identified.|EQ: goal scope ≠ admissible continuation
+B60|L1 → L1|theorem|Saturation flags a hidden rank-one structure.|EQ: k(n − k) = 1 ⇒ |Ω|² = 4 det g (converse false)
+B61|L0 → L6|theorem|Size and mass cannot scale the same way.|EQ: a₀ = ħ/(αmc)
+B62|L0 → L7|conjecture|The station travels twice.|EQ: partial corr(compactness, surface density | mass) ≈ 1
+B63|L6 → L7|reading|A rescaling can only be seen as a running.|EQ: A = (c/π²) log(ξ/a) log(1/ε)
+B64|L2 → L2|theorem|One operator, five names.|EQ: [C, Cᵀ] = −2[S, K] ⇒ Φ = ½‖[C, Cᵀ]‖² = 2‖[S, K]‖² = sin²θ
+B65|L2 → L1|theorem|Two diagnostics, not two views.|EQ: R(z) = (zI − A)⁻¹ · Π = (1/2πi)∮ Γ (zI − A)⁻¹dz
+B66|L3 → L1|theorem|The wall is branched, and squareness is why.|EQ: det G = (det X)² · D = {det G = 0} = {det X = 0}
+B67|L1 → L5|theorem|A record that is a group element.|EQ: closed loop in Σ ⇒ open lift in P, the gap ∈ SO(d)
+B68|L2 → L5|theorem|Paired spectrum is where the integers come from.|EQ: λ ∈ spec(D) ⇒ −λ ∈ spec(D)
+B69|L2 → L0|measured|A gap predicts a rate, and picks the route.|EQ: digits per step = −log₁₀|λ₂/λ₁| of the limiting step
+B70|L1 → L2|theorem|Two null-space questions, and confusing them costs a programme.|EQ: kernel along the locus vs kernel across it · diabolical gap ∼ r vs exceptional gap ∼ √r
+B71|L1 → L5|measured|Distance is blind to orientation; holonomy is not.|EQ: √det g = |Ω|/2 (two bands)
+B72|L2 → L1|theorem|The gap is a stiffness.|EQ: dΣ ↦ dΠ, singular values 1/|λ in − λ out |
+B73|L2 → L1|theorem|An exponent derived, not fitted.|EQ: ⟨L|R⟩ ∼ gap ⇒ K ∼ gap⁻², F ∼ gap⁻³
+B74|L3 → L3|theorem|A degenerate stratum repels.|EQ: g ∥ sin²θ = C and sin²θ ≤ 1 ⇒ g ∥ ≥ C
+B75|L2 → L5|theorem|The middle of an ordered spectrum cancels.|EQ: extremal: partners on one side, terms add · middle: partners on both sides, terms cancel
+B76|L3 → L4|conjecture|A degenerate point is a count in hiding.|EQ: 24 > (n − 1)² = 16 at n = 5
+B77|L4 → L6|conjecture|The dictionary’s extremal limit is a packing number.|EQ: sin²θ ≥ ε with θ = 60° ⇒ ε = ¾
+B78|L2 → L1|theorem|One contour, any function, no eigenvectors.|EQ: f(A) = (1/2πi)∮ Γ f(z)(zI − A)⁻¹dz
+B79|L5 → L1|theorem|When the vector is unavailable, take the phase.|EQ: (1/2π) Δ arg d(λ) ∈ ℤ, no eigenvector at the collision
+B80|L4 → L6|measured|The running is measured from two sides.|EQ: dN/dΛ ε = (6/π²) S
+B81|L2 → L1|theorem|The transport is flat; the bundle keeps the curvature.|EQ: F b = Σ c≠b [⟨L b |∂ n T|R c ⟩⟨L c |∂ k T|R b ⟩ − (n ↔ k)]/(λ b − λ c )²
+B82|L2 → L2|derived|The recessive constant crosses the collision.|EQ: F b = Σ c≠b (ρ b − ρ c )β bc β cb
+B83|L0 → L2|measured|The frame is part of the instrument.|EQ: same trajectory, same data; only the frame changes
+B84|L2 → L3|theorem|Two sectors say what, one says why.|EQ: H N (ε) = A + D₀ + εE
+B85|L1 → L1|theorem|The real part of a rank-one complex form is never definite.|EQ: det Re(uuᵀ) = −[Im(ū₁u₂)]²
+B86|L1 → L3|theorem|The pairing that pins the geometry shut degenerates on the divisor.|EQ: MᵀB = BM, B = diag(t/g), ‖B‖ = max t i /g i
+B87|L2 → L3|theorem|A symmetry that forbids the linear coupling makes the degeneracy quadratic; where it allows it, or is broken, the crossing is conical.|EQ: forbidden: gap ∼ ϑ², holonomy +1 · allowed or broken: gap ∼ r, holonomy −1
+B88|L3 → L7|theorem|Shape space is a crystal: uniaxial when protected, biaxial when not.|EQ: equal masses: 2 points, one axis · m = (1, 2, 3): 4 points, two axes
+B89|L5 → L7|theorem|Reciprocity breaks at first order; conductance can only see it at second.|EQ: ‖S − Sᵀ‖ ∼ b · ΔG/G ∼ b²
+B90|L1 → L7|theorem|The clock exponent says whether a system is open.|EQ: Hermitian → 1 · non-Hermitian → ½
+B91|L1 → L2|theorem|The licence lapses before the metric degenerates.|EQ: Q ⪰ 0 ⟺ g₁₁ ≥ 0 and 4 det g ≥ |Ω|²
+B92|L2 → L5|theorem|The determinant discards exactly one wrap.|EQ: det R = 1 identically · w = (1/2π)Σ arg λ j ∈ ℤ
+B93|L4 → L5|conjecture|A branch condition is not a positivity condition.|EQ: η = #{right of the cut} − #{left of the cut}
+B94|L5 → L3|theorem|A ledger that is Lipschitz in the forgiving metric cannot mark a wall.|EQ: |Δ (1/n) log det η | = C K · d H
+B95|L4 → L5|theorem|The threshold profile reads the cycle type.|EQ: C(ε) = Σ j #{ k : sin²(πk/L j ) ≥ ε }
+B96|L5 → L7|reading|The gap between the rails is the supply.|EQ: out on the phase · back on the count · Δ around the loop
+B97|L7 → L6|theorem|A threshold ratio is a Smith coordinate.|EQ: Γ = (I′ − I)/(I′ + I) = tanh(τ/2)
+B98|L7 → L7|theorem|The atom and the film share an addition law.|EQ: u ⊕ v = (u + v)/(1 + uv)
+B99|L7 → L3|theorem|A shell wall separates into two contributions.|EQ: τ = 2 Δln Z eff − 2 Δln n
+B100|L7 → L3|theorem|The echo crosses a circle, not a radius cutoff.|EQ: |r|² > |a|² ⇔ |x − x c | > |x c |
+B101|L7 → L0|theorem|The thin end is a shunt with a reference plane.|EQ: y = −ikd(N² − n₀²) + O(d²)
+B102|L6 → L5|theorem|Ratios need an anchor to recover binding.|EQ: I k+1 = I k (1 + Γ k )/(1 − Γ k )
+B103|L4 → L2|theorem|Three cumulants recover three transmissions.|EQ: p₁ = c₁ · p₂ = c₁ − c₂
+B104|L5 → L0|theorem|Silence is certified by finitely many moments.|EQ: B(zI − D)⁻¹C ≡ 0
+B105|L1 → L5|theorem|Discarded products return as an associator.|EQ: (x ⋆ y) ⋆ z − x ⋆ (y ⋆ z)
+B106|L4 → L4|measured|One more color resolves this blind census.|EQ: J₂(K) = J₂(K′) · J₃(K) = J₃(K′)
+B107|L5 → L7|derived|A knot does not fix its field loading.|EQ: W = z α w β / (z p + w q )
+B108|L5 → L7|measured|The same local record can lead to opposite futures.|EQ: |ψ±⟩ = (|10⟩ ± i|01⟩)/√2
+B109|L1 → L0|theorem|The moving subspace has a Fisher speed.|EQ: ρ = P/k · L = 2Ṗ · F Q = 4g/k
+B110|L1 → L2|theorem|A silent direction can change the next response.|EQ: ∂ b P = 0 does not imply ∂ b g aa = 0
+B111|L2 → L7|theorem|The bath reads a response at its own rate.|EQ: ζ rot = τ[α(0) − α(i/τ)]
+B112|L1 → L3|theorem|The kernel decides whether the SLD exists.|EQ: (p i + p j ) L ij = 2V ij
+B113|L2 → L1|theorem|The outer gap holds what the inner gap cannot.|EQ: A′ Q X − XA P = Q′EP
+B114|L1 → L1|theorem|The first surviving derivative is still tangent.|EQ: P (1) = ⋯ = P (m−1) = 0
+B115|L7 → L3|theorem|Three distances lose the triangle’s orientation.|EQ: P = ψψ†/‖ψ‖² · ψ = (ρ₁, ρ₂)
+B116|L4 → L1|theorem|A permutation count is a projector distance.|EQ: P U = ½ [ I U† ; U I ]
+B117|L1 → L4|theorem|Swaps are the extremal shuffle.|EQ: d H /2 ≤ L²/n ≤ (π²/8) d H
+B118|L1 → L1|derived|Every spin gives a larger saturated band.|EQ: g = (j/2) h · |Ω θφ | = j sin θ
+B119|L1 → L7|theorem|The metric dipole also bends the path.|EQ: Γ ij,k = ½(G ik,j + G jk,i − G ij,k )
+B120|L0 → L1|measured|The data decide which grain can be named.|EQ: individual mode ⇐ resolved inner gap
+B121|L3 → L2|theorem|At the coplanar wall the transport splits into a shape pair and three shears.|EQ: A| w₃=0 = A shape ⊕ diag(t₁ + t₂, t₁ + t₃, t₂ + t₃)
+B122|L2 → L7|theorem|A Jordan block grows before it decays exactly when κ = |μ|/b > 2.|EQ: ‖e −Jt ‖ = e −bt (√(4 + μ²t²) + |μ|t)/2
+B123|L1 → L1|theorem|Leave the orthogonal projectors and the overlap can exceed the rank.|EQ: Re Tr(P(0)P(t)) = k − ½ Re Tr(D²) t² + o(t²)
+B124|L1 → L3|theorem|A metric wall can sit where no eigenvalues meet.|EQ: g(0, y) = diag(1, −2y)/(1 − y³)²
+B125|L2 → L6|conjecture|The trace-log of the imported form-space operator starts with the Einstein term.|EQ: −Tr₁₁ log(I − βℝ) = 3βR + (β²/2)(R² + R μν R μν + R μνρσ R μνρσ ) + O(β³ℝ³)
+B126|L2 → L0|theorem|The selected trace-log answers every source probe; finitely many fix it.|EQ: ∂ t Z C (K + tB)|₀ = Tr(P C K⁻¹B)
+B127|L1 → L7|theorem|Regularised response caps at 1/η and saturates only on a kernel.|EQ: R η (A) = ‖(A†A + ηI)⁻¹‖ = 1/(σ min (A)² + η)
+B128|L5 → L5|theorem|The defect and the branch guard share one budget: δ + g² ≤ 4.|EQ: δ + g² ≤ 4
+B129|L1 → L7|theorem|Which-path knowledge and visibility are two entries of one Gram.|EQ: D² + V² = 1
+B130|L1 → L7|theorem|Below the gap, the optical response and the quantum metric share a null space.|EQ: α s (x) = Σ m [2Δ m ³/(Δ m ² − x²)] g (m)
+B131|L0 → L1|theorem|Two optical readings bound the metric from both sides.|EQ: B/β(a) ≤ g ≤ F 1/4 (B/2) 3/4
+B132|L0 → L1|theorem|A probe set either certifies the target or leaves an invisible perturbation.|EQ: F ∈ span ℝ {uᵢuᵢᵀ} ⇒ Tr(RF) = Σ aᵢ q R (uᵢ)
+B133|L1 → L4|theorem|The off-diagonal block counts the mixed channels.|EQ: C A − C A ² = BB†
+B134|L2 → L1|theorem|A gapped Gram limit selects a line; the minimal solution is that line.|EQ: 1 − Tr(Q N Q) ≤ 2η N /δ
+B135|L5 → L0|theorem|Dual transport conserves the pairing, not the Euclidean metric.|EQ: ℓ n+1 z n+1 = ℓ n z n
+B136|L2 → L1|theorem|The eigenline curvature is certified from the spectrum, and the bands sum to zero.|EQ: F b = Σ c≠b [(ℓ b T n r c )(ℓ c T k r b ) − (ℓ b T k r c )(ℓ c T n r b )]/(λ b − λ c )²
+B137|L2 → L5|theorem|Non-normality is connection energy.|EQ: ⅛‖[H, H*]‖² F = Σ {i,j}∈E ‖Dᵢ − A ij D j A ij *‖² F
+B138|L4 → L4|theorem|Join edges force thickness three: C₇[K₄] is not biplanar.|EQ: Θ(Cₙ[K r ]) ≥ 3 (n, r ≥ 4)
+B139|L2 → L5|theorem|A traceless perturbation enters the zeta ledger at second order.|EQ: Z λ = M log(η − Λ) + Σ k≥2 (−1) k−1 Tr X k /k
+B140|L2 → L1|theorem|The projector is Lipschitz while the gap holds; its eigenvectors need not be.|EQ: ‖P′ − P‖ ≤ ℓ(Γ) C Γ ² ε / [2π δ(δ − εC Γ )]
+B141|L4 → L6|measured|A gapped census obeys an area law and ignores the region size.|EQ: N ε ∝ |∂A| (gapped)
+B142|L6 → L6|theorem|The cubic form of the volume metric is its Christoffel data; geodesics close in form.|EQ: Γ ijk = ½ C ijk
+B143|L6 → L3|theorem|Boundary rates split on the smooth divisor and merge at its corner.|EQ: λ max = 1/ε − 1 + O(ε), λ frame ≍ ε −1/2
+B144|L3 → L2|theorem|Gluing keeps the resolvent bound when the coupling is small.|EQ: ‖(z − H A∪B )⁻¹‖ ≤ 2K/δ for Re z ≥ δ
+B145|L3 → L2|theorem|The pseudospectrum of a coupled block bulges like √(ε|μ|), not ε.|EQ: σ ε (J μ ) = {|λ − b| < √(ε|μ| + ε²)}
+B146|L4 → L5|theorem|The permutation coboundary constant of the complete complex is k/3.|EQ: h₁ count (K k , Sym) = k/3 for every k ≥ 4
+B147|L4 → L5|theorem|A cycle’s entropy deficit scales to 2ζ(3).|EQ: ℓ³ D ℓ → 2ζ(3) (ℓ even), ζ(3)/4 (ℓ odd)
+B148|L5 → L5|theorem|Under a tensor product the misses multiply.|EQ: 1 − Φ A⊗B = (1 − Φ A )(1 − Φ B )
+B149|L2 → L2|measured|Apéry’s polynomial sits inside the Catalan transport.|EQ: χ G (λ) = (λ − 1)(λ² − 34λ + 1)
+B150|L6 → L7|theorem|The constant is recovered, not chosen.|EQ: ∂ ν (R + κT) = 0
+B151|L4 → L5|theorem|The offset is the log-odds of empty against full.|EQ: τ A = Σ i ε i = log det(I − C A ) − log det C A = log P(N A = 0)/P(N A = L)
+B152|L4 → L5|theorem|A particle–hole symmetry pins the offset at zero.|EQ: UC A U † = I − C A ⇒ τ A = 0
+B153|L5 → L7|theorem|The offset is a rapidity: τ = 2 artanh a.|EQ: τ = log(m/p) = 2 artanh a, a = (m − p)/(m + p)
+B154|L4 → L5|theorem|One temperature exactly when the entanglement Hamiltonian is the physical one plus a constant.|EQ: Tr(K A δC) = β Tr(h A δC) ∀ traceless δC ⟺ K A − βh A = λI
+B155|L3 → L1|theorem|On the shape sphere the Gram spectrum is cos²ϑ and 1.|EQ: M = diag(cos²ϑ, 1)
+B156|L3 → L5|theorem|No global most-rigid direction on the shape sphere: the poles sum to χ(S²).|EQ: ind(N) + ind(S) = 1 + 1 = 2 = χ(S²)
+B157|L5 → L7|theorem|Knot complements carry an integer record; a mirror-symmetric knot records zero.|EQ: σ ω (K) = sign[(1 − ω)V + (1 − ω̄)Vᵀ]
+B158|L0 → L7|theorem|A large weak value is paid for in success probability.|EQ: p₀|A w |² ≤ ⟨i|A²|i⟩
+B159|L5 → L5|theorem|A path ledger is a potential exactly when every loop is silent.|EQ: ℓ(γ: x → y) = n(y) − n(x) ⟺ ℓ(λ) = 0 for every loop λ
+B160|L2 → L0|theorem|Common time is a covariant generator equivalence; projector geometry cannot set the seconds.|EQ: R † HR − iħR † Ṙ = τ̇(t)H₀ + a(t)I
+B161|L5 → L0|theorem|A hidden preservation shows as a finite return.|EQ: ∃t: 𝓡e t𝓛 Δ ≠ 0 ⟺ ∃j ≤ d T ² − 1: 𝓡𝓛 j Δ ≠ 0
+B162|L5 → L7|theorem|Entropy produced = correlation built + heat exported.|EQ: ΔS S − Σ r β r Q r = ΔI(S:H:C) + Σ r ΔD(ρ r ‖τ r )
+B163|L5 → L7|theorem|A torus knot’s Dirac-time arcs are its eta window.|EQ: N(α) = ½|σ K (e 4πiα )| = ½|ρ(S K , χ e 4πiα )|
+B164|L2 → L7|theorem|A static magnetic zero mode cannot source its own field.|EQ: σ·πψ = 0 ⇒ Re ψ † πψ + ½∇×(ψ † σψ) = 0
+B165|L3 → L7|measured|Tilting the field into the shear trades amplification for stored stress.|EQ: G max = max t ‖e tL̃ ‖² · K = sup Re z>0 Re z ‖(z − L̃)⁻¹‖
+B166|L7 → L0|measured|One ratio, λ/d = 13.96, predicts the vortex growth rates.|EQ: λ/d = 2π/(k max d) = 13.96
+B167|L2 → L7|measured|The dynamo wave is born at an exceptional point.|EQ: κ ≈ 1.853/√δ, δ = α₀* − α₀
+B168|L0 → L7|measured|A constant fit to an evolving target overshoots its campaign mean.|EQ: R(E i , U fit ) ≃ (1/ΔΦ i )∫R(E i , U inst (Φ))dΦ
+B169|L0 → L0|measured|No counting precision separates the evolving-state parameters.|EQ: corr(U₀, ΔU) ≈ −0.99 for every precision profile
+B170|L7 → L7|reading|Russell’s universe is the inverse-cube world.|EQ: v ∝ a⁻¹, T ∝ a² ⟺ U ∝ r⁻², F ∝ r⁻³
+B171|L1 → L2|theorem|The transport is normal in its own metric; its non-normality belongs to the frame.|EQ: A = P W D T P W
+B172|L3 → L5|theorem|The cover keeps a sign the Gram observer cannot see.|EQ: a G = a reg + ½ dσ₃/σ₃
+B173|L7 → L2|theorem|Majorana stars fix the Jordan form of the Weyl operator; Kerr is type D.|EQ: ψ Q (z) = n(z)ᵀ Q n(z)
+B174|L5 → L7|measured|A mirror-fixed object keeps only its even readings.|EQ: ⟨K⟩ N (q⁻¹) = conj ⟨K⟩ N (q)
+B175|L3 → L7|theorem|A boundary that returns nothing is a matched load; the horizon is one.|EQ: I − S b *S b = 4(WV b )* Herm L (WV b )
+B176|L5 → L7|theorem|The outside half of a Hawking pair is thermal and blind to the pair; its offset is ω/T H .|EQ: τ = log P(empty)/P(full) = ħω/k B T H
+B177|L2 → L7|theorem|The ISCO is a spectral wall: a Jordan block where gravity reaches the inverse cube.|EQ: ½V″(r₀) = (r₀ − 6)/(r₀³(r₀ − 3))
+B178|L2 → L5|measured|Climb or swap: how loops permute a family of exceptional points labels the family.|EQ: loop around the first n: (1 2)(3 4) ··· (2n−1 2n)
+B179|L3 → L7|reading|A horizon’s static base and the coplanar wall share one fold normal form; only κ differs.|EQ: ds² = dX²/(4c²X) = dλ²/c²
+B180|L1 → L0|theorem|Fisher information is eight times the shape kinetic energy.|EQ: F Q = 4 g(Ġ, Ġ) = 8K
+B181|L3 → L7|measured|Gravity holds a flat configuration flat: ω² = 2 ∂V/∂w₃.|EQ: ω² = ∂²V/∂σ₃²|₀ = 2 ∂V/∂w₃|₀
+B182|L5 → L7|theorem|Delay is not trapping: a slow return and no return differ only in the limit.|EQ: ẋ = 𝒫 − (κ + a)x + by, ẏ = ax − by
+B183|L2 → L5|theorem|Non-normality has an opposite: the energy of the anti-parallel field.|EQ: ⅛‖H² − H*²‖² F = Σ E ‖D i + A ij D j A ij *‖² F
+B184|L2 → L6|theorem|The two books are the halves of one product: a fixed budget and a signed trace form.|EQ: E⁻ + E⁺ = 2Σ i deg(i)‖D i ‖² = 2‖DA‖² · E⁻ − E⁺ = 2 Re Tr (DA)²
+B185|L1 → L0|theorem|Both books are Born sums over the transport.|EQ: E ∓ e = Σ a,b W ab (λ a ∓ μ b )², W ab = |⟨a|A ij |b⟩|²
+B186|L2 → L2|theorem|The sector flip is a quarter turn, and it swaps the two halves.|EQ: ΓA = i UAU*, U = e −iπΓ/4 · Tr X² + Tr(ΓX)² = 2Tr B²
+B187|L5 → L3|theorem|Odd loops frustrate the opposite; the double cover holds both books as one.|EQ: ker E⁺ ≅ {X : (−1) ℓ(C) W C XW C * = X for every loop C}
+B188|L1 → L7|theorem|Balancing both books on an odd loop needs a third dimension; then the pentagon reaches √5.|EQ: min Σ e p e = (N/2)(1 − cos π/N) in ℂ² · 0 in ℝ³
+B189|L3 → L7|theorem|One scalar edge is one reflecting step.|EQ: E⁻/E⁺ = Γ², Γ = (d i − d j )/(d i + d j ) = tanh(½ ln d i /d j )
+B190|L1 → L1|theorem|Every edge obeys a complementarity relation, P² + V² + L² = 1.|EQ: P e = (‖a‖² − ‖b‖²)/s, V e = (E⁺ − E⁻)/(E⁺ + E⁻), L e ² = 4(‖a‖²‖b‖² − ⟨a,b⟩²)/s²
+B191|L2 → L5|theorem|A constant is invisible to the connection energy; the opposite records it.|EQ: [H + cI, (H + cI)*] = [H, H*] · (H + cI)² − (H + cI)*² = H² − H*² + 4cA
+B192|L4 → L4|theorem|The opposite has a gap exactly when every component holds an odd cycle.|EQ: ⅛‖H² − H*²‖² = dᵀQ w d ≥ λ min (Q w )‖d‖² · λ min (Q w ) = 0 ⇔ a bipartite component
+B193|L3 → L5|theorem|On an odd ring the two books take turns, and together they cut the worst frustration to a quarter.|EQ: min E⁻ = min w 4N(1 − cos((d − 2πw)/N)) · min E⁺: the same with d ↦ d + Nπ
+B194|L3 → L1|theorem|One loop never frustrates a complex subspace field; two incompatible loops do.|EQ: bow tie at a vertex: min E⁻ = 6 − 3√3 · sharing an edge: 4 − 2√2
+B195|L5 → L2|theorem|The two ends of one zeta pencil are the two books.|EQ: K ρ (u) = I − uA ρ + u²(Deg − I) · K(+1) = L⁻, K(−1) = L⁺
+B196|L2 → L5|theorem|A zeta zero leaves the circle exactly when its prime-trace recurrence has a minimal solution.|EQ: t ℓ = c t ℓ−1 − t ℓ−2 , c = λ/√q · minimal solution ⇔ |λ| > 2√q
+B197|L5 → L4|theorem|The triangle’s first prime keeps the cubic record that both books erase.|EQ: ζ φ (u) −1 = 1 − C₃u³ + u⁶, C₃ = 2cos3φ · e₃ = d³ − 3dt² + t³C₃
+B198|L7 → L5|theorem|At a good prime the Frobenius edge keeps a p ² and erases its sign; the twist count keeps it.|EQ: E⁻ p = 4p − a p ², E⁺ p = a p ² · Γ p = a p /(p + 1) = tanh(τ p /2)
+B199|L3 → L3|theorem|One wall where the trace form vanishes: the spinning key, critical damping, the ISCO.|EQ: T² = q(T)I, q = ½(‖Herm T‖² − ‖Skew T‖²) · q = 0, T ≠ 0 ⇔ a nonzero nilpotent
+B200|L3 → L7|derived|Koide’s relation is the balance of the centered books on one plane.|EQ: Q = Σm/(Σ√m)² · h²/s² = 3Q − 1 · (E⁻ W , E⁺ W ) = (2(1 − ρ K ), 2ρ K ) = (1, 1) at Q = ⅔
+B201|L2 → L7|theorem|Along the relaxation flow both books fall, and the total drained is the departure from normality.|EQ: dE⁻/dt = −‖[C, K]‖², dE⁺/dt = −‖CK + KC‖² · 32∫E⁻ dt = ‖K(0)‖² − Σ|λ|²
+B202|L1 → L7|theorem|Both books are blind to which way an edge runs; the resolvent is not.|EQ: E ∓ (Hᵀ) = E ∓ (H)
+B203|L5 → L5|theorem|The book ratios fix the route; the signs fix the endpoint.|EQ: L rec = 2Σ|r j | = 2Σ artanh √(E⁻ j /E⁺ j ) · D end = 2|Σr j |
+B204|L4 → L5|theorem|The boundary sets the sign of the offset: it flips when the two residuals trade places.|EQ: e τ B+x = e τ B s₀/s₁ · protected interior: τ B+x = log(s₀/s₁)
+B205|L5 → L7|measured|Rice–Mele and Kitaev are opposite chains for the self-dual mode.|EQ: Rice–Mele: ν = ½ in odd blocks only · Kitaev: two modes → ½ at every length
+B206|L1 → L4|theorem|Three overlaps of two subspaces, and the books see only the first.|EQ: ρ = (1/k)Σc a , F = ((1/k)Σ√c a )², D = Πc a · D 1/k ≤ F ≤ ρ
+B207|L3 → L7|reading|The doubled Schwarzschild slice reads as the two books of one scalar edge.|EQ: (1 + λ)ψ/2 = 1, (1 − λ)ψ/2 = a/ρ · λ = tanh(½ log ρ/a)

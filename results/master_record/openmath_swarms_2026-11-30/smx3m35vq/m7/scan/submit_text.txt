@@ -1,0 +1,15 @@
+d3 / lmfdb-query. Full table and queries: report.md.
+
+Route: no mcp_connect tool -> MCP JSON-RPC direct to https://mcp.lmfdb.org/mcp (MCP server v1.28.1; Release 1.2.1). www.lmfdb.org/api/ hit a reCAPTCHA after 4 calls; stopped. run_sql caps at 100 rows.
+
+(1) The Atlas cites LMFDB exactly once: B198 "LMFDB 37a1". It verifies: 167 good primes p<1000; a_p (mf_hecke_traces, newform 37.2.a.a) matches my point counts on all 167; max |a_p|/sqrt p = 1.975984 at p=953 (card 1.9760); a_p^2>2p at 25/167 = 0.1497; 1/2-1/pi = 0.1817.
+
+(2) REFUTED, results/DB_AUDIT_2026-11-30.md sec.2: it calls x^2-x+1 = Phi_3; it is Phi_6, LMFDB 2.0.3.1's defining polynomial. v = q^2+q+1 = Phi_3(q), Phi_3 = x^2+x+1. Same field (disc -3), so p=1 mod 3 survives; the identity does not.
+
+(3) Singer sets (21,5,1),(57,8,1),(91,10,1),(1057,33,1),(59293,244,1): v=q^2+q+1, k=q+1, lam=1; every p!=3 has ord_p(q)=3 and p=1 mod 3; 3||v iff q=1 mod 3. LMFDB gives only the framing: 2.0.3.1 unique of disc -3; order-3 characters at exactly 7,13,19,151,4561, none at 5,11,17,23. No difference-set table -> existence out of scope.
+
+(4) Ramanujan: divisor identity and |c_d(n)|<=gcd(d,n) hold (0 violations, d<200); c_91(13)=-12 vs tau(91)=4, so the struck bound is correctly struck.
+
+(5) igp24's saved records match live (4608, 80 classes, 11 fields r1=24..0).
+
+(6) pi-base rev 3e5220e8b1f3: no CAT(0)/curved/hyperbolic property and no topological claim in the Atlas; vp_vnp's CAT(0) material is metric geometry, out of scope.

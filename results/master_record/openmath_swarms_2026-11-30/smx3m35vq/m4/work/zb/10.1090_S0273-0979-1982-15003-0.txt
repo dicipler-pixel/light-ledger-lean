@@ -1,0 +1,30 @@
+Zbl 0496.57005  https://zbmath.org/3782052  (zbMATH id 3782052)
+title:      Three dimensional manifolds, Kleinian groups and hyperbolic geometry
+authors:    Thurston, William P. [thurston.william-p]
+source:     Bull. Am. Math. Soc., New Ser. 6, 357-379 (1982).
+year:       1982 | journal article | English | database Zbl
+MSC 2020:   57N10 (primary) Topology of general \(3\)-manifolds [msc2010]
+            57Mxx General low-dimensional topology
+            51M10 Hyperbolic and elliptic geometries (general) and generalizations
+            30F40 Kleinian groups (aspects of compact Riemann surfaces and uniformization)
+keywords:   Haken 3-manifold; essential, nonboundary-parallel torus; Dehn surgery; Smith conjecture; mapping class group of hyperbolic 3-manifolds; fundamental group of Haken 3-manifolds; limits of Kleinian groups; Poincare conjecture
+links:      doi 10.1090/S0273-0979-1982-15003-0 https://doi.org/10.1090/S0273-0979-1982-15003-0
+references: 29, 22 of them matched to zbMATH documents
+
+[review by Jean-Pierre Otal (Toulouse) (2013), English]
+This paper is the written version of a talk that Thurston gave at the AMS Symposium on the Mathematical Heritage of Henri Poincaré held at Bloomington in April 1980.
+It is a Research announcement. [Before 1978 the Bulletin of the AMS did not accept Research announcements longer than 100 lines. For this reason, Thurston could not submit there his preprint about surface diffeomorphisms [Th7] which dates back to 1976 and which is written in the same informal style as this one.
+After a couple of refusals, he stopped trying to publish it and expected until 1988 to do so (see the introduction to [Th7]).]
+
+In his ``Analysis Situs'' paper, Poincaré introduces simplicial homology and the fundamental group, with the aim of finding invariants which could distinguish 3-manifolds.
+He concludes the Vth complement [P] discussing the question:
+Is any simply connected closed 3-manifold homeomorphic to the 3-sphere? This question, often understood as a conjecture, motivated much of the development of 3-dimensional topology.
+At the beginning of his paper Thurston proposes, ``fairly confidently'', his Geometrization Conjecture: \textit{The interior of any compact 3-manifold has a canonical decomposition into pieces that carry a geometric structure.}
+By Kneser and Milnor any orientable compact 3-manifold is homeomorphic to the connected sum of manifolds which are either irreducible or homeomorphic to a sphere bundle over \(S^1\). By Jaco-Shalen and Johannson any orientable irreducible 3-manifold can be decomposed along a disjoint union of embedded tori into pieces that are atoroidal or Seifert-fibered (see in [Bon2] the corresponding statement for non-orientable manifolds).
+Saying that a manifold carries a \textit{geometric structure} means that it has a complete Riemannian metric which is locally modelled on one of the eight geometries (which are introduced in Section 4 of the paper): the constant curvature ones \({\mathbb H}^3\), \({\mathbb S}^3\), \({\mathbb R} ^3\), the Seifert-fibered ones \(\widetilde{\mathrm{PSL}(2,{\mathbb R})}\), \({\mathbb H} ^2\times {\mathbb R}\), \({\mathbb S}^2\times {\mathbb R}\), \(\mathrm{Nil}\) and \(\mathrm {Sol}\).
+The pieces which are referred to in the Geometrization Conjecture are the pieces of the Jaco-Shalen-Johannson decomposition; more precisely, all the pieces except those which one needs to keep undecomposed any component of the sphere decomposition which is a torus bundle over \(S^1\) with Anosov monodromy, since those bundles carry a Sol-geometry.
+This conjecture contains the Poincaré Conjecture as a very special case.
+But the main difference with the Poincaré Conjecture is that the Geometrization Conjecture proposes a global vision of \textit{all} compact 3-manifolds. Furthermore, the geometric structure on a given 3-manifold when it exists is often unique, up to isometry; consequently, all the Riemannian invariants of the geometric structure on a 3-manifold like the volume, the diameter, the length of the shortest clo
+… (64642 characters in all; --full prints everything)
+
+zbMATH Open data, CC BY-SA 4.0 unless the record names another licence; a review is by the reviewer named above.

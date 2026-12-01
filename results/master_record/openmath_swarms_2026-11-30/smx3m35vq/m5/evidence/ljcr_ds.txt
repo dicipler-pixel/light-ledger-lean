@@ -1,0 +1,30 @@
+$ python3 .skill/ljcr-query/scripts/ljcr.py ds 21 5 1 --sets
+(21,5,1) difference sets (n = k - lambda = 4); 1 abelian group of order 21, 1 listed:
+  [21]           All: exists, all known up to equivalence; 1 set stored  -- (2,4) Singer
+    0: {0, 1, 4, 14, 16}
+    checked here: the set shown satisfies the difference equation
+Groups are given by invariant factors ([2,8] is Z2 x Z8). Source: La Jolla Difference Sets Repository, commit e936aab, https://doi.org/10.5281/zenodo.10775931 (CC BY 4.0; ljcr.py source ds).
+$ python3 .skill/ljcr-query/scripts/ljcr.py ds 57 8 1 --sets
+(57,8,1) difference sets (n = k - lambda = 7); 1 abelian group of order 57, 1 listed:
+  [57]           All: exists, all known up to equivalence; 1 set stored  -- (2,7) Singer
+    0: {0, 1, 5, 7, 17, 35, 38, 49}
+    checked here: the set shown satisfies the difference equation
+Groups are given by invariant factors ([2,8] is Z2 x Z8). Source: La Jolla Difference Sets Repository, commit e936aab, https://doi.org/10.5281/zenodo.10775931 (CC BY 4.0; ljcr.py source ds).
+$ python3 .skill/ljcr-query/scripts/ljcr.py ds 91 10 1 --sets
+(91,10,1) difference sets (n = k - lambda = 9); 1 abelian group of order 91, 1 listed:
+  [91]           All: exists, all known up to equivalence; 1 set stored  -- (2,9) Singer
+    0: {0, 1, 3, 9, 27, 49, 56, 61, 77, 81}
+    checked here: the set shown satisfies the difference equation
+Groups are given by invariant factors ([2,8] is Z2 x Z8). Source: La Jolla Difference Sets Repository, commit e936aab, https://doi.org/10.5281/zenodo.10775931 (CC BY 4.0; ljcr.py source ds).
+$ python3 .skill/ljcr-query/scripts/ljcr.py ds 1057 33 1 --sets
+(1057,33,1) difference sets (n = k - lambda = 32); 1 abelian group of order 1057, 1 listed:
+  [1057]         All: exists, all known up to equivalence; 1 set stored  -- (2,32) Singer
+    0: {0, 12, 92, 96, 151, 154, 174, 175, 226, 286, 300, 335, 343, 354, 453, 459, 499, 501, 530, 540, 566, 596, 603, 630, 718, ...}
+    checked here: the set shown satisfies the difference equation
+Groups are given by invariant factors ([2,8] is Z2 x Z8). Source: La Jolla Difference Sets Repository, commit e936aab, https://doi.org/10.5281/zenodo.10775931 (CC BY 4.0; ljcr.py source ds).
+$ python3 .skill/ljcr-query/scripts/ljcr.py ds 59293 244 1 --sets
+(59293,244,1) difference sets (n = k - lambda = 243); 1 abelian group of order 59293, 1 listed:
+  [59293]        Yes: exists; 1 set stored  -- (2,243) Singer
+    0: {0, 974, 1234, 1964, 2381, 2908, 2922, 2986, 3253, 3397, 3575, 3619, 3702, 3970, 4694, 4792, 4994, 5683, 5892, 6359, 6379...}
+    checked here: the set shown satisfies the difference equation
+Groups are given by invariant factors ([2,8] is Z2 x Z8). Source: La Jolla Difference Sets Repository, commit e936aab, https://doi.org/10.5281/zenodo.10775931 (CC BY 4.0; ljcr.py source ds).

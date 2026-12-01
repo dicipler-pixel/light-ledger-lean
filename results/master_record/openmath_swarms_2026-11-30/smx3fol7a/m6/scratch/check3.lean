@@ -1,0 +1,17 @@
+import Mathlib
+#check Fintype.sum_subset
+#check Finset.card_image_le
+#check Finset.sum_le_sum
+#check Finset.sum_sub_distrib
+#check Finset.sum_sub_distrib
+#check Finset.sum_add_distrib
+#check Nat.cast_sum
+#check Int.ofNat_sum
+#check Finset.sum_nonneg
+#check Finset.sum_le_sum_of_subset_of_nonneg
+#check Nat.sub_add_cancel
+#check Finset.sum_const_zero
+#check Finset.sum_const_nat
+#check Nat.cast_id
+#check Int.natCast_sum
+#check Finset.sum_boole

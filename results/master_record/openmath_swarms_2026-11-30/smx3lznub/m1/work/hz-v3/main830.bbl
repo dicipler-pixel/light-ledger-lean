@@ -1,0 +1,95 @@
+\begin{thebibliography}{10}
+
+\bibitem{BakerHarmanPintz2001}
+R.~C. Baker, G.~Harman, and J.~Pintz.
+\newblock The difference between consecutive primes, {II}.
+\newblock {\em Proc. London Math. Soc. (3)}, 83(3):532--562, 2001.
+
+\bibitem{BFR}
+J.~Balogh, Z.~F\"uredi, and S.~Roy.
+\newblock An upper bound on the size of {S}idon sets.
+\newblock {\em Amer. Math. Monthly}, 130(5):437--445, 2023.
+
+\bibitem{Bose1942}
+R.~C. Bose.
+\newblock An affine analogue of {S}inger's theorem.
+\newblock {\em J. Indian Math. Soc. (N.S.)}, 6:1--15, 1942.
+
+\bibitem{CHO}
+D.~Carter, Z.~Hunter, and K.~O'Bryant.
+\newblock On the diameter of finite {S}idon sets.
+\newblock {\em Acta Math. Hungar.}, 175(1):108--126, 2025.
+
+\bibitem{Chowla1944}
+S.~Chowla.
+\newblock Solution of a problem of {E}rd\"os and {T}uran in additive-number theory.
+\newblock {\em Proc. Nat. Acad. Sci. India Sect. A}, 14:1--2, 1944.
+
+\bibitem{OptimizationConstants}
+D.~Davis, P.~Ivanisvili, T.~Tao, and contributors.
+\newblock Optimization constants in mathematics.
+\newblock GitHub repository, 2026.
+
+\bibitem{Erdos1981}
+P.~Erd\H{o}s.
+\newblock Some problems and results on additive and multiplicative number theory.
+\newblock In {\em Analytic number theory ({P}hiladelphia, {P}a., 1980)}, volume 899 of {\em Lecture Notes in Math.}, pages 171--182. Springer, Berlin-New York, 1981.
+
+\bibitem{Erdos1982}
+P.~Erd\H{o}s.
+\newblock Some new problems and results in number theory.
+\newblock In {\em Number theory ({M}ysore, 1981)}, volume 938 of {\em Lecture Notes in Math.}, pages 50--74. Springer, Berlin-New York, 1982.
+
+\bibitem{Erdos1994}
+P.~Erd\H{o}s.
+\newblock Some problems in number theory, combinatorics and combinatorial geometry.
+\newblock {\em Math. Pannon.}, 5(2):261--269, 1994.
+
+\bibitem{ErdosTuran1941}
+P.~Erd\H{o}s and P.~Tur\'an.
+\newblock On a problem of {S}idon in additive number theory, and on some related problems.
+\newblock {\em J. London Math. Soc.}, 16:212--215, 1941.
+
+\bibitem{Erdos1989}
+P.~Erd{\H o}s.
+\newblock Some problems and results on combinatorial number theory.
+\newblock In {\em Graph theory and its applications: {E}ast and {W}est ({J}inan, 1986)}, volume 576 of {\em Ann. New York Acad. Sci.}, pages 132--145. New York Acad. Sci., New York, 1989.
+
+\bibitem{Green100Problems}
+B.~Green.
+\newblock 100 open problems.
+\newblock Available at \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf}, 2026.
+\newblock Most recent update: Jan 2026.
+
+\bibitem{Guy2004}
+R.~K. Guy.
+\newblock {\em Unsolved problems in number theory}.
+\newblock Problem Books in Mathematics. Springer-Verlag, New York, third edition, 2004.
+
+\bibitem{Lindstrom}
+B.~Lindstr\"om.
+\newblock An inequality for {$B\sb{2}$}-sequences.
+\newblock {\em J. Combinatorial Theory}, 6:211--212, 1969.
+
+\bibitem{OBryantSize}
+K.~O'Bryant.
+\newblock On the size of finite {S}idon sets.
+\newblock {\em Ukrainian Math. J.}, 76(8):1352--1368, 2025.
+
+\bibitem{Sidon1932}
+S.~Sidon.
+\newblock Ein {S}atz \"uber trigonometrische {P}olynome und seine {A}nwendung in der {T}heorie der {F}ourier-{R}eihen.
+\newblock {\em Math. Ann.}, 106(1):536--539, 1932.
+
+\bibitem{Singer1938}
+J.~Singer.
+\newblock A theorem in finite projective geometry and some applications to number theory.
+\newblock {\em Trans. Amer. Math. Soc.}, 43(3):377--385, 1938.
+
+\bibitem{ErdosForum30}
+T.~Tao.
+\newblock Comment on {Erd{\H{o}}s Problem \#30}.
+\newblock \emph{Erd{\H{o}}s Problems}.
+\newblock February 17, 2026. Accessed July 5, 2026.
+
+\end{thebibliography}

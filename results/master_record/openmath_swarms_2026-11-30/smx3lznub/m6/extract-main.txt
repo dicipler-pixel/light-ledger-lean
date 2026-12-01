@@ -1,0 +1,281 @@
+2
+B_{2}
+-sets, and Babcock sets) have a vast literature: the annotated bibliography 
+[
+24
+]
+ has almost 200 works, and a new version will appear shortly with over 400.
+
+
+
+
+
+
+The fundamental problem is to bound the diameter in terms of the cardinality of finite Sidon sets. Our headline result is the following explicit bound:
+
+{corollary}
+[The minimum diameter of a Sidon set]
+
+If 
+𝒜
+{\cal A}
+ is a Sidon set with 
+k
+≥
+2
+k\geq 2
+ elements, then
+
+
+
+
+
+
+
+
+diam
+⁡
+(
+𝒜
+)
+≥
+k
+2
+​
+(
+1
+1
++
+0.945
+/
+k
+−
+0.945
+k
+)
+−
+1
+≥
+k
+2
+−
+1.89
+​
+k
+3
+/
+2
+.
+\diam({\cal A})\geq k^{2}\left(\frac{1}{1+0.945/\sqrt{k}}-\frac{0.945}{\sqrt{k}}\right)-1\geq k^{2}-1.89\,k^{3/2}.
+
+
+
+
+
+
+If 
+𝒜
+⊆
+[
+1
+,
+N
+]
+{\cal A}\subseteq[1,N]
+ is a Sidon set, then
+
+
+
+
+
+
+
+
+|
+𝒜
+|
+≤
+N
+1
+/
+2
++
+0.945
+​
+N
+1
+/
+4
++
+0.447
+.
+|{\cal A}|\leq N^{1/2}+0.945\,N^{1/4}+0.447.
+
+
+
+
+
+
+In the case where 
+k
+k
+ is sufficiently large, we improve our numbers slightly:
+
+{corollary}
+
+If 
+𝒜
+⊆
+[
+1
+,
+N
+]
+{\cal A}\subseteq[1,N]
+ is a Sidon set with 
+k
+≥
+483
+k\geq 483
+ elements, then 
+diam
+⁡
+(
+𝒜
+)
+≥
+k
+2
+−
+1.88607
+​
+k
+3
+/
+2
+\diam({\cal A})\geq k^{2}-1.88607\,k^{3/2}
+ and 
+k
+≤
+N
+1
+/
+2
++
+0.94304
+​
+N
+1
+/
+4
++
+0.44466
+k\leq N^{1/2}+0.94304\,N^{1/4}+0.44466
+.
+
+The previous asymptotically best lower bound on the diameter was the non-explicit
+
+
+
+
+
+
+
+
+diam
+⁡
+(
+𝒜
+)
+≥
+k
+2
+−
+1.98183
+​
+k
+3
+/
+2
+−
+O
+⁡
+(
+k
+)
+\diam({\cal A})\geq k^{2}-1.98183\,k^{3/2}-O(k)
+
+
+
+
+
+
+found in 
+[
+7
+]
+. While this paper was in preparation, Hou and Zhao 
+[
+19
+]
+ announced an improvement to
+
+
+
+
+
+
+
+
+|
+𝒜
+|
+≤
+N
+1
+/
+2
++
+0.9435
+​
+N
+1
+/
+4
++
+O
+⁡
+(
+1
+)
+.
+|{\cal A}|\leq N^{1/2}+0.9435\,N^{1/4}+O(1).
+
+
+
+
+
+
+
+
+
+
+Define 
+b
+k
+b_{k}
+ to be the largest number such that there is a Sidon set 
+𝒜
+{\cal A}
+ with 
+k
+k
+ elements and 
+diam
+⁡
+(
+𝒜
+)
+=
+k
+2

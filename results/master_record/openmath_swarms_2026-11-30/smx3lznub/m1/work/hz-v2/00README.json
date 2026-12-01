@@ -1,0 +1,21 @@
+{
+   "sources" : [
+      {
+         "usage" : "toplevel",
+         "filename" : "main__8_.tex"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sidon_certificate_8kernel.py"
+      },
+      {
+         "usage" : "ignore",
+         "filename" : "sidon_numerical_search.py"
+      }
+   ],
+   "spec_version" : 1,
+   "texlive_version" : "2025",
+   "process" : {
+      "compiler" : "pdflatex"
+   }
+}

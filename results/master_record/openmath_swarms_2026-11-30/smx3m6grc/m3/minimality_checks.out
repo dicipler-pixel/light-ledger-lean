@@ -1,0 +1,21 @@
+without p injectivity: p_injective=False, left_cancels=True
+  first root/length collision: ((0, 0), (0, 1), (2, 2))
+without left cancellation: p_injective=True, left_cancels=False
+  first root/length collision: ((1, 0), (1, 1), (1, 1))
+delete exact nonzero-difference hypothesis: D=(0, 1, 2, 3), pi=(0, 1, 0, 1), K=(0, 2)
+  map_zero=True, additive=True, hrep=False
+  nonzero difference counts={2: 4}
+  equal-projection pairs=8, natural-arithmetic RHS=5, formula=False
+delete additivity: D=(1, 2), pi=(0, 0, 1, 0), K=(0, 1, 3)
+  map_zero=True, additive=False, hrep=True
+  nonzero difference counts={1: 1, 3: 1}
+  equal-projection pairs=2, natural-arithmetic RHS=4, formula=False
+delete zero preservation (and additivity): D=(0, 1), pi=(1, 1, 1, 1), K=()
+  map_zero=False, additive=False, hrep=True
+  nonzero difference counts={}
+  equal-projection pairs=4, natural-arithmetic RHS=1, formula=False
+pointwise hrep is stronger than necessary: D=(0, 1, 2, 3), pi=(0, 1, 0, 1, 0, 1, 0, 1, 0, 1), K=(0, 2, 4, 6, 8)
+  map_zero=True, additive=True, hrep=False
+  nonzero difference counts={2: 2, 4: 0, 6: 0, 8: 2}
+  equal-projection pairs=8, natural-arithmetic RHS=8, formula=True
+All explicit finite-model assertions passed. No ATP/SZS claim.

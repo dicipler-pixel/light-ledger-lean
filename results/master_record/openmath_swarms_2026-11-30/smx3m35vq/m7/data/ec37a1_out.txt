@@ -1,0 +1,13 @@
+LMFDB mf_hecke_traces, orbit 33554469 (37.2.a.a), n<1000: 258 rows, n in [1,997]
+good primes p<1000 (p != 37): 167 ; present in LMFDB: 167
+LMFDB a_p vs brute-force count      : 0 mismatches over 167 primes
+Legendre-sum a_p vs brute force     : 0 mismatches over 167 primes
+first a_p (p: LMFDB / count / Legendre): [(2, -2, -2, -2), (3, -3, -3, -3), (5, -2, -2, -2), (7, -1, -1, -1), (11, -5, -5, -5), (13, -2, -2, -2), (17, 0, 0, 0), (19, 0, 0, 0)]
+
+--- card B198 numbers recomputed over all 167 good primes p<1000 ---
+max |a_p|/sqrt(p) = 1.975984 at p=953 (a_p=61)      card 1.9760   MATCH
+share a_p^2 > 2p  = 25/167 = 0.14970               card 0.1497   MATCH
+(for the record, share a_p<0 = 81/167 = 0.48503 - this is NOT the card's statistic)
+1/2 - 1/pi = 0.181690                            card 0.1817   MATCH
+primes with a_p^2 = 2p: [2]
+Hasse |a_p| < 2 sqrt(p) everywhere: True ; max attained at p=953

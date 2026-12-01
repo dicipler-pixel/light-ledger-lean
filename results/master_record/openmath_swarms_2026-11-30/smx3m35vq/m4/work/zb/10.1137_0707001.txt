@@ -1,0 +1,12 @@
+Zbl 0198.47201  https://zbmath.org/3316431  (zbMATH id 3316431)
+title:      The rotation of eigenvectors by a perturbation. III
+authors:    Davis, Chandler [davis.chandler]; Kahan, W. M. [kahan.william-m]
+source:     SIAM J. Numer. Anal. 7, 1-46 (1970).
+year:       1970 | journal article | English | database Zbl
+MSC 2020:   none
+keywords:   functional analysis
+links:      doi 10.1137/0707001 https://doi.org/10.1137/0707001
+
+No review or summary in zbMATH Open for this document.
+
+zbMATH Open data, CC BY-SA 4.0 unless the record names another licence; a review is by the reviewer named above.

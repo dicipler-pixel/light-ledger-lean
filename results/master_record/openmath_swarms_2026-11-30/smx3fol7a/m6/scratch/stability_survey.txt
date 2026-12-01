@@ -1,0 +1,1024 @@
+On q-analogues and stability theorems
+Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa
+Weiner
+
+
+     Abstract. In this survey recent results about q-analogues of some clas-
+     sical theorems in extremal set theory are collected. They are related to
+     determining the chromatic number of the q-analogues of Kneser graphs.
+     For the proof one needs results on the number of 0-secant subspaces
+     of point sets, so in the second part of the paper recent results on the
+     structure of point sets having few 0-secant subspaces are discussed. Our
+     attention is focussed on the planar case, where various stability results
+     are given.
+     Mathematics Subject Classification (2010). 05D05, 05B25.
+     Keywords. q-analogues, Erdős-Ko-Rado theorem, q-Kneser graph, chro-
+     matic number, blocking set, stability results.
+
+
+
+
+1. Introduction
+In many branches of mathematics certain structures that have a numerical
+parameter (for example the size, or order of the structure) are studied. The
+first question is to bound the value of this parameter, the second is to find
+examples meeting the bound. Quite often the extremal examples are unique
+or one can classify them. A stability theorem says that when a structure is
+“close” to being extremal, then it can be obtained from an extremal one by
+changing it a little bit. In some cases we can get a clearer picture of the
+spectrum of the possible values of the numerical parameter by finding (or
+classifying) the second, third, ... extremal values of the numerical parameter.
+
+
+The European Union and the European Social Fund have provided financial support to the
+project under the grant agreement no. TÁMOP 4.2.1./B-09/KMR-2010-0003. The third
+author gratefully acknowledges this support. The fourth author was partly supported by
+OTKA Grant K 81310. The first an fourth authors were partly supported by the ERC
+project No. 227701 DISCRETECONT.
+2   Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+1.1. Stability results in extremal graph theory
+Let us first discuss some stability results in extremal graph theory, since this
+is the guiding model for such problems. This is not a complete survey at all,
+for a more complete one, see Simonovits [56].
+      The first results in extremal graph theory were about graphs containing
+no complete graphs on p + 1 vertices as a subgraph. Complete graphs on p + 1
+vertices will be denoted by Kp+1 . The maximum number of edges in a Kp+1 -
+free graph was determined by Turán in the fourties [68]. He also proved that
+his upper bound is attained if and only if the graph is the so-called Turán
+graph T (n, p). This graph has n vertices, the vertices are partitioned in p
+almost equal classes and there is an edge between any two points in different
+classes. Here almost equal means that the sizes of the classes are either bn/pc
+or dn/pe. The Turán graph has roughly n2 − p n/p       ∼ (1 − p1 ) n2 edges. The
+                                                                    
+                                                    2
+exact number of edges of the Turán graph will be denoted by t(n, p). The
+particular case p = 2 of Turán’s theorem was already discovered in 1907 by
+Mantel. It says that a triangle-free graph on n vertices has at most bn2 /4c
+edges and in case of equality the graph is bipartite with almost equal classes.
+Turán’s results were founding the field of extremal graph theory. Zykov re-
+discovered Turán’s theorem in the late fourties. The following theorem shows
+the stability of Turán graphs.
+Theorem 1.1. (Erdős–Simonovits, see [56], first stability theorem) For every
+ε > 0 there is a δ > 0 and a threshold n(ε) such that if n > n(ε), and the
+graph Gn on n vertices does not contain a Kp+1 and the number of edges
+of Gn is greater than t(n, p) − δn2 , then Gn can be obtained from T (n, p) by
+changing (deleting and/or adding) at most εn2 edges.
+      Instead of the complete graph there is a similar theorem for any excluded
+subgraph H whose chromatic number is p + 1 (p ≥ 2). We will concentrate on
+the simplest case p = 2, that is the case of Mantel’s theorem, and try to see
+what type of questions were posed (and answered) in extremal graph theory.
+One natural question is about the number of triangles. Rademacher proved
+                                                              2
+that when a graph Gn on n vertices contains t(n, 2)+1 = b n4 c+1 edges, then
+it contains at least bn/2c triangles. Then Erdős [21, 22] proved that there is
+a positive constant c1 so that there is an edge which is contained in c1 n
+triangles. He also proved the existence of another constant c2 > 0, such that
+a graph Gn with t(n, 2) + k edges, k < c2 n, has at least kbn/2c triangles.
+The exact value of c2 , which is 1/2, was found by Lovász and Simonovits
+[47, 48]. Finding a bound for the number of triangles is also meaningful if the
+graph Gn has fewer edges than the bipartite Turán graph T (n, 2). Erdős [23]
+proved that when Gn has bn2 /4c − ` edges and contains at least one triangle
+then it contains at least bn/2c − ` − 1 triangles. Another natural question is
+to determine a bound on ` so that a graph Gn having bn2 /4c − ` edges and
+containing no triangles should be bipartite. It is not difficult to show that
+for ` < bn/2c − 1 this is the case. This is a particular case of some results of
+Hanson and Toft [38]. More generally, it can be asked how many edges should
+                    On q-analogues and stability theorems                      3
+
+be deleted from a triangle-free graph to obtain a bipartite graph. Answers
+can be found in Erdős, Győri, and Simonovits [26]. Under additional local
+conditions on the graph Gn on n vertices one can obtain sharp results for
+the global structure of the graph. For example, Gallai proved that when Gn
+is triangle-free and the minimum degree is greater than 2n/5, then Gn must
+be bipartite.
+1.2. Stability results in finite geometry
+In light of the previous results some classical theorems in finite geometry can
+also be considered as stability theorems. Usually they are called Segre type
+theorems by finite geometers. Also here this is not intended to be a complete
+survey. This means that we do not give the full history of the problems, just
+the starting point and the best results.
+      The Segre type stability theorems in finite geometry are one-sided in
+the sense that one assumes that the numerical parameter (typically the size
+of the set) is either smaller or larger than in case of the extremal examples
+and only deletion or addition of points is allowed (but not both) when we
+modify a nearly extremal point set to obtain an extremal one. In some cases
+we try to generalize the stability theorems given here in the spirit of the
+Erdős–Simonovits stability theorem.
+      Let us begin with some definitions and notation. The finite field with
+q elements (q = ph , p prime) will be denoted by GF(q). We denote the
+projective (resp. affine) plane coordinatized over GF(q) by PG(2, q) (resp.
+AG(2, q)). We say that the line ` is an i-secant of a point set B, if ` contains
+exactly i points of B. A 0-secant is also called a skew line or an external line
+(to B) and a 1-secant is called a tangent line.
+      Let us continue with the classical example in finite geometry: Segre’s
+theory of arcs, see [54, 55, 41]. An arc is a set of points no three of which are
+collinear. Using combinatorial arguments Bose proved that an arc in PG(2, q)
+can have at most q + 1 or q + 2 points according as q is odd or even. These
+values can be attained, a famous theorem of Segre shows that (q + 1)-arcs in
+PG(2, q), q odd are curves of degree two. For q even, one can add a point, the
+nucleus, to any (q + 1)-arc, thus obtaining a (q + 2)-arc. Very often (q + 1)-
+arcs are called ovals, (q + 2)-arcs are called hyperovals. For q even, there are
+nonisomorphic hyperovals if q > 8.
+      Then Segre went on to study nearly extremal arcs and proved the fol-
+lowing stability theorem.
+                                                                          √
+Theorem 1.2. (Segre [55]) If A is an arc in PG(2, q) with |A| ≥ q − q + 1
+                                 √
+when q is even and |A| ≥ q − q/4 + 7/4 when q is odd, then A is contained
+in an arc of maximum size (that is, in an oval or hyperoval).
+      There are several improvements on Segre’s bound, see Thas [66], Voloch
+[69, 70]. The result is sharp when q is an even square, see [18, 27, 10]. A
+complete bibliography can be found for example in Hirschfeld [41] or [42]. The
+paper of Hirschfeld and Korchmáros [42] also contains a beautiful stability
+type improvement of Segre’s theorem for q even.
+4   Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+Theorem 1.3. (Hirschfeld and Korchmáros [42]) For q even, let A be an arc
+                       √                √
+in PG(2, q) with q − 2 q + 5 < |A| < q − q + 1. Then A is contained in an
+                        √
+arc of size q + 2 or q − q + 1.
+      Besides arcs, other well-studied objects in finite geometry are blocking
+sets. A blocking set is a point set intersecting each line. It is called minimal
+when no proper subset of it is a blocking set. It is easy to see that the smallest
+blocking sets of projective planes are lines.
+      Using combinatorial arguments Bruen proved that the second smallest
+examples of minimal blocking sets of PG(2, q) (and more generally, planes
+                                 √
+of order q) have at least q + q + 1 points. When q is a square, minimal
+blocking sets of this size exist; they are the points of a Baer subplane, that
+                        √
+is a subplane of order q. In general, minimal blocking sets of size 23 (q + 1)
+of PG(2, q) always exist if q is odd, see [5]. Similarly, in PG(2, q) there are
+minimal blocking sets of size 32 q + 1, when q is even, see [5].
+      There are lots of interesting results on blocking sets, for a survey see [5]
+and [58]. Many of them concentrate on small blocking sets of PG(2, q), these
+are blocking sets whose cardinality is less than 23 (q + 1). In some cases small
+minimal blocking sets are characterized.
+Theorem 1.4. (1) (Blokhuis, [4]) If q = p prime, then the small minimal
+     blocking sets in PG(2, p) are lines;
+ (2) (Szőnyi, [59]) If q = p2 , p prime, then the small minimal blocking sets
+     in PG(2, p2 ) are lines and Baer subplanes;
+ (3) (Polverino, [53]) If q = p3 , p prime, then small minimal blocking sets in
+     PG(2, p3 ) have size q + 1 = p3 + 1, p3 + p2 + 1 or p3 + p2 + p + 1 and
+     they are unique.
+     In general, it is known that the sizes of small minimal blocking sets can
+take only certain values.
+Theorem 1.5. (Szőnyi, [59]) The size of a small minimal blocking set in
+PG(2, q), q = ph , p prime, is 1 modulo p.
+     There are important improvements on the above result, see Sziklai [57].
+
+
+2. q-analogues
+In extremal combinatorics, the q-analogues of questions about sets and sub-
+sets are questions about vector spaces and subspaces. For the set case we
+denote   the set of k-element subsets of an n-element sets X by X k ; it has size
+ n
+   
+     .
+ k   For a prime  power q, and  an n-dimensional vector  space V over GF(q),
+let Vk denote the family of k-subspaces of V . This collection has size nk q ,
+                                                                            
+
+where
+                                    k−1
+                                       Y q n−i − 1
+                                n
+                                    =
+                                k q i=0 q k−i − 1
+is the Gaussian (or q-binomial) coefficient. We shall omit the subscript q since
+it causes no ambiguity.
+                     On q-analogues and stability theorems                          5
+
+2.1. The set case
+In 1961, Erdős, Ko and Rado [24] proved that if F is a k-uniform         intersecting
+family of subsets of an n-element set X, then |F| ≤ n−1
+                                                                    
+                                                             k−1      when    2k ≤ n.
+Furthermore they proved that if 2k + 1 ≤ n, then equality holds if and
+only if F is the family of all subsets containing a fixed element x ∈ X. A
+set system F is called r-wise t-intersecting if for all F1 , . . . , Fr ∈ F we have
+|F1 ∩· · ·∩Fr | ≥ t. For r = 2 and t = 1 the system is simply called intersecting.
+      Note that the non-uniform version of the EKR-theorem is an exercise:
+if F is an intersecting set system on an n-element set, then |F| ≤ 2n−1 .
+Indeed, pair each subset A with its complement. Since F is intersecting, F
+can contain at most one element from each pair, hence it can contain at most
+half of the subsets. Of course, taking all subsets containing a fixed element
+gives an intersecting set system of size 2n−1 . The same       argument      works in
+the k-uniform case for n = 2k and shows |F| ≤ 21 2k            2k−1
+                                                                     
+                                                       k   =    k−1     .
+      For any family F of sets the covering number τ (F) is the minimum size
+of a set that meets all F ∈ F. The result of Erdős, Ko and Rado states that to
+obtain an intersecting family of maximum size, one has to consider a family
+with τ (F) = 1 when 2k + 1 ≤ n.
+      There are several versions of the Erdős, Ko, Rado theorem: it was ex-
+tended to t-intersecting uniform set systems (see Deza [16]), r-wise intersect-
+ing set systems (see Frankl [28]). For a survey of this type of results, see
+Frankl [31] or Tokushige [67].
+      Hilton and Milner determined the maximum size of an intersecting fam-
+ily with τ (F) ≥ 2.
+
+Theorem 2.1. (Hilton and Milner [40]) Let F ⊂ X
+                                                          
+                                                        k   be a k-uniform in-
+tersecting family  with k ≥  2,  n  ≥  2k +  1 and   τ (F)   ≥ 2. Then |F| ≤
+ n−1      n−k−1
+              
+ k−1 −     k−1    + 1. The families achieving that size are
+     (i) for any k-subset F and x ∈ X \ F the family
+
+                                    X
+                                        
+                     {F } ∪ {G ∈    k       : x ∈ G, F ∩ G 6= ∅},
+
+     (ii) if k = 3, then for any 3-subset S the family
+
+                                    X
+                                        
+                             {F ∈   3       : |F ∩ S| ≥ 2}.
+
+      In the set case the Kneser graph Kn:k has vertex set X
+                                                              
+                                                             k , where X is
+an n-element set. Two vertices are adjacent iff the corresponding k-sets are
+disjoint. Of course, for n < 2k the Kneser-graphs are just cocliques. Note
+that K5:2 is the Petersen graph.
+6   Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+                                             u
+                                           Z
+                                               Z
+                                             u
+                                                  Z
+                                                    Z
+                          u
+                                          B          Z Zu
+                          B PPu  B                 u
+                          P                               
+                                                     
+                           B         Z  B       
+                                      Z                    
+                             B            Z    B
+                                       u      ZBu
+                                                         
+                               B        Z              
+                                 B              S
+                                                  S 
+                                  Bu
+                                                   Su
+
+
+                                    Figure 1
+     It is surprisingly difficult to determine the chromatic number of Kneser-
+graphs for n ≥ 2k.
+
+Theorem 2.2. (Lovász [46]) For n = 2k + r, r ≥ 0, the chromatic number of
+Kn:k is r + 2.
+
+     The proof uses topological methods. Simpler proofs are available now,
+see Bárány [1], Greene [37]. Recently an elementary (that is: not topological)
+proof was found by Matoušek [49].
+
+2.2. Vector spaces
+The vertex set of the q-Kneser graph qKn:k is Vk , where V is an n-dimensional
+                                              
+
+vector space over GF (q). Two vertices of qKn:k are adjacent if and only if
+the corresponding k-subspaces are disjoint (i.e., meet in 0).
+      In 1975, Hsieh [43] proved the q-analogue of the theorem of Erdős, Ko
+and Rado for 2k + 1 ≤ n. Greene and Kleitman [36] found an elegant proof
+for the case where k | n, settling the missing n = 2k case. Combining their
+results
+n−1 gives that the size of a maximum size coclique in qKn:k is at most
+ k−1 for n ≥ 2k. Hsieh’s proof also showed that for n ≥ 2k + 1 (or n ≥ 2k + 2
+when q = 2), equality is achieved only for point-pencils, i.e., all k-subspaces
+through a given 1-dimensional subspace. A short proof of both the bound
+and the characterization that works also for q = 2 and n = 2k + 1 can be
+found in Godsil, Newman [35] and in [52].
+      The non-uniform version of the q-analogue of the EKR theorem is rel-
+atively easy if one uses the description of maximum size cocliques in qK2k:k ,
+given by Newman [52]. Note that in the set case maximum size cocliques
+have no structure for n = 2k: one can arbitrarily choose one k-set from each
+complementary pair of k-subsets.
+
+Theorem 2.3. (Newman [52]) The maximum size cocliques in qK2k:k are ei-
+ther point-pencils or their duals.
+
+    The dual of a point pencil is the set of k-subspaces contained in a
+hyperplane.
+                    On q-analogues and stability theorems                      7
+
+Theorem 2.4. ([8]) Let F be an intersecting family of subspaces of a vector
+space V of dimension n. Then
+     (i) if n is odd, then
+                                   X n
+                            |F| ≤           ,
+                                          i
+                                      i>n/2
+
+      (ii) if n is even, then
+                                         X n
+                                 n−1
+                          |F| ≤          +      .
+                                n/2 − 1       i
+                                              i>n/2
+                                     V 
+For odd n equality holds only if F = >n/2 . For even n equality holds only if
+F = >n/2 ∪ {F ∈ n/2 : E ⩽ F } for some E ∈ V1 , or if F = >n/2
+      V          V                                        V  U 
+                                                                     ∪ n/2
+              V 
+for some U ∈ n−1 .
+      Note that Theorem 2.4 also follows from the profile polytope of inter-
+secting families which was determined implicitly by Bey [2] and explicitly by
+Gerbner and Patkós [34].
+     A family F of k-subspaces of V is called t-intersecting if dim(F1 ∩F2 ) ≥ t
+for any F1 , F2 ∈ F. In 1986, Frankl and Wilson proved the following result
+giving the maximum size of a t-intersecting family of k-spaces for 2k − t ≤ n.
+Theorem 2.5. (Frankl and Wilson [32]) Let V be a vector space over GF (q)
+of dimension n. For any t-intersecting family F ⊆ Vk we have
+                                                    
+
+      |F| ≤ n−t
+            
+            k−t if 2k ≤ n,
+and
+      |F| ≤ 2k−t
+               
+              k   if 2k − t ≤ n ≤ 2k.
+These bounds are best possible.
+      A more general approach, settling the case of equality in the Frankl-
+Wilson theorem, was found by Tanaka [63]. His approach also gives the Erdős-
+Ko-Rado theorem for several graphs, see [64, 65].
+      For r-wise intersecting systems of subspaces (that is when F1 ∩· · ·∩Fr 6=
+0 for any F1 , . . . , Fr ∈ F) Chowdhury and Patkós proved the following result,
+which is the q-analogue of a theorem of Frankl [28].
+Theorem 2.6. (Chowdhury and Patkós [15]) Suppose F ⊂ Vk is r-wise inter-
+                                                              
+
+secting and (r − 1)n ≥ rk. Then
+                                              
+                                          n−1
+                                   |F| ≤        .
+                                           k−1
+Moreover, equality holds if and only if F = {F ∈ Vk : E ⊂ F } for some
+                                                       
+
+fixed one-dimensional subspace E, unless r = 2 and n = 2k.
+     The introduction of [15] also contains some historical comments on these
+problems.
+8   Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+      We shall discuss in more detail the q-analogue of Theorem 2.1 (Hilton-
+Milner theorem) and Theorem 2.2 (Lovász’ theorem).
+      Let the covering number τ (F) of a family F of subspaces of V be defined
+as the minimal dimension of a subspace of V meeting all elements of F
+nontrivially.
+      Let us first remark that for a fixed 1-subspace
+                                                  E ⩽ V and a k-subspace
+U with E 6⩽ U the family FE,U = {U }∪{W ∈ Vk : E ⩽ W, dim(W ∩U ) ≥ 1}
+is not maximal as we can add all subspaces in E+U
+                                                      
+                                                    k   . We will say that F is
+an HM-type family if
+                   n                                     o 
+             F = W ∈ Vk : E ⩽ W, dim(W ∩ U ) ≥ 1 ∪ E+U
+                                                                
+                                                                k
+
+for some fixed E ∈ V1 and U ∈ Vk with E 6⩽ U . Note that the size of an
+                                   
+
+HM-type family is
+                                                          
+                                  n−1       k(k−1) n − k − 1
+            |F| = f (n, k, q) :=         −q                    + qk .     (2.1)
+                                   k−1                k−1
+     The q-analogue of the theorem of Hilton–Milner is the following. (For
+brevity it will be called q-HM theorem.)
+Theorem 2.7. ([8]) Let V be an n-dimensional vector space over GF (q), and
+let k ≥ 3. If q ≥ 3 and n ≥ 2k + 1 or q = 2 and n ≥ 2k + 2, then for any
+intersecting family F ⊆ Vk with τ (F) ≥ 2 we have |F| ≤ f (n, k, q) (with
+f (n, k, q) as in (2.1)). When equality holds, either F is an HM-type family,
+or k = 3 and
+                     F = F3 = {F ∈ V3 : dim(S ∩ F ) ≥ 2}
+                                        
+
+for some S ∈ V3 .
+                 
+
+      Furthermore, if k ≥ 4, then there exists an  > 0 (independent of n, k, q)
+such that if |F| ≥ (1−)f (n, k, q), then F is a subfamily of an HM-type family.
+      If k = 2, then a maximal intersecting family F of k-spaces with τ (F) > 1
+is the family of all lines in a plane, and the conclusion of the theorem holds.
+      The last assertion in the theorem shows the stability of the Hilton-
+Milner families. We mention that R. Ellis has similar (unpublished) results
+for t-intersecting systems of subspaces, see [20].
+      The q-HM theorem can be applied to determine the chromatic number
+of the q-analogue of the Kneser-graphs, that is the q-analogue of Lovász’
+theorem.
+Theorem 2.8. ([8]) If k ≥ 3 and q ≥ 3, n ≥ 2k + 1 or q = 2, n ≥ 2k + 2, then
+                                                                   n−k+1  
+for the chromatic number of the q-Kneser graph we have χ(qKn:k ) =     1     .
+Moreover, each colour class of a minimum colouring is a point-pencil and the
+points determining a colour are the points of an (n − k + 1)-dimensional
+subspace.
+     For k = 2, the chromatic number was determined earlier by Chowdhury,
+Godsil, and Royle [14]. For that case they proved χ(qKn:k ) = n−1
+                                                                     
+                                                                    1   and
+characterized the minimal colourings, without any restriction on q.
+                   On q-analogues and stability theorems                     9
+
+      In Lovász’ theorem there is no difference between the n = 2k and n > 2k
+cases but in the vector space case the situation is different for n = 2k. In
+this case maximum size cocliques of the q-Kneser graph are described by
+Newman [52], see Theorem 2.3: they are either point-pencils or their duals.
+Point-pencils are denoted as P ∗ , their duals as H ∗ . Regarding the chromatic
+number of qK2k:k we conjecture that it is always q k + q k−1 . One can indeed
+colour qK2k:k with this number of colours. For example, fix a (k +1)-subspace
+T and a cover of T with points and k-subspaces. A proper colouring of qK2k:k
+is obtained by taking all families P ∗ where P is one of the points in this
+cover, and all families H ∗ where H is a hyperplane that contains some k-
+subspace in this cover. If we fix a (k − 1)-subspace S in T and take s k-
+subspaces on S, where 1 ≤ s ≤ q, and cover the rest with points, then we
+have (q + 1 − s)q k−1 colours of type P ∗ and sq k−1 colours of type H ∗ where
+H does not contain T , and these suffice. So the chromatic number χ satisfies
+χ ≤ (q + 1 − s)q k−1 + sq k−1 = q k + q k−1 .
+      Very recently we obtained the following result. The special case k = 2
+is already contained in a paper by Eisfeld, Storme, and Sziklai [19].
+Theorem 2.9. ([9]) If k < q log q − q then the chromatic number of qK2k:k
+equals q k + q k−1 .
+     In the same paper we also show that a minimal colouring of qK2k:k that
+only uses colour classes of type P ∗ and H ∗ , must be one of the examples
+given at the beginning of the previous section. Again, for k = 2 this was
+shown already in [19].
+Proposition 2.10. ([9]) Let P be a set of points and H a set of hyperplanes
+such that {P ∗ | P ∈ P}∪{H ∗ | H ∈ H} is a colouring of qK2k:k where k ≥ 2.
+Then |P|+|H| ≥ q k +q k−1 . If equality holds, then P and H are nonempty, no
+H ∈ H contains a P ∈ P, and there are a (k  T − 1)-space S and a (k + 1)-space
+T containing S, such that P ⊂ T \ S and H ⊇ S.
+     For the proof, one needs a Hilton-Milner type theorem also for n = 2k.
+Actually, this is the point where for n = 2k the condition k < q log q − q
+enters.
+Theorem 2.11. Let F be a maximal coclique in qK2k:k of size
+                                   k−1      
+                                1 k        k−1
+                     |F| > (1 + )               .
+                                q 1          1
+Then F is an EKR family P ∗ or a dual EKR family H ∗ .
+      For k >> q log q the statement in the theorem is empty, since then the
+right hand side is larger than the size of an EKR-family.
+      For k = 3, we managed to prove a much more precise result for maximal
+cocliques than the analogue of Hilton-Milner theorem.
+Theorem 2.12. ([9]) Let V = V (6, q) be a 6-dimensional vector space over
+GF (q). Let F be a maximal intersecting family of planes in V . Then we have
+one of the following four cases:
+10 Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+      (i) |F| = 52 = q 6 + q 5 + 2q 4 + 2q 3 + 2q 2 + q + 1, and F is either the
+                 
+
+collection P ∗ of all planes on a fixed point P , or the collection H ∗ of all
+planes in a fixed hyperplane H of V .
+      (ii) |F| = 1 + q(q 2 + q + 1)2 = q 5 + 2q 4 + 3q 3 + 2q 2 + q + 1, and F
+is either the collection π ∗ of all planes that meet a fixed plane π in at least
+a line, or the collection (P, S)∗ of all planes that are either contained in the
+solid S, or contain the point P and meet S in at least a line (where P ⊂ S),
+or F is the collection (L, H)∗ of all planes that either contain the line L, or
+are contained in the hyperplane H and meet L (where L ⊂ H).
+      (iii) |F| = 3q 4 + 3q 3 + 2q 2 + q + 1 and F is the collection (P, π, H)∗ of
+all planes on P that meet π in a line, and all planes in H that meet π in a
+line, and all planes on P in H (where P ⊂ π ⊂ H).
+      (iv) F is smaller.
+      This theorem suggests that a (close to) complete classification of all
+maximal cocliques in qK6:3 might be feasible. For general k the situation is
+of course more complicated, but there is the following nice correspondence
+with the thin case, conjectured by Brouwer, and proved by Jan Draisma [11].
+      Let V = V (n, q) and fix a basis vi , i = 1, . . . , n of V . For each subset I
+of {1, . . . , n} define the subspace VI = hvi : i ∈ Ii. Given a maximal coclique
+C in the ordinary Kneser graph Kn:k (n ≥ 2k), let C(q) be the collection of
+all k-dimensional subspaces of V that intersect all VI , I ∈ C.
+Theorem 2.13. (J. Draisma) The set C(q) is a maximal coclique in qKn:k .
+            V
+Proof. Let V be V    the exterior algebra of V . Map k-subspaces of V to pro-
+jective points in P ( V ) via
+                     ψ : U = hu1 , . . . , uk i 7→ hu1 ∧ · · · ∧ uk i.
+Now U ∩U 0 6= 0 if and only if ψU ∧ψU 0 = 0. For K = {i1 , . . . , ik } ⊆ {1, . . . , n}
+with i1 < · · · < iV
+                   k , let vK = vi1 ∧ · · · ∧ vik . The vK form a basis   Pfor (the
+degree k part of) V . The k-space U with ψU = hui, where u =                  αK vK ,
+intersects VI for all I ∈ C if and only if αK = 0 whenever K is disjoint from
+some I ∈ C. (Indeed, if I ∩ K = ∅, then the coefficient of vI∪K in u ∧ vI is
+±αK .) Since C is maximal, this condition is equivalent to ψU ∈ hvI | I ∈ Ci.
+If U, U 0 ∈ C(q), then ψU ∈ hvI | I ∈ Ci implies ψU ∧ ψU 0 = 0 so that
+U ∩ U 0 6= 0.                                                                          
+      For example, if C is the Hilton-Milner example (case (i) of Theorem
+2.1), then C(q) is an HM-type family.
+      Theorem 2.9 above shows that the chromatic number of qK6:3 equals
+q 3 + q 2 for q ≥ 5. In fact, the restriction on q is superfluous.
+Theorem 2.14. ([9]) The chromatic number of the graph qK6:3 equals q 3 + q 2 .
+     Let us now return to the proof of Theorem 2.8. If only point-pencils are
+used in the colouring as colour classes then the result follows immediately
+from the following result of Bose and Burton.
+                    On q-analogues and stability theorems                      11
+
+Theorem 2.15. (Bose & Burton [3]) If V is an n-dimensional vector space
+over GF (q) and E is a family of 1-subspaces of V such   thatany k-subspace
+of V contains at least one element of E, then |E| ≥ n−k+1   1   . Furthermore,
+equality holds if and only if E = H1 for some (n − k + 1)-subspace H of V .
+                                   
+
+
+       If we have fewer than n−k+1
+                                     
+                                  1     point pencils, then the uncoloured k-
+spaces are coloured by smaller colour classes (recall that n > 2k). So we need
+a lower bound on the number of uncoloured k-subspaces and hope that it
+contradicts the bound in the q-analogue of Hilton-Milner theorem. Let us
+first give two natural extensions of the Bose-Burton result, each of which can
+be used in the proof.
+
+Proposition 2.16.      is an n-dimensional vector space over GF (q) and E
+                   If V
+               n−k+1
+is a family of    1     − ε 1-subspaces of V , then the number of k-subspaces
+of V that are disjoint from all E ∈ E is at least εq (k−1)(n−k+1) / k1 .
+                                                                    
+
+Proof. Induction on k. For k = 1 there is nothing to prove. Next, let k > 1
+and count incident pairs (1-space, k-space), where the k-space is disjoint from
+all E ∈ E:
+                                                 
+    k       n     n−k+1                              k−1
+N      ≥       −               + ε εq (k−2)(n−k+1) /        ≥ εq (k−1)(n−k+1) .
+    1       1          1                               1
+                                                                                
+
+     Another version of the previous result is the following.
+
+                 If V is an n-dimensional vector space over GF (q) and E is
+Proposition2.17.
+a family of m  1 1-spaces, then   the number of l-spaces disjoint from all E ∈ E
+is at least N (m, l, n) = q lm n−m
+                                  
+                                l   , the number of l-spaces disjoint from an m-
+space, with equality for l = 1 if and only if the elements of E are all different,
+and for l > 1 if and only if E is the set of 1-subspaces in an m-space.
+
+Proof. Induction on l. For l = 1 there is nothing to prove. For l > 1 take
+a 1-space P ∈ / E. By induction, the number of l-spaces on P disjoint from
+all E ∈ E is at least        l −l 1, n − 1), and varying P we find at least
+                      N(m,
+N (m, l − 1, n − 1)( n1 − m1 )/ 1 = N (m, l, n) l-spaces. If we have equality,
+then the elements of E are all different in the local space at P , for every
+P ∈/ E, and we have a subspace (of dimension m).                            
+
+     Actually, a slightly better, but precise bound was found by Metsch,
+using some results of Szőnyi and Weiner [71] that will be discussed in the
+next section.
+
+Theorem 2.18. (Metsch [50])   If V  is an n-dimensional vector space over
+GF (q) and E is a family of n−k+11    − ε 1-subspaces of V , then the number
+of k-subspaces of V that are disjoint from all E ∈ E is at least εq (k−1)(n−k) .
+12 Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+3. Stability of blocking sets
+3.1. Planar results
+A blocking set B of PG(2, q) is a set of points intersecting each line in at
+least one point. Lines intersecting B in exactly one point are called tangents.
+A point is essential to B, if it is on at least one tangent. The blocking set
+is minimal if all of its points are essential. Geometrically this means that
+there is a tangent line at each point. The minimal blocking set B is small, if
+|B| < 3(q + 1)/2.
+      If we delete few (say, ε) points from a blocking set, then we get a point
+set intersecting almost all except of few (at most εq) lines. A point set which
+is “close” to be a blocking set is a point set that intersects almost all lines.
+However, it may happen that we delete a lot of points from a minimal blocking
+set and yet the number of external lines is small. The reason for this is that
+there are blocking sets having very few tangents at each point. The number
+of tangents at each point can be 1, which happens for blocking semiovals.
+For example, there are semiovals which are unions of parabolas for q ≡ 1
+(mod 4) (see Section 3.3 in [33]). If we delete ε parabolas completely, then
+the resulting set has εq 0-secants and to block these lines one needs at least
+q/2 points. This shows that we have to be careful by choosing sensible bounds
+in a stability theorem for sets having few external lines. For blocking sets of
+size at most 2q the problem indicated above does not occur, so it is natural to
+try to formulate stability results for such blocking sets. The simplest case is
+to consider the stability of lines, that is to look for conditions that guarantee
+the existence of a large collinear subset in a set intersecting all except of few
+(at most εq) lines.
+Theorem 3.1. (Erdős–Lovász  √ [25]) A point√set of size q in a projective plane
+of order q, with √fewer than q + 1(q + 1 − q + 1) 0-secants always contains
+at least q + 1 − q + 1 points from a line.
+                                                                    √
+      Note that this result is essentially sharp, since if we delete q + 1 points
+                                                                     √
+from a Baer subplane, then the resulting set will have exactly q q − q skew
+                          √
+lines and it has at most q +1 collinear points. The proof is combinatorial, so
+the result is valid for any projective plane of order q. The result can easily be
+                                            √
+extended to sets of size q +k, where k ≤ q +1. For the sake of completeness,
+we prove this more general result here.
+Theorem 3.2. (Erdős–Lovász [25]) If S is a set of q + k points a projective
+                                                            √
+plane of order q and the number of 0-secants is less than ([ q] + 1 − k)(q −
+ √                   √                                                √
+[ q]), where k ≤ q + 1, then the set contains at least q + k − [ q] + 1
+collinear points.
+                                                √
+      The result is sharp for q square: deleting q + 1 − k points from a Baer
+subplane gives this number of 0-secants.
+
+Proof. Let P1 , . . . , Pq+k be the points of S, let δ be the number of 0-secants.
+List the lines meeting S: L1 , . . . , Lq2 +q+1−δ , and let ei = |S ∩ Li |, i > 0.
+                    On q-analogues and stability theorems                       13
+
+Order the lines in such a way that e1 ≥ e2 ≥ · · · . The standard counting
+argument gives
+                              X
+                                    ei = (q + k)(q + 1),
+                              i>0
+                      X
+                            ei (ei − 1) = (q + k)(q + k − 1).
+                      i>0
+    Using these inequalities we see that
+   X                  X
+     ei (ei − 1) ≤ e1   (ei − 1) = e1 ((q + k)(q + 1) − (q 2 + q + 1 − δ)).
+   i>0                  i>0
+
+     Looking at the set S from a point of L1 \ S we see that δ ≥ (q +
+                                       √                       √
+1 − e1 )(e1 − k) which gives that for [ q] + 1 ≤ e1 ≤ q + k − [ q] we have
+           √    √
+δ ≥ (q − [ q])([ q] + 1 − k).
+                  √
+     When e1 ≤ q, the previous inequality can be used and it implies that
+
+               √                 √         √                  k
+         δ ≥ ([ q] + 1 − k)(q − [ q]) + k([ q] − 1) + (k − 1) √ .
+                                                               q
+     The two bounds for δ give the assertion in the theorem.                     
+     This bound is purely combinatorial, similarly to the bound on the size of
+blocking sets, due to Bruen [13]. From now on, we shall work in Galois planes
+PG(2, q) (or AG(2, q)). Let us begin with the Jamison, Brouwer-Schrijver
+theorem which can also be considered as a stability theorem for sets having
+exactly one 0-secant.
+Theorem 3.3. (Jamison [44], Brouwer and Schrijver [12]) A blocking set in
+AG(2, q) contains at least 2q − 1 points.
+      The next result helps us estimate the number of 0-secants we get by
+deleting an essential point from a small blocking set. It is a consequence of
+Theorem 3.3.
+Proposition 3.4. (Blokhuis and Brouwer [6]) Let B be a blocking set in PG(2, q),
+|B| = 2q − s and let P be an essential point of B. Then there are at least
+s + 1 tangents through P .
+     Hence if we delete ε essential points from a small blocking set then we
+get at least ε(q/2) skew lines.
+     Let us first see an extension of the Erdős-Lovász theorem for Galois
+planes of prime order.
+Theorem 3.5. ([62]) Let B be a set of points of PG(2, q), q = p prime, with at
+most 23 (q +1)−β points, where β > 0. Suppose that the number δ of 0-secants
+is less than ( 32 (β + 1))2 /2. Then there is a line that contains at least q − q+1
+                                                                                 2δ
+
+points.
+     The proof uses the lacunary polynomial method by Blokhuis [4] together
+with ideas from Szőnyi [60].
+14 Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+Remark 3.6. 1) Note that deleting ε points from a blocking set of size 3(q +
+1)/2 (for example, from a projective triangle) would give rise to a point set
+with few (roughly εq/2) 0-secants not containing a large collinear subset.
+      2) In the case corresponding to the Erdős, Lovász theorem, that is when
+|B| = q, we can allow roughly q 2 /18 0-secants to guarantee a collinear subset
+of size at least 8q/9 in B. The bound q 2 /18 can most likely be improved but
+we do need an upper bound of the form cq 2 , (c ≤ 1/2) on the number of
+0-secants as the constructions below show.
+      3) The result gives a non-trivial bound even for sets of size less than
+(but close to) q. For more details, see [62].
+      In the paper [62] the reader can find several examples for sets that have
+few 0-secants. All the examples can be obtained from a blocking set contained
+in the union of three lines by deleting quite a few points. In some cases they
+have less 0-secants than a set of the same size contained in the projective
+                                                              δ
+triangle. The examples also show that we cannot expect q+1       missing points
+from a line in Theorem 3.5. Here we only give explicitly the simplest construc-
+tions, for more details and more general constructions the reader is referred
+to [62].
+Construction 3.7. ([62]) Assume that 3|(q − 1) and let H be a subgroup of
+GF(q)∗ , |H| = q−1
+                3 . Furthermore, let B be the set of size q + 2, where
+B = {(0, h)|h ∈ H} ∪ {(h, 0)|h ∈ H} ∪ {(h)|h ∈ H} ∪ {(0, 0)} ∪ (0) ∪ (∞)}.
+Then the number of 0-secants to B is 92 (q − 1)2 . Add k < q+17
+                                                             6  ideal points
+not in B to obtain B 0 . Then the total number of 0-secants to B 0 is ( 23 (q −
+1) − k) 13 (q − 1).
+      In general, one could choose a multiplicative subgroup H (of size q−1 t )
+from the line Y = 0, s cosets of H from the line X = 0, and the same s cosets
+from the ideal line. For t > 2 one can achieve that the set is not contained in
+a projective triangle and has as many 0-secants as one could get by deleting
+         q−1
+( q−1
+   2 − 2s ) appropriate points from a projective triangle.
+
+Construction 3.8. ([62]) Let A and B be less than p and let B ∗ be the following
+set.
+B ∗ = {(1, a)|0 ≤ a ≤ A}∪{(0, −b)|0 ≤ b ≤ B}∪{(∞)}∪{(c)|0 ≤ c ≤ A+B}.
+Then B ∗ has 2(A + B) + 4 points and the total number of 0-secants to B ∗ is
+(q − 1 − A − B)(q − A − B − 2).
+                                                                    2
+      For A = B = p4 , the number of 0-secants of B ∗ is roughly p4 , which is
+what one would get for a set contained in a projective triangle.
+      There are more general stability theorems for relatively small blocking
+sets. For example, the famous theorem by Jamison, Brouwer-Schrijver on
+affine blocking sets of AG(2, q) says that when the number of 0-secants is
+precisely one, then the set has to have at least 2q − 1 points. The following
+result uses the affine blocking set theorem. The lower bound 76 q on |B| comes
+                    On q-analogues and stability theorems                       15
+
+from the fact that in this case the number of 0-secants is at most 2q, hence
+they can form a (δ, 3)-arc.
+Proposition 3.9. (1) Assume that for the size of B, 23 q − 2 ≤ |B| ≤ 2q − 2
+holds and δ < 2(2q − 1 − |B|). Then B can be obtained from a blocking set by
+deleting at most one point.
+      (2) If 76 q ≤ |B| < 32 q − 3, and δ ≤ 3(2q − 1 − |B|) − (q + a + 1)/2, (where
+a = 1 for q even, a = 0 for q odd), then B can be obtained from a blocking
+set by deleting at most two points.
+Proof. (1) can be found in [7]. For the sake of completeness we recall the
+proof based on Theorem 3.3. If not all 0-secants pass through a point, then
+one can block the δ 0-secants, with precisely one exception `, by at most
+δ/2 points. Then we get a blocking set of size |B| + δ/2 in the affine plane
+obtained by taking ` as the line at infinity. It has at least 2q − 1 points, so
+we get δ ≥ 2(2q − 1 − |B|), contradicting our assumption.
+      (2) Our aim is to add few points to B so that we obtain an affine blocking
+set. To do this, let us block the 0-secants greedily. There are two possibilities:
+either for some k ≥ 3 we end up with k concurrent lines, so we find an affine
+blocking set of size at most |B| + b δ−kk c + (k − 1) or we block at least three
+lines at each step until a dual h-arc is obtained, h ≤ q + 1 + a. In the former
+case the size of the affine blocking set is clearly less than 2q − 1. In the latter
+case the remaining h lines can be blocked by h/2 points with precisely one
+exception. In total we need at most (δ − h)/3 + h/2 points, which is less than
+2q − 1 − |B|.                                                                    
+     Part (1) is best possible since q − 1 points on a fixed line together with
+m points on a different line on one of the earlier points leave h = 2(q − m)
+0-secants, and equality holds.
+     When the size of the set is close to q, we have better bounds.
+Theorem 3.10. ([61]) Let B be a point set in PG(2, q), q ≥ 81, of size less
+than 23 (q + 1). Denote the number of 0-secants of B by δ, and assume that
+                                                      
+                                    2q + 1 − |B| 1 √
+                    δ < min (q − 1)              , q q .               (3.2)
+                                     2(|B| − q) 3
+Then B can be obtained from a blocking set by deleting at most 2δ
+                                                               q points.
+
+      When |B| is close to 76 q, then the bound in Proposition 3.9 is weaker
+than the one in Theorem 3.10. The point when the two bounds are the same
+is roughly |B| = (1√+ c)q, where c is the smaller root of 6c2 − 6c + 1 = 0, that
+is when c is (3 − 3)/6 = 0, 211 . . . , so we could have put this as a lower
+bound on |B| in Proposition 3.9. Because of the min in the bound for δ, this
+                                                                      √
+result is weaker than the Erdős-Lovász theorem, when |B| < q + 23 q.
+      Let us finish this part with a stability result for Baer subplanes.
+Theorem 3.11. ([61]) Let B be a point set in PG(2, q), 81 ≤ q a square,
+                                  √
+with cardinality q + k, 0 ≤ k ≤ q. Assume that the number, δ of skew
+                            √       √
+lines of B is less than (q − q − c)( q − k + c + 1), where c is an integer,
+16 Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+          p      √       √                                        √
+1 ≤ c ≤ ( 4 − 2 2 − 1) q − 4. Then B contains at least q + 1 − ( q − k + c)
+points from a line or at least q + k − c + 1 points from a Baer subplane.
+      The theorem looks complicated but it says something relatively simple.
+            √
+If we delete q+1−k+c points from a Baer subplane and add c points outside
+                                                        √
+then we get a set of size q + k which has roughly (q − q) · c more 0-secants
+                                                            √
+than a set obtained from a Baer subplanes by deleting just q + 1 − k points.
+                                                     √       √
+More precisely, the resulting set has at least (q − q − c)( q − k + c + 1)
+0-secants. The theorem says that when we have less than this number of
+0-secants then the set either contains a large collinear subset or it is indeed
+                               √
+obtained by deleting less than q +1−k +c points from, and adding less than
+c point outside to, the subplane. In the theorem c can be a small constant
+       √
+times q.
+3.2. Higher dimensions
+Almost nothing is known in higher dimensions. Of course, Propositions 2.16
+and 2.17 can be regarded as relatively simple one sided stability theorems
+but they are not even sharp as Proposition 2.18 shows. Besides these we can
+only mention the following result of Dodunekov, Storme, and Van de Voorde
+[17].
+Theorem 3.12. (Dodunekov, Storme, and Van de Voorde [17]) If S is a set
+of q + k points in PG(n, q), (k < (q − 2)/3), and there are at most q n−1 skew
+hyperplanes to S, then there are at least q n−1 − kq n−2 skew hyperplanes and
+they pass through a point. If q is a prime then S contains q collinear points.
+     The proof uses the following useful remark.
+Theorem 3.13. (Dodunekov, Storme, and Van de Voorde [17]) The number
+of tangent hyperplanes through an essential point of a blocking set B of size
+q + k + 1, |B| ≤ 2q, in PG(n, q) is at least q n−1 − kq n−2 .
+    Recently, Harrach and Storme started to investigate systematically higher
+dimensional extensions of the planar stability results. As an illustration we
+mention the following result (in the dual version).
+Theorem 3.14. (Harrach and Storme [39]) Let S be a set of points in PG(n, q),
+                      √
+q ≥ 143, |S| ≤ q + q. If the number of skew hyperplanes to S is at most
+    √
+b 13 q − 1cq n−1 , then S can be completed to a blocking set of PG(n, q) by
+                   √
+adding at most 13 q points.
+
+
+References
+[1] I. Bárány, A short proof of Kneser’s conjecture, J. Combin. Theory, Series A,
+    25 (1978), 325–326.
+[2] C. Bey, Polynomial LYM inequalities, Combinatorica 25 (2005), 19–38.
+[3] R. C. Bose, R. C. Burton, A characterization of flat spaces in a finite geome-
+    try and the uniqueness of the Hamming and the MacDonald codes, J. Combin.
+    Theory 1 (1966), 96–104.
+                     On q-analogues and stability theorems                          17
+
+[4] A. Blokhuis, On the size of a blocking set in PG(2, p), Combinatorica 14 (1994),
+    273–276.
+[5] A. Blokhuis, Blocking sets in Desarguesian Planes, in: Paul Erdős is Eighty,
+    vol. 2 (1996), 133–155. eds.: D. Miklós, V.T. Sós, T. Szőnyi, Bolyai Soc. Math.
+    Studies.
+[6] A. Blokhuis, A. E. Brouwer, Blocking sets in Desarguesian projective planes,
+    Bull. London Math. Soc. 18 (1986), 132–134.
+[7] A. Blokhuis, A. E. Brouwer, T. Szőnyi, Covering all points except one, J. Alg.
+    Combinatorics 32 (2010), 59–66.
+[8] A. Blokhuis, A. E. Brouwer, A. Chowdhury, P. Frankl, B. Patkós, T. Mussche,
+    T. Szőnyi, A Hilton-Milner theorem for vector spaces, Electr. J. of Combinatorics
+    17 (2010), R71.
+[9] A. Blokhuis, A. E. Brouwer, T. Szőnyi, On the chromatic number of q-Kneser
+    graphs, Designs, Codes, and Cryptography, submitted.
+[10] E. Boros, T. Szőnyi, On the sharpness of the theorem of B. Segre, Combina-
+    torica 6 (1986), 261–268.
+[11] A. E. Brouwer, J. Draisma, Ç. Güven, personal communication (2010).
+[12] A. E. Brouwer, A. Schrijver, The blocking number of an affine space, J. Combin.
+    Theory Ser. A 24 (1978), 251–253.
+[13] A. A. Bruen, Baer subplanes and blocking sets, Bull. Amer. Math. Soc. 76
+    (1970), 342–344.
+[14] A. Chowdhury, C. Godsil, G. Royle, Colouring lines in a projective space, J.
+    Combin. Theory Ser. A 113 (2006), 228–236.
+[15] A. Chowdhury, B. Patkós, Shadows and intersection theorems in vector spaces,
+    J. Combin. Theory Ser. A 117 (2010), 1095-1106.
+[16] M. Deza, Erdős-Ko-Rado theorem – 22 years later, SIAM J. Algebraic Discrete
+    Methods 4 (1983), 419–431.
+[17] S. Dodunekov, L. Storme, G. Van de Voorde, Partial covers of PG(n, q), Eu-
+    ropean J. Comb. 31 (2010), 1611–1616.
+[18] G. Ebert, Partitioning projective geometries into caps, Canad. J. Math. 37
+    (1985), 1163–1175.
+[19] J. Eisfeld, L. Storme, P. Sziklai, Minimal covers of the Klein quadric, J. Com-
+    bin. Theory Ser. A 95 (2001), 145–157.
+[20] R. Ellis, Nontrivial t-intersecting families of subspaces, manuscript, 2009.
+[21] P. Erdős, Some theorems on graphs, Riveon Lematematika 9 (1955), 13–17.
+[22] P. Erdős, On a theorem of Rademacher-Turán, Illinois J. Math. 6 (1962),
+    122–127.
+[23] P. Erdős, On the number of triangles contained in certain graphs, Canad. Math.
+    Bull 7 (1974), 53–56.
+[24] P. Erdős, C. Ko, R. Rado, Intersection theorems for systems of finite sets,
+    Quart. J. Math. Oxford Ser. (2) 12 (1961), 313–320.
+[25] P. Erdős, L. Lovász, Problems and results on 3-chromatic hypergraphs and some
+    related questions, pp. 609–627 in: Infinite and finite sets (Colloq., Keszthely,
+    1973; dedicated to P. Erdős on his 60th birthday), Vol. II, Colloq. Math. Soc.
+    János Bolyai, Vol. 10, North-Holland, Amsterdam, 1975.
+18 Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+[26] P. Erdős, E. Győri, M. Simonovits, How Many Edges should be Deleted to
+    Make a Triangle-Free Graph Bipartite, in: Sets, Graphs and Numbers (eds.:
+    G. Halász, L. Lovász, D. Miklós, T. Szőnyi), Colloq. Math. Soc. J. Bolyai 60,
+    North-Holland, 1991, 239–263.
+[27] J. C. Fisher, J. W. P. Hirschfeld, J. A. Thas, Complete arcs on planes of square
+    order, Ann. Discrete Math. 30 (1986), 243–250.
+[28] P. Frankl, On Sperner families satisfying an additional condition, J. Combin.
+    Theory Ser. A 20 (1976), 1–11.
+[29] P. Frankl, On families of finite sets no two of which intersect in a singleton.
+    Bull. Austral. Math. Soc. 17 (1977), 125–134.
+[30] P. Frankl, On Intersecting Families of Finite Sets, J. Combin. Theory Ser. A
+    24 (1978), 146–161.
+[31] P. Frankl, The shifting technique in extremal set theory, in: Surveys in combi-
+    natorics 1987 (New Cross, 1987), 81–110, London Math. Soc. Lecture Note Ser.,
+    123, Cambridge Univ. Press, Cambridge, 1987.
+[32] P. Frankl, R. M. Wilson, The Erdős-Ko-Rado theorem for vector spaces, J.
+    Combin. Theory Ser. A 43 (1986), 228–236.
+[33] A. Gács, T. Szőnyi, Zs. Weiner, On the spectrum of minimal blocking sets, J.
+    Geometry 76 (2003), 256–281.
+[34] D. Gerbner, B. Patkós, Profile vectors in the lattice of subspaces, Discrete Math.
+    309 (2009), 2861–2869.
+[35] C. D. Godsil, M. W. Newman, Independent sets in association schemes, Com-
+    binatorica 26 (2006) 431–443.
+[36] C. Greene, D. J. Kleitman, Proof techniques in the theory of finite sets, Studies
+    in combinatorics, pp. 22–79 in: MAA Stud. Math., 17, Math. Assoc. America,
+    Washington, D.C., 1978.
+[37] J. E. Greene, A new short proof of Kneser’s conjecture, Amer. Math. Monthly
+    109 (2002), no. 10, 918–920.
+[38] D. Hanson, B. Toft, k-saturated graphs of chromatic number at least k, Ars
+    Combin. 31 (1991), 159–164.
+[39] N. V. Harrach, L. Storme, Personal communication, September 2010.
+[40] A. J. W. Hilton, E. C. Milner, Some intersection theorems for systems of finite
+    sets, Quart. J. Math. Oxford Ser. (2) 18 (1967), 369–384.
+[41] J. W. P. Hirschfeld, The 1959 Annali di Matematica paper of Beniamino Segre
+    and its legacy, Combinatorics, 2002 (Maratea), J. Geom. 76 (2003), 82–94.
+[42] J. W. P. Hirschfeld, G. Korchmáros, Arcs and curves over a finite field, Finite
+    Fields Appl. 5 (1999), 393–408.
+[43] W. N. Hsieh, Intersection theorems for systems of finite vector spaces, Discrete
+    Math. 12 (1975), 1–16.
+[44] R. E. Jamison, Covering finite fields with cosets of subspaces, J. Comb. Theory
+    Ser. A 22 (1977), 253–266.
+[45] G. Korchmáros, Segre-type theorems in finite geometry, Rend. Mat. Appl. 26
+    (2006), 95–120.
+[46] L. Lovász, Kneser’s conjecture, chromatic number, and homotopy, Journal of
+    Combinatorial Theory, Series A, 25 (1978), 319–324.
+                     On q-analogues and stability theorems                        19
+
+[47] L. Lovász, M. Simonovits, On the number of complete subgraphs of a graph,
+    in: Proceedings of the Fifth British Combinatorial Conference (Univ. Aberdeen,
+    Aberdeen, 1975), Congressus Numerantium, XV (1976), 431–441.
+[48] L. Lovász, M. Simonovits, On the number of complete subgraphs of a graph, II,
+    in: Studies in pure mathematics, 459–495, Birkhäuser, Basel, 1983.
+[49] J. Matous̆ek, A combinatorial proof of Kneser’s conjecture, Combinatorica,
+    24(1) (2004), 163–170.
+[50] K. Metsch, How many s-subspaces must miss a point set in P G(d, q), J. Ge-
+    ometry 86 (2006), 154–164.
+[51] T. Mussche, Extremal combinatorics in generalized Kneser graphs, Ph.D. The-
+    sis, Eindhoven University of Technology, 2009.
+[52] M. Newman, Independent Sets and Eigenspaces, Ph.D. Thesis, University of
+    Waterloo, 2004.
+[53] O. Polverino, Small blocking sets in PG(2, p3 ), Designs, Codes and Cryptog-
+    raphy 20 (2000), 319–324.
+[54] B. Segre, Le geometrie di Galois, (Italian) Ann. Mat. Pura Appl. (4) 48 (1959),
+    1–96.
+[55] B. Segre, Introduction to Galois geometries, Atti Accad. Naz. Lincei Mem. Cl.
+    Sci. Fis. Mat. Natur. Sez. I (8) 8 (1967), 133–236.
+[56] M. Simonovits, Some of my Favorite Erdős Theorems and Related Results, The-
+    ories, in: Paul Erdős and His Mathematics, Vol. II (eds: G. Halász, L. Lovász,
+    M. Simonovits, V. T. Sós), Springer, 2002, pp. 565–635.
+[57] P. Sziklai, On small blocking sets and their linearity, J. Combin. Theory Ser
+    A. 115 (2008), 1167-1182.
+[58] P. Sziklai, T. Szőnyi, Blocking sets and algebraic curves, Rend. Circ. Mat.
+    Palermo 51 (1998), 71–86.
+[59] T. Szőnyi, Blocking sets in Desarguesian affine and projective planes, Finite
+    Fields and Appl. 3 (1997), 187–202.
+[60] T. Szőnyi, Around Rédei’s theorem, Discrete Math. 208/9 (1999), 557–575.
+[61] T. Szőnyi, Zs. Weiner, On stability results in finite geometry, preprint, see
+    http://www.cs.elte.hu/∼weiner/stab.pdf
+[62] T. Szőnyi, Zs. Weiner, A stability theorem for lines in Galois planes of prime
+    order, Designs, Codes, and Cryptography, to appear.
+[63] H. Tanaka, Classification of subsets with minimal width and dual width in
+    Grassmann, bilinear forms and dual polar graphs, J. Combin. Theory Ser. A
+    113 (2006), 903–910.
+[64] H. Tanaka, Vertex subsets with minimal width and dual width in Q-polynomial
+    distance regular graphs, preprint; arXiv:1011.2000.
+[65] H. Tanaka, The Erdős-Ko-Rado theorem for twisted Grassmann graphs,
+    preprint; arXiv:1012.5692.
+[66] J. A. Thas, Complete arcs and algebraic curves in PG(2, q), J. Algebra 106
+    (1987), 451–464.
+[67] N. Tokushige, Multiply-intersecting families revisited, J. Combin. Theory Ser.
+    B 97 (2007), 929–948.
+[68] P. Turán, On an extremal problem in graph theory (in Hungarian), Matematikai
+    és Fizikai Lapok 48 (1941), 436–452.
+20 Aart Blokhuis, Andries Brouwer, Tamás Szőnyi and Zsuzsa Weiner
+
+[69] J. F. Voloch, Arcs in projective planes over prime fields, J. of Geometry 38
+    (1990), 198–200.
+[70] J. F. Voloch, Complete arcs in Galois planes of non-square order, in: Advances
+    in Finite Geometries and Designs (J.W.P. Hirschfeld, D.R. Hughes, J.A. Thas
+    eds), Oxford Univ. Press, Oxford 1991, 401–406.
+[71] Zs. Weiner, T. Szőnyi, Proof of a conjecture of Metsch, submitted
+
+Aart Blokhuis
+Dept. of Mathematics
+Eindhoven University of Technology
+P.O. Box 513
+5600 MB Eindhoven
+The Netherlands.
+e-mail: aartb@win.tue.nl
+Andries Brouwer
+Dept. of Mathematics
+Eindhoven University of Technology
+P.O. Box 513
+5600 MB Eindhoven
+The Netherlands.
+e-mail: aeb@cwi.nl
+Tamás Szőnyi
+Department of Computer Science
+Eötvös Loránd University
+1117 Budapest Pázmány Péter stny. 1/C Hungary
+e-mail: szonyi@cs.elte.hu
+Computer and Automation Research Institute of the Hungarian Academy of Sci-
+ences
+H-1111 Budapest, Lágymányosi út 11, HUNGARY
+Zsuzsa Weiner
+Department of Computer Science
+Eötvös Loránd University
+1117 Budapest Pázmány Péter stny. 1/C Hungary
+e-mail: zsuzsa.weiner@gmail.com
+Prezi.com
+H-1088 Budapest, Krúdy Gyula utca 12, HUNGARY
+e-mail: zsuzsa.weiner@prezi.com
+

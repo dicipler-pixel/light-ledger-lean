@@ -1,0 +1,8 @@
+2-dimensional F_2-subspaces: 35
+unordered complementary pairs: 280
+pairs whose six nonzero vectors are exactly GL_2(F_2): 1
+witness: [0, 6, 11, 13] [0, 7, 9, 14]
+nonzero rank-1 matrices: 9
+full-rank matrices: 6
+binary matroid required by all matrices: rank 4, 16 elements, one loop
+nonzero projective model: PG(3,2), 15 elements, with a 9/6 determinant-rank partition

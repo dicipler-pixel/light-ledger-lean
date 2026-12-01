@@ -1,0 +1,85 @@
+# files scanned: 749  (root /workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/repo)
+# skipped dirs: ['.git', '.scratch', '.skill', '.ultramath', '__pycache__', 'node_modules']
+
+keyword                     files    hits   top files
+number field                    3       4   results/igp24/note_24T7418.md:2, results/erdos30/L2_instrument/reports/05_fixed_primes.md:1, results/igp24/verify_24T7418.py:1
+quadratic field                 4       4   results/exit_v4_pass.html:1, results/exit_v4_pass.md:1, results/prior_sources.html:1
+cubic field                     0       0   
+quartic field                   0       0   
+cyclotomic                     14      26   attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:3, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:3, results/atlas/operator_first_atlas_continuous_v5.html:3
+zeta_3                          0       0   
+root of unity                  10      28   results/atlas/cards_v5_parsed.json:6, results/corpus/bh_paper_v8_5_1.txt:4, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:3
+class number                    0       0   
+class group                     0       0   
+ideal class                     0       0   
+ring of integers                0       0   
+ramif                           7       9   results/igp24/check_24T713_label.py:3, attachments/this-goes-further-than-plmi/Yes—I did that kind of audit on this shared conversation. There is useful mathematics here, and several of the results hold up much better than the explanations that accompanied them.txt:1, results/corpus/Two_Trees_in_One_Ball_v2_Jeromie_Beasley_2026-10-30.txt:1
+splits completely               0       0   
+split completely                0       0   
+splitting field                 1       1   results/igp24/note_24T7418.md:1
+galois                         12      61   results/igp24/note_24T7418.md:24, results/igp24/check_audit_arithmetic.py:11, results/igp24/check_24T713_label.py:9
+hilbert class                   0       0   
+fundamental unit                1       1   results/corpus/projector_calibration_merged.txt:1
+discriminant                   28     222   results/atlas/cards_v5_parsed.json:33, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:24, results/atlas/operator_first_atlas_continuous_v5.html:24
+p-adic                          1       3   attachments/this-goes-further-than-plmi/The logic holds as an escapement. It does not hold as a governor, and those are two different machines.txt:3
+elliptic curve                  9      10   results/atlas/cards_v5_parsed.json:2, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:1, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:1
+j-invariant                     0       0   
+congruent number                0       0   
+mordell                         0       0   
+birch                           7       7   attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:1, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:1, results/atlas_bridges.json:1
+abelian variety                 0       0   
+genus 2                         3       3   results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.md:1, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.txt:1, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.txt:1
+genus-2                         0       0   
+hyperelliptic                   0       0   
+l-function                      2       4   results/corpus/What_Transport_Keeps.txt:2, results/corpus/price_of_a_direction_v4.txt:2
+euler product                   0       0   
+modular form                    1       5   results/corpus/bh_paper_v8_5_1.txt:5
+newform                         0       0   
+hecke                         267    2308   results/erdos30/L2_instrument/poly/crossings_reused.json:962, results/erdos30/D_constructions/constructions256.json:140, results/atlas/cards_v5_parsed.json:54
+maass                           1       1   results/corpus/bh_paper_v8_5_1.txt:1
+bianchi                        11      21   results/atlas/cards_v5_parsed.json:4, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:2, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:2
+hilbert modular                 0       0   
+automorphic                     1       1   results/corpus/iqgt_grassmannian_v7_2.txt:1
+artin representation            0       0   
+riemann zeta                    0       0   
+riemann hypothesis              7      19   attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:3, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:3, results/atlas/cards_v5_parsed.json:3
+dirichlet character             0       0   
+dirichlet l                     0       0   
+character mod                   0       0   
+quadratic character             2       2   results/exit_v4_pass.html:1, results/exit_v4_pass.md:1
+legendre symbol                 0       0   
+jacobi symbol                   0       0   
+kronecker symbol                0       0   
+gauss sum                       0       0   
+ramanujan sum                   3       4   attachments/we-are-going-to-vt2t/The_Centre_Is_Always_in_Flux_v1_20261124.html:2, results/erdos30/L2_instrument/lambda/PHASE_LOOP.md:1, results/erdos30/L2_instrument/lambda/swarm_smx3fol7a/m7/audit_report.md:1
+character sum                   9      11   results/atlas/cards_v5_parsed.json:2, results/erdos30/L2_instrument/lambda/proof.md:2, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:1
+singer                        129     779   results/erdos30/D_constructions/construction_summary.csv:70, results/erdos30/D_constructions/constructions256.json:70, results/erdos30/L2_instrument/lambda/STATE.md:31
+difference set                 46      81   results/erdos30/L2_instrument/lambda/STATE.md:9, results/erdos30/BOARD.md:6, results/erdos30/L2_instrument/lambda/SINGER_GAP_LITERATURE.md:5
+ord_p                           3       3   results/DB_AUDIT_2026-11-30.md:1, results/STATE_OF_WORK.md:1, results/erdos30/L2_instrument/lambda/PROJECTION_TABLE.md:1
+1 mod 3                         2       7   results/erdos30/L2_instrument/lambda/STATE.md:4, results/erdos30/L2_instrument/lambda/PROJECTION_TABLE.md:3
+c_d(                            7      22   results/erdos30/L2_instrument/lambda/PHASE_LOOP.md:8, results/erdos30/L2_instrument/lambda/STATE.md:4, results/erdos30/L2_instrument/lambda/PROJECTION_TABLE.md:3
+gcd(d,t)                        1       2   results/erdos30/L2_instrument/lambda/swarm_smx3fol7a/mycheck_m7.py:2
+hausdorff                       3       8   results/corpus/Directional_Transport_Geometry_of_Admissible_Channels__Subspace_Persistence__Refraction__a.txt:5, results/corpus/price_of_a_direction_v4.txt:2, results/corpus/Light_Research_Edition_7_2_Full.txt:1
+compact                        43      82   results/corpus/matter_at_a_scale_v5.txt:13, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:3, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:3
+metrizab                        1       1   results/DB_AUDIT_2026-11-30.md:1
+paracompact                     0       0   
+separation axiom                0       0   
+t1 space                        0       0   
+t_1                            17      35   attachments/this-goes-further-than-plmi/Electron_Light_Truth_Hunt.md:4, attachments/this-goes-further-than-plmi/Erdos30_Quantitative_Capacity_Adaptation_2026-11-30.html:4, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.md:4
+normal space                    0       0   
+regular space                   0       0   
+connected                      55     312   results/atlas/cards_v5_parsed.json:22, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:13, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:13
+contractible                    3       3   results/corpus/bh_paper_v8_5_1.txt:1, results/corpus/upg_final_v3_2.txt:1, results/vp_vnp/check.md:1
+fundamental group               0       0   
+covering space                  0       0   
+simply connected                1       1   results/fit_appendix/S3_zero_span.md:1
+dimension                      91    1167   results/atlas/cards_v5_parsed.json:113, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:80, attachments/we-are-going-to-vt2t/operator_first_atlas_continuous_v4 (3).html:80
+cat(0)                          8      18   results/vp_vnp/check.md:4, attachments/we-are-going-to-vt2t/The_Centre_Is_Always_in_Flux_v1_20261124.html:3, results/DB_AUDIT_2026-11-30.md:3
+nonpositively curved            6      16   attachments/we-are-going-to-vt2t/The_Centre_Is_Always_in_Flux_v1_20261124.html:10, attachments/this-goes-further-than-plmi/The logic holds as an escapement. It does not hold as a governor, and those are two different machines.txt:2, results/INDEX.md:1
+non-positively curved           0       0   
+hyperbolic                     42     191   results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.txt:21, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.md:19, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.txt:19
+gromov                          1       1   attachments/we-are-going-to-vt2t/The_Centre_Is_Always_in_Flux_v1_20261124.html:1
+hadamard                        3       4   results/erdos30/L2_instrument/reports/04_order_four.md:2, results/vp_vnp/kernel_form.py:1, results/vp_vnp/certificates/arms1112/b1112_proof.md:1
+geodesic                       27     267   results/corpus/iqgt_grassmannian_v7_2.txt:32, results/atlas/cards_v5_parsed.json:31, attachments/this-goes-further-than-plmi/operator_first_atlas_continuous_v5.html:26
+manifold                       37     213   results/corpus/Directional_Transport_Geometry_of_Admissible_Channels__Subspace_Persistence__Refraction__a.txt:35, results/corpus/iqgt_grassmannian_v6.txt:18, results/corpus/iqgt_grassmannian_v7_2.txt:18
+topolog                        35     271   results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.md:28, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_1_20261008.txt:28, results/corpus/VOTKP_ELEMENTAL_PEELING_PAPER_v2_9_20261013.txt:27

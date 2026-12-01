@@ -1,0 +1,211 @@
+polyDB REST /rest/current; queried 2026-11-30T18:45:01Z
+Project commit 7c7e7c628371b47215b734a02f9322525b2cf6a7
+Python 3.12.14; all commands run from the project root.
+
+$ python3 .skill/polydb-query/scripts/polydb.py collections matroid
+
+Matroids.SelfDual                                    This is a collection of identically self-dual (ISD) matroids of rank 2 to 5.
+Matroids.Small                                       This is a collection of small matroids based on the census by Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi I…
+Polytopes.Combinatorial.CombinatorialTypes           Combinatorial types of polytopes of small dimension and number of vertices, see [[http://www-imai.is.s.u-toky…
+Tropical.TOM                                         All known non-realisable tropical oriented matroids with parameters n=6, d=3 or n=d=4.
+(4 collections)
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Matroids.Small
+Matroids.Small  (32401446 objects)  https://polydb.org/#collection=Matroids.Small
+
+This is a collection of small matroids based on the census by Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner found at: https://sites.google.com/view/matroids-imailab/matroid-db  It contains a representative for each isomorphism class of a matroid on at most 12 elements and rank at most half the size of the ground set (note that each matroid contains a DUAL object).  It is missing matroids for (n,r) = (10,4), (10,5), (11,4), (11,5), (12,4), (12,5), (12,6). The list for (10,4) is actually part of the above-mentioned census, but was too large to compute all properties.
+
+author: Yoshitake Matsumoto (Th University of Tokyo, Japan); Sonoko Moriyama (Nihon University, Japan); Hiroshi Imai (The University of Tokyo, Japan); David Bremner (University of New Brunswick, Canada)
+
+contributor: Benjamin Schröter (Binghampton U)
+
+maintainer: Simon Hampe
+
+Cite:
+  - Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, Enumeration of Matroids by Reverse Search and Its Applications. KyotoCGGT2007, 2007/6/11-15 
+  - Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner, Large Scale Matroid Enumeration and Analysis of Orientation. Kyoto RIMS Workshop on Computational Geometry and Discrete Mathematics, RIMS, Kyoto University, 2008/10/16 
+  - Yoshitake Matsumoto, Sonoko Moriyama, Hiroshi Imai, David Bremner, Matroid enumeration for incidence geometry, Discrete and Computational Geometry. vol. 47, issue 1, pp. 17-43, 2012 https://link.springer.com/article/10.1007/s00454-011-9388-y
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py fields Matroids.Small
+BETA_INVARIANT               str      e.g. 0
+BINARY                       bool     e.g. true
+CONNECTED                    bool     e.g. false
+DUAL                         dict     e.g. {"RANK":10,"N_FLATS":1024,"PAVING":true,"N_CIRCUITS":0,"N_LOOPS":0,"T…
+G_INVARIANT                  list     e.g. [[[],"3628800"]]
+IDENTICALLY_SELF_DUAL        bool     e.g. false
+LAMINAR                      bool     e.g. true
+NESTED                       bool     e.g. true
+N_AUTOMORPHISMS              int      e.g. 3628800
+N_BASES                      int      e.g. 1
+N_CIRCUITS                   int      e.g. 10
+N_CONNECTED_COMPONENTS       int      e.g. 10
+N_CYCLIC_FLATS               int      e.g. 1
+N_ELEMENTS                   int      e.g. 10
+N_FLATS                      int      e.g. 1
+N_LOOPS                      int      e.g. 10
+PAVING                       bool     e.g. true
+RANK                         int      e.g. 0
+REGULAR                      bool     e.g. true
+REVLEX_BASIS_ENCODING        str      e.g. *
+SELF_DUAL                    bool     e.g. false
+SERIES_PARALLEL              bool     e.g. false
+SIMPLE                       bool     e.g. false
+SPLIT_FLACETS                list     e.g. []
+TERNARY                      bool     e.g. true
+TRANSVERSAL                  bool     e.g. true
+TUTTE_POLYNOMIAL             list     e.g. [[[{"1":10,"_dim":2},"1"]],2]
+(fields of one sample object, n10r0_00000000; others may lack some)
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=16 RANK=4 BINARY=true
+0 objects in Matroids.Small match {"N_ELEMENTS": 16, "RANK": 4, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=15 RANK=4 BINARY=true
+0 objects in Matroids.Small match {"N_ELEMENTS": 15, "RANK": 4, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=12 RANK=3 BINARY=true
+507 objects in Matroids.Small match {"N_ELEMENTS": 12, "RANK": 3, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py find Matroids.Small N_ELEMENTS=12 RANK=3 BINARY=true --fields N_ELEMENTS\,RANK\,BINARY\,N_BASES\,N_CIRCUITS --limit 3
+n12r3_31815020           N_ELEMENTS=12  RANK=3  BINARY=true  N_BASES=136  N_CIRCUITS=95
+n12r3_31815022           N_ELEMENTS=12  RANK=3  BINARY=true  N_BASES=128  N_CIRCUITS=86
+n12r3_31849873           N_ELEMENTS=12  RANK=3  BINARY=true  N_BASES=131  N_CIRCUITS=91
+(1-3 of 507 matching objects in Matroids.Small; more with --skip 3)
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=8 RANK=4 BINARY=true
+106 objects in Matroids.Small match {"N_ELEMENTS": 8, "RANK": 4, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Matroids.SelfDual
+Matroids.SelfDual  (1058 objects)  https://polydb.org/#collection=Matroids.SelfDual
+
+This is a collection of identically self-dual (ISD) matroids of rank 2 to 5. The data arose from the computations performed for the paper ''Self-dual matroids from canonical curves'' by Geiger, Hashimoto, Sturmfels and Vlad. The code for the computations can be found at https://github.com/sachihashimoto/self-dual, or https://mathrepo.mis.mpg.de/selfdual/index.html . This database contains a representative for each isomorphism class of an ISD matroid on at most 10 elements and rank equal to half the size of the ground set. Additionally to the usual matroid properties, the following data on the realization and self-dual realisation of the matroids over a field of characteristic zero is stored: Whether the matroid is realizable, the dimension of its realization space, whether the matroid is realizable by a self-dual point configuration, the dimension of its self-dual realization space, whether the realization space and the self-dual realization space coincide, whether the matroid is stable (cf. Prop. 3.1 in ''Self-dual matroids from canonical curves''). Note that in this list only the property stability is independent of the chosen characteristic, which is set to zero for all the above mentioned properties that depend on an underlying field. Attention: We do not have a complete list of the following properties: whether a matroid is realizable by a self-dual point configuration (not known for 6 of the 1042 matroids), dimension of the self-dual realization space and whether the realization space and the self-dual realization space coincide (both not known for 288 of the 1042 matroids). Whenever the property could not be computed, the property is missing from the object.
+
+author: Alheydis Geiger (Max Plank Institute for Mathematics in the Sciences, Leipzig); Sachi Hashimoto (Max Plank Institute for Mathematics in the Sciences, Leipzig); Bernd Sturmfels (Max Plank Institute for Mathematics in the Sciences, Leipzig; and University of California at Berkeley); Raluca Vlad (Brown University, Providence)
+
+contributor: Alheydis Geiger (Max Plank Institute for Mathematics in the Sciences, Leipzig)
+
+maintainer: Benjamin Lorenz (TU Berlin)
+
+Cite:
+  - Alheydis Geiger, Sachi Hashimoto, Bernd Sturmfels, Raluca Vlad, Self-dual matroids from canonical curves. arXiv:2212.05910, 2022/12/12 
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.SelfDual N_ELEMENTS=16 RANK=4 BINARY=true
+0 objects in Matroids.SelfDual match {"N_ELEMENTS": 16, "RANK": 4, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Polytopes.Combinatorial.01Polytopes
+Polytopes.Combinatorial.01Polytopes  (1050339 objects)  https://polydb.org/#collection=Polytopes.Combinatorial.01Polytopes
+
+0/1-Polytopes up to combinatorial equivalence
+
+author: Oswin Aichholzer (TU Graz)
+
+contributor: Andreas Paffenholz (TU Darmstadt)
+
+maintainer: Andreas Paffenholz (TU Darmstadt)
+
+Cite:
+  - Oswin Aichholzer, Remote Computing Service via email.  http://www.ist.tugraz.at/staff/aichholzer/research/rp/rcs/info01poly/
+  - Oswin Aichholzer, Extremal Properties of 0/1-Polytopes of Dimension 5. In G. Ziegler and G. Kalai, editors, Polytopes - Combinatorics and Computation, pages 111-130. Birkhaeuser, 2000 http://www.ist.tugraz.at/files/publications/geometry/a-ep0pd-00.ps.gz
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py distinct Polytopes.Combinatorial.01Polytopes DIM
+1
+2
+3
+4
+5
+(5 distinct values of DIM)
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Polytopes.Combinatorial.01Polytopes DIM=2 N_VERTICES=4
+1 objects in Polytopes.Combinatorial.01Polytopes match {"DIM": 2, "N_VERTICES": 4}
+
+$ python3 .skill/polydb-query/scripts/polydb.py find Polytopes.Combinatorial.01Polytopes DIM=2 N_VERTICES=4 --fields DIM\,N_VERTICES\,VERTICES\,FACETS --limit 5
+2d.4v.4f.C0              DIM=2  N_VERTICES=4  VERTICES=[["1","0","0"],["1","0","1"],["1","1","0"],["1","1","1"]]  FACETS=[["0","0","1"],["0","1","0"],["1","0","-1"],["1","-1","0"]]
+(1-1 of 1 matching objects in Polytopes.Combinatorial.01Polytopes)
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Polytopes.Geometric.01Polytopes
+Polytopes.Geometric.01Polytopes  (1226887 objects)  https://polydb.org/#collection=Polytopes.Geometric.01Polytopes
+
+0/1-Polytopes up to rotation and reflection
+
+author: Oswin Aichholzer
+
+contributor: Andreas Paffenholz (TU Darmstadt)
+
+maintainer: Andreas Paffenholz (TU Darmstadt)
+
+Cite:
+  - Oswin Aichholzer, Remote Computing Service via email.  http://www.ist.tugraz.at/staff/aichholzer/research/rp/rcs/info01poly/
+  - Oswin Aichholzer, Extremal Properties of 0/1-Polytopes of Dimension 5. In G. Ziegler and G. Kalai, editors, Polytopes - Combinatorics and Computation, pages 111-130. Birkhaeuser, 2000 http://www.ist.tugraz.at/files/publications/geometry/a-ep0pd-00.ps.gz
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Polytopes.Lattice.01Polytopes
+Polytopes.Lattice.01Polytopes  (1054164 objects)  https://polydb.org/#collection=Polytopes.Lattice.01Polytopes
+
+0/1-Polytopes up to lattice equivalence
+
+author: Oswin Aichholzer
+
+contributor: Andreas Paffenholz (TU Darmstadt)
+
+maintainer: Andreas Paffenholz (TU Darmstadt)
+
+Cite:
+  - Oswin Aichholzer, Remote Computing Service via email.  http://www.ist.tugraz.at/staff/aichholzer/research/rp/rcs/info01poly/
+  - Oswin Aichholzer, Extremal Properties of 0/1-Polytopes of Dimension 5. In G. Ziegler and G. Kalai, editors, Polytopes - Combinatorics and Computation, pages 111-130. Birkhaeuser, 2000 http://www.ist.tugraz.at/files/publications/geometry/a-ep0pd-00.ps.gz
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Polytopes.Lattice.Reflexive
+Polytopes.Lattice.Reflexive  (473800776 objects)  https://polydb.org/#collection=Polytopes.Lattice.Reflexive
+
+Reflexive Polytopes in dimension 4
+
+author: Maximilian Kreuzer; Harald Skarke
+
+contributor: Benjamin Lorenz (TU Berlin)
+
+maintainer: Benjamin Lorenz (TU Berlin)
+
+Cite:
+  - Maximilian Kreuzer and Harald Skarke, PALP: A Package for Analyzing Lattice Polytopes with Applications to Toric Geometry. arxiv 0204356 https://arxiv.org/abs/hep-th/02043569
+  - Maximilian Kreuzer and Harald Skarke, Complete classification of reflexive polyhedra in four dimensions. Advances Theor. Math. Phys., 2000 (6), pp. 1209-1230 https://arxiv.org/abs/hep-th/0002240 https://doi.org/10.48550/arXiv.hep-th/0002240
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Polytopes.Lattice.Reflexive DIM=2
+0 objects in Polytopes.Lattice.Reflexive match {"DIM": 2}
+
+$ python3 .skill/polydb-query/scripts/polydb.py info Polytopes.Lattice.SmoothReflexive
+Polytopes.Lattice.SmoothReflexive  (9060506 objects)  https://polydb.org/#collection=Polytopes.Lattice.SmoothReflexive
+
+Smooth reflexive lattice polytopes in dimensions up to 9, up to lattice equivalence. The lists were computed with the algorithm of Mikkel Oebro (see arxiv: 0704.0049 (http://arxiv.org/abs/0704.0049)) and are taken from the website of Andreas Paffenholz (http://polymake.org/polytopes/paffenholz/www/fano.html). They also contain splitting data according to  arxiv: 1711.02936 (https://arxiv.org/abs/1711.02936).
+
+author: Andreas Paffenholz (TU Darmstadt); Benjamin Lorenz (TU Berlin); Mikkel Oebro
+
+contributor: Andreas Paffenholz (TU Darmstadt)
+
+maintainer: Andreas Paffenholz (TU Darmstadt)
+
+Cite:
+  - Mikkel Oebro, An algorithm for the classification of smooth Fano polytopes. arxiv 0704.0049 https://arxiv.org/abs/0704.0049
+  - Mikkel Oebro, Classification of Smooth Fano Polytopes. PhD Thesis, Aarhus 2007 
+  - Andreas Paffenholz, polyDB: A Database for Polytopes and Related Objects. In: Böckle, G., Decker, W., Malle, G. (eds) Algorithmic and Experimental Methods in Algebra, Geometry, and Number Theory. Springer https://arxiv.org/abs/1711.02936 https://link.springer.com/chapter/10.1007/978-3-319-70566-8_23 https://doi.org/10.1007/978-3-319-70566-8_23
+
+and polyDB: A. Paffenholz, polyDB: A Database for Polytopes and Related Objects, doi:10.1007/978-3-319-70566-8_23
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Polytopes.Lattice.SmoothReflexive DIM=2
+5 objects in Polytopes.Lattice.SmoothReflexive match {"DIM": 2}
+
+$ python3 .skill/polydb-query/scripts/polydb.py find Polytopes.Lattice.SmoothReflexive DIM=2 --fields DIM\,N_VERTICES\,VERTICES\,REFLEXIVE\,SMOOTH --limit 5
+F.2D.0                   DIM=2  N_VERTICES=3  VERTICES=[["1","-1","-1"],["1","-1","2"],["1","2","-1"]]  REFLEXIVE=true  SMOOTH=true
+F.2D.1                   DIM=2  N_VERTICES=4  VERTICES=[["1","-1","-1"],["1","1","-1"],["1","1","1"],["1","-1","1"…  REFLEXIVE=true  SMOOTH=true
+F.2D.2                   DIM=2  N_VERTICES=4  VERTICES=[["1","-1","-1"],["1","-1","2"],["1","1","0"],["1","1","-1"…  REFLEXIVE=true  SMOOTH=true
+F.2D.3                   DIM=2  N_VERTICES=5  VERTICES=[["1","-1","-1"],["1","-1","1"],["1","0","1"],["1","1","0"]…  REFLEXIVE=true  SMOOTH=true
+F.2D.4                   DIM=2  N_VERTICES=6  VERTICES=[["1","-1","-1"],["1","1","1"],["1","0","1"],["1","1","0"],…  REFLEXIVE=true  SMOOTH=true
+(1-5 of 5 matching objects in Polytopes.Lattice.SmoothReflexive)

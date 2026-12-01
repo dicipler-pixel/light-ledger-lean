@@ -1,0 +1,23 @@
+$ python3 .skill/erdos-problems-query/scripts/erdos.py show 30
+Erdős problem #30  https://www.erdosproblems.com/30
+status: open (the later of the next two dates: 2025-08-31)
+  as understood by human readers: open (updated 2025-08-31)
+  solution formalized in Lean: none recorded (updated ?)
+statement formalized in formal-conjectures: yes, https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/30.lean (updated 2025-08-31)
+prize: $1000; tags: number theory, sidon sets, additive combinatorics
+OEIS: https://oeis.org/A143824, https://oeis.org/A227590, https://oeis.org/A003022
+
+Statement (erdosproblems.com, LaTeX as written there):
+Let $h(N)$ be the maximum size of a Sidon set in $\{1,\ldots,N\}$. Is it true that, for every $\epsilon>0$,\[h(N) = N^{1/2}+O_\epsilon(N^\epsilon)?\]
+
+Remarks on the page:
+A problem of Erdős and Turán. It may even be true that $h(N)=N^{1/2}+O(1)$, but Erdős remarks this is perhaps too optimistic. Erdős and Turán [ErTu41] proved an upper bound of $N^{1/2}+O(N^{1/4})$, with an alternative proof by Lindström [Li69]. Both proofs in fact give\[h(N) \leq N^{1/2}+N^{1/4}+1.\]Balogh, Füredi, and Roy [BFR21] improved the bound in the error term to $0.998N^{1/4}$. This was further optimised by O'Bryant [OB22]. The current record is\[h(N)\leq N^{1/2}+0.98183N^{1/4}+O(1),\]due to Carter, Hunter, and O'Bryant [CHO25].
+
+Singer [Si38] was the first to show that $h(N)\geq (1-o(1))N^{1/2}$ for all $N$. For a detailed survey of the literature we refer to [OB04].
+
+See also [241] and [840].
+
+This problem is Problem 31 on Green's open problems list.
+
+This is discussed in problem C9 of Guy's collection [Gu04].
+

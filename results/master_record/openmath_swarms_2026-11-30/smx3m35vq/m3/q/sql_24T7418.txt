@@ -1,0 +1,1 @@
+{"error": "column \"transitive_degree\" does not exist\nLINE 1: ...sses, t, solv, nilpotency, gapid, abstract_label, transitive...\n                                                             ^\n"}

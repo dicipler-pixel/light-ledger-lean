@@ -1,0 +1,6 @@
+== init status/headers ==
+HTTP/2 200 
+content-type: text/event-stream
+== init body ==
+event: message
+data: {"jsonrpc":"2.0","id":1,"result":{"protocolVersion":"2025-06-18","capabilities":{"experimental":{},"prompts":{"listChanged":false},"resources":{"subscribe":false,"listChanged":false},"tools":{"listChanged":false}},"serverInfo":{"name":"LMFDB","version":"1.28.1"},"instructions":"You are connected to the LMFDB (L-functions and Modular Forms Database).\nUse the tools below to explore tables, inspect schemas, and run SQL\nqueries against the read-only PostgreSQL mirror of the LMFDB.\n\nOrientation:\n- Call overview() first to see a curated map of the production tables\n  grouped by mathematical section, with a hub table identified per\n  section and notes on grain and joins. This is almost always the\n  fastest path from a question to the right table.\n- Table names use underscores: ec_curvedata, nf_fields, g2c_curves, etc.\n  The prefix indicates the mathematical area (ec = elliptic curves,\n  nf = number fields, g2c = genus 2 curves, gps = groups, mf = modular\n  forms, lfunc = L-functions, etc.)\n\nTypical workflow:\n1. overview() — which section covers what you need, and which table\n   is the hub for that section.\n2. search_knowls(keywords) — if overview

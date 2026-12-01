@@ -1,0 +1,1 @@
+{"columns": ["label", "analytic_normalization", "precision", "accuracy", "leading_term", "values", "gamma_factors"], "row_count": 1, "rows": [{"label": "1-3-3.2-r1-0-0", "analytic_normalization": "0", "precision": null, "accuracy": null, "leading_term": "0.480867557696828626181220063236", "values": [[1, "0.604599788078072616864692752547"]], "gamma_factors": [[1], []]}]}

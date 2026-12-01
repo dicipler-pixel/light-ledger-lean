@@ -1,0 +1,15 @@
+import Mathlib
+#check Fin.addGroup
+#check ZMod.addGroup
+#check ZMod.castHom
+#check ZMod.castHom_apply
+#check ZMod.cast_id
+#check Finset.sum_card_fiberwise
+#check Finset.card_eq_sum_card_fiberwise
+#check Finset.sum_fiberwise
+#check Finset.sum_bij
+#check Finset.sum_comm
+#check Finset.sum_bij'
+#check Finset.card_eq_sum_ones
+#check Finset.sum_sq
+#check Finset.sum_mul

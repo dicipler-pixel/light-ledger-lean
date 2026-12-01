@@ -1,0 +1,33 @@
+== the five parameter sets named in the brief ==
+ (21,5,1),(57,8,1),(91,10,1),(1057,33,1),(59293,244,1): q = k-1, v = q^2+q+1
+  q=   4 v=    21 k=   5 k(k-1)=v-1:True  v={3: 1, 7: 1}  ord_p(q):{3: 1, 7: 3}  p!=3 with p!=1 mod 3:none  p!=3 with ord!=3:none
+  q=   7 v=    57 k=   8 k(k-1)=v-1:True  v={3: 1, 19: 1}  ord_p(q):{3: 1, 19: 3}  p!=3 with p!=1 mod 3:none  p!=3 with ord!=3:none
+  q=   9 v=    91 k=  10 k(k-1)=v-1:True  v={7: 1, 13: 1}  ord_p(q):{7: 3, 13: 3}  p!=3 with p!=1 mod 3:none  p!=3 with ord!=3:none
+  q=  32 v=  1057 k=  33 k(k-1)=v-1:True  v={7: 1, 151: 1}  ord_p(q):{7: 3, 151: 3}  p!=3 with p!=1 mod 3:none  p!=3 with ord!=3:none
+  q= 243 v= 59293 k= 244 k(k-1)=v-1:True  v={13: 1, 4561: 1}  ord_p(q):{13: 3, 4561: 3}  p!=3 with p!=1 mod 3:none  p!=3 with ord!=3:none
+
+== all prime powers q <= 500 (the range the tree claims: '114 cases') ==
+number of prime powers q <= 500: 114
+violations of 'p != 3 => p = 1 mod 3': none
+violations of 'p != 3 => ord_p(q) = 3': none
+violations of '3 || v iff q = 1 mod 3': none
+k(k-1) = v-1 for all: True
+p_min = 3  <=>  q = 1 mod 3 for all: True
+count with 3 | v (= the tree's 56 p_min=3 cases up to 500): 56
+count with q != 1 mod 3 (p_min > 3): 58
+
+== the exceptional case worth naming: q = 4, v = 21 ==  3*7 (3 || v) ==
+  and q = 9, v = 91 = 7*13: both prime factors = 1 mod 3, ord_7(9)=3 ord_13(9)=3
+
+extra: prime powers q<=500 with v composite: 98  (tree: '98 of 98 composite cases')
+      q<=500 with v prime: 16
+
+B198 witness on the 167 good primes: argmax |a_p|/sqrt p = 953 value 1.9760
+share with a_p^2 > 2p = 25/167 = 0.1497 (card 0.1497)
+
+sum over ALL Dirichlet characters mod d of chi(t) is NOT the Ramanujan sum:
+   d=  3 t=  1: sum_chi chi(t) =   3  (phi(d)=2 if t=1 mod d),  c_d(t) = -1
+   d=  3 t=  2: sum_chi chi(t) =   0  (phi(d)=2 if t=1 mod d),  c_d(t) = -1
+   d=  4 t=  1: sum_chi chi(t) =   4  (phi(d)=2 if t=1 mod d),  c_d(t) = 0
+   d=  6 t=  5: sum_chi chi(t) =   0  (phi(d)=2 if t=1 mod d),  c_d(t) = 1
+   d= 91 t= 13: sum_chi chi(t) =   0  (phi(d)=72 if t=1 mod d),  c_d(t) = -12

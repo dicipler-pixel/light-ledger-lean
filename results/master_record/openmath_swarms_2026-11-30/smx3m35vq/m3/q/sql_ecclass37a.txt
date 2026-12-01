@@ -1,0 +1,2 @@
+{"columns": ["lmfdb_iso", "class_size", "class_deg", "conductor", "nap"], "row_count": 1, "rows": [{"lmfdb_iso": "37.a", "class_size": 1, "class_deg": 1, "conductor": 37, "nap": 25}]}
+{"columns": ["lmfdb_iso", "ap_first12", "an_first8"], "row_count": 1, "rows": [{"lmfdb_iso": "37.a", "ap_first12": [-2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4, -1], "an_first8": [0, 1, -2, -3, 2, -2, 6, -1]}]}

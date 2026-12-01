@@ -1,0 +1,14 @@
+Zbl 0176.22101  https://zbmath.org/3281497  (zbMATH id 3281497)
+title:      Knot cobordism groups in codimension two
+authors:    Levine, J. [levine.jerome-p]
+source:     Comment. Math. Helv. 44, 229-244 (1969).
+year:       1969 | journal article | English | database Zbl
+MSC 2020:   none
+keywords:   topology
+links:      doi 10.1007/BF02564525 https://doi.org/10.1007/BF02564525
+            eudml 139394 https://eudml.org/doc/139394
+            geodesic CMH_1969__44_139394/ https://geodesic.mathdoc.fr/item/CMH_1969__44_139394/
+
+No review or summary in zbMATH Open for this document.
+
+zbMATH Open data, CC BY-SA 4.0 unless the record names another licence; a review is by the reviewer named above.

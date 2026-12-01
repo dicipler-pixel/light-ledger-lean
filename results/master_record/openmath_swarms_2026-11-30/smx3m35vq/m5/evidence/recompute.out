@@ -1,0 +1,5 @@
+$ python3 evidence/recompute.py evidence/A143824_live.txt
+D=h-isqrt(N) distribution over 1..586: {0: 1, 1: 11, 2: 97, 3: 347, 4: 130}
+D strict records (N,D,h): [(1, 0, 1), (2, 1, 2), (7, 2, 4), (35, 3, 8), (217, 4, 18)]
+strict record sites of E=h-sqrt(N): 16 [1, 2, 4, 7, 12, 18, 26, 35, 45, 56, 86, 200, 217, 247, 373, 493]
+h(493)=26  E(493)=3.796397   h(586)=28 E(586)=3.792563

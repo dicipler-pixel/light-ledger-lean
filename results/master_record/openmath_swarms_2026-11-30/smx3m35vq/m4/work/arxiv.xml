@@ -1,0 +1,46 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<feed xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom" xmlns="http://www.w3.org/2005/Atom">
+  <id>https://arxiv.org/api/pc65CwA0CYxvbww/r1FBl3RdlTA</id>
+  <title>arXiv Query: search_query=&amp;id_list=2601.17433,2411.03801&amp;start=0&amp;max_results=10</title>
+  <updated>2026-11-30T18:47:15Z</updated>
+  <link href="https://arxiv.org/api/query?search_query=&amp;start=0&amp;max_results=10&amp;id_list=2601.17433,2411.03801" type="application/atom+xml"/>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <opensearch:totalResults>2</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <entry>
+    <id>http://arxiv.org/abs/2601.17433v1</id>
+    <title>Symplectic quandle Method and $SL(2,\mathbb C)$-representations of 2-bridge Knots</title>
+    <updated>2026-01-24T12:10:02Z</updated>
+    <link href="https://arxiv.org/abs/2601.17433v1" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2601.17433v1" rel="related" type="application/pdf" title="pdf"/>
+    <summary>In this paper, we extend the symplectic quandle method, previously employed in our study of parabolic representations of knot groups, to investigate the general $SL(2,\mathbb{C})$-representations of 2-bridge ``kmot" groups. We introduce a `generalized symplectic quandle structure' corresponding to ($\mathcal{D}_M$, conjugation) for each $M\in\mathbb C\setminus \{0,1,-1\}$, where $\mathcal{D}_M=\{A\in SL(2,\mathbb{C})\mid tr(A)= M+M^{-1} \}$. By converting the system of conjugation quandle equations to that of generalized symplectic quandle equations, we obtain a simpler expression for the 2-variable Riley polynomial and derive some recursive formulas for Riley polynomials and Alexander polynomials. This approach enables us to effectively compute the A-polynomials, allowing us to obtain numerous previously unknown A-polynomials within minutes using Mathematica.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2026-01-24T12:10:02Z</published>
+    <arxiv:comment>37 pages</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>Kyeonghee Jo</name>
+    </author>
+    <author>
+      <name>Hyuk Kim</name>
+    </author>
+  </entry>
+  <entry>
+    <id>http://arxiv.org/abs/2411.03801v2</id>
+    <title>1-loop equals torsion for two-bridge knots</title>
+    <updated>2024-11-13T02:16:27Z</updated>
+    <link href="https://arxiv.org/abs/2411.03801v2" rel="alternate" type="text/html"/>
+    <link href="https://arxiv.org/pdf/2411.03801v2" rel="related" type="application/pdf" title="pdf"/>
+    <summary>Motivated by the conjectured asymptotics of the Kashaev invariant, Dimofte and the first author introduced a power series associated to a suitable ideal triangulation of a cusped hyperbolic 3-manifold, proved that its constant (1-loop) term is a topological invariant and conjectured that it equals to the adjoint Reidemeister torsion. We prove this conjecture for hyperbolic 2-bridge knots by combining the work of Ohtsuki--Takata with an explicit computation.</summary>
+    <category term="math.GT" scheme="http://arxiv.org/schemas/atom"/>
+    <published>2024-11-06T09:54:41Z</published>
+    <arxiv:comment>24 pages, 20 figures</arxiv:comment>
+    <arxiv:primary_category term="math.GT"/>
+    <author>
+      <name>Stavros Garoufalidis</name>
+    </author>
+    <author>
+      <name>Seokbeom Yoon</name>
+    </author>
+  </entry>
+</feed>

@@ -1,0 +1,17 @@
+Zbl 1361.57010  https://zbmath.org/6640960  (zbMATH id 6640960)
+title:      Signature jumps and Alexander polynomials for links
+authors:    Gilmer, Patrick M. [gilmer.patrick-m]; Livingston, Charles [livingston.charles]
+source:     Proc. Am. Math. Soc. 144, No. 12, 5407-5417 (2016).
+year:       2016 | journal article | English | database Zbl
+MSC 2020:   57M25 (primary) Knots and links in the \(3\)-sphere [msc2010]
+keywords:   link signature
+links:      doi 10.1090/proc/13129 https://doi.org/10.1090/proc/13129
+            arxiv 1508.04394 https://arxiv.org/abs/1508.04394
+references: 11, 9 of them matched to zbMATH documents
+
+[review by Alexander Stoimenow (signed Alexander Stoimenow (Gwangju)), English]
+The paper contains a proof that the absolute value of the signature of a link is a lower bound for the number of zeros of the Alexander polynomial on the unit circle.
+
+An alternative proof appears in the appendix (joint with Feller) of \textit{L. Liechti}'s paper [Osaka J. Math. 53, No. 1, 251--266 (2016; Zbl 1347.57016)]. I refer to that review for more on the background and ramifications of this result. (In particular, it should be stressed that many special cases were known -- for example knots -- but none of their proofs elegantly generalizes.) The paper also discusses some examples from the second author's link database which illustrate various phenomena with signature jumps and Alexander polynomial zeros lying on the unit circle.
+
+zbMATH Open data, CC BY-SA 4.0 unless the record names another licence; a review is by the reviewer named above.

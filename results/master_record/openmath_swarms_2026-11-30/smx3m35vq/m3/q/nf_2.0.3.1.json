@@ -1,0 +1,67 @@
+{
+  "table": "nf_fields",
+  "timestamp": "2026-11-30T18:41:15.735491",
+  "data": [
+    {
+      "id": 1,
+      "class_group": [],
+      "class_number": 1,
+      "cm": true,
+      "coeffs": [
+        1,
+        -1,
+        1
+      ],
+      "conductor": 3,
+      "degree": 2,
+      "disc_abs": 3,
+      "disc_rad": 3,
+      "disc_sign": -1,
+      "gal_is_abelian": true,
+      "gal_is_cyclic": true,
+      "gal_is_solvable": true,
+      "galois_disc_exponents": [
+        1
+      ],
+      "galois_label": "2T1",
+      "galt": 1,
+      "grd": 1.7320508075688772,
+      "index": 1,
+      "inessentialp": [],
+      "is_galois": true,
+      "is_minimal_sibling": true,
+      "iso_number": 1,
+      "label": "2.0.3.1",
+      "local_algs": [
+        "3.1.2.1a1.1"
+      ],
+      "maximal_cm_subfield": [
+        1,
+        -1,
+        1
+      ],
+      "maxp": 3,
+      "monogenic": 1,
+      "narrow_class_group": [],
+      "narrow_class_number": 1,
+      "num_ram": 1,
+      "r2": 1,
+      "ramps": [
+        3
+      ],
+      "rd": 1.73205080757,
+      "regulator": 1,
+      "relative_class_number": 1,
+      "subfield_mults": [],
+      "subfields": [],
+      "torsion_order": 6,
+      "unit_signature_rank": 0,
+      "used_grh": false
+    }
+  ],
+  "start": 0,
+  "offset": 1,
+  "query": "/api/nf_fields/?label=2.0.3.1&_format=json&_offset=0",
+  "next": "/api/nf_fields/?label=2.0.3.1&_format=json&_offset=1",
+  "rec_id": "label"
+}

@@ -1,0 +1,26 @@
+$ python3 .skill/knotinfo-query/scripts/knotinfo.py version
+database_knotinfo 2026.11.2 (database_knotinfo-2026.11.2-py3-none-any.whl), from KnotInfo and LinkInfo by C. Livingston and A. H. Moore
+$ knotinfo.py show K11n4 jones_polynomial homfly_polynomial alexander_polynomial
+KnotInfo 11n_4
+  jones_polynomial             -t^(-3)+ 3*t^(-2)-5*t^(-1)+ 8-8*t+ 8*t^2-7*t^3+ 5*t^4-3*t^5+ t^6
+  homfly_polynomial            (-v^(-2)+ 4-3*v^2+ v^4)+ (-v^(-2)+ 5-6*v^2+ 2*v^4)*z^2+ (2-4*v^2+ v^4)*z^4-v^2*z^6
+  alexander_polynomial         1-5*t+ 11*t^2-15*t^3+ 11*t^4-5*t^5+ t^6
+page: https://knotinfo.org/results.php?searchmode=singleknot&desktop=1&singleknot=11n_4
+$ knotinfo.py show K11n21 jones_polynomial homfly_polynomial alexander_polynomial
+KnotInfo 11n_21
+  jones_polynomial             -t^(-3)+ 3*t^(-2)-5*t^(-1)+ 8-8*t+ 8*t^2-7*t^3+ 5*t^4-3*t^5+ t^6
+  homfly_polynomial            (-v^(-2)+ 4-3*v^2+ v^4)+ (-v^(-2)+ 5-6*v^2+ 2*v^4)*z^2+ (2-4*v^2+ v^4)*z^4-v^2*z^6
+  alexander_polynomial         1-5*t+ 11*t^2-15*t^3+ 11*t^4-5*t^5+ t^6
+page: https://knotinfo.org/results.php?searchmode=singleknot&desktop=1&singleknot=11n_21
+$ knotinfo.py show K11a196 jones_polynomial homfly_polynomial alexander_polynomial
+KnotInfo 11a_196
+  jones_polynomial             -t^(-8)+ 4*t^(-7)-9*t^(-6)+ 15*t^(-5)-21*t^(-4)+ 24*t^(-3)-23*t^(-2)+ 21*t^(-1)-15+ 9*t-4*t^2+ t^3
+  homfly_polynomial            (-v^(-6)+ 2*v^(-4)-v^(-2)+ 1)+ (-2*v^(-6)+ 8*v^(-4)-8*v^(-2)+ 3)*z^2+ (-v^(-6)+ 7*v^(-4)-10*v^(-2)+ 3)*z^4+ (2*v^(-4)-5*v^(-2)+ 1)*z^6+ (-v^(-2))*z^8
+  alexander_polynomial         1-6*t+ 17*t^2-31*t^3+ 37*t^4-31*t^5+ 17*t^6-6*t^7+ t^8
+page: https://knotinfo.org/results.php?searchmode=singleknot&desktop=1&singleknot=11a_196
+$ knotinfo.py show K11a216 jones_polynomial homfly_polynomial alexander_polynomial
+KnotInfo 11a_216
+  jones_polynomial             t^(-3)-4*t^(-2)+ 9*t^(-1)-15+ 21*t-23*t^2+ 24*t^3-21*t^4+ 15*t^5-9*t^6+ 4*t^7-t^8
+  homfly_polynomial            (1-v^2+ 2*v^4-v^6)+ (3-8*v^2+ 8*v^4-2*v^6)*z^2+ (3-10*v^2+ 7*v^4-v^6)*z^4+ (1-5*v^2+ 2*v^4)*z^6-v^2*z^8
+  alexander_polynomial         1-6*t+ 17*t^2-31*t^3+ 37*t^4-31*t^5+ 17*t^6-6*t^7+ t^8
+page: https://knotinfo.org/results.php?searchmode=singleknot&desktop=1&singleknot=11a_216

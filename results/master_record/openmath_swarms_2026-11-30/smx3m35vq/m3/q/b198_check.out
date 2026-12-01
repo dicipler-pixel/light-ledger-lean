@@ -1,0 +1,29 @@
+sanity #E(F_5) = 8 (expected 8, a_5 = -2),  #E(F_2) = 5 (expected 5)
+
+== (1) point count on LMFDB's model of 37.a1 vs LMFDB's own a_p ==
+mf_hecke_traces (37.2.a.a), primes < 1000, p != 37: 167 | disagreements: none
+ec_classdata aplist first 12 (p=2..37): [-2, -3, -2, -1, -5, -2, 0, 0, 2, 6, -4, -1]
+my a_p for p=2..37               : [(2, -2), (3, -3), (5, -2), (7, -1), (11, -5), (13, -2), (17, 0), (19, 0), (23, 2), (29, 6), (31, -4), (37, -1)]
+
+== (2) Hasse |a_p| <= 2 sqrt p ==
+violations: none (168 primes) | equality |a_p| = 2 sqrt p at: no prime
+
+== (3) card: 'at an odd prime they never balance, since a_p^2 = 2p has no integer solution' ==
+odd p < 1000 with a_p^2 = 2p: none
+p = 2 does balance: a_2 = -2 -> a_2^2 = 4 = 2p
+
+== (4) books E^- = 4p - a_p^2 and E^+ = a_p^2 ==
+E^- + E^+ = 4p for every prime: True
+range of E^-/(4p): 0.0239 to 1.0
+
+== (5) Sato-Tate consistency, x_p = a_p/(2 sqrt p)  [SU(2): E x=0, E x^2=1/4, E x^4=1/8] ==
+mean x = -0.0192  mean x^2 = 0.2372  mean x^4 = 0.1171  fraction |x|>1 = 0/167
+
+== (6) quadratic twists: ec_curvedata rows with j = 110592/37 ==
+  333.d1   cond   333 |a_p| = |a_p(37.a1)| on the 76 good primes: True; a_p' = (d/p)a_p for d in [-27, -3]; failures: []; bad-prime positions: [(3, -3, 0)]
+  592.e1   cond   592 |a_p| = |a_p(37.a1)| on the 76 good primes: True; a_p' = (d/p)a_p for d in [-16, -4, -1]; failures: []; bad-prime positions: [(2, -2, 0)]
+  925.e1   cond   925 |a_p| = |a_p(37.a1)| on the 76 good primes: True; a_p' = (d/p)a_p for d in [5]; failures: []; bad-prime positions: [(5, -2, 0)]
+  1369.e1  cond  1369 |a_p| = |a_p(37.a1)| on the 77 good primes: True; a_p' = (d/p)a_p for d in [37]; failures: []; bad-prime positions: []
+  1813.a1  cond  1813 |a_p| = |a_p(37.a1)| on the 76 good primes: True; a_p' = (d/p)a_p for d in [-7]; failures: []; bad-prime positions: [(7, -1, 0)]
+  2368.b1  cond  2368 |a_p| = |a_p(37.a1)| on the 76 good primes: True; a_p' = (d/p)a_p for d in [-32, -8, -2]; failures: []; bad-prime positions: [(2, -2, 0)]
+  2368.q1  cond  2368 |a_p| = |a_p(37.a1)| on the 76 good primes: True; a_p' = (d/p)a_p for d in [2, 8, 32]; failures: []; bad-prime positions: [(2, -2, 0)]

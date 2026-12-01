@@ -1,0 +1,198 @@
+{
+ "_id": "F.2D.3",
+ "VERY_AMPLE": true,
+ "_polyDB": {
+  "uri": "http://polymake.org/polytopes/paffenholz/www/fano.html",
+  "collection": "SmoothReflexive",
+  "type": "polytope::Polytope<Rational>",
+  "app": "polytope",
+  "creation_date": "2019-08-01",
+  "id": "F.2D.3",
+  "version": "2.1",
+  "tag": "object",
+  "section": "Polytopes.Lattice",
+  "database": "LatticePolytopes"
+ },
+ "N_LATTICE_POINTS": 8,
+ "_type": "polytope::Polytope<Rational>",
+ "N_FACETS": 5,
+ "_attrs": {
+  "_polyDB": {
+   "attachment": true
+  },
+  "DIM": {
+   "method": true
+  },
+  "IS_PRISM": {
+   "attachment": true
+  },
+  "IS_SKEW_PRISM": {
+   "attachment": true
+  },
+  "DIAMETER": {
+   "method": true
+  },
+  "IS_PRODUCT": {
+   "attachment": true
+  },
+  "IS_SIMPLEX_SUM": {
+   "attachment": true
+  }
+ },
+ "IS_PRODUCT": false,
+ "SELF_DUAL": true,
+ "VERTICES_IN_FACETS": [
+  [
+   0,
+   4
+  ],
+  [
+   1,
+   2
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   2,
+   3
+  ],
+  [
+   3,
+   4
+  ],
+  {
+   "cols": 5
+  }
+ ],
+ "IS_SKEW_PRISM": false,
+ "BALANCED": true,
+ "IS_PRISM": false,
+ "DIAMETER": 2,
+ "FACET_WIDTHS": [
+  2,
+  2,
+  2,
+  3,
+  2
+ ],
+ "DIM": 2,
+ "CONE_DIM": 3,
+ "NORMAL": true,
+ "REFLEXIVE": true,
+ "FACETS": [
+  [
+   "1",
+   "0",
+   "1"
+  ],
+  [
+   "1",
+   "0",
+   "-1"
+  ],
+  [
+   "1",
+   "1",
+   "0"
+  ],
+  [
+   "1",
+   "-1",
+   "-1"
+  ],
+  [
+   "1",
+   "-1",
+   "0"
+  ]
+ ],
+ "SIMPLE": true,
+ "LATTICE_VOLUME": 7,
+ "N_EDGES": 5,
+ "VERTICES": [
+  [
+   "1",
+   "-1",
+   "-1"
+  ],
+  [
+   "1",
+   "-1",
+   "1"
+  ],
+  [
+   "1",
+   "0",
+   "1"
+  ],
+  [
+   "1",
+   "1",
+   "0"
+  ],
+  [
+   "1",
+   "1",
+   "-1"
+  ]
+ ],
+ "N_VERTICES": 5,
+ "VERTEX_SIZES": [
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "N_RIDGES": 5,
+ "LATTICE_DEGREE": 2,
+ "CENTROID": [
+  "1",
+  "-2/21",
+  "-2/21"
+ ],
+ "N_BOUNDARY_LATTICE_POINTS": 7,
+ "H_STAR_VECTOR": [
+  1,
+  5,
+  1
+ ],
+ "_ns": {
+  "polymake": [
+   "https://polymake.org",
+   "3.4"
+  ]
+ },
+ "F_VECTOR": [
+  5,
+  5
+ ],
+ "SMOOTH": true,
+ "_info": {
+  "credits": {
+   "nauty": "\nCopyright by Brendan McKay and Adolfo Piperno.\nhttp://pallini.di.uniroma1.it/\n",
+   "libnormaliz": "\nCopyright by Winfried Bruns, Bogdan Ichim, Christof Soeger.\nhttp://www.math.uos.de/normaliz/\n",
+   "4ti2": "\nCopyright by 4ti2 team.\nhttp://www.4ti2.de/\n"
+  }
+ },
+ "EHRHART_POLYNOMIAL": [
+  {
+   "0": "1",
+   "2": "7/2",
+   "1": "7/2"
+  }
+ ],
+ "FACET_SIZES": [
+  2,
+  2,
+  2,
+  2,
+  2
+ ],
+ "TERMINAL": false,
+ "IS_SIMPLEX_SUM": false,
+ "ALTSHULER_DET": "4",
+ "N_HILBERT_BASIS": 8
+}

@@ -1,0 +1,13 @@
+Queried with the web_fetch / web_curl tools, 2026-11-30 18:46 GMT.
+https://www.math.rwth-aachen.de/~Gabriele.Nebe/LATTICES/kiss.html  (HTTP 200) now contains only:
+  "Table of the Highest Kissing Numbers Presently Known"
+  "External table of kissing numbers: kissing numbers maintained by Henry Cohn" -> https://cohn.mit.edu/kissing-numbers
+https://cohn.mit.edu/kissing-numbers/  (HTTP 200; response header "last-modified: Mon, 30 Nov 2026 18:18:09 GMT")
+  "This table shows the best upper and lower bounds known for the kissing numbers in dimensions up to 48.
+   It was originally based on a table of lower bounds that was part of the Nebe-Sloane Catalogue of Lattices"
+  Dimension 11 row:  lower 604 | upper 867 | ratio 1.436 | refs [2] F. Bianchi, Y. Kwon, A. Pappu, J. Zou,
+    "Harnessing the collective intelligence of AI agents in the wild for new discoveries", preprint 2026,
+    arXiv:2606.10402 ; [17] U. Nyam-Osor, "The kissing number in dimension eleven is at most 867", 2026,
+    doi:10.5281/zenodo.24218555
+  Exact rows (colspan, lower = upper): dimensions 1, 2, 3, 4, 8, 24 -> 2, 6, 12, 24, 240, 196560.
+  All other rows 5..48 carry a gap -> 42 of 48 dimensions not exact.

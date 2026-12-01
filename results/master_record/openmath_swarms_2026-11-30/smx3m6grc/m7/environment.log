@@ -1,0 +1,19 @@
+$ printf PATH; command -v on requested ATP executables and TPTP command-line tools
+PATH=/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.local/bin:/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.cargo/bin:/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.elan/bin:/opt/lean/bin:/opt/math/bin:/usr/local/bin:/usr/bin:/bin
+eprover	NOT FOUND
+eprover-ho	NOT FOUND
+eprover_ltb	NOT FOUND
+vampire	NOT FOUND
+vampire_sat	NOT FOUND
+spass	NOT FOUND
+SPASS	NOT FOUND
+tptp4X	NOT FOUND
+tptp2T	NOT FOUND
+tptp2X	NOT FOUND
+tptp2f	NOT FOUND
+tptp2dfg	NOT FOUND
+SystemOnTPTP	NOT FOUND
+
+$ basenames matching prover patterns in PATH directories
+/usr/bin/sg_emc_trespass
+/bin/sg_emc_trespass

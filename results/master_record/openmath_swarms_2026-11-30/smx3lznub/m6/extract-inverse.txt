@@ -1,0 +1,301 @@
+k
+−
+0.944941
+k
+)
+−
+1
+\diam({\cal A})\geq k^{2}\left(\frac{1}{1+0.944941/\sqrt{k}}-\frac{0.944941}{\sqrt{k}}\right)-1
+
+
+
+
+(4)
+
+
+
+
+for 
+k
+≥
+4
+​
+(
+1
++
+3
+​
+0.547610
+/
+1.630563
+)
+2
+≈
+29.999
+k\geq 4(1+3\sqrt{0.547610/1.630563})^{2}\approx 29.999
+. This gives the first inequality of Corollary 
+1.1
+ for 
+k
+≥
+30
+k\geq 30
+. For 
+1
+≤
+k
+≤
+28
+1\leq k\leq 28
+, we appeal to the explicit and massive computation of optimal Golomb rulers performed by Distributed.net 
+[
+11
+]
+, whose values are archived on Wikipedia 
+[
+31
+]
+. That dataset contains the minimum-diameter Sidon set with 28 elements, and its diameter is 585. From this, we know that every 29 element Sidon set has diameter at least 586, so (
+4
+) holds.
+
+
+
+
+
+
+For the second inequality, observe for 
+c
+>
+0
+c>0
+ that
+
+
+
+
+
+
+
+
+k
+2
+​
+(
+1
+1
++
+c
+/
+k
+−
+c
+k
+)
+−
+1
+=
+k
+2
+−
+2
+​
+c
+​
+k
+3
+/
+2
++
+c
+2
+​
+k
+1
++
+c
+/
+k
+≥
+k
+2
+−
+2
+​
+c
+​
+k
+3
+/
+2
+.
+k^{2}\left(\frac{1}{1+c/\sqrt{k}}-\frac{c}{\sqrt{k}}\right)-1=k^{2}-2ck^{3/2}+\frac{c^{2}k}{1+c/\sqrt{k}}\geq k^{2}-2ck^{3/2}.
+
+
+
+
+
+
+
+
+
+
+To verify that 
+|
+𝒜
+|
+≤
+N
+1
+/
+2
++
+0.945
+​
+N
+1
+/
+4
++
+0.447
+|{\cal A}|\leq N^{1/2}+0.945N^{1/4}+0.447
+, where 
+N
+=
+diam
+⁡
+(
+𝒜
+)
++
+1
+N=\diam({\cal A})+1
+, from Line (
+4
+), observe that Line (
+4
+) implies an upper bound on 
+k
+k
+ in terms of 
+N
+N
+, and that replacing 
+k
+k
+ with 
+N
+1
+/
+2
++
+0.945
+​
+N
+1
+/
+4
++
+0.447
+N^{1/2}+0.945N^{1/4}+0.447
+ gives an inequality that is polynomial in 
+N
+1
+/
+4
+N^{1/4}
+ (after some rearranging and squaring to get rid of the 
+k
+\sqrt{k}
+ terms), and can be algorithmically verified to have no solutions with 
+N
+≥
+4
+N\geq 4
+. That the claimed inequality holds with 
+N
+=
+1
+,
+2
+,
+3
+N=1,2,3
+ is trivial, as for these 
+N
+N
+, we have 
+N
+1
+/
+2
++
+0.945
+​
+N
+1
+/
+4
++
+0.447
+>
+N
+N^{1/2}+0.945N^{1/4}+0.447>N
+.
+∎
+
+
+
+
+
+
+
+
+Proofs of Corollaries 
+1.1
+ and 
+1.2
+.
+
+
+
+
+The reasoning for these corollaries is much the same as the proof of Corollary 
+1.1
+, except that we use the WT-triple 
+(
+10
+,
+0.944814
+,
+0.941259
+)
+(10,0.944814,0.941259)
+ from Lemma 
+2.2
+ instead.
+
+
+
+
+
+
+For the last inequality of Corollary 
+1.1
+, we note that 
+k
+≥
+483
+k\geq 483
+ implies that
+
+
+
+
+
+
+
+
+γ
+​
+N

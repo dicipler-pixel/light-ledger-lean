@@ -1,0 +1,9 @@
+import Mathlib
+#check AddSubgroup.card_mul_index
+#check AddMonoidHom.card_ker_mul_card_range
+#check AddSubgroup.card_ker_mul_card_range
+#check AddSubgroup.card_ker_mul_card_of_surjective
+#check AddMonoidHom.card_ker_mul_card_of_surjective
+#check AddSubgroup.card_ker_mul_card_of_surjective
+#check MonoidHom.card_ker_mul_card_of_surjective
+#check Subgroup.card_ker_mul_card_of_surjective

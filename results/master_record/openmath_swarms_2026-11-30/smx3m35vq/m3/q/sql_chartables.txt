@@ -1,0 +1,1 @@
+{"columns": ["table_name"], "row_count": 3, "rows": [{"table_name": "char_dirichlet"}, {"table_name": "char_dirichlet_counts"}, {"table_name": "char_dirichlet_stats"}]}

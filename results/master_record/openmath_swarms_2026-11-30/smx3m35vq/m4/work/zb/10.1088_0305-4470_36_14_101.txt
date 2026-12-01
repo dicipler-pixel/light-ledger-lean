@@ -1,0 +1,14 @@
+Zbl 1049.82011  https://zbmath.org/2072811  (zbMATH id 2072811)
+title:      Calculation of reduced density matrices from correlation functions.
+authors:    Peschel, Ingo [peschel.ingo]
+source:     J. Phys. A, Math. Gen. 36, No. 14, L205-L208 (2003).
+year:       2003 | journal article | English | database Zbl
+MSC 2020:   82B20 (primary) Lattice systems (Ising, dimer, Potts, etc.) and systems on graphs arising in equilibrium statistical mechanics
+            82B28 Renormalization group methods in equilibrium statistical mechanics
+links:      doi 10.1088/0305-4470/36/14/101 https://doi.org/10.1088/0305-4470/36/14/101
+            arxiv cond-mat/0212631 https://arxiv.org/abs/cond-mat/0212631
+
+[summary, English]
+Summary: It is shown that for solvable fermionic and bosonic lattice systems, the reduced density matrices can be determined from the properties of the correlation functions. This provides the simplest way to these quantities which are used in the density-matrix renormalization group method.
+
+zbMATH Open data, CC BY-SA 4.0 unless the record names another licence; a review is by the reviewer named above.

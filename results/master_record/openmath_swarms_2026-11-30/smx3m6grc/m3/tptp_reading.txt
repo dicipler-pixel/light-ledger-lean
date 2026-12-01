@@ -1,0 +1,276 @@
+
+$ python3 .skill/tptp-query/scripts/tptp.py search injective --all
+TPTP v10.0.0: 27 of its 27053 problems match (words injective).
+ALG256^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           238  HOASap is injective 1
+ALG256^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT           238  HOASap is injective 1
+ALG257^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           238  HOASap is injective 2
+ALG257^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT           238  HOASap is injective 2
+ALG258^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           238  HOASlam is injective
+ALG258^2       THF THM 0.50  TH0_THM_EQU_NAR_NDT           238  HOASlam is injective
+DAT311^1       THF THM 1.00  TH1_THM_EQU_NAR_NDT            12  INJECTIVE_MAP
+               known as INJECTIVE_MAP_.p [Kal16]
+MSC014-10      CNF SAT 0.67  CNF_SAT_RFO_PEQ_UEQ            12  Find a model with a functional relation which is injective, n=4
+MSC014+1       FOF SAT 0.00  FOF_SAT_RFO_NEQ                 4  Find a model with a functional relation which is injective, n=4
+SET716^4       THF THM 0.17  TH0_THM_EQU_NAR_NDT            17  The composition of injective mappings is injective
+SET716+4       FOF THM 0.59  FOF_THM_RFO_SEQ                29  The composition of injective mappings is injective
+SET721+4       FOF THM 0.52  FOF_THM_RFO_SEQ                29  If the composition of F and G is injective, then F is injective
+SET723+4       FOF THM 0.63  FOF_THM_RFO_SEQ                29  If FoG = FoH and F is injective, then G = H
+SET733+4       FOF THM 0.56  FOF_THM_RFO_SEQ                29  If GoF is the identity, then F is injective
+SEU798^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           683  More about Functions - Injective Functions
+SEU798^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             9  More about Functions - Injective Functions
+SEU799^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           685  More about Functions - Injective Functions
+SEU799^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             9  More about Functions - Injective Functions
+SEU800^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           687  More about Functions - Injective Functions
+SEU800^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             9  More about Functions - Injective Functions
+SEV429^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT             3  Injective functions f:I->I have left inverses
+SEV431^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT             5  Injective functions f:A->B have left inverses
+SEV490^1       THF THM 1.00  TH1_THM_EQU_NAR_NDT            15  INJECTIVE_ON_PREIMAGE
+               known as INJECTIVE_ON_PREIMAGE_.p [Kal16]
+SWX033+1       FOF THM 0.74  FOF_THM_RFO_SEQ                53  The plus function is injective wrt its 2nd argument
+SYO037^1       THF CAX 0.67  TH0_CAX_EQU_NAR_NDT             1  Injective Cantor theorem
+SYO523_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             2  Injective pigeon hole function
+SYO916_1       TFF SAT 0.33  TF0_SAT_EQU_NAR_NDT             5  f is injective but not surjective
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cancellation --all
+TPTP v10.0.0: 22 of its 27053 problems match (words cancellation).
+GRP011-4       CNF UNS 0.11  CNF_UNS_RFO_PEQ_UEQ             5  Left cancellation
+KLE109+1       FOF THM 0.89  FOF_THM_RFO_SEQ                27  Forward diamonds and backward boxes satisfy a cancellation law
+KLE110-10      CNF UNS 0.78  CNF_UNS_RFO_PEQ_UEQ            30  Forward diamonds and backward boxes satisfy a cancellation law
+KLE110+1       FOF THM 0.93  FOF_THM_RFO_SEQ                27  Forward diamonds and backward boxes satisfy a cancellation law
+KLE111+1       FOF THM 0.93  FOF_THM_RFO_SEQ                27  Backward diamonds and forward boxes satisfy a cancellation law
+KLE112+1       FOF THM 0.89  FOF_THM_RFO_SEQ                27  Backward diamonds and forward boxes satisfy a cancellation law
+RNG002-1       CNF UNS 0.00  CNF_UNS_RFO_SEQ_HRN            20  Right cancellation for addition
+RNG003-1       CNF UNS 0.00  CNF_UNS_RFO_SEQ_HRN            20  Left cancellation for addition
+SET017^1       THF THM 0.17  TH0_THM_EQU_NAR_NDT            29  Left cancellation for unordered pairs
+SET017-3       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN           146  Left cancellation for unordered pairs
+SET017-4       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN           145  Left cancellation for unordered pairs
+SET017-6       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN            94  Left cancellation for unordered pairs
+SET017-7       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           116  Left cancellation for unordered pairs
+SET017+1       FOF THM 0.37  FOF_THM_RFO_SEQ                44  Left cancellation for unordered pairs
+SET072-6       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN            94  Right cancellation for unordered pairs
+SET072-7       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           117  Right cancellation for unordered pairs
+SET072+1       FOF THM 0.37  FOF_THM_RFO_SEQ                44  Right cancellation for unordered pairs
+SET226-6       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE           115  Cross product left cancellation 1
+SET227-6       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE           115  Cross product left cancellation 2
+SET228-6       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE           115  Cross product right cancellation 1
+SET229-6       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE           115  Cross product right cancellation 2
+SET230-6       CNF UNS 0.53  CNF_UNS_RFO_SEQ_NHN           114  Corollary to cross product cancellation
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search fibre --all
+No TPTP v10.0.0 problem matches (words fibre). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search fiber --all
+No TPTP v10.0.0 problem matches (words fiber). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search kernel --all
+No TPTP v10.0.0 problem matches (words kernel). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search finite cardinal --all
+No TPTP v10.0.0 problem matches (words finite cardinal). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search pair injective --all
+No TPTP v10.0.0 problem matches (words pair injective). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SET716+4 --all
+==> SET716+4.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SET/SET716%2B4.p
+%------------------------------------------------------------------------------
+% File     : SET716+4 : TPTP v10.0.0. Bugfixed v2.2.1.
+% Domain   : Set Theory (Mappings)
+% Problem  : The composition of injective mappings is injective
+% Version  : [Pas99] axioms.
+% English  :
+
+% Refs     : [Pas99] Pastre (1999), Email to G. Sutcliffe
+% Source   : [Pas99]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.59 v10.0.0, 0.48 v9.3.0, 0.67 v8.2.0, 0.72 v8.1.0, 0.69 v7.5.0, 0.75 v7.4.0, 0.67 v7.3.0, 0.66 v7.1.0, 0.61 v7.0.0, 0.63 v6.4.0, 0.69 v6.3.0, 0.71 v6.2.0, 0.68 v6.1.0, 0.77 v6.0.0, 0.78 v5.5.0, 0.81 v5.4.0, 0.86 v5.3.0, 0.89 v5.2.0, 0.85 v5.1.0, 0.86 v5.0.0, 0.88 v4.1.0, 0.87 v4.0.1, 0.91 v4.0.0, 0.92 v3.7.0, 0.90 v3.5.0, 0.89 v3.3.0, 0.86 v3.2.0, 0.91 v3.1.0, 0.89 v2.7.0, 0.83 v2.6.0, 0.86 v2.5.0, 0.88 v2.4.0, 0.75 v2.3.0, 0.67 v2.2.1
+% Syntax   : Number of formulae    :   29 (   1 unt;   0 def)
+%            Number of atoms       :  133 (   6 equ)
+%            Maximal formula atoms :   11 (   4 avg)
+%            Number of connectives :  106 (   2   ~;   2   |;  53   &)
+%                                         (  30 <=>;  19  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   19 (   9 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   16 (  15 usr;   0 prp; 2-6 aty)
+%            Number of functors    :   15 (  15 usr;   1 con; 0-5 aty)
+%            Number of variables   :  138 ( 129   !;   9   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+% Bugfixes : v2.2.1 - Bugfixes in SET006+1.ax.
+%------------------------------------------------------------------------------
+%----Include set theory definitions
+include('Axioms/SET006+0.ax').
+%----Include mappings axioms
+include('Axioms/SET006+1.ax').
+%------------------------------------------------------------------------------
+fof(thII07,conjecture,
+    ! [F,G,A,B,C] :
+      ( ( maps(F,A,B)
+        & maps(G,B,C)
+        & injective(F,A,B)
+        & injective(G,B,C) )
+     => injective(compose_function(G,F,A,B,C),A,C) ) ).
+
+%------------------------------------------------------------------------------
+<== SET716+4.p (lines 1-42 of 42)
+It includes Axioms/SET006+0.ax, Axioms/SET006+1.ax: tptp.py show FILE prints one, tptp.py get saves them all.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GRP011-4 --all
+==> GRP011-4.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GRP/GRP011-4.p
+%--------------------------------------------------------------------------
+% File     : GRP011-4 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Group Theory
+% Problem  : Left cancellation
+% Version  : [Wos65] (equality) axioms : Incomplete.
+% English  :
+
+% Refs     : [Wos65] Wos (1965), Unpublished Note
+%          : [Pel86] Pelletier (1986), Seventy-five Problems for Testing Au
+% Source   : [Pel86]
+% Names    : Pelletier 63 [Pel86]
+
+% Status   : Unsatisfiable
+% Rating   : 0.11 v9.3.0, 0.09 v9.1.0, 0.14 v8.2.0, 0.17 v8.1.0, 0.20 v7.5.0, 0.17 v7.4.0, 0.22 v7.3.0, 0.21 v7.1.0, 0.11 v6.4.0, 0.16 v6.3.0, 0.12 v6.2.0, 0.07 v6.1.0, 0.06 v6.0.0, 0.24 v5.5.0, 0.21 v5.4.0, 0.00 v5.2.0, 0.07 v5.1.0, 0.13 v5.0.0, 0.07 v4.1.0, 0.09 v4.0.1, 0.07 v4.0.0, 0.08 v3.7.0, 0.00 v2.2.1, 0.22 v2.2.0, 0.29 v2.1.0, 0.25 v2.0.0
+% Syntax   : Number of clauses     :    5 (   5 unt;   0 nHn;   2 RR)
+%            Number of literals    :    5 (   5 equ;   1 neg)
+%            Maximal clause size   :    1 (   1 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    6 (   6 usr;   4 con; 0-2 aty)
+%            Number of variables   :    5 (   0 sgn)
+% SPC      : CNF_UNS_RFO_PEQ_UEQ
+
+% Comments : [Pel86] says "... problems, published I think, by Larry Wos
+%            (but I cannot locate where)."
+%--------------------------------------------------------------------------
+%----The operation '*' is associative
+cnf(associativity,axiom,
+    multiply(multiply(X,Y),Z) = multiply(X,multiply(Y,Z)) ).
+
+%----There exists an identity element
+cnf(left_identity,axiom,
+    multiply(identity,X) = X ).
+
+cnf(left_inverse,axiom,
+    multiply(inverse(X),X) = identity ).
+
+cnf(product_equality,hypothesis,
+    multiply(b,c) = multiply(d,c) ).
+
+cnf(prove_left_cancellation,negated_conjecture,
+    b != d ).
+
+%--------------------------------------------------------------------------
+<== GRP011-4.p (lines 1-44 of 44)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show RNG003-1 --all
+==> RNG003-1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/RNG/RNG003-1.p
+%--------------------------------------------------------------------------
+% File     : RNG003-1 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Ring Theory
+% Problem  : Left cancellation for addition
+% Version  : [MOW76] axioms.
+% English  :
+
+% Refs     : [MOW76] McCharen et al. (1976), Problems and Experiments for a
+%          : [OMW76] Overbeek et al. (1976), Complexity and Related Enhance
+% Source   : [MOW76]
+% Names    : Established lemma [MOW76]
+%          : Lemma proved [OMW76]
+
+% Status   : Unsatisfiable
+% Rating   : 0.00 v7.5.0, 0.10 v7.4.0, 0.11 v7.3.0, 0.00 v6.0.0, 0.11 v5.5.0, 0.12 v5.4.0, 0.07 v5.3.0, 0.17 v5.2.0, 0.12 v5.1.0, 0.14 v4.1.0, 0.11 v4.0.1, 0.17 v3.7.0, 0.00 v2.2.1, 0.11 v2.2.0, 0.14 v2.1.0, 0.00 v2.0.0
+% Syntax   : Number of clauses     :   20 (   9 unt;   0 nHn;  14 RR)
+%            Number of literals    :   53 (   3 equ;  34 neg)
+%            Maximal clause size   :    5 (   2 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    3 (   2 usr;   0 prp; 2-3 aty)
+%            Number of functors    :    8 (   8 usr;   5 con; 0-2 aty)
+%            Number of variables   :   71 (   0 sgn)
+% SPC      : CNF_UNS_RFO_SEQ_HRN
+
+% Comments :
+%--------------------------------------------------------------------------
+%----Include ring theory axioms
+include('Axioms/RNG001-0.ax').
+%--------------------------------------------------------------------------
+cnf(a_plus_c_is_d,hypothesis,
+    sum(a,c,d) ).
+
+cnf(b_plus_c_is_d,hypothesis,
+    sum(b,c,d) ).
+
+cnf(prove_a_equals_b,negated_conjecture,
+    a != b ).
+
+%--------------------------------------------------------------------------
+<== RNG003-1.p (lines 1-39 of 39)
+It includes Axioms/RNG001-0.ax: tptp.py show FILE prints one, tptp.py get saves them all.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC014+1 --all
+==> MSC014+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC014%2B1.p
+%------------------------------------------------------------------------------
+% File     : MSC014+1 : TPTP v10.0.0. Released v3.2.0.
+% Domain   : Miscellaneous
+% Problem  : Find a model with a functional relation which is injective, n=4
+% Version  : Especial.
+
+% Refs     : [Bez05] Bezem (2005), Email to Geoff Sutcliffe
+% Source   : [Bez05]
+% Names    : inj5 [Bez05]
+
+% Status   : Satisfiable
+% Rating   : 0.00 v7.1.0, 0.33 v6.4.0, 0.00 v6.2.0, 0.40 v6.1.0, 0.20 v6.0.0, 0.25 v5.5.0, 0.33 v5.4.0, 0.29 v5.2.0, 0.25 v5.0.0, 0.33 v4.1.0, 0.25 v4.0.1, 0.33 v3.7.0, 0.00 v3.5.0, 0.33 v3.4.0, 0.40 v3.3.0, 0.33 v3.2.0
+
+% Syntax   : Number of formulae    :    4 (   0 unt;   0 def)
+%            Number of atoms       :   15 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   13 (   2   ~;   0   |;   9   &)
+%                                         (   0 <=>;   2  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   14 (   7 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    2 (   2 usr;   0 prp; 2-5 aty)
+%            Number of functors    :    2 (   2 usr;   2 con; 0-0 aty)
+%            Number of variables   :   14 (  13   !;   1   ?)
+% SPC      : FOF_SAT_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(n0_and_n1_reflexive,axiom,
+    ( equalish(n0,n0)
+    & equalish(n1,n1) ) ).
+
+fof(n0_not_n1,axiom,
+    ( ~ equalish(n0,n1)
+    & ~ equalish(n1,n0) ) ).
+
+fof(exists_f,axiom,
+    ! [X1,X2,X3,X4] :
+      ( ( equalish(X1,X1)
+        & equalish(X2,X2)
+        & equalish(X3,X3)
+        & equalish(X4,X4) )
+     => ? [Z] : f(X1,X2,X3,X4,Z) ) ).
+
+fof(inject_f,axiom,
+    ! [X1,X2,X3,X4,Y1,Y2,Y3,Y4,Z] :
+      ( ( f(X1,X2,X3,X4,Z)
+        & f(Y1,Y2,Y3,Y4,Z) )
+     => ( equalish(X1,Y1)
+        & equalish(X2,Y2)
+        & equalish(X3,Y3)
+        & equalish(X4,Y4) ) ) ).
+
+%------------------------------------------------------------------------------
+<== MSC014+1.p (lines 1-53 of 53)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.

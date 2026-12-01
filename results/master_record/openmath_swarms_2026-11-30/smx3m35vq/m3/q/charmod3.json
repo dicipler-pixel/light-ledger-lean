@@ -1,0 +1,43 @@
+{
+  "table": "char_dirichlet",
+  "timestamp": "2026-11-30T18:41:19.548709",
+  "data": [
+    {
+      "id": 2,
+      "conductor": 1,
+      "degree": 1,
+      "first": 1,
+      "is_even": true,
+      "is_minimal": true,
+      "is_primitive": false,
+      "is_real": true,
+      "label": "3.a",
+      "last": 1,
+      "modulus": 3,
+      "orbit": 1,
+      "order": 1,
+      "primitive_orbit": 1
+    },
+    {
+      "id": 3,
+      "conductor": 3,
+      "degree": 1,
+      "first": 2,
+      "is_even": false,
+      "is_minimal": true,
+      "is_primitive": true,
+      "is_real": true,
+      "label": "3.b",
+      "last": 2,
+      "modulus": 3,
+      "orbit": 2,
+      "order": 2,
+      "primitive_orbit": 2
+    }
+  ],
+  "start": 0,
+  "offset": 2,
+  "query": "/api/char_dirichlet/?modulus=3&_format=json&_offset=0",
+  "next": "/api/char_dirichlet/?modulus=3&_format=json&_offset=2",
+  "rec_id": "label"
+}

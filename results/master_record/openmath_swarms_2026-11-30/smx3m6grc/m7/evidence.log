@@ -1,0 +1,3406 @@
+===== environment.log =====
+$ printf PATH; command -v on requested ATP executables and TPTP command-line tools
+PATH=/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.local/bin:/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.cargo/bin:/workspace/nucleus/work/projects/p-53201fa78a4546d781a31ed3f7a486be/.elan/bin:/opt/lean/bin:/opt/math/bin:/usr/local/bin:/usr/bin:/bin
+eprover	NOT FOUND
+eprover-ho	NOT FOUND
+eprover_ltb	NOT FOUND
+vampire	NOT FOUND
+vampire_sat	NOT FOUND
+spass	NOT FOUND
+SPASS	NOT FOUND
+tptp4X	NOT FOUND
+tptp2T	NOT FOUND
+tptp2X	NOT FOUND
+tptp2f	NOT FOUND
+tptp2dfg	NOT FOUND
+SystemOnTPTP	NOT FOUND
+
+$ basenames matching prover patterns in PATH directories
+/usr/bin/sg_emc_trespass
+/bin/sg_emc_trespass
+
+===== search_core.log =====
+
+$ python3 .skill/tptp-query/scripts/tptp.py search perfect difference --all
+No TPTP v10.0.0 problem matches (words perfect difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search singer --all
+TPTP v10.0.0: 1 of its 27053 problems match (words singer).
+CSR112+1       FOF THM 0.60  FOF_THM_RFO_NEQ             10189  Who is the singer of the band U2?
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search singer difference --all
+No TPTP v10.0.0 problem matches (words singer difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search planar difference --all
+No TPTP v10.0.0 problem matches (words planar difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cyclic difference --all
+No TPTP v10.0.0 problem matches (words cyclic difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference family --all
+No TPTP v10.0.0 problem matches (words difference family). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sidon --all
+No TPTP v10.0.0 problem matches (words sidon). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sidon set --all
+No TPTP v10.0.0 problem matches (words sidon set). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search golomb --all
+No TPTP v10.0.0 problem matches (words golomb). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search golomb ruler --all
+No TPTP v10.0.0 problem matches (words golomb ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search ruler --all
+No TPTP v10.0.0 problem matches (words ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search distinct difference --all
+No TPTP v10.0.0 problem matches (words distinct difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search unique difference --all
+No TPTP v10.0.0 problem matches (words unique difference). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search perfect ruler --all
+No TPTP v10.0.0 problem matches (words perfect ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search costas --all
+No TPTP v10.0.0 problem matches (words costas). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search distinct sums --all
+No TPTP v10.0.0 problem matches (words distinct sums). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search block design --all
+No TPTP v10.0.0 problem matches (words block design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search balanced incomplete --all
+No TPTP v10.0.0 problem matches (words balanced incomplete). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search bibd --all
+No TPTP v10.0.0 problem matches (words bibd). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search steiner --all
+TPTP v10.0.0: 1 of its 27053 problems match (words steiner).
+GRP743-1       CNF SAT 0.33  CNF_SAT_RFO_PEQ_UEQ            10  Biassociative non-associative Steiner loop
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search steiner triple --all
+No TPTP v10.0.0 problem matches (words steiner triple). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search triple system --all
+No TPTP v10.0.0 problem matches (words triple system). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search symmetric design --all
+No TPTP v10.0.0 problem matches (words symmetric design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search kirkman --all
+No TPTP v10.0.0 problem matches (words kirkman). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search mendelsohn --all
+TPTP v10.0.0: 8 of its 27053 problems match (words mendelsohn).
+SYO565^7       THF CSA 0.33  TH0_CSA_EQU_NAR_NDT            74  Fitting and Mendelsohn problem
+SYO569^7       THF CSA 0.33  TH0_CSA_EQU_NAR_NDT            75  Fitting and Mendelsohn problem
+SYO887_22      TFF THM 0.00  TF0_THM_NEQ_NAR_NDT            10  Fitting and Mendelsohn problem
+SYO887^22      THF THM 0.00  TH0_THM_EQU_NAR_NDT            30  Fitting and Mendelsohn problem
+SYO889_16      TFF THM 0.00  TF0_THM_NEQ_NAR_NDT            11  Fitting and Mendelsohn problem
+SYO889^16      THF THM 0.17  TH0_THM_EQU_NAR_NDT            31  Fitting and Mendelsohn problem
+SYO891_16      TFF THM 0.00  TF0_THM_NEQ_NAR_NDT            15  Fitting and Mendelsohn problem
+SYO891^16      THF THM 0.08  TH0_THM_EQU_NAR_NDT            35  Fitting and Mendelsohn problem
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search room square --all
+No TPTP v10.0.0 problem matches (words room square). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search orthogonal array --all
+No TPTP v10.0.0 problem matches (words orthogonal array). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search transversal design --all
+No TPTP v10.0.0 problem matches (words transversal design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search packing design --all
+No TPTP v10.0.0 problem matches (words packing design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search covering design --all
+No TPTP v10.0.0 problem matches (words covering design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search incidence structure --all
+No TPTP v10.0.0 problem matches (words incidence structure). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search incidence --all
+TPTP v10.0.0: 28 of its 27053 problems match (words incidence).
+GEO127-1       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           102  Incidence on oriented curves can be defined using precedence
+GEO127+1       FOF THM 0.48  FOF_THM_RFO_SEQ                28  Incidence on oriented curves can be defined using precedence
+GEO135-1       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           133  Ordering can be determined by betweenness and incidence
+GEO135+1       FOF UNK 1.00  FOF_UNK_RFO_SEQ                28  Ordering can be determined by betweenness and incidence
+GEO187+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Symmetry of incidence
+GEO187+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Symmetry of incidence
+GEO187+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Symmetry of incidence
+GEO188+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Collary to symmetry of incidence
+GEO188+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Collary to symmetry of incidence
+GEO188+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Collary to symmetry of incidence
+GEO189+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Collary to symmetry of incidence
+GEO189+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Collary to symmetry of incidence
+GEO189+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Collary to symmetry of incidence
+GEO190+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Collary to symmetry of incidence
+GEO190+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Collary to symmetry of incidence
+GEO190+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Collary to symmetry of incidence
+GEO196+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Symmetry of incidence
+GEO196+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Symmetry of incidence
+GEO196+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Symmetry of incidence
+GEO197+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Corollary to symmetry of incidence
+GEO197+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Corollary to symmetry of incidence
+GEO197+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Corollary to symmetry of incidence
+GEO198+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Corollary to symmetry of incidence
+GEO198+2       FOF THM 0.20  FOF_THM_RFO_NEQ                13  Corollary to symmetry of incidence
+GEO198+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Corollary to symmetry of incidence
+GEO199+1       FOF THM 0.00  FOF_THM_RFO_NEQ                15  Corollary to symmetry of incidence
+GEO199+2       FOF THM 0.00  FOF_THM_RFO_NEQ                13  Corollary to symmetry of incidence
+GEO199+3       FOF THM 0.00  FOF_THM_RFO_NEQ                36  Corollary to symmetry of incidence
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search projective --all
+No TPTP v10.0.0 problem matches (words projective). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search projective plane --all
+No TPTP v10.0.0 problem matches (words projective plane). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search projective geometry --all
+No TPTP v10.0.0 problem matches (words projective geometry). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search finite geometry --all
+No TPTP v10.0.0 problem matches (words finite geometry). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search fano --all
+No TPTP v10.0.0 problem matches (words fano). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search desargues --all
+No TPTP v10.0.0 problem matches (words desargues). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search design --all
+TPTP v10.0.0: 62 of its 27053 problems match (words design).
+HWC001-1       CNF UNS 0.00  CNF_UNS_RFO_SEQ_HRN             9  Design an OR gate using NAND gates
+               known as design_or.ver1.clauses [ANL]
+HWV009-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            92  Safelogic VHDL design verification obligation
+HWV009-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV009-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV009-4       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV010-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            92  Safelogic VHDL design verification obligation
+HWV010-2       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV010-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV011-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            92  Safelogic VHDL design verification obligation
+HWV011-2       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV011-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           135  Safelogic VHDL design verification obligation
+HWV012-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV012-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV013-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV013-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV014-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV014-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV015-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV015-2       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV016-1       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV016-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV017-1       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN            96  Safelogic VHDL design verification obligation
+HWV017-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           139  Safelogic VHDL design verification obligation
+HWV018-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV018-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV018-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV019-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV019-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV019-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV020-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV020-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV020-3       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV021-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV021-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV022-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV022-2       CNF UNS 0.33  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV023-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            95  Safelogic VHDL design verification obligation
+HWV023-2       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV024-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV024-2       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           138  Safelogic VHDL design verification obligation
+HWV025-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV025-2       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV025-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV026-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV026-2       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV026-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV027-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            94  Safelogic VHDL design verification obligation
+HWV027-2       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN           137  Safelogic VHDL design verification obligation
+HWV028-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV028-2       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV029-1       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV029-2       CNF UNS 0.47  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV030-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV030-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV031-1       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV031-2       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV032-1       CNF UNS 0.07  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV032-2       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV033-1       CNF UNS 0.27  CNF_UNS_RFO_SEQ_NHN            93  Safelogic VHDL design verification obligation
+HWV033-2       CNF UNS 1.00  CNF_UNS_RFO_SEQ_NHN           136  Safelogic VHDL design verification obligation
+HWV037-1       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE            90  Axioms from a VHDL design description
+HWV038-1       CNF SAT 1.00  CNF_SAT_RFO_EQU_NUE           133  Axioms from a VHDL design description
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference set --all
+TPTP v10.0.0: 58 of its 27053 problems match (words difference set).
+ALG005-1       CNF UNS 0.06  CNF_UNS_RFO_PEQ_UEQ             5  Associativity of intersection in terms of set difference.
+ALG006-1       CNF UNS 0.06  CNF_UNS_RFO_PEQ_UEQ             4  Simplification of Kalman's set difference basis (part 1)
+ALG007-1       CNF UNS 0.17  CNF_UNS_RFO_PEQ_UEQ             4  Simplification of Kalman's set difference basis (part 2)
+SET602+3       FOF THM 0.04  FOF_THM_RFO_SEQ                 8  The difference of X and X is the empty set
+SET602+4       FOF THM 0.19  FOF_THM_RFO_SEQ                12  The difference of X and X is the empty set
+SET603^5       THF THM 0.08  TH0_THM_EQU_NAR_NDT             2  The difference of X and the empty set is X
+SET603+3       FOF THM 0.15  FOF_THM_RFO_SEQ                 9  The difference of X and the empty set is X
+SET603+4       FOF THM 0.22  FOF_THM_RFO_SEQ                12  The difference of X and the empty set is X
+SET604^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The difference of the empty set and X is the empty set
+SET604+3       FOF THM 0.04  FOF_THM_RFO_SEQ                 9  The difference of the empty set and X is the empty set
+SET605^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The difference of X and the union of X and Y is the empty set
+SET605+3       FOF THM 0.11  FOF_THM_RFO_SEQ                12  The difference of X and the union of X and Y is the empty set
+SET618^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The symmetric difference of X and X is the empty set
+SET618+3       FOF THM 0.04  FOF_THM_RFO_SEQ                12  The symmetric difference of X and X is the empty set
+SET780-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                12  Set theory membership and difference axioms
+SET880+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 7  difference(singleton(A),singleton(B)) = empty_set => A = B
+SET881+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 8  difference(singleton(A),unordered_pair(A,B)) = empty_set
+SET924^1       THF THM 0.00  TH0_THM_EQU_NAR_NDT            42  difference(singleton(A),B) = singleton(A) <=> ~ in(A,B)
+               known as SET924+1 [QMLTP]
+SET925^7       THF THM 0.25  TH0_THM_EQU_NAR_NDT            95  difference(singleton(A),B) = empty_set <=> in(A,B)
+SET925+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 6  difference(singleton(A),B) = empty_set <=> in(A,B)
+SET926^7       THF THM 0.17  TH0_THM_EQU_NAR_NDT            96  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as s4-cumul-SET926+1 [Ben12]
+SET926^8       THF THM 0.08  TH0_THM_EQU_NAR_NDT            48  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SET926^11      THF THM 0.08  TH0_THM_EQU_NAR_NDT            49  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SET926^12      THF THM 0.08  TH0_THM_EQU_NAR_NDT            48  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SET926^20      THF THM 0.08  TH0_THM_EQU_NAR_NDT            49  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+               known as SET926+1 [QMLTP]
+SEU601^1       THF THM 0.25  TH0_THM_EQU_NAR_NDT           257  Preliminary Notions - Operations on Sets - Set Difference
+SEU601^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU602^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           259  Preliminary Notions - Operations on Sets - Set Difference
+SEU602^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU603^1       THF THM 0.25  TH0_THM_EQU_NAR_NDT           261  Preliminary Notions - Operations on Sets - Set Difference
+SEU603^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU604^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           262  Preliminary Notions - Operations on Sets - Set Difference
+SEU604^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT            15  Preliminary Notions - Operations on Sets - Set Difference
+SEU605^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           264  Preliminary Notions - Operations on Sets - Set Difference
+SEU605^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU606^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           266  Preliminary Notions - Operations on Sets - Set Difference
+SEU606^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU607^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           268  Preliminary Notions - Operations on Sets - Set Difference
+SEU607^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU608^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           270  Preliminary Notions - Operations on Sets - Set Difference
+SEU608^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU609^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           272  Preliminary Notions - Operations on Sets - Set Difference
+SEU609^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             8  Preliminary Notions - Operations on Sets - Set Difference
+SEU610_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT            13  Preliminary Notions - Operations on Sets - Set Difference
+SEU610^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           274  Preliminary Notions - Operations on Sets - Set Difference
+SEU610^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT            13  Preliminary Notions - Operations on Sets - Set Difference
+SEU611^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           278  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU611^2       THF THM 0.25  TH0_THM_EQU_NAR_NDT            12  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU612^1       THF THM 0.50  TH0_THM_EQU_NAR_NDT           280  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU612^2       THF THM 0.17  TH0_THM_EQU_NAR_NDT            10  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU613^1       THF THM 0.50  TH0_THM_EQU_NAR_NDT           282  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU613^2       THF THM 0.17  TH0_THM_EQU_NAR_NDT            10  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           283  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           285  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search latin square --all
+TPTP v10.0.0: 3 of its 27053 problems match (words latin square).
+MSC008-1.002   CNF UNS 0.00  CNF_UNS_EPR_NEQ_NHN            17  The (in)constructability of Graeco-Latin Squares
+MSC008-1.010   CNF SAT 1.00  CNF_SAT_EPR_NEQ                61  The (in)constructability of Graeco-Latin Squares
+MSC008-2.002   CNF UNS 0.00  CNF_UNS_EPR_NEQ_NHN            16  The (in)constructability of Graeco-Latin Squares
+               known as LATINSQ [SPRFN]
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search pappus --all
+TPTP v10.0.0: 2 of its 27053 problems match (words pappus).
+GEO167+1       FOF THM 0.80  FOF_THM_RFO_NEQ                24  Pappus1 implies Pappus2
+GEO168+1       FOF THM 0.80  FOF_THM_RFO_NEQ                27  Pappus2 implies Pappus1
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search hadamard --all
+No TPTP v10.0.0 problem matches (words hadamard). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search all interval --all
+No TPTP v10.0.0 problem matches (words all interval). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search distinct distance --all
+No TPTP v10.0.0 problem matches (words distinct distance). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sparse ruler --all
+No TPTP v10.0.0 problem matches (words sparse ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search optimal ruler --all
+No TPTP v10.0.0 problem matches (words optimal ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search modular ruler --all
+No TPTP v10.0.0 problem matches (words modular ruler). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference triangle --all
+No TPTP v10.0.0 problem matches (words difference triangle). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search graceful permutation --all
+No TPTP v10.0.0 problem matches (words graceful permutation). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search singer cycle --all
+No TPTP v10.0.0 problem matches (words singer cycle). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cyclotomic --all
+No TPTP v10.0.0 problem matches (words cyclotomic). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search finite plane --all
+No TPTP v10.0.0 problem matches (words finite plane). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search desarguesian --all
+No TPTP v10.0.0 problem matches (words desarguesian). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search tactical configuration --all
+No TPTP v10.0.0 problem matches (words tactical configuration). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search balanced design --all
+No TPTP v10.0.0 problem matches (words balanced design). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+===== search_support.log =====
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference --all
+TPTP v10.0.0: 146 of its 27053 problems match (words difference).
+ALG005-1       CNF UNS 0.06  CNF_UNS_RFO_PEQ_UEQ             5  Associativity of intersection in terms of set difference.
+ALG006-1       CNF UNS 0.06  CNF_UNS_RFO_PEQ_UEQ             4  Simplification of Kalman's set difference basis (part 1)
+ALG007-1       CNF UNS 0.17  CNF_UNS_RFO_PEQ_UEQ             4  Simplification of Kalman's set difference basis (part 2)
+ARI089_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference 7 and 5 is 2
+ARI090_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference 5 and 3 is only 2
+ARI091_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference only 5 and 2 is 3
+ARI092_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference 5 and only 3 is 2
+ARI093_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference with zero is identity
+ARI094_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             2  Integer: Difference 5 and 3 is 2 in a predicate
+ARI162_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Sum is 8 and difference is 0
+ARI168_1       TFF CSA 0.33  TF0_CSA_EQU_ARI_NDT             1  Integer: Not sum is 8 and difference is 1
+ARI169_1       TFF CSA 0.33  TF0_CSA_EQU_ARI_NDT             1  Integer: Not sum is 8 implies difference is 1
+ARI170_1       TFF CSA 0.33  TF0_CSA_EQU_ARI_NDT             1  Integer: Not sum is 8 implies difference is 0
+ARI273_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference 7/8 and 3/8 is 1/2
+ARI274_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference 5/12 and 1/2 is -1/12
+ARI275_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference 90/117 and 25/117 is 5/9
+ARI276_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference -1/8 and 3/16 is -5/16
+ARI277_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference 4/7 and -3/7 is 1/1
+ARI278_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference 5/12 and 1/12 is only 1/3
+ARI279_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference only 1/2 and 3/16 is 5/16
+ARI280_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference 5/2 and only 5/8 is 15/8
+ARI281_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference something and 0/1 is something
+ARI282_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             2  Rational: Difference 5/12 and 1/12 is 1/3 in a predicate
+ARI283_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Rational: Difference -7/8 and 3/8 is something
+ARI337_1       TFF THM 0.33  TF0_THM_EQU_ARI_NDT             1  Rational: Sum is 36/5 and difference is 0/1
+ARI425_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 9.0 and 4.0 is 5.0
+ARI426_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 10.0 and 5.75 is 4.25
+ARI427_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 6.25 and 4.25 is 2.0
+ARI428_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 5.55 and 3.5 is 2.05
+ARI429_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 7.48 and 0.65 is 6.83
+ARI430_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 23.76 and 9.51 is only 14.25
+ARI431_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference only 16.05 and 12.05 is 4.0
+ARI432_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference 16.05 and only 4.0 is 12.05
+ARI433_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference something and 0.0 is itself
+ARI434_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             2  Real: Difference 5.8 and 0.3 is 5.5 in a predicate
+ARI435_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Real: Difference -1.28 and 1.0 is something
+ARI488_1       TFF THM 0.33  TF0_THM_EQU_ARI_NDT             1  Real: Sum is 7.2 and difference is 0.0
+ARI523_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             1  Mixed: Difference -1/8 and 3/16 is rational
+ARI538_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             1  Integer: -15 less than difference 0 and -15
+ARI546_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference -4 and sum 0 and -3 is something
+ARI548_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             1  Integer: Difference -25 and product something and 0 lesseq to 0
+ARI552_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             1  Rational: -35/4 less than difference 0/1 and -53/12
+ARI561_1       TFF THM 0.00  TF0_THM_NEQ_ARI_NDT             1  Real: -8.75 less than difference 0.0 and -4.42
+COM285_1       TFF THM 0.00  TF0_THM_EQU_NAR_NDT           412  SQL-Preservation-Difference-q1-isSomeQuery-True
+               known as SQL-Preservation-Difference-q1-isSomeQuery-True [Gre24]
+COM286_1       TFF THM 0.00  TF0_THM_EQU_NAR_NDT           412  SQL-Preservation-Difference-tvalue-q2-isSomeQuery-False
+               known as SQL-Preservation-Difference-tvalue-q2-isSomeQuery-False [Gre24]
+COM287_1       TFF THM 0.00  TF0_THM_EQU_NAR_NDT           412  SQL-Preservation-Difference-tvalue-q2-isSomeQuery-True
+               known as SQL-Preservation-Difference-tvalue-q2-isSomeQuery-True [Gre24]
+COM288_1       TFF THM 0.67  TF0_THM_EQU_NAR_NDT           413  SQL-Preservation-Difference-tvalue-tvalue
+               known as SQL-Preservation-Difference-tvalue-tvalue [Gre24]
+GEO032-2       CNF UNS 0.87  CNF_UNS_RFO_SEQ_NHN            23  Equal difference between pairs of equal length line segments
+GEO032-3       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            71  Equal difference between pairs of equal length line segments
+MGT021-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN            11  Difference between disbanding rates does not decrease
+MGT021+1       FOF THM 0.07  FOF_THM_RFO_SEQ                 7  Difference between disbanding rates does not decrease
+NUM877_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference identity
+NUM893_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Sum and difference
+NUM895_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Sum and difference
+NUM897_1       TFF CSA 0.33  TF0_CSA_EQU_ARI_NDT             1  Sum less than difference
+NUM898_1       TFF CSA 0.33  TF0_CSA_EQU_ARI_NDT             1  Sum and difference and less
+NUM899_1       TFF CSA 0.33  TF0_CSA_EQU_ARI_NDT             1  Difference less than sum
+NUM900_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference greater 0 implies less
+NUM901_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference something and itself is 0/1
+NUM902_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference is 0/1 implies equal
+NUM907_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Sum and difference
+NUM908_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference everything and iteself is 0.0
+NUM909_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference is 0.0 implies equality
+NUM914_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Sum and difference
+NUM917_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Every difference right exists
+NUM918_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Every difference left exists
+PLA030-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                30  Blocks world difference axioms for 4 blocks
+SET443-6       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN           115  Difference of functions is a function
+SET590^5       THF THM 0.00  TH0_THM_NEQ_NAR_NDT             2  The difference of X and Y is a subset of X
+SET590+3       FOF THM 0.20  FOF_THM_RFO_NEQ                 4  The difference of X and Y is a subset of X
+SET602+3       FOF THM 0.04  FOF_THM_RFO_SEQ                 8  The difference of X and X is the empty set
+SET602+4       FOF THM 0.19  FOF_THM_RFO_SEQ                12  The difference of X and X is the empty set
+SET603^5       THF THM 0.08  TH0_THM_EQU_NAR_NDT             2  The difference of X and the empty set is X
+SET603+3       FOF THM 0.15  FOF_THM_RFO_SEQ                 9  The difference of X and the empty set is X
+SET603+4       FOF THM 0.22  FOF_THM_RFO_SEQ                12  The difference of X and the empty set is X
+SET604^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The difference of the empty set and X is the empty set
+SET604+3       FOF THM 0.04  FOF_THM_RFO_SEQ                 9  The difference of the empty set and X is the empty set
+SET605^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The difference of X and the union of X and Y is the empty set
+SET605+3       FOF THM 0.11  FOF_THM_RFO_SEQ                12  The difference of X and the union of X and Y is the empty set
+SET618^5       THF THM 0.00  TH0_THM_EQU_NAR_NDT             2  The symmetric difference of X and X is the empty set
+SET618+3       FOF THM 0.04  FOF_THM_RFO_SEQ                12  The symmetric difference of X and X is the empty set
+SET631^5       THF THM 0.00  TH0_THM_NEQ_NAR_NDT             2  If X intersects the difference of Y and Z, then X intersects Y
+SET631+3       FOF THM 0.00  FOF_THM_RFO_NEQ                 4  If X intersects the difference of Y and Z, then X intersects Y
+SET695+4       FOF THM 0.41  FOF_THM_RFO_SEQ                12  Difference of subsets
+SET697+4       FOF THM 0.48  FOF_THM_RFO_SEQ                12  Property of intersection and difference
+SET698+4       FOF THM 0.63  FOF_THM_RFO_SEQ                12  Property of union and difference
+SET699+4       FOF THM 0.44  FOF_THM_RFO_SEQ                12  Property of intersection and difference 1
+SET700+4       FOF THM 0.33  FOF_THM_RFO_SEQ                12  Property of intersection and difference 2
+SET701+4       FOF THM 0.48  FOF_THM_RFO_SEQ                12  Property of intersection and difference 3
+SET706+4       FOF THM 0.63  FOF_THM_RFO_SEQ                12  Property of difference
+SET780-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                12  Set theory membership and difference axioms
+SET879+1       FOF THM 0.15  FOF_THM_RFO_SEQ                 6  difference(singleton(A),singleton(B)) = singleton(A) <=> A != B
+SET880+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 7  difference(singleton(A),singleton(B)) = empty_set => A = B
+SET881+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 8  difference(singleton(A),unordered_pair(A,B)) = empty_set
+SET899+1       FOF THM 0.00  FOF_THM_RFO_NEQ                 6  subset(A,B) => ( in(C,A) | subset(A,difference(B,singleton(C))) )
+SET921+1       FOF THM 0.30  FOF_THM_RFO_SEQ                 6  in(A,difference(B,singleton(C))) <=> ( in(A,B) & A != C )
+SET923+1       FOF THM 0.07  FOF_THM_RFO_SEQ                 7  ~ ( difference(A,sgtn(B)) = empty & A != empty & A != sgtn(B) )
+SET924^1       THF THM 0.00  TH0_THM_EQU_NAR_NDT            42  difference(singleton(A),B) = singleton(A) <=> ~ in(A,B)
+SET924+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 5  difference(singleton(A),B) = singleton(A) <=> ~ in(A,B)
+SET925^7       THF THM 0.25  TH0_THM_EQU_NAR_NDT            95  difference(singleton(A),B) = empty_set <=> in(A,B)
+SET925+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 6  difference(singleton(A),B) = empty_set <=> in(A,B)
+SET926^7       THF THM 0.17  TH0_THM_EQU_NAR_NDT            96  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+SET926^8       THF THM 0.08  TH0_THM_EQU_NAR_NDT            48  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+SET926^11      THF THM 0.08  TH0_THM_EQU_NAR_NDT            49  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+SET926^12      THF THM 0.08  TH0_THM_EQU_NAR_NDT            48  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+SET926^20      THF THM 0.08  TH0_THM_EQU_NAR_NDT            49  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+SET926+1       FOF THM 0.04  FOF_THM_RFO_SEQ                 7  difference(sgtn(A),B) = empty | difference(sgtn(A),B) = sgtn(A)
+SET986+1       FOF THM 0.70  FOF_THM_RFO_SEQ                15  in(A,B) => union(difference(B,singleton(A)),singleton(A)) = B
+SET987+1       FOF THM 0.07  FOF_THM_RFO_SEQ                10  ~ in(A,B) => difference(union(B,singleton(A)),singleton(A)) = B
+SEU601^1       THF THM 0.25  TH0_THM_EQU_NAR_NDT           257  Preliminary Notions - Operations on Sets - Set Difference
+SEU601^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU602^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           259  Preliminary Notions - Operations on Sets - Set Difference
+SEU602^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU603^1       THF THM 0.25  TH0_THM_EQU_NAR_NDT           261  Preliminary Notions - Operations on Sets - Set Difference
+SEU603^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT             7  Preliminary Notions - Operations on Sets - Set Difference
+SEU604^1       THF THM 0.33  TH0_THM_EQU_NAR_NDT           262  Preliminary Notions - Operations on Sets - Set Difference
+SEU604^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT            15  Preliminary Notions - Operations on Sets - Set Difference
+SEU605^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           264  Preliminary Notions - Operations on Sets - Set Difference
+SEU605^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU606^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           266  Preliminary Notions - Operations on Sets - Set Difference
+SEU606^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU607^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           268  Preliminary Notions - Operations on Sets - Set Difference
+SEU607^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU608^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           270  Preliminary Notions - Operations on Sets - Set Difference
+SEU608^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Set Difference
+SEU609^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           272  Preliminary Notions - Operations on Sets - Set Difference
+SEU609^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             8  Preliminary Notions - Operations on Sets - Set Difference
+SEU610_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT            13  Preliminary Notions - Operations on Sets - Set Difference
+SEU610^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           274  Preliminary Notions - Operations on Sets - Set Difference
+SEU610^2       THF THM 0.08  TH0_THM_EQU_NAR_NDT            13  Preliminary Notions - Operations on Sets - Set Difference
+SEU611^1       THF THM 0.42  TH0_THM_EQU_NAR_NDT           278  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU611^2       THF THM 0.25  TH0_THM_EQU_NAR_NDT            12  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU612^1       THF THM 0.50  TH0_THM_EQU_NAR_NDT           280  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU612^2       THF THM 0.17  TH0_THM_EQU_NAR_NDT            10  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU613^1       THF THM 0.50  TH0_THM_EQU_NAR_NDT           282  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU613^2       THF THM 0.17  TH0_THM_EQU_NAR_NDT            10  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           283  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU614^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615_8       TFF THM 0.00  TX0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615^1       THF THM 0.08  TH0_THM_EQU_NAR_NDT           285  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEU615^2       THF THM 0.00  TH0_THM_EQU_NAR_NDT             5  Preliminary Notions - Operations on Sets - Symmetric Difference
+SEV436-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                24  Membership and subsets, union, intersection, difference
+SEV517+1       FOF THM 0.48  FOF_THM_RFO_SEQ                20  Every element of a difference in a partition
+SWB057+1       FOF THM 0.37  FOF_THM_RFO_SEQ               560  Individual Difference Extensional
+SWB068+1       FOF THM 0.67  FOF_THM_RFO_SEQ               560  N-Ary Individual Difference Extensional
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search block --all
+TPTP v10.0.0: 52 of its 27053 problems match (words block).
+KLE148+1       FOF THM 0.33  FOF_THM_RFO_SEQ                19  Blocking law
+KLE148+2       FOF THM 0.33  FOF_THM_RFO_SEQ                19  Blocking law
+KLE167+1       FOF THM 0.33  FOF_THM_RFO_SEQ                19  Blocking law
+KRS082+1       FOF UNS 0.00  FOF_UNS_RFO_NEQ                10  DL Test: t4.1 Dynamic blocking example
+KRS083+1       FOF UNS 0.00  FOF_UNS_RFO_SEQ                25  DL Test: t6.1 Double blocking example
+KRS084+1       FOF UNS 0.00  FOF_UNS_RFO_SEQ                25  DL Test: t6f.1 Double blocking example
+KRS116+1       FOF UNS 0.00  FOF_UNS_RFO_NEQ                18  DL Test: t4.1 Dynamic blocking example
+KRS117+1       FOF UNS 0.00  FOF_UNS_RFO_SEQ                32  DL Test: t6.1 Double blocking example
+KRS118+1       FOF UNS 0.00  FOF_UNS_RFO_SEQ                32  DL Test: t6f.1 Double blocking example
+MGT112+1       FOF UNS 0.00  FOF_UNS_RFO_NEQ                29  Permission persists (Disability blocks prohibition)
+PLA004-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block C on B on A
+PLA004-2       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block C on B on A
+PLA005-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block C on A and D on B
+PLA005-2       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block C on A and D on B
+PLA006-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block C on Table
+PLA007-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block A on D
+PLA007-10      CNF UNS 0.89  CNF_UNS_RFO_PEQ_UEQ            32  Block A on D
+PLA008-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block B on D and A on C
+PLA008-10      CNF UNS 0.94  CNF_UNS_RFO_PEQ_UEQ            32  Block B on D and A on C
+PLA009-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on B and D clear
+PLA009-2       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on B and D clear
+PLA010-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on D on B
+PLA011-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block D on C on B
+PLA011-2       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block D on C on B
+PLA012-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block D on B on C
+PLA013-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on C on B
+PLA014-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on B on C
+PLA014-2       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on B on C
+PLA014-10      CNF UNS 0.94  CNF_UNS_RFO_PEQ_UEQ            32  Block A on B on C
+PLA015-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on B on D
+PLA015-10      CNF UNS 0.94  CNF_UNS_RFO_PEQ_UEQ            32  Block A on B on D
+PLA016-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block D on A
+PLA017-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block A on C
+PLA017-10      CNF UNS 0.39  CNF_UNS_RFO_PEQ_UEQ            32  Block A on C
+PLA018-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block A on B and D on C
+PLA019-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block D on C
+PLA020-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block D clear
+PLA021-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block B on D and C on A
+PLA022-1       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block A on C on D
+PLA022-2       CNF UNS 0.00  CNF_UNS_RFO_NEQ_HRN            31  Block A on C on D
+PLA023-1       CNF UNS 0.25  CNF_UNS_RFO_NEQ_HRN            31  Block D on A on C
+PLA023-10      CNF UNS 0.94  CNF_UNS_RFO_PEQ_UEQ            32  Block D on A on C
+PLA024+1       FOF CSA 0.00  FOF_CSA_RFO_NEQ                53  Blocks A/B, C => B/C/A
+PLA025+1       FOF CSA 0.00  FOF_CSA_RFO_NEQ               114  Blocks 3/2/1, 5/4, 9/8/7/6 => 1/5, 8/9/4, 2/3/7/6
+PLA026+1       FOF CSA 0.00  FOF_CSA_RFO_NEQ                69  Blocks 3/2/1, 5/4 => 5/3, 1, 4/2
+PLA027+1       FOF CSA 0.00  FOF_CSA_RFO_NEQ                60  Blocks A/B/C/D => D/C/B/A
+PLA028+1       FOF CSA 0.00  FOF_CSA_RFO_NEQ                45  Blocks A, B => A/B
+PLA029-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                10  Blocks world axioms
+PLA029+2       FOF SAT 0.00  FOF_SAT_RFO_NEQ                24  Blocks world axioms
+PLA030-1       CNF SAT 0.00  CNF_SAT_RFO_NEQ                30  Blocks world difference axioms for 4 blocks
+PLA034-1       CNF SAT 0.33  CNF_SAT_EPR_EQU_NUE         11306  QBFLib problem from the Blocks family
+               known as BLOCKS4iii.7-shuffled [Sei12]
+PLA034+1       FOF SAT 0.83  FOF_SAT_RFO_SEQ                 2  QBFLib problem from the Blocks family
+               known as BLOCKS4iii.7-shuffled [Sei12]
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search fibre --all
+No TPTP v10.0.0 problem matches (words fibre). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search fiber --all
+No TPTP v10.0.0 problem matches (words fiber). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cardinality pairs --all
+No TPTP v10.0.0 problem matches (words cardinality pairs). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cardinality product --all
+No TPTP v10.0.0 problem matches (words cardinality product). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cardinality relation --all
+No TPTP v10.0.0 problem matches (words cardinality relation). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search surjective kernel --all
+No TPTP v10.0.0 problem matches (words surjective kernel). Words match the one-line title of the abstract problem and the problem's known names, at the start of a word; try fewer or other words.
+
+$ python3 .skill/tptp-query/scripts/tptp.py search plus function injective --all
+TPTP v10.0.0: 1 of its 27053 problems match (words plus function injective).
+SWX033+1       FOF THM 0.74  FOF_THM_RFO_SEQ                53  The plus function is injective wrt its 2nd argument
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search components equal ordered pairs --all
+TPTP v10.0.0: 27 of its 27053 problems match (words components equal ordered pairs).
+SET016-1       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN             8  First components of equal ordered pairs are equal
+SET016-3       CNF UNS 0.53  CNF_UNS_RFO_SEQ_NHN           145  First components of equal ordered pairs are equal
+SET016-6       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN            94  First components of equal ordered pairs are equal
+SET016-7       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           168  First components of equal ordered pairs are equal
+SET016+1       FOF THM 0.48  FOF_THM_RFO_SEQ                44  First components of equal ordered pairs are equal
+SET016+4       FOF THM 0.41  FOF_THM_RFO_SEQ                12  First components of equal ordered pairs are equal
+SET018^7       THF THM 1.00  TH0_THM_EQU_NAR_NDT           213  Second components of equal ordered pairs are equal
+SET018-1       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN             8  Second components of equal ordered pairs are equal
+SET018-3       CNF UNS 0.40  CNF_UNS_RFO_SEQ_NHN           149  Second components of equal ordered pairs are equal
+SET018-4       CNF UNS 0.60  CNF_UNS_RFO_SEQ_NHN           147  Second components of equal ordered pairs are equal
+SET018-6       CNF UNS 0.47  CNF_UNS_RFO_SEQ_NHN            94  Second components of equal ordered pairs are equal
+SET018-7       CNF UNS 0.13  CNF_UNS_RFO_SEQ_NHN           170  Second components of equal ordered pairs are equal
+SET018+1       FOF THM 0.59  FOF_THM_RFO_SEQ                44  Second components of equal ordered pairs are equal
+SET018+4       FOF THM 0.44  FOF_THM_RFO_SEQ                12  Second components of equal ordered pairs are equal
+SET119-6       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN            93  Corollary 1 to components of equal ordered pairs being equal
+SET119-7       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           167  Corollary 1 to components of equal ordered pairs being equal
+SET119+1       FOF THM 1.00  FOF_THM_RFO_SEQ                44  Corollary 1 to components of equal ordered pairs being equal
+SET120-6       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN            93  Corollary 2 to components of equal ordered pairs being equal
+SET120-7       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           167  Corollary 2 to components of equal ordered pairs being equal
+SET120+1       FOF THM 1.00  FOF_THM_RFO_SEQ                44  Corollary 2 to components of equal ordered pairs being equal
+SET121-6       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN            93  Corollary 3 to components of equal ordered pairs being equal
+SET121-7       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           169  Corollary 3 to components of equal ordered pairs being equal
+SET121+1       FOF THM 1.00  FOF_THM_RFO_SEQ                44  Corollary 3 to components of equal ordered pairs being equal
+SET122-6       CNF UNK 1.00  CNF_UNK_RFO_SEQ_NHN            93  Corollary 4 to components of equal ordered pairs being equal
+SET122-7       CNF UNS 0.20  CNF_UNS_RFO_SEQ_NHN           169  Corollary 4 to components of equal ordered pairs being equal
+SET122+1       FOF THM 1.00  FOF_THM_RFO_SEQ                44  Corollary 4 to components of equal ordered pairs being equal
+SET707+4       FOF THM 0.48  FOF_THM_RFO_SEQ                12  Components of equal ordered pairs are equal
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search difference identity --all
+TPTP v10.0.0: 2 of its 27053 problems match (words difference identity).
+ARI093_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Integer: Difference with zero is identity
+NUM877_1       TFF THM 0.00  TF0_THM_EQU_ARI_NDT             1  Difference identity
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search sum first natural numbers --all
+TPTP v10.0.0: 1 of its 27053 problems match (words sum first natural numbers).
+NUN134-1       CNF UNS 0.11  CNF_UNS_RFO_PEQ_UEQ            15  Sum of first n natural numbers is n(n+1)/2 - step case
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+$ python3 .skill/tptp-query/scripts/tptp.py search cardinality --form FOF --all
+TPTP v10.0.0: 11 of its 27053 problems match (words cardinality; form FOF).
+KRS142+1       FOF THM 0.07  FOF_THM_RFO_SEQ                11  An owl:cardinality constraint is simply shorthand
+               known as positive_cardinality-Manifest001 [Bec03]
+KRS143+1       FOF THM 0.11  FOF_THM_RFO_SEQ                12  An owl:cardinality constraint is simply shorthand
+               known as positive_cardinality-Manifest002 [Bec03]
+KRS144+1       FOF THM 0.15  FOF_THM_RFO_SEQ                11  An owl:cardinality constraint is simply shorthand
+               known as positive_cardinality-Manifest003 [Bec03]
+KRS145+1       FOF THM 0.15  FOF_THM_RFO_SEQ                11  An owl:cardinality constraint is simply shorthand
+               known as positive_cardinality-Manifest004 [Bec03]
+SWB024+1       FOF THM 0.67  FOF_THM_RFO_SEQ               560  Cardinality Restrictions on Complex Properties
+               known as 024_Cardinality_Restrictions_on_Complex_Properties [Sch11]
+SWB024+2       FOF THM 0.00  FOF_THM_RFO_NEQ                 6  Cardinality Restrictions on Complex Properties
+               known as 024_Cardinality_Restrictions_on_Complex_Properties [Sch11]
+SWB024+3       FOF CSA 0.00  FOF_CSA_RFO_NEQ               140  Cardinality Restrictions on Complex Properties
+               known as 024_Cardinality_Restrictions_on_Complex_Properties [Sch11]
+SWB024+4       FOF CSA 0.00  FOF_CSA_RFO_NEQ                82  Cardinality Restrictions on Complex Properties
+               known as 024_Cardinality_Restrictions_on_Complex_Properties [Sch11]
+SWB088+1       FOF THM 0.85  FOF_THM_RFO_SEQ               560  Max-QCR Comparison By Cardinality
+SWB093+1       FOF THM 0.85  FOF_THM_RFO_SEQ               560  Min-QCR Comparison By Cardinality
+SWB101+1       FOF THM 0.96  FOF_THM_RFO_SEQ               560  Cardinality Restriction As QCR
+(columns: problem, form, SZS status, rating in v10.0.0 (0.00 all state-of-the-art systems solve it, 1.00 none does, ? unrated), SPC, formulae, title; index built 2026-11-30)
+
+===== show_reading.log =====
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GRP743-1 --all
+==> GRP743-1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GRP/GRP743-1.p
+%------------------------------------------------------------------------------
+% File     : GRP743-1 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Group Theory (Quasigroups)
+% Problem  : Biassociative non-associative Steiner loop
+% Version  : Especial.
+% English  :
+
+% Refs     : [Sta08] Stanovsky (2008), Email to G. Sutcliffe
+% Source   : [Sta08]
+% Names    :
+
+% Status   : Satisfiable
+% Rating   : 0.33 v10.0.0, 0.50 v9.3.0, 0.80 v9.1.0, 0.86 v9.0.0, 0.89 v8.2.0, 0.80 v8.1.0, 0.75 v7.5.0, 0.50 v7.1.0, 0.67 v7.0.0, 0.33 v6.4.0, 0.50 v6.3.0, 0.33 v6.2.0, 0.83 v6.1.0, 0.80 v5.5.0, 1.00 v5.2.0, 0.67 v4.0.1, 1.00 v4.0.0
+% Syntax   : Number of clauses     :   10 (  10 unt;   0 nHn;   1 RR)
+%            Number of literals    :   10 (  10 equ;   1 neg)
+%            Maximal clause size   :    1 (   1 avg)
+%            Maximal term depth    :    5 (   2 avg)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    7 (   7 usr;   4 con; 0-2 aty)
+%            Number of variables   :   17 (   0 sgn)
+% SPC      : CNF_SAT_RFO_PEQ_UEQ
+
+% Comments : Size 16
+%------------------------------------------------------------------------------
+cnf(c01,axiom,
+    mult(A,ld(A,B)) = B ).
+
+cnf(c02,axiom,
+    ld(A,mult(A,B)) = B ).
+
+cnf(c03,axiom,
+    mult(rd(A,B),B) = A ).
+
+cnf(c04,axiom,
+    rd(mult(A,B),B) = A ).
+
+cnf(c05,axiom,
+    mult(A,unit) = A ).
+
+cnf(c06,axiom,
+    mult(unit,A) = A ).
+
+cnf(c07,axiom,
+    mult(A,mult(A,B)) = B ).
+
+cnf(c08,axiom,
+    mult(A,B) = mult(B,A) ).
+
+cnf(c09,axiom,
+    mult(A,mult(mult(A,mult(B,C)),C)) = mult(mult(A,mult(mult(A,B),C)),C) ).
+
+cnf(sos,axiom,
+    mult(mult(a,b),c) != mult(a,mult(b,c)) ).
+
+%------------------------------------------------------------------------------
+<== GRP743-1.p (lines 1-55 of 55)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC008-1.002 --all
+==> MSC008-1.002.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC008-1.002.p
+%--------------------------------------------------------------------------
+% File     : MSC008-1.002 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Miscellaneous
+% Problem  : The (in)constructability of Graeco-Latin Squares
+% Version  : [Rob63] axioms : Especial.
+% English  : The constructibility of Graeco-Latin squares of order 4t+2.
+%            This is impossible for t=0,1, but possible for all other
+%            cases. The size is the size of the squares.
+
+% Refs     : [Rob63] Robinson (1963), Theorem Proving on the Computer
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Unsatisfiable
+% Rating   : 0.00 v9.3.0, 0.12 v9.1.0, 0.14 v9.0.0, 0.00 v6.2.0, 0.12 v6.1.0, 0.00 v2.7.0, 0.17 v2.6.0, 0.11 v2.5.0, 0.00 v2.4.0, 0.00 v2.1.0
+% Syntax   : Number of clauses     :   17 (   2 unt;   6 nHn;  10 RR)
+%            Number of literals    :   44 (   0 equ;  22 neg)
+%            Maximal clause size   :    5 (   2 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-3 aty)
+%            Number of functors    :    2 (   2 usr;   2 con; 0-0 aty)
+%            Number of variables   :   51 (   0 sgn)
+% SPC      : CNF_UNS_EPR_NEQ_NHN
+
+% Comments :
+%          : tptp2X: -f tptp -s2 MSC008-1.g
+%--------------------------------------------------------------------------
+cnf(p_1_is_not_p_2,axiom,
+    ~ eq(p_1,p_2) ).
+
+cnf(reflexivity,axiom,
+    eq(X,X) ).
+
+cnf(symmetry,axiom,
+    ( ~ eq(X,Y)
+    | eq(Y,X) ) ).
+
+cnf(latin_element_is_unique,axiom,
+    ( ~ latin(Row,Column,Label1)
+    | ~ latin(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(latin_column_is_unique,axiom,
+    ( ~ latin(Row,Column1,Label)
+    | ~ latin(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(latin_row_is_unique,axiom,
+    ( ~ latin(Row1,Column,Label)
+    | ~ latin(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(greek_element_is_unique,axiom,
+    ( ~ greek(Row,Column,Label1)
+    | ~ greek(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(greek_column_is_unique,axiom,
+    ( ~ greek(Row,Column1,Label)
+    | ~ greek(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(greek_row_is_unique,axiom,
+    ( ~ greek(Row1,Column,Label)
+    | ~ greek(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(latin_cell_element,axiom,
+    ( latin(Row,Column,p_1)
+    | latin(Row,Column,p_2) ) ).
+
+cnf(latin_column_required,axiom,
+    ( latin(Row,p_1,Label)
+    | latin(Row,p_2,Label) ) ).
+
+cnf(latin_row_required,axiom,
+    ( latin(p_1,Column,Label)
+    | latin(p_2,Column,Label) ) ).
+
+cnf(greek_cell_element,axiom,
+    ( greek(Row,Column,p_1)
+    | greek(Row,Column,p_2) ) ).
+
+cnf(greek_column_required,axiom,
+    ( greek(Row,p_1,Label)
+    | greek(Row,p_2,Label) ) ).
+
+cnf(greek_row_required,axiom,
+    ( greek(p_1,Column,Label)
+    | greek(p_2,Column,Label) ) ).
+
+cnf(no_two_same1,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Column1,Column2) ) ).
+
+cnf(no_two_same2,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Row1,Row2) ) ).
+
+%--------------------------------------------------------------------------
+<== MSC008-1.002.p (lines 1-106 of 106)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC008-1.010 --all
+==> MSC008-1.010.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC008-1.010.p
+%--------------------------------------------------------------------------
+% File     : MSC008-1.010 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Miscellaneous
+% Problem  : The (in)constructability of Graeco-Latin Squares
+% Version  : [Rob63] axioms : Especial.
+% English  : The constructibility of Graeco-Latin squares of order 4t+2.
+%            This is impossible for t=0,1, but possible for all other
+%            cases. The size is the size of the squares.
+
+% Refs     : [Rob63] Robinson (1963), Theorem Proving on the Computer
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Satisfiable
+% Rating   : 1.00 v2.1.0
+% Syntax   : Number of clauses     :   61 (  46 unt;   6 nHn;  54 RR)
+%            Number of literals    :  136 (   0 equ;  66 neg)
+%            Maximal clause size   :   10 (   2 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-3 aty)
+%            Number of functors    :   10 (  10 usr;  10 con; 0-0 aty)
+%            Number of variables   :   51 (   0 sgn)
+% SPC      : CNF_SAT_EPR_NEQ
+
+% Comments :
+%          : tptp2X: -f tptp -s10 MSC008-1.g
+%--------------------------------------------------------------------------
+cnf(p_1_is_not_p_2,axiom,
+    ~ eq(p_1,p_2) ).
+
+cnf(p_1_is_not_p_3,axiom,
+    ~ eq(p_1,p_3) ).
+
+cnf(p_1_is_not_p_4,axiom,
+    ~ eq(p_1,p_4) ).
+
+cnf(p_1_is_not_p_5,axiom,
+    ~ eq(p_1,p_5) ).
+
+cnf(p_1_is_not_p_6,axiom,
+    ~ eq(p_1,p_6) ).
+
+cnf(p_1_is_not_p_7,axiom,
+    ~ eq(p_1,p_7) ).
+
+cnf(p_1_is_not_p_8,axiom,
+    ~ eq(p_1,p_8) ).
+
+cnf(p_1_is_not_p_9,axiom,
+    ~ eq(p_1,p_9) ).
+
+cnf(p_1_is_not_p_10,axiom,
+    ~ eq(p_1,p_10) ).
+
+cnf(p_2_is_not_p_3,axiom,
+    ~ eq(p_2,p_3) ).
+
+cnf(p_2_is_not_p_4,axiom,
+    ~ eq(p_2,p_4) ).
+
+cnf(p_2_is_not_p_5,axiom,
+    ~ eq(p_2,p_5) ).
+
+cnf(p_2_is_not_p_6,axiom,
+    ~ eq(p_2,p_6) ).
+
+cnf(p_2_is_not_p_7,axiom,
+    ~ eq(p_2,p_7) ).
+
+cnf(p_2_is_not_p_8,axiom,
+    ~ eq(p_2,p_8) ).
+
+cnf(p_2_is_not_p_9,axiom,
+    ~ eq(p_2,p_9) ).
+
+cnf(p_2_is_not_p_10,axiom,
+    ~ eq(p_2,p_10) ).
+
+cnf(p_3_is_not_p_4,axiom,
+    ~ eq(p_3,p_4) ).
+
+cnf(p_3_is_not_p_5,axiom,
+    ~ eq(p_3,p_5) ).
+
+cnf(p_3_is_not_p_6,axiom,
+    ~ eq(p_3,p_6) ).
+
+cnf(p_3_is_not_p_7,axiom,
+    ~ eq(p_3,p_7) ).
+
+cnf(p_3_is_not_p_8,axiom,
+    ~ eq(p_3,p_8) ).
+
+cnf(p_3_is_not_p_9,axiom,
+    ~ eq(p_3,p_9) ).
+
+cnf(p_3_is_not_p_10,axiom,
+    ~ eq(p_3,p_10) ).
+
+cnf(p_4_is_not_p_5,axiom,
+    ~ eq(p_4,p_5) ).
+
+cnf(p_4_is_not_p_6,axiom,
+    ~ eq(p_4,p_6) ).
+
+cnf(p_4_is_not_p_7,axiom,
+    ~ eq(p_4,p_7) ).
+
+cnf(p_4_is_not_p_8,axiom,
+    ~ eq(p_4,p_8) ).
+
+cnf(p_4_is_not_p_9,axiom,
+    ~ eq(p_4,p_9) ).
+
+cnf(p_4_is_not_p_10,axiom,
+    ~ eq(p_4,p_10) ).
+
+cnf(p_5_is_not_p_6,axiom,
+    ~ eq(p_5,p_6) ).
+
+cnf(p_5_is_not_p_7,axiom,
+    ~ eq(p_5,p_7) ).
+
+cnf(p_5_is_not_p_8,axiom,
+    ~ eq(p_5,p_8) ).
+
+cnf(p_5_is_not_p_9,axiom,
+    ~ eq(p_5,p_9) ).
+
+cnf(p_5_is_not_p_10,axiom,
+    ~ eq(p_5,p_10) ).
+
+cnf(p_6_is_not_p_7,axiom,
+    ~ eq(p_6,p_7) ).
+
+cnf(p_6_is_not_p_8,axiom,
+    ~ eq(p_6,p_8) ).
+
+cnf(p_6_is_not_p_9,axiom,
+    ~ eq(p_6,p_9) ).
+
+cnf(p_6_is_not_p_10,axiom,
+    ~ eq(p_6,p_10) ).
+
+cnf(p_7_is_not_p_8,axiom,
+    ~ eq(p_7,p_8) ).
+
+cnf(p_7_is_not_p_9,axiom,
+    ~ eq(p_7,p_9) ).
+
+cnf(p_7_is_not_p_10,axiom,
+    ~ eq(p_7,p_10) ).
+
+cnf(p_8_is_not_p_9,axiom,
+    ~ eq(p_8,p_9) ).
+
+cnf(p_8_is_not_p_10,axiom,
+    ~ eq(p_8,p_10) ).
+
+cnf(p_9_is_not_p_10,axiom,
+    ~ eq(p_9,p_10) ).
+
+cnf(reflexivity,axiom,
+    eq(X,X) ).
+
+cnf(symmetry,axiom,
+    ( ~ eq(X,Y)
+    | eq(Y,X) ) ).
+
+cnf(latin_element_is_unique,axiom,
+    ( ~ latin(Row,Column,Label1)
+    | ~ latin(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(latin_column_is_unique,axiom,
+    ( ~ latin(Row,Column1,Label)
+    | ~ latin(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(latin_row_is_unique,axiom,
+    ( ~ latin(Row1,Column,Label)
+    | ~ latin(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(greek_element_is_unique,axiom,
+    ( ~ greek(Row,Column,Label1)
+    | ~ greek(Row,Column,Label2)
+    | eq(Label1,Label2) ) ).
+
+cnf(greek_column_is_unique,axiom,
+    ( ~ greek(Row,Column1,Label)
+    | ~ greek(Row,Column2,Label)
+    | eq(Column1,Column2) ) ).
+
+cnf(greek_row_is_unique,axiom,
+    ( ~ greek(Row1,Column,Label)
+    | ~ greek(Row2,Column,Label)
+    | eq(Row1,Row2) ) ).
+
+cnf(latin_cell_element,axiom,
+    ( latin(Row,Column,p_1)
+    | latin(Row,Column,p_2)
+    | latin(Row,Column,p_3)
+    | latin(Row,Column,p_4)
+    | latin(Row,Column,p_5)
+    | latin(Row,Column,p_6)
+    | latin(Row,Column,p_7)
+    | latin(Row,Column,p_8)
+    | latin(Row,Column,p_9)
+    | latin(Row,Column,p_10) ) ).
+
+cnf(latin_column_required,axiom,
+    ( latin(Row,p_1,Label)
+    | latin(Row,p_2,Label)
+    | latin(Row,p_3,Label)
+    | latin(Row,p_4,Label)
+    | latin(Row,p_5,Label)
+    | latin(Row,p_6,Label)
+    | latin(Row,p_7,Label)
+    | latin(Row,p_8,Label)
+    | latin(Row,p_9,Label)
+    | latin(Row,p_10,Label) ) ).
+
+cnf(latin_row_required,axiom,
+    ( latin(p_1,Column,Label)
+    | latin(p_2,Column,Label)
+    | latin(p_3,Column,Label)
+    | latin(p_4,Column,Label)
+    | latin(p_5,Column,Label)
+    | latin(p_6,Column,Label)
+    | latin(p_7,Column,Label)
+    | latin(p_8,Column,Label)
+    | latin(p_9,Column,Label)
+    | latin(p_10,Column,Label) ) ).
+
+cnf(greek_cell_element,axiom,
+    ( greek(Row,Column,p_1)
+    | greek(Row,Column,p_2)
+    | greek(Row,Column,p_3)
+    | greek(Row,Column,p_4)
+    | greek(Row,Column,p_5)
+    | greek(Row,Column,p_6)
+    | greek(Row,Column,p_7)
+    | greek(Row,Column,p_8)
+    | greek(Row,Column,p_9)
+    | greek(Row,Column,p_10) ) ).
+
+cnf(greek_column_required,axiom,
+    ( greek(Row,p_1,Label)
+    | greek(Row,p_2,Label)
+    | greek(Row,p_3,Label)
+    | greek(Row,p_4,Label)
+    | greek(Row,p_5,Label)
+    | greek(Row,p_6,Label)
+    | greek(Row,p_7,Label)
+    | greek(Row,p_8,Label)
+    | greek(Row,p_9,Label)
+    | greek(Row,p_10,Label) ) ).
+
+cnf(greek_row_required,axiom,
+    ( greek(p_1,Column,Label)
+    | greek(p_2,Column,Label)
+    | greek(p_3,Column,Label)
+    | greek(p_4,Column,Label)
+    | greek(p_5,Column,Label)
+    | greek(p_6,Column,Label)
+    | greek(p_7,Column,Label)
+    | greek(p_8,Column,Label)
+    | greek(p_9,Column,Label)
+    | greek(p_10,Column,Label) ) ).
+
+cnf(no_two_same1,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Column1,Column2) ) ).
+
+cnf(no_two_same2,negated_conjecture,
+    ( ~ greek(Row1,Column1,Label1)
+    | ~ latin(Row1,Column1,Label2)
+    | ~ greek(Row2,Column2,Label1)
+    | ~ latin(Row2,Column2,Label2)
+    | eq(Row1,Row2) ) ).
+
+%--------------------------------------------------------------------------
+<== MSC008-1.010.p (lines 1-286 of 286)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show MSC008-2.002 --all
+==> MSC008-2.002.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/MSC/MSC008-2.002.p
+%--------------------------------------------------------------------------
+% File     : MSC008-2.002 : TPTP v10.0.0. Released v1.0.0.
+% Domain   : Miscellaneous
+% Problem  : The inconstructability of a Graeco-Latin Square
+% Version  : Especial.
+%            Theorem formulation : Buggy; A 2x2 square.
+% English  : The constructibility of Graeco-Latin squares of order 4t+2.
+%            This is impossible for t=0,1, but possible for all other
+%            cases.
+
+% Refs     : [Rob63] Robinson (1963), Theorem Proving on the Computer
+% Source   : [SPRFN]
+% Names    : LATINSQ [SPRFN]
+%          : - [Rob63]
+
+% Status   : Unsatisfiable
+% Rating   : 0.00 v9.3.0, 0.12 v9.1.0, 0.14 v9.0.0, 0.00 v6.2.0, 0.12 v6.1.0, 0.00 v2.7.0, 0.17 v2.6.0, 0.11 v2.5.0, 0.00 v2.4.0, 0.00 v2.1.0, 0.00 v2.0.0
+% Syntax   : Number of clauses     :   16 (   2 unt;   7 nHn;   9 RR)
+%            Number of literals    :   40 (   0 equ;  18 neg)
+%            Maximal clause size   :    6 (   2 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-3 aty)
+%            Number of functors    :    2 (   2 usr;   2 con; 0-0 aty)
+%            Number of variables   :   45 (   0 sgn)
+% SPC      : CNF_UNS_EPR_NEQ_NHN
+
+% Comments : This uses the form of the theorem given in [Rob63], which fails
+%            to capture the intended semantics. The error is that the clauses
+%            with type "theorem" insist that two squares with the same Greek
+%            and Latin elements be in the same row OR the same column. What
+%            is required that the two squares be the same (i.e., there cannot
+%            be two such squares) so that they are in the same row AND the
+%            same column.
+%--------------------------------------------------------------------------
+cnf(p1_is_not_p2,axiom,
+    ~ eq(p1,p2) ).
+
+cnf(reflexivity,axiom,
+    eq(A,A) ).
+
+cnf(symmetry,axiom,
+    ( ~ eq(A,B)
+    | eq(B,A) ) ).
+
+cnf(latin_element_is_unique,axiom,
+    ( ~ latin(A,B,C)
+    | ~ latin(A,B,D)
+    | eq(D,C) ) ).
+
+cnf(latin_column_is_unique,axiom,
+    ( ~ latin(A,B,C)
+    | ~ latin(A,D,C)
+    | eq(D,B) ) ).
+
+cnf(latin_row_is_unique,axiom,
+    ( ~ latin(A,B,C)
+    | ~ latin(D,B,C)
+    | eq(D,A) ) ).
+
+cnf(greek_element_is_unique,axiom,
+    ( ~ greek(A,B,C)
+    | ~ greek(A,B,D)
+    | eq(D,C) ) ).
+
+cnf(greek_column_is_unique,axiom,
+    ( ~ greek(A,B,C)
+    | ~ greek(A,D,C)
+    | eq(D,B) ) ).
+
+cnf(greek_row_is_unique,axiom,
+    ( ~ greek(A,B,C)
+    | ~ greek(D,B,C)
+    | eq(D,A) ) ).
+
+cnf(latin_cell_element,axiom,
+    ( latin(E,F,p1)
+    | latin(E,F,p2) ) ).
+
+cnf(latin_column_required,axiom,
+    ( latin(G,p1,H)
+    | latin(G,p2,H) ) ).
+
+cnf(latin_row_required,axiom,
+    ( latin(p1,I,J)
+    | latin(p2,I,J) ) ).
+
+cnf(greek_cell_element,axiom,
+    ( greek(K,L,p1)
+    | greek(K,L,p2) ) ).
+
+cnf(greek_column_required,axiom,
+    ( greek(M,p1,N)
+    | greek(M,p2,N) ) ).
+
+cnf(greek_row_required,axiom,
+    ( greek(p1,O,P)
+    | greek(p2,O,P) ) ).
+
+cnf(no_two_same,negated_conjecture,
+    ( ~ greek(A,B,C)
+    | ~ latin(A,B,D)
+    | ~ greek(E,F,C)
+    | ~ latin(E,F,D)
+    | eq(F,B)
+    | eq(E,A) ) ).
+
+%----This is the fixed version. Original is wrong I think
+%input_clause(no_two_same1,hypothesis,
+%    [--greek(A,B,C),
+%     --latin(A,B,D),
+%     --greek(E,F,C),
+%     --latin(E,F,D),
+%     ++eq(F,B)]).
+%input_clause(no_two_same2,negated_conjecture,
+%    [--greek(A,B,C),
+%     --latin(A,B,D),
+%     --greek(E,F,C),
+%     --latin(E,F,D),
+%     ++eq(E,A)]).
+%--------------------------------------------------------------------------
+<== MSC008-2.002.p (lines 1-120 of 120)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO167+1 --all
+==> GEO167+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO167%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO167+1 : TPTP v10.0.0. Released v3.2.0.
+% Domain   : Geometry
+% Problem  : Pappus1 implies Pappus2
+% Version  : Especial.
+% English  :
+
+% Refs     : [Bez05] Bezem (2005), Email to Geoff Sutcliffe
+% Source   : [Bez05]
+% Names    : p1p2 [Bez05]
+
+% Status   : Theorem
+% Rating   : 0.80 v10.0.0, 0.00 v9.3.0, 0.90 v9.1.0, 0.87 v9.0.0, 0.81 v8.2.0, 0.87 v8.1.0, 0.79 v7.5.0, 0.95 v7.4.0, 0.81 v7.3.0, 0.86 v7.2.0, 0.83 v7.1.0, 0.75 v7.0.0, 0.86 v6.4.0, 0.79 v6.3.0, 0.85 v6.2.0, 0.91 v6.1.0, 1.00 v6.0.0, 0.75 v5.5.0, 1.00 v3.2.0
+% Syntax   : Number of formulae    :   24 (   1 unt;   0 def)
+%            Number of atoms       :   75 (   0 equ)
+%            Maximal formula atoms :   15 (   3 avg)
+%            Number of connectives :   51 (   0   ~;   7   |;  25   &)
+%                                         (   0 <=>;  19  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   26 (   5 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    5 (   5 usr;   1 prp; 0-4 aty)
+%            Number of functors    :   17 (  17 usr;  17 con; 0-0 aty)
+%            Number of variables   :   62 (  59   !;   3   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(assumption1,axiom,
+    ( colinear(a,b,c,l)
+    & colinear(d,e,f,m) ) ).
+
+fof(assumption2,axiom,
+    ( colinear(b,f,g,n)
+    & colinear(c,e,g,o) ) ).
+
+fof(assumption3,axiom,
+    ( colinear(b,d,h,p)
+    & colinear(a,e,h,q) ) ).
+
+fof(assumption4,axiom,
+    ( colinear(c,d,i,r)
+    & colinear(a,f,i,s) ) ).
+
+fof(goal1,axiom,
+    ( line_equal(n,o)
+   => goal ) ).
+
+fof(goal2,axiom,
+    ( line_equal(p,q)
+   => goal ) ).
+
+fof(goal3,axiom,
+    ( line_equal(s,r)
+   => goal ) ).
+
+fof(goal4,axiom,
+    ! [A] :
+      ( ( line_equal(A,A)
+        & incident(g,A)
+        & incident(h,A)
+        & incident(i,A) )
+     => goal ) ).
+
+fof(colinearity_elimination1,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(A,D) ) ).
+
+fof(colinearity_elimination2,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(B,D) ) ).
+
+fof(colinearity_elimination3,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(C,D) ) ).
+
+fof(reflexivity_of_point_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => point_equal(A,A) ) ).
+
+fof(symmetry_of_point_equal,axiom,
+    ! [A,B] :
+      ( point_equal(A,B)
+     => point_equal(B,A) ) ).
+
+fof(transitivity_of_point_equal,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & point_equal(B,C) )
+     => point_equal(A,C) ) ).
+
+fof(reflexivity_of_line_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => line_equal(B,B) ) ).
+
+fof(symmetry_of_line_equal,axiom,
+    ! [A,B] :
+      ( line_equal(A,B)
+     => line_equal(B,A) ) ).
+
+fof(transitivity_of_line_equal,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(A,B)
+        & line_equal(B,C) )
+     => line_equal(A,C) ) ).
+
+fof(pcon,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & incident(B,C) )
+     => incident(A,C) ) ).
+
+fof(lcon,axiom,
+    ! [A,B,C] :
+      ( ( incident(A,B)
+        & line_equal(B,C) )
+     => incident(A,C) ) ).
+
+fof(pappus1,axiom,
+    ! [A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q] :
+      ( ( colinear(A,B,C,J)
+        & colinear(D,E,F,K)
+        & colinear(B,F,G,L)
+        & colinear(C,E,G,M)
+        & colinear(B,D,H,N)
+        & colinear(A,E,H,O)
+        & colinear(C,D,I,P)
+        & colinear(A,F,I,Q) )
+     => ( ? [R] : colinear(G,H,I,R)
+        | incident(A,K)
+        | incident(B,K)
+        | incident(C,K)
+        | incident(D,J)
+        | incident(E,J)
+        | incident(F,J) ) ) ).
+
+fof(unique,axiom,
+    ! [A,B,C,D] :
+      ( ( incident(C,A)
+        & incident(C,B)
+        & incident(D,A)
+        & incident(D,B) )
+     => ( point_equal(C,D)
+        | line_equal(A,B) ) ) ).
+
+fof(line,axiom,
+    ! [A,B] :
+      ( ( point_equal(A,A)
+        & point_equal(B,B) )
+     => ? [C] :
+          ( incident(A,C)
+          & incident(B,C) ) ) ).
+
+fof(point,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(C,C)
+        & line_equal(B,B) )
+     => ? [A] :
+          ( incident(A,B)
+          & incident(A,C) ) ) ).
+
+fof(goal_to_be_proved,conjecture,
+    goal ).
+
+%------------------------------------------------------------------------------
+<== GEO167+1.p (lines 1-169 of 169)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO168+1 --all
+==> GEO168+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO168%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO168+1 : TPTP v10.0.0. Released v3.2.0.
+% Domain   : Geometry
+% Problem  : Pappus2 implies Pappus1
+% Version  : Especial.
+% English  :
+
+% Refs     : [Bez05] Bezem (2005), Email to Geoff Sutcliffe
+% Source   : [Bez05]
+% Names    : p2p1 [Bez05]
+
+% Status   : Theorem
+% Rating   : 0.80 v10.0.0, 0.00 v9.3.0, 0.70 v9.1.0, 0.60 v9.0.0, 0.56 v8.2.0, 0.53 v8.1.0, 0.64 v7.5.0, 0.86 v7.4.0, 0.75 v7.3.0, 0.86 v7.2.0, 0.67 v7.1.0, 0.75 v7.0.0, 0.79 v6.4.0, 0.71 v6.3.0, 0.69 v6.2.0, 0.91 v6.1.0, 0.96 v6.0.0, 0.75 v5.5.0, 0.96 v5.2.0, 1.00 v4.0.1, 0.95 v4.0.0, 1.00 v3.3.0, 0.89 v3.2.0
+% Syntax   : Number of formulae    :   27 (   1 unt;   0 def)
+%            Number of atoms       :   77 (   0 equ)
+%            Maximal formula atoms :   12 (   2 avg)
+%            Number of connectives :   50 (   0   ~;   4   |;  24   &)
+%                                         (   0 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   26 (   5 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of predicates  :    5 (   5 usr;   1 prp; 0-4 aty)
+%            Number of functors    :   17 (  17 usr;  17 con; 0-0 aty)
+%            Number of variables   :   62 (  59   !;   3   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(assumption1,axiom,
+    ( colinear(a,b,c,l)
+    & colinear(d,e,f,m) ) ).
+
+fof(assumption2,axiom,
+    ( colinear(b,f,g,n)
+    & colinear(c,e,g,o) ) ).
+
+fof(assumption3,axiom,
+    ( colinear(b,d,h,p)
+    & colinear(a,e,h,q) ) ).
+
+fof(assumption4,axiom,
+    ( colinear(c,d,i,r)
+    & colinear(a,f,i,s) ) ).
+
+fof(goalam,axiom,
+    ( incident(a,m)
+   => goal ) ).
+
+fof(goalbm,axiom,
+    ( incident(b,m)
+   => goal ) ).
+
+fof(goalcm,axiom,
+    ( incident(c,m)
+   => goal ) ).
+
+fof(goaldl,axiom,
+    ( incident(d,l)
+   => goal ) ).
+
+fof(goalel,axiom,
+    ( incident(e,l)
+   => goal ) ).
+
+fof(goalfl,axiom,
+    ( incident(f,l)
+   => goal ) ).
+
+fof(goal4,axiom,
+    ! [A] :
+      ( ( incident(g,A)
+        & incident(h,A)
+        & incident(i,A) )
+     => goal ) ).
+
+fof(colinearity_elimination1,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(A,D) ) ).
+
+fof(colinearity_elimination2,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(B,D) ) ).
+
+fof(colinearity_elimination3,axiom,
+    ! [A,B,C,D] :
+      ( colinear(A,B,C,D)
+     => incident(C,D) ) ).
+
+fof(reflexivity_of_point_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => point_equal(A,A) ) ).
+
+fof(symmetry_of_point_equal,axiom,
+    ! [A,B] :
+      ( point_equal(A,B)
+     => point_equal(B,A) ) ).
+
+fof(transitivity_of_point_equal,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & point_equal(B,C) )
+     => point_equal(A,C) ) ).
+
+fof(reflexivity_of_line_equal,axiom,
+    ! [A,B] :
+      ( incident(A,B)
+     => line_equal(B,B) ) ).
+
+fof(symmetry_of_line_equal,axiom,
+    ! [A,B] :
+      ( line_equal(A,B)
+     => line_equal(B,A) ) ).
+
+fof(transitivity_of_line_equal,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(A,B)
+        & line_equal(B,C) )
+     => line_equal(A,C) ) ).
+
+fof(pcon,axiom,
+    ! [A,B,C] :
+      ( ( point_equal(A,B)
+        & incident(B,C) )
+     => incident(A,C) ) ).
+
+fof(lcon,axiom,
+    ! [A,B,C] :
+      ( ( incident(A,B)
+        & line_equal(B,C) )
+     => incident(A,C) ) ).
+
+fof(pappus1,axiom,
+    ! [A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q] :
+      ( ( colinear(A,B,C,J)
+        & colinear(D,E,F,K)
+        & colinear(B,F,G,L)
+        & colinear(C,E,G,M)
+        & colinear(B,D,H,N)
+        & colinear(A,E,H,O)
+        & colinear(C,D,I,P)
+        & colinear(A,F,I,Q) )
+     => ( ? [R] : colinear(G,H,I,R)
+        | line_equal(L,M)
+        | line_equal(N,O)
+        | line_equal(P,Q) ) ) ).
+
+fof(unique,axiom,
+    ! [A,B,C,D] :
+      ( ( incident(C,A)
+        & incident(C,B)
+        & incident(D,A)
+        & incident(D,B) )
+     => ( point_equal(C,D)
+        | line_equal(A,B) ) ) ).
+
+fof(line,axiom,
+    ! [A,B] :
+      ( ( point_equal(A,A)
+        & point_equal(B,B) )
+     => ? [C] :
+          ( incident(A,C)
+          & incident(B,C) ) ) ).
+
+fof(point,axiom,
+    ! [A,B,C] :
+      ( ( line_equal(C,C)
+        & line_equal(B,B) )
+     => ? [A] :
+          ( incident(A,B)
+          & incident(A,C) ) ) ).
+
+fof(goal_to_be_proved,conjecture,
+    goal ).
+
+%------------------------------------------------------------------------------
+<== GEO168+1.p (lines 1-177 of 177)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SYO887_22 --all
+==> SYO887_22.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SYO/SYO887_22.p
+%------------------------------------------------------------------------------
+% File     : SYO887_22 : TPTP v10.0.0. Released v8.2.0.
+% Domain   : Syntactic
+% Problem  : Fitting and Mendelsohn problem
+% Version  : Especial.
+% English  :
+
+% Refs     : [FM98]  Fitting & Mendelsohn (1998), First-Order Modal Logic
+%          : [RO12]  Raths & Otten (2012), The QMLTP Problem Library for Fi
+% Source   : [QMLTP]
+% Names    : SYM008+1 [QMLTP]
+
+% Status   : Theorem
+% Rating   : 0.00 v8.2.0
+% Syntax   : Number of formulae    :   10 (   2 unt;   5 typ;   0 def)
+%            Number of atoms       :   14 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :    9 (   0   ~;   0   |;   5   &)
+%                                         (   0 <=>;   4  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    6 (   5 avg)
+%            Maximal term depth    :    1 (   1 avg)
+%            Number of types       :    3 (   1 usr)
+%            Number of type conns  :    6 (   3   >;   3   *;   0   +;   0  <<)
+%            Number of predicates  :    3 (   3 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    1 (   1 usr;   1 con; 0-0 aty)
+%            Number of variables   :   13 (   9   !;   4   ?;  13   :)
+% SPC      : TF0_THM_NEQ_NAR_NDT
+
+% Comments : Generated by embedproblem, version 1.7.14, rigid constant, 
+%            modal_system_S4, TFF embedding.
+%------------------------------------------------------------------------------
+tff('$ki_world_type',type,
+    '$ki_world': $tType ).
+
+tff('$ki_local_world_decl',type,
+    '$ki_local_world': '$ki_world' ).
+
+tff('$ki_accessible_decl',type,
+    '$ki_accessible': ( '$ki_world' * '$ki_world' ) > $o ).
+
+tff(mrel_reflexive,axiom,
+    ! [W: '$ki_world'] : '$ki_accessible'(W,W) ).
+
+tff(mrel_transitive,axiom,
+    ! [W: '$ki_world',V: '$ki_world',U: '$ki_world'] :
+      ( ( '$ki_accessible'(W,V)
+        & '$ki_accessible'(V,U) )
+     => '$ki_accessible'(W,U) ) ).
+
+tff(f_decl,type,
+    f: ( '$ki_world' * $i ) > $o ).
+
+tff('$ki_exists_in_world_$i_decl',type,
+    '$ki_exists_in_world_$i': ( '$ki_world' * $i ) > $o ).
+
+tff('$ki_exists_in_world_$i_decr',axiom,
+    ! [W: '$ki_world',V: '$ki_world',X: $i] :
+      ( ( '$ki_exists_in_world_$i'(W,X)
+        & '$ki_accessible'(V,W) )
+     => '$ki_exists_in_world_$i'(V,X) ) ).
+
+tff('$ki_exists_in_world_$i_nonempty',axiom,
+    ! [W: '$ki_world'] :
+    ? [X: $i] : '$ki_exists_in_world_$i'(W,X) ).
+
+tff(verify,conjecture,
+    ( ! [W: '$ki_world'] :
+        ( '$ki_accessible'('$ki_local_world',W)
+       => ? [X: $i] :
+            ( '$ki_exists_in_world_$i'(W,X)
+            & f(W,X) ) )
+   => ? [X: $i] :
+        ( '$ki_exists_in_world_$i'('$ki_local_world',X)
+        & ? [W: '$ki_world'] :
+            ( '$ki_accessible'('$ki_local_world',W)
+            & f(W,X) ) ) ) ).
+
+%------------------------------------------------------------------------------
+<== SYO887_22.p (lines 1-78 of 78)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SET707+4 --all
+==> SET707+4.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SET/SET707%2B4.p
+%--------------------------------------------------------------------------
+% File     : SET707+4 : TPTP v10.0.0. Released v2.2.0.
+% Domain   : Set Theory (Naive)
+% Problem  : Components of equal ordered pairs are equal
+% Version  : [Pas99] axioms.
+% English  : If {{A},{A,B}} = {{U},{U,V}} then A = U and B = V.
+
+% Refs     : [Pas99] Pastre (1999), Email to G. Sutcliffe
+% Source   : [Pas99]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.48 v10.0.0, 0.39 v9.3.0, 0.48 v9.0.0, 0.47 v7.5.0, 0.53 v7.4.0, 0.43 v7.3.0, 0.52 v7.1.0, 0.48 v7.0.0, 0.50 v6.4.0, 0.58 v6.3.0, 0.54 v6.2.0, 0.68 v6.1.0, 0.80 v6.0.0, 0.78 v5.4.0, 0.79 v5.3.0, 0.81 v5.2.0, 0.70 v5.1.0, 0.71 v5.0.0, 0.67 v4.1.0, 0.65 v4.0.1, 0.70 v4.0.0, 0.71 v3.7.0, 0.75 v3.5.0, 0.74 v3.3.0, 0.71 v3.2.0, 0.64 v3.1.0, 0.78 v2.7.0, 0.83 v2.6.0, 0.86 v2.5.0, 0.88 v2.4.0, 0.75 v2.3.0, 0.67 v2.2.1
+% Syntax   : Number of formulae    :   12 (   1 unt;   0 def)
+%            Number of atoms       :   32 (   5 equ)
+%            Maximal formula atoms :    3 (   2 avg)
+%            Number of connectives :   22 (   2   ~;   2   |;   5   &)
+%                                         (  10 <=>;   3  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    7 (   6 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :    4 (   3 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    9 (   9 usr;   1 con; 0-2 aty)
+%            Number of variables   :   32 (  31   !;   1   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+%--------------------------------------------------------------------------
+%----Include set theory definitions
+include('Axioms/SET006+0.ax').
+%--------------------------------------------------------------------------
+fof(thI50,conjecture,
+    ! [A,B,U,V] :
+      ( equal_set(unordered_pair(singleton(A),unordered_pair(A,B)),unordered_pair(singleton(U),unordered_pair(U,V)))
+     => ( A = U
+        & B = V ) ) ).
+
+%--------------------------------------------------------------------------
+<== SET707+4.p (lines 1-37 of 37)
+It includes Axioms/SET006+0.ax: tptp.py show FILE prints one, tptp.py get saves them all.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show Axioms/SET006+0.ax --all
+==> SET006+0.ax (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Axioms/SET006%2B0.ax
+%------------------------------------------------------------------------------
+% File     : SET006+0 : TPTP v10.0.0. Released v2.2.0.
+% Domain   : Set Theory
+% Axioms   : Naive set theory based on Goedel's set theory
+% Version  : [Pas99] axioms.
+% English  :
+
+% Refs     : [Pas99] Pastre (1999), Email to G. Sutcliffe
+% Source   : [Pas99]
+% Names    :
+
+% Status   : Satisfiable
+% Syntax   : Number of formulae    :   11 (   1 unt;   0 def)
+%            Number of atoms       :   29 (   3 equ)
+%            Maximal formula atoms :    3 (   2 avg)
+%            Number of connectives :   20 (   2   ~;   2   |;   4   &)
+%                                         (  10 <=>;   2  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    7 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   3 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    9 (   9 usr;   1 con; 0-2 aty)
+%            Number of variables   :   28 (  27   !;   1   ?)
+% SPC      : FOF_SAT_RFO_SEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+%----Axioms of operations on sets
+fof(subset,axiom,
+    ! [A,B] :
+      ( subset(A,B)
+    <=> ! [X] :
+          ( member(X,A)
+         => member(X,B) ) ) ).
+
+fof(equal_set,axiom,
+    ! [A,B] :
+      ( equal_set(A,B)
+    <=> ( subset(A,B)
+        & subset(B,A) ) ) ).
+
+fof(power_set,axiom,
+    ! [X,A] :
+      ( member(X,power_set(A))
+    <=> subset(X,A) ) ).
+
+fof(intersection,axiom,
+    ! [X,A,B] :
+      ( member(X,intersection(A,B))
+    <=> ( member(X,A)
+        & member(X,B) ) ) ).
+
+fof(union,axiom,
+    ! [X,A,B] :
+      ( member(X,union(A,B))
+    <=> ( member(X,A)
+        | member(X,B) ) ) ).
+
+fof(empty_set,axiom,
+    ! [X] : ~ member(X,empty_set) ).
+
+fof(difference,axiom,
+    ! [B,A,E] :
+      ( member(B,difference(E,A))
+    <=> ( member(B,E)
+        & ~ member(B,A) ) ) ).
+
+fof(singleton,axiom,
+    ! [X,A] :
+      ( member(X,singleton(A))
+    <=> X = A ) ).
+
+fof(unordered_pair,axiom,
+    ! [X,A,B] :
+      ( member(X,unordered_pair(A,B))
+    <=> ( X = A
+        | X = B ) ) ).
+
+fof(sum,axiom,
+    ! [X,A] :
+      ( member(X,sum(A))
+    <=> ? [Y] :
+          ( member(Y,A)
+          & member(X,Y) ) ) ).
+
+fof(product,axiom,
+    ! [X,A] :
+      ( member(X,product(A))
+    <=> ! [Y] :
+          ( member(Y,A)
+         => member(X,Y) ) ) ).
+
+%------------------------------------------------------------------------------
+<== SET006+0.ax (lines 1-92 of 92)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show SWX033+1 --all
+==> SWX033+1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/SWX/SWX033%2B1.p
+%------------------------------------------------------------------------------
+% File     : SWX033+1 : TPTP v10.0.0. Released v9.1.0.
+% Domain   : Software Verification
+% Problem  : The plus function is injective wrt its 2nd argument
+% Version  : Especial.
+% English  :
+
+% Refs     : [MMP24] Mesnard et al. (2024), ATP for Prolog Verification
+% Source   : [Mes24] Mesnard (2024), Email to Geoff Sutcliffe
+% Names    : nat21 [Mes24]
+
+% Status   : Theorem
+% Rating   : 0.74 v10.0.0, 0.65 v9.3.0, 0.76 v9.1.0
+% Syntax   : Number of formulae    :   53 (   3 unt;   0 def)
+%            Number of atoms       :  193 (  65 equ)
+%            Maximal formula atoms :   10 (   3 avg)
+%            Number of connectives :  173 (  33   ~;  35   |;  53   &)
+%                                         (  18 <=>;  34  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   13 (   6 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :   18 (  16 usr;   1 prp; 0-3 aty)
+%            Number of functors    :    4 (   4 usr;   1 con; 0-2 aty)
+%            Number of variables   :  156 ( 144   !;  12   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+fof(id1,axiom,
+    ! [Xx3] : '0' != s(Xx3) ).
+
+fof(id2,axiom,
+    ! [Xx4,Xx5] :
+      ( s(Xx4) = s(Xx5)
+     => Xx4 = Xx5 ) ).
+
+fof(id3,axiom,
+    gr('0') ).
+
+fof(id4,axiom,
+    ! [Xx6] :
+      ( gr(Xx6)
+    <=> gr(s(Xx6)) ) ).
+
+fof(id5,axiom,
+    ! [Xx7,Xx8,Xx9] :
+      ~ ( times_succeeds(Xx7,Xx8,Xx9)
+        & times_fails(Xx7,Xx8,Xx9) ) ).
+
+fof(id6,axiom,
+    ! [Xx7,Xx8,Xx9] :
+      ( times_terminates(Xx7,Xx8,Xx9)
+     => ( times_succeeds(Xx7,Xx8,Xx9)
+        | times_fails(Xx7,Xx8,Xx9) ) ) ).
+
+fof(id7,axiom,
+    ! [Xx10,Xx11,Xx12] :
+      ~ ( plus_succeeds(Xx10,Xx11,Xx12)
+        & plus_fails(Xx10,Xx11,Xx12) ) ).
+
+fof(id8,axiom,
+    ! [Xx10,Xx11,Xx12] :
+      ( plus_terminates(Xx10,Xx11,Xx12)
+     => ( plus_succeeds(Xx10,Xx11,Xx12)
+        | plus_fails(Xx10,Xx11,Xx12) ) ) ).
+
+fof(id9,axiom,
+    ! [Xx13,Xx14] :
+      ~ ( '@=<_succeeds'(Xx13,Xx14)
+        & '@=<_fails'(Xx13,Xx14) ) ).
+
+fof(id10,axiom,
+    ! [Xx13,Xx14] :
+      ( '@=<_terminates'(Xx13,Xx14)
+     => ( '@=<_succeeds'(Xx13,Xx14)
+        | '@=<_fails'(Xx13,Xx14) ) ) ).
+
+fof(id11,axiom,
+    ! [Xx15,Xx16] :
+      ~ ( '@<_succeeds'(Xx15,Xx16)
+        & '@<_fails'(Xx15,Xx16) ) ).
+
+fof(id12,axiom,
+    ! [Xx15,Xx16] :
+      ( '@<_terminates'(Xx15,Xx16)
+     => ( '@<_succeeds'(Xx15,Xx16)
+        | '@<_fails'(Xx15,Xx16) ) ) ).
+
+fof(id13,axiom,
+    ! [Xx17] :
+      ~ ( nat_succeeds(Xx17)
+        & nat_fails(Xx17) ) ).
+
+fof(id14,axiom,
+    ! [Xx17] :
+      ( nat_terminates(Xx17)
+     => ( nat_succeeds(Xx17)
+        | nat_fails(Xx17) ) ) ).
+
+fof(id15,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( times_succeeds(Xx1,Xx2,Xx3)
+    <=> ( ? [Xx4,Xx5] :
+            ( Xx1 = s(Xx4)
+            & times_succeeds(Xx4,Xx2,Xx5)
+            & plus_succeeds(Xx2,Xx5,Xx3) )
+        | ( Xx1 = '0'
+          & Xx3 = '0' ) ) ) ).
+
+fof(id16,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( times_fails(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( Xx1 != s(Xx4)
+            | times_fails(Xx4,Xx2,Xx5)
+            | plus_fails(Xx2,Xx5,Xx3) )
+        & ( Xx1 != '0'
+          | Xx3 != '0' ) ) ) ).
+
+fof(id17,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( times_terminates(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( $true
+            & ( Xx1 != s(Xx4)
+              | ( times_terminates(Xx4,Xx2,Xx5)
+                & ( times_fails(Xx4,Xx2,Xx5)
+                  | plus_terminates(Xx2,Xx5,Xx3) ) ) ) )
+        & $true
+        & ( Xx1 != '0'
+          | $true ) ) ) ).
+
+fof(id18,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( plus_succeeds(Xx1,Xx2,Xx3)
+    <=> ( ? [Xx4,Xx5] :
+            ( Xx1 = s(Xx4)
+            & Xx3 = s(Xx5)
+            & plus_succeeds(Xx4,Xx2,Xx5) )
+        | ( Xx1 = '0'
+          & Xx3 = Xx2 ) ) ) ).
+
+fof(id19,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( plus_fails(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( Xx1 != s(Xx4)
+            | Xx3 != s(Xx5)
+            | plus_fails(Xx4,Xx2,Xx5) )
+        & ( Xx1 != '0'
+          | Xx3 != Xx2 ) ) ) ).
+
+fof(id20,axiom,
+    ! [Xx1,Xx2,Xx3] :
+      ( plus_terminates(Xx1,Xx2,Xx3)
+    <=> ( ! [Xx4,Xx5] :
+            ( $true
+            & ( Xx1 != s(Xx4)
+              | ( $true
+                & ( Xx3 != s(Xx5)
+                  | plus_terminates(Xx4,Xx2,Xx5) ) ) ) )
+        & $true
+        & ( Xx1 != '0'
+          | $true ) ) ) ).
+
+fof(id21,axiom,
+    ! [Xx1,Xx2] :
+      ( '@=<_succeeds'(Xx1,Xx2)
+    <=> ( ? [Xx3,Xx4] :
+            ( Xx1 = s(Xx3)
+            & Xx2 = s(Xx4)
+            & '@=<_succeeds'(Xx3,Xx4) )
+        | Xx1 = '0' ) ) ).
+
+fof(id22,axiom,
+    ! [Xx1,Xx2] :
+      ( '@=<_fails'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( Xx1 != s(Xx3)
+            | Xx2 != s(Xx4)
+            | '@=<_fails'(Xx3,Xx4) )
+        & Xx1 != '0' ) ) ).
+
+fof(id23,axiom,
+    ! [Xx1,Xx2] :
+      ( '@=<_terminates'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( $true
+            & ( Xx1 != s(Xx3)
+              | ( $true
+                & ( Xx2 != s(Xx4)
+                  | '@=<_terminates'(Xx3,Xx4) ) ) ) )
+        & $true ) ) ).
+
+fof(id24,axiom,
+    ! [Xx1,Xx2] :
+      ( '@<_succeeds'(Xx1,Xx2)
+    <=> ( ? [Xx3,Xx4] :
+            ( Xx1 = s(Xx3)
+            & Xx2 = s(Xx4)
+            & '@<_succeeds'(Xx3,Xx4) )
+        | ? [Xx5] :
+            ( Xx1 = '0'
+            & Xx2 = s(Xx5) ) ) ) ).
+
+fof(id25,axiom,
+    ! [Xx1,Xx2] :
+      ( '@<_fails'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( Xx1 != s(Xx3)
+            | Xx2 != s(Xx4)
+            | '@<_fails'(Xx3,Xx4) )
+        & ! [Xx5] :
+            ( Xx1 != '0'
+            | Xx2 != s(Xx5) ) ) ) ).
+
+fof(id26,axiom,
+    ! [Xx1,Xx2] :
+      ( '@<_terminates'(Xx1,Xx2)
+    <=> ( ! [Xx3,Xx4] :
+            ( $true
+            & ( Xx1 != s(Xx3)
+              | ( $true
+                & ( Xx2 != s(Xx4)
+                  | '@<_terminates'(Xx3,Xx4) ) ) ) )
+        & ! [Xx5] :
+            ( $true
+            & ( Xx1 != '0'
+              | $true ) ) ) ) ).
+
+fof(id27,axiom,
+    ! [Xx1] :
+      ( nat_succeeds(Xx1)
+    <=> ( ? [Xx2] :
+            ( Xx1 = s(Xx2)
+            & nat_succeeds(Xx2) )
+        | Xx1 = '0' ) ) ).
+
+fof(id28,axiom,
+    ! [Xx1] :
+      ( nat_fails(Xx1)
+    <=> ( ! [Xx2] :
+            ( Xx1 != s(Xx2)
+            | nat_fails(Xx2) )
+        & Xx1 != '0' ) ) ).
+
+fof(id29,axiom,
+    ! [Xx1] :
+      ( nat_terminates(Xx1)
+    <=> ( ! [Xx2] :
+            ( $true
+            & ( Xx1 != s(Xx2)
+              | nat_terminates(Xx2) ) )
+        & $true ) ) ).
+
+fof('(@+)/2',axiom,
+    ! [Xx,Xy,Xz] :
+      ( nat_succeeds(Xx)
+     => ( '@+'(Xx,Xy) = Xz
+      <=> plus_succeeds(Xx,Xy,Xz) ) ) ).
+
+fof('(@*)/2',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => ( '@*'(Xx,Xy) = Xz
+      <=> times_succeeds(Xx,Xy,Xz) ) ) ).
+
+fof('lemma-(nat:termination)',axiom,
+    ! [Xx] :
+      ( nat_succeeds(Xx)
+     => nat_terminates(Xx) ) ).
+
+fof('lemma-(nat:ground)',axiom,
+    ! [Xx] :
+      ( nat_succeeds(Xx)
+     => gr(Xx) ) ).
+
+fof('lemma-(plus:termination:1)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( nat_succeeds(Xx)
+     => plus_terminates(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:termination:2)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( nat_succeeds(Xz)
+     => plus_terminates(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:types:1)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( plus_succeeds(Xx,Xy,Xz)
+     => nat_succeeds(Xx) ) ).
+
+fof('lemma-(plus:types:2)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & nat_succeeds(Xy) )
+     => nat_succeeds(Xz) ) ).
+
+fof('lemma-(plus:types:3)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & nat_succeeds(Xz) )
+     => nat_succeeds(Xy) ) ).
+
+fof('lemma-(plus:termination:3)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( plus_succeeds(Xx,Xy,Xz)
+     => plus_terminates(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:ground:1)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( plus_succeeds(Xx,Xy,Xz)
+     => gr(Xx) ) ).
+
+fof('lemma-(plus:ground:2)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & gr(Xy) )
+     => gr(Xz) ) ).
+
+fof('lemma-(plus:ground:3)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( plus_succeeds(Xx,Xy,Xz)
+        & gr(Xz) )
+     => gr(Xy) ) ).
+
+fof('lemma-(plus:existence)',axiom,
+    ! [Xx,Xy] :
+      ( nat_succeeds(Xx)
+     => ? [Xz] : plus_succeeds(Xx,Xy,Xz) ) ).
+
+fof('lemma-(plus:uniqueness)',axiom,
+    ! [Xx,Xy,Xz1,Xz2] :
+      ( ( plus_succeeds(Xx,Xy,Xz1)
+        & plus_succeeds(Xx,Xy,Xz2) )
+     => Xz1 = Xz2 ) ).
+
+fof('corollary-(plus:zero)',axiom,
+    ! [Xy] : '@+'('0',Xy) = Xy ).
+
+fof('corollary-(plus:successor)',axiom,
+    ! [Xx,Xy] :
+      ( nat_succeeds(Xx)
+     => '@+'(s(Xx),Xy) = s('@+'(Xx,Xy)) ) ).
+
+fof('corollary-(plus:types)',axiom,
+    ! [Xx,Xy] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => nat_succeeds('@+'(Xx,Xy)) ) ).
+
+fof('theorem-(plus:associative)',axiom,
+    ! [Xx,Xy,Xz] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy)
+        & nat_succeeds(Xz) )
+     => '@+'('@+'(Xx,Xy),Xz) = '@+'(Xx,'@+'(Xy,Xz)) ) ).
+
+fof('lemma-(plus:zero)',axiom,
+    ! [Xx] :
+      ( nat_succeeds(Xx)
+     => '@+'(Xx,'0') = Xx ) ).
+
+fof('lemma-(plus:successor)',axiom,
+    ! [Xx,Xy] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => '@+'(Xx,s(Xy)) = '@+'(s(Xx),Xy) ) ).
+
+fof('theorem-(plus:commutative)',axiom,
+    ! [Xx,Xy] :
+      ( ( nat_succeeds(Xx)
+        & nat_succeeds(Xy) )
+     => '@+'(Xx,Xy) = '@+'(Xy,Xx) ) ).
+
+fof(induction,axiom,
+    ( ! [Xx] :
+        ( ( ? [Xx2] :
+              ( Xx = s(Xx2)
+              & nat_succeeds(Xx2)
+              & ! [Xy,Xz] :
+                  ( '@+'(Xx2,Xy) = '@+'(Xx2,Xz)
+                 => Xy = Xz ) )
+          | Xx = '0' )
+       => ! [Xy,Xz] :
+            ( '@+'(Xx,Xy) = '@+'(Xx,Xz)
+           => Xy = Xz ) )
+   => ! [Xx] :
+        ( nat_succeeds(Xx)
+       => ! [Xy,Xz] :
+            ( '@+'(Xx,Xy) = '@+'(Xx,Xz)
+           => Xy = Xz ) ) ) ).
+
+fof('lemma-(plus:injective:second)',conjecture,
+    ! [Xx,Xy,Xz] :
+      ( ( nat_succeeds(Xx)
+        & '@+'(Xx,Xy) = '@+'(Xx,Xz) )
+     => Xy = Xz ) ).
+
+%------------------------------------------------------------------------------
+<== SWX033+1.p (lines 1-400 of 400)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show NUM877_1 --all
+==> NUM877_1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/NUM/NUM877_1.p
+%------------------------------------------------------------------------------
+% File     : NUM877_1 : TPTP v10.0.0. Released v5.0.0.
+% Domain   : Number Theory
+% Problem  : Difference identity
+% Version  : Especial.
+% English  :
+
+% Refs     :
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.3.0, 0.12 v7.5.0, 0.10 v7.4.0, 0.12 v7.3.0, 0.17 v7.0.0, 0.00 v6.3.0, 0.14 v6.2.0, 0.25 v6.1.0, 0.33 v6.0.0, 0.29 v5.5.0, 0.22 v5.4.0, 0.38 v5.3.0, 0.30 v5.2.0, 0.50 v5.1.0, 0.60 v5.0.0
+% Syntax   : Number of formulae    :    1 (   0 unt;   0 typ;   0 def)
+%            Number of atoms       :    2 (   2 equ)
+%            Maximal formula atoms :    2 (   2 avg)
+%            Number of connectives :    1 (   0   ~;   0   |;   0   &)
+%                                         (   0 <=>;   1  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    4 (   4 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number arithmetic     :    4 (   0 atm;   1 fun;   1 num;   2 var)
+%            Number of types       :    1 (   0 usr;   1 ari;   0 dat;   0 cdt)
+%            Number of type conns  :    0 (   0   >;   0   *;   0   +;   0  <<)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   0 usr;   1 con; 0-2 aty)
+%            Number of variables   :    2 (   2   !;   0   ?;   2   :)
+% SPC      : TF0_THM_EQU_ARI_NDT
+
+% Comments :
+%------------------------------------------------------------------------------
+tff(diff_identity,conjecture,
+    ! [X: $int,Y: $int] :
+      ( ( $difference(X,Y) = 0 )
+     => ( X = Y ) ) ).
+
+%------------------------------------------------------------------------------
+<== NUM877_1.p (lines 1-36 of 36)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show NUN134-1 --all
+==> NUN134-1.p (TPTP v10.0.0, verbatim) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/NUN/NUN134-1.p
+%------------------------------------------------------------------------------
+% File     : NUN134-1 : TPTP v10.0.0. Released v8.1.0.
+% Domain   : Number Theory
+% Problem  : Sum of first n natural numbers is n(n+1)/2 - step case
+% Version  : Especial.
+% English  :
+
+% Refs     : [Sma21] Smallbone (2021), Email to Geoff Sutcliffe
+% Source   : [Sma21]
+% Names    : squares.p [Sma21]
+
+% Status   : Unsatisfiable
+% Rating   : 0.11 v9.3.0, 0.22 v9.1.0, 0.32 v9.0.0, 0.27 v8.2.0, 0.29 v8.1.0
+% Syntax   : Number of clauses     :   15 (  15 unt;   0 nHn;   3 RR)
+%            Number of literals    :   15 (  15 equ;   1 neg)
+%            Maximal clause size   :    1 (   1 avg)
+%            Maximal term depth    :    4 (   2 avg)
+%            Number of predicates  :    1 (   0 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    7 (   7 usr;   3 con; 0-2 aty)
+%            Number of variables   :   24 (   1 sgn)
+% SPC      : CNF_UNS_RFO_PEQ_UEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+cnf(plus_comm,axiom,
+    '+'(X,Y) = '+'(Y,X) ).
+
+cnf(plus_assoc,axiom,
+    '+'(X,'+'(Y,Z)) = '+'('+'(X,Y),Z) ).
+
+cnf(times_comm,axiom,
+    times(X,Y) = times(Y,X) ).
+
+cnf(times_assoc,axiom,
+    times(X,times(Y,Z)) = times(times(X,Y),Z) ).
+
+cnf(plus_zero,axiom,
+    '+'(X,zero) = X ).
+
+cnf(times_zero,axiom,
+    times(X,zero) = zero ).
+
+cnf(times_one,axiom,
+    times(X,one) = X ).
+
+cnf(distr,axiom,
+    times(X,'+'(Y,Z)) = '+'(times(X,Y),times(X,Z)) ).
+
+cnf(distr_001,axiom,
+    times('+'(X,Y),Z) = '+'(times(X,Z),times(Y,Z)) ).
+
+cnf(plus_s,axiom,
+    '+'(s(X),Y) = s('+'(X,Y)) ).
+
+cnf(times_s,axiom,
+    times(s(X),Y) = '+'(Y,times(X,Y)) ).
+
+cnf(sum_zero,axiom,
+    sum(zero) = zero ).
+
+cnf(sum_s,axiom,
+    sum(s(N)) = '+'(s(N),sum(N)) ).
+
+cnf(induction_hypothesis,axiom,
+    '+'(sum(a),sum(a)) = times(a,s(a)) ).
+
+cnf(goal,negated_conjecture,
+    '+'(sum(s(a)),sum(s(a))) != times(s(a),s(s(a))) ).
+
+%------------------------------------------------------------------------------
+<== NUN134-1.p (lines 1-70 of 70)
+It includes no axiom file.
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show CSR112+1 --header
+==> CSR112+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/CSR/CSR112%2B1.p
+%------------------------------------------------------------------------------
+% File     : CSR112+1 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Commonsense Reasoning
+% Problem  : Who is the singer of the band U2?
+% Version  : [Pel09] axioms.
+% English  :
+
+% Refs     : [Glo07] Gloeckner (2007), University of Hagen at CLEF 2007: An
+%          : [PW07]  Pelzer & Wernhard (2007), System Description: E-KRHype
+%          : [FG+08] Furbach et al. (2008), LogAnswer - A Deduction-Based Q
+%          : [Pel09] Pelzer (2009), Email to Geoff Sutcliffe
+% Source   : [Pel09]
+% Names    : synth_qa07_001_qapn_4_tptp [Pel09]
+
+% Status   : Theorem
+% Rating   : 0.60 v10.0.0, 0.40 v9.3.0, 0.35 v9.1.0, 0.40 v9.0.0, 0.25 v8.2.0, 0.27 v8.1.0, 0.36 v7.5.0, 0.43 v7.4.0, 0.31 v7.3.0, 0.43 v7.2.0, 0.33 v7.1.0, 0.25 v7.0.0, 0.57 v6.4.0, 0.43 v6.3.0, 0.46 v6.2.0, 0.64 v6.1.0, 0.68 v6.0.0, 0.75 v5.5.0, 0.71 v5.4.0, 0.74 v5.3.0, 0.78 v5.2.0, 0.64 v5.0.0, 0.60 v4.1.0, 0.67 v4.0.1, 0.68 v4.0.0
+% Syntax   : Number of formulae    : 10189 (10061 unt;   0 def)
+%            Number of atoms       : 10873 (   0 equ)
+%            Maximal formula atoms :  166 (   1 avg)
+%            Number of connectives :  684 (   0   ~;  18   |; 540   &)
+%                                         (   0 <=>; 126  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :  166 (   1 avg)
+%            Maximal term depth    :    5 (   1 avg)
+%            Number of predicates  :   87 (  87 usr;   0 prp; 2-9 aty)
+%            Number of functors    : 16655 (16655 usr;16654 con; 0-2 aty)
+%            Number of variables   :  476 ( 405   !;  71   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : The different versions of this problem stem from the use of
+%            different text snippet retrieval modules, and different snippets
+%            being found. The problem tries to prove the questions from the
+%            snippet and the background knowledge.
+%------------------------------------------------------------------------------
+<== CSR112+1.p (lines 1-33 of 217)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+===== show_incidence_headers.log =====
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO127-1 --header
+==> GEO127-1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO127-1.p
+%--------------------------------------------------------------------------
+% File     : GEO127-1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Incidence on oriented curves can be defined using precedence
+% Version  : [EHK99] axioms.
+% English  :
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Unsatisfiable
+% Rating   : 0.33 v10.0.0, 0.25 v9.3.0, 0.18 v9.1.0, 0.20 v9.0.0, 0.25 v8.2.0, 0.19 v8.1.0, 0.21 v7.4.0, 0.29 v7.3.0, 0.25 v7.1.0, 0.17 v7.0.0, 0.27 v6.4.0, 0.33 v6.3.0, 0.36 v6.2.0, 0.20 v6.1.0, 0.29 v6.0.0, 0.40 v5.5.0, 0.45 v5.4.0, 0.50 v5.3.0, 0.56 v5.2.0, 0.44 v5.1.0, 0.59 v5.0.0, 0.43 v4.1.0, 0.54 v4.0.1, 0.55 v4.0.0, 0.45 v3.7.0, 0.20 v3.5.0, 0.27 v3.4.0, 0.42 v3.3.0, 0.50 v3.2.0, 0.46 v3.1.0, 0.36 v2.7.0, 0.33 v2.6.0, 0.44 v2.4.0
+% Syntax   : Number of clauses     :  102 (   3 unt;  45 nHn;  92 RR)
+%            Number of literals    :  314 (  40 equ; 159 neg)
+%            Maximal clause size   :   12 (   3 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :   14 (  13 usr;   0 prp; 1-4 aty)
+%            Number of functors    :   29 (  29 usr;   3 con; 0-5 aty)
+%            Number of variables   :  280 (  21 sgn)
+% SPC      : CNF_UNS_RFO_SEQ_NHN
+
+% Comments : Created by tptp2X -f tptp -t clausify:otter GEO127+1.p
+%--------------------------------------------------------------------------
+<== GEO127-1.p (lines 1-25 of 60)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO127+1 --header
+==> GEO127+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO127%2B1.p
+%--------------------------------------------------------------------------
+% File     : GEO127+1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Incidence on oriented curves can be defined using precedence
+% Version  : [EHK99] axioms.
+% English  :
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [KE99]
+% Names    : Theorem 4.12 [KE99]
+%          : T9 [EHK99]
+
+% Status   : Theorem
+% Rating   : 0.48 v9.3.0, 0.45 v9.1.0, 0.48 v9.0.0, 0.50 v8.2.0, 0.47 v8.1.0, 0.44 v7.5.0, 0.50 v7.4.0, 0.40 v7.3.0, 0.48 v7.0.0, 0.37 v6.4.0, 0.50 v6.2.0, 0.52 v6.1.0, 0.57 v6.0.0, 0.52 v5.5.0, 0.56 v5.4.0, 0.54 v5.3.0, 0.59 v5.2.0, 0.50 v5.1.0, 0.52 v5.0.0, 0.50 v4.1.0, 0.52 v4.0.0, 0.54 v3.7.0, 0.50 v3.5.0, 0.42 v3.4.0, 0.53 v3.3.0, 0.50 v3.2.0, 0.45 v3.1.0, 0.56 v2.7.0, 0.50 v2.5.0, 0.33 v2.4.0
+% Syntax   : Number of formulae    :   28 (   2 unt;   0 def)
+%            Number of atoms       :  115 (  16 equ)
+%            Maximal formula atoms :   12 (   4 avg)
+%            Number of connectives :   95 (   8   ~;  11   |;  38   &)
+%                                         (  21 <=>;  17  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   12 (   7 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   14 (  13 usr;   0 prp; 1-4 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 1-2 aty)
+%            Number of variables   :   97 (  82   !;  15   ?)
+% SPC      : FOF_THM_RFO_SEQ
+
+% Comments :
+%--------------------------------------------------------------------------
+<== GEO127+1.p (lines 1-29 of 44)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO135-1 --header
+==> GEO135-1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO135-1.p
+%--------------------------------------------------------------------------
+% File     : GEO135-1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Ordering can be determined by betweenness and incidence
+% Version  : [EHK99] axioms.
+% English  : The ordering of any pair of points R and S on an oriented line
+%            o can be determined on the basis of a given pair of points P and
+%            Q using betweenness and incidence only.
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [TPTP]
+% Names    :
+
+% Status   : Unsatisfiable
+% Rating   : 1.00 v2.4.0
+% Syntax   : Number of clauses     :  133 (   4 unt;  72 nHn; 123 RR)
+%            Number of literals    :  475 (  83 equ; 233 neg)
+%            Maximal clause size   :   12 (   3 avg)
+%            Maximal term depth    :    3 (   1 avg)
+%            Number of predicates  :   15 (  14 usr;   0 prp; 1-4 aty)
+%            Number of functors    :   31 (  31 usr;   5 con; 0-5 aty)
+%            Number of variables   :  276 (  17 sgn)
+% SPC      : CNF_UNS_RFO_SEQ_NHN
+
+% Comments : Created by tptp2X -f tptp -t clausify:otter GEO135+1.p
+%--------------------------------------------------------------------------
+<== GEO135-1.p (lines 1-27 of 285)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO135+1 --header
+==> GEO135+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO135%2B1.p
+%--------------------------------------------------------------------------
+% File     : GEO135+1 : TPTP v10.0.0. Released v2.4.0.
+% Domain   : Geometry (Oriented curves)
+% Problem  : Ordering can be determined by betweenness and incidence
+% Version  : [EHK99] axioms.
+% English  : The ordering of any pair of points R and S on an oriented line
+%            o can be determined on the basis of a given pair of points P and
+%            Q using betweenness and incidence only.
+
+% Refs     : [KE99]  Kulik & Eschenbach (1999), A Geometry of Oriented Curv
+%          : [EHK99] Eschenbach et al. (1999), Representing Simple Trajecto
+% Source   : [KE99]
+% Names    : Corollary 4.18 [KE99]
+%          : T10 [EHK99]
+
+% Status   : Unknown
+% Rating   : 1.00 v2.4.0
+% Syntax   : Number of formulae    :   28 (   2 unt;   0 def)
+%            Number of atoms       :  121 (  18 equ)
+%            Maximal formula atoms :   12 (   4 avg)
+%            Number of connectives :  104 (  11   ~;  12   |;  42   &)
+%                                         (  21 <=>;  18  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   13 (   7 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   15 (  14 usr;   0 prp; 1-4 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 1-2 aty)
+%            Number of variables   :   99 (  85   !;  14   ?)
+% SPC      : FOF_UNK_RFO_SEQ
+
+% Comments :
+%--------------------------------------------------------------------------
+<== GEO135+1.p (lines 1-31 of 52)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO187+1 --header
+==> GEO187+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO187%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO187+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X and Y are distinct points, U and V are distinct points,
+%            X and Y are incident with the line connecting U and V, then
+%            U and V are incident with the line connecting X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Theorem 4.6 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.3.0, 0.14 v7.2.0, 0.17 v7.1.0, 0.25 v7.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   41 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   37 (  11   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   37 (  37   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO187+1.p (lines 1-30 of 42)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO187+2 --header
+==> GEO187+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO187%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO187+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X and Y are distinct points, U and V are distinct points,
+%            X and Y are incident with the line connecting U and V, then
+%            U and V are incident with the line connecting X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.3.0, 0.05 v9.1.0, 0.07 v9.0.0, 0.00 v8.1.0, 0.07 v7.5.0, 0.05 v7.4.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   34 (   7   ~;   9   |;   6   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   34 (  34   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO187+2.p (lines 1-32 of 44)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO187+3 --header
+==> GEO187+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO187%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO187+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X and Y are distinct points, U and V are distinct points,
+%            X and Y are incident with the line connecting U and V, then
+%            U and V are incident with the line connecting X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Theorem 4.6 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   99 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   91 (  28   ~;  19   |;  17   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   85 (  85   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO187+3.p (lines 1-31 of 49)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO188+1 --header
+==> GEO188+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO188%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO188+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then X is incident with the line
+%            connecting Z and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.7.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.17 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO188+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO188+2 --header
+==> GEO188+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO188%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO188+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then X is incident with the line
+%            connecting Z and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.00 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO188+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO188+3 --header
+==> GEO188+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO188%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO188+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then X is incident with the line
+%            connecting Z and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Collary 4.7.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO188+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO189+1 --header
+==> GEO189+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO189%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO189+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Y is incident with the line
+%            connecting X and Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Collary 4.7.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO189+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO189+2 --header
+==> GEO189+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO189%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO189+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Y is incident with the line
+%            connecting X and Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.5.0, 0.17 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.14 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO189+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO189+3 --header
+==> GEO189+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO189%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO189+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Y is incident with the line
+%            connecting X and Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Collary 4.7.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO189+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO190+1 --header
+==> GEO190+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO190%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO190+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Z is incident with the line
+%            connecting Y and X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Collary 4.7.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.26 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.26 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO190+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO190+2 --header
+==> GEO190+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO190%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO190+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Z is incident with the line
+%            connecting Y and X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.00 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.29 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO190+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO190+3 --header
+==> GEO190+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO190%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO190+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Collary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If X, Y, and Z are pairwise distinct, and Z is incident with
+%            the line connecting X and Y, then Z is incident with the line
+%            connecting Y and X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Collary 4.7.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.12 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO190+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO196+1 --header
+==> GEO196+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO196%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO196+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X and Y are convergent, U and V are convergent,
+%            and the intersection point of X and Y is incident with U and V,
+%            then the intersection point of U and V is incident with X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Theorem 4.11 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.3.0, 0.14 v7.2.0, 0.17 v7.1.0, 0.00 v6.1.0, 0.12 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.26 v5.3.0, 0.35 v5.2.0, 0.29 v5.0.0, 0.25 v4.1.0, 0.28 v4.0.1, 0.32 v4.0.0, 0.35 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   41 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   37 (  11   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   37 (  37   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO196+1.p (lines 1-30 of 42)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO196+2 --header
+==> GEO196+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO196%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO196+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X and Y are convergent, U and V are convergent,
+%            and the intersection point of X and Y is incident with U and V,
+%            then the intersection point of U and V is incident with X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.00 v5.5.0, 0.21 v5.4.0, 0.17 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.21 v4.0.0, 0.25 v3.7.0, 0.29 v3.5.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   34 (   7   ~;   9   |;   6   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :   10 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   34 (  34   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO196+2.p (lines 1-32 of 44)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO196+3 --header
+==> GEO196+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO196%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO196+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X and Y are convergent, U and V are convergent,
+%            and the intersection point of X and Y is incident with U and V,
+%            then the intersection point of U and V is incident with X and Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Theorem 4.11 [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.4.0, 0.06 v7.3.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.00 v5.5.0, 0.17 v5.4.0, 0.22 v5.2.0, 0.36 v5.0.0, 0.30 v4.1.0, 0.39 v4.0.1, 0.37 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   99 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   91 (  28   ~;  19   |;  17   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   85 (  85   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO196+3.p (lines 1-31 of 49)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO197+1 --header
+==> GEO197+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO197%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO197+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Z and Y is incident with X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.12.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v7.0.0, 0.07 v6.3.0, 0.00 v6.1.0, 0.12 v6.0.0, 0.50 v5.5.0, 0.25 v5.4.0, 0.30 v5.3.0, 0.39 v5.2.0, 0.29 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.26 v4.0.0, 0.30 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO197+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO197+2 --header
+==> GEO197+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO197%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO197+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Z and Y is incident with X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.21 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.16 v4.0.0, 0.20 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO197+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO197+3 --header
+==> GEO197+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO197%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO197+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Z and Y is incident with X.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Corollary 4.12.i [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.4.0, 0.07 v6.3.0, 0.08 v6.2.0, 0.09 v6.1.0, 0.12 v6.0.0, 0.50 v5.5.0, 0.17 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.1, 0.16 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO197+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO198+1 --header
+==> GEO198+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO198%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO198+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of X and Z is incident with Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.12.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.26 v4.0.0, 0.30 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO198+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO198+2 --header
+==> GEO198+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO198%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO198+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of X and Z is incident with Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.20 v10.0.0, 0.00 v9.3.0, 0.05 v9.1.0, 0.13 v9.0.0, 0.06 v8.2.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.4.0, 0.22 v5.3.0, 0.30 v5.2.0, 0.21 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.16 v4.0.0, 0.20 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO198+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO198+3 --header
+==> GEO198+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO198%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO198+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of X and Z is incident with Y.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Corollary 4.12.ii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.25 v5.5.0, 0.17 v5.4.0, 0.13 v5.3.0, 0.22 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.1, 0.21 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO198+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO199+1 --header
+==> GEO199+1.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO199%2B1.p
+%------------------------------------------------------------------------------
+% File     : GEO199+1 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Y and X is incident with Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    : Corollary 4.12.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.4.0, 0.07 v6.3.0, 0.08 v6.2.0, 0.09 v6.1.0, 0.12 v6.0.0, 0.25 v5.4.0, 0.26 v5.3.0, 0.30 v5.2.0, 0.29 v5.0.0, 0.20 v4.1.0, 0.22 v4.0.1, 0.26 v4.0.0, 0.30 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   15 (   3 unt;   0 def)
+%            Number of atoms       :   40 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   34 (   9   ~;   9   |;   4   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   36 (  36   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments : Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO199+1.p (lines 1-30 of 41)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO199+2 --header
+==> GEO199+2.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO199%2B2.p
+%------------------------------------------------------------------------------
+% File     : GEO199+2 : TPTP v10.0.0. Released v3.3.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms : Reduced > Especial.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Y and X is incident with Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [Li97]  Li (1997), Replacing the Axioms for Connecting Lines a
+%          : [Li98]  Li (1998), A Shorter and Intuitive Axiom to Replace th
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+% Source   : [ILTP]
+% Names    :
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.04 v6.0.0, 0.25 v5.5.0, 0.21 v5.4.0, 0.22 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.15 v4.1.0, 0.17 v4.0.1, 0.16 v4.0.0, 0.20 v3.7.0, 0.29 v3.5.0, 0.25 v3.4.0, 0.00 v3.3.0
+% Syntax   : Number of formulae    :   13 (   3 unt;   0 def)
+%            Number of atoms       :   39 (   0 equ)
+%            Maximal formula atoms :    6 (   3 avg)
+%            Number of connectives :   31 (   5   ~;   9   |;   5   &)
+%                                         (   0 <=>;  12  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   6 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :    4 (   4 usr;   0 prp; 2-2 aty)
+%            Number of functors    :    2 (   2 usr;   0 con; 2-2 aty)
+%            Number of variables   :   33 (  33   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :  Definitions unfolded, hence Especial.
+%------------------------------------------------------------------------------
+<== GEO199+2.p (lines 1-32 of 43)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.
+
+$ python3 .skill/tptp-query/scripts/tptp.py show GEO199+3 --header
+==> GEO199+3.p (TPTP v10.0.0, verbatim, its header only) https://seetptp.tptp.org/file/TPTPWorld/TPTP/Problems/GEO/GEO199%2B3.p
+%------------------------------------------------------------------------------
+% File     : GEO199+3 : TPTP v10.0.0. Released v4.0.0.
+% Domain   : Geometry (Constructive)
+% Problem  : Corollary to symmetry of incidence
+% Version  : [vPl95] axioms.
+% English  : If the lines X, Y, and Z are pairwise convergent, and the
+%            intersection point of X and Y is incident with Z, then the
+%            intersection point of Y and X is incident with Z.
+
+% Refs     : [vPl95] von Plato (1995), The Axioms of Constructive Geometry
+%          : [ROK06] Raths et al. (2006), The ILTP Problem Library for Intu
+%          : [Rat07] Raths (2007), Email to Geoff Sutcliffe
+% Source   : [Rat07]
+% Names    : Corollary 4.12.iii [vPl95]
+
+% Status   : Theorem
+% Rating   : 0.00 v9.1.0, 0.07 v9.0.0, 0.00 v6.1.0, 0.08 v6.0.0, 0.50 v5.5.0, 0.17 v5.3.0, 0.26 v5.2.0, 0.21 v5.0.0, 0.10 v4.1.0, 0.11 v4.0.1, 0.16 v4.0.0
+% Syntax   : Number of formulae    :   36 (   7 unt;   0 def)
+%            Number of atoms       :   98 (   0 equ)
+%            Maximal formula atoms :    6 (   2 avg)
+%            Number of connectives :   90 (  28   ~;  19   |;  16   &)
+%                                         (   5 <=>;  22  =>;   0  <=;   0 <~>)
+%            Maximal formula depth :    9 (   5 avg)
+%            Maximal term depth    :    2 (   1 avg)
+%            Number of predicates  :   12 (  12 usr;   0 prp; 1-2 aty)
+%            Number of functors    :    4 (   4 usr;   0 con; 2-2 aty)
+%            Number of variables   :   84 (  84   !;   0   ?)
+% SPC      : FOF_THM_RFO_NEQ
+
+% Comments :
+%------------------------------------------------------------------------------
+<== GEO199+3.p (lines 1-31 of 48)
+From the TPTP problem library v10.0.0 (c) G. Sutcliffe and C. Suttner, reproduced verbatim.

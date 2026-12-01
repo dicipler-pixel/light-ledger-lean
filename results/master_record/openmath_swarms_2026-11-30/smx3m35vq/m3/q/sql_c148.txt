@@ -1,0 +1,1 @@
+{"columns": ["lmfdb_label", "lmfdb_iso", "ainvs", "jinv", "rank", "torsion", "cm"], "row_count": 1, "rows": [{"lmfdb_label": "148.a1", "lmfdb_iso": "148.a", "ainvs": ["0", "-1", "0", "-5", "1"], "jinv": ["65536", "37"], "rank": 1, "torsion": 1, "cm": 0}]}

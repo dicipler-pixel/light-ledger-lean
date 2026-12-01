@@ -1,0 +1,211 @@
+{
+ "10.1007/BF01388964": {
+  "title": "Hyperbolic manifolds and special values of Dedekind zeta-functions",
+  "authors": [
+   "Zagier, Don"
+  ],
+  "container": "Inventiones Mathematicae",
+  "volume": "83",
+  "page": "285-301",
+  "year": 1986,
+  "type": "journal-article"
+ },
+ "10.1007/BF02564525": {
+  "title": "Knot cobordism groups in codimension two",
+  "authors": [
+   "Levine, J."
+  ],
+  "container": "Commentarii Mathematici Helvetici",
+  "volume": "44",
+  "page": "229-244",
+  "year": 1969,
+  "type": "journal-article"
+ },
+ "10.1016/0034-4877(76)90060-4": {
+  "title": "The “transition probability” in the state space of a ∗-algebra",
+  "authors": [
+   "Uhlmann, A."
+  ],
+  "container": "Reports on Mathematical Physics",
+  "volume": "9",
+  "page": "273-279",
+  "year": 1976,
+  "type": "journal-article"
+ },
+ "10.1088/0004-637X/710/2/1825": {
+  "title": "A LARGER ESTIMATE OF THE ENTROPY OF THE UNIVERSE",
+  "authors": [
+   "Egan, Chas A.",
+   "Lineweaver, Charles H."
+  ],
+  "container": "The Astrophysical Journal",
+  "volume": "710",
+  "page": "1825-1834",
+  "year": 2010,
+  "type": "journal-article"
+ },
+ "10.1088/0305-4470/36/14/101": {
+  "title": "Calculation of reduced density matrices from correlation functions",
+  "authors": [
+   "Peschel, Ingo"
+  ],
+  "container": "Journal of Physics A: Mathematical and General",
+  "volume": "36",
+  "page": "L205-L208",
+  "year": 2003,
+  "type": "journal-article"
+ },
+ "10.1090/S0002-9947-1969-0236719-2": {
+  "title": "An extension of Kakutani’s theorem on infinite product measures to the tensor product of semifinite 𝑤*-algebras",
+  "authors": [
+   "Bures, Donald"
+  ],
+  "container": "Transactions of the American Mathematical Society",
+  "volume": "135",
+  "page": "199-212",
+  "year": 1969,
+  "type": "journal-article"
+ },
+ "10.1090/S0273-0979-1982-15003-0": {
+  "title": "Three dimensional manifolds, Kleinian groups and hyperbolic geometry",
+  "authors": [
+   "Thurston, William P."
+  ],
+  "container": "Bulletin of the American Mathematical Society",
+  "volume": "6",
+  "page": "357-382",
+  "year": 1982,
+  "type": "journal-article"
+ },
+ "10.1090/proc/13129": {
+  "title": "Signature jumps and Alexander polynomials for links",
+  "authors": [
+   "Gilmer, Patrick",
+   "Livingston, Charles"
+  ],
+  "container": "Proceedings of the American Mathematical Society",
+  "volume": "144",
+  "page": "5407-5417",
+  "year": 2016,
+  "type": "journal-article"
+ },
+ "10.1090/pspum/010/0237943": {
+  "title": "Complex powers of an elliptic operator",
+  "authors": [
+   "Seeley, R. T."
+  ],
+  "container": "Proceedings of Symposia in Pure Mathematics",
+  "volume": "",
+  "page": "288-307",
+  "year": 1967,
+  "type": "other"
+ },
+ "10.1093/qmath/35.2.191": {
+  "title": "NONABELIAN REPRESENTATIONS OF 2-BRIDGE KNOT GROUPS",
+  "authors": [
+   "RILEY, ROBERT"
+  ],
+  "container": "The Quarterly Journal of Mathematics",
+  "volume": "35",
+  "page": "191-208",
+  "year": 1984,
+  "type": "journal-article"
+ },
+ "10.1103/PhysRevLett.108.190602": {
+  "title": "Thermodynamic Metrics and Optimal Paths",
+  "authors": [
+   "Sivak, David A.",
+   "Crooks, Gavin E."
+  ],
+  "container": "Physical Review Letters",
+  "volume": "108",
+  "page": "",
+  "year": 2012,
+  "type": "journal-article"
+ },
+ "10.1103/PhysRevLett.51.1127": {
+  "title": "Thermodynamic Length and Dissipated Availability",
+  "authors": [
+   "Salamon, Peter",
+   "Berry, R. Stephen"
+  ],
+  "container": "Physical Review Letters",
+  "volume": "51",
+  "page": "1127-1130",
+  "year": 1983,
+  "type": "journal-article"
+ },
+ "10.1103/RevModPhys.93.025010": {
+  "title": "CODATA recommended values of the fundamental physical constants: 2018",
+  "authors": [
+   "Tiesinga, Eite",
+   "Mohr, Peter J.",
+   "Newell, David B.",
+   "Taylor, Barry N."
+  ],
+  "container": "Reviews of Modern Physics",
+  "volume": "93",
+  "page": "",
+  "year": 2021,
+  "type": "journal-article"
+ },
+ "10.1137/0707001": {
+  "title": "The Rotation of Eigenvectors by a Perturbation. III",
+  "authors": [
+   "Davis, Chandler",
+   "Kahan, W. M."
+  ],
+  "container": "SIAM Journal on Numerical Analysis",
+  "volume": "7",
+  "page": "1-46",
+  "year": 1970,
+  "type": "journal-article"
+ },
+ "10.1515/9781400853076": {
+  "title": "Lectures on Exponential Decay of Solutions of Second-Order Elliptic Equations",
+  "authors": [
+   "Agmon, Shmuel"
+  ],
+  "container": "",
+  "volume": "",
+  "page": "",
+  "year": 1983,
+  "type": "edited-book"
+ },
+ "10.2140/gt.2005.9.1253": {
+  "title": "The colored Jones function is q-holonomic",
+  "authors": [
+   "Garoufalidis, Stavros",
+   "Le, Thang T Q"
+  ],
+  "container": "Geometry &amp; Topology",
+  "volume": "9",
+  "page": "1253-1293",
+  "year": 2005,
+  "type": "journal-article"
+ },
+ "10.2140/gt.2013.17.1253": {
+  "title": "The quantum content of the gluing equations",
+  "authors": [
+   "Dimofte, Tudor",
+   "Garoufalidis, Stavros"
+  ],
+  "container": "Geometry &amp; Topology",
+  "volume": "17",
+  "page": "1253-1315",
+  "year": 2013,
+  "type": "journal-article"
+ },
+ "10.2140/gt.2015.19.853": {
+  "title": "On the Kashaev invariant and the twisted Reidemeister torsion of two-bridge knots",
+  "authors": [
+   "Ohtsuki, Tomotada",
+   "Takata, Toshie"
+  ],
+  "container": "Geometry &amp; Topology",
+  "volume": "19",
+  "page": "853-952",
+  "year": 2015,
+  "type": "journal-article"
+ }
+}

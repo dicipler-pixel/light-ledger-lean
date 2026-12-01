@@ -1,0 +1,211 @@
+B1	Gravity Ledger Ed. 6 · Universal Projector Geometry v3.2 · Gravity Ledger Ed. 6 Theorem 3 · UPG v3.2 Theorem 6.1 · Dirac Time v3 Theorem P1 · random families, finite differences
+B2	Operator-First Atlas v5 · FOFT v2 · Atlas v5 L2; FOFT v2 §8 · random matrices, matrix exponential
+B3	Directional Transport Geometry · Ladder v4 · Directional Transport Geometry Lemma 10 · Ladder v4 Corollary 11.11 · ratio tests
+B4	paper — · plate L1/L3 · method principal angles, path integration · prior source — · status (audit) own discovery — nothing earlier known to me
+B5	paper FOFT v2 §10.2 · plate L3/L4 · method free-fermion covariance · prior source — · status (audit) own discovery, cross-referenced to another of my papers
+B6	paper — · plate L4 · method Fock-space brute force · prior source I. Peschel, J. Phys. A 36 (2003) L205–L208, doi:10.1088/0305-4470/36/14/101 · status (audit) imported — the card itself names it as the source’s · in the card’s own words this is established mathematics, imported with its hypotheses.
+B7	paper — · plate L5 · method signature scan · prior source J. Levine, Comment. Math. Helv. 44 (1969) 229–244, doi:10.1007/BF02564525; A. Tristram (1969) — citation not verified . The jump-locus statement itself is P. M. Gilmer, C. Livingston, Proc. Amer. Math. Soc. 144 (2016) 5407–5417, doi:10.1090/proc/13129: “the signature function can have discontinuities only at roots of the Alexander polynomial” · status (audit) own discovery; the same result is known and was rediscovered — source named
+B8	paper — · plate L5 · method finite-difference spectra · prior source — · status (audit) own discovery — nothing earlier known to me
+B9	paper — · plate L1/L5 · method 2000-point loops · prior source — · status (audit) own discovery — nothing earlier known to me
+B10	paper — · plate L5/L6 · method symbolic identity · prior source R. Riley, Quart. J. Math. Oxford 35 (1984) 191–208, doi:10.1093/qmath/35.2.191; locator for the recursive Riley/Alexander statement: K. Jo, H. Kim, arXiv:2601.17433 (2026), §4 · status (audit) own discovery; the same result is known and was rediscovered — source named
+B11	paper — · plate L6 · method 70-digit arithmetic · prior source W. P. Thurston, Bull. Amer. Math. Soc. 6 (1982) 357–381, doi:10.1090/S0273-0979-1982-15003-0 D. Zagier, Invent. Math. 83 (1986), doi:10.1007/BF01388964 · status (audit) own discovery; the same result is known and was rediscovered — source named
+B12	FOFT v2 · FOFT v2 Theorems 8.1–8.2 · ODE integration
+B13	paper — · plate L2/L7 · method continuity-tracked loops · prior source — · status (audit) own discovery — nothing earlier known to me
+B14	paper — · plate L4/L7 · method closed-form evaluation · prior source C. A. Egan, C. H. Lineweaver, Astrophys. J. 710 (2010) 1825, doi:10.1088/0004-637X/710/2/1825 · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The magnitudes are standard;
+B15	FOFT v2 · FOFT v2 §13.3 · rebuilt from the published script
+B16	Price of a Direction v4 · Price of a Direction v4 Lemma 2.1, Remark 2.2 · random directions
+B17	Price of a Direction v4 · Light Ed. 7.2 · Price of a Direction v4 Proposition 5.2, KAKEYA-BULGE-01 · Light Ed. 7.2 §5.2 · rank count; the 0.992 is quoted
+B18	Price of a Direction v4 · Price of a Direction v4 Theorem 4.1 · arithmetic of the bound
+B19	Price of a Direction v4 · Price of a Direction v4 Appendix B.7, KAKEYA-BULGE-02R · eigenvalue scan
+B20	SCREEN-PROG-03 · SCREEN-PROG-03 §6.4 · Fisher information
+B21	Price of a Direction v4 · Price of a Direction v4 §1 (Qian et al., cited) · random states
+B22	Universal Projector Geometry v3.2 · UPG v3.2 Theorems 1.2–1.3, Corollary 1.4 · random channels
+B23	paper — · plate L1 · method finite-difference biorthogonal QGT · prior source — · status (audit) own discovery — test gate moved to the witness
+B24	paper — · plate L1/L6 · method finite differences · prior source — · status (audit) own discovery — nothing earlier known to me
+B25	Gravity Ledger Ed. 6 · Gravity Ledger Ed. 6 Proposition 15 · finite differences, slope fit
+B26	Operator-First Atlas v5 · Directional Transport Geometry Theorem 3, repaired in Atlas v5 · condition numbers, counterexamples
+B27	paper — · plate L1/L7 · method exact linear dynamics · prior source P. Salamon, R. S. Berry, Phys. Rev. Lett. 51 (1983) 1127, doi:10.1103/PhysRevLett.51.1127 D. A. Sivak, G. E. Crooks, Phys. Rev. Lett. 108 (2012) 190602, doi:10.1103/PhysRevLett.108.190602 · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The identification of g with the transport metric of the occupied subspace is the atlas’s;
+B28	paper — · plate L1 · method SLD solved in the eigenbasis · prior source D. Bures, Trans. Amer. Math. Soc. 135 (1969) 199–212, doi:10.1090/S0002-9947-1969-0236719-2 A. Uhlmann, Rep. Math. Phys. 9 (1976) 273–279, doi:10.1016/0034-4877(76)90060-4 · status (audit) own discovery; the same result is known and was rediscovered — source named
+B29	paper — · plate L2/L6 · method exact spectrum · prior source R. T. Seeley, Proc. Sympos. Pure Math. 10 (1967) 288–307, doi:10.1090/pspum/010/0237943 B. S. DeWitt, Dynamical Theory of Groups and Fields , Gordon & Breach (1965) — book, no DOI · status (audit) imported — the card itself names it as the source’s · in the card’s own words When the baseline operator degenerates to the Laplace–Beltrami operator, the coefficients derived on the operator side converge to the classical heat-kernel coefficients. The framework does not replace the classical expansion; What is checked here is the classical target on a curved surface. Closed when The reduction of the operator-derived coefficients is the source’s theorem; the classical coeff
+B30	Four-Body Problem · UPG v3.2 · Four-Body Problem Theorem 2 · UPG v3.2 Proposition 6.2 · Light Ed. 7.2 Proposition 5.3 · ODE integration
+B31	Gravity Ledger Ed. 6 · Gravity Ledger Ed. 6 Theorem 5 · random trials
+B32	paper — · plate L1 · method random families · prior source — · status (audit) own discovery — nothing earlier known to me
+B33	paper — · plate L1/L7 · method grid convergence; plaquette count · prior source an unnamed tomography paper · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The −0.99931 is the source’s, on data not reproduced here.
+B34	Four-Body Problem · Four-Body Problem Theorem 1 · Ladder v4 Corollary 2.5 · random states
+B35	Paper XI v21 · Three-Body v3 · Paper XI v21 Propositions 6–7 · Three-Body v3 Theorem 10 · contour quadrature on an integrated orbit
+B36	Black Hole v8.4 · §2 Theorems 1–2, §3 Theorems 6–8 · BH-WALL-CHECK-01, BH-LIFT-05; curvature by an independent 90-digit run
+B37	FOFT v2 · FOFT v2 §10, Theorem 10.4 · arithmetic
+B38	FOFT v2 · FOFT v2 Theorem 8.1, Corollary 8.3 · ODE integration
+B39	FOFT v2 · FOFT v2 Theorem 12.1 · Directional Transport Geometry Theorem 16 · ODE integration
+B40	Suns v1.5 · Suns v1.5 §2–3 · independent lane rebuild
+B41	Suns v1.5 · Suns v1.5 §5 (BH-DYNAMO-01) · independent rebuild
+B42	Ladder v4 · Ladder v4 Theorems 5.6, 6.1, 6.2 · random matrices
+B43	Ladder v4 · Ladder v4 Lemma 5.2, Proposition 5.5, Theorems 11.2, 11.8 · sympy, basis change
+B44	Filament Operator rev. 4 · Filament Operator rev. 4 §2, Remark 2.2 · matrix exponential
+B45	paper — · plate L1/L6 · method projector polynomials · prior source — · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The source’s amplitude A = −5√2/16 belongs to its own family;
+B46	paper — · plate L1/L3 · method finite steps · prior source — · status (audit) own discovery — nothing earlier known to me
+B47	Three-Body v3 · Three-Body v3 Proposition 18, Theorem 10 · ODE integration
+B48	What Transport Keeps · UPG v3.2 · What Transport Keeps Proposition 10 · UPG v3.2 Theorem 4.3 · random blocks, finite differences
+B49	paper — · plate L5 · method symbolic discriminant · prior source T. Dimofte, S. Garoufalidis, Geom. Topol. 17 (2013) 1253–1315, doi:10.2140/gt.2013.17.1253 — corrected : an earlier entry here cited their CNTP 12 (2018) Quantum modularity paper, which contains no Reidemeister torsion; T. Ohtsuki, Y. Takata, Geom. Topol. 19 (2015) 853–952, doi:10.2140/gt.2015.19.853; S. Garoufalidis, S. Yoon, arXiv:2411.03801 (2024) — proves the conjecture for hyperbolic 2-bridge knots , which is what the card’s “proved for the two-bridge family” refers to · status (audit) own discovery; the same result is known and was rediscovered — source named · in the card’s own words only the figure-eight factorization is checked here.
+B50	paper — · plate L5/L6 · method SU(2) arcs, 4000 to 16000 points · prior source — · status (audit) own discovery — nothing earlier known to me
+B51	paper — · plate L5 · method reduction, roots and arcs agree 11/11 · prior source — · status (audit) own discovery — nothing earlier known to me
+B52	paper — · plate L5 · method SU(2) arcs, 11 knots · prior source an unnamed source ("gap overlap") · status (audit) imported — the card itself names it as the source’s · in the card’s own words in this rebuild’s coordinates they do not overlap, though the margin is modest, and the overlap is entered as the source’s.
+B53	paper — · plate L5/L6 · method 40-digit sums; A-polynomial residual · prior source S. Garoufalidis, T. T. Q. Le, Geom. Topol. 9 (2005) 1253–1295, doi:10.2140/gt.2005.9.1253 · status (audit) own discovery; the same result is known and was rediscovered — source named · in the card’s own words Both are limits of one quantum invariant whose family parameter is colour: the leading asymptotic line returns the Alexander polynomial, and the classical limit of its recursion returns the holonomy curve.
+B54	paper — · plate L1 · method closed form and finite differences · prior source — · status (audit) own discovery — test gate moved to the witness
+B55	paper — · plate L1 · method closed form vs numerics · prior source — · status (audit) own discovery — test gate moved to the witness
+B56	paper — · plate L1 · method grid scan · prior source — · status (audit) own discovery — test gate moved to the witness
+B57	paper — · plate L1 · method finite differences · prior source — · status (audit) own discovery — test gate moved to the witness
+B58	UPG v3.2 · UPG v3.2 Theorem 4.3 · random gluings
+B59	paper — · plate L3 · method set comparison · prior source — · status (audit) own discovery — nothing earlier known to me
+B60	paper — · plate L1 · method zone scan, finite differences · prior source — · status (audit) own discovery — test gate moved to the witness
+B61	paper — · plate L0/L6 · method arithmetic · prior source E. Tiesinga, P. J. Mohr, D. B. Newell, B. N. Taylor, Rev. Mod. Phys. 93 (2021) 025010, doi:10.1103/RevModPhys.93.025010 · status (audit) own discovery; the same result is known and was rediscovered — source named
+B62	paper — · plate L0/L7 · method synthetic mechanism · prior source an unnamed galaxy scaling study · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The galaxy numbers are the source’s;
+B63	paper — · plate L6/L7 · method free-fermion spectra · prior source — · status (audit) own discovery — nothing earlier known to me
+B64	Projector calibration · Projector calibration §8, Fact 3 · random matrices, rank-one sweep
+B65	paper — · plate L2 · method contour quadrature, resolvent norms · prior source — · status (audit) own discovery — nothing earlier known to me
+B66	Ladder v4 · Ladder v4 Theorem 2.4, Corollary 2.5 · random configurations
+B67	paper Four-Body Problem Thm 1 · plate L1/L5 · method numerical lift · prior source — · status (audit) own discovery, cross-referenced to another of my papers
+B68	paper — · plate L2/L5 · method random block; SSH chain · prior source — · status (audit) own discovery — nothing earlier known to me
+B69	paper — · plate L2/L0 · method high-precision products · prior source — · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The 42-direction ranking is the source’s.
+B70	paper — · plate L1 · method exponent fits · prior source — · status (audit) own discovery — nothing earlier known to me
+B71	paper — · plate L1 · method finite differences along a line · prior source — · status (audit) own discovery — nothing earlier known to me
+B72	paper — · plate L2 · method finite-difference Jacobian · prior source C. Davis, W. M. Kahan, SIAM J. Numer. Anal. 7 (1970) 1–46, doi:10.1137/0707001 · status (audit) own discovery; the same result is known and was rediscovered — source named
+B73	Paper XI v21 · What Transport Keeps · Paper XI v21 Theorem 3, Lemma 1, Proposition 5 · closed-form curvature, slope fits
+B74	IQGT v7.3.1 · IQGT v7.3.1 Propositions 8.1, 8.3 · ODE integration
+B75	paper — · plate L2 · method exact sums (named an internal "tripartite sheet"; no prior source) · prior source — · status (audit) own discovery — nothing earlier known to me
+B76	paper — · plate L3/L4 · method Newton search with Hessian check · prior source a 2026 counterexample to the Maxwell bound · status (audit) own discovery; an earlier source is named but not identified
+B77	paper — · plate L4/L6 · method explicit configurations · prior source "kissing records" (unnamed table) · status (audit) own discovery; an earlier source is named but not identified
+B78	Gravity Ledger Ed. 6 · Gravity Ledger Ed. 6 Theorem 13 · trapezoidal contour quadrature
+B79	Universal Projector Geometry v3.2 · UPG v3.2 Theorem 4.1 · unwrapped phase
+B80	Price of a Direction v4 · Price of a Direction v4 Lemma B.5 · free-fermion spectra
+B81	Paper XI v21 · Paper XI v21 Proposition 1, Corollary 1 · finite differences, closed form
+B82	Paper XI v21 · Paper XI v21 Propositions 2–4, Theorem 2 · closed form vs factorisation; source constants quoted
+B83	paper — · plate L0/L2 · method time-sliced propagation · prior source — · status (audit) imported — the card itself names it as the source’s · in the card’s own words Closed when The source’s 2.7% → 25.8% and 1.7 × 10⁻⁵ are its own run.
+B84	paper — · plate L2 · method slope fits (named an internal "tripartite sheet"; no prior source) · prior source — · status (audit) own discovery — nothing earlier known to me
+B85	Gravity Ledger Ed. 6 · Gravity Ledger Ed. 6 Corollary 11 · sympy, exact
+B86	Ladder v4 · Three-Body v3 · Ladder v4 Theorem 6.5 · Three-Body v3 Theorem 9 · Gravity Ledger Theorem 10 · random matrices
+B87	Three-Body v3 · Three-Body v3 Theorem 5, Proposition 13, Remark 7 (repaired) · three-body operator rebuilt; equivariance tests
+B88	Three-Body v3 · Three-Body v3 Propositions 14, 16 · operator rebuilt; minimisation
+B89	paper — · plate L5/L7 · method scattering calculation · prior source C. Mahaux, H. A. Weidenmüller, Shell-Model Approach to Nuclear Reactions , North-Holland (1969) — book, no DOI · status (audit) own discovery; the same result is known and was rediscovered — source named
+B90	Gravity Ledger Ed. 6 · Gravity Ledger Ed. 6 Proposition 17 · exponent fits over 2.5 decades
+B91	paper — · plate L1 · method threshold roots, eigenvalue check · prior source — · status (audit) own discovery — test gate moved to the witness
+B92	Gravity Ledger Ed. 6 · Gravity Ledger Ed. 6 Proposition 20 · eigenvalue arguments along a path
+B93	paper — · plate L4/L5 · method argument principle, ray sweep · prior source M. F. Atiyah, V. K. Patodi, I. M. Singer, Math. Proc. Cambridge Philos. Soc. 77 (1975) 43–69 (I), 78 (1975) 405–432 (II), 79 (1976) 71–99 (III) — no DOI checked S. Agmon, Lectures on Exponential Decay of Solutions of Second-Order Elliptic Equations , Princeton Univ. Press (1982), doi:10.1515/9781400853076 · status (audit) own discovery; the same result is known and was rediscovered — source named
+B94	Sofic trace · COLTOR-GATE-01 · ten two-bridge knots, n = 6 to 96 · η-plateau 1.863×10⁻² unchanged from η = 10⁻² to 10⁻⁵
+B95	k/3 permutation paper · §5, Theorem 7 and Corollary 9 · n = 96, 24 moved points: twelve transpositions hold 12 at every ε from 0.02 to 0.90; longer cycles swing 12–18 · no two cycle types share a Gram spectrum up to 40 moved points
+B96	Sofic trace · the two-rail reading · a reading; no numerical claim
+B97	VOTKP v2.9 · §8.1, Theorem 8.1 · elementary algebra
+B98	VOTKP v2.9 · §15.2, Theorem 15.1, Corollaries 15.2–15.3 · optical composition law is prior art · exact composition 0.25 ⊕ 0.50 = 2/3
+B99	VOTKP v2.9 · §8.4 and §15.2 · algebraic decomposition; shell terms 3/5 … 11/61 exact
+B100	VOTKP v2.9 · §6.4, Theorem 6.2, Appendix A.11 · a = ½: R = 49/121 and 1/9 around bulk ¼
+B101	VOTKP v2.9 · §6.4, Theorem 6.3, Appendix A.15 · thin_end.py (symbolic and numerical)
+B102	VOTKP v2.9 · §§20.1.3–20.1.4 and the reverse-peel records · ladder 1, 2, 4, 8 at Γ = ⅓
+B103	VOTKP v2.9 · §5.8 · Newton identities are standard · T = (0.2, 0.5, 0.8): c = (1.5, 0.57, 0), p₃ = 0.645
+B104	VOTKP v2.9 · §5.5 · resolvent expansion and Cayley–Hamilton · q = 5 nilpotent shift first speaks at j = 4
+B105	VOTKP v2.9 · §15.2, reduced-product calculation · exact expansion; random-matrix checks to 10⁻¹⁵
+B106	VOTKP v2.9 · §13.4 · certify_ladder.py · exact_validate.py · certify_ladder_selftest.py
+B107	VOTKP v2.9 · §12 · standard rational-map construction · eight exact elimination cases
+B108	VOTKP v2.9 · §§20.5.2–20.5.3, collective-phase witnesses · g = 0.7, t = 0.4: sin(0.56) = 0.531186
+B109	IQGT v7.3.1 · §5.1, Lemma 5.1 · Lean: sld_two_tangent, two_trace_PVV
+B110	IQGT v7.3.1 · §§4.2–4.3 and 7.1 · s4_checks_v2.py 11/11 · silent witness ∂ b g₀₀ ≈ 0.1130
+B111	IQGT v7.3.1 · §§5.3 and 7.2 · s7_checks_v2.py 9/9 · identity error 1.16×10⁻¹³ · Lean: friction_response_pair
+B112	IQGT v7.3.1 · §9, Remark 9.2 · s9_checks_v2.py 11/11 incl. incompatible-block control · Lean: sld_kernel_block
+B113	IQGT v7.3.1 · §10.2, Proposition 10.1 · Davis–Kahan is prior art · s12_checks.py inner/outer-gap control · Lean: gap_identity
+B114	IQGT v7.3.1 · §8.5, Proposition 8.6 · silent_order_check.py m = 2–5 · Lean: m = 2 identity
+B115	IQGT v7.3.1 · §8.5, Example 8.8 · rigidity_checks.py · Lean: mirror_same_distance
+B116	IQGT v7.3.1 · §12.4, equations (12.2)–(12.3) · sofic_bridge.py 6/6 · Lean: angle sandwich
+B117	IQGT v7.3.1 · §12.4, Proposition 12.3 · rigidity_checks.py extremal controls · Lean: sandwich_upper_eq_iff, half_phase_right_iff, involution_eigenvalue
+B118	IQGT v7.3.1 · Appendix C, Proposition 6.4 · spinj_check.py six spins and five symmetry-breaking controls
+B119	IQGT v7.3.1 · §7.1 and §8.4, Remark 8.4 · rigidity_checks.py: projector-derived coefficient agrees to 3×10⁻⁸
+B120	IQGT v7.3.1 · §§10.3–10.4 and 12.3 · s12_checks.py on packaged BEC summaries and synthetic controls
+B121	BH v8.4 · 4-Body · Directional · BH v8.4 Theorems 3 and 6 · 4-Body Theorem 3 · Directional Theorem 2 · BH-CORE-02; block structure recomputed on 200 random points
+B122	Filament rev. 4 · Theorem 4.1, eqs. (4.1)–(4.3) · norm checked against the matrix exponential
+B123	Gravity Ledger ed. 6 · Theorems 1, 6 and 8, Corollaries 7 and 9 · signature counted by eigenvalues of the form on a real basis
+B124	Gravity Ledger ed. 6 · Theorem 16, Corollary 16A · idempotency, metric and overlaps verified symbolically
+B125	Gravity Ledger ed. 6 · §13, Proposition 23 · action of Bianconi, branch of Pereira · series and coefficient checked symbolically
+B126	Gravity Ledger ed. 6 · Theorem 26, Corollaries 27–28 · derivative, tomography and support checked numerically
+B127	Light ed. 7.2 · Proposition 2.1, Propositions 5.4–5.4a · bounds and monotonicity checked numerically
+B128	UPG v3.2 · Light ed. 7.2 · UPG Theorems 4.5, 4.6, 4.8, Proposition 4.9 · Light Proposition 3.1 · random unitaries and clock–shift families checked
+B129	Light ed. 7.2 · Propositions 4.1–4.2 · reproduces Englert 1996 · random markers checked numerically
+B130	Light ed. 7.2 · Theorem 4.3, Corollary 4.4, Theorem 4.6 · bounds checked; control exact
+B131	Light ed. 7.2 · Proposition 4.5a, Corollaries 4.7–4.8 · bounds checked on random spectral measures
+B132	Light ed. 7.2 · Propositions 4.5b and 4.5e · span test and invisible direction checked
+B133	Light ed. 7.2 · Theorem 5.1, Corollary 5.2 · identity and bound checked on random projectors
+B134	What Transport Keeps · Projector calibration · WTK Theorems 1–2 · calibration Theorem 1, Proposition 4 · bound and recurrence checked numerically
+B135	What Transport Keeps · Projector calibration · WTK Theorems 3–4 · calibration Proposition 1 · exact rational arithmetic; readout bound checked
+B136	What Transport Keeps · Theorem 6 · established spectral geometry; the certificate is the application · formula against finite-difference projectors
+B137	Non-normality v7 · One-page note, eqs. (1)–(3) · self-commutator and graph-connection framework classical · identity and loop test checked numerically
+B138	Earth–Moon note v1 · Lemma 1, Theorem 1, Corollary 1 · upper bound via Albertson, Boutin and Gethner · edge counts and triangle-freeness recomputed
+B139	FOFT v2 · Theorems 6.1–6.2 · Directional Theorem 8, Proposition 2 · series, chiral collapse and integral checked
+B140	FOFT v2 · BH v8.4 · UPG v3.2 · FOFT Theorems 5.2, 7.1 · BH v8.4 Lemma 18, Theorem 19 · UPG Theorem 8.1 · bound and divergence checked numerically
+B141	FOFT v2 · Matter v5 · FOFT Theorem 10.4 · Matter Theorem 3 · census recomputed on a stated two-band model
+B142	Ladder v4 · §11, Theorem 11.8 · Hessian geometry (Shima) · derivatives and geodesic checked numerically
+B143	Ladder v4 · §11, Theorem 11.10, Corollary 11.11, Proposition 11.13 · slopes recomputed
+B144	Obstruction interfaces · Theorem 8.1, Corollaries 8.2 and 10.4 · Directional Theorem 15 · bound and destabilising example checked
+B145	Obstruction interfaces · Filament rev. 4 · Obstruction paper Lemma 9.1, Corollary 9.2 · exact disk in BH v8.4 §3.7 · circle verified by singular values
+B146	Coboundary v7 · Theorems 4 and 8, Proposition 5, Lemma 6 · lower bound Chapman–Lubotzky · independent exhaustive gauge search
+B147	Coboundary v7 · Propositions 17–18 · entropy and lattice sum recomputed
+B148	Projector calibration · What Transport Keeps · Calibration Proposition 3 · WTK Proposition 7 · closed forms and random tensor products checked
+B149	Projector calibration · Observation 3 · Catalan polynomial from the official proof (Lemma 17 there) · Apéry side recomputed exactly
+B150	Offset v31 · Offset v31 Proposition 1; unimodular gravity (classical) · sympy, exact
+B151	Offset v31 · Offset v31 Theorems 2–3 · Fock-space brute force
+B152	Offset v31 · Offset v31 Theorem 5, Proposition 6 · exact covariance, 40 digits
+B153	Offset v31 · Offset v31 Theorems 9, 11, Proposition 10, Eq. (89) · 40-digit covariance; identity symbolic
+B154	Offset v31 · Offset v31 Proposition 12 · least squares; local profile
+B155	Three-Body v3 · Theorem 1, Propositions 3–4, Theorem 5, Proposition 8 · spectrum recomputed on a grid
+B156	Three-Body v3 · Theorem 5, Corollary 6, Remark 7 · index computed numerically
+B157	UPG v3.2 · Corollary 5.1, Theorems 5.4–5.5, Lemmas 5.6–5.7 · signature functions computed on 600 points of the circle
+B158	Dirac Time v3 · Dirac Time v3 Theorem P2 · random and one-parameter family
+B159	Dirac Time v3 · Dirac Time v3 Theorem P3 · graph, exact integers
+B160	Dirac Time v3 · Dirac Time v3 Theorem P4, Corollaries P4.1–P4.3 · ODE solve; eigenvalues
+B161	Dirac Time v3 · Dirac Time v3 Theorem P5, P5a · exact evolution, 4×4
+B162	Dirac Time v3 · Dirac Time v3 Theorem P6, Corollary P6.1 · exact density matrices
+B163	Dirac Time v3 · Dirac Time v3 Theorems 13.1–13.2; Klassen 1991, Herald 1997, APS 1975, Litherland 1979 · SU(2) sweep vs independent signature
+B164	Dirac Time v3 · Dirac Time v3 Lemma 15.1, Corollary 15.2, Proposition 15.3 · sympy, exact
+B165	Suns v1.5 · Suns v1.5 §2 (SHEAR-LANE-01); nonmodal growth literature · independent discretization
+B166	Suns v1.5 · Suns v1.5 §3 (DKIST-COMPARE-02); Michalke 1964 · arithmetic and sensitivity
+B167	Suns v1.5 · Suns v1.5 §5 (BH-DYNAMO-01) · independent rebuild, all four constants reproduced
+B168	SCREEN-PROG-03 · SCREEN-PROG-03 §6.2–6.3 · synthetic campaign, least squares
+B169	SCREEN-PROG-03 · SCREEN-PROG-03 §6.4 · Fisher information
+B170	What Russell Saw · What Russell Saw §§2, 5; Newton, Principia I.45 · orbit integration; symbolic scaling
+B171	Black Hole v8.4 · §3.2, Theorem 4 · BH-LIFT-05, BH-NONNORMAL-04, BH-SPINE-09
+B172	Black Hole v8.4 · §3.3, Theorem 10 · BH-EP-SPINOR-04, BH-LIFT-05
+B173	Black Hole v8.4 · §3.4, Proposition 11 · the correspondence is classical · BH-PETROV-06; stars-to-Q map rebuilt independently
+B174	Black Hole v8.4 · §3.6, Proposition 12 · 8₁₉ period-16 constant measured there · BH-KNOT-08, BH-KNOT-14; 4₁ and trefoil recomputed
+B175	Black Hole v8.4 · §4.2, Proposition 13 · membrane resistivity from Damour; Thorne, Price and Macdonald · BH-SPINE-09, BH-MATCHED-12
+B176	Black Hole v8.4 · §5, Proposition 14 and eq. (offset) · CHSH value from Chen et al. 2002 · BH-BELL-11, BH-OFFSET-15
+B177	Black Hole v8.4 · §6.1, Proposition 15 and eq. (cube) · BH-ISCO-10, BH-ISCO-CUBE-17
+B178	Black Hole v8.4 · §6.1 · Kerr cascade: Cavalcante, Richartz and Carneiro da Cunha 2025 · BH-SUNLADDER-16b, rerun
+B179	Black Hole v8.4 · §7.3 · the doubling across the horizon follows the spacetime Penrose-inequality manuscript · BH-FOLD-PARALLEL-01, BH-ISCO-CUBE-17
+B180	Black Hole v8.4 · §3.8 · BH-QUTRIT-18
+B181	Black Hole v8.4 · §3.7, eq. (stiff) · BH-QUTRIT-18; null-lift stiffness recomputed
+B182	Black Hole v8.4 · §4.5 · BH-SPINE-09
+B183	Connection Energy v16 · §1 eq. (4) · random graphs, full-matrix comparison
+B184	Connection Energy v16 · §2 eqs. (budget), (diff); Gravity Ledger ed. 6 Proposition 15 · random graphs, full-matrix comparison
+B185	Connection Energy v16 · §1 “The Born reading”, eqs. (born), (pborn) · random edges
+B186	Connection Energy v16 · §2 “The sector flip”, eqs. (defect), (quarter) · random matrices
+B187	Connection Energy v16 · §3 eqs. (antikernel), (swap), (cover) · cycles, kernels, random cover
+B188	Connection Energy v16 · §3 “Balance on every edge, and the third dimension”; KCBS 2008 · minimisation; exact pentagon
+B189	Connection Energy v16 · §4 eqs. (gamma), (boost), (passive) · random edges
+B190	Connection Energy v16 · §4 eq. (duality); Jakob–Bergou 2010 · random edges
+B191	Connection Energy v16 · §5 eqs. (const), (shift), (onesite), (centered) · exact identities, random fields
+B192	Connection Energy v16 · §6 eq. (scalar); signless Laplacian (Desai–Rao, Cvetković) · random graphs
+B193	Connection Energy v16 · §7 eqs. (ring), (ringborn) · closed form and minimisation
+B194	Connection Energy v16 · §7 eq. (bowtie) · minimisation
+B195	Connection Energy v16 · §8 eqs. (bass), (ends), (endforms), (signflip), (coverzeta) · random graphs
+B196	Connection Energy v16 · §8 eqs. (circle), (primetrace), (pincherle), (companion); Pincherle, Gautschi · continued fractions on graph spectra
+B197	Connection Energy v16 · §8 Theorem 3, Proposition 4; Brannen’s circulant · random circulants, exact
+B198	Connection Energy v16 · §9 Theorems 5–6, Proposition 7; Hasse, Sato–Tate, LMFDB 37a1 · point counts at every good prime < 1000
+B199	Connection Energy v16 · §10 eqs. (qwall), (key), (osc), (rate), (finitenorm) · exact; matrix exponentials
+B200	Connection Energy v16 · §10 eqs. (koideq), (koidebooks), (koideosc), (e3); Koide 1982–83, Foot, Brannen; PDG masses · exact algebra; measured masses
+B201	Connection Energy v16 · §2 Theorem (two monotone defects), Proposition (global existence, normal limit set, exact budget); FOFT Theorems 8.1–8.2 · ODE integration, finite differences
+B202	Connection Energy v16 · §11 eq. (transpose) · exact; random matrices
+B203	Connection Energy v16 · §11 eqs. (route), (routebooks); VOTKP Proposition 19.2 · exact; random chains
+B204	Connection Energy v16 · §11 eq. (boundaryflip); Offset v31 Theorem 8 · 50-digit covariance
+B205	Connection Energy v16 · §11 “The self-dual mode and its opposite”; Kitaev 2001; Rice–Mele 1982 · exact diagonalisation
+B206	Connection Energy v16 · §11 eqs. (overlaps3), (hierarchy), (bargmann); Uhlmann, Bargmann · exact; random
+B207	Connection Energy v16 · §12 eq. (bml); Bunting–Masood-ul-Alam 1987 · exact
+B208	Operator-First Atlas v5 · Weight between and exit line v4, Thm 3.8 and Prop 3.9 · WPMK thm:osl · audit: results/scripts/sat_converse.py
+B209	Operator-First Atlas v5 · Weight between and exit line v4, Prop 3.9 · audit: results/saturation_hunt.md, results/scripts/sat_converse.py
+B210	Operator-First Atlas v5 · MTOD eq. (4) / WPMK Thm 8 · FAILURES A1 · audit: results/nonnormal_speed_limit.md, results/scripts/nonnormal_bound.py, nn_sharp.py
+B211	Operator-First Atlas v5 · Weight between and exit line v4, Thm 4.1 · audit: results/scripts/nn_census.py, results/wall_exact.md

@@ -1,0 +1,15 @@
+import Mathlib
+#check AddMonoidHom.card_ker_mul_card_of_surjective
+#check AddMonoidHom.ker
+#check Nat.card_eq_finset_card
+#check Nat.card_eq_fintype_card
+#check Fintype.card_subtype
+#check Finset.card_subtype
+#check AddMonoidHom.mem_ker
+#check ZMod.castHom_surjective
+#check ZMod.surjective_castHom
+#check ZMod.cast_surjective
+#check ZMod.natCast_zmod_surjective
+#check ZMod.intCast_surjective
+#check ZMod.card
+#check ZMod.fintype

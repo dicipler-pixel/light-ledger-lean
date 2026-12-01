@@ -1,0 +1,72 @@
+results/formal/SingerFibre.lean:58:0: warning: automatically included section variable(s) unused in theorem `SingerGap.Fibre.kernel_zero_mem`:
+  [Fintype F]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+results/formal/SingerFibre.lean:61:0: warning: automatically included section variable(s) unused in theorem `SingerGap.Fibre.sq_fibreCard_sum`:
+  [Fintype E]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+results/formal/SingerFibre.lean:81:0: warning: automatically included section variable(s) unused in theorem `SingerGap.Fibre.zero_differenceReps`:
+  [Fintype E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+results/formal/SingerFibre.lean:118:17: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+results/formal/SingerFibre.lean:152:14: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+results/formal/SingerFibre.lean:192:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+results/formal/SingerFibre.lean:221:17: warning: This simp argument is unused:
+  f
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [fibreCard, Finset.card_eq_zero, Finset.filter_eq_empty_iff] at hz0
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+results/formal/SingerFibre.lean:236:35: warning: This simp argument is unused:
+  pow_two
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Finset.sum_sub_distrib, ← Finset.mul_sum, mul_one, Finset.sum_const, nsmul_eq_mul] at hsumineq
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+results/formal/SingerFibre.lean:256:0: warning: automatically included section variable(s) unused in theorem `SingerGap.Fibre.natCard_kernel_eq`:
+  [Fintype F]
+  [DecidableEq E]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype F] [DecidableEq E] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'SingerGap.Fibre.zmodProjection_kernel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.singer_zmod_sq_fibreCard_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.singer_zmod_support_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.rootBlockMap_injective' depends on axioms: [propext, Quot.sound]
+'SingerGap.zmod_rootBlockMap_injective' depends on axioms: [propext, Quot.sound]
+'SingerGap.Fibre.sq_fibreCard_sum_of_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.support_deficit_bounds_of_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.rootBlockMap_injective' depends on axioms: [propext, Quot.sound]
+'SingerGap.zmod_rootBlockMap_injective' depends on axioms: [propext, Quot.sound]
+'SingerGap.Fibre.sq_fibreCard_sum_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.support_deficit_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.sq_fibreCard_sum_of_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.support_deficit_bounds_of_perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.zmodProjection_kernel_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.singer_zmod_sq_fibreCard_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SingerGap.Fibre.singer_zmod_support_deficit' depends on axioms: [propext, Classical.choice, Quot.sound]

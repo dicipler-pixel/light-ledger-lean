@@ -1,0 +1,50 @@
+
+==============================================================================
+(1) What is x^2 - x + 1 ?
+==============================================================================
+Phi_3(x) = x**2 + x + 1     Phi_6(x) = x**2 - x + 1
+claimed  : x**2 - x + 1
+claimed == Phi_3 ? False     claimed == Phi_6 ? True
+Phi_3(-x) = x**2 - x + 1
+disc(x^2+x+1) = -3  disc(x^2-x+1) = -3   -> same quadratic field Q(sqrt(-3))
+trefoil Delta(t) = 1-t+t^2 = Phi_6(t); |Delta(-1)| = 3
+roots: x^2+x+1 -> exp(+-2 pi i/3) (primitive cube roots); x^2-x+1 -> exp(+-i pi/3) (primitive 6th)
+
+==============================================================================
+(2) Singer parameters, v = q^2+q+1 = Phi_3(q)
+==============================================================================
+(v,k,l)=(21,5,1)  q=4  v=3 * 7  3|v: True  prime-power exponents {3: 1, 7: 1}
+    (p, ord_p(q), p mod 3) = [(3, 1, 0), (7, 3, 1)]  -> every p!=3 has ord 3 and p=1 mod 3: True
+(v,k,l)=(57,8,1)  q=7  v=3 * 19  3|v: True  prime-power exponents {3: 1, 19: 1}
+    (p, ord_p(q), p mod 3) = [(3, 1, 0), (19, 3, 1)]  -> every p!=3 has ord 3 and p=1 mod 3: True
+(v,k,l)=(91,10,1)  q=9  v=7 * 13  3|v: False  prime-power exponents {7: 1, 13: 1}
+    (p, ord_p(q), p mod 3) = [(7, 3, 1), (13, 3, 1)]  -> every p!=3 has ord 3 and p=1 mod 3: True
+(v,k,l)=(1057,33,1)  q=32  v=7 * 151  3|v: False  prime-power exponents {7: 1, 151: 1}
+    (p, ord_p(q), p mod 3) = [(7, 3, 1), (151, 3, 1)]  -> every p!=3 has ord 3 and p=1 mod 3: True
+(v,k,l)=(59293,244,1)  q=243  v=13 * 4561  3|v: False  prime-power exponents {13: 1, 4561: 1}
+    (p, ord_p(q), p mod 3) = [(13, 3, 1), (4561, 3, 1)]  -> every p!=3 has ord 3 and p=1 mod 3: True
+
+3 || v exactly when q = 1 (mod 3):  q=1+3t -> v=3(1+3t+3t^2), and 1+3t+3t^2 = 1 mod 3
+   q=  1 v=     3 = 3*   1, v mod 9 = 3
+   q=  4 v=    21 = 3*   7, v mod 9 = 3
+   q=  7 v=    57 = 3*  19, v mod 9 = 3
+   q= 10 v=   111 = 3*  37, v mod 9 = 3
+   q= 13 v=   183 = 3*  61, v mod 9 = 3
+   q= 16 v=   273 = 3*  91, v mod 9 = 3
+   q= 19 v=   381 = 3* 127, v mod 9 = 3
+   q= 22 v=   507 = 3* 169, v mod 9 = 3
+   q= 25 v=   651 = 3* 217, v mod 9 = 3
+   q= 28 v=   813 = 3* 271, v mod 9 = 3
+
+==============================================================================
+(3) Ramanujan sums
+==============================================================================
+identity c_d(n) = mu(d/(d,n)) phi(d)/phi(d/(d,n)) : 0 failures, d<60, 0<=n<3d+2
+bound |c_d(n)| <= gcd(d,n) : 0 violations, d<200, 0<=n<4d+7
+c_91(13) direct = (-12+0j) ; formula = -12 ; gcd(91,13) = 13 ; tau(91) = 4
+  |c_91(13)| = 12 > tau(91) = 4 : the struck-out bound |c_d| <= tau(d) is FALSE
+  12 <= gcd(91,13) = 13        : the corrected bound holds
+  |c_d(n)| > tau(d) at 1098 pairs with d<100; smallest d: [(5, 0, 4, 2), (5, 5, 4, 2), (5, 10, 4, 2), (5, 15, 4, 2), (5, 20, 4, 2)]
+  equality |c_d(n)| = gcd(d,n) > 1 at 359 pairs, d<60, e.g. [(4, 2, -2), (4, 6, -2), (4, 10, -2), (4, 14, -2), (4, 18, -2), (4, 22, -2)]
+  c_d(0) = phi(d) exactly; so sup_n |c_d(n)| = max(phi(d), max over n>0) is attained
+  max_{n>=1, d<200} |c_d(n)|/gcd(d,n) = 1.0000

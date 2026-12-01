@@ -1,0 +1,9 @@
+### SELECT string_agg((24 - 2*r2)::text, ',' ORDER BY r2) AS r1_values, count(*) AS n FROM nf_fields WHERE galois_label = '24T7418'
+  n=1
+   {'r1_values': '24,18,16,14,12,10,8,6,4,2,0', 'n': 11}
+### SELECT column_name FROM information_schema.columns WHERE table_name = 'gps_transitive' AND (column_name LIKE '%order%' OR column_name LIKE '%class%' OR column_name LIKE '%cyc%' OR column_name LIKE '%d
+  n=4
+   {'column_name': 'label'}
+   {'column_name': 'cyc'}
+   {'column_name': 'order'}
+   {'column_name': 'num_conj_classes'}

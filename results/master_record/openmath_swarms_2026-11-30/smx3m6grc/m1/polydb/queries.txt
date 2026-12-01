@@ -1,0 +1,101 @@
+
+$ python3 .skill/polydb-query/scripts/polydb.py fields Matroids.Small
+BETA_INVARIANT               str      e.g. 0
+BINARY                       bool     e.g. true
+CONNECTED                    bool     e.g. false
+DUAL                         dict     e.g. {"RANK":10,"N_FLATS":1024,"PAVING":true,"N_CIRCUITS":0,"N_LOOPS":0,"T…
+G_INVARIANT                  list     e.g. [[[],"3628800"]]
+IDENTICALLY_SELF_DUAL        bool     e.g. false
+LAMINAR                      bool     e.g. true
+NESTED                       bool     e.g. true
+N_AUTOMORPHISMS              int      e.g. 3628800
+N_BASES                      int      e.g. 1
+N_CIRCUITS                   int      e.g. 10
+N_CONNECTED_COMPONENTS       int      e.g. 10
+N_CYCLIC_FLATS               int      e.g. 1
+N_ELEMENTS                   int      e.g. 10
+N_FLATS                      int      e.g. 1
+N_LOOPS                      int      e.g. 10
+PAVING                       bool     e.g. true
+RANK                         int      e.g. 0
+REGULAR                      bool     e.g. true
+REVLEX_BASIS_ENCODING        str      e.g. *
+SELF_DUAL                    bool     e.g. false
+SERIES_PARALLEL              bool     e.g. false
+SIMPLE                       bool     e.g. false
+SPLIT_FLACETS                list     e.g. []
+TERNARY                      bool     e.g. true
+TRANSVERSAL                  bool     e.g. true
+TUTTE_POLYNOMIAL             list     e.g. [[[{"1":10,"_dim":2},"1"]],2]
+(fields of one sample object, n10r0_00000000; others may lack some)
+
+$ python3 .skill/polydb-query/scripts/polydb.py fields Matroids.SelfDual
+BETA_INVARIANT               str      e.g. 58
+BINARY                       bool     e.g. false
+CONNECTED                    bool     e.g. true
+DIM_REALIZATION_SPACE        int      e.g. 4
+DIM_SELFDUAL_REALIZATION_SPACE int      e.g. -1
+DUAL                         dict     e.g. {"TRANSVERSAL":false,"N_CYCLIC_FLATS":14,"N_LOOPS":0,"PAVING":true,"S…
+G_INVARIANT                  list     e.g. [[[0,1,2,3,4],"3456000"],[[0,1,2,3,5],"172800"]]
+IDENTICALLY_SELF_DUAL        bool     e.g. true
+LAMINAR                      bool     e.g. false
+NESTED                       bool     e.g. false
+N_AUTOMORPHISMS              str      e.g. 8
+N_BASES                      int      e.g. 240
+N_CIRCUITS                   int      e.g. 162
+N_CONNECTED_COMPONENTS       int      e.g. 1
+N_CYCLIC_FLATS               int      e.g. 14
+N_ELEMENTS                   int      e.g. 10
+N_FLATS                      int      e.g. 339
+N_LOOPS                      int      e.g. 0
+PAVING                       bool     e.g. true
+RANK                         int      e.g. 5
+REALISABLE_OVER_CHARACTERISTIC_ZERO bool     e.g. true
+REALIZATION_SPACE_EQUAL_SELFDUAL_REALIZATION_SPACE bool     e.g. false
+REGULAR                      bool     e.g. false
+REVLEX_BASIS_ENCODING        str      e.g. ******0*********************************0**************0*************…
+SELFDUALLY_REALISABLE_OVER_CHARACTERISTIC_ZERO bool     e.g. false
+SELF_DUAL                    bool     e.g. true
+SERIES_PARALLEL              bool     e.g. false
+SIMPLE                       bool     e.g. true
+SPLIT_FLACETS                list     e.g. [[],[],[],[],[[0,1,2,3,6],[0,1,2,8,9],[0,1,4,6,7],[0,1,5,7,8],[0,3,5,…
+STABLE                       bool     e.g. true
+TERNARY                      bool     e.g. false
+TRANSVERSAL                  bool     e.g. false
+TUTTE_POLYNOMIAL             list     e.g. [[[{"1":5,"_dim":2},"1"],[{"1":4,"_dim":2},"5"],[{"1":3,"_dim":2},"15…
+(fields of one sample object, rk_5_n_10_index_1002; others may lack some)
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=16 RANK=4
+0 objects in Matroids.Small match {"N_ELEMENTS": 16, "RANK": 4}
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=16 RANK=4 BINARY=true
+0 objects in Matroids.Small match {"N_ELEMENTS": 16, "RANK": 4, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=15 RANK=4
+0 objects in Matroids.Small match {"N_ELEMENTS": 15, "RANK": 4}
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.SelfDual N_ELEMENTS=16 RANK=4
+0 objects in Matroids.SelfDual match {"N_ELEMENTS": 16, "RANK": 4}
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=12 RANK=3 BINARY=true
+507 objects in Matroids.Small match {"N_ELEMENTS": 12, "RANK": 3, "BINARY": true}
+
+$ python3 .skill/polydb-query/scripts/polydb.py find Matroids.Small N_ELEMENTS=7 RANK=3 BINARY=true --fields N_ELEMENTS,RANK,BINARY,N_BASES --limit 3
+n7r3_00000013            N_ELEMENTS=7  RANK=3  BINARY=true  N_BASES=28
+n7r3_00000032            N_ELEMENTS=7  RANK=3  BINARY=true  N_BASES=24
+n7r3_00000036            N_ELEMENTS=7  RANK=3  BINARY=true  N_BASES=21
+(1-3 of 43 matching objects in Matroids.Small; more with --skip 3)
+
+$ python3 .skill/polydb-query/scripts/polydb.py count Matroids.Small N_ELEMENTS=16 RANK=4 BINARY=true N_LOOPS=1
+0 objects in Matroids.Small match {"N_ELEMENTS": 16, "RANK": 4, "BINARY": true, "N_LOOPS": 1}
+
+$ python3 .skill/polydb-query/scripts/polydb.py find Matroids.Small N_ELEMENTS=7 RANK=3 BINARY=true N_LOOPS=0 N_BASES=28 --fields N_ELEMENTS,RANK,BINARY,N_LOOPS,N_BASES --limit 5
+n7r3_00000013            N_ELEMENTS=7  RANK=3  BINARY=true  N_LOOPS=0  N_BASES=28
+(1-1 of 1 matching objects in Matroids.Small)
+
+$ python3 .skill/polydb-query/scripts/polydb.py find Matroids.Small N_ELEMENTS=4 RANK=2 BINARY=true N_LOOPS=1 N_BASES=3 --fields N_ELEMENTS,RANK,BINARY,N_LOOPS,N_BASES --limit 5
+n4r2_00000003            N_ELEMENTS=4  RANK=2  BINARY=true  N_LOOPS=1  N_BASES=3
+(1-1 of 1 matching objects in Matroids.Small)
+
+$ python3 .skill/polydb-query/scripts/polydb.py get Polytopes.Lattice.SmoothReflexive F.2D.3 --save .ultramath/smx3m6grc/m1/polydb/F.2D.3.json
+saved F.2D.3 (2445 bytes) to .ultramath/smx3m6grc/m1/polydb/F.2D.3.json
