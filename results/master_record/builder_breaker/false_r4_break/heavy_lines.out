@@ -1,0 +1,65 @@
+q=8 p=2 m=3 Tbar=7.1 q^(4/3)=16.0 lines with T>2Tbar: 18
+   rho=67 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^1+-p^2 ; 1/rho: p^2+p^3 ; 1-rho: -p^0+p^3
+   rho=35 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^0+-p^8 ; 1/rho: p^4+p^5 ; 1-rho: -p^1+-p^5
+   rho=53 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^1+p^7 ; 1/rho: -p^1+p^6 ; 1-rho: -p^4+p^8
+   rho=48 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: p^4+p^5 ; 1/rho: -p^0+-p^8 ; 1-rho: p^3+-p^7
+   rho=51 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^2+p^7 ; 1/rho: -p^0+p^6 ; 1-rho: p^5+p^6
+   rho=54 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^0+p^7 ; 1/rho: p^5+p^6 ; 1-rho: p^1+-p^7
+   rho=59 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: p^1+-p^4 ; 1/rho: p^3+-p^7 ; 1-rho: -p^0+p^4
+   rho=62 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^1+p^6 ; 1/rho: -p^1+p^7 ; 1-rho: p^2+p^3
+   rho=63 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^0+p^6 ; 1/rho: -p^2+p^7 ; 1-rho: p^1+-p^6
+   rho=15 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: -p^0+p^4 ; 1/rho: -p^1+-p^5 ; 1-rho: p^1+-p^4
+   rho=12 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: p^2+p^3 ; 1/rho: -p^1+-p^2 ; 1-rho: -p^1+p^6
+   rho=11 T=18 T/Tbar=2.536 T/q^(4/3)=1.1250  rho as powers of p: p^1+-p^6 ; 1/rho: p^1+-p^7 ; 1-rho: -p^0+p^6
+q=27 p=3 m=3 Tbar=26.0 q^(4/3)=81.0 lines with T>2Tbar: 60
+   rho=682 T=81 T/Tbar=3.111 T/q^(4/3)=1.0000  rho as powers of p: p^2+p^7 ; 1/rho: p^0+-p^4+-p^5 ; 1-rho: p^0+-p^2+-p^7
+   rho=250 T=81 T/Tbar=3.111 T/q^(4/3)=1.0000  rho as powers of p: -p^0+-p^0+-p^8 ; 1/rho: p^4+p^5 ; 1-rho: p^1+p^8
+   rho=324 T=81 T/Tbar=3.111 T/q^(4/3)=1.0000  rho as powers of p: p^4+p^5 ; 1/rho: -p^0+-p^0+-p^8 ; 1-rho: p^0+-p^4+-p^5
+   rho=434 T=81 T/Tbar=3.111 T/q^(4/3)=1.0000  rho as powers of p: p^0+-p^4+-p^5 ; 1/rho: p^2+p^7 ; 1-rho: p^4+p^5
+   rho=508 T=81 T/Tbar=3.111 T/q^(4/3)=1.0000  rho as powers of p: p^1+p^8 ; 1/rho: p^0+-p^2+-p^7 ; 1-rho: -p^0+-p^0+-p^8
+   rho=76 T=81 T/Tbar=3.111 T/q^(4/3)=1.0000  rho as powers of p: p^0+-p^2+-p^7 ; 1/rho: p^1+p^8 ; 1-rho: p^2+p^7
+   rho=356 T=72 T/Tbar=2.766 T/q^(4/3)=0.8889  rho as powers of p: - ; 1/rho: - ; 1-rho: p^5+p^5+p^7
+   rho=316 T=72 T/Tbar=2.766 T/q^(4/3)=0.8889  rho as powers of p: - ; 1/rho: p^1+p^5+p^6 ; 1-rho: p^2+-p^4+-p^5
+   rho=402 T=72 T/Tbar=2.766 T/q^(4/3)=0.8889  rho as powers of p: p^5+p^5+p^7 ; 1/rho: - ; 1-rho: -
+   rho=573 T=72 T/Tbar=2.766 T/q^(4/3)=0.8889  rho as powers of p: - ; 1/rho: p^3+p^4+p^8 ; 1-rho: -
+   rho=150 T=72 T/Tbar=2.766 T/q^(4/3)=0.8889  rho as powers of p: -p^2+p^5+p^7 ; 1/rho: -p^0+p^3+-p^5 ; 1-rho: -
+   rho=613 T=72 T/Tbar=2.766 T/q^(4/3)=0.8889  rho as powers of p: p^3+p^4+p^8 ; 1/rho: - ; 1-rho: -
+q=512 p=2 m=9 Tbar=511.0 q^(4/3)=4096.0 lines with T>2Tbar: 510
+   rho=229833 T=4104 T/Tbar=8.031 T/q^(4/3)=1.0020  rho as powers of p: p^3+p^24 ; 1/rho: p^0+-p^6+-p^21 ; 1-rho: p^0+-p^3+-p^24
+   rho=4041 T=4104 T/Tbar=8.031 T/q^(4/3)=1.0020  rho as powers of p: p^0+-p^6+-p^21 ; 1/rho: p^3+p^24 ; 1-rho: p^6+p^21
+   rho=225794 T=4104 T/Tbar=8.031 T/q^(4/3)=1.0020  rho as powers of p: p^0+-p^12+-p^15 ; 1/rho: p^6+p^21 ; 1-rho: p^12+p^15
+   rho=36864 T=4104 T/Tbar=8.031 T/q^(4/3)=1.0020  rho as powers of p: p^12+p^15 ; 1/rho: p^0+-p^3+-p^24 ; 1-rho: p^0+-p^12+-p^15
+   rho=258617 T=4104 T/Tbar=8.031 T/q^(4/3)=1.0020  rho as powers of p: p^6+p^21 ; 1/rho: p^0+-p^12+-p^15 ; 1-rho: p^0+-p^6+-p^21
+   rho=32825 T=4104 T/Tbar=8.031 T/q^(4/3)=1.0020  rho as powers of p: p^0+-p^3+-p^24 ; 1/rho: p^12+p^15 ; 1-rho: p^3+p^24
+   rho=142024 T=1242 T/Tbar=2.431 T/q^(4/3)=0.3032  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=62660 T=1242 T/Tbar=2.431 T/q^(4/3)=0.3032  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=262351 T=1242 T/Tbar=2.431 T/q^(4/3)=0.3032  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=307 T=1242 T/Tbar=2.431 T/q^(4/3)=0.3032  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=120634 T=1242 T/Tbar=2.431 T/q^(4/3)=0.3032  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=199998 T=1242 T/Tbar=2.431 T/q^(4/3)=0.3032  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+q=1331 p=11 m=3 Tbar=1330.0 q^(4/3)=14641.0 lines with T>2Tbar: 54
+   rho=1758362 T=14652 T/Tbar=11.017 T/q^(4/3)=1.0008  rho as powers of p: p^2+p^7 ; 1/rho: p^0+-p^4+-p^5 ; 1-rho: p^0+-p^2+-p^7
+   rho=1611732 T=14652 T/Tbar=11.017 T/q^(4/3)=1.0008  rho as powers of p: p^1+p^8 ; 1/rho: p^0+-p^2+-p^7 ; 1-rho: p^0+-p^1+-p^8
+   rho=161162 T=14652 T/Tbar=11.017 T/q^(4/3)=1.0008  rho as powers of p: p^0+-p^1+-p^8 ; 1/rho: p^4+p^5 ; 1-rho: p^1+p^8
+   rho=14532 T=14652 T/Tbar=11.017 T/q^(4/3)=1.0008  rho as powers of p: p^0+-p^2+-p^7 ; 1/rho: p^1+p^8 ; 1-rho: p^2+p^7
+   rho=175692 T=14652 T/Tbar=11.017 T/q^(4/3)=1.0008  rho as powers of p: p^4+p^5 ; 1/rho: p^0+-p^1+-p^8 ; 1-rho: p^0+-p^4+-p^5
+   rho=1597202 T=14652 T/Tbar=11.017 T/q^(4/3)=1.0008  rho as powers of p: p^0+-p^4+-p^5 ; 1/rho: p^2+p^7 ; 1-rho: p^4+p^5
+   rho=1186373 T=2772 T/Tbar=2.084 T/q^(4/3)=0.1893  rho as powers of p: - ; 1/rho: -p^2+-p^4+-p^6 ; 1-rho: -
+   rho=1186362 T=2772 T/Tbar=2.084 T/q^(4/3)=0.1893  rho as powers of p: - ; 1/rho: -p^6+-p^7+-p^8 ; 1-rho: -
+   rho=175824 T=2772 T/Tbar=2.084 T/q^(4/3)=0.1893  rho as powers of p: -p^7+-p^8 ; 1/rho: p^5+-p^6+p^7 ; 1-rho: p^0+p^7+p^8
+   rho=1611831 T=2772 T/Tbar=2.084 T/q^(4/3)=0.1893  rho as powers of p: -p^1+-p^5 ; 1/rho: p^1+p^2+-p^6 ; 1-rho: p^0+p^1+p^5
+   rho=159731 T=2772 T/Tbar=2.084 T/q^(4/3)=0.1893  rho as powers of p: p^1+-p^3+p^5 ; 1/rho: -p^5+-p^7 ; 1-rho: -p^1+-p^5+-p^6
+   rho=336851 T=2772 T/Tbar=2.084 T/q^(4/3)=0.1893  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+q=293 p=293 m=1 Tbar=292.0 q^(4/3)=1946.1 lines with T>2Tbar: 0
+   rho=66446 T=408 T/Tbar=1.397 T/q^(4/3)=0.2097  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=52710 T=408 T/Tbar=1.397 T/q^(4/3)=0.2097  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=60061 T=408 T/Tbar=1.397 T/q^(4/3)=0.2097  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=19698 T=408 T/Tbar=1.397 T/q^(4/3)=0.2097  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=26083 T=408 T/Tbar=1.397 T/q^(4/3)=0.2097  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=33434 T=408 T/Tbar=1.397 T/q^(4/3)=0.2097  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=55221 T=399 T/Tbar=1.366 T/q^(4/3)=0.2050  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=48945 T=399 T/Tbar=1.366 T/q^(4/3)=0.2050  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=34466 T=399 T/Tbar=1.366 T/q^(4/3)=0.2050  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=30923 T=399 T/Tbar=1.366 T/q^(4/3)=0.2050  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=51678 T=399 T/Tbar=1.366 T/q^(4/3)=0.2050  rho as powers of p: - ; 1/rho: - ; 1-rho: -
+   rho=37199 T=399 T/Tbar=1.366 T/q^(4/3)=0.2050  rho as powers of p: - ; 1/rho: - ; 1-rho: -

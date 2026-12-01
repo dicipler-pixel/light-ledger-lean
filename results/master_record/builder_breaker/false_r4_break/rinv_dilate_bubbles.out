@@ -1,0 +1,16 @@
+S q=2048 seed 1: rinv size 2049 (k=2049; 62 full orbits of 33, short orbits [3]) | BEST m 7 excess 19.5624 L 106099 t 51.81 contains_fixed_point 1
+S q=2048 seed 2: rinv size 2049 (k=2049; 62 full orbits of 33, short orbits [3]) | BEST m 20 excess 24.8578 L 179767 t 87.78 contains_fixed_point 1
+S q=2048 seed 3: rinv size 2049 (k=2049; 62 full orbits of 33, short orbits [3]) | BEST m 3 excess 17.7766 L 82663 t 40.36 contains_fixed_point 1
+S q=2048 seed 4: rinv size 2049 (k=2049; 62 full orbits of 33, short orbits [3]) | BEST m 15 excess 17.0183 L 128138 t 62.57 contains_fixed_point 1
+S q=2048 seed 5: rinv size 2049 (k=2049; 62 full orbits of 33, short orbits [3]) | BEST m 5 excess 17.8692 L 91147 t 44.51 contains_fixed_point 1
+B q=2048 seed 1: rinv size 2048 (k=2048; 93 full orbits of 22, short orbits [2]) | BEST m 19 excess 17.9167 L 149847 t 73.17 contains_fixed_point 1
+B q=2048 seed 2: rinv size 2048 (k=2048; 93 full orbits of 22, short orbits [2]) | BEST m 19 excess 20.6467 L 160820 t 78.53 contains_fixed_point 1
+B q=2048 seed 3: rinv size 2048 (k=2048; 93 full orbits of 22, short orbits [2]) | BEST m 19 excess 18.6257 L 152698 t 74.56 contains_fixed_point 1
+B q=2048 seed 4: rinv size 2048 (k=2048; 93 full orbits of 22, short orbits [2]) | BEST m 6 excess 19.9016 L 105421 t 51.48 contains_fixed_point 1
+B q=2048 seed 5: rinv size 2048 (k=2048; 93 full orbits of 22, short orbits [2]) | BEST m 16 excess 21.9677 L 154073 t 75.23 contains_fixed_point 1
+S q=4096 seed 1: rinv size 4097 (k=4097; 113 full orbits of 36, short orbits [18, 9, 2]) | BEST m 10 excess 20.9637 L 248662 t 60.71 contains_fixed_point 1
+S q=4096 seed 2: rinv size 4097 (k=4097; 113 full orbits of 36, short orbits [18, 9, 2]) | BEST m 27 excess 22.5425 L 399401 t 97.51 contains_fixed_point 1
+S q=4096 seed 3: rinv size 4097 (k=4097; 113 full orbits of 36, short orbits [18, 9, 2]) | BEST m 24 excess 24.3331 L 389609 t 95.12 contains_fixed_point 1
+B q=4096 seed 1: rinv size 4096 (k=4096; 170 full orbits of 24, short orbits [12, 4]) | BEST m 13 excess 22.6655 L 290899 t 71.02 contains_fixed_point 1
+B q=4096 seed 2: rinv size 4096 (k=4096; 170 full orbits of 24, short orbits [12, 4]) | BEST m 15 excess 18.7211 L 275105 t 67.16 contains_fixed_point 1
+B q=4096 seed 3: rinv size 4096 (k=4096; 170 full orbits of 24, short orbits [12, 4]) | BEST m 12 excess 20.4292 L 264607 t 64.60 contains_fixed_point 1

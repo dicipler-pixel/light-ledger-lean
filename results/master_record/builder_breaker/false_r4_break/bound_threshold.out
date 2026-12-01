@@ -1,0 +1,6 @@
+t=1 theorem constants : bound < 1 from q ~ 541 ; bound < 0.1 from q ~ 7.71e+04 ; bound at q=293: 1.33, q=2048: 0.541
+t=1 measured constants: bound < 1 from q ~ 180 ; bound < 0.1 from q ~ 3.05e+04 ; bound at q=293: 0.80, q=2048: 0.334
+t=2 theorem constants : bound < 1 from q ~ 418 ; bound < 0.1 from q ~ 4.73e+04 ; bound at q=293: 1.19, q=2048: 0.459
+t=2 measured constants: bound < 1 from q ~ 84 ; bound < 0.1 from q ~ 1.09e+04 ; bound at q=293: 0.54, q=2048: 0.218
+t=4 theorem constants : bound < 1 from q ~ 382 ; bound < 0.1 from q ~ 4.09e+04 ; bound at q=293: 1.14, q=2048: 0.433
+t=4 measured constants: bound < 1 from q ~ 60 ; bound < 0.1 from q ~ 6.40e+03 ; bound at q=293: 0.45, q=2048: 0.172

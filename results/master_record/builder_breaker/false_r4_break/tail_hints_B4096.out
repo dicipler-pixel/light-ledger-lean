@@ -1,0 +1,16 @@
+  seed 1: tail [12514, 2265, 372, 47] push-pull ['0.91', '0.98', '0.71']
+  seed 2: tail [12377, 2365, 441, 76] push-pull ['1.04', '1.14', '0.93']
+  seed 3: tail [12340, 2243, 410, 60] push-pull ['0.92', '1.10', '1.70']
+  seed 4: tail [12475, 2296, 406, 60] push-pull ['0.96', '0.95', '1.51']
+  seed 5: tail [12378, 2271, 388, 56] push-pull ['0.96', '1.29', '1.45']
+  seed 6: tail [12567, 2346, 363, 47] push-pull ['1.00', '0.77', '0.66']
+  seed 7: tail [12317, 2283, 359, 48] push-pull ['0.91', '0.62', '0.68']
+  seed 8: tail [12302, 2225, 368, 57] push-pull ['0.97', '0.96', '0.52']
+B q=4096 images 138240, rinv size 4096, 8 seeds
+  G0 > 8 mean gaps: real 12629 ; rinv mean 12408.8 sd 97.8 ; z 2.25 ; seeds below real: 8 of 8
+  G0 > 12 mean gaps: real 2341 ; rinv mean 2286.8 sd 48.1 ; z 1.13 ; seeds below real: 6 of 8
+  G0 > 16 mean gaps: real 351 ; rinv mean 388.4 sd 28.6 ; z -1.31 ; seeds below real: 0 of 8
+  G0 > 20 mean gaps: real 48 ; rinv mean 56.4 sd 9.7 ; z -0.86 ; seeds below real: 2 of 8
+  push-pull s=6: real 1.01 ; rinv mean 0.96 sd 0.05 ; z 1.18 ; seeds below real 7 of 8
+  push-pull s=8: real 0.96 ; rinv mean 0.97 sd 0.21 ; z -0.05 ; seeds below real 4 of 8
+  push-pull s=10: real 0.72 ; rinv mean 1.02 sd 0.46 ; z -0.64 ; seeds below real 4 of 8

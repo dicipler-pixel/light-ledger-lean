@@ -1,0 +1,4 @@
+S 2048 rinv dilates                : t_real/t_model per seed ['0.879', '0.763', '0.864', '0.890', '0.902'] ; mean 0.860 ; best excess per seed ['19.56', '24.86', '17.78', '17.02', '17.87']
+S 2048 fresh-orbit model (round 4) : t_real/t_model per seed ['0.900', '0.859', '0.883'] ; mean 0.881 ; best excess per seed ['16.89', '19.97', '17.71']
+B 2048 rinv dilates                : t_real/t_model per seed ['0.870', '0.811', '0.883', '0.821', '0.850'] ; mean 0.847 ; best excess per seed ['17.92', '20.65', '18.63', '19.90', '21.97']
+B 2048 fresh-orbit model (round 4) : t_real/t_model per seed ['0.839', '0.818', '0.876'] ; mean 0.844 ; best excess per seed ['17.81', '22.98', '18.69']
