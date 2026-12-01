@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Atlas �� Erd��s 30 ��� card notes v1</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    @media print {
+      html {
+        background-color: white;
+      }
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a {
+      color: #1a1a1a;
+    }
+    a:visited {
+      color: #1a1a1a;
+    }
+    img {
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      background-color: #1a1a1a;
+      border: none;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+<style>body{font-family:Georgia,serif;max-width:980px;margin:2em auto;padding:0 1.2em;line-height:1.55;color:#1d1d1f;background:#fbfaf7}
+h1,h2,h3{font-family:Helvetica,Arial,sans-serif;color:#14324a}h2{border-bottom:2px solid #c9b98a;padding-bottom:.2em;margin-top:2em}li{margin:.35em 0}header{display:none}</style></head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Atlas �� Erd��s 30 ��� card notes v1</h1>
+</header>
+<h1
+id="the-operator-first-atlas-read-against-erdős-problem-30-card-by-card-notes">The
+Operator-First Atlas read against Erdős Problem 30 — card-by-card
+notes</h1>
+<p><strong>Jeromie Beasley</strong> · notes v1 · 1 December 2026 · Atlas
+v6 (B1–B212), every card read in full</p>
+<p>How to read these notes. Each card gets one entry: what in Erdős 30
+it can help with, and how. Tags: - <strong>T</strong> — the true side:
+an upper bound with exponent below 1/4 (the $1000). - <strong>F</strong>
+— the false side: the excess h(N) − √N unbounded (kills the strong form
+√N + O(1)), via Singer-set gaps. - <strong>I</strong> — an instrument or
+eye to build. - <strong>M</strong> — method, controls or hygiene for the
+work itself. - <strong>·</strong> — no direct transfer found on this
+read (kept, with the reason, so it can be revisited).</p>
+<p>Translation used throughout: a ruler is a set of marks; a window
+(“bubble”) is a restriction; the two books are E⁻ (connection energy,
+from HH* − H<em>H) and E⁺ (its opposite, from H² − H</em>²) on a fixed
+budget; the offset is a log-odds across a cut; the Singer set’s
+multiplier orbit is a group of phase turns; Frobenius (doubling for q =
+2^m) is a symmetry of that orbit.</p>
+<p>Today’s state these notes are aimed at (from the builder/breaker
+rounds): pair counts and every even average over both walls are blind
+(they depend only on the difference multiset); push equals pull exactly
+on average; the signed flow is third order and flips in the mirror; the
+Erdős–Turán N^{1/4} error is exactly Cauchy–Schwarz slack; the Singer
+lower side reduces, at third order, to one sum S(h) measured at
+square-root size; the doubling fixed point explains why powers of two
+make the best rulers.</p>
+<hr />
+<h2
+id="stratum-positivity-gram-matrices-and-bounds-b1b5-b21b23-b28-b32-b54-b60-b85-b91-b123-b129-b210b211">Stratum:
+positivity, Gram matrices and bounds (B1–B5, B21–B23, B28, B32, B54,
+B60, B85, B91, B123, B129, B210–B211)</h2>
+<ul>
+<li><strong>B1</strong> (curvature cannot exceed what the metric
+affords; Cauchy–Schwarz on a 2×2 Gram). <strong>T, M.</strong> The
+Erdős–Turán bound <em>is</em> a Cauchy–Schwarz on window counts. B1 says
+the bound inherits its hypothesis (definiteness). Note: any improvement
+must either find a quantity the Gram misses or work where the pairing is
+not definite.</li>
+<li><strong>B2</strong> (normality is exactly commutation of symmetric
+and skew parts). <strong>I.</strong> Split the ruler’s window operator
+into symmetric and skew parts: the skew part is the directed
+(left-vs-right) flow, exactly the signed flow found today. Its
+commutator with the symmetric part is the non-normality that a symmetric
+average cannot see.</li>
+<li><strong>B3</strong> (rigidity diverges as the fourth power near the
+wall). <strong>·</strong> Gram-eigenvalue scaling; possible use only if
+a ruler Gram (distance-pattern overlaps) is built and taken toward
+degeneracy.</li>
+<li><strong>B4</strong> (one metric or five coincidences; audit where
+the square arrives). <strong>M.</strong> Same audit applies to every
+“square” in the window argument: in Erdős–Turán the square enters at the
+Cauchy–Schwarz step. Audit that step first.</li>
+<li><strong>B5</strong> (without a boundary there is no list to count).
+<strong>T, F.</strong> A window is a boundary; with no cut every count
+is trivial. This is why everything lives in the wall terms (EDGE, LAG,
+INTERIOR ledger).</li>
+<li><strong>B21</strong> (P² + V² + E² = 1; the census as third face).
+<strong>I.</strong> For a window: predictability (which side holds more
+marks), visibility (overlap), entanglement (shared across the wall). A
+three-way split of the wall budget; compare with B190.</li>
+<li><strong>B22</strong> (leakage out of a channel is the capacity:
+Σ|⟨m|E|n⟩|² = ‖QEΠ‖²). <strong>T.</strong> This is the exact form of
+“weight between” ‖PH(1−P)‖². For a window P and a ruler operator H, the
+leakage is the cross-wall pair weight — measured today as blind when
+averaged evenly; B22 says it is the whole capacity, so the Sidon
+information must be in <em>which</em> pairs leak (B206, B197).</li>
+<li><strong>B23</strong> (the bound breaks at any non-Hermiticity).
+<strong>T.</strong> Strong lead: Erdős–Turán is a bound of the B1 type.
+If the ruler’s window operator is made non-Hermitian (directed: forward
+lags only), the two-band saturation fails and the bound changes. Test
+the directed (one-way) window operator in place of the symmetric
+one.</li>
+<li><strong>B28</strong> (works for mixed states: Bures–Fisher Gram).
+<strong>·</strong> Allows noisy/weighted window states; no direct need
+yet.</li>
+<li><strong>B32</strong> (two-band case saturates the bound).
+<strong>T.</strong> If the window question reduces to two bands (inside
+/ outside), it sits <em>on</em> the bound with no slack — matches
+“Erdős–Turán is tight at the Cauchy–Schwarz step only when window counts
+are constant”. Slack needs more than two bands: split the outside into
+near-wall and far.</li>
+<li><strong>B54</strong> (three nested ways for a bound to fail).
+<strong>M.</strong> Classify any new certificate’s failure: licence
+lapse, metric degeneracy, or coalescence. Use when a new bound
+breaks.</li>
+<li><strong>B60</strong> (saturation flags hidden rank-one structure).
+<strong>T, I.</strong> Erdős–Turán is saturated only by “uniform window
+counts”. Its equality case is a rank-one structure; finding which
+rank-one structure near-extremal rulers approach is a concrete question
+(perfect difference sets are the rank-one case).</li>
+<li><strong>B85</strong> (real part of a rank-one complex form is never
+definite). <strong>T.</strong> The real part of a complex window form
+(cos and sin of a phase) has determinant minus a square: one real + one
+imaginary probe gives an indefinite form. Use: pair a cosine probe with
+a sine probe to escape the positivity barrier.</li>
+<li><strong>B91</strong> (the licence lapses before the metric
+degenerates). <strong>T.</strong> There is a band of parameters where
+the metric exists but does not license its curvature. Analogue to look
+for: windows where the variance bound holds but the cross-wall term is
+no longer controlled.</li>
+<li><strong>B123</strong> (leave orthogonal projectors and the overlap
+can exceed the rank). <strong>T — important.</strong> The positivity cap
+is a property of self-adjointness, not of idempotence. The Fejér barrier
+(positivity alone cannot beat N^{1/4}) is a self-adjoint statement; an
+oblique (non-orthogonal) window projector is not bound by it. Concrete
+test: oblique window projectors on the ruler.</li>
+<li><strong>B129</strong> (which-path knowledge and visibility are two
+entries of one Gram). <strong>I.</strong> Two walls of a window as two
+paths: visibility = overlap of left and right wall content,
+distinguishability = its determinant. Push/pull as which-path.</li>
+<li><strong>B210</strong> (without self-adjointness the bound fails and
+S stops being a norm). <strong>T, M.</strong> Same lesson as B123, with
+the warning: off the orthogonal locus the census is no longer a norm.
+Any oblique-window certificate must be re-proved, not imported.</li>
+<li><strong>B211</strong> (off the orthogonal locus there is no quarter
+bound). <strong>T, M.</strong> Same: ν(1−ν) ≤ 1/4 is an orthogonality
+fact. Use as the guard rail when testing oblique windows.</li>
+</ul>
+<h2
+id="stratum-normality-books-and-connection-energy-b12-b38-b64-b84-b137-b183b195-b200b203-b206">Stratum:
+normality, books and connection energy (B12, B38, B64, B84, B137,
+B183–B195, B200–B203, B206)</h2>
+<ul>
+<li><strong>B12</strong> (entropy production is exported misalignment;
+total paid = initial departure from normality). <strong>I.</strong> A
+relaxation flow on a ruler’s operator would drain its non-normality; the
+total drained is a single number per ruler. Candidate invariant to
+compare Sidon vs random.</li>
+<li><strong>B38</strong> (the flow is isospectral; relaxes to a normal
+operator with the same spectrum). <strong>I, M.</strong> Separates
+spectral data (blind: difference multiset) from non-normal data
+(positional). Everything spectral is homometric-blind; the departure
+from normality is not necessarily.</li>
+<li><strong>B64</strong> (departure from normality = stress = principal
+angle between image and coimage). <strong>I.</strong> For the window
+operator, the image/coimage angle is a positional reading. Cheap
+eye.</li>
+<li><strong>B84</strong> (skew sector generates non-normality, leaves
+eigenvalues fixed to first order). <strong>T, I.</strong> The directed
+(skew) part of the ruler operator moves no eigenvalue at first order —
+so pair statistics cannot see it — but grows non-normality linearly.
+That is precisely the “invisible to pair counts, visible at third order”
+pattern found today.</li>
+<li><strong>B137</strong> (non-normality is connection energy on a
+graph). <strong>I.</strong> Put each window (or each mark) on a graph
+vertex with transports along shifts; the self-commutator becomes an edge
+energy. This is the cleanest way to make “weight between” a graph
+quantity on rulers.</li>
+<li><strong>B183</strong> (the opposite book: anti-parallel field).
+<strong>I.</strong> Measured today: at reach ≤ half the window E⁺ ≡ 0.
+The opposite only counts flow that crosses the whole bubble.</li>
+<li><strong>B184</strong> (two books = halves of one product; fixed
+budget; difference is the indefinite trace form Re Tr X²). <strong>T —
+important.</strong> The only signed (non-positive) certificate in the
+toolkit. The Fejér barrier binds positive certificates; the book
+<em>difference</em> is not positive. Test E⁻ − E⁺ as a certificate.</li>
+<li><strong>B185</strong> (both books are Born sums over the transport).
+<strong>I.</strong> Writes each book as a sum of transition
+probabilities between eigenstates at the two ends: a probabilistic
+reading of push and pull.</li>
+<li><strong>B186</strong> (sector flip is a quarter turn that swaps the
+halves). <strong>I.</strong> Inside vs outside the window as two
+sectors: multiplying by the sector sign swaps the books exactly.
+Explains the measured symmetry push = pull; the shortfall 2Tr B² is the
+inside-only coupling.</li>
+<li><strong>B187</strong> (odd loops frustrate the opposite; the double
+cover holds both books). <strong>F, I.</strong> Odd cycles matter. For
+Singer sets mod v = q²+q+1 (odd), the multiplier group has odd-order
+pieces; parity of loops in the orbit graph decides which book can
+vanish.</li>
+<li><strong>B188</strong> (balancing both books on an odd loop needs a
+third dimension; pentagon reaches √5). <strong>I.</strong>
+Three-dimensionality is what an odd cycle needs: again, three-point
+data.</li>
+<li><strong>B189</strong> (one scalar edge is one reflecting step; E⁻/E⁺
+= Γ²). <strong>I.</strong> For two adjacent gaps g_i, g_j as a scalar
+edge: Γ = (g_i − g_j)/(g_i + g_j). A ruler is a chain of reflecting
+steps; its gap sequence is a ladder of reflection coefficients.</li>
+<li><strong>B190</strong> (P² + V² + L² = 1 per edge).
+<strong>I.</strong> Each pair of adjacent gaps gets a predictability,
+visibility and concurrence. A per-edge eye on gap sequences.</li>
+<li><strong>B191</strong> (a constant is invisible to the connection
+energy; the opposite records it). <strong>I.</strong> Uniform density is
+invisible to E⁻ and costs E⁺. A ruler’s mean density goes into E⁺ only;
+subtracting it isolates positional structure.</li>
+<li><strong>B192</strong> (the opposite has a gap exactly when every
+component holds an odd cycle). <strong>F.</strong> On the Singer orbit
+graph, odd cycles decide whether the opposite book has a floor. Check
+the cycle structure of the multiplier action.</li>
+<li><strong>B193</strong> (on an odd ring the two books take turns and
+cut worst frustration to a quarter). <strong>F.</strong> Singer residues
+on the circle mod an odd v: whatever frustrates one book frees the
+other. A quantitative quarter-floor to test on dilates.</li>
+<li><strong>B194</strong> (one loop never frustrates; two incompatible
+loops do). <strong>F, T.</strong> Frustration needs two non-commuting
+holonomies. For Singer sets: the two loops are the cyclic shift and the
+multiplier (dilation); they do not commute. This is the structural
+reason dilates and translates together carry information neither has
+alone.</li>
+<li><strong>B195</strong> (the two ends of one zeta pencil are the two
+books; double cover zeta = ζ(u)ζ(−u)). <strong>F.</strong> Zeta of the
+orbit graph at u = ±1 gives the two books. A route to bring Singer-set
+spectral data into book form.</li>
+<li><strong>B200</strong> (Koide as balanced centered books on one
+plane). <strong>·</strong> Mass relation; the “balance fixes the cone,
+not the point; the cubic invariant stays free” lesson transfers as
+B197.</li>
+<li><strong>B201</strong> (along relaxation both books fall; total
+drained = departure from normality). <strong>I.</strong> Same as B12,
+both books.</li>
+<li><strong>B202</strong> (both books are blind to direction; the
+resolvent is not). <strong>T, I — important.</strong> Exactly today’s
+finding: push equals pull, symmetric averages are blind. Direction needs
+the resolvent. Concrete eye: the one-way window resolvent’s off-diagonal
+transfer (left→right minus right→left).</li>
+<li><strong>B203</strong> (book ratios fix the route; signs fix the
+endpoint). <strong>I.</strong> On a gap chain, |rapidities| sum to route
+length, signed sum to endpoint; difference = 4 × the smaller of
+forward/backward totals. A ruler’s gap sequence read as rapidities:
+route vs endpoint is a mirror-sensitive reading.</li>
+<li><strong>B206</strong> (three overlaps of two subspaces; books see
+only the mean; loop orientation needs the Bargmann phase). <strong>T, I
+— important.</strong> The precise third-order object: Tr(P₀P₁P₂) for
+three marks. Modulus is mirror-even, phase is orientation. Today’s
+order-3 signed flow is of this kind. Build the Bargmann eye on mark
+triples.</li>
+</ul>
+<h2
+id="stratum-walls-jordan-blocks-and-exceptional-points-b9-b13-b26-b35-b41-b44-b57-b70-b73-b78b79-b87-b90-b122-b140-b145-b167-b173-b177b178-b199">Stratum:
+walls, Jordan blocks and exceptional points (B9, B13, B26, B35, B41,
+B44, B57, B70, B73, B78–B79, B87, B90, B122, B140, B145, B167, B173,
+B177–B178, B199)</h2>
+<ul>
+<li><strong>B9</strong> (around a defect the winding survives, not
+spectral flow). <strong>I.</strong> Around a gap in the ruler, a phase
+winding (of e^{2πi a x}) is the stable record; counts are not.</li>
+<li><strong>B13</strong> (going around swaps the pair; twice restores).
+<strong>F.</strong> The multiplier orbit is a loop; a fixed point
+(doubling) is where the loop returns. Swap structure of dilates around
+the Frobenius fixed point.</li>
+<li><strong>B26</strong> (coalescence alone is not enough; test by κ ∝
+δ^(−1/2)). <strong>M.</strong> Distinguish “two gaps coincide” from a
+genuinely defective configuration.</li>
+<li><strong>B35</strong> (phase crosses what amplitude cannot; the block
+projector holds through a collision). <strong>T, F, I.</strong> “When
+amplitude fails, switch to phase”: measured today, magnitudes are
+constant on the multiplier orbit (blind to which dilate is best), phases
+are not. Use block (contour) projectors over clusters of marks instead
+of individual marks.</li>
+<li><strong>B41</strong> (a wave born at a defective collision; contour
+ledger exact through it). <strong>·</strong> Physics instance; the
+contour-ledger tool is B78.</li>
+<li><strong>B44</strong> (a small defective block drives the large one:
+transient growth lifts). <strong>T.</strong> A local defect in a ruler
+(a short gap pair, a packed end) can lift to a global effect. Matches
+the shortest-window end law: a small end structure controls window
+behaviour.</li>
+<li><strong>B57</strong> (zero length and still moving, once
+self-adjointness is dropped). <strong>T.</strong> Oblique windows can
+move with zero metric length — a direction the positive bound never
+charges.</li>
+<li><strong>B70</strong> (two null-space questions: diabolical vs
+exceptional). <strong>M.</strong> When a gap closes, ask whether the
+multiplicity is kept (linear splitting) or lost (square-root splitting).
+Applies to near-coincident differences in near-Sidon sets.</li>
+<li><strong>B73</strong> (an exponent derived, not fitted: Petermann).
+<strong>M.</strong> The rule for every exponent today (log vs power
+growth of the excess): derive the exponent’s parts before fitting.</li>
+<li><strong>B78</strong> (one contour, any function, no eigenvectors:
+Riesz–Dunford). <strong>F, I.</strong> Jeromie’s Dunford contour.
+Today’s assessment: on primes it reproduces Perron/RH √x limits; on
+rulers, a contour around a cluster of window eigenvalues gives block
+projectors that survive Jordan blocks. Use for windows, not for
+primes.</li>
+<li><strong>B79</strong> (when the vector is unavailable, take the phase
+of a scalar: winding of a discriminant). <strong>F, I.</strong> For
+Singer dilates, a scalar built from the set (e.g. a character sum) and
+its winding around the orbit is an integer record defined where
+individual marks are not.</li>
+<li><strong>B87</strong> (a symmetry that forbids linear coupling makes
+the degeneracy quadratic). <strong>F.</strong> At the doubling fixed
+point the symmetry forbids certain configurations (even positions
+forced): the measured fixed-point gap law 2p/(p−1) is a “symmetry fixes
+the order” statement.</li>
+<li><strong>B90</strong> (clock exponent n/2 says whether a system is
+open). <strong>·</strong> No ruler clock defined yet.</li>
+<li><strong>B122</strong> (a Jordan block grows before it decays exactly
+when κ &gt; 2). <strong>I.</strong> The threshold κ = 2 appears in B199
+too; any 2×2 transfer for adjacent gaps can be read through it.</li>
+<li><strong>B140</strong> (projector Lipschitz while the gap holds;
+eigenvectors need not be). <strong>M.</strong> Use cluster projectors,
+not single marks, for stability of eyes.</li>
+<li><strong>B145</strong> (pseudospectrum of a coupled block bulges like
+√(ε|μ|)). <strong>I.</strong> Sensitivity of a window operator to a
+one-mark change grows like a square root: a predicted fragility scale
+for near-extremal rulers.</li>
+<li><strong>B167</strong> (dynamo wave born at an EP).
+<strong>·</strong> Physics instance.</li>
+<li><strong>B173</strong> (Majorana stars fix Jordan form).
+<strong>·</strong> No transfer found.</li>
+<li><strong>B177</strong> (ISCO as a Jordan block where force reaches
+the inverse cube). <strong>·</strong> Physics; see B170/B199 for the
+shared wall.</li>
+<li><strong>B178</strong> (climb or swap: how loops permute a family of
+EPs). <strong>F.</strong> Loops around several fixed points of the
+multiplier group: do they swap separate pairs or climb? Classifies
+Frobenius orbits of gaps.</li>
+<li><strong>B199</strong> (one wall where the trace form vanishes: T² =
+½Tr(T²)I). <strong>I.</strong> Every traceless 2×2 transfer
+(adjacent-gap transfer matrix) sits on one of three sides of this wall.
+A cheap classifier for gap pairs.</li>
+</ul>
+<h2
+id="stratum-cuts-census-offsets-entropy-b6-b16b18-b133-b141-b151b154-b176-b204b205">Stratum:
+cuts, census, offsets, entropy (B6, B16–B18, B133, B141, B151–B154,
+B176, B204–B205)</h2>
+<ul>
+<li><strong>B6</strong> (entropy = membership ambiguity of boundary
+channels). <strong>I.</strong> Marks near a window wall are “ambiguous
+channels”; a window-entropy built from fractional membership of marks
+within a smoothing width.</li>
+<li><strong>B16</strong> (a direction costs one channel; resolution
+costs 2 log(1/sin δ)). <strong>T.</strong> Each distinct difference is a
+“direction”; a Sidon set uses each once. Capacity counting is the
+Erdős–Turán count; B16’s logarithm is the depth cost — a possible source
+of a log factor.</li>
+<li><strong>B17</strong> (overflow builds the wall it overflows).
+<strong>T.</strong> Crowd more differences through a window than it can
+carry and a coarse subspace survives: the window’s rank caps the
+distinct pairs it can hold.</li>
+<li><strong>B18</strong> (a capped capacity forces full dimension;
+deficit ≤ log(capacity)/depth). <strong>T — candidate.</strong> A
+Kakeya-type capacity argument: demand (distinct differences) against a
+capped capacity (window counts) gives a dimension statement with a
+logarithmic deficit. Jeromie’s Kakeya “tail controls the tip” idea for
+Erdős 30 lives here. Worth a direct attempt: state the ruler
+version.</li>
+<li><strong>B133</strong> (C_A − C_A² = BB†; the off-diagonal block
+counts mixed channels). <strong>T, I.</strong> Restrict the ruler’s
+projector to a window: ν(1 − ν) = cross-wall leakage, exactly. The
+number of genuinely shared channels is bounded by the cut’s Frobenius
+norm. The exact algebra of the bubble wall.</li>
+<li><strong>B141</strong> (a gapped census obeys an area law).
+<strong>·/F.</strong> If a ruler’s window census followed an area law
+(flat in window length), that is “regularity”; the measured interior
+Fano factor fixed to three digits fits this.</li>
+<li><strong>B151</strong> (offset = log-odds of empty against full).
+<strong>F — important.</strong> An empty window is exactly the “empty”
+event: the offset of a window region is log P(empty)/P(full). For the
+Singer lower side, the object is the probability that a long window is
+empty across dilates — the offset is that quantity directly.</li>
+<li><strong>B152</strong> (a particle–hole symmetry pins the offset at
+zero). <strong>F.</strong> A symmetry (here Frobenius / doubling) pins a
+value. The fixed-point gap is pinned by the doubling symmetry; B152 is
+the same mechanism.</li>
+<li><strong>B153</strong> (offset is a rapidity, τ = 2 artanh a).
+<strong>I.</strong> Window asymmetries compose as rapidities: push/pull
+asymmetry a = (push − pull)/(push + pull), offset 2 artanh a.</li>
+<li><strong>B154</strong> (one temperature iff the entanglement
+Hamiltonian is the physical one plus a constant). <strong>·</strong> No
+ruler Hamiltonian defined.</li>
+<li><strong>B176</strong> (outside half of a pair is thermal and blind
+to the pair’s phase). <strong>T.</strong> A marginal is blind to
+correlation phase: the window marginal (counts) cannot see the triple
+phase. Same lesson as B108/B206.</li>
+<li><strong>B204</strong> (the boundary sets the offset’s sign; it flips
+when the two residuals trade places). <strong>I.</strong> Matched today:
+adding one mark changes the energy by 2k + 1 − g_new (record event law).
+B204 adds the sign-flip condition: track when the two end residuals
+trade places.</li>
+<li><strong>B205</strong> (Rice–Mele vs Kitaev opposite chains).
+<strong>·</strong> Physics instance.</li>
+</ul>
+<h2
+id="stratum-transport-recurrences-products-zeta-b8-b11-b24b25-b69-b81b82-b92b93-b134b136-b148b149-b196b198">Stratum:
+transport, recurrences, products, zeta (B8, B11, B24–B25, B69, B81–B82,
+B92–B93, B134–B136, B148–B149, B196–B198)</h2>
+<ul>
+<li><strong>B8</strong> (a spectral question becomes a lattice-distance
+question). <strong>F.</strong> Gap of a Singer dilate ↔︎ distance of a
+point to a lattice: the largest gap across the orbit is a “how close
+does the orbit come to the lattice” question.</li>
+<li><strong>B11</strong> (volume = sum of dilogarithms; arithmetic field
+decides relations). <strong>·</strong> No transfer found.</li>
+<li><strong>B24</strong> (gaps cancel in the ledger; ledger keeps
+products) / <strong>B25</strong> (gaps belong to the susceptibility).
+<strong>M.</strong> Two different quantities: a log-det over windows
+keeps products; a susceptibility keeps inverse gaps. Choose which one a
+ruler eye is.</li>
+<li><strong>B69</strong> (a gap predicts a rate and picks the route).
+<strong>I.</strong> Ratio of top singular values of a ruler transfer
+product predicts collapse rate; cheap.</li>
+<li><strong>B81</strong> (transport flat; bundle keeps curvature) /
+<strong>B82</strong> (recessive constant crosses the collision).
+<strong>·</strong> Transport instances.</li>
+<li><strong>B92</strong> (the determinant discards exactly one wrap).
+<strong>F.</strong> Windings lost by a determinant: a log-det of a
+window forgets whole turns. For Singer character sums, the integer wrap
+is extra information.</li>
+<li><strong>B93</strong> (a branch condition is not a positivity
+condition). <strong>T.</strong> Eta-type counts depend on a cut ray, not
+positivity: a non-positive certificate route.</li>
+<li><strong>B134</strong> (a gapped Gram limit selects a line; minimal
+solution). <strong>F.</strong> With B196: the minimal solution of a
+three-term recurrence is selected by the transport. Recurrence form of
+the triple sum.</li>
+<li><strong>B135</strong> (dual transport conserves the pairing).
+<strong>·</strong></li>
+<li><strong>B136</strong> (eigenline curvature from the spectrum; bands
+sum to zero). <strong>·</strong></li>
+<li><strong>B148</strong> (under a tensor product the misses multiply).
+<strong>F.</strong> Product constructions (Bose × Singer, CRT/Ruzsa
+products): non-normality/overlap multiplies under products. Relevant to
+Ruzsa’s product Sidon sets.</li>
+<li><strong>B149</strong> (Apéry inside Catalan). <strong>·</strong>
+Tested by Open Math as a Sidon price ladder; failed that way.</li>
+<li><strong>B196</strong> (a zeta zero leaves the circle exactly when
+its prime-trace recurrence has a minimal solution; Ramanujan bound).
+<strong>F — central.</strong> The third rung of the lower side is a
+Ramanujan-bound statement: max|S(h)| ≈ 6–7·q^{1.5} is square-root
+cancellation. Tool: Deligne–Katz on the character sum over F_{q³}. Sent
+to the false-side builder.</li>
+<li><strong>B197</strong> (the triangle’s first prime keeps the cubic
+record both books erase). <strong>T, F — central.</strong> Books are
+quadratic and blind; the cubic invariant on the primitive triangle
+carries what they erase. This is the third-order joint data all three
+team records name.</li>
+<li><strong>B198</strong> (at a good prime the Frobenius edge keeps a_p²
+and erases its sign; the twist keeps it). <strong>F.</strong> Frobenius
+again: a sign that the plain edge loses is kept by the twisted edge. For
+Singer sets, the Frobenius (multiplier p) action and its “twist” (−1
+times it) may separate dilates the plain orbit merges.</li>
+</ul>
+<h2
+id="stratum-refraction-smith-chart-echoes-and-ladders-b4-b30-b39-b74-b96b102-b189-b207">Stratum:
+refraction, Smith chart, echoes and ladders (B4, B30, B39, B74,
+B96–B102, B189, B207)</h2>
+<ul>
+<li><strong>B30</strong> (refraction is kinematics: R sin²θ conserved).
+<strong>·/I.</strong> A conserved quantity across an interface; a ruler
+analogue needs a “stiffness” per region (local density).</li>
+<li><strong>B39</strong> (past the critical angle nothing gets through).
+<strong>T.</strong> If local density jumps (packed end then hole), some
+lag directions cannot cross the interface: a total-internal-reflection
+reading of “unused short lags” (LAG term).</li>
+<li><strong>B74</strong> (a degenerate stratum repels).
+<strong>T.</strong> Paths aimed at a degenerate region turn back before
+reaching it: near-extremal rulers avoid configurations that would force
+repeated differences. Qualitative.</li>
+<li><strong>B96</strong> (the gap between the rails is the supply).
+<strong>I.</strong> Ruler and its mirror as the two rails (Open Math
+read this: their product is the difference book). The supply is the
+difference between rails — the mirror-odd (orientation) part.</li>
+<li><strong>B97</strong> (a threshold ratio is a Smith coordinate: Γ =
+tanh(τ/2)). <strong>I.</strong> Adjacent gap ratio r = g_{i+1}/g_i as a
+Smith coordinate. A gap sequence becomes a walk on the Smith disk.</li>
+<li><strong>B98</strong> (atom and film share an addition law: (a +
+x)/(1 + ax)). <strong>F — important.</strong> The doubling fixed point:
+front push (halved density) and the forced echo at 2b compose like a
+reflection and its echo. Map the measured push/echo law onto this
+addition law.</li>
+<li><strong>B99</strong> (a shell wall splits into two contributions).
+<strong>F.</strong> Split the fixed-point gap into a “shell” part
+(symmetry-forced) and a “screening” part (Sidon-specific). Matches the
+breaker’s question: which part of the gap is symmetry, which is
+Sidon.</li>
+<li><strong>B100</strong> (an echo’s sign is decided by a circle through
+the origin). <strong>F — important.</strong> Two echoes of equal size
+can fall on opposite sides: measured today, the echo wins half the time
+(0.496, 0.498). B100’s circle gives the exact condition for which
+side.</li>
+<li><strong>B101</strong> (thin end as a shunt with a reference plane).
+<strong>T.</strong> A thin packed end of a ruler as a first-order shunt;
+the reference plane (which end the window is measured from) changes the
+subtraction term. Matches the edge (EDGE) term of the ledger.</li>
+<li><strong>B102</strong> (ratios need an anchor). <strong>M.</strong>
+Gap ratios recover the ruler only with one absolute anchor (one gap or
+the span).</li>
+<li><strong>B207</strong> (doubled slice as two books of one scalar
+edge; inversion swaps the books). <strong>F.</strong> Inversion ρ ↦ a²/ρ
+swaps the books. On Singer sets, the multiplier −1 (mirror) and the
+doubling map are inversions of the orbit; their fixed points are where
+the books swap.</li>
+</ul>
+<h2
+id="stratum-permutations-cocycles-ledgers-b94b95-b105-b116b117-b146b147-b159">Stratum:
+permutations, cocycles, ledgers (B94–B95, B105, B116–B117, B146–B147,
+B159)</h2>
+<ul>
+<li><strong>B94</strong> (a Lipschitz ledger cannot mark a wall).
+<strong>T — warning.</strong> Any eye that changes by O(1) per moved
+mark, normalised, tends to zero with the defect. Many smooth window
+statistics are of this kind; a wall-marking certificate must be
+non-Lipschitz (or third order).</li>
+<li><strong>B95</strong> (the threshold profile reads the cycle type).
+<strong>F.</strong> The multiplier action on Singer residues is a
+permutation; its cycle type (orbits under doubling, Frobenius) is
+readable by a threshold profile. Directly relevant to the fixed-point
+mechanism.</li>
+<li><strong>B105</strong> (discarded products return as an associator).
+<strong>I.</strong> Window truncation as a projection P: the discarded
+parts re-enter. Explains why a window-local count misses cross-wall
+pairs and what must be carried.</li>
+<li><strong>B116</strong> (a permutation count is a projector distance;
+L² keeps cycle structure). <strong>F.</strong> Distance between a Singer
+set and its dilate as a projector distance; principal angles keep how
+the moved points are grouped (orbits) — more than the count.</li>
+<li><strong>B117</strong> (swaps are the extremal shuffle).
+<strong>F.</strong> Involutions (the mirror, multiplier −1) are
+extremal; longer cycles (doubling orbits) sit strictly inside.</li>
+<li><strong>B146</strong> (permutation coboundary constant k/3; Sym(3)
+triangles). <strong>T, F.</strong> Jeromie’s coboundary result: the
+extremal cochains live on triangles carrying three transpositions.
+Triangle (three-point) structure again; the star-gauge averaging
+argument (each triangle counted three times) is a template for averaging
+over a mark’s star of differences.</li>
+<li><strong>B147</strong> (cycle entropy deficit scales to 2ζ(3)).
+<strong>·</strong></li>
+<li><strong>B159</strong> (a path ledger is a potential iff every loop
+is silent). <strong>T.</strong> A ruler is a coboundary on the complete
+graph (positions are potentials; differences are the ledger). Sidon =
+every difference appears once. Triangle-closure certificates (proposed,
+untested in the Drive) come from here.</li>
+</ul>
+<h2
+id="stratum-probes-response-and-finite-certification-b103b104-b126b127-b130b132-b161">Stratum:
+probes, response and finite certification (B103–B104, B126–B127,
+B130–B132, B161)</h2>
+<ul>
+<li><strong>B103</strong> (three cumulants recover three transmissions).
+<strong>I.</strong> The first three window-count cumulants recover three
+“channel” parameters; third cumulant breaks the ambiguity the first two
+leave. Again: order 3 is where the information is.</li>
+<li><strong>B104</strong> (silence certified by finitely many moments;
+Cayley–Hamilton). <strong>F — important.</strong> The moment-order
+question at q = 64 (order 11 reaches the log threshold, 19 the true
+gap): B104 says a q-dimensional hidden block is decided by its first q
+moments. For the multiplier-orbit average, the needed order is bounded
+by the dimension of the relevant block. A route to bound the moment
+order.</li>
+<li><strong>B126</strong> (selected trace-log answers every source
+probe; finitely many fix it). <strong>I.</strong> Probing a window
+record with rank-one sources recovers it entry by entry; a probe design
+for window operators.</li>
+<li><strong>B127</strong> (regularised response caps at 1/η, saturates
+only on a kernel). <strong>M.</strong> Use as the regulariser rule when
+inverting window Gram matrices.</li>
+<li><strong>B130–B131</strong> (response and metric share a null space;
+two readings bound the metric). <strong>·</strong> Optical; the “two
+readings bound from both sides” pattern could bound a window variance
+from two window lengths.</li>
+<li><strong>B132</strong> (a probe set either certifies the target or
+leaves an invisible perturbation). <strong>T — important.</strong>
+Exactly the homometric lesson: if the target functional is not in the
+span of the probes, an invisible perturbation exists. For Erdős 30:
+pair-count probes leave the homometric perturbation invisible; any
+certificate must have the target in the span of its probes. A test to
+run on every proposed certificate.</li>
+<li><strong>B161</strong> (a hidden difference shows as a finite return;
+d_T² − 1 derivatives suffice). <strong>F, T.</strong> Two configurations
+with identical present readings become distinguishable at a finite
+order. Homometric pairs are separated at order 3; B161 gives the finite
+bound on how far one must go.</li>
+</ul>
+<h2
+id="stratum-dynamics-delay-memory-b10-b20-b108-b110-b162-b168b169-b182">Stratum:
+dynamics, delay, memory (B10, B20, B108, B110, B162, B168–B169,
+B182)</h2>
+<ul>
+<li><strong>B10</strong> (memory stored in the moduli space).
+<strong>·</strong></li>
+<li><strong>B20</strong> (some questions are closed to their own
+instrument). <strong>M — important.</strong> Two parameters through the
+same exponential: no counting precision separates them. The T2 question
+(log vs small power growth of the excess) may be exactly this: with
+growth data alone, (ln N)^c and N^ε trade off; change the measurement
+(e.g. measure a derivative or a second family) rather than buy more
+data.</li>
+<li><strong>B108</strong> (same local record, opposite futures).
+<strong>T.</strong> Identical local density (window counts) with
+opposite correlation phases. The homometric pair is a ruler instance;
+the memory arrow is a “future” reading.</li>
+<li><strong>B110</strong> (a silent direction can change the next
+response). <strong>T.</strong> A change invisible at first order (pair
+counts) changes the response at the next order. Same pattern as B84 and
+B161.</li>
+<li><strong>B162</strong> (entropy produced = correlation built + heat
+exported). <strong>·</strong></li>
+<li><strong>B168–B169</strong> (a constant fit to an evolving target
+overshoots; no counting precision separates the parameters).
+<strong>M.</strong> Applies to fitting the excess growth law across
+record rulers built by different methods (the “target” changes between
+Singer, Bose, affine-minimised records).</li>
+<li><strong>B182</strong> (delay is not trapping). <strong>F.</strong> A
+slow return and no return are indistinguishable at finite size: a gap
+that looks logarithmic at q ≤ 4096 may be “slow growth” or “bounded”.
+Use as a caution on the rising-ratio data.</li>
+</ul>
+<h2
+id="stratum-geometry-of-shape-spaces-rigidity-folds-b34-b36-b47-b66b67-b88-b115-b121-b155b156-b171b172-b179b181">Stratum:
+geometry of shape spaces, rigidity, folds (B34, B36, B47, B66–B67, B88,
+B115, B121, B155–B156, B171–B172, B179–B181)</h2>
+<ul>
+<li><strong>B36</strong> (one fold read three ways; signed amplitude
+resolves it). <strong>I.</strong> Read through a square, a fold looks
+like three failures. Ruler analogue: differences are a “squared” reading
+of positions (the difference multiset loses orientation); the signed
+amplitude is the position itself.</li>
+<li><strong>B66</strong> (the wall is branched, and squareness is why;
+det X survives as a covering datum). <strong>T — important.</strong> The
+Gram (difference) data is the square of the configuration; the sign of
+the orientation survives as a two-sheeted cover. Homometric pairs and
+mirrors are the two sheets. Any positional certificate is a function on
+the cover, not on the Gram.</li>
+<li><strong>B67</strong> (a record that is a group element: holonomy
+grows with area). <strong>I.</strong> A loop of window positions lifts
+with a rotation proportional to enclosed area: a geometric-phase eye on
+the slide.</li>
+<li><strong>B115</strong> (three distances lose orientation).
+<strong>T.</strong> Today’s homometric blindness, in its smallest
+form.</li>
+<li><strong>B172</strong> (the cover keeps a sign the Gram observer
+cannot see). <strong>T.</strong> Same as B66.</li>
+<li><strong>B180</strong> (Fisher information = 8 × shape kinetic
+energy). <strong>·</strong></li>
+<li><strong>B34, B47, B88, B121, B155, B156, B171, B179, B181.</strong>
+<strong>·</strong> Body-problem specifics; the shared lessons are B36,
+B66, B172.</li>
+</ul>
+<h2
+id="stratum-dimension-packing-and-composition-b37-b58-b77-b138-b212">Stratum:
+dimension, packing and composition (B37, B58, B77, B138, B212)</h2>
+<ul>
+<li><strong>B37</strong> (finite count makes it finite).
+<strong>·</strong></li>
+<li><strong>B58</strong> (a collective cone exceeds its parts: joining
+is subadditive). <strong>T.</strong> Two blocks joined at a seam carry
+less obstruction than apart (Schur complement). For rulers: B212 says
+capacities of copies do not add; B58 says the joined obstruction is
+smaller. A two-block (left half / right half) Schur decomposition of the
+ruler’s window Gram.</li>
+<li><strong>B77</strong> (the dictionary’s extremal limit is a packing
+number). <strong>T, M.</strong> A threshold statement is safe; the exact
+extremal number rests on records still moving. h(N) is a packing number;
+bounds safe, exact values move.</li>
+<li><strong>B138</strong> (join edges force thickness three).
+<strong>·</strong> Graph thickness; a counting-by-triangle-free-subgraph
+template only.</li>
+<li><strong>B212</strong> (one system’s budget is many systems’ law;
+copies do not compose independently). <strong>F, M.</strong> Confirmed
+today: unions of doubling orbits (not Sidon) beat Singer on best excess.
+A square-root noise envelope needs a null model: the random-Sidon
+baseline the breaker built.</li>
+</ul>
+<h2
+id="stratum-physics-instances-with-no-ruler-transfer-found-on-this-read">Stratum:
+physics instances with no ruler transfer found on this read</h2>
+<p>B14, B19, B27, B29, B31 (change has only one place to go — note:
+[W,Π] lives between subspaces; this is B22 again and transfers there),
+B33, B40, B42 (interlacing keeps the interior real — possible use for
+window Gram eigenvalues), B43, B45, B46 (the failure to close is the
+mechanism — the projection defect h²V² feeds back: a model for
+back-reaction), B48 (the seam is a Schur complement — used under B58),
+B49–B53, B55–B56, B59, B61–B63 (B63: a rescaling can only be seen as a
+running — content of a scale theory is logarithmic; matches “the excess
+grows like a logarithm”), B65 (resolvent vs contour projector — two
+diagnostics; use both on windows), B68 (paired spectrum gives integers —
+chiral pairing of a ruler and its mirror), B71–B72 (B71 used above; B72
+gap as stiffness: inverse gaps weight the response of a window
+projector), B75 (the middle of an ordered spectrum cancels — used for
+the fixed point: an extremal element accumulates, a middle one cancels),
+B76 (a degenerate point is a count in hiding — perturbing a perfect
+difference set unfolds it into a family), B80, B83 (the frame is part of
+the instrument — measure windows in the ruler’s own frame), B86, B89
+(reciprocity breaks at first order; conductance sees it at second — the
+signed flow is first order in direction, any even observable sees it at
+second), B106 (one more colour resolves a blind census — one more moment
+order resolves the homometric blind spot), B107, B109, B111–B114 (B113:
+the outer gap holds what the inner gap cannot — cluster stability; B114:
+the first surviving derivative is still tangent — a flow invisible at
+first order shows at order m), B118–B120 (B120 used above), B124–B125,
+B128 (defect and branch guard share one budget δ + g² ≤ 4), B139 (a
+traceless perturbation enters at second order — mean density removed,
+positional perturbations enter at second order), B142–B144 (B144: gluing
+keeps the resolvent bound when the coupling is small — two ruler halves
+glued), B150, B157–B158 (B158: a large weak value is paid for in success
+probability — conditional readings on rare windows), B160, B163–B166,
+B170, B174 (mirror-fixed objects keep only even readings — a
+mirror-symmetric ruler has zero signed flow), B175 (a boundary that
+returns nothing is a matched load — a window wall with zero net flow),
+B177.</p>
+<hr />
+<h2 id="what-the-full-read-says-in-one-place">What the full read says,
+in one place</h2>
+<ol type="1">
+<li><strong>Third order is where the information is — the atlas says it
+nine ways:</strong> B84, B103, B106, B110, B114, B161, B176, B197, B206.
+Every one says a quantity invisible at the first or quadratic level
+shows at the next order. This is the same wall the three team records
+found, now with tools attached: the Bargmann phase (B206), the cubic
+primitive-cycle invariant (B197), the third cumulant (B103), a finite
+order bound (B104, B161).</li>
+<li><strong>Positivity is the cage; the atlas has keys out:</strong>
+B23, B57, B93, B123, B184, B210, B211. The proved barrier (positivity
+alone cannot beat N^{1/4}) is a self-adjoint statement. Oblique windows
+(B123), the signed book difference (B184), directed operators (B23,
+B202) and branch (cut-ray) counts (B93) are non-positive certificates.
+None has been tried on rulers.</li>
+<li><strong>Direction needs the resolvent:</strong> B202, B89, B96, B66,
+B172. Push equals pull for every even reading; the orientation lives on
+the two-sheeted cover and in the resolvent’s one-way transfer.</li>
+<li><strong>The lower side is a Ramanujan question with a moment-order
+bound:</strong> B196 (square-root cancellation of S(h)), B104 (the
+needed moment order is bounded by the block dimension), B151 (the
+empty-window probability is an offset), B8 (largest gap as lattice
+distance), B194 (dilates and translates are two non-commuting
+loops).</li>
+<li><strong>The doubling fixed point is an echo law:</strong> B98, B100,
+B152, B75, B87, B95, B207 — push and echo compose by the film addition
+law; the echo’s side is decided by a circle; a symmetry pins the
+value.</li>
+<li><strong>Hygiene the atlas imposes on today’s work:</strong> B20 (log
+vs small power may be closed to growth data alone — change the
+measurement), B94 (Lipschitz eyes cannot mark a wall), B132 (a
+certificate must have its target in the span of its probes — run this on
+every proposal), B182 (slow return vs no return), B212 (null models for
+every noise envelope).</li>
+</ol>
+<h2
+id="things-to-run-from-these-notes-not-yet-run-jeromie-decides">Things
+to run from these notes (not yet run; Jeromie decides)</h2>
+<ul>
+<li><strong>B132 probe-span test</strong> on every certificate proposed
+so far (Erdős–Turán windows, the two books, push × pull, the Bargmann
+eye): is the target functional in the span of the probes, or is there an
+invisible perturbation?</li>
+<li><strong>B123 oblique windows:</strong> replace the orthogonal window
+projector with an oblique one and test whether the variance bound
+changes.</li>
+<li><strong>B184 signed certificate:</strong> E⁻ − E⁺ as the
+certificate, against the Fejér barrier.</li>
+<li><strong>B206 Bargmann eye</strong> on mark triples (sent to the
+true-side round-3 builder).</li>
+<li><strong>B196 Deligne–Katz on S(h)</strong> (sent to the false-side
+round-2 builder).</li>
+<li><strong>B104 moment-order bound</strong> for the multiplier-orbit
+average: is the order needed bounded by a fixed block dimension?</li>
+<li><strong>B18 capacity–dimension (Kakeya) statement</strong> for
+rulers: demand (distinct differences) against a capped window capacity,
+with its logarithmic deficit.</li>
+<li><strong>B20 measurement change</strong> for the log-vs-power
+question: a second observable whose dependence on (c, ε) is not
+collinear with the excess.</li>
+</ul>
+</body>
+</html>
