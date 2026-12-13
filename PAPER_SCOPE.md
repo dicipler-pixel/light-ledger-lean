@@ -14,7 +14,7 @@ AI-assisted research and exposition; Jeromie Beasley is responsible for the clai
 
 ## What Lean covers
 
-The repository contains **122 named theorems**, including **27 in LightSpectral**. Earlier paper counts of 91 or 95 describe older inventories; they must not be presented as the current repository total.
+The previous inventory contained 122 named theorems, including 27 in LightSpectral. The [four-detector extension](FOUR_DOORS.md) adds five separate statements for a total of 127. The earlier run recorded below applies only to the earlier inventory. Earlier paper counts of 91 or 95 describe older inventories; they must not be presented as the current repository total.
 
 | Paper result | Named Lean statements in LightSpectral | Scope |
 | --- | --- | --- |

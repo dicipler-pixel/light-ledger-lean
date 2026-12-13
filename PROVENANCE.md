@@ -15,3 +15,7 @@ The same PR #7 sources are archived, with matching hashes, in the Edition 7.2 pa
 `Light_Research_Edition_7_2_Proofs_and_Code` (`archive/original_supplement/`), and the PR #11
 file in its `archive/peel_archived/`. The SHA-256 of every checked file is written to
 `verification/report.json` on each run.
+
+## Zero Hour
+
+[FourDoors](LightBridges/FourDoors.lean) and its [negative control](FalseControls/false_four_doors_unique.lean) were written for this public repository as an extension. The module is imported by the root and added to the kernel and axiom inventory. Its five statements are independent of the earlier paper counts.
