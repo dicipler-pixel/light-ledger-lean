@@ -1,0 +1,370 @@
+[
+  {
+    "path": "lab/Beuting2020_ApplPhysB_Raw-data.zip",
+    "sha256": "407365cd62a174a79bef9b079217a3e7e1a5270613a2360931df100dd95b0332",
+    "bytes": 32610467,
+    "urls": [
+      "https://zenodo.org/records/3980951/files/Beuting2020_ApplPhysB_Raw-data.zip?download=1",
+      "https://zenodo.org/api/records/3980951/files/Beuting2020_ApplPhysB_Raw-data.zip/content",
+      "https://zenodo.org/records/3980951/files/Beuting2020_ApplPhysB_Raw-data.zip"
+    ]
+  },
+  {
+    "path": "lab/search/7938744_fig1c.dat",
+    "sha256": "6de97b60a31dab12e897ac74fa1502f4d2f78c5fc2c7bd62692fbe94cfb07fe8",
+    "bytes": 294587,
+    "urls": [
+      "https://zenodo.org/records/7938744/files/fig1c.dat?download=1",
+      "https://zenodo.org/api/records/7938744/files/fig1c.dat/content",
+      "https://zenodo.org/records/7938744/files/fig1c.dat"
+    ]
+  },
+  {
+    "path": "lab/search/12746235_fig5.mat",
+    "sha256": "c5d73718cc9569cc1813c2e3603bcf694b65f3469320cc326aa037546e593a77",
+    "bytes": 573440,
+    "urls": [
+      "https://zenodo.org/records/12746235/files/fig5.mat?download=1",
+      "https://zenodo.org/api/records/12746235/files/fig5.mat/content",
+      "https://zenodo.org/records/12746235/files/fig5.mat"
+    ]
+  },
+  {
+    "path": "lab/search/15575709_GviPBS_GviOCP3a_alpha_2.xlsx",
+    "sha256": "c844c53f160c022a81c2b2dcc432d583e4b4291b06ff06b879d52067e1b12b07",
+    "bytes": 8573544,
+    "urls": [
+      "https://zenodo.org/records/15575709/files/GviPBS_GviOCP3a_alpha_2.xlsx?download=1",
+      "https://zenodo.org/api/records/15575709/files/GviPBS_GviOCP3a_alpha_2.xlsx/content",
+      "https://zenodo.org/records/15575709/files/GviPBS_GviOCP3a_alpha_2.xlsx"
+    ]
+  },
+  {
+    "path": "lab/search/15575709_GviPBS_NO_OCP.xlsx",
+    "sha256": "593d250813a70013a48fff240a95c572970326f315469193c8b5820a11b44df6",
+    "bytes": 9052560,
+    "urls": [
+      "https://zenodo.org/records/15575709/files/GviPBS_NO_OCP.xlsx?download=1",
+      "https://zenodo.org/api/records/15575709/files/GviPBS_NO_OCP.xlsx/content",
+      "https://zenodo.org/records/15575709/files/GviPBS_NO_OCP.xlsx"
+    ]
+  },
+  {
+    "path": "lab/search/15575709_GviPBS_GviOCP3a_alpha_1_beta_1.xlsx",
+    "sha256": "ded82edc5622d50eb4d4473757cbdc8ff763fc4c1906d9cff23937fcea5703fb",
+    "bytes": 8396397,
+    "urls": [
+      "https://zenodo.org/records/15575709/files/GviPBS_GviOCP3a_alpha_1_beta_1.xlsx?download=1",
+      "https://zenodo.org/api/records/15575709/files/GviPBS_GviOCP3a_alpha_1_beta_1.xlsx/content",
+      "https://zenodo.org/records/15575709/files/GviPBS_GviOCP3a_alpha_1_beta_1.xlsx"
+    ]
+  },
+  {
+    "path": "lab/search/15575709_GviPBS_GviOCP3a_beta_2.xlsx",
+    "sha256": "1ab00609d97596970296d3794a3d10eeb3093c554fbcb94f95db405db6bc196a",
+    "bytes": 8531847,
+    "urls": [
+      "https://zenodo.org/records/15575709/files/GviPBS_GviOCP3a_beta_2.xlsx?download=1",
+      "https://zenodo.org/api/records/15575709/files/GviPBS_GviOCP3a_beta_2.xlsx/content",
+      "https://zenodo.org/records/15575709/files/GviPBS_GviOCP3a_beta_2.xlsx"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_Em_R.txt",
+    "sha256": "a5cc48acac9b0508b284811dd027ded7ff541c9b39af73c4846e604d6e531f89",
+    "bytes": 4525,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_Em_R.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_Em_R.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_Em_R.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_Em_R-MUA.txt",
+    "sha256": "7ae8e970cf9d494f3edf5e49c4f92e3412bcc737f8e84746bd35e2d6daa3d102",
+    "bytes": 4020,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_Em_R-MUA.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_Em_R-MUA.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_Em_R-MUA.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_DC_R.txt",
+    "sha256": "2cda39d847b72cafce1c82f2279dbd582a23bc7580da2aa0d9596bb80674e081",
+    "bytes": 13578,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_DC_R.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_DC_R.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_DC_R.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_Em_G-MUA.txt",
+    "sha256": "3ee321d6b88aab18c66d0ce95b470beac2ca44ed2b9afd2e08a725540a060762",
+    "bytes": 6336,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_Em_G-MUA.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_Em_G-MUA.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_Em_G-MUA.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_DC_G.txt",
+    "sha256": "8ee6e763b3f89fbc9b9bb0f4bef6e430870b1f54ea95bae279282733d55bb49e",
+    "bytes": 13362,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_DC_G.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_DC_G.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_DC_G.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_DC_R-MUA.txt",
+    "sha256": "db1a8adf03054540e2a4cd29652aafb009e1950d673004be75626bc5635b3a6f",
+    "bytes": 13877,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_DC_R-MUA.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_DC_R-MUA.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_DC_R-MUA.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_Em_G.txt",
+    "sha256": "64564d06eb61765f091ca728267379f9e270a8d67c6db5062120c86f010422c1",
+    "bytes": 6368,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_Em_G.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_Em_G.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_Em_G.txt"
+    ]
+  },
+  {
+    "path": "lab/search/18283453_PL_DC_G-MUA.txt",
+    "sha256": "ce0571a59a3be652d1b7ed6b7d86b8d45b9069fd9cccf625e53a7b55bd051b6d",
+    "bytes": 26963,
+    "urls": [
+      "https://zenodo.org/records/18283453/files/PL_DC_G-MUA.txt?download=1",
+      "https://zenodo.org/api/records/18283453/files/PL_DC_G-MUA.txt/content",
+      "https://zenodo.org/records/18283453/files/PL_DC_G-MUA.txt"
+    ]
+  },
+  {
+    "path": "field/color/dataset.zip",
+    "sha256": "a521b5d28653b50565900138201a3f3e93d42b853850c053a1351eb9909e0952",
+    "bytes": 7819697,
+    "urls": [
+      "https://zenodo.org/records/18833943/files/dataset.zip?download=1",
+      "https://zenodo.org/api/records/18833943/files/dataset.zip/content",
+      "https://zenodo.org/records/18833943/files/dataset.zip"
+    ]
+  },
+  {
+    "path": "field/quantum/Linearity-BHD1.zip",
+    "sha256": "38e0ff8b83192627dfc2300278d212a0bacc198cc735c973a2abb26edf0fcaea",
+    "bytes": 1550316,
+    "urls": [
+      "https://zenodo.org/records/15040029/files/Linearity-BHD1.zip?download=1",
+      "https://zenodo.org/api/records/15040029/files/Linearity-BHD1.zip/content",
+      "https://zenodo.org/records/15040029/files/Linearity-BHD1.zip"
+    ]
+  },
+  {
+    "path": "field/quantum/Linearity-BHD2.zip",
+    "sha256": "f80b92e7d0722c9026daf22a0758667ddf198840c7fba22cd8d90bc66e19af35",
+    "bytes": 1551639,
+    "urls": [
+      "https://zenodo.org/records/15040029/files/Linearity-BHD2.zip?download=1",
+      "https://zenodo.org/api/records/15040029/files/Linearity-BHD2.zip/content",
+      "https://zenodo.org/records/15040029/files/Linearity-BHD2.zip"
+    ]
+  },
+  {
+    "path": "field/quantum/Sqz-spectrum-SQZ1.zip",
+    "sha256": "8aa43f4f921134e7442b27cb10748840879864882b7a5c653f5a054157a7e0f4",
+    "bytes": 2046792,
+    "urls": [
+      "https://zenodo.org/records/15040029/files/Sqz-spectrum-SQZ1.zip?download=1",
+      "https://zenodo.org/api/records/15040029/files/Sqz-spectrum-SQZ1.zip/content",
+      "https://zenodo.org/records/15040029/files/Sqz-spectrum-SQZ1.zip"
+    ]
+  },
+  {
+    "path": "field/quantum/Sqz-Spectrum-SQZ2.zip",
+    "sha256": "527478f3c96f097f24ca3705d09a3d992439fd42bc88070169ff469c34875e31",
+    "bytes": 2060154,
+    "urls": [
+      "https://zenodo.org/records/15040029/files/Sqz-Spectrum-SQZ2.zip?download=1",
+      "https://zenodo.org/api/records/15040029/files/Sqz-Spectrum-SQZ2.zip/content",
+      "https://zenodo.org/records/15040029/files/Sqz-Spectrum-SQZ2.zip"
+    ]
+  },
+  {
+    "path": "field/storage/experimental.zip",
+    "sha256": "8117480d842e419865be3179d65e5517ac20b0fe964d451e65eee6f78b3fd702",
+    "bytes": 5710353,
+    "urls": [
+      "https://zenodo.org/records/13841357/files/experimental%20data.zip?download=1",
+      "https://zenodo.org/api/records/13841357/files/experimental%20data.zip/content",
+      "https://zenodo.org/records/13841357/files/experimental%20data.zip"
+    ]
+  },
+  {
+    "path": "field/storage/ensemble/DataDescriptionEarlyTimeSpontaneousDecay.docx",
+    "sha256": "1c62441a4eaac49ab0ba282f5032bc654c60c22b088f73a5c7a7b1bf249e597f",
+    "bytes": 16735,
+    "urls": [
+      "https://zenodo.org/records/17672297/files/DataDescriptionEarlyTimeSpontaneousDecay.docx?download=1",
+      "https://zenodo.org/api/records/17672297/files/DataDescriptionEarlyTimeSpontaneousDecay.docx/content",
+      "https://zenodo.org/records/17672297/files/DataDescriptionEarlyTimeSpontaneousDecay.docx"
+    ]
+  },
+  {
+    "path": "field/storage/ensemble/Figure3.zip",
+    "sha256": "6d80169ca4e4f6551d7a91eeac4e067cae40f72c91bc1afd8f05f5e2a499f2f7",
+    "bytes": 7079035,
+    "urls": [
+      "https://zenodo.org/records/17672297/files/Figure3.zip?download=1",
+      "https://zenodo.org/api/records/17672297/files/Figure3.zip/content",
+      "https://zenodo.org/records/17672297/files/Figure3.zip"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_001_2024_05_07_16_50_10.hdf5",
+    "sha256": "bf6a85e8f22ab668496bc99ed2015eed112b708694e155e8f85ffcb50e029acd",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_001_2024_05_07_16_50_10.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_001_2024_05_07_16_50_10.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_001_2024_05_07_16_50_10.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_007_2024_05_07_18_58_32.hdf5",
+    "sha256": "7b81440479a7d40e4fc777aea18eac94d0cb57e448c7f5dc2c3d2d6a2f25aa5a",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_007_2024_05_07_18_58_32.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_007_2024_05_07_18_58_32.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_007_2024_05_07_18_58_32.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_005_2024_05_07_18_15_46.hdf5",
+    "sha256": "5f3beeaf38b03bb42239ae7a44dffe1afeb85b2fb07ed19d83e91e8287499333",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_005_2024_05_07_18_15_46.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_005_2024_05_07_18_15_46.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_005_2024_05_07_18_15_46.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_002_2024_05_07_17_11_51.hdf5",
+    "sha256": "089dab95633a036486e7a0d7739a513f9e3b865d13713e4e81e6e5eaef51c3bd",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_002_2024_05_07_17_11_51.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_002_2024_05_07_17_11_51.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_002_2024_05_07_17_11_51.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_006_2024_05_07_18_37_28.hdf5",
+    "sha256": "71bfc17df512985547f276855a0fa86a6b2fd36aed36548fd13dbae0127b00b4",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_006_2024_05_07_18_37_28.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_006_2024_05_07_18_37_28.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_006_2024_05_07_18_37_28.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_003_2024_05_07_17_32_56.hdf5",
+    "sha256": "0571f14f7fb2d15cc0e278807f4142497d6195e54b58f196828a68c3f8fbf5b2",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_003_2024_05_07_17_32_56.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_003_2024_05_07_17_32_56.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_003_2024_05_07_17_32_56.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_008_2024_05_07_19_20_17.hdf5",
+    "sha256": "06df28be18a9fb98020c7ec8716b15a8308d3659532871c50f75d30a206e962f",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_008_2024_05_07_19_20_17.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_008_2024_05_07_19_20_17.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_008_2024_05_07_19_20_17.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_000_2024_05_07_16_29_09.hdf5",
+    "sha256": "cd7c3c0705c43f23af9f0a3e7369ba99b32553110afeec95776340c14ededbfe",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_000_2024_05_07_16_29_09.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_000_2024_05_07_16_29_09.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_000_2024_05_07_16_29_09.hdf5"
+    ]
+  },
+  {
+    "path": "field/atomic/raw/transient_LiF_nirlinpol_run6_scan_004_2024_05_07_17_54_41.hdf5",
+    "sha256": "b7f6d44870d952af8a9017353d05487ede2bd11a5d2c3051c922f9e62bbc73a6",
+    "bytes": 10790240,
+    "urls": [
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_004_2024_05_07_17_54_41.hdf5?download=1",
+      "https://zenodo.org/api/records/14783448/files/transient_LiF_nirlinpol_run6_scan_004_2024_05_07_17_54_41.hdf5/content",
+      "https://zenodo.org/records/14783448/files/transient_LiF_nirlinpol_run6_scan_004_2024_05_07_17_54_41.hdf5"
+    ]
+  },
+  {
+    "path": "field/quantum/41567_2026_3506_MOESM2_ESM.xlsx",
+    "sha256": "cafe32be93a299563553a980cfcb15c5740e34b7a6e799e9a043b90e7c111dc3",
+    "bytes": 1868358,
+    "urls": [
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs41567-026-03506-x/MediaObjects/41567_2026_3506_MOESM2_ESM.xlsx"
+    ]
+  },
+  {
+    "path": "field/quantum/41567_2026_3506_MOESM3_ESM.xlsx",
+    "sha256": "55364574c14bd1e2b203aeb90598607f7152d55cac3676f024efff4a5773c244",
+    "bytes": 36210,
+    "urls": [
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs41567-026-03506-x/MediaObjects/41567_2026_3506_MOESM3_ESM.xlsx"
+    ]
+  },
+  {
+    "path": "field/quantum/41567_2026_3506_MOESM4_ESM.xlsx",
+    "sha256": "a0f5850f39314e772fc4fe421b811a55110a6a5e8def4b72f2cae07d169703b8",
+    "bytes": 1569220,
+    "urls": [
+      "https://static-content.springer.com/esm/art%3A10.1038%2Fs41567-026-03506-x/MediaObjects/41567_2026_3506_MOESM4_ESM.xlsx"
+    ]
+  },
+  {
+    "path": "lab/CIE.csv",
+    "sha256": "fa663e3535a7e0763a745993a1f0a192eb0275ac46ad2d1befd7626841e713c1",
+    "bytes": 24021,
+    "urls": [
+      "https://files.cie.co.at/Publications-datasets/CIE_xyz_1931_2deg.csv"
+    ]
+  },
+  {
+    "path": "lab/CIE10.csv",
+    "sha256": "1b27fd4e8ca1167b47c3a6aee3aafe56abc57eae51fa20032cb83704224a27dc",
+    "bytes": 14433,
+    "urls": [
+      "https://files.cie.co.at/Publications-datasets/CIE_xyz_1964_10deg.csv"
+    ]
+  },
+  {
+    "path": "field/phase/eth.zip",
+    "sha256": "4c8dbe1276abd78a4fe61adfd5b5efae52dd9f3903084eaec1f6a72af98e4434",
+    "bytes": 249542027,
+    "urls": [
+      "https://www.research-collection.ethz.ch/bitstreams/4b3d06de-2c03-4362-8e36-fc376743cb0b/download"
+    ]
+  }
+]

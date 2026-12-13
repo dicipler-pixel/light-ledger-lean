@@ -1,0 +1,18 @@
+<section id=frames><div class=label>05 &nbsp; / &nbsp; A measured example of the two books</div>
+<h2>Same two readings, 78 channels underneath</h2>
+<p>One emitter in hexagonal boron nitride, sampled once every two seconds. Three pairs of recorded frames match exactly in both wavelength bands divided at 436.30 nm. Choose a pair, then separate the channels.</p>
+<div class=grid><figure><div class=key><span id=fa>First</span><span id=fb>Second</span></div><svg id=fplot viewBox="0 0 500 295" role=img aria-label="Matched frames before and after resolving their wavelength channels"></svg><figcaption id=fcaption></figcaption></figure>
+<div><label>Zero-based frames <select id=fpick><option value=0>33 and 133</option><option value=1>37 and 104</option><option value=2>75 and 95</option></select></label>
+<p><button id=grouped>Two bands</button><button id=resolved>78 channels</button></p>
+<table><thead><tr><th>Detector sums</th><th class=a>First</th><th class=b>Second</th></tr></thead><tbody id=fstats></tbody></table>
+<p id=fdetail></p></div></div>
+<p>There are 11,175 possible pairs, of which 146 match in total. We found these three pairs by searching the whole record. No equal-total pair also matches the first moment of the channel index. Differences between noisy frames are expected. This is an example of information lost by grouping, without evidence of a changed physical state.</p>
+<h3>What if you add just one more boundary?</h3>
+<p>Keep the original 40 short channels and 38 long ones. Now split the same record a second way. The test below includes all 150 frames. A match must survive both questions.</p>
+<label>Number of channels below the new boundary &nbsp; <output id=splitNum></output><input id=split type=range min=1 max=77 value=41 step=1></label>
+<p class=notes id=splitInfo></p>
+<p>All 77 single cuts leave at least one equal pair. Adding 70 of the 76 other boundaries separates all three original matches. That identifies the frames in this recording. Other possible spectra can still share the same readings.</p>
+<details><summary>How many different records could look the same?</summary>
+<p>Keep each spectral channel’s total across the recording. Also keep both band totals and the first moment of channel index within each band in every frame. On three adjacent channels, add 1, subtract 2, add 1. Do the reverse in the next frame. Both totals and both first moments hold exactly. Every cell here starts at 2 or above.</p>
+<p>There are 1,875 nonoverlapping places to make this choice. Allowing every whole step that avoids negative entries gives at least 2<sup>6924</sup> distinct mathematical tables. Only the input table was measured. Bin index and exact wavelength are different quantities.</p></details>
+</section>

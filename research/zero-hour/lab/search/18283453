@@ -1,0 +1,38 @@
+{
+  "id": 18283453,
+  "doi": "10.5281/zenodo.18283453",
+  "files": [
+    {
+      "key": "PL_Em_R.txt",
+      "checksum": "md5:8a6093f13373caf4c6fdff9642c43e6e"
+    },
+    {
+      "key": "PL_Em_R-MUA.txt",
+      "checksum": "md5:f1fb204f8d9d175597811b464618107b"
+    },
+    {
+      "key": "PL_DC_R.txt",
+      "checksum": "md5:7757001a518810e6a2e25fbaf47a564b"
+    },
+    {
+      "key": "PL_Em_G-MUA.txt",
+      "checksum": "md5:0b1acea07563b7896cfe54eb653ba372"
+    },
+    {
+      "key": "PL_DC_G.txt",
+      "checksum": "md5:e1305985b847977cd2f52c4c4a85e8bf"
+    },
+    {
+      "key": "PL_DC_R-MUA.txt",
+      "checksum": "md5:c64acf31129c94306eb6ff63895a944d"
+    },
+    {
+      "key": "PL_Em_G.txt",
+      "checksum": "md5:7f039b833ebbdfecfd065e328d361152"
+    },
+    {
+      "key": "PL_DC_G-MUA.txt",
+      "checksum": "md5:f5cca493106f785e69eb0f97473bd8cd"
+    }
+  ]
+}
