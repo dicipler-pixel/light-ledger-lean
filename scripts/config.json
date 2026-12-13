@@ -33,6 +33,10 @@
       "path": "LightBridges/Examples.lean"
     },
     {
+      "module": "LightBridges.FourDoors",
+      "path": "LightBridges/FourDoors.lean"
+    },
+    {
       "module": "OpticalMetric",
       "path": "OpticalMetric.lean"
     },
@@ -49,8 +53,8 @@
       "path": "LightSpectral.lean"
     }
   ],
-  "expected_theorems": 122,
-  "expected_false_controls": 6,
+  "expected_theorems": 127,
+  "expected_false_controls": 7,
   "root_imports": [
     "LightBridges",
     "OpticalMetric",
