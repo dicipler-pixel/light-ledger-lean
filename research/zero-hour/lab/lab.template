@@ -1,0 +1,88 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Zero Hour • The second reading</title><style>
+:root{--a:#08636c;--b:#a94d22;--soft:#56666a;--line:#d6dcd7;--paper:#fbfaf6;--ink:#14282d}*{box-sizing:border-box}
+body{margin:auto;max-width:1050px;padding:2rem 4vw 6rem;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{font:normal clamp(34px,5.4vw,64px)/1.08 Georgia,serif;letter-spacing:-.032em;margin:18px 0}h2{font-size:clamp(28px,4vw,43px)}p{max-width:73ch;margin:.7em 0 1em}header,.grid{display:grid;gap:2em;grid-template-columns:1.45fr 1fr;align-items:center}
+header{display:block;padding:1rem 0}header p{font:22px/1.45 Georgia,serif;max-width:58ch}nav{display:flex;gap:1.2em;flex-wrap:wrap}section{border-top:1px solid var(--line);margin-top:2.4em;padding-top:2em}.label,small{font-size:13px;color:var(--soft)}.label{letter-spacing:.1em;text-transform:uppercase;font-weight:650;color:var(--a)}
+a,.a{color:var(--a)}.b{color:var(--b)}button,select{font:inherit;font-size:15px;color:var(--ink);background:white;border:1px solid #a7b4ae;border-radius:6px;padding:8px 11px;max-width:100%;margin:.15em;cursor:pointer}input{accent-color:var(--a);width:100%;margin:10px 0;cursor:pointer}svg{width:100%;display:block;overflow:visible}table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid var(--line);padding:.48em .25em;text-align:right}th:first-child,td:first-child{text-align:left}caption{text-align:left;font-size:14px;color:var(--soft)}.math{font:1.25em/1.5 Georgia,serif;margin:1em 0;padding:.7em 0;color:var(--a)}.notes{border-left:3px solid #cca66c;padding-left:1em;margin:1.3em 0}figure{margin:0;min-width:0}.grid>div{min-width:0}figcaption{font-size:14px;color:var(--soft)}.key{display:flex;gap:1.2em;font-weight:650;font-size:15px}.key span:last-child{color:var(--b)}.key span:first-child{color:var(--a)}output{font-weight:bold}footer{border-top:1px solid var(--line);margin-top:3em;padding-top:2em;font-size:14px}summary{cursor:pointer;color:var(--a)}.wide{overflow-x:auto}
+@media(max-width:740px){.grid{display:block}body{font-size:16px;padding:1em 5vw 4em}.grid>div{margin-top:1em}table{font-size:14px}nav{gap:.7em;font-size:14px}}@media print{section{break-inside:avoid}body{font-size:12px}button,nav,input{display:none}}
+</style></head><body>
+<header><div class=label>Jeromie Beasley &nbsp; / &nbsp; Research notebook &nbsp; / &nbsp; 13 Dec 2026</div><h1>Zero Hour<br>The second reading</h1>
+<p>Two stacks of material can give exactly the same voltage at every moment after a short. Charge them a different way, and even one reading can reveal a difference.</p>
+<nav><a href="#stack">The layers</a><a href="#disk">The disk</a><a href="#color">The two books</a><a href="#vapor">Pressure</a><a href="#limits">What failed</a></nav></header>
+<section id=stack><div class=label>01 &nbsp; / &nbsp; Exact model</div><h2>Let the meter run.</h2>
+<p>In Maxwell’s ideal layered dielectric, each layer relaxes on its own time scale. In the first preparation, charge for a long time, briefly short the terminals, then open them. The voltage starts at zero. Select two preparations of the same stacks below.</p>
+<div class=grid><figure><div class=key><span>━ Stack A</span><span id=other>┄ Stack D</span></div><svg id=curves viewBox="0 0 500 295" role=img aria-label="Two recovery curves and selected time"></svg><figcaption id=hint></figcaption></figure><div>
+<label>Compare A with <select id=pair><option value=D>D · three times</option><option value=C>C · reweighted pair</option><option value=B>B · same area</option></select></label>
+<label>Read <select id=channel><option value=R>R · long charge and short</option><option value=S>S · pulse and disconnect</option></select></label>
+<p><label>Time &nbsp; <output id=tv></output><input type=range id=time min=0 max=10 step=any value=1></label><button id=zero>Zero</button><button id=one>1</button><button id=cross>A / B crossing</button></p>
+<table><thead id=thead></thead><tbody id=values></tbody></table>
+<small>Times in arbitrary units. Voltages are divided by the initial charging voltage.</small></div></div>
+<p class=notes id=meaning></p>
+<details><summary>Inspect the layers and the gate calculation</summary>
+<p>Each ordered pair gives the relaxation time and its weight. Spatial order is absent from this model.</p>
+<p>A &nbsp; (1, ½), (3, ½)<br>B &nbsp; (1, ⅓), (2, ½), (4, ⅙)<br>C &nbsp; (1, ¾), (3, ¼)<br>D &nbsp; (1, 7/12), (7/4, 1/15), (3, 7/20)</p>
+<p>Let m be the weighted mean of the times τ. In the second preparation, give the relaxed stack a fast charge, then immediately disconnect. Both preparations must preserve the same time constants and weights.</p>
+<div class=math>R(t) = Σ w (τ/m − 1) exp(−t/τ)<br>S(t) = Σ w exp(−t/τ)</div>
+<p>Take two endpoint voltages at time T and integrate the second trace up to that time. The mean follows because the derivative of R + S is −S/m.</p>
+<div class=math>m = ∫₀ᵀ S(t) dt / [1 − R(T) − S(T)]</div>
+<p>At zero this gives 0/0. Very early readings amplify error. At positive times the formula returns the mean, leaving the order and any split between identical layers unknown.</p></details></section>
+<section id=disk><div class=label>02 &nbsp; / &nbsp; Elemental Peels</div><h2>Where the disk enters</h2>
+<p>Let p be the slowest relaxation time divided by the fastest. The chart uses Γ(p) = (p−1)/(p+1). The largest possible positive coefficient mass in the recovery curve is Γ(√p). The actual voltage also depends on the time you sample.</p>
+<div class=grid><figure><svg id=bound viewBox="0 0 500 270" role=img aria-label="Largest possible recovery through time at a selected ratio"></svg><figcaption>Time in units of the fastest relaxation time. The curve is the sharp upper bound across all mixtures in the range.</figcaption></figure><div>
+<label>Ratio p &nbsp;<output id=pval></output><input type=range min=1.01 max=15 step=any value=5.82842712474619 id=ratio></label>
+<button id=wall>3 + 2√2</button><button id=three>3</button>
+<table><tbody id=results></tbody></table></div></div>
+<p>At the chart’s half-wall, the squared disk coordinate reaches ½. The voltage bound changes smoothly through it. Elemental ionization energies and dielectric times would need an independent physical connection before one ratio could stand in for the other.</p></section>
+<section id=color><div class=label>03 &nbsp; / &nbsp; Constructed spectra</div><h2>“I asked you who.”</h2>
+<p>Exchange two different spectra between an early and a late gate. The integrated spectrum is identical, wavelength by wavelength. In each gate the two books also agree on energy, expected photon number and standard XYZ color. Choose a gate to see what the summary loses.</p>
+<div class=grid><figure><div class=key><span>Book A</span><span>Book B</span></div><svg id=bars viewBox="0 0 500 270" role=img aria-label="Energy at six wavelengths in each book"></svg><figcaption>Vertical axis shows energy divided by the full record’s energy. Bar colors label books only.</figcaption></figure>
+<div><label>Gate <select id=gate><option value=0>Early</option><option value=1>Late</option><option value=2>Both together</option></select></label>
+<label>Line shift <select id=shift><option value=0>0 nm</option><option value=1>+1 nm</option><option value=-1>−1 nm</option></select></label>
+<table><thead><tr><th>Readout</th><th class=a>A</th><th class=b>B</th></tr></thead><tbody id=colorout></tbody></table><small>Photon index is proportional to Σ λ E. XYZ uses the CIE 1931 2° observer, no display conversion.</small></div></div>
+<p class=notes id=cmsg></p>
+<p>The Los Alamos paper concerns the geometry of perceived similarity. Equality here uses the linear color-matching tables. The two questions are different. An ordinary observer cannot infer the spectral history from those three coordinates alone.</p></section>
+<section id=vapor><div class=label>04 &nbsp; / &nbsp; Original arrival-time histograms</div><h2>How much timing survives pressure?</h2>
+<p>Each point is the interval from 10% to 90% of arrivals. All recorded bins count, including background. At repeated settings the plotted point averages the widths. Small hollow circles show individual repeats.</p>
+<div class=grid><figure><svg id=pressure viewBox="0 0 500 295" role=img aria-label="Temporal width at eight nitrogen pressures"></svg><figcaption>Horizontal axis is nitrogen pressure in mbar. The vertical scale in ns changes with the selection.</figcaption></figure><div>
+<label>Trial and temperature <select id=sweep></select></label><div id=pdesc></div></div></div>
+<p>Across the four toluene trials, 19 of 20 complete sweeps decreased at every step. At trial 2, 1 °C and nominal 100 mbar, two runs differed by 15.99 ns. The logged rates differed by a factor of 4.8. That repeat difference is larger than the median endpoint pressure difference. Thinning after detection cannot undo instrument effects.</p>
+<div id=thin></div></section>
+<section id=limits><div class=label>05 &nbsp; / &nbsp; Boundaries</div><h2>What failed to carry over?</h2>
+<p><b>One duration did not work universally.</b> Excluding the test trial and its exact temperature gave 28/40 toluene pressure classifications and 14/30 anisole. A control using the fraction recorded well before the peak scored 30/40 and 26/30. Conditions leak into more than the fluorescence decay.</p>
+<p><b>The same-color condition was not established in the vapor data.</b> Those spectra span mostly ultraviolet wavelengths. Each measurement combines separate spectral and time channels.</p>
+<p><b>One emitter gave no clear chronological drift.</b> In a separate hBN record, a million shuffles of the 150 intact frames showed a shift at least as large as observed about 63% of the time by the selected wavelength split.</p>
+<p><b>The physically stronger claim stays open.</b> These tests cannot distinguish excitation in matter from a photon confined inside an individual atomic shell. A change in gas pressure, ligand or field does not on its own identify the storage mechanism.</p></section>
+<footer>Read the accompanying proof and audit notes for assumptions and complete checks.<br><a href="https://github.com/dicipler-pixel/maxwell-lean/tree/94fe3cd">Maxwell source</a> · <a href="https://doi.org/10.1111/cgf.70136">Los Alamos paper</a> · <a href="https://doi.org/10.25039/CIE.DS.xvudnb9b">CIE 1931</a> · <a href="https://doi.org/10.5281/zenodo.3980951">Vapor measurements</a> · <a href="https://doi.org/10.5281/zenodo.7938744">hBN spectra</a> · <a href="https://arxiv.org/abs/2309.02413">Hilbert metric bound</a></footer>
+<script>
+const data=__DATA__;
+const el=id=>document.getElementById(id),put=(id,s)=>el(id).innerHTML=s,fix=(v,d=5)=>(Math.abs(v)<1e-13?0:v).toFixed(d),tr=(...v)=>'<tr>'+v.map(t=>'<td>'+t+'</td>').join('')+'</tr>',A='#08636c',B='#a94d22',ink='#3d555b';
+const line=(x,y,X,Y,c='#ccd4d2',w=1)=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" stroke="'+c+'" stroke-width="'+w+'"/>',txt=(x,y,t,a='middle',c=ink)=>'<text font-family="system-ui" font-size="15" fill="'+c+'" text-anchor="'+a+'" x="'+x+'" y="'+y+'">'+t+'</text>',dot=(x,y,c,r=4,f=c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" stroke="'+c+'" stroke-width="1.5" fill="'+f+'"/>';
+function plot(x0,x1,y0,y1,h,xt,digits){let X=x=>62+416*(x-x0)/(x1-x0),Y=y=>h-39-(h-65)*(y-y0)/(y1-y0),s='';
+ for(let j=0;j<=4;j++){let v=y0+(y1-y0)*j/4;s+=line(62,Y(v),478,Y(v))+txt(54,Y(v)+5,fix(v,digits),'end')}
+ for(let x of xt)s+=txt(X(x),h-13,x);
+ return {X,Y,s}}
+function path(points,c,style=''){return '<polyline points="'+points.map(q=>q.join(',')).join(' ')+'" stroke="'+c+'" fill="none" stroke-width="3" '+style+'/>'}
+const stacks={A:[[1,.5],[3,.5]],B:[[1,1/3],[2,.5],[4,1/6]],C:[[1,.75],[3,.25]],D:[[1,7/12],[7/4,1/15],[3,7/20]]};
+function read(key,t){let p=stacks[key],m=p.reduce((s,[u,w])=>s+u*w,0),R=0,S=0,I=0;for(let [u,w] of p){let e=Math.exp(-t/u);R+=w*(u/m-1)*e;S+=w*e;I+=w*u*(-Math.expm1(-t/u))}return {R,S,m,I,gate:t>1e-10?I/(1-R-S):null}}
+function refresh(){let k=el('pair').value,f=el('channel').value,t=+el('time').value,a=read('A',t),b=read(k,t),{X,Y,s}=plot(0,10,0,f=='R'?.12:1,295,[0,2,4,6,8,10],2);
+ for(let j of ['A',k])s+=path(Array.from({length:401},(_,i)=>[X(i/40),Y(read(j,i/40)[f])]),j=='A'?A:B,j=='A'?'':'stroke-dasharray="8 7"');
+ s+=line(X(t),20,X(t),256,ink)+dot(X(t),Y(a[f]),A,5)+dot(X(t),Y(b[f]),B,3);
+ put('curves',s);put('other','┄ Stack '+k);put('tv',fix(t,4));put('thead',tr('Reading','A',k));put('values',tr('R',fix(a.R),fix(b.R))+tr('S',fix(a.S),fix(b.S))+tr('Area of R, all time','0.500','0.500')+tr('Mean via gate',a.gate===null?'—':fix(a.gate,3),b.gate===null?'—':fix(b.gate,3)));
+ put('hint',f=='R'?'R after the short, from time 0 to 10.':'S after a short charging pulse. Time runs from 0 to 10.');
+ put('meaning',k=='B'?'The two recoveries agree at zero and cross again around 4.68867. Sampling at that instant hides the difference.': 'A and '+k+' give the same R at every time. Switch to S. One reading at any positive time separates their means under the model assumptions.')}
+function disk(){let p=+el('ratio').value,sq=Math.sqrt(p),c=(sq-1)/(sq+1),t=p*Math.log(p)/(p-1),f=x=>c*(Math.exp(-x/p)-Math.exp(-x)),{X,Y,s}=plot(0,12,0,Math.max(.02,1.12*f(t)),270,[0,2,4,6,8,10,12],3);
+ put('bound',s+path(Array.from({length:361},(_,j)=>[X(j/30),Y(f(j/30))]),A)+dot(X(t),Y(f(t)),B,5));put('pval',fix(p,4));put('results',tr('Γ(p)²',fix(((p-1)/(p+1))**2))+tr('Γ(√p)',fix(c))+tr('Peak voltage fraction',fix(f(t)))+tr('Peak time',fix(t,3)))}
+function color(){let g=+el('gate').value,shift=+el('shift').value,a=Array(6).fill(0),b=[...a],{Y,s}=plot(0,6,0,.5,270,[],3);
+ data.col.forEach(([w,u,v,tables],j)=>{let x=96+69*j,t=tables[shift+1],values=g==2?[u+v,u+v]:g==0?[u,v]:[v,u];s+=txt(x,258,w+shift);
+ values.forEach((v,k)=>{s+=line(x-10+k*20,Y(0),x-10+k*20,Y(v),k?B:A,16);
+ [1,w+shift,...t,j===2?1:0].forEach((r,i)=>(k?b:a)[i]+=r*v)})});
+ put('bars',s);put('colorout',['Energy','Photon index','X','Y','Z','Line '+(490+shift)+' nm'].map((n,i)=>tr(n,fix(a[i],4),fix(b[i],4))).join(''));put('cmsg',g==2?'Both books agree after integration. Switch to Early or Late and compare the line near 490 nm.':shift?'With a common wavelength shift, XYZ separates the two spectra. Energy and photon index still agree.':'Watch the line at 490 nm. It belongs to just one book in this gate. Switch gates and it changes sides.')}
+function pressure(){let i=+el('sweep').value,p=data.sweeps[i],all=p.flatMap(z=>z[1]),lo=Math.floor(Math.min(...all)-.2),hi=Math.ceil(Math.max(...all)+.2),{X,Y,s}=plot(0,2100,lo,hi,295,[100,400,800,1200,1600,2000],1),mean=v=>v.reduce((a,b)=>a+b,0)/v.length,W=p.map(v=>mean(v[1])),n=W.slice(1).filter((w,j)=>w<W[j]).length;
+ s+=path(p.map(([q,v])=>[X(q),Y(mean(v))]),A);
+ for(let [q,v] of p){s+=dot(X(q),Y(mean(v)),A);if(v.length>1)for(let h of v)s+=dot(X(q),Y(h),B,4,'white')}
+ put('pressure',s);put('pdesc','<p><b>'+n+' of 7</b> steps shortened.<br>Endpoint change <b>'+fix(W[7]-W[0],2)+' ns</b>.</p><small>'+p.map(([q,v])=>q+' mbar &nbsp; '+v.map(h=>fix(h,2)).join(' and ')+' ns').join('<br>')+'</small>')}
+put('sweep',data.names.map((n,i)=>'<option value="'+i+'">'+n+'</option>').join(''));
+for(let [id,fn] of Object.entries({time:refresh,channel:refresh,pair:refresh,ratio:disk,gate:color,shift:color,sweep:pressure}))el(id).oninput=fn;
+for(let [id,t] of [['zero',0],['one',1],['cross',4.688673352012064]])el(id).onclick=()=>{if(id=='cross'){el('pair').value='B';el('channel').value='R'}el('time').value=t;refresh()};
+el('three').onclick=()=>{el('ratio').value=3;disk()};el('wall').onclick=()=>{el('ratio').value=3+2*Math.SQRT2;disk()};refresh();disk();color();pressure();
+</script></body></html>

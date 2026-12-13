@@ -1,0 +1,42 @@
+{
+  "id": 14783448,
+  "doi": "10.48550/arXiv.2501.18083",
+  "files": [
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_001_2024_05_07_16_50_10.hdf5",
+      "checksum": "md5:c34284162d5616ed186dc69a693d5da2"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_007_2024_05_07_18_58_32.hdf5",
+      "checksum": "md5:c274ef25b8bde1ecff078ea1fc2455cd"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_005_2024_05_07_18_15_46.hdf5",
+      "checksum": "md5:8695e3725f238fb329cc5db2f04b9103"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_002_2024_05_07_17_11_51.hdf5",
+      "checksum": "md5:5d0dc3e9a748a4092d17774ad369acb8"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_006_2024_05_07_18_37_28.hdf5",
+      "checksum": "md5:95f0667c3715a08bd50120380825498a"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_003_2024_05_07_17_32_56.hdf5",
+      "checksum": "md5:8b5e5b6498e7d425d26ae04d6b94fe03"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_008_2024_05_07_19_20_17.hdf5",
+      "checksum": "md5:469876cbf4fc02266dea2a4f0b75ba84"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_000_2024_05_07_16_29_09.hdf5",
+      "checksum": "md5:886c319de6368f99e74388707e74da82"
+    },
+    {
+      "key": "transient_LiF_nirlinpol_run6_scan_004_2024_05_07_17_54_41.hdf5",
+      "checksum": "md5:58756c9bbede051a3e0b9507e6ffaaf5"
+    }
+  ]
+}

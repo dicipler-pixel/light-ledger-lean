@@ -31,6 +31,7 @@ Light as carrier and matter as the source of the relevant constraints is the org
 | If you want to… | Open |
 | :--- | :--- |
 | Match the paper's results to the formal proofs | [`PAPER_SCOPE.md`](PAPER_SCOPE.md) |
+| Explore the Zero Hour detector data, controls and replay | [Zero Hour](research/zero-hour/README.md) |
 | Know exactly what is **not** proved | [`LIMITATIONS.md`](LIMITATIONS.md) |
 | Check where every file came from | [`PROVENANCE.md`](PROVENANCE.md) |
 | See the statements that must be rejected | [`FalseControls/`](FalseControls/) |

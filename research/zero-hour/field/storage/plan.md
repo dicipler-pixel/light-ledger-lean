@@ -1,0 +1,5 @@
+# Analysis plan
+
+After reading the article and metadata, before viewing channel intensities. This is an exploratory replay of a published target. Read native SPE pixels and their own calibrated wavelengths. No background or instrument response correction in the primary result. Calculate whole-detector argmax energy, then repeat with three and nine adjacent pixel running sums, retaining the central pixel. Compare Fig. 2a Ag and two NaCl layers as a same-molecule contrast using the per-channel average over frames. Inspect individual frames. Treat the three-layer arm as a geometry change. Explore Fig. 2d peak shifts for bias and distance, and Fig. 3 across file order. Do not fit a profile or convert line width into a lifetime. Any narrower spectral windows will be labeled as secondary.
+
+The raw maximum follows narrow, unstable spikes. Secondary check on the same full detector grid. Take per-channel median over frames then running median over 3, 9, 15 and 31 channels. Report middle of maximal plateau (lower median if even). Sample whole-file results across Fig. 2a, 2d, 3. No external fit or baseline removal.

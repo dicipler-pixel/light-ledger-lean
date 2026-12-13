@@ -1,0 +1,22 @@
+{
+  "id": 15575709,
+  "doi": "10.5281/zenodo.15575709",
+  "files": [
+    {
+      "key": "GviPBS_GviOCP3a_alpha_2.xlsx",
+      "checksum": "md5:357e3d3af1c125c464bc52673428bfee"
+    },
+    {
+      "key": "GviPBS_NO_OCP.xlsx",
+      "checksum": "md5:b501f6c654a2b6a229a50b17f9712f76"
+    },
+    {
+      "key": "GviPBS_GviOCP3a_alpha_1_beta_1.xlsx",
+      "checksum": "md5:eb560dec3e7196dde2d953e00bd5a72d"
+    },
+    {
+      "key": "GviPBS_GviOCP3a_beta_2.xlsx",
+      "checksum": "md5:14ad3d46708a892773a683e2eefb8d5a"
+    }
+  ]
+}

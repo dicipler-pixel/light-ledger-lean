@@ -1,0 +1,22 @@
+{
+  "id": 15040029,
+  "doi": "10.5281/zenodo.15040029",
+  "files": [
+    {
+      "key": "Linearity-BHD1.zip",
+      "checksum": "md5:9bfcd3a7c0fed83bb1d892a3bdd479eb"
+    },
+    {
+      "key": "Linearity-BHD2.zip",
+      "checksum": "md5:f4fcfbaad79b80babfe5a8efea5643c2"
+    },
+    {
+      "key": "Sqz-spectrum-SQZ1.zip",
+      "checksum": "md5:5714525a824af4c7d8f2aee5ae3c2bf7"
+    },
+    {
+      "key": "Sqz-Spectrum-SQZ2.zip",
+      "checksum": "md5:ecf270e8a0dc0809bf03f18dfca43dcc"
+    }
+  ]
+}

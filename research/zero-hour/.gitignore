@@ -1,0 +1,19 @@
+# Public inputs and reproducible run products stay local.
+*.zip
+*.npz
+*.npy
+*.log
+*.xlsx
+*.hdf5
+*.docx
+*.dat
+*.csv
+*.mat
+lab/search/*.txt
+lab/cache/
+lab/gated/
+lab/logs/
+field/log/
+field/atomic/raw/
+field/phase/eth/
+field/doors.json
